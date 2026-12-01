@@ -17,9 +17,9 @@
   {
    "id": "s3",
    "g": "g2",
-   "B": "एक रथ, एक हाथी, तीन घोड़े और पाँच पैदल सैनिक — इसे पत्ति कहते हैं।",
-   "A": "Ek rath, ek haathi, teen ghode aur paanch paidal sainik: ise patti kehte hain.",
-   "cap": "Ek rath, ek haathi, teen ghode aur paanch paidal sainik: ise patti kehte hain."
+   "B": "एक रथ, एक हाथी, तीन घोड़े, और पाँच पैदल सैनिक। इसे पत्ति कहते हैं।",
+   "A": "Ek rath, ek haathi, teen ghode, aur paanch paidal sainik. Ise patti kehte hain.",
+   "cap": "Ek rath, ek haathi, teen ghode, aur paanch paidal sainik. Ise patti kehte hain."
   },
   {
    "id": "s4",
