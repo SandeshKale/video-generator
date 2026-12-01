@@ -105,7 +105,7 @@ def T(s, font, px, fill, u, v, t, at, align='center', d=.28, rise=.02, outline=(
     k = pop(t, at, d)
     if k <= .01: return
     txt(s, font, px, fill, u, v - (1 - k) * rise, align=align, alpha=k, outline=outline)
-def ag(s, t, at, u=-.40, v=-.165): T(s, MONO, 22, '#E8DFCB', u, v, t, at, 'left', outline=(INK, 3))
+def ag(s, t, at, u=-.40, v=.405): T(s, MONO, 22, '#E8DFCB', u, v, t, at, 'left', outline=(INK, 3))
 def dip(t, a, b):
     """dark dip at scene joins: fade in from ink over .22 s, out over .18 s (none at the very start)"""
     k = 1.0
@@ -128,7 +128,7 @@ def patti_tile():
     S = 512; im = Image.new('RGBA', (S, S), (0, 0, 0, 0))
     def put(name, cx, by, h):
         t = Image.open(TOK[name]).convert('RGBA'); t = t.crop(t.getbbox()); w = int(t.width * h / t.height); t = t.resize((w, h), Image.LANCZOS); im.alpha_composite(t, (int(cx - w / 2), int(by - h)))
-    put('elephant', 160, 250, 210); put('ratha', 360, 250, 165)
+    put('elephant', 150, 250, 210); put('ratha', 370, 250, 150)
     for i in range(3): put('horse', 95 + i * 160, 370, 130)
     for i in range(5): put('soldier', 64 + i * 96, 505, 130)
     im.save(p); return p
@@ -152,6 +152,45 @@ def army_tex(n, flash=0.0, new_from=None):
 def tex_plane(path, x, y, z, w, h=None, a=1.0, rx=0.0):
     bpy.ops.mesh.primitive_plane_add(size=1); o = bpy.context.object; o.scale = (w, h or w, 1); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     o.location = (x, y, z); o.rotation_euler = (rx, 0, 0); o.data.materials.append(emit_mat(path, alpha=True, fade=a)); return o
+
+VERSE = ['एको रथो गजश्चैको नराः पञ्च पदातयः ।', 'त्रयश्च तुरगास्तज्ज्ञैः पत्तिरित्यभिधीयते ॥', 'पत्तिं तु त्रिगुणामेतामाहुः सेनामुखं बुधाः ।',
+         'त्रीणि सेनामुखान्येको गुल्म इत्यभिधीयते ॥', 'त्रयो गुल्मा गणो नाम वाहिनी तु गणास्त्रयः ।', 'स्मृतास्तिस्रस्तु वाहिन्यः पृतनेति विचक्षणैः ॥']
+def leaf_tex(i, hi=None):
+    """palm leaf (Adi Parva 2 verses in ink): yellow-brown leaf, darker edges, two string holes; hi = (colour) underline box on the first line"""
+    p = f'{CACHE}/pleaf_{i}_{hi}.png'
+    if os.path.exists(p): return p
+    from PIL import ImageDraw, ImageFont, ImageFilter; import random
+    W, H = 2400, 380; rnd = random.Random(i); im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    base = (196 + rnd.randint(-12, 8), 158 + rnd.randint(-12, 8), 92 + rnd.randint(-10, 8))
+    d.rounded_rectangle([6, 6, W - 6, H - 6], radius=60, fill=base + (255,))
+    for k in range(70):                                   # fibres along the leaf
+        y = rnd.randint(14, H - 14); d.line([(20, y), (W - 20, y + rnd.randint(-3, 3))], fill=tuple(max(0, c - rnd.randint(8, 24)) for c in base) + (90,), width=rnd.randint(1, 3))
+    edge = Image.new('L', (W, H), 0); ImageDraw.Draw(edge).rounded_rectangle([6, 6, W - 6, H - 6], radius=60, outline=255, width=26); edge = edge.filter(ImageFilter.GaussianBlur(14))
+    dark = Image.new('RGBA', (W, H), (70, 45, 20, 255)); im = Image.composite(dark, im, edge.point(lambda v: int(v * .55))); im.putalpha(Image.new('L', (W, H), 0)); m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).rounded_rectangle([6, 6, W - 6, H - 6], radius=60, fill=255); im.putalpha(m)
+    d = ImageDraw.Draw(im); f = ImageFont.truetype(YATRA, 76, layout_engine=ImageFont.Layout.RAQM)
+    for r in range(3):
+        line = VERSE[(i * 3 + r) % len(VERSE)] if i == 0 else VERSE[(i + r) % len(VERSE)]
+        y = 34 + r * 108
+        if hi and r == 0 and i == 0: d.rounded_rectangle([150, y + 6, W - 150, y + 104], radius=18, outline=hi, width=9)
+        d.text((180, y), line, font=f, fill=(58, 34, 14, 235))
+    for hx in (W * .3, W * .7): d.ellipse([hx - 22, H / 2 - 22, hx + 22, H / 2 + 22], fill=(40, 24, 10, 255))
+    im.save(p); return p
+def leaf_fan(t, n=11, lift=0.0, hi=None, dim=1.0, z0=-9.0, glow=1.0):
+    """palm leaves fanned top-to-bottom on a dark table under diya light; the top leaf lifts toward the camera by `lift`"""
+    quad(-60, -60, 60, 60, -40, '#120C07')
+    for i in range(n - 1, -1, -1):
+        v = .33 - i * .062; rz = (i % 3 - 1) * .035 + (.02 if i % 2 else -.015); x, y, z = scr(.02 * ((i * 7) % 3 - 1), v, z0 - i * .02)
+        sh = 1.0 - .045 * i
+        o = tex_plane(leaf_tex(i, hi if i == 0 else None), x, y + (lift * .9 if i == 0 else 0), z + (lift * 2.4 if i == 0 else 0), 6.3, 1.0)
+        o.rotation_euler = ((-.25 * lift) if i == 0 else 0, 0, rz)
+        b = o.data.materials[0].node_tree.nodes.get('Emission'); b.inputs[1].default_value = max(.15, sh * dim * glow)
+    x, y, z = scr(.30, -.12, z0 + .5)                       # the diya: clay cup + flame + warm glow
+    dy = tex_plane(f'{G}/diya_cut.png', x, y + .2, z + .03, 1.25, 1.25 * 518 / 450 * (1 + .012 * math.sin(t * 13)))   # clay diya: free Blendkit scan (royalty-free), flame added
+    dy.data.materials[0].node_tree.nodes.get('Emission').inputs[1].default_value = .85
+    gl = f'{CACHE}/glow.png'
+    if not os.path.exists(gl):
+        from PIL import ImageFilter; g = Image.new('RGBA', (256, 256), (0, 0, 0, 0)); from PIL import ImageDraw; ImageDraw.Draw(g).ellipse([64, 64, 192, 192], fill=(255, 170, 70, 120)); g.filter(ImageFilter.GaussianBlur(40)).save(gl)
+    tex_plane(gl, x - .5, y + .55, z + .02, 3.0 * (1 + .04 * math.sin(t * 7)))
 def ground_glow(): quad(-60, -60, 60, 60, -40, ASH); quad(-60, -60, 60, -1.6, -39.9, '#232A33')
 def stage(c='#B89A62'):
     quad(-60, 4, 60, 60, -45, ASH); quad(-60, -30, 60, 4.02, -44.9, '#5E4C33'); floor(0, c, z0=-60, z1=30)
@@ -159,23 +198,23 @@ def sc_hook(t, a, b):
     u = (t - a) / (b - a); k = ss(u); camera((lerp(0, .6, k), lerp(0, .25, k), lerp(0, -3.2, k)), (lerp(0, .35, k), lerp(-.4, -.25, k), -40))
     plate('plain_dawn', z=-22, depth_amt=6); ag('AI IMAGE · ILLUSTRATION', t, 0)
 def sc_adi(t, a, b):
-    k = ss((t - a) / (b - a)); camera((lerp(-.3, .2, k), lerp(.2, -.1, k), lerp(0, -3.4, k)), (lerp(-.1, .1, k), -.3, -40))
-    plate('manuscript', z=-20, depth_amt=7); ag('ADI PARVA · AI IMAGE', t, a + .2)
+    k = ss((t - a) / (b - a)); camera((lerp(-.15, .1, k), lerp(.25, 0, k), lerp(2.0, -.6, k)), (0, lerp(.1, -.05, k), -12))
+    leaf_fan(t, lift=back(pop(t, C('s2', 'अक्षौहिणी') - .3, .6)), hi=SAND); ag('ADI PARVA 2 · VERSES SHOWN · ILLUSTRATION', t, a + .2)
 def sc_patti(t, a, b):
-    k = ss((t - a) / (b - a)); camera((lerp(-.5, .5, k), 1.75, lerp(7.6, 7.0, k)), (lerp(-.1, .1, k), 1.25, -3), lens=30)
+    k = ss((t - a) / (b - a)); camera((lerp(-.4, .4, k), 3.4, lerp(8.4, 7.6, k)), (lerp(-.1, .1, k), .9, -2.2), lens=30)
     stage()
     cues = [C('s3', 'रथ'), C('s3', 'हाथी'), C('s3', 'घोड़े'), C('s3', 'पैदल')]
     def drop(at, i=0): return back(pop(t, at + i * .09, .4))
     e = drop(cues[1])
-    if e > .01: card(TOK['elephant'], -1.35, (1 - e) * 1.2, -4.2, 3.3, a=min(1, e * 2))
+    if e > .01: card(TOK['elephant'], -1.5, (1 - e) * 1.2, -4.4, 3.3, a=min(1, e * 2))
     e = drop(cues[0])
-    if e > .01: card(TOK['ratha'], 1.6, (1 - e) * 1.2, -4.0, 2.5, a=min(1, e * 2))
+    if e > .01: card(TOK['ratha'], 1.55, (1 - e) * 1.2, -4.2, 2.3, a=min(1, e * 2))
     for i in range(3):
         e = drop(cues[2], i)
-        if e > .01: card(TOK['horse'], -1.8 + i * 1.8, (1 - e) * 1.0, -1.6, 1.7, a=min(1, e * 2))
+        if e > .01: card(TOK['horse'], -1.6 + i * 1.6, (1 - e) * 1.0, -1.6, 1.7, a=min(1, e * 2))
     for i in range(5):
         e = drop(cues[3], i)
-        if e > .01: card(TOK['soldier'], -2.0 + i * 1.0, (1 - e) * .8, 1.3, 1.5, a=min(1, e * 2))
+        if e > .01: card(TOK['soldier'], -1.6 + i * .8, (1 - e) * .8, 1.3, 1.45, a=min(1, e * 2))
     ag('AI IMAGES · ONE PATTI · ADI PARVA 2', t, a + .2)
 def sc_ladder(t, a, b):
     """x3 seven times: the patti formation multiplies (1 -> 3 -> ... -> 2,187); then x10: ten such blocks = one akshauhini"""
@@ -193,17 +232,17 @@ def sc_ladder(t, a, b):
             if ki <= .01: continue
             cx, cy = (i % 5 - 2) * 1.12, (.6 if i < 5 else -.6)
             tex_plane(army_tex(2187), lerp(0, cx, ki), lerp(.15, cy + .15, ki), -10, lerp(4.8, 1.06, ki), a=1.0 if i == 0 else min(1, ki * 1.5))
-    ag('AI IMAGES · ADI PARVA 2 · x3 SEVEN TIMES, x10', t, a + .2, v=.40)
+    ag('AI IMAGES · ADI PARVA 2 · x3 SEVEN TIMES, x10', t, a + .2)
 def sc_totals(t, a, b):
     """four bars in the real 1 : 1 : 3 : 5 ratio (chariots, elephants, horses, foot) with the unit standing on top"""
-    k = ss((t - a) / (b - a)); camera((lerp(-.3, .3, k), 2.6, 9.5), (0, 2.2, -2), lens=32)
+    k = ss((t - a) / (b - a)); camera((lerp(-.15, .15, k), 3.0, 7.6), (0, 2.5, -1), lens=32)
     stage('#9C8253')
     R4 = [('ratha', 1, 'रथ', SAND), ('elephant', 1, 'हाथी', SAND), ('horse', 3, 'घोड़े', BRONZE), ('soldier', 5, 'पैदल', '#E8D4A6')]
     for i, (tok, m, cue, col) in enumerate(R4):
-        at = C('s5', cue); x = -2.4 + i * 1.6; g = ss((t - at) / .7)
+        at = C('s5', cue); x = -1.8 + i * 1.2; g = ss((t - at) / .7)
         if g <= .01: continue
-        h = .75 * m * back(min(1, g * 1.2)) if m else 0
-        quad(x - .55, 0, x + .55, h, -1, col); quad(x - .55, h - .05, x + .55, h, -.99, CONCH)
+        h = .95 * m * back(min(1, g * 1.2)) if m else 0
+        quad(x - .45, 0, x + .45, h, -1, col); quad(x - .45, h - .05, x + .45, h, -.99, CONCH)
         card(TOK[tok], x, h, -.95, .95 if tok != 'elephant' else 1.15, a=min(1, g * 2))
     ag('ADI PARVA 2 · PER AKSHAUHINI · RATIO TO SCALE', t, a + .2)
 def ak_block(): return army_tex(10, 0, None)       # stand-in texture for one akshauhini (ten blocks)
@@ -241,8 +280,7 @@ def neq(cu, cv, z, s, a):
     o.data.materials.append(emit_mat(color=CONCH, fade=a))
 def sc_clash(t, a, b):
     """one book, two numbers: the manuscript in the middle, the army block on one side, the red toll on the other, an unequal sign between"""
-    k = ss((t - a) / (b - a)); camera((0, 0, lerp(0, -.5, k)), (0, 0, -40))
-    plate('manuscript', z=-24, depth_amt=6, dim=.35)
+    k = ss((t - a) / (b - a)); camera((0, 0, lerp(0, -.5, k)), (0, 0, -40)); leaf_fan(t, dim=.32, z0=-11)
     e1 = back(pop(t, a + .4, .4)); e2 = back(pop(t, C('s11', 'दो') + .2, .45)); m = C('s11', 'मेल')
     if e1 > .01:
         x, y, z = scr(-.22, .12, -6); tex_plane(army_tex(2187), x, y - (1 - e1) * .3, z, 1.1 * e1, a=min(1, e1))
@@ -252,8 +290,8 @@ def sc_clash(t, a, b):
     if e3 > .01: neq(0, .12, -5.9, .035 * e3, min(1, e3))
     ag('ADI PARVA 2 · STRI PARVA 26 · AI IMAGE', t, a + .2)
 def sc_epic(t, a, b):
-    k = ss((t - a) / (b - a)); camera((lerp(.25, -.25, k), lerp(-.2, .1, k), lerp(-.5, -4.2, k)), (0, -.35, -40))
-    plate('manuscript', z=-20, depth_amt=7, dim=.95); ag('AI IMAGE · ILLUSTRATION', t, a + .2)
+    k = ss((t - a) / (b - a)); camera((lerp(.2, -.2, k), lerp(-.6, .4, k), lerp(-3.5, 3.0, k)), (0, lerp(-.2, .05, k), -12))
+    leaf_fan(t, glow=lerp(.7, 1.15, k)); ag('ADI PARVA 2 · ILLUSTRATION', t, a + .2)
 def sun_png():
     p = f'{CACHE}/sun.png'
     if not os.path.exists(p):
@@ -262,7 +300,7 @@ def sun_png():
 def leaf_png():
     p = f'{CACHE}/leaf.png'
     if not os.path.exists(p):
-        t = Image.open(f'{G}/manuscript.png').convert('RGBA'); w, h = t.size; c = t.crop((int(w * .2), int(h * .42), int(w * .8), int(h * .58))).resize((512, 140)); c.save(p)
+        Image.open(leaf_tex(3)).resize((512, 81)).save(p)
     return p
 def sc_eighteen(t, a, b):
     """18 days (suns), 18 armies (blocks), 18 parvas (manuscript bundles): three rows of eighteen"""
