@@ -1,0 +1,40 @@
+[
+ {
+  "id": "plain_dawn",
+  "seed": 12,
+  "prompt": "epic aerial view of an ancient Indian army massed on a vast dusty plain at dawn, thousands of foot soldiers in tight ranks, war elephants with howdahs and wooden chariots, many saffron and red banners on tall poles, golden dust haze, low sun, mythological epic battle preparation, seen from behind and above"
+ },
+ {
+  "id": "tok_chariot",
+  "seed": 22,
+  "w": 1024,
+  "h": 1024,
+  "prompt": "a single ancient Indian two-wheeled wooden war chariot with carved bronze ornaments and a small saffron triangular pennant, no horses, side view, standing alone on flat pale sand, plain light grey studio backdrop, museum replica, centered, full object visible"
+ },
+ {
+  "id": "tok_elephant",
+  "seed": 31,
+  "w": 1024,
+  "h": 1024,
+  "prompt": "a single Indian war elephant with ornate bronze armour and a cloth saddle, side view, standing on flat pale sand, plain light grey studio backdrop, centered, full body visible"
+ },
+ {
+  "id": "tok_horse",
+  "seed": 41,
+  "w": 1024,
+  "h": 1024,
+  "prompt": "a single brown war horse with ancient Indian saddle cloth, side view, standing on flat pale sand, plain light grey studio backdrop, centered, full body visible"
+ },
+ {
+  "id": "tok_soldier",
+  "seed": 51,
+  "w": 1024,
+  "h": 1024,
+  "prompt": "a single ancient Indian foot soldier seen from behind, holding a spear and a round shield, simple dhoti and leather armour, standing on flat pale sand, plain light grey studio backdrop, centered, full body visible, face not visible"
+ },
+ {
+  "id": "dusk_after",
+  "seed": 61,
+  "prompt": "empty ancient battlefield at dusk after battle, a broken wooden chariot wheel and fallen banners on the sand, smoke and drifting dust, red sun low on the horizon, quiet and somber, no people"
+ }
+]
