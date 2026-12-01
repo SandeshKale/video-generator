@@ -1,0 +1,9 @@
+audio/takes/
+audio/voice.wav
+audio/master_pre.wav
+audio/takes_raw/
+__pycache__/
+voice/pid
+voice/*.log
+audio/voice.mp3
+audio/timeline.json
