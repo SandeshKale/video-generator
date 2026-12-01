@@ -7,6 +7,9 @@ function T(sh, html, top, size, css) { return mk(sh, 't', html, 'top:' + top + '
 function NUM(sh, digits, cls, top, size, unit) { var e = mk(sh, 'num t ' + cls, '<b>' + '₹' + digits + '</b>', 'top:' + top + 'px;font-size:' + size + 'px;'); e.style.textShadow = '2px 0 var(--ink),-2px 0 var(--ink),0 2px var(--ink),0 -2px var(--ink),0 6px 22px rgba(0,0,0,.6)'; return e; }
 function fmt(v) { v = Math.round(v); return v >= 1000 ? Math.floor(v / 1000) + ',' + ('00' + (v % 1000)).slice(-3) : '' + v; }
 function BG(sh, src, bright, pos) { var d = mk(sh, 'bgimg', null, 'background-image:url(' + src + ');background-position:' + (pos || '50% 50%') + ';filter:brightness(' + bright + ') saturate(.92) blur(1.6px)'); mk(sh, 'abs', null, 'inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(13,11,15,0) 20%,rgba(13,11,15,.78) 100%)'); return d; }
+var VID = {};                                                           // Grok Imagine clips, bottom 70 px (Grok mark) cropped, audio dropped, frames pre-extracted at the clip's 24 fps
+function BGV(sh, bright) { var c = document.createElement('canvas'); c.width = 704; c.height = 1210; c.className = 'bgimg'; c.style.cssText = 'filter:brightness(' + bright + ') saturate(.92) blur(1.6px)'; sh.appendChild(c); mk(sh, 'abs', null, 'inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(13,11,15,0) 20%,rgba(13,11,15,.78) 100%)'); return c; }
+function VF(c, key, lt) { var a = VID[key], im = a[Math.min(a.length - 1, Math.max(0, Math.floor(lt * 24 + 1e-6)))]; c.getContext('2d').drawImage(im, 0, 0); }
 function KB(el, u, z0, z1, x0, y0, x1, y1) { var k = ss(u); el.style.transform = 'translate(' + (x0 + (x1 - x0) * k).toFixed(2) + 'px,' + (y0 + (y1 - y0) * k).toFixed(2) + 'px) scale(' + (z0 + (z1 - z0) * k).toFixed(4) + ')'; }
 function star(cx, cy, r, rot) { var p = []; for (var k = 0; k < 5; k++) { var a = rot + k * 4 * Math.PI / 5; p.push((cx + r * Math.cos(a)).toFixed(2) + ',' + (cy + r * Math.sin(a)).toFixed(2)); } return '<polygon fill="#FFDE00" points="' + p.join(' ') + '"/>'; }
 function flagSVG(w) { var h = w * 2 / 3, s = '<svg width="' + w + '" height="' + h + '" viewBox="0 0 30 20"><rect width="30" height="20" fill="#DE2910"/>' + star(5, 5, 3, -Math.PI / 2);
@@ -32,24 +35,24 @@ shot(1, function (sh, tl, s, o) {
 });
 // ---------------- 2 Ramayana number card (line 1; line 2 "second biggest" rides on it)
 shot(2, function (sh, tl, s, o) {
-  var bg = BG(sh, 'img/ramayana-backdrop.jpg', .42, '68% 50%'); var n = NUM(sh, '1,855', 'ram', 560, 190); var u = T(sh, 'करोड़', 800, 84, 'color:#FF9A2E');
+  var bg = BGV(sh, .42); var n = NUM(sh, '1,855', 'ram', 560, 190); var u = T(sh, 'करोड़', 800, 84, 'color:#FF9A2E');
   var rule = mk(sh, 'abs', null, 'left:300px;top:935px;width:480px;height:3px;background:#FF9A2E;transform-origin:0 50%');
   var a = T(sh, 'रामायण', 975, 78, 'color:#FF9A2E'); var b = T(sh, '26 दिन', 1090, 62);
   var badge = mk(sh, 'abs', '<div style="font:800 64px InterL;color:#0A0709;line-height:112px;text-align:center">#2</div>', 'left:468px;top:1210px;width:144px;height:144px;border-radius:50%;background:#FF9A2E;padding-top:16px;box-shadow:0 10px 34px rgba(0,0,0,.6)');
   tl.fromTo(n, { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: .32, ease: 'power3.out' }, 0).fromTo(u, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .3, ease: 'power3.out' }, .08);
   tl.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: .45, ease: 'power3.out' }, .15); pop(tl, a, .2); pop(tl, b, .32);
   var cb = L(s, C.l2) - .1; tl.fromTo(badge, { opacity: 0, scale: .2, rotation: -25 }, { opacity: 1, scale: 1, rotation: 0, duration: .45, ease: 'back.out(2)' }, cb);
-  o.upd = function (lt) { KB(bg, lt / s.dur, 1.06, 1.20, 0, 0, -40, -20); };
+  o.upd = function (lt) { VF(bg, 's2', lt); };
 });
 // ---------------- 3 Dangal number card (line 3): the figure rolls up and lands on the spoken number
 shot(3, function (sh, tl, s, o) {
-  var bg = BG(sh, 'img/dangal-backdrop.jpg', .40, '70% 50%'); var n = NUM(sh, '0', 'dan', 560, 190); var u = T(sh, 'करोड़', 800, 84, 'color:#34D1BF');
+  var bg = BGV(sh, .40); var n = NUM(sh, '0', 'dan', 560, 190); var u = T(sh, 'करोड़', 800, 84, 'color:#34D1BF');
   var rule = mk(sh, 'abs', null, 'left:300px;top:935px;width:480px;height:3px;background:#34D1BF;transform-origin:0 50%');
   var a = T(sh, 'दंगल', 975, 78, 'color:#34D1BF'); var b = T(sh, 'अब तक का रिकॉर्ड', 1090, 60);
   var c0 = L(s, C.n2070[0]) - .55, c1 = L(s, C.n2070[1]) - .05;
   tl.fromTo(a, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .38, ease: 'power3.out' }, .05); pop(tl, b, .17); tl.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: .45, ease: 'power3.out' }, .1);
   tl.fromTo([n, u], { opacity: 0 }, { opacity: 1, duration: .2 }, c0); slam(tl, u, c1 - .02, 1.4); shake(tl, sh, c1 - .02);
-  o.upd = function (lt) { KB(bg, lt / s.dur, 1.06, 1.20, 0, 0, 40, -10); var v = 2070 * eo((lt - c0) / (c1 - c0)); n.firstChild.textContent = '₹' + fmt(v); };
+  o.upd = function (lt) { VF(bg, 's3', lt); var v = 2070 * eo((lt - c0) / (c1 - c0)); n.firstChild.textContent = '₹' + fmt(v); };
 });
 // ---------------- 4 gap bars (line 4)
 function barRow(sh, y, col, label, w, val, lblCss) { var lab = T(sh, label, y - 78, 46, 'text-align:left;left:150px;width:420px;color:' + col); var bar = mk(sh, 'bar', null, 'left:150px;top:' + y + 'px;width:' + w + 'px;background:' + col + ';transform-origin:0 50%;border-radius:3px'); var v = mk(sh, 'num t', '<b>₹' + val + '</b>', 'left:150px;width:200px;text-align:left;top:' + (y + 14) + 'px;font-size:50px;color:#0A0709;padding-left:20px;text-shadow:none;'); return { lab: lab, bar: bar, v: v }; }
@@ -186,5 +189,5 @@ window.__seek = function (t) {
   var o = SHOTS[i], lt = t - o.s.start; o.tl.time(lt, false); if (o.upd) o.upd(lt, t);
 };
 window.__ready = false;
-Promise.all([document.fonts.load('700 40px NotoDev', 'रामायण दंगल करोड़ ₹'), document.fonts.load('700 40px InterL', 'Aa 0123 ₹ vs'), document.fonts.load('800 40px InterL', 'Aa 0123456789 #1 ₹ FOLLOW')]).then(function () { return Promise.all(Array.from(document.images || [])); }).then(function () { var imgs = ['ramayana-poster', 'dangal-poster', 'ramayana-backdrop', 'dangal-backdrop', 'asia-map', 'profile']; return Promise.all(imgs.map(function (n) { return new Promise(function (r) { var im = new Image(); im.onload = im.onerror = r; im.src = 'img/' + n + '.jpg'; }); })); }).then(function () { window.__seek(0); window.__ready = true; });
+Promise.all([document.fonts.load('700 40px NotoDev', 'रामायण दंगल करोड़ ₹'), document.fonts.load('700 40px InterL', 'Aa 0123 ₹ vs'), document.fonts.load('800 40px InterL', 'Aa 0123456789 #1 ₹ FOLLOW')]).then(function () { return Promise.all(Array.from(document.images || [])); }).then(function () { var imgs = ['ramayana-poster', 'dangal-poster', 'ramayana-backdrop', 'dangal-backdrop', 'asia-map', 'profile']; return Promise.all(imgs.map(function (n) { return new Promise(function (r) { var im = new Image(); im.onload = im.onerror = r; im.src = 'img/' + n + '.jpg'; }); })); }).then(function () { return Promise.all([['s2', 145], ['s3', 145]].map(function (k) { VID[k[0]] = []; var ps = []; for (var i = 1; i <= k[1]; i++) (function (i) { var im = new Image(); im.src = 'vid/' + k[0] + '_' + ('00' + i).slice(-3) + '.jpg'; VID[k[0]].push(im); ps.push(im.decode().catch(function () { })); })(i); return Promise.all(ps); })); }).then(function () { window.__seek(0); window.__ready = true; });
 })();

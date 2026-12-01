@@ -49,8 +49,10 @@
     "1": -0.04
    },
    "audio": false,
-   "bytes": 1267834,
-   "sha256": "89ece2a0b54d8108"
+   "bytes": 2497454,
+   "sha256": "3b7de29fa26c8f5a",
+   "background": "Grok Imagine clip (user-supplied, grok/grok-shot2-*.mp4): bottom 70 px cropped, audio dropped, frames at 24 fps from clip start; number overlay, dimming (brightness .42/.40 + 1.6 px blur) and timing unchanged from the still version",
+   "still_version": "previous still/Ken Burns version of this segment is in git history (commit 934763cc)"
   },
   {
    "index": 3,
@@ -67,8 +69,10 @@
     "3": 8.12
    },
    "audio": false,
-   "bytes": 1368501,
-   "sha256": "3c399d52598f6343"
+   "bytes": 1699314,
+   "sha256": "630265e37443606a",
+   "background": "Grok Imagine clip (user-supplied, grok/grok-shot3-*.mp4): bottom 70 px cropped, audio dropped, frames at 24 fps from clip start; number overlay, dimming (brightness .42/.40 + 1.6 px blur) and timing unchanged from the still version",
+   "still_version": "previous still/Ken Burns version of this segment is in git history (commit 934763cc)"
   },
   {
    "index": 4,

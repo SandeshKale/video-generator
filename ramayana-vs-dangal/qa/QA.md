@@ -6,3 +6,7 @@
 - **Contact sheet:** `contact_sheet.jpg` (12 shots × 3 times, taken from the encoded MP4s).
 - **Stage-5 physics/contact gate: N/A** — there are no AI-generated video clips, only TMDB stills, a NASA still, and code-drawn graphics. No gate was run and none is claimed.
 - **Not verified:** the box-office figures (₹1,855 / ₹2,070 / ₹1,305 crore, 26 days, Q1 2027) are as supplied in the brief; they were not independently sourced here. Posters/backdrops show real people (Dangal cast); used as commentary with TMDB credit — confirm licensing before posting.
+
+## Update — shots 2 and 3 re-rendered on the Grok Imagine clips (user-supplied)
+- Background = the moving clip (704×1280, 24 fps): bottom 70 px (Grok mark) cropped first, audio dropped, frames pre-extracted (`site/vid/`) and drawn per frame by `__seek` (a pure function of t, clip time = shot time from the clip start). Number overlays, dimming (brightness .42 / .40, 1.6 px blur, vignette), timing and durations are unchanged; the Ken Burns zoom was not applied to the clips (they carry their own motion).
+- Verified: 148 and 123 frames (4.9333 s / 4.1 s) as before, no audio stream, total 1800 frames = 60.0000 s, the other 10 segments are byte-identical (same sha256 as before). Background motion measured on the encoded MP4s.
