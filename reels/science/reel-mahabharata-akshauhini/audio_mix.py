@@ -58,7 +58,7 @@ SEN = {s['id']: s for s in TMJ['sentences']}
 def C(sid, sub, nth=0):
     s = SEN[sid]; n = 0
     for w in WD[s['k0']:s['k1'] + 1]:
-        if sk(sub) in sk(w[0]):
+        if any(sk(x) in sk(w[0]) or x == w[0].strip() for x in sub.split('|')):
             if n == nth: return w[1]
             n += 1
     return s['t0'] + (s['t1'] - s['t0']) * .5
@@ -68,13 +68,13 @@ def drum(g=.6, f=62): return sm(tone(f, .7, f1=f * .7, dec=.22) * g, noise(.08, 
 def gong(f=98, d=4.0, g=.5): return sm(*[tone(f * m, d, dec=d / (1.5 + i)) * g / (1 + i) for i, m in enumerate((1, 2.41, 3.77, 5.2))])
 def stamp(g=.7): return sm(thump(g), noise(.1, 400, 5000) * dec_n(.1, .025) * g * .5)
 starts = [SEN[s]['t0'] - .25 for s in ('s2', 's3', 's4', 's5', 's6', 's8', 's9', 's11', 's12', 's14', 's15')]
-for t0 in starts: put(sfx, whoosh(.45) * .35, t0 - .25)
-for cue in ('रथ', 'हाथी', 'घोड़े', 'पैदल'): putw(sfx, drum(.55, 70), C('s3', cue) + .05)                # tokens drop in
+for t0 in starts: put(sfx, whoosh(.45) * .3, t0 - .75)
+for cue in ('रथ|रत', 'हाथी|हाती', 'घोड़े|गोड़े', 'पैदल'): putw(sfx, drum(.55, 70), C('s3', cue) + .05)                # tokens drop in
 t3a, t3b = C('s4', 'तीन'), C('s4', 'और') - .1
 for k in range(7): put(sfx, tick(.35 + .05 * k), t3a + k * (t3b - t3a) / 7)                         # x3 ladder steps
 putw(sfx, stamp(.7), C('s4', 'दस'))
-for cue in ('रथ', 'हाथी', 'घोड़े', 'पैदल'): putw(sfx, tick(.4), C('s5', cue))
-a18 = C('s6', 'अठारह')
+for cue in ('रथ|रत', 'हाथी|हाती', 'घोड़े|गोड़े', 'पैदल'): putw(sfx, tick(.4), C('s5', cue))
+a18 = C('s6', 'अठारह|18')
 for i in range(18): put(sfx, tick(.18), a18 + i * .045)
 ts, tl = SEN['s7']['t0'], C('s7', 'लाख')
 for x in np.arange(ts, tl, .07): put(sfx, tick(.12), x)
@@ -83,7 +83,7 @@ put(sfx, gong(73, 5.0, .55), C('s9', 'करोड़') - .05)
 putw(sfx, stamp(.6), C('s10', 'चार'))
 putw(sfx, stamp(.6), C('s11', 'मेल'))
 for cue in ('दिन', 'अक्षौहिणी', 'पर्व'): putw(sfx, drum(.5, 80), C('s14', cue))
-put(sfx, chime(880, 1.4, .2), SEN['s15']['t0'])
+put(sfx, chime(880, 1.4, .2), SEN['s15']['t0'] - 1.0)
 amb = np.zeros(N, 'float32')
 # ---------------- score: tanpura-like drone in D all through; a war-drum pulse that builds through the count (s3-s7), a hole before the toll, then a low reflective drone + bells
 music = np.zeros(N, 'float32'); D = 73.42; BPM = 92; beat = 60 / BPM
@@ -92,7 +92,9 @@ lp = butter(2, 1400 / (SR / 2), output='sos')
 tb = C('s9', 'करोड़'); put(music, sosfilt(lp, drone(D, tb - .5, .05)).astype('float32'), 0)
 t = SEN['s3']['t0']; n = 0; tend = SEN['s8']['t0'] - .2
 while t < tend:
-    k = min(1, (t - SEN['s3']['t0']) / max(1, tend - SEN['s3']['t0'])); put(music, drum(.22 + .3 * k, 58), t)
+    k = min(1, (t - SEN['s3']['t0']) / max(1, tend - SEN['s3']['t0']))
+    if any(abs(t - w[1]) < .14 for w in WD): n += 1; t += beat; continue      # no drum hit on a word onset
+    put(music, drum(.22 + .3 * k, 58), t)
     if n % 2 == 1: put(music, drum(.10 + .15 * k, 110), t)
     if n % 4 == 3 and k > .4: put(music, drum(.12 * k, 160), t + beat / 2)
     n += 1; t += beat
@@ -122,3 +124,7 @@ r = dict(median_db=round(float(np.median(ratios)), 1), min_db=round(float(np.min
 out = subprocess.run(['ffmpeg', '-v', 'info', '-i', A + '/final.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 m = re.findall(r'I:\s+(-?[\d.]+) LUFS', out); tp = re.findall(r'Peak:\s+(-?[\d.]+) dBFS', out); r['lufs'] = float(m[-1]) if m else None; r['true_peak_dbfs'] = float(tp[-1]) if tp else None
 json.dump(r, open(A + '/mix-report.json', 'w'), indent=1); print(r); print(sorted(worst)[:6])
+if os.environ.get('DBG'):
+    for tq in [float(x) for x in os.environ['DBG'].split(',')]:
+        a, b = sec(tq), sec(tq + .25); f = lambda x: 20 * np.log10(np.sqrt(np.mean(x[a:b] ** 2)) + 1e-9)
+        print('dbg', tq, 'voice', round(f(voice), 1), 'music', round(f(music_d), 1), 'sfx', round(f(sfx_d), 1))

@@ -30,6 +30,19 @@ for gid, ids in GROUPS:
     for i, ln in zip(ids, sk):
         k0 = 0 if a == 0 else bisect.bisect_left(wk, a / sum(sk) * tot) + 1; a += ln; k1 = min(len(W) - 1, bisect.bisect_left(wk, a / sum(sk) * tot)); k0 = min(k0, k1)
         sents.append(dict(id=i, t0=W[k0][1][1], t1=W[k1][1][2], k0=W[k0][0], k1=W[k1][0]))
+for j in range(1, len(sents)):                     # snap each boundary to a nearby word that ends a sentence in the heard text (?, ।)
+    p_, n_ = sents[j - 1], sents[j]
+    for d in (0, -1, 1, -2, 2):
+        k = p_['k1'] + d
+        if p_['k0'] <= k < n_['k1'] and words[k][3] == words[n_['k0']][3] and re.search(r'[?।]$', words[k][0].strip()):
+            p_['k1'] = k; n_['k0'] = k + 1; p_['t1'] = words[k][2]; n_['t0'] = words[k + 1][1]; break
+for j in range(1, len(sents)):                     # then: the next sentence should start on its own first word (skeleton prefix match)
+    p_, n_ = sents[j - 1], sents[j]; f0 = skel(S[n_['id']]['B'].split()[0])[:2]
+    if skel(words[n_['k0']][0])[:2] == f0: continue
+    for d in (-1, 1, -2, 2):
+        k = n_['k0'] + d
+        if p_['k0'] < k <= n_['k1'] and words[k][3] == words[p_['k1']][3] and skel(words[k][0])[:2] == f0:
+            p_['k1'] = k - 1; n_['k0'] = k; p_['t1'] = words[k - 1][2]; n_['t0'] = words[k][1]; break
 cap = []
 for s in sents:
     toks = S[s['id']]['cap'].split(); w = [max(2, len(re.sub(r'[^A-Za-z0-9]', '', t))) + 1 for t in toks]; tot = sum(w); t0, t1 = s['t0'], s['t1'] + .05; a = 0

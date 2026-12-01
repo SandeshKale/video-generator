@@ -80,9 +80,9 @@ def sk(t):
     import re; t = re.sub(r'[़्ँंःा-ौ।,.?!:;—\'" \-]', '', t); return ''.join(SKM.get(c, c) for c in t)
 def C(sid, sub, nth=0, frac=.5):
     """time of the nth word in sentence sid whose skeleton contains sub's skeleton (falls back to a fraction of the sentence)"""
-    s = SEN[sid]; k = sk(sub); n = 0
+    s = SEN[sid]; ks = [sk(x) for x in sub.split('|')]; n = 0
     for w in WD[s['k0']:s['k1'] + 1]:
-        if k and k in sk(w[0]):
+        if any(k and (k in sk(w[0]) or k == w[0].strip()) for k in ks):
             if n == nth: return w[1]
             n += 1
     for w in WD[s['k0']:s['k1'] + 1]:          # Whisper may have heard a number as digits
@@ -199,11 +199,11 @@ def sc_hook(t, a, b):
     plate('plain_dawn', z=-22, depth_amt=6); ag('AI IMAGE · ILLUSTRATION', t, 0)
 def sc_adi(t, a, b):
     k = ss((t - a) / (b - a)); camera((lerp(-.15, .1, k), lerp(.25, 0, k), lerp(2.0, -.6, k)), (0, lerp(.1, -.05, k), -12))
-    leaf_fan(t, lift=back(pop(t, C('s2', 'अक्षौहिणी') - .3, .6)), hi=SAND); ag('ADI PARVA 2 · VERSES SHOWN · ILLUSTRATION', t, a + .2)
+    leaf_fan(t, lift=back(pop(t, C('s2', 'अक्षौहिणी|अक्षा') - .3, .6)), hi=SAND); ag('ADI PARVA 2 · VERSES SHOWN · ILLUSTRATION', t, a + .2)
 def sc_patti(t, a, b):
     k = ss((t - a) / (b - a)); camera((lerp(-.4, .4, k), 3.4, lerp(8.4, 7.6, k)), (lerp(-.1, .1, k), .9, -2.2), lens=30)
     stage()
-    cues = [C('s3', 'रथ'), C('s3', 'हाथी'), C('s3', 'घोड़े'), C('s3', 'पैदल')]
+    cues = [C('s3', 'रथ|रत'), C('s3', 'हाथी|हाती'), C('s3', 'घोड़े|गोड़े'), C('s3', 'पैदल')]
     def drop(at, i=0): return back(pop(t, at + i * .09, .4))
     e = drop(cues[1])
     if e > .01: card(TOK['elephant'], -1.5, (1 - e) * 1.2, -4.4, 3.3, a=min(1, e * 2))
@@ -237,7 +237,7 @@ def sc_totals(t, a, b):
     """four bars in the real 1 : 1 : 3 : 5 ratio (chariots, elephants, horses, foot) with the unit standing on top"""
     k = ss((t - a) / (b - a)); camera((lerp(-.15, .15, k), 3.0, 7.6), (0, 2.5, -1), lens=32)
     stage('#9C8253')
-    R4 = [('ratha', 1, 'रथ', SAND), ('elephant', 1, 'हाथी', SAND), ('horse', 3, 'घोड़े', BRONZE), ('soldier', 5, 'पैदल', '#E8D4A6')]
+    R4 = [('ratha', 1, 'रथ|रत', SAND), ('elephant', 1, 'हाथी|हाती', SAND), ('horse', 3, 'घोड़े|गोड़े', BRONZE), ('soldier', 5, 'पैदल', '#E8D4A6')]
     for i, (tok, m, cue, col) in enumerate(R4):
         at = C('s5', cue); x = -1.8 + i * 1.2; g = ss((t - at) / .7)
         if g <= .01: continue
@@ -249,7 +249,7 @@ def ak_block(): return army_tex(10, 0, None)       # stand-in texture for one ak
 def sc_army(t, a, b):
     k = ss((t - a) / (b - a)); camera((lerp(0, -.3, k), lerp(0, .5, k), lerp(-1.5, 1.0, k)), (0, lerp(-.5, -.3, k), -40))
     plate('plain_two', z=-22, depth_amt=7, dim=.62)
-    a18 = C('s6', 'अठारह'); tsum = T0('s7'); m = ss((t - tsum) / .9)
+    a18 = C('s6', 'अठारह|18'); tsum = T0('s7'); m = ss((t - tsum) / .9)
     for i in range(18):
         e = back(pop(t, a18 + i * .06, .35))
         if e <= .01: continue
@@ -304,7 +304,7 @@ def leaf_png():
     return p
 def sc_eighteen(t, a, b):
     """18 days (suns), 18 armies (blocks), 18 parvas (manuscript bundles): three rows of eighteen"""
-    k = ss((t - a) / (b - a)); camera((lerp(-.4, .4, k), lerp(.3, 0, k), lerp(1, -1.5, k)), (0, -.3, -40))
+    k = ss((t - a) / (b - a)); camera((lerp(-.12, .12, k), 0, lerp(0, -.5, k)), (0, 0, -40))
     plate('plain_dawn', z=-22, depth_amt=6, dim=.32)
     rows = [('दिन', sun_png(), 1.0), ('अक्षौहिणी', army_tex(2187), 1.0), ('पर्व', leaf_png(), .3)]
     for r, (cue, img_p, asp) in enumerate(rows):
@@ -312,7 +312,7 @@ def sc_eighteen(t, a, b):
         for i in range(18):
             e = back(pop(t, at - .1 + i * .035, .3))
             if e <= .01: continue
-            cu, cv = -.36 + (i % 9) * .09, .32 - r * .17 - (i // 9) * .065
+            cu, cv = -.36 + (i % 9) * .09, .30 - r * .165 - (i // 9) * .065
             x, y, z = scr(cu, cv, -6); w = .26 * e
             tex_plane(img_p, x, y, z, w, w * (asp if asp < 1 else 1), a=min(1, e))
     ag('18 DAYS · 18 ARMIES · 18 PARVAS', t, a + .2)
