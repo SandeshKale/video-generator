@@ -1,0 +1,127 @@
+{
+ "sentences": [
+  {
+   "id": "s1",
+   "g": "g1",
+   "B": "महाभारत के युद्ध में कितने योद्धा लड़े थे? महाभारत ख़ुद इसका हिसाब देता है।",
+   "A": "Mahabharat ke yuddh mein kitne yoddha lade the? Mahabharat khud iska hisaab deta hai.",
+   "cap": "Mahabharat ke yuddh mein kitne yoddha lade the? Mahabharat khud iska hisaab deta hai."
+  },
+  {
+   "id": "s2",
+   "g": "g1",
+   "B": "आदि पर्व में सेना की एक इकाई है — अक्षौहिणी।",
+   "A": "Adi Parva mein sena ki ek ikai hai: akshauhini.",
+   "cap": "Adi Parva mein sena ki ek ikai hai: akshauhini."
+  },
+  {
+   "id": "s3",
+   "g": "g2",
+   "B": "एक रथ, एक हाथी, तीन घोड़े और पाँच पैदल सैनिक — इसे पत्ति कहते हैं।",
+   "A": "Ek rath, ek haathi, teen ghode aur paanch paidal sainik: ise patti kehte hain.",
+   "cap": "Ek rath, ek haathi, teen ghode aur paanch paidal sainik: ise patti kehte hain."
+  },
+  {
+   "id": "s4",
+   "g": "g2",
+   "B": "फिर हर बार तीन गुना, सात बार। और आख़िर में दस गुना।",
+   "A": "Phir har baar teen guna, saat baar. Aur aakhir mein das guna.",
+   "cap": "Phir har baar teen guna, saat baar. Aur aakhir mein das guna."
+  },
+  {
+   "id": "s5",
+   "g": "g3",
+   "B": "यानी एक अक्षौहिणी में इक्कीस हज़ार आठ सौ सत्तर रथ, उतने ही हाथी, पैंसठ हज़ार से ज़्यादा घोड़े, और एक लाख से ज़्यादा पैदल सैनिक।",
+   "A": "Yaani ek akshauhini mein 21,870 rath, utne hi haathi, 65,000 se zyada ghode, aur ek lakh se zyada paidal sainik.",
+   "cap": "Yaani ek akshauhini mein 21,870 rath, utne hi haathi, 65,000 se zyada ghode, aur ek lakh se zyada paidal sainik."
+  },
+  {
+   "id": "s6",
+   "g": "g4",
+   "B": "कुरुक्षेत्र में ऐसी अठारह अक्षौहिणी सेना जमा हुई थी।",
+   "A": "Kurukshetra mein aisi 18 akshauhini sena jama hui thi.",
+   "cap": "Kurukshetra mein aisi 18 akshauhini sena jama hui thi."
+  },
+  {
+   "id": "s7",
+   "g": "g4",
+   "B": "जोड़िए, तो क़रीब उनतालीस लाख योद्धा।",
+   "A": "Jodiye, to qareeb 39 lakh yoddha.",
+   "cap": "Jodiye, to qareeb 39 lakh yoddha."
+  },
+  {
+   "id": "s8",
+   "g": "g5",
+   "B": "लेकिन युद्ध के बाद, स्त्री पर्व में, युधिष्ठिर एक और संख्या बताते हैं।",
+   "A": "Lekin yuddh ke baad, Stri Parva mein, Yudhishthir ek aur sankhya batate hain.",
+   "cap": "Lekin yuddh ke baad, Stri Parva mein, Yudhishthir ek aur sankhya batate hain."
+  },
+  {
+   "id": "s9",
+   "g": "g5",
+   "B": "एक अरब, छियासठ करोड़ लोग मारे गए।",
+   "A": "Ek arab, 66 crore log maare gaye.",
+   "cap": "Ek arab, 66 crore log maare gaye."
+  },
+  {
+   "id": "s10",
+   "g": "g6",
+   "B": "ये पूरी सेना से चार सौ गुना से भी ज़्यादा है।",
+   "A": "Ye poori sena se 400 guna se bhi zyada hai.",
+   "cap": "Ye poori sena se 400 guna se bhi zyada hai."
+  },
+  {
+   "id": "s11",
+   "g": "g6",
+   "B": "यानी एक ही ग्रंथ में, दो संख्याएँ, जो आपस में मेल नहीं खातीं।",
+   "A": "Yaani ek hi granth mein, do sankhyaayein, jo aapas mein mel nahin khaatin.",
+   "cap": "Yaani ek hi granth mein, do sankhyaayein, jo aapas mein mel nahin khaatin."
+  },
+  {
+   "id": "s12",
+   "g": "g7",
+   "B": "इसका मतलब ये नहीं कि कहानी झूठी है।",
+   "A": "Iska matlab ye nahin ki kahaani jhoothi hai.",
+   "cap": "Iska matlab ye nahin ki kahaani jhoothi hai."
+  },
+  {
+   "id": "s13",
+   "g": "g7",
+   "B": "महाभारत गिनती की किताब नहीं, महाकाव्य है। यहाँ संख्याएँ युद्ध का पैमाना दिखाती हैं।",
+   "A": "Mahabharat ginti ki kitaab nahin, mahakavya hai. Yahaan sankhyaayein yuddh ka paimana dikhaati hain.",
+   "cap": "Mahabharat ginti ki kitaab nahin, mahakavya hai. Yahaan sankhyaayein yuddh ka paimana dikhaati hain."
+  },
+  {
+   "id": "s14",
+   "g": "g8",
+   "B": "और अठारह का खेल देखिए — अठारह दिन, अठारह अक्षौहिणी, अठारह पर्व।",
+   "A": "Aur 18 ka khel dekhiye: 18 din, 18 akshauhini, 18 parv.",
+   "cap": "Aur 18 ka khel dekhiye: 18 din, 18 akshauhini, 18 parv."
+  },
+  {
+   "id": "s15",
+   "g": "g9",
+   "B": "आपके हिसाब से, असली संख्या क्या रही होगी? कमेंट में लिखिए, और लाइक, शेयर, सब्सक्राइब करिए, नर्डलॉजिक डॉट सी ओ।",
+   "A": "Aapke hisaab se, asli sankhya kya rahi hogi? Comment mein likhiye, aur like, share, subscribe kariye, nerdlogic.co.",
+   "cap": "Aapke hisaab se, asli sankhya kya rahi hogi? Comment mein likhiye, aur like, share, subscribe kariye, nerdlogic.co."
+  }
+ ],
+ "pause_after": {},
+ "pause_weight": {
+  "s1": 1.0,
+  "s2": 1.1,
+  "s3": 0.9,
+  "s4": 1.1,
+  "s5": 1.2,
+  "s6": 0.8,
+  "s7": 1.4,
+  "s8": 0.9,
+  "s9": 1.2,
+  "s10": 1.0,
+  "s11": 1.3,
+  "s12": 0.9,
+  "s13": 1.2,
+  "s14": 1.2,
+  "s15": 1.0
+ }
+}

@@ -5,11 +5,11 @@
   "prompt": "epic aerial view of an ancient Indian army massed on a vast dusty plain at dawn, thousands of foot soldiers in tight ranks, war elephants with howdahs and wooden chariots, many saffron and red banners on tall poles, golden dust haze, low sun, mythological epic battle preparation, seen from behind and above"
  },
  {
-  "id": "tok_chariot",
-  "seed": 22,
+  "id": "tok_ratha",
+  "seed": 29,
   "w": 1024,
   "h": 1024,
-  "prompt": "a single ancient Indian two-wheeled wooden war chariot with carved bronze ornaments and a small saffron triangular pennant, no horses, side view, standing alone on flat pale sand, plain light grey studio backdrop, museum replica, centered, full object visible"
+  "prompt": "exact side profile of an ancient two-wheeled war chariot like a Roman racing chariot, a single large wooden spoked wheel visible under a small open standing platform with a carved bronze front guard, a long draught pole pointing forward, a small saffron pennant on a staff, no horses, no people, no roof, standing on flat pale sand, plain light grey studio backdrop, centered, full object visible"
  },
  {
   "id": "tok_elephant",
@@ -36,5 +36,20 @@
   "id": "dusk_after",
   "seed": 61,
   "prompt": "empty ancient battlefield at dusk after battle, a broken wooden chariot wheel and fallen banners on the sand, smoke and drifting dust, red sun low on the horizon, quiet and somber, no people"
+ },
+ {
+  "id": "manuscript",
+  "seed": 73,
+  "prompt": "close-up of an old untied bundle of long narrow palm-leaf manuscript pages with rows of hand-written ancient Indian script, spread on a dark wooden table, a small clay diya oil lamp glowing beside it, warm lamplight, dark background, shallow depth of field, no candle, no printed book"
+ },
+ {
+  "id": "plain_two",
+  "seed": 81,
+  "prompt": "vast aerial view of two ancient Indian armies facing each other across an empty dusty plain, long ranks of soldiers, elephants and chariots on both sides, banners, morning haze, golden light, mythological epic, seen from very high above"
+ },
+ {
+  "id": "lamp_night",
+  "seed": 93,
+  "prompt": "a small clay oil lamp (diya) with one flame on a stone floor at night, beside a closed bundle of long narrow palm-leaf manuscript tied with string, deep blue darkness, warm small flame, calm and reflective, no people, no lantern, no printed book"
  }
 ]
