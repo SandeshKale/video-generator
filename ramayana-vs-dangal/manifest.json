@@ -1,0 +1,261 @@
+{
+ "reel": "ramayana-vs-dangal",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "codec": "h264 yuv420p crf18 faststart",
+ "audio": "none (video-only segments)",
+ "total_frames": 1800,
+ "total_duration_s": 60.0,
+ "narration": {
+  "file": "voice/narration_master.wav",
+  "duration_s": 60.0,
+  "note": "mux locally; segment boundaries are on the 30 fps grid and start 0.20 s before each narration line (shots 1/2 split at 3.00 s inside line 1)"
+ },
+ "cover": "cover.jpg",
+ "segments": [
+  {
+   "index": 1,
+   "file": "segments/01-vs-card.mp4",
+   "name": "vs-card",
+   "start": 0.0,
+   "end": 3.0,
+   "frames": 90,
+   "duration": 3.0,
+   "narration_lines": [
+    1,
+    2
+   ],
+   "line_start_s": {
+    "1": -0.04,
+    "2": 4.93
+   },
+   "audio": false,
+   "bytes": 1022961,
+   "sha256": "08e9d4b38a2d65e4"
+  },
+  {
+   "index": 2,
+   "file": "segments/02-ramayana-number.mp4",
+   "name": "ramayana-number",
+   "start": 3.0,
+   "end": 7.933333333333334,
+   "frames": 148,
+   "duration": 4.9333,
+   "narration_lines": [
+    1
+   ],
+   "line_start_s": {
+    "1": -0.04
+   },
+   "audio": false,
+   "bytes": 1267834,
+   "sha256": "89ece2a0b54d8108"
+  },
+  {
+   "index": 3,
+   "file": "segments/03-dangal-number.mp4",
+   "name": "dangal-number",
+   "start": 7.933333333333334,
+   "end": 12.033333333333333,
+   "frames": 123,
+   "duration": 4.1,
+   "narration_lines": [
+    3
+   ],
+   "line_start_s": {
+    "3": 8.12
+   },
+   "audio": false,
+   "bytes": 1368501,
+   "sha256": "3c399d52598f6343"
+  },
+  {
+   "index": 4,
+   "file": "segments/04-gap-bars.mp4",
+   "name": "gap-bars",
+   "start": 12.033333333333333,
+   "end": 15.533333333333333,
+   "frames": 105,
+   "duration": 3.5,
+   "narration_lines": [
+    4
+   ],
+   "line_start_s": {
+    "4": 12.23
+   },
+   "audio": false,
+   "bytes": 231328,
+   "sha256": "2622100f064d5b77"
+  },
+  {
+   "index": 5,
+   "file": "segments/05-twist.mp4",
+   "name": "twist",
+   "start": 15.533333333333333,
+   "end": 18.833333333333332,
+   "frames": 99,
+   "duration": 3.3,
+   "narration_lines": [
+    5
+   ],
+   "line_start_s": {
+    "5": 15.72
+   },
+   "audio": false,
+   "bytes": 274938,
+   "sha256": "c83a23749d5ad838"
+  },
+  {
+   "index": 6,
+   "file": "segments/06-china-earnings.mp4",
+   "name": "china-earnings",
+   "start": 18.833333333333332,
+   "end": 23.1,
+   "frames": 128,
+   "duration": 4.2667,
+   "narration_lines": [
+    6
+   ],
+   "line_start_s": {
+    "6": 19.02
+   },
+   "audio": false,
+   "bytes": 350473,
+   "sha256": "f6523c4bd9f8b93b"
+  },
+  {
+   "index": 7,
+   "file": "segments/07-ex-china.mp4",
+   "name": "ex-china",
+   "start": 23.1,
+   "end": 28.366666666666667,
+   "frames": 158,
+   "duration": 5.2667,
+   "narration_lines": [
+    7
+   ],
+   "line_start_s": {
+    "7": 23.3
+   },
+   "audio": false,
+   "bytes": 429703,
+   "sha256": "cdee686fd91f7b7c"
+  },
+  {
+   "index": 8,
+   "file": "segments/08-ahead.mp4",
+   "name": "ahead",
+   "start": 28.366666666666667,
+   "end": 32.233333333333334,
+   "frames": 116,
+   "duration": 3.8667,
+   "narration_lines": [
+    8
+   ],
+   "line_start_s": {
+    "8": 28.58
+   },
+   "audio": false,
+   "bytes": 312898,
+   "sha256": "ed72de3de5f145f5"
+  },
+  {
+   "index": 9,
+   "file": "segments/09-verdict.mp4",
+   "name": "verdict",
+   "start": 32.233333333333334,
+   "end": 36.63333333333333,
+   "frames": 132,
+   "duration": 4.4,
+   "narration_lines": [
+    9
+   ],
+   "line_start_s": {
+    "9": 32.42
+   },
+   "audio": false,
+   "bytes": 1234501,
+   "sha256": "7610b72acf964603"
+  },
+  {
+   "index": 10,
+   "file": "segments/10-china-pending.mp4",
+   "name": "china-pending",
+   "start": 36.63333333333333,
+   "end": 48.266666666666666,
+   "frames": 349,
+   "duration": 11.6333,
+   "narration_lines": [
+    10,
+    11,
+    12
+   ],
+   "line_start_s": {
+    "10": 36.82,
+    "11": 41.26,
+    "12": 44.85
+   },
+   "audio": false,
+   "bytes": 2998698,
+   "sha256": "5fdca2c19add9624"
+  },
+  {
+   "index": 11,
+   "file": "segments/11-tiwari.mp4",
+   "name": "tiwari",
+   "start": 48.266666666666666,
+   "end": 56.766666666666666,
+   "frames": 255,
+   "duration": 8.5,
+   "narration_lines": [
+    13,
+    14
+   ],
+   "line_start_s": {
+    "13": 48.47,
+    "14": 53.15
+   },
+   "audio": false,
+   "bytes": 2629919,
+   "sha256": "64721e4009f38c49"
+  },
+  {
+   "index": 12,
+   "file": "segments/12-close.mp4",
+   "name": "close",
+   "start": 56.766666666666666,
+   "end": 60.0,
+   "frames": 97,
+   "duration": 3.2333,
+   "narration_lines": [
+    15
+   ],
+   "line_start_s": {
+    "15": 56.97
+   },
+   "audio": false,
+   "bytes": 257600,
+   "sha256": "6095c8bab75b1e8f"
+  }
+ ],
+ "concat_order": [
+  "segments/01-vs-card.mp4",
+  "segments/02-ramayana-number.mp4",
+  "segments/03-dangal-number.mp4",
+  "segments/04-gap-bars.mp4",
+  "segments/05-twist.mp4",
+  "segments/06-china-earnings.mp4",
+  "segments/07-ex-china.mp4",
+  "segments/08-ahead.mp4",
+  "segments/09-verdict.mp4",
+  "segments/10-china-pending.mp4",
+  "segments/11-tiwari.mp4",
+  "segments/12-close.mp4"
+ ],
+ "credits": [
+  "Posters/backdrops: TMDB (themoviedb.org) official key art of Ramayana (Part 1) and Dangal, used as commentary, credited in the caption",
+  "Map image: NASA Blue Marble (acknowledge NASA; no endorsement implied)",
+  "China flag and outline: drawn in code (schematic)"
+ ]
+}
