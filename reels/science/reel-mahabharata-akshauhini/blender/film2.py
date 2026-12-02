@@ -102,10 +102,22 @@ def ratha_collection(S):
 def grid_cells(n, cell):
     k = math.ceil(math.sqrt(n)); pts = sorted(((i - (k - 1) / 2) * cell, (j - (k - 1) / 2) * cell) for i in range(k) for j in range(k))
     pts.sort(key=lambda p: (round(math.hypot(*p), 3), math.atan2(p[1], p[0]))); return pts[:n]
-def block_collection(S, n, cell, name):
+def patti_proxy(S):
+    """same footprint and colours as one patti, as 10 boxes: used where a patti is a few pixels wide (keeps 21,870 pattis inside 15 GB)"""
+    col = bpy.data.collections.new('pattiLo'); bpy.context.scene.collection.children.link(col)
+    def box(x, y, sx, sy, sz, m):
+        bpy.ops.mesh.primitive_cube_add(size=1); o = bpy.context.object; o.scale = (sx, sy, sz); o.location = (x, y, sz / 2); o.data.materials.append(m)
+        for c in list(o.users_collection): c.objects.unlink(o)
+        col.objects.link(o)
+    grey, wood, brown, man = mat_pbr('lo_e', '#6E6A66', .8), mat_pbr('lo_r', '#7A4A26', .6), mat_pbr('lo_h', '#5A3A24', .7), mat_pbr('lo_w', '#3A2A22', .7)
+    box(-1.6, 1.6, 1.4, 3.4, 3.0, grey); box(1.2, 1.7, 1.6, 2.2, 1.6, wood)
+    for k in range(3): box(-1.8 + k * 1.8, 0, .5, 2.2, 1.6, brown)
+    for k in range(5): box(-2.0 + k * 1.0, -1.6, .45, .35, 1.8, man)
+    hide_master(col); return col
+def block_collection(S, n, cell, name, src=None):
     col = bpy.data.collections.new(name); bpy.context.scene.collection.children.link(col)
     for (x, y) in grid_cells(n, cell):
-        e = bpy.data.objects.new('b', None); e.instance_type = 'COLLECTION'; e.instance_collection = S['patti']; col.objects.link(e); e.location = (x, y, 0)
+        e = bpy.data.objects.new('b', None); e.instance_type = 'COLLECTION'; e.instance_collection = src or S['patti']; col.objects.link(e); e.location = (x, y, 0)
     hide_master(col); return col
 # ================================================================== adi: palm leaves by diya light
 def build_adi():
@@ -153,7 +165,7 @@ def build_ladder():
     S['cells'] = grid_cells(2187, 8.0); S['inst'] = []
     for (x, y) in S['cells']:
         e = bpy.data.objects.new('pi', None); e.instance_type = 'COLLECTION'; e.instance_collection = S['patti']; bpy.context.scene.collection.objects.link(e); e.location = (x, y, -50); S['inst'].append(e)
-    S['blk'] = block_collection(S, 2187, 8.0, 'blk2187'); S['blocks'] = [instance(S['blk'], (-1 if False else 0, 0, -400), name=f'B{k}') for k in range(10)]
+    S['blk'] = block_collection(S, 2187, 8.0, 'blk2187', src=patti_proxy(S)); S['blocks'] = [instance(S['blk'], (-1 if False else 0, 0, -400), name=f'B{k}') for k in range(10)]
     S['cam'] = camera(30); return S
 def upd_ladder(S, t):
     a, b = shot_range('ladder'); t3a = C('s4', 'तीन'); t3b = C('s4', 'और') - .15; t10 = C('s4', 'दस'); dt = (t3b - t3a) / 7
