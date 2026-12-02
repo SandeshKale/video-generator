@@ -43,7 +43,7 @@ mk = load(A + '/ov/monk-in-the-wind-drums-ethno-choir-monk-cf3eee.mp3'); dh = lo
 music = fit(mk, N) / (np.abs(mk).max() + 1e-9) * .5
 env = np.zeros(N, 'float32'); env[(t >= 27) & (t < 35)] = 1; env = uniform_filter1d(env, int(1.0 * SR)); music += fit(dh, N) / (np.abs(dh).max() + 1e-9) * .35 * env
 # the question hangs: the bed drops out after "...sir par rakha?" until "Vibhishana ke", which lands on a boom
-h0 = T('s14')['end'] + .05; h1 = wstart('s16', 'विभी|विभि|बिभी'); hole = np.ones(N, 'float32'); hole[(t > h0) & (t < h1)] = .1; hole = uniform_filter1d(hole, int(.2 * SR)); music *= hole
+h0 = T('s14')['end'] + .05; h1 = wstart('s15', 'विभी|विभि|बिभी|वभी'); hole = np.ones(N, 'float32'); hole[(t > h0) & (t < h1)] = .1; hole = uniform_filter1d(hole, int(.2 * SR)); music *= hole
 music[:int(.4 * SR)] *= np.linspace(0, 1, int(.4 * SR)); music[-int(1.2 * SR):] *= np.linspace(1, 0, int(1.2 * SR))
 # air: palace hum, sea, battlefield wind, modern street hum
 rng = np.random.default_rng(5); nz = rng.standard_normal(N).astype('float32')
@@ -52,16 +52,16 @@ hum = band(nz, 60, 240, 2) * .05 * ((t < 12) | (t >= 50)); wind = band(nz, 300, 
 amb = uniform_filter1d(sea + hum + wind, int(.3 * SR))
 # SFX (earshot bank renders + the CC0 boom) on picture moments
 sfx = np.zeros(N, 'float32'); fx = {k: load(f'{A}/sfx/{k}.wav') for k in ('deep', 'short', 'metal', 'shimmer', 'kick')}; fx['boom'] = boom
-EV = [('metal', 10.3, .35), ('kick', wstart('s13', 'युद्ध|युध') - .02, .6), ('kick', wstart('s13', 'रावण|रावन') - .02, .6), ('kick', wstart('s13', 'लंका') - .02, .6),
-      ('metal', 32.4, .35), ('shimmer', 37.0, .35), ('boom', h1 - .03, .6), ('deep', wstart('s19', 'गद्द|गद'), .5), ('short', 49.9, .4)]
+EV = [('metal', 10.3, .35), ('kick', wstart('s13', 'युद्ध|युध|यूद्ध|यूध') - .02, .6), ('kick', wstart('s13', 'रावण|रावन') - .02, .6), ('kick', wstart('s13', 'लंका') - .02, .6),
+      ('metal', 32.4, .35), ('shimmer', 37.0, .35), ('boom', h1 - .03, .6), ('deep', wstart('s18', 'गद्द|गदा|गद्दा'), .5), ('short', 49.9, .4)]
 for k, tt_, g in EV: put(sfx, fx[k] / (np.abs(fx[k]).max() + 1e-9), tt_, g)
 # voice-activity ducking with 120 ms look-ahead; carve 1.2-4.5 kHz from the bed under speech
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
-duck = 1 - .55 * uniform_filter1d(act, int(.25 * SR)); carve = band(music, 1200, 4500); bed = (music - .6 * carve * uniform_filter1d(act, int(.25 * SR))) * duck
+duck = 1 - .68 * uniform_filter1d(act, int(.25 * SR)); carve = band(music, 1200, 4500); bed = (music - .6 * carve * uniform_filter1d(act, int(.25 * SR))) * duck
 sfx_d = sfx * (1 - .85 * uniform_filter1d(act, int(.1 * SR)))   # effects step aside under every word
-mix = voice * 1.0 + bed * .30 + amb * .5 + sfx_d * .55
+mix = voice * 1.0 + bed * .26 + amb * .5 + sfx_d * .55
 # report: voice vs (music + amb + sfx) on 250 ms windows inside spoken words
-oth = bed * .30 + amb * .5 + sfx_d * .55; rat = []; worst = []
+oth = bed * .26 + amb * .5 + sfx_d * .55; rat = []; worst = []
 for s in TL:
     for w in s['words']:
         a, b = int(w[1] * SR), int(w[2] * SR)
@@ -142,7 +142,7 @@ bx = ['LIKE', 'SHARE', 'SUBSCRIBE']; ws_ = [d.textlength(b, font=fch) + 40 for b
 for b, wv in zip(bx, ws_):
     d.rounded_rectangle([gx, y0 + 410, gx + wv, y0 + 452], 10, fill=(255, 106, 61)); d.text((gx + 20, y0 + 418), b, font=fch, fill=(24, 8, 4)); gx += wv + 24
 card.save(W + '/endcard.png')
-CT = max(55.0, wstart('s22', 'कमें|कॉमें|कमे|comment') - .3); print('end card at', round(CT, 2), flush=True)
+CT = max(55.0, wstart('s21', 'कमें|कॉमें|कमे|कमेंट|comment') - .3); print('end card at', round(CT, 2), flush=True)
 
 # ---------------------------------------------------------------- burn + mux
 fc = (f"[0:v]ass={W}/captions.ass:fontsdir={W}/fonts[c];"
