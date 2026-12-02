@@ -84,7 +84,21 @@ putw(sfx, stamp(.6), C('s10', 'चार'))
 putw(sfx, stamp(.6), C('s11', 'मेल'))
 for cue in ('दिन', 'अक्षौहिणी', 'पर्व'): putw(sfx, drum(.5, 80), C('s14', cue))
 put(sfx, chime(880, 1.4, .2), SEN['s15']['t0'] - 1.0)
-amb = np.zeros(N, 'float32')
+# ---------------- v2 picture sounds: march, wind, pillar rumbles, column roar, embers
+def rumble2(d=1.6, g=.5, lo=40, hi=260):
+    n = int(d * SR); x = noise(d, lo, hi); e = np.minimum(1, np.arange(n) / (.15 * SR)) * np.exp(-np.arange(n) / SR / (d / 3)); return (x * e * g * 3).astype('float32')
+hook_end = SEN['s2']['t0'] - .25
+for k in range(int(hook_end / .53)):                                             # the column's footfalls (~113 steps/min)
+    put(sfx, sm(tone(90, .12, f1=60, dec=.04) * .25, noise(.06, 300, 2500) * dec_n(.06, .015) * .12), .2 + k * .53)
+for cue in ('रथ|रत', 'हाथी|हाती', 'घोड़े|गोड़े|घोड़', 'पैदल'): put(sfx, rumble2(1.3, .45), C('s5', cue) - .35)      # pillars rise
+put(sfx, rumble2(3.2, .8, 25, 180), C('s9', 'करोड़|करोड') - .2)                                                         # the red column erupts
+cr = np.zeros(N, 'float32'); t0s, t1s = SEN['s8']['t0'] - .25, SEN['s9']['t0'] - .25
+rng2 = np.random.default_rng(9)
+for tt in np.arange(t0s, t1s, .045):
+    if rng2.random() < .35: put(cr, noise(.01, 2000, 9000) * dec_n(.01, .003) * rng2.uniform(.05, .25), tt)
+sfx += cr
+wind = noise(DUR, 120, 900) * .025; wind *= (1 + .5 * np.sin(np.arange(N) / SR * .7)).astype('float32')
+amb = np.zeros(N, 'float32'); amb += wind[:N]
 # ---------------- score: tanpura-like drone in D all through; a war-drum pulse that builds through the count (s3-s7), a hole before the toll, then a low reflective drone + bells
 music = np.zeros(N, 'float32'); D = 73.42; BPM = 92; beat = 60 / BPM
 def drone(f, d, g): return sm(tone(f, d, 'saw', a=1.5, dec=60) * g, tone(f * 1.5, d, 'saw', a=2.0, dec=60) * g * .6, tone(f * 2, d, 'sine', a=2.0, dec=60) * g * .5, tone(f / 2, d, 'sine', a=1.0, dec=60) * g * 1.4)
