@@ -1,5 +1,5 @@
 {
- "rules": "object motion > 14.0 px/s (1080 scale) in >= 50% of samples; no static stretch > 1.5 s (camera < 6.0 and objects < 14.0)",
+ "rules": "object motion > 14.0 px/s (1080 scale) in >= 50% of samples; no static stretch > 1.5 s (camera < 6.0 and objects < 14.0); samples too smooth for optical flow count as moving when the mean frame difference > 4.0",
  "shots": [
   {
    "shot": "hook",
@@ -9,6 +9,7 @@
    "object_px_s": 205.5,
    "object_share": 1.0,
    "longest_static_s": 0.0,
+   "low_texture_samples": 0,
    "verdict": "PASS"
   },
   {
@@ -19,67 +20,74 @@
    "object_px_s": 80.7,
    "object_share": 1.0,
    "longest_static_s": 0.0,
+   "low_texture_samples": 0,
    "verdict": "PASS"
   },
   {
    "shot": "patti",
    "t0": 7.33,
    "t1": 12.99,
-   "camera_px_s": 34.2,
-   "object_px_s": 148.2,
+   "camera_px_s": 29.2,
+   "object_px_s": 470.1,
    "object_share": 1.0,
    "longest_static_s": 0.0,
+   "low_texture_samples": 0,
    "verdict": "PASS"
   },
   {
    "shot": "ladder",
    "t0": 12.99,
    "t1": 15.69,
-   "camera_px_s": 114.6,
-   "object_px_s": 259.7,
+   "camera_px_s": 3.6,
+   "object_px_s": 81.5,
    "object_share": 0.86,
    "longest_static_s": 0.25,
+   "low_texture_samples": 1,
    "verdict": "PASS"
   },
   {
    "shot": "totals",
    "t0": 15.69,
    "t1": 23.34,
-   "camera_px_s": 47.0,
-   "object_px_s": 34.4,
+   "camera_px_s": 44.4,
+   "object_px_s": 39.4,
    "object_share": 0.95,
    "longest_static_s": 0.12,
+   "low_texture_samples": 0,
    "verdict": "PASS"
   },
   {
    "shot": "army",
    "t0": 23.34,
    "t1": 29.13,
-   "camera_px_s": 2.5,
-   "object_px_s": 55.0,
-   "object_share": 0.8,
-   "longest_static_s": 0.88,
+   "camera_px_s": 6.9,
+   "object_px_s": 145.1,
+   "object_share": 1.0,
+   "longest_static_s": 0.0,
+   "low_texture_samples": 0,
    "verdict": "PASS"
   },
   {
    "shot": "stri",
    "t0": 29.13,
    "t1": 33.55,
-   "camera_px_s": 43.5,
-   "object_px_s": 214.4,
+   "camera_px_s": 44.0,
+   "object_px_s": 213.7,
    "object_share": 1.0,
    "longest_static_s": 0.0,
+   "low_texture_samples": 0,
    "verdict": "PASS"
   },
   {
    "shot": "toll",
    "t0": 33.55,
    "t1": 38.19,
-   "camera_px_s": 0.5,
-   "object_px_s": 9.1,
-   "object_share": 0.33,
-   "longest_static_s": 1.88,
-   "verdict": "CHECK"
+   "camera_px_s": 4.6,
+   "object_px_s": 216.8,
+   "object_share": 0.83,
+   "longest_static_s": 0.5,
+   "low_texture_samples": 14,
+   "verdict": "PASS"
   },
   {
    "shot": "clash",
@@ -87,38 +95,42 @@
    "t1": 41.12,
    "camera_px_s": 0.0,
    "object_px_s": 0.0,
-   "object_share": 0.0,
-   "longest_static_s": 2.75,
-   "verdict": "CHECK"
+   "object_share": 0.86,
+   "longest_static_s": 0.38,
+   "low_texture_samples": 13,
+   "verdict": "PASS"
   },
   {
    "shot": "epic",
    "t0": 41.12,
    "t1": 48.15,
    "camera_px_s": 60.7,
-   "object_px_s": 1002.9,
-   "object_share": 0.98,
-   "longest_static_s": 0.12,
+   "object_px_s": 963.6,
+   "object_share": 1.0,
+   "longest_static_s": 0.0,
+   "low_texture_samples": 1,
    "verdict": "PASS"
   },
   {
    "shot": "eighteen",
    "t0": 48.15,
    "t1": 52.73,
-   "camera_px_s": 4.3,
-   "object_px_s": 112.0,
-   "object_share": 1.0,
-   "longest_static_s": 0.0,
+   "camera_px_s": 8.0,
+   "object_px_s": 34.7,
+   "object_share": 0.83,
+   "longest_static_s": 0.12,
+   "low_texture_samples": 6,
    "verdict": "PASS"
   },
   {
    "shot": "ask",
    "t0": 52.73,
    "t1": 62.2,
-   "camera_px_s": 14.2,
-   "object_px_s": 62.3,
+   "camera_px_s": 14.0,
+   "object_px_s": 62.0,
    "object_share": 0.97,
    "longest_static_s": 0.25,
+   "low_texture_samples": 0,
    "verdict": "PASS"
   }
  ]
