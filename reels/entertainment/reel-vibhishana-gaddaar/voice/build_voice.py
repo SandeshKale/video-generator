@@ -126,21 +126,29 @@ takes = {}
 for gid, ids in GROUPS:
     a, _ = sf.read(f'{TK}/{gid}.wav'); a = a.astype('float32'); a = a * (TARGET / voiced_rms(a))
     nz = np.where(np.abs(a) > 0.012)[0]; c0 = max(0, nz[0] - int(0.04*SR)); c1 = min(len(a), nz[-1] + int(0.12*SR)); a = a[c0:c1].copy()
-    a[:XF] *= np.sin(np.linspace(0, np.pi/2, XF)); a[-XF:] *= np.cos(np.linspace(0, np.pi/2, XF)); takes[gid] = (a, c0)
+    a[:XF] *= np.sin(np.linspace(0, np.pi/2, XF)); a[-XF:] *= np.cos(np.linspace(0, np.pi/2, XF))
+    W = [[w[0], w[1] - c0/SR, w[2] - c0/SR] for w in qc[gid]['words']]
+    for frag, sec in S[ids[0]].get('inner_pause', []):           # designed pause inside a merged take: cut in the word gap, insert silence (room bed is added later)
+        k = next((j for j, w in enumerate(W[:-1]) if frag in w[0]), None)
+        if k is None: print('inner pause: word not found', gid, frag, flush=True); continue
+        cut = int((W[k][2] + W[k+1][1]) / 2 * SR); f = int(.015 * SR)
+        a = np.concatenate([a[:cut] * np.r_[np.ones(max(0, cut - f)), np.linspace(1, 0, min(f, cut))].astype('float32'), np.zeros(int(sec * SR), 'float32'), a[cut:] * np.r_[np.linspace(0, 1, f), np.ones(max(0, len(a) - cut - f))].astype('float32')])
+        for w in W[k+1:]: w[1] += sec; w[2] += sec
+    takes[gid] = (a, W)
 def place(k):
     out = []; prev_end = 0.0; prev_pause = 0.0
     for gid, ids in GROUPS:
-        a, c0 = takes[gid]; s0 = S[ids[0]]; want = prev_end + prev_pause * k
+        a, W = takes[gid]; s0 = S[ids[0]]; want = prev_end + prev_pause * k
         if 'slot' in s0: want = max(want, s0['slot'][0] + (0.0 if s0['slot'][0] == 0 else 0.1))
-        out.append((gid, ids, want, a, c0)); prev_end = want + len(a)/SR; prev_pause = s0.get('pause_after', .3)
+        out.append((gid, ids, want, a, W)); prev_end = want + len(a)/SR; prev_pause = s0.get('pause_after', .3)
     return out, prev_end
 k = 1.0; pl, last = place(k)
 while last > 59.4 and k > .3: k -= .05; pl, last = place(k)
 print('pause scale', round(k, 2), 'last line ends at', round(last, 2), flush=True)
 pos = []; timeline = []; over = []
-for gid, ids, start, a, c0 in pl:
+for gid, ids, start, a, W in pl:
     s0 = S[ids[0]]; end = start + len(a)/SR
-    words = [(w[0], round(start + w[1] - c0/SR, 3), round(start + w[2] - c0/SR, 3)) for w in qc[gid]['words']]
+    words = [(w[0], round(start + w[1], 3), round(start + w[2], 3)) for w in W]
     timeline.append(dict(id=ids[0], group=gid, slot=s0.get('slot'), start=round(start, 3), end=round(end, 3), cap=s0['cap'], words=words)); pos.append((int(start*SR), a))
     if 'slot' in s0 and start > s0['slot'][0] + .6: over.append((gid, round(start - s0['slot'][0], 2)))
 print('lines starting late vs their slot (s):', over, flush=True)

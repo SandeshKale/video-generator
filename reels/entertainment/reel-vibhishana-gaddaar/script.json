@@ -38,24 +38,21 @@
   {
    "id": "s4",
    "g": "g4",
-   "B": "रावण ने कहा।",
-   "A": "Ravana ne kaha.",
-   "cap": "Ravana ne kaha.",
-   "pause_after": 0.3,
+   "B": "रावण ने कहा। तो निकल जाओ। लंका से। मेरे परिवार से।",
+   "A": "Ravana ne kaha. \"Toh nikal jao. Lanka se. Mere parivaar se.\"",
+   "cap": "Ravana ne kaha. \"Toh nikal jao. Lanka se. Mere parivaar se.\"",
+   "pause_after": 0.6,
    "speed": 0.92,
    "slot": [
     8,
     12
+   ],
+   "inner_pause": [
+    [
+     "कहा",
+     0.3
+    ]
    ]
-  },
-  {
-   "id": "s5",
-   "g": "g5",
-   "B": "तो निकल जाओ। लंका से। मेरे परिवार से।",
-   "A": "\"Toh nikal jao. Lanka se. Mere parivaar se.\"",
-   "cap": "\"Toh nikal jao. Lanka se. Mere parivaar se.\"",
-   "pause_after": 0.6,
-   "speed": 0.92
   },
   {
    "id": "s6",
@@ -121,15 +118,24 @@
   {
    "id": "s11",
    "g": "g11",
-   "B": "लंका के सारे राज उसके पास थे। वो बेचे नहीं।",
-   "A": "Lanka ke saare raaz uske paas the. Woh beche nahi.",
-   "cap": "Lanka ke saare raaz uske paas the. Woh beche nahi.",
-   "pause_after": 0.4,
+   "B": "लंका के सारे राज उसके पास थे।",
+   "A": "Lanka ke saare raaz uske paas the.",
+   "cap": "Lanka ke saare raaz uske paas the.",
+   "pause_after": 0.3,
    "speed": 1.05,
    "slot": [
     27,
     30
    ]
+  },
+  {
+   "id": "s11b",
+   "g": "g11b",
+   "B": "पर उसने वो बेचे नहीं।",
+   "A": "Par usne woh beche nahi.",
+   "cap": "Par usne woh beche nahi.",
+   "pause_after": 0.4,
+   "speed": 1.0
   },
   {
    "id": "s12",
@@ -169,24 +175,21 @@
   {
    "id": "s15",
    "g": "g15",
-   "B": "उसी गद्दार के।",
-   "A": "Usi gaddaar ke.",
-   "cap": "Usi gaddaar ke.",
-   "pause_after": 0.4,
+   "B": "उसी गद्दार के। विभीषण के।",
+   "A": "Usi gaddaar ke. Vibhishana ke.",
+   "cap": "Usi gaddaar ke. Vibhishana ke.",
+   "pause_after": 0.6,
    "speed": 1.0,
    "slot": [
     38,
     42
+   ],
+   "inner_pause": [
+    [
+     "के",
+     0.4
+    ]
    ]
-  },
-  {
-   "id": "s16",
-   "g": "g16",
-   "B": "विभीषण के।",
-   "A": "Vibhishana ke.",
-   "cap": "Vibhishana ke.",
-   "pause_after": 0.6,
-   "speed": 0.95
   },
   {
    "id": "s17",
@@ -204,24 +207,21 @@
   {
    "id": "s18",
    "g": "g18",
-   "B": "आज भी जो अपने ही लोगों के गलत काम के खिलाफ बोलता है, उसे कहते हैं।",
-   "A": "Aaj bhi jo apne hi logon ke galat kaam ke khilaf bolta hai, use kehte hain.",
-   "cap": "Aaj bhi jo apne hi logon ke galat kaam ke khilaf bolta hai, use kehte hain.",
-   "pause_after": 0.4,
+   "B": "आज भी जो अपने ही लोगों के गलत काम के खिलाफ बोलता है, उसे कहते हैं। गद्दार।",
+   "A": "Aaj bhi jo apne hi logon ke galat kaam ke khilaf bolta hai, use kehte hain. Gaddaar.",
+   "cap": "Aaj bhi jo apne hi logon ke galat kaam ke khilaf bolta hai, use kehte hain. Gaddaar.",
+   "pause_after": 0.7,
    "speed": 1.05,
    "slot": [
     46,
     50
+   ],
+   "inner_pause": [
+    [
+     "हैं",
+     0.4
+    ]
    ]
-  },
-  {
-   "id": "s19",
-   "g": "g19",
-   "B": "गद्दार।",
-   "A": "Gaddaar.",
-   "cap": "Gaddaar.",
-   "pause_after": 0.7,
-   "speed": 1.0
   },
   {
    "id": "s20",
