@@ -129,7 +129,7 @@ def back_out(x):
     x = max(0., min(1., x)); c = 1.4; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
 # ================================================================== patti: one unit assembles on its words, camera orbits
 def build_patti():
-    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=7, sun_az=120, strength=.4, haze=0); ground(size=80000, scale=12000)
+    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=3.5, sun_az=195, strength=.35, haze=0); ground(size=600000, scale=90000)
     units(S); ratha_collection(S)
     S['rat'] = instance(S['rc'], name='r'); S['ele'] = instance(S['ec'], name='e'); S['hor'] = [instance(S['hc'], name=f'h{k}') for k in range(3)]; S['war'] = [instance(S['wc'], name=f'w{k}') for k in range(5)]
     S['flags'] = [standard(-8 + 4 * k, 9 + (k % 2) * 2, 5, ['#C8352A', '#D9B26A'][k % 2]) for k in range(5)]
@@ -144,11 +144,11 @@ def upd_patti(S, t):
     for j, h in enumerate(S['hor']): h.location = (lerp(-12 - 2 * j, -1.8 + j * 1.8, u), 0, 0); h.rotation_euler = (0, 0, math.radians(90))
     u = ease(t, cW - 1.2, cW + .8); warrior_pose(S['wa'], t, walk=1.0 - ease(t, cW + .5, cW + 1.0))
     for j, w in enumerate(S['war']): w.location = (-2.0 + j * 1.0, lerp(-14, -1.6, u), 0); w.rotation_euler = (0, 0, 0)
-    ang = math.radians(lerp(-38, 28, k)); r = lerp(15, 12, k); aim(S['cam'], (r * math.sin(ang), -r * math.cos(ang), lerp(4.5, 3.2, k)), (0, .4, .9)); S['cam'].data.dof.focus_distance = r
-    META.update(haze=.0018, haze_start=18, rays=.25, exposure=-.15, warm=.06)
+    ang = math.radians(lerp(-30, 26, k)); r = lerp(15, 12, k); aim(S['cam'], (r * math.sin(ang), r * math.cos(ang), lerp(3.8, 2.6, k)), (0, -.5, 1.2)); S['cam'].data.dof.focus_distance = r
+    META.update(haze=.0022, haze_start=16, rays=.45, exposure=-.3, warm=.07, contrast=1.3, sat=1.15)
 # ================================================================== ladder: x3 seven times, then x10 -- the formation multiplies, camera cranes to the sky
 def build_ladder():
-    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=12, sun_az=150, strength=.45, haze=0); ground(size=80000, scale=12000, disp=1.0)
+    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=4.0, sun_az=10, strength=.35, haze=0); ground(size=600000, scale=90000, disp=1.0)
     units(S); ratha_collection(S); S['patti'] = patti_collection(S)
     S['cells'] = grid_cells(2187, 8.0); S['inst'] = []
     for (x, y) in S['cells']:
@@ -168,11 +168,11 @@ def upd_ladder(S, t):
         if tenx <= .02: B.location.z = -400; continue
         gx, gy = (k % 5 - 2) * 390, (.5 if k < 5 else -.5) * 400; B.location = (gx * tenx, gy * tenx, 0 if k == 0 else lerp(-30, 0, ease(t, t10 + k * .06, t10 + k * .06 + .5)))
     hcam = span * 1.15 + 12; hs = ease(t, a, t3a + .3); hcam = lerp(12, hcam, max(hs, .0)) if t < t3a + .3 else hcam
-    p0 = Vector((0, -hcam * .55, hcam)); p1 = Vector((0, -2300, 650)); aim(S['cam'], p0.lerp(p1, tenx), Vector((0, 0, 0)).lerp(Vector((0, 150, 0)), tenx))
-    META.update(haze=.0003 if tenx < .5 else .00008, haze_start=60, rays=.15, exposure=-.1, warm=.05, contrast=1.25)
+    p0 = Vector((0, -hcam * 1.25, hcam * .62)); p1 = Vector((0, -2100, 420)); aim(S['cam'], p0.lerp(p1, tenx), Vector((0, hcam * .15, 0)).lerp(Vector((0, 250, 0)), tenx))
+    META.update(haze=.0003 if tenx < .5 else .00008, haze_start=60, rays=.3, exposure=-.2, warm=.08, contrast=1.32, sat=1.15)
 # ================================================================== totals: four pillars rise 1 : 1 : 3 : 5, each carrying its unit
 def build_totals():
-    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=5, sun_az=250, strength=.45, haze=0); ground(size=80000, scale=12000)
+    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=3.5, sun_az=12, strength=.35, haze=0); ground(size=600000, scale=90000)
     units(S); ratha_collection(S); S['pil'] = []
     for j, (unit, m) in enumerate((('rc', 1), ('ec', 1), ('hc', 3), ('wc', 5))):
         p = stone_pillar(1, 1.7 if unit in ('rc', 'ec') else 1.3); p.location = (j * 7.0 - 10.5, 0, 0); u = instance(S[unit], name='u' + unit)
@@ -186,10 +186,10 @@ def upd_totals(S, t):
         g = ease(t, c - .35, c + .45); h = .05 + 2.2 * m * g; p.scale.z = h; sh = .03 * math.sin(t * 40) * (1 - g) * (g > .01)
         p.location.x += 0; u.location = (p.location.x + sh, 0, h); u.rotation_euler = (0, 0, math.radians({'rc': 0, 'ec': 180, 'hc': 180, 'wc': 0}[unit] - 90 + (90 if unit == 'wc' else 0)))
     x = lerp(-11, 0, k); aim(S['cam'], (x, lerp(-21, -34, k), lerp(2.0, 9.0, k)), (x * .5, 0, lerp(2.5, 6.0, k)))
-    META.update(haze=.0012, haze_start=30, rays=.35, exposure=-.2, warm=.07)
+    META.update(haze=.0016, haze_start=28, rays=.55, exposure=-.3, warm=.08, contrast=1.3, sat=1.15)
 # ================================================================== army: 18 akshauhinis rise across the plain (aerial)
 def build_army():
-    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=6, sun_az=95, strength=.45, haze=0); ground(size=80000, scale=12000, disp=1.2)
+    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=3.5, sun_az=20, strength=.35, haze=0); ground(size=600000, scale=90000, disp=1.2)
     units(S); ratha_collection(S); S['patti'] = patti_collection(S); S['blk'] = block_collection(S, 400, 8.0, 'blk400')
     S['B'] = []
     for side in (-1, 1):
@@ -202,9 +202,9 @@ def upd_army(S, t):
     a, b = shot_range('army'); k = ease(t, a, b); bpy.context.scene.frame_set(int(t * 24)); a18 = C('s6', 'अठारह|18')
     for j, (e, (x, y)) in enumerate(S['B']):
         g = ease(t, a18 - .6 + j * .09, a18 - .2 + j * .09); e.location = (x, y, lerp(-25, 0, g))
-    ang = math.radians(lerp(-20, 15, k)); r = lerp(1100, 1900, k); hgt = lerp(160, 420, k)
+    ang = math.radians(lerp(-24, 12, k)); r = lerp(750, 1300, k); hgt = lerp(70, 230, k)
     aim(S['cam'], (r * math.sin(ang), -r * math.cos(ang), hgt), (0, 0, 0))
-    META.update(haze=.0002, haze_start=250, rays=.3, exposure=-.15, warm=.06, contrast=1.25)
+    META.update(haze=.00025, haze_start=250, rays=.5, exposure=-.25, warm=.08, contrast=1.32, sat=1.15)
 # ================================================================== stri: night after the war
 def build_stri():
     S = {}; _, sd, _ = sky(-4, 60, strength=.06, haze=0); sd.energy = 0; ground(size=400, scale=70)
@@ -287,7 +287,7 @@ def upd_eighteen(S, t):
         u = (t - (cp - .3 + j * .05)) / 1.1
         if u <= 0 or u >= 1: lf.location = (0, 0, -500); continue
         lf.location = cp_ + Vector((lerp(-6, 6, u) + math.sin(j) * 1.5, 9 + (j % 5), lerp(2.5, -1.5, u) + math.cos(j * 1.7) * 1.2)); lf.rotation_euler = (u * 6 + j, u * 3, j)
-    META.update(haze=.0002, haze_start=250, rays=.3, exposure=-.15, warm=.06, contrast=1.25)
+    META.update(haze=.00025, haze_start=250, rays=.5, exposure=-.25, warm=.08, contrast=1.32, sat=1.15)
 # ================================================================== ask: a lone warrior on the ridge at sunset
 def build_ask():
     S = {}; S['skyn'], _, S['sun'] = sky(sun_el=1.5, sun_az=12, strength=.4, haze=0); ground(size=80000, scale=12000, disp=1.0)
