@@ -33,7 +33,7 @@
    "speed": 1.0,
    "inner_pause": [
     [
-     "था",
+     "वर|था",
      0.3
     ]
    ]
@@ -103,7 +103,7 @@
    "speed": 0.95,
    "inner_pause": [
     [
-     "आधी",
+     "आधी|आदि|आधि",
      0.3
     ]
    ]
@@ -193,7 +193,7 @@
     46,
     50
    ],
-   "B": "आँख खुली, अंगूठा स्क्रॉल, घंटे गए। मन सोया हुआ।",
+   "B": "आँख खुली, अंगूठा स्क्रोल, घंटे गए। मन सोया हुआ।",
    "A": "Ankh khuli, angootha scroll, ghante gaye. Mann soya hua.",
    "cap": "Ankh khuli, angootha scroll, ghante gaye. Mann soya hua.",
    "pause_after": 0.6,
@@ -206,11 +206,20 @@
     50,
     54
    ],
-   "B": "ये सबसे खतरनाक नींद है। ना शरीर आराम करता है, ना जिंदगी आगे बढ़ती है।",
-   "A": "Yeh sabse khatarnak neend hai. Na sharir aaram karta hai, na zindagi aage badhti hai.",
-   "cap": "Yeh sabse khatarnak neend hai. Na sharir aaram karta hai, na zindagi aage badhti hai.",
-   "pause_after": 0.6,
+   "B": "ये सबसे खतरनाक नींद है।",
+   "A": "Yeh sabse khatarnak neend hai.",
+   "cap": "Yeh sabse khatarnak neend hai.",
+   "pause_after": 0.3,
    "speed": 1.05
+  },
+  {
+   "id": "s14b",
+   "g": "g14b",
+   "B": "ना शरीर आराम करता है, ना जिंदगी आगे बढ़ती है।",
+   "A": "Na sharir aaram karta hai, na zindagi aage badhti hai.",
+   "cap": "Na sharir aaram karta hai, na zindagi aage badhti hai.",
+   "pause_after": 0.6,
+   "speed": 1.0
   },
   {
    "id": "s15",

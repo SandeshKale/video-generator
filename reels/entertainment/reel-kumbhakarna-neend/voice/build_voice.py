@@ -130,7 +130,7 @@ for gid, ids in GROUPS:
     W = [[w[0], w[1] - c0/SR, w[2] - c0/SR] for w in qc[gid]['words']]
     for frag, sec in S[ids[0]].get('inner_pause', []):           # designed pause inside a merged take: cut in the word gap, insert silence (room bed is added later)
         off = int(frag.split('+')[1]) if '+' in frag else 0; frag = frag.split('+')[0]          # 'word+1' = pause after the word that follows 'word'
-        k = next((j for j in range(len(W) - 2, -1, -1) if frag in W[j][0]), None)   # last match: Whisper can hear an earlier 'hai' as 'hain'
+        k = next((j for j in range(len(W) - 2, -1, -1) if any(f in W[j][0] for f in frag.split('|'))), None)   # last match: Whisper can hear an earlier 'hai' as 'hain'
         if k is not None: k = min(k + off, len(W) - 2)
         if k is None: print('inner pause: word not found', gid, frag, flush=True); continue
         cut = int((W[k][2] + W[k+1][1]) / 2 * SR); f = int(.015 * SR)
