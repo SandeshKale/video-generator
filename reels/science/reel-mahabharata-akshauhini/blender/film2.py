@@ -224,27 +224,40 @@ def upd_stri(S, t):
     META.update(haze=.012, haze_start=8, haze_col=[.35, .4, .6], rays=0, exposure=.75, warm=.04, teal=.1, bloom=.4, vig=.5)
 # ================================================================== toll: one army block vs a 421-block red column rising into the sky
 def build_toll(clash=False):
-    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=2.5, sun_az=260, strength=.4, haze=0); ground(size=80000, scale=12000, disp=2)
+    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=4, sun_az=240, strength=.4, haze=0); ground(size=600000, scale=90000, disp=2)
     units(S); ratha_collection(S); S['patti'] = patti_collection(S); S['blk'] = block_collection(S, 144, 8.0, 'blk144'); S['one'] = instance(S['blk'], (-140, 0, 0), name='one')
-    rm = mat_pbr('red', '#B8231A', .35, emit='#FF3A1A', estr=.6)
+    S['flags'] = [standard(-190 + 25 * k, -60, 9, ['#C8352A', '#D9B26A'][k % 2]) for k in range(5)]
+    for p, bn in S['flags']: p.scale = (2.5, 2.5, 2.5); bn.scale = (2.5, 2.5, 2.5); bn.location.z = 22.5 - 2.9
+    rm = mat_pbr('red', '#B8231A', .35, emit='#FF3A1A', estr=.35)
     bpy.ops.mesh.primitive_cube_add(size=1); c = bpy.context.object; c.scale = (96, 96, 96); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     for v in c.data.vertices: v.co.z += 48
     bv = c.modifiers.new('bv', 'BEVEL'); bv.width = 3; ar = c.modifiers.new('ar', 'ARRAY'); ar.use_relative_offset = False; ar.use_constant_offset = True; ar.constant_offset_displace = (0, 0, 100); ar.count = 1
     c.data.materials.append(rm); c.location = (120, 0, 0); S['col'] = c
-    if clash:
-        S['leaf'] = palm_leaf(3, length=1.0)
-    S['cam'] = camera(22 if not clash else 30); return S
+    bpy.ops.mesh.primitive_cube_add(size=96); d = bpy.context.object; d.data.materials.append(rm); S['drop'] = d          # the next block falling onto the stack
+    gl = bpy.data.lights.new('redglow', 'POINT'); gl.energy = 5e5; gl.color = (1, .25, .1); go = bpy.data.objects.new('redglow', gl); bpy.context.scene.collection.objects.link(go); go.location = (60, -80, 60)
+    S['leaves'] = [palm_leaf(k, length=1.0) for k in range(10)] if clash else []
+    S['cam'] = camera(24 if not clash else 26); return S
 def upd_toll(S, t):
-    a, b = shot_range('toll'); tb = C('s9', 'करोड़|करोड'); n = int(round(1 + 420 * ease(t, tb - .2, tb + 2.4) ** 1.6)); S['col'].modifiers['ar'].count = max(1, n)
-    tc = T0('s10'); up = ease(t, tc - .2, b - .2); top = 100 * n
-    aim(S['cam'], (-30, -560, lerp(40, 2600, up)), (0, 0, lerp(80, min(top, 30000) * .5 + 400, up)))
-    META.update(haze=.00008, haze_start=500, rays=.3, exposure=-.15, warm=.07, contrast=1.25)
+    a, b = shot_range('toll'); bpy.context.scene.frame_set(int(t * 24)); tb = C('s9', 'करोड़|करोड')
+    g = ease(t, tb - .2, b - .4); n = max(1, int(1 + 420 * g ** 1.7)); S['col'].modifiers['ar'].count = n; top = 100 * n
+    ph = (t * 6) % 1; S['drop'].location = (120, 0, top + 48 + (1 - ph) ** 2 * 380); S['drop'].hide_render = n >= 421
+    pre = ease(t, a, tb); up = ease(t, tb - .1, b - .2)
+    if t < tb:
+        aim(S['cam'], (lerp(-330, -280, pre), lerp(-250, -210, pre), lerp(22, 30, pre)), (lerp(-140, -60, pre), 0, lerp(6, 30, pre)))
+    else:
+        H = top + 96; ang = math.radians(lerp(-35, -10, up)); dist = lerp(330, 420, up); cz = max(30, H - 260)      # ride up beside the stack, just under its top
+        aim(S['cam'], (120 + dist * math.sin(ang), -dist * math.cos(ang), cz), (120, 0, cz + lerp(60, 140, up)))
+    META.update(haze=.00008, haze_start=500, rays=.35, exposure=-.15, warm=.07, contrast=1.25)
 def upd_clash(S, t):
-    a, b = shot_range('clash'); k = ease(t, a, b); S['col'].modifiers['ar'].count = 421
-    ang = math.radians(lerp(-14, 14, k)); aim(S['cam'], (420 * math.sin(ang) - 10, -420 * math.cos(ang), 14), (0, 0, 260))
-    lf = S['leaf']; u = (t - a) / (b - a); cp = S['cam'].location; lf.location = cp + Vector((lerp(-3, 3, u), lerp(8, 6, u), lerp(1.2, -.2, u) + .3 * math.sin(u * 9)))
-    lf.rotation_euler = (u * 7, u * 4 + 1, u * 3)
-    META.update(haze=.00008, haze_start=500, rays=.35, exposure=-.15, warm=.08, contrast=1.25)
+    a, b = shot_range('clash'); k = ease(t, a, b); bpy.context.scene.frame_set(int(t * 24)); S['col'].modifiers['ar'].count = 421; S['drop'].hide_render = True
+    ang = math.radians(lerp(-62, 38, k)); r = lerp(260, 200, k); cx = -10
+    aim(S['cam'], (cx + r * math.sin(ang), -r * math.cos(ang), lerp(18, 34, k)), (cx, 0, lerp(55, 160, k)))
+    cp = S['cam'].location; fwd = (Vector((cx, 0, 90)) - cp).normalized(); side = fwd.cross(Vector((0, 0, 1))).normalized()
+    for j, lf in enumerate(S['leaves']):
+        u = ((t - a) * .55 + j / 10) % 1.0; base = cp + fwd * (5 + (j % 4) * 1.6)
+        lf.location = base + side * lerp(-4, 4, u) + Vector((0, 0, lerp(1.6, -1.4, u) + .4 * math.sin(u * 8 + j)))
+        lf.rotation_euler = (u * 7 + j, u * 4 + j * .5, u * 3)
+    META.update(haze=.00008, haze_start=500, rays=.4, exposure=-.15, warm=.08, contrast=1.25)
 # ================================================================== epic: wind lifts the leaves by diya light
 def build_epic():
     return build_adi()
