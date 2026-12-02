@@ -239,24 +239,21 @@
   {
    "id": "s21",
    "g": "g21",
-   "B": "आपके परिवार का विभीषण कौन है?",
-   "A": "Aapke parivaar ka Vibhishana kaun hai?",
-   "cap": "Aapke parivaar ka Vibhishana kaun hai?",
-   "pause_after": 0.3,
+   "B": "आपके परिवार का विभीषण कौन है? कमेंट में लिखो।",
+   "A": "Aapke parivaar ka Vibhishana kaun hai? Comment mein likho.",
+   "cap": "Aapke parivaar ka Vibhishana kaun hai? Comment mein likho.",
+   "pause_after": 0,
    "speed": 1.0,
    "slot": [
     54,
     60
+   ],
+   "inner_pause": [
+    [
+     "है",
+     0.3
+    ]
    ]
-  },
-  {
-   "id": "s22",
-   "g": "g22",
-   "B": "कमेंट में लिखो।",
-   "A": "Comment mein likho.",
-   "cap": "Comment mein likho.",
-   "pause_after": 0,
-   "speed": 1.0
   }
  ]
 }
