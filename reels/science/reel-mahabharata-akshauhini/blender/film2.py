@@ -181,7 +181,7 @@ def upd_ladder(S, t):
         gx, gy = (k % 5 - 2) * 390, (.5 if k < 5 else -.5) * 400; B.location = (gx * tenx, gy * tenx, 0 if k == 0 else lerp(-30, 0, ease(t, t10 + k * .06, t10 + k * .06 + .5)))
     hcam = span * 1.15 + 12; hs = ease(t, a, t3a + .3); hcam = lerp(12, hcam, max(hs, .0)) if t < t3a + .3 else hcam
     p0 = Vector((0, -hcam * 1.25, hcam * .62)); p1 = Vector((0, -2100, 420)); aim(S['cam'], p0.lerp(p1, tenx), Vector((0, hcam * .15, 0)).lerp(Vector((0, 250, 0)), tenx))
-    META.update(haze=.0003 if tenx < .5 else .00008, haze_start=60, rays=.3, exposure=-.2, warm=.08, contrast=1.32, sat=1.15)
+    META.update(haze=.00006, haze_start=200, rays=0, exposure=-.35, warm=.08, contrast=1.38, sat=1.15)   # sun sits below the frame here: no rays, light haze (the first grade washed the field out)
 # ================================================================== totals: four pillars rise 1 : 1 : 3 : 5, each carrying its unit
 def build_totals():
     S = {}; S['skyn'], _, S['sun'] = sky(sun_el=3.5, sun_az=12, strength=.35, haze=0); ground(size=600000, scale=90000)
@@ -236,7 +236,7 @@ def upd_stri(S, t):
     META.update(haze=.012, haze_start=8, haze_col=[.35, .4, .6], rays=0, exposure=.75, warm=.04, teal=.1, bloom=.4, vig=.5)
 # ================================================================== toll: one army block vs a 421-block red column rising into the sky
 def build_toll(clash=False):
-    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=4, sun_az=240, strength=.4, haze=0); ground(size=600000, scale=90000, disp=2)
+    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=4, sun_az=240, strength=.4, haze=0); ground(size=8e6, scale=1.2e6, disp=2)   # the camera climbs 42 km: the plain must reach past its horizon
     units(S); ratha_collection(S); S['patti'] = patti_collection(S); S['blk'] = block_collection(S, 144, 8.0, 'blk144'); S['one'] = instance(S['blk'], (-140, 0, 0), name='one')
     S['flags'] = [standard(-190 + 25 * k, -60, 9, ['#C8352A', '#D9B26A'][k % 2]) for k in range(5)]
     for p, bn in S['flags']: p.scale = (2.5, 2.5, 2.5); bn.scale = (2.5, 2.5, 2.5); bn.location.z = 22.5 - 2.9
