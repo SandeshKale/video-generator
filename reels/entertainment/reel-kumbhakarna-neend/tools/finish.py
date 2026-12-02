@@ -26,7 +26,7 @@ def load(p, sr_out=SR):
         return np.frombuffer(raw, np.float32).copy()
     x = x if x.ndim == 1 else x.mean(1); return resample_poly(x, sr_out, sr).astype('float32') if sr != sr_out else x.astype('float32')
 def put(buf, x, t, g=1.0):
-    i = int(t * SR); j = min(len(buf), i + len(x));
+    i = max(0, int(t * SR)); j = min(len(buf), i + len(x));
     if i < len(buf): buf[i:j] += x[:j - i] * g
 def band(x, lo, hi, order=2):
     return sosfilt(butter(order, [lo / (SR / 2), hi / (SR / 2)], btype='band', output='sos'), x).astype('float32')
@@ -43,7 +43,7 @@ OV = A + '/ov/'
 dr = load(OV + 'dark-ambient-drone-sound-d4718d.mp3'); act_ = load(OV + 'action-music-loop-with-dark-ambient-dron-08409a.mp3')
 snore = load(OV + 'snoring-48bb16.mp3'); crick = load(OV + 'forest-at-night-crickets-cicadas-and-ins-951e6c.mp3')
 music = fit(dr, N) / (np.abs(dr).max() + 1e-9) * .55
-env = np.zeros(N, 'float32'); env[(t >= 30) & (t < 39)] = 1; env = uniform_filter1d(env, int(1.0 * SR)); music += fit(act_, N) / (np.abs(act_).max() + 1e-9) * .4 * env
+env = np.zeros(N, 'float32'); env[(t >= 30) & (t < 39)] = 1; env = uniform_filter1d(env, int(1.0 * SR)); music += fit(act_, N) / (np.abs(act_).max() + 1e-9) * .28 * env
 # the punch line lands in silence: the bed drops out from the end of line 11 to "Hum jaagte hue sote hain"
 h0 = T('s11')['end'] + .05; h1 = T('s12')['start']; hole = np.ones(N, 'float32'); hole[(t > h0) & (t < h1 + .2)] = .1; hole = uniform_filter1d(hole, int(.2 * SR)); music *= hole
 music[:int(.4 * SR)] *= np.linspace(0, 1, int(.4 * SR)); music[-int(1.2 * SR):] *= np.linspace(1, 0, int(1.2 * SR))
@@ -53,8 +53,8 @@ ck = fit(crick, N) / (np.abs(crick).max() + 1e-9); ce = np.zeros(N, 'float32'); 
 amb = sn * se * .22 + ck * ce * .12
 # SFX (earshot bank renders) on picture moments
 sfx = np.zeros(N, 'float32'); fx = {k: load(f'{A}/sfx/{k}.wav') for k in ('deep', 'short', 'shimmer', 'kick', 'drop', 'kalimba')}
-EV = [('deep', wstart('s1', 'कुंभ|कुम्भ|कुंब|कुमभ') - .05, .5), ('kick', T('s4')['start'] - .03, .5), ('shimmer', wstart('s5', 'हाइब|हायब|हाईब|हाइबर') - .1, .35),
-      ('short', 29.9, .35), ('drop', T('s12')['start'] - .05, .5), ('short', 45.9, .35), ('kalimba', 48.6, .25), ('kalimba', 52.2, .25)]
+EV = [('deep', wstart('s1', 'कुंभ|कुम्भ|कुंब|कुमभ|कुमक') - .05, .5), ('kick', T('s4')['start'] - .03, .5), ('shimmer', wstart('s5', 'हाइब|हायब|हाईब|हाइबर|हाइबर्न') - .1, .35),
+      ('drop', T('s12')['start'] - .05, .5), ('short', 45.9, .35), ('kalimba', 48.6, .25), ('kalimba', 52.2, .25)]
 for k, tt_, g in EV: put(sfx, fx[k] / (np.abs(fx[k]).max() + 1e-9), tt_, g)
 # voice-activity ducking with 120 ms look-ahead; carve 1.2-4.5 kHz from the bed under speech
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
