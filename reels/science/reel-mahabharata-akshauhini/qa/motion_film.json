@@ -1,0 +1,125 @@
+{
+ "rules": "object motion > 14.0 px/s (1080 scale) in >= 50% of samples; no static stretch > 1.5 s (camera < 6.0 and objects < 14.0)",
+ "shots": [
+  {
+   "shot": "hook",
+   "t0": 0,
+   "t1": 4.62,
+   "camera_px_s": 215.8,
+   "object_px_s": 205.5,
+   "object_share": 1.0,
+   "longest_static_s": 0.0,
+   "verdict": "PASS"
+  },
+  {
+   "shot": "adi",
+   "t0": 4.62,
+   "t1": 7.33,
+   "camera_px_s": 92.4,
+   "object_px_s": 80.7,
+   "object_share": 1.0,
+   "longest_static_s": 0.0,
+   "verdict": "PASS"
+  },
+  {
+   "shot": "patti",
+   "t0": 7.33,
+   "t1": 12.99,
+   "camera_px_s": 34.2,
+   "object_px_s": 148.2,
+   "object_share": 1.0,
+   "longest_static_s": 0.0,
+   "verdict": "PASS"
+  },
+  {
+   "shot": "ladder",
+   "t0": 12.99,
+   "t1": 15.69,
+   "camera_px_s": 114.6,
+   "object_px_s": 259.7,
+   "object_share": 0.86,
+   "longest_static_s": 0.25,
+   "verdict": "PASS"
+  },
+  {
+   "shot": "totals",
+   "t0": 15.69,
+   "t1": 23.34,
+   "camera_px_s": 47.0,
+   "object_px_s": 34.4,
+   "object_share": 0.95,
+   "longest_static_s": 0.12,
+   "verdict": "PASS"
+  },
+  {
+   "shot": "army",
+   "t0": 23.34,
+   "t1": 29.13,
+   "camera_px_s": 2.5,
+   "object_px_s": 55.0,
+   "object_share": 0.8,
+   "longest_static_s": 0.88,
+   "verdict": "PASS"
+  },
+  {
+   "shot": "stri",
+   "t0": 29.13,
+   "t1": 33.55,
+   "camera_px_s": 43.5,
+   "object_px_s": 214.4,
+   "object_share": 1.0,
+   "longest_static_s": 0.0,
+   "verdict": "PASS"
+  },
+  {
+   "shot": "toll",
+   "t0": 33.55,
+   "t1": 38.19,
+   "camera_px_s": 0.5,
+   "object_px_s": 9.1,
+   "object_share": 0.33,
+   "longest_static_s": 1.88,
+   "verdict": "CHECK"
+  },
+  {
+   "shot": "clash",
+   "t0": 38.19,
+   "t1": 41.12,
+   "camera_px_s": 0.0,
+   "object_px_s": 0.0,
+   "object_share": 0.0,
+   "longest_static_s": 2.75,
+   "verdict": "CHECK"
+  },
+  {
+   "shot": "epic",
+   "t0": 41.12,
+   "t1": 48.15,
+   "camera_px_s": 60.7,
+   "object_px_s": 1002.9,
+   "object_share": 0.98,
+   "longest_static_s": 0.12,
+   "verdict": "PASS"
+  },
+  {
+   "shot": "eighteen",
+   "t0": 48.15,
+   "t1": 52.73,
+   "camera_px_s": 4.3,
+   "object_px_s": 112.0,
+   "object_share": 1.0,
+   "longest_static_s": 0.0,
+   "verdict": "PASS"
+  },
+  {
+   "shot": "ask",
+   "t0": 52.73,
+   "t1": 62.2,
+   "camera_px_s": 14.2,
+   "object_px_s": 62.3,
+   "object_share": 0.97,
+   "longest_static_s": 0.25,
+   "verdict": "PASS"
+  }
+ ]
+}
