@@ -285,21 +285,21 @@ def upd_epic(S, t):
 def build_eighteen():
     S = build_army(); S['std'] = []
     for k in range(18):
-        p, bn = standard(-255 + 30 * k, -120, 10, ['#C8352A', '#D9B26A'][k % 2]); p.scale = (2.5, 2.5, 2.5); bn.scale = (2.5, 2.5, 2.5); S['std'].append((p, bn))
+        p, bn = standard(-110 + 13 * k, -880, 10, ['#C8352A', '#D9B26A'][k % 2]); p.scale = (5, 5, 5); bn.scale = (5, 5, 5); S['std'].append((p, bn))
     S['lv'] = [palm_leaf(k, length=1.0) for k in range(18)]; return S
 def upd_eighteen(S, t):
     a, b = shot_range('eighteen'); k = ease(t, a, b); bpy.context.scene.frame_set(int(t * 24))
     cd, ca, cp = C('s14', 'दिन'), C('s14', 'अक्षौहिणी|अक्षाहिनी|अक्षा'), C('s14', 'पर्व')
     for j, (p, bn) in enumerate(S['std']):
-        g = ease(t, cd - .3 + j * .045, cd + .15 + j * .045); p.location.z = lerp(-30, 12.5, g); bn.location = (p.location.x, p.location.y, p.location.z + 12.5 - 2.9)
+        g = ease(t, a + .25 + j * .12, a + .6 + j * .12); p.location.z = lerp(-30, 12.5, g)  # the 18 standards rise one by one while the voice says "18 ka khel dekhiye" (no empty field); bn.location = (p.location.x, p.location.y, p.location.z + 12.5 - 2.9)
     for j, (e, (x, y)) in enumerate(S['B']):
         g = ease(t, ca - .3 + j * .045, ca + .2 + j * .045); e.location = (x, y, lerp(-25, 0, g))
-    aim(S['cam'], (lerp(-120, 120, k), -330, 46), (lerp(-60, 60, k), 60, 8)); cp_ = S['cam'].location
+    aim(S['cam'], (lerp(-60, 60, k), lerp(-1150, -1050, k), lerp(60, 230, k)), (lerp(-40, 40, k), 0, lerp(30, 0, k))); cp_ = S['cam'].location  # crane up behind the standards: all 18 armies in frame
     for j, lf in enumerate(S['lv']):
         u = (t - (cp - .3 + j * .05)) / 1.1
         if u <= 0 or u >= 1: lf.location = (0, 0, -500); continue
         lf.location = cp_ + Vector((lerp(-6, 6, u) + math.sin(j) * 1.5, 9 + (j % 5), lerp(2.5, -1.5, u) + math.cos(j * 1.7) * 1.2)); lf.rotation_euler = (u * 6 + j, u * 3, j)
-    META.update(haze=.00025, haze_start=250, rays=.5, exposure=-.25, warm=.08, contrast=1.32, sat=1.15)
+    META.update(haze=.00008, haze_start=500, rays=.4, exposure=-.3, warm=.08, contrast=1.32, sat=1.15)
 # ================================================================== ask: a lone warrior on the ridge at sunset
 def build_ask():
     S = {}; S['skyn'], _, S['sun'] = sky(sun_el=1.5, sun_az=12, strength=.4, haze=0); ground(size=80000, scale=12000, disp=1.0)
