@@ -248,7 +248,7 @@ def build_toll(clash=False):
     bpy.ops.mesh.primitive_cube_add(size=96); d = bpy.context.object; d.data.materials.append(rm); S['drop'] = d          # the next block falling onto the stack
     gl = bpy.data.lights.new('redglow', 'POINT'); gl.energy = 5e5; gl.color = (1, .25, .1); go = bpy.data.objects.new('redglow', gl); bpy.context.scene.collection.objects.link(go); go.location = (60, -80, 60)
     S['leaves'] = [palm_leaf(k, length=1.0) for k in range(10)] if clash else []
-    S['cam'] = camera(24 if not clash else 26); return S
+    S['cam'] = camera(24 if not clash else 26); S['cam'].data.clip_start = 1; S['cam'].data.clip_end = 2e7; return S   # 3 km default clip hid the plain under a 42 km climb
 def upd_toll(S, t):
     a, b = shot_range('toll'); bpy.context.scene.frame_set(int(t * 24)); tb = C('s9', 'करोड़|करोड')
     g = ease(t, tb - .2, b - .4); n = max(1, int(1 + 420 * g ** 1.7)); S['col'].modifiers['ar'].count = n; top = 100 * n
