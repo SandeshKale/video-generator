@@ -8,7 +8,7 @@ function clamp(x) { return Math.max(0, Math.min(1, x)); } function ramp(t, a, b)
 function eob(x) { var c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); } function eo3(x) { return 1 - Math.pow(1 - x, 3); }
 var ready = false;
 function seekVideo(t) { return new Promise(function (res) { var tt = Math.min(Math.max(0, t), (v.duration || 1e9) - .02); function on() { v.removeEventListener('seeked', on); res(); } v.addEventListener('seeked', on); v.currentTime = (Math.floor(tt * FPS) + .5) / FPS; }); }
-var TAGS = [['hook', '3D ILLUSTRATION'], ['adi', 'ADI PARVA · CH. 2'], ['patti', 'ONE PATTI · ADI PARVA 2'], ['ladder', '×3 SEVEN TIMES, THEN ×10'], ['totals', 'PER AKSHAUHINI · 1 : 1 : 3 : 5'],
+var TAGS = [['hook', 'AI VIDEO · GROK IMAGINE'], ['adi', 'ADI PARVA · CH. 2'], ['patti', 'ONE PATTI · ADI PARVA 2'], ['ladder', '×3 SEVEN TIMES, THEN ×10'], ['totals', 'PER AKSHAUHINI · 1 : 1 : 3 : 5'],
   ['army', '18 AKSHAUHINI · OUR SUM ≈ 39 LAKH'], ['stri', 'STRI PARVA 26'], ['toll', '166 CRORE ≈ 421 × 39 LAKH · TO SCALE'], ['clash', 'ADI PARVA 2 · STRI PARVA 26'], ['epic', '3D ILLUSTRATION'], ['eighteen', '18 DAYS · 18 ARMIES · 18 PARVAS'], ['ask', '']];
 var SHOT_SID = ['s1', 's2', 's3', 's4', 's5', 's6', 's8', 's9', 's11', 's12', 's14', 's15'];
 var SHOT_T = SHOT_SID.map(function (id, i) { return i === 0 ? 0 : SEN[id].t0 - .25; });
