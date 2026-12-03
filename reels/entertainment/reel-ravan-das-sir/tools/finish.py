@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Kumbhakarna reel: stitched AI clips (src/part1 + src/part2, 30 s each) + cloned Hindi voice (audio/voice.wav, audio/timeline.json)
--> score (Openverse CC0 drones + action loop, snore and crickets beds, earshot SFX), mix report, word-highlighted captions (ASS, burned in),
+"""Ravan reel: stitched AI clips (src/part1 + src/part2, 30 s each) + cloned Hindi voice (audio/voice.wav, audio/timeline.json)
+-> score (Openverse tanpura + sitar + heartbeat, earshot drum beats per named head), mix report, word-highlighted captions (ASS, burned in),
 AI-video tag, branded end card -> reel.mp4.
-usage: python3 tools/finish.py            (needs /tmp/art/kum/stitched.mp4 and /tmp/art/kum/fonts/inter-{600,800}.ttf)"""
+usage: python3 tools/finish.py            (needs /tmp/art/rav/stitched.mp4 and /tmp/art/rav/fonts/inter-{600,800}.ttf)"""
 import os, re, json, subprocess, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, resample_poly
 from scipy.ndimage import uniform_filter1d
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = R + '/audio'; W = '/tmp/art/kum'; SR = 48000; DUR = 60.0; N = int(DUR * SR)
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = R + '/audio'; W = '/tmp/art/rav'; SR = 48000; DUR = 60.0; N = int(DUR * SR)
 TL = json.load(open(A + '/timeline.json'))['sentences']
 def T(sid): return next(s for s in TL if s['id'] == sid)
 def wend(sid, frag, last=False):
@@ -32,7 +32,7 @@ def band(x, lo, hi, order=2):
     return sosfilt(butter(order, [lo / (SR / 2), hi / (SR / 2)], btype='band', output='sos'), x).astype('float32')
 def db(x): return 20 * np.log10(max(1e-9, x))
 voice = np.zeros(N, 'float32'); v = load(A + '/voice.wav'); voice[:min(N, len(v))] = v[:N]
-# music bed: CC0 dark ambient drone for the whole film; CC0 action loop (drums + drones) while Kumbhakarna wakes and walks to war (30-39 s)
+# music bed: CC0 tanpura drone for the whole film; a sitar texture under the scholar shots (4-16 s); a slow heartbeat under the fall (30-42 s)
 t = np.arange(N) / SR
 def fit(x, n):
     out = np.zeros(n, 'float32'); k = 0; xf = int(.5 * SR)
@@ -40,21 +40,18 @@ def fit(x, n):
         seg = x.copy(); seg[:xf] *= np.linspace(0, 1, xf); seg[-xf:] *= np.linspace(1, 0, xf); put(out, seg, k / SR); k += len(x) - xf
     return out
 OV = A + '/ov/'
-dr = load(OV + 'dark-ambient-drone-sound-d4718d.mp3'); act_ = load(OV + 'action-music-loop-with-dark-ambient-dron-08409a.mp3')
-snore = load(OV + 'snoring-48bb16.mp3'); crick = load(OV + 'forest-at-night-crickets-cicadas-and-ins-951e6c.mp3')
-music = fit(dr, N) / (np.abs(dr).max() + 1e-9) * .55
-env = np.zeros(N, 'float32'); env[(t >= 30) & (t < 39)] = 1; env = uniform_filter1d(env, int(1.0 * SR)); music += fit(act_, N) / (np.abs(act_).max() + 1e-9) * .28 * env
-# the punch line lands in silence: the bed drops out from the end of line 11 to "Hum jaagte hue sote hain"
+tp = load(OV + 'tanpura-10-0075f0.mp3'); si = load(OV + 'sitar1-stacked-aif-edc1a4.mp3'); hb = load(OV + 'heartbeat-slow-tempo-984109.mp3')
+music = fit(tp, N) / (np.abs(tp).max() + 1e-9) * .5
+e1 = np.zeros(N, 'float32'); e1[(t >= 4) & (t < 16)] = 1; e1 = uniform_filter1d(e1, int(1.2 * SR)); music += fit(si, N) / (np.abs(si).max() + 1e-9) * .22 * e1
+e2 = np.zeros(N, 'float32'); e2[(t >= 30) & (t < 42)] = 1; e2 = uniform_filter1d(e2, int(1.0 * SR)); music += fit(hb, N) / (np.abs(hb).max() + 1e-9) * .35 * e2
+# the verdict lands in silence: the bed drops out from the end of line 11 to "Ravan Ram ke teer se nahi haara"
 h0 = T('s11')['end'] + .05; h1 = T('s12')['start']; hole = np.ones(N, 'float32'); hole[(t > h0) & (t < h1 + .2)] = .1; hole = uniform_filter1d(hole, int(.2 * SR)); music *= hole
 music[:int(.4 * SR)] *= np.linspace(0, 1, int(.4 * SR)); music[-int(1.2 * SR):] *= np.linspace(1, 0, int(1.2 * SR))
-# air: the giant's snore on the sleeping shots (0-4 s, 8-12 s), night crickets on the modern rooftop (46-60 s)
-sn = fit(snore, N) / (np.abs(snore).max() + 1e-9); se = np.zeros(N, 'float32'); se[(t < 4) | ((t >= 8) & (t < 12))] = 1; se = uniform_filter1d(se, int(.6 * SR))
-ck = fit(crick, N) / (np.abs(crick).max() + 1e-9); ce = np.zeros(N, 'float32'); ce[t >= 46] = 1; ce = uniform_filter1d(ce, int(1.0 * SR))
-amb = sn * se * .22 + ck * ce * .12
-# SFX (earshot bank renders) on picture moments
-sfx = np.zeros(N, 'float32'); fx = {k: load(f'{A}/sfx/{k}.wav') for k in ('deep', 'short', 'shimmer', 'kick', 'drop', 'kalimba')}
-EV = [('deep', wstart('s1', 'कुंभ|कुम्भ|कुंब|कुमभ|कुमक') - .05, .5), ('kick', T('s4')['start'] - .03, .5), ('shimmer', wstart('s5', 'हाइब|हायब|हाईब|हाइबर|हाइबर्न') - .1, .35),
-      ('drop', T('s12')['start'] - .05, .5), ('short', 45.9, .35), ('kalimba', 48.6, .25), ('kalimba', 52.2, .25)]
+amb = np.zeros(N, 'float32')
+# SFX (earshot bank renders): one drum beat per named bhaav and per part of the mind, as the script asks
+sfx = np.zeros(N, 'float32'); fx = {k: load(f'{A}/sfx/{k}.wav') for k in ('deep', 'short', 'shimmer', 'kick', 'drop', 'swell')}
+beats = [w[1] - .02 for w in T('s5')['words'][2:]] + [w[1] - .02 for w in T('s6')['words'][3:]]
+EV = [('swell', 0.0, .25)] + [('kick', b, .45) for b in beats] + [('deep', T('s7')['start'] - .05, .5), ('drop', T('s12')['start'] - .05, .5), ('deep', T('s13')['start'] - .05, .45), ('short', 53.9, .3)]
 for k, tt_, g in EV: put(sfx, fx[k] / (np.abs(fx[k]).max() + 1e-9), tt_, g)
 # voice-activity ducking with 120 ms look-ahead; carve 1.2-4.5 kHz from the bed under speech
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
@@ -104,13 +101,13 @@ def split2(text_words):
     if len(s) <= 22: return [text_words]
     best = min(range(1, len(text_words)), key=lambda k: abs(len(' '.join(text_words[:k])) - len(' '.join(text_words[k:])))); return [text_words[:best], text_words[best:]]
 def ts(x): h = int(x // 3600); m = int(x % 3600 // 60); s = x % 60; return f'{h}:{m:02d}:{s:05.2f}'
-HI = '&HF0D24A&'; INK = '&HF8F3F1&'          # moonlit cyan #4AD2F0, off-white #F1F3F8 (ASS is BGR)
+HI = '&H42C5F5&'; INK = '&HF8F3F1&'          # royal gold #F5C542, off-white #F1F3F8 (ASS is BGR)
 ass = ['[Script Info]', 'ScriptType: v4.00+', 'PlayResX: 1080', 'PlayResY: 1920', 'WrapStyle: 2', '', '[V4+ Styles]',
        'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
        f'Style: Cap,Inter ExtraBold,44,{INK},{INK},&H7A000000,&H00000000,0,0,0,0,100,100,0,0,1,3.2,0,2,156,156,0,1',
        'Style: Tag,Inter SemiBold,22,&H00F1F3F8,&H00F1F3F8,&H96000000,&H00000000,0,0,0,0,100,100,2.5,0,1,1.6,0,7,0,0,0,1', '',
        '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
-ass.append(f'Dialogue: 0,{ts(0)},{ts(DUR)},Tag,,0,0,0,,{{\\pos(150,168)\\blur1}}AI VIDEO · RAMAYANA + SCIENCE')
+ass.append(f'Dialogue: 0,{ts(0)},{ts(DUR)},Tag,,0,0,0,,{{\\pos(150,168)\\blur1}}AI VIDEO · RAMAYANA')
 allc = []
 for s in TL: allc += chunks(roman_times(s))
 for ci, c in enumerate(allc):
@@ -132,18 +129,18 @@ open(W + '/captions.ass', 'w').write('\n'.join(ass) + '\n')
 f800 = ImageFont.truetype(W + '/fonts/inter-800.ttf', 60); f600 = ImageFont.truetype(W + '/fonts/inter-600.ttf', 30); fch = ImageFont.truetype(W + '/fonts/inter-800.ttf', 24)
 card = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(card); x0, y0, x1, y1 = 200, 250, 880, 720
 sh = Image.new('RGBA', card.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([x0 + 6, y0 + 14, x1 + 6, y1 + 14], 36, fill=(0, 0, 0, 150)); card = Image.alpha_composite(card, sh.filter(ImageFilter.GaussianBlur(18))); d = ImageDraw.Draw(card)
-d.rounded_rectangle([x0, y0, x1, y1], 36, fill=(16, 11, 8, 225), outline=(74, 210, 240, 255), width=3)
+d.rounded_rectangle([x0, y0, x1, y1], 36, fill=(16, 11, 8, 225), outline=(245, 197, 66, 255), width=3)
 pf = Image.open(R + '/../../../assets/brand/nerdlogic-profile.jpg').convert('RGB').resize((210, 210), Image.LANCZOS); mk = Image.new('L', (210, 210), 0); ImageDraw.Draw(mk).ellipse([0, 0, 209, 209], fill=255)
-cx = 540; d.ellipse([cx - 113, y0 + 32, cx + 113, y0 + 258], fill=(74, 210, 240)); card.paste(pf, (cx - 105, y0 + 40), mk)
+cx = 540; d.ellipse([cx - 113, y0 + 32, cx + 113, y0 + 258], fill=(245, 197, 66)); card.paste(pf, (cx - 105, y0 + 40), mk)
 d = ImageDraw.Draw(card); tw = d.textlength('nerdlogic.co', font=f800); d.text((cx - tw / 2, y0 + 278), 'nerdlogic.co', font=f800, fill=(241, 243, 248))
-q = 'Kitne ghante khuli ankh se soye? Comment karo'; tw = d.textlength(q, font=f600)
+q = 'Aapka kaun sa sir jaaga hai? Comment mein likho'; tw = d.textlength(q, font=f600)
 if tw > 620: f600 = ImageFont.truetype(W + '/fonts/inter-600.ttf', 26); tw = d.textlength(q, font=f600)
-d.text((cx - tw / 2, y0 + 360), q, font=f600, fill=(74, 210, 240))
+d.text((cx - tw / 2, y0 + 360), q, font=f600, fill=(245, 197, 66))
 bx = ['LIKE', 'SHARE', 'SUBSCRIBE']; ws_ = [d.textlength(b, font=fch) + 40 for b in bx]; gx = cx - (sum(ws_) + 24 * 2) / 2
 for b, wv in zip(bx, ws_):
-    d.rounded_rectangle([gx, y0 + 410, gx + wv, y0 + 452], 10, fill=(74, 210, 240)); d.text((gx + 20, y0 + 418), b, font=fch, fill=(24, 8, 4)); gx += wv + 24
+    d.rounded_rectangle([gx, y0 + 410, gx + wv, y0 + 452], 10, fill=(245, 197, 66)); d.text((gx + 20, y0 + 418), b, font=fch, fill=(24, 8, 4)); gx += wv + 24
 card.save(W + '/endcard.png')
-CT = max(55.0, wstart('s15', 'गिनो|गीनो|गिनों|कमें|कमेंट') - .3); print('end card at', round(CT, 2), flush=True)
+CT = max(55.0, wstart('s15', 'कमें|कमेंट|कॉमें') - .3); print('end card at', round(CT, 2), flush=True)
 
 # ---------------------------------------------------------------- burn + mux
 fc = (f"[0:v]ass={W}/captions.ass:fontsdir={W}/fonts[c];"
