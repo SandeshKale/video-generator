@@ -1,0 +1,217 @@
+{
+ "sentences": [
+  {
+   "id": "s1",
+   "g": "g1",
+   "slot": [
+    0,
+    4
+   ],
+   "B": "नई रामायण फिल्म में रावण के सिर फिर दस हैं। पर दस क्यों?",
+   "A": "Nayi Ramayana film mein Ravan ke sir phir das hain. Par das kyun?",
+   "cap": "Nayi Ramayana film mein Ravan ke sir phir das hain. Par das kyun?",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "inner_pause": [
+    [
+     "हैं",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "g": "g2",
+   "slot": [
+    4,
+    8
+   ],
+   "B": "रावण कोई आम राक्षस नहीं था। चार वेद, छह शास्त्र जानता था।",
+   "A": "Ravan koi aam rakshas nahi tha. Chaar Ved, chhah Shastra jaanta tha.",
+   "cap": "Ravan koi aam rakshas nahi tha. Chaar Ved, chhah Shastra jaanta tha.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "inner_pause": [
+    [
+     "नहीं+1",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "g": "g3",
+   "slot": [
+    8,
+    12
+   ],
+   "B": "महान शिव भक्त। महान वीणा वादक। विद्वान।",
+   "A": "Mahan Shiv bhakt. Mahan veena vadak. Vidwan.",
+   "cap": "Mahan Shiv bhakt. Mahan veena vadak. Vidwan.",
+   "pause_after": 0.6,
+   "speed": 0.95
+  },
+  {
+   "id": "s4",
+   "g": "g4",
+   "slot": [
+    12,
+    16
+   ],
+   "B": "तो दस सिर का मतलब क्या?",
+   "A": "Toh das sir ka matlab kya?",
+   "cap": "Toh das sir ka matlab kya?",
+   "pause_after": 0.6,
+   "speed": 0.95
+  },
+  {
+   "id": "s5",
+   "g": "g5",
+   "slot": [
+    16,
+    20
+   ],
+   "B": "छह भाव: काम, क्रोध, लोभ, मोह, मद, मात्सर्य।",
+   "A": "Chhah bhaav: kaam, krodh, lobh, moh, mad, matsarya.",
+   "cap": "Chhah bhaav: kaam, krodh, lobh, moh, mad, matsarya.",
+   "pause_after": 0.5,
+   "speed": 0.9
+  },
+  {
+   "id": "s6",
+   "g": "g6",
+   "slot": [
+    20,
+    24
+   ],
+   "B": "और मन के चार: मन, बुद्धि, चित्त, अहंकार।",
+   "A": "Aur mann ke chaar: mann, buddhi, chitta, ahankaar.",
+   "cap": "Aur mann ke chaar: mann, buddhi, chitta, ahankaar.",
+   "pause_after": 0.6,
+   "speed": 0.9
+  },
+  {
+   "id": "s7",
+   "g": "g7",
+   "slot": [
+    24,
+    27
+   ],
+   "B": "दस सिर। एक आदमी।",
+   "A": "Das sir. Ek aadmi.",
+   "cap": "Das sir. Ek aadmi.",
+   "pause_after": 0.6,
+   "speed": 0.9
+  },
+  {
+   "id": "s8",
+   "g": "g8",
+   "slot": [
+    27,
+    30
+   ],
+   "B": "दुनिया भर का ज्ञान उसके पास था।",
+   "A": "Duniya bhar ka gyaan uske paas tha.",
+   "cap": "Duniya bhar ka gyaan uske paas tha.",
+   "pause_after": 0.6,
+   "speed": 1.0
+  },
+  {
+   "id": "s9",
+   "g": "g9",
+   "slot": [
+    30,
+    34
+   ],
+   "B": "पर लगाम उसके हाथ में नहीं थी। भावों के हाथ में थी।",
+   "A": "Par lagam uske haath mein nahi thi. Bhaavon ke haath mein thi.",
+   "cap": "Par lagam uske haath mein nahi thi. Bhaavon ke haath mein thi.",
+   "pause_after": 0.6,
+   "speed": 1.0
+  },
+  {
+   "id": "s10",
+   "g": "g10",
+   "slot": [
+    34,
+    38
+   ],
+   "B": "उसे पता था सही क्या है। फिर भी गलत किया।",
+   "A": "Use pata tha sahi kya hai. Phir bhi galat kiya.",
+   "cap": "Use pata tha sahi kya hai. Phir bhi galat kiya.",
+   "pause_after": 0.6,
+   "speed": 0.95
+  },
+  {
+   "id": "s11",
+   "g": "g11",
+   "slot": [
+    38,
+    42
+   ],
+   "B": "क्योंकि जब अहंकार वाला सिर जागता है, बाकी नौ चुप हो जाते हैं।",
+   "A": "Kyunki jab ahankaar wala sir jaagta hai, baaki nau chup ho jaate hain.",
+   "cap": "Kyunki jab ahankaar wala sir jaagta hai, baaki nau chup ho jaate hain.",
+   "pause_after": 0.7,
+   "speed": 1.0
+  },
+  {
+   "id": "s12",
+   "g": "g12",
+   "slot": [
+    42,
+    46
+   ],
+   "B": "रावण राम के तीर से नहीं हारा।",
+   "A": "Ravan Ram ke teer se nahi haara.",
+   "cap": "Ravan Ram ke teer se nahi haara.",
+   "pause_after": 0.5,
+   "speed": 0.95
+  },
+  {
+   "id": "s13",
+   "g": "g13",
+   "slot": [
+    46,
+    50
+   ],
+   "B": "वो अपने एक सिर से हारा।",
+   "A": "Woh apne ek sir se haara.",
+   "cap": "Woh apne ek sir se haara.",
+   "pause_after": 0.7,
+   "speed": 0.95
+  },
+  {
+   "id": "s14",
+   "g": "g14",
+   "slot": [
+    50,
+    54
+   ],
+   "B": "आज भी समस्या टैलेंट नहीं है। समस्या ये है कि लगाम किस सिर के पास है।",
+   "A": "Aaj bhi samasya talent nahi hai. Samasya yeh hai ki lagam kis sir ke paas hai.",
+   "cap": "Aaj bhi samasya talent nahi hai. Samasya yeh hai ki lagam kis sir ke paas hai.",
+   "pause_after": 0.7,
+   "speed": 1.05
+  },
+  {
+   "id": "s15",
+   "g": "g15",
+   "slot": [
+    54,
+    60
+   ],
+   "B": "आपके दस सिर में से कौन सा अभी जागा हुआ है? कमेंट में लिखो।",
+   "A": "Aapke das sir mein se kaun sa abhi jaaga hua hai? Comment mein likho.",
+   "cap": "Aapke das sir mein se kaun sa abhi jaaga hua hai? Comment mein likho.",
+   "pause_after": 0,
+   "speed": 1.0,
+   "inner_pause": [
+    [
+     "है",
+     0.3
+    ]
+   ]
+  }
+ ]
+}
