@@ -42,7 +42,7 @@ def fit(x, n):
 OV = A + '/ov/'
 tp = load(OV + 'tanpura-10-0075f0.mp3'); si = load(OV + 'sitar1-stacked-aif-edc1a4.mp3'); hb = load(OV + 'heartbeat-slow-tempo-984109.mp3')
 music = fit(tp, N) / (np.abs(tp).max() + 1e-9) * .5
-e1 = np.zeros(N, 'float32'); e1[(t >= 4) & (t < 16)] = 1; e1 = uniform_filter1d(e1, int(1.2 * SR)); music += fit(si, N) / (np.abs(si).max() + 1e-9) * .22 * e1
+e1 = np.zeros(N, 'float32'); e1[(t >= 4) & (t < 16)] = 1; e1 = uniform_filter1d(e1, int(1.2 * SR)); music += fit(si, N) / (np.abs(si).max() + 1e-9) * .14 * e1
 e2 = np.zeros(N, 'float32'); e2[(t >= 30) & (t < 42)] = 1; e2 = uniform_filter1d(e2, int(1.0 * SR)); music += fit(hb, N) / (np.abs(hb).max() + 1e-9) * .35 * e2
 # the verdict lands in silence: the bed drops out from the end of line 11 to "Ravan Ram ke teer se nahi haara"
 h0 = T('s11')['end'] + .05; h1 = T('s12')['start']; hole = np.ones(N, 'float32'); hole[(t > h0) & (t < h1 + .2)] = .1; hole = uniform_filter1d(hole, int(.2 * SR)); music *= hole
@@ -50,7 +50,13 @@ music[:int(.4 * SR)] *= np.linspace(0, 1, int(.4 * SR)); music[-int(1.2 * SR):] 
 amb = np.zeros(N, 'float32')
 # SFX (earshot bank renders): one drum beat per named bhaav and per part of the mind, as the script asks
 sfx = np.zeros(N, 'float32'); fx = {k: load(f'{A}/sfx/{k}.wav') for k in ('deep', 'short', 'shimmer', 'kick', 'drop', 'swell')}
-beats = [w[1] - .02 for w in T('s5')['words'][2:]] + [w[1] - .02 for w in T('s6')['words'][3:]]
+def after(sid, anchor, want):
+    ws = T(sid)['words']; k = next((i for i, w in enumerate(ws) if any(a in w[0] for a in anchor.split('|'))), -1); ws = ws[k + 1:]
+    out = [w[1] for w in ws]
+    while len(out) < want and ws:                       # Whisper fused two names into one word (e.g. "moh mad"): beat its middle too
+        j = max(range(len(ws)), key=lambda i: ws[i][2] - ws[i][1]); out.append((ws[j][1] + ws[j][2]) / 2); ws = ws[:j] + ws[j+1:]
+    return sorted(out)[:want]
+beats = [b - .02 for b in after('s5', 'भाव|बाव|भा', 6) + after('s6', 'चार', 4)]
 EV = [('swell', 0.0, .25)] + [('kick', b, .45) for b in beats] + [('deep', T('s7')['start'] - .05, .5), ('drop', T('s12')['start'] - .05, .5), ('deep', T('s13')['start'] - .05, .45), ('short', 53.9, .3)]
 for k, tt_, g in EV: put(sfx, fx[k] / (np.abs(fx[k]).max() + 1e-9), tt_, g)
 # voice-activity ducking with 120 ms look-ahead; carve 1.2-4.5 kHz from the bed under speech

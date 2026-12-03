@@ -45,24 +45,17 @@
     8,
     12
    ],
-   "B": "महान शिव भक्त। महान वीणा वादक। विद्वान।",
-   "A": "Mahan Shiv bhakt. Mahan veena vadak. Vidwan.",
-   "cap": "Mahan Shiv bhakt. Mahan veena vadak. Vidwan.",
+   "B": "महान शिव भक्त। महान वीणा वादक। विद्वान। तो दस सिर का मतलब क्या?",
+   "A": "Mahan Shiv bhakt. Mahan veena vadak. Vidwan. Toh das sir ka matlab kya?",
+   "cap": "Mahan Shiv bhakt. Mahan veena vadak. Vidwan. Toh das sir ka matlab kya?",
    "pause_after": 0.6,
-   "speed": 0.95
-  },
-  {
-   "id": "s4",
-   "g": "g4",
-   "slot": [
-    12,
-    16
-   ],
-   "B": "तो दस सिर का मतलब क्या?",
-   "A": "Toh das sir ka matlab kya?",
-   "cap": "Toh das sir ka matlab kya?",
-   "pause_after": 0.6,
-   "speed": 0.95
+   "speed": 0.95,
+   "inner_pause": [
+    [
+     "विद्वान|विदवान|विद्वा",
+     0.6
+    ]
+   ]
   },
   {
    "id": "s5",
