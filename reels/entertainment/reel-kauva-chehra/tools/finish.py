@@ -58,9 +58,31 @@ ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03)
 duck = 1 - .68 * uniform_filter1d(act, int(.25 * SR)); carve = band(music, 1200, 4500); bed = (music - .6 * carve * uniform_filter1d(act, int(.25 * SR))) * duck
 sfx_d = sfx * (1 - .85 * uniform_filter1d(act, int(.1 * SR)))   # effects step aside under every word
 amb = amb * (1 - .85 * uniform_filter1d(act, int(.15 * SR)))   # caws step aside under words, carry the gaps
-mix = voice * 1.0 + bed * .26 + amb * .5 + sfx_d * .55
+# earshot critique fixes: (1) an attack on every cut (airy whoosh peaking on the cut, a low hit on the reveals),
+# (2) a gong that rings out over the end card, (3) sub weight under reveals, (4) real stereo for music and crows
+CUTS = [4.0, 7.967, 11.967, 15.967, 19.967, 23.933, 26.933, 30.0, 34.0, 37.967, 41.967, 45.967, 49.967, 53.933, 56.933]
+fx2 = {k: load(f'{A}/sfx/{k}.wav') for k in ('whoosh_airy', 'kick_deep', 'timpani_hit', 'gong_hit')}
+def pk(x): e = uniform_filter1d(np.abs(x), int(.01 * SR)); return int(np.argmax(e)) / SR
+trL = np.zeros(N, 'float32'); trR = np.zeros(N, 'float32'); low = np.zeros(N, 'float32')
+wa = fx2['whoosh_airy'] / (np.abs(fx2['whoosh_airy']).max() + 1e-9)
+for i, c in enumerate(CUTS[:-1]):
+    pan = .3 if i % 2 else -.3; g = .32
+    put(trL, wa, c - .08 - pk(wa), g * (1 - pan)); put(trR, wa, c - .08 - pk(wa), g * (1 + pan))
+for k, c, g in (('kick_deep', 15.967, .5), ('kick_deep', 23.933, .7), ('timpani_hit', 37.967, .55), ('kick_deep', 53.933, .55)):
+    x = fx2[k] / (np.abs(fx2[k]).max() + 1e-9); e0 = int((pk(x) + .25) * SR); x = x.copy(); x[e0:] *= np.exp(-np.arange(len(x) - e0) / (.12 * SR))
+    put(low, x, c - .09 - pk(x), g * .55)
+low = sosfilt(butter(2, 160 / (SR / 2), output='sos'), low).astype('float32') * 1.6
+gong = fx2['gong_hit'] / (np.abs(fx2['gong_hit']).max() + 1e-9); put(low, gong, 56.933 - pk(gong), .38)
+td = 1 - .75 * uniform_filter1d(act, int(.06 * SR))       # transitions keep their attack, softened under words
+trL *= td; trR *= td; low *= (1 - .7 * uniform_filter1d(act, int(.06 * SR)))
+mix = voice * 1.0 + bed * .26 + amb * .5 + sfx_d * .55 + .5 * (trL + trR) + low
+# stereo: voice centre; music widened (12 ms Haas + opposite tilt), crows panned by a slow sweep
+d = int(.012 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
+pan = .55 * np.sin(2 * np.pi * t / 7.0).astype('float32'); aL = amb * (1 - pan); aR = amb * (1 + pan)
+mixL = voice + .26 * (.6 * bed + .4 * bR) + .5 * aL + .55 * sfx_d + trL + low
+mixR = voice + .26 * (.4 * bed + .6 * bR) + .5 * aR + .55 * sfx_d + trR + low
 # report: voice vs (music + amb + sfx) on 250 ms windows inside spoken words
-oth = bed * .26 + amb * .5 + sfx_d * .55; rat = []; worst = []
+oth = mix - voice; rat = []; worst = []
 for s in TL:
     for w in s['words']:
         a, b = int(w[1] * SR), int(w[2] * SR)
@@ -68,7 +90,7 @@ for s in TL:
             j = min(b, i + int(.25 * SR)); vv = voice[i:j]; oo = oth[i:j]
             if len(vv) < SR // 20: continue
             rat.append(db(np.sqrt((vv ** 2).mean())) - db(np.sqrt((oo ** 2).mean()))); worst.append((round(float(rat[-1]), 1), round(i / SR, 2), w[0]))
-sf.write(W + '/mix-pre.wav', mix / (np.abs(mix).max() + 1e-9) * .9, SR)
+st = np.stack([mixL, mixR], 1); sf.write(W + '/mix-pre.wav', st / (np.abs(st).max() + 1e-9) * .9, SR)
 # two-pass loudnorm to -14 LUFS / -1.2 dBTP
 m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', W + '/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 js = json.loads(m1[m1.rindex('{'):m1.rindex('}') + 1])
