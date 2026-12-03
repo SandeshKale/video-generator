@@ -57,6 +57,7 @@ for k, tt_, g in EV: put(sfx, fx[k] / (np.abs(fx[k]).max() + 1e-9), tt_, g)
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
 duck = 1 - .68 * uniform_filter1d(act, int(.25 * SR)); carve = band(music, 1200, 4500); bed = (music - .6 * carve * uniform_filter1d(act, int(.25 * SR))) * duck
 sfx_d = sfx * (1 - .85 * uniform_filter1d(act, int(.1 * SR)))   # effects step aside under every word
+amb = amb * (1 - .85 * uniform_filter1d(act, int(.15 * SR)))   # caws step aside under words, carry the gaps
 mix = voice * 1.0 + bed * .26 + amb * .5 + sfx_d * .55
 # report: voice vs (music + amb + sfx) on 250 ms windows inside spoken words
 oth = bed * .26 + amb * .5 + sfx_d * .55; rat = []; worst = []
