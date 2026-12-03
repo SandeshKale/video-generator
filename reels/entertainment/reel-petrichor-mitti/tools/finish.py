@@ -42,42 +42,48 @@ def fit(x, n):
 import glob as _g
 OV = A + '/ov/'
 tp = load(OV + 'tanpura-drone-3-aif-8976a2.mp3'); rn = load(_g.glob(OV + 'raindrops-5edf55*')[0]); lv = load(_g.glob(OV + 'raindrops-falling-on-leaves*')[0])
-music = fit(tp, N) / (np.abs(tp).max() + 1e-9) * .5
+tp = tp[int(6 * SR):int(40 * SR)]   # the file fades to nothing after ~44 s: loop its strong middle
+music = fit(tp, N) / (np.abs(tp).max() + 1e-9) * .55
 # the first drop lands in near silence: the bed drops through the drop / bubble beats (24-30 s)
 hole = np.ones(N, 'float32'); hole[(t > 23.9) & (t < 30.0)] = .3; hole = uniform_filter1d(hole, int(.3 * SR)); music *= hole
 music[:int(.4 * SR)] *= np.linspace(0, 1, int(.4 * SR)); music[-int(.6 * SR):] *= np.linspace(1, 0, int(.6 * SR))
 # real CC0 rain: none while the soil is dry, swells in from the first drop (24 s), holds, eases under the question at the end
 rnn = fit(rn, N) / (np.abs(rn).max() + 1e-9); lvn = fit(lv, N) / (np.abs(lv).max() + 1e-9)
 env = np.interp(t, [0, 22, 26, 34, 52, 56, 60], [0, 0, .5, .85, .85, .55, .5]).astype('float32')
-amb = (rnn * .55 + lvn * .45) * env * .5
+amb = (rnn * .55 + lvn * .45) * env * .32
 # SFX (earshot bank renders) placed on spoken words / picture moments
 sfx = np.zeros(N, 'float32'); fx = {k: load(f'{A}/sfx/{k}.wav') for k in ('plop', 'pop', 'chime', 'bubbles')}
 def n1(x): return x / (np.abs(x).max() + 1e-9)
-EV = [('plop', wstart('s7', 'गिरती|गिर') - .02, .55), ('bubbles', wstart('s7', 'फँसता|फंसता|फस') - .05, .3), ('pop', wstart('s8', 'फूटता|फूट') - .02, .5),
-      ('chime', wstart('s10', 'बुलावा|बुला') - .05, .4)]
+EV = [('plop', wstart('s7', 'गिरती|किरती|गिर|किर') - .02, .55), ('bubbles', T('s7')['end'] + .1, .3), ('pop', wstart('s8', 'फूटता|पूटता|फूट|पूट') - .02, .5),
+      ('chime', T('s10')['end'] + .05, .4)]
 for k, tt_, g in EV: put(sfx, n1(fx[k]), tt_, g)
 # voice-activity ducking with 120 ms look-ahead; carve 1.2-4.5 kHz from the bed under speech
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
-duck = 1 - .68 * uniform_filter1d(act, int(.25 * SR)); carve = band(music, 1200, 4500); bed = (music - .6 * carve * uniform_filter1d(act, int(.25 * SR))) * duck
+duck = 1 - .62 * uniform_filter1d(act, int(.25 * SR)); carve = band(music, 1200, 4500); bed = (music - .6 * carve * uniform_filter1d(act, int(.25 * SR))) * duck
 sfx_d = sfx * (1 - .85 * uniform_filter1d(act, int(.1 * SR)))
-amb = amb * (1 - .6 * uniform_filter1d(act, int(.15 * SR)))      # rain sits lower under words, carries the gaps
+amb = amb * (1 - .88 * uniform_filter1d(act, int(.15 * SR)))      # rain sits lower under words, carries the gaps
 # earshot critique fixes: an attack on every cut (airy whoosh peaking just before the cut, a low hit on the reveals), a gong that rings
 # out through the end card, sub weight under reveals, real stereo for music and rain; transitions/hits step aside under words
 CUTS = [4.0, 7.967, 11.967, 15.967, 19.967, 23.933, 27.2, 30.0, 34.0, 37.967, 41.967, 45.967, 48.467, 49.967, 53.933, 56.933]
-fx2 = {k: load(f'{A}/sfx/{k}.wav') for k in ('whoosh_airy', 'kick_deep', 'timpani_hit', 'gong_hit')}
+fx2 = {k: load(f'{A}/sfx/{k}.wav') for k in ('whoosh_airy', 'kick_deep', 'timpani_hit', 'gong_hit', 'tap')}
 def pk(x): e = uniform_filter1d(np.abs(x), int(.01 * SR)); return int(np.argmax(e)) / SR
 def tail(x, keep=.25, tau=.12): e0 = int((pk(x) + keep) * SR); x = x.copy(); x[e0:] *= np.exp(-np.arange(len(x) - e0) / (tau * SR)); return x
 trL = np.zeros(N, 'float32'); trR = np.zeros(N, 'float32'); low = np.zeros(N, 'float32')
-wa = n1(fx2['whoosh_airy'])
+wa0 = n1(fx2['whoosh_airy']); _p = int(pk(wa0) * SR); wa = tail(wa0[max(0, _p - int(.45 * SR)):], .03, .04); wa[:int(.15 * SR)] *= np.linspace(0, 1, int(.15 * SR))
 for i, c in enumerate(CUTS):
     pan = .3 if i % 2 else -.3; g = .32
-    put(trL, wa, c - .08 - pk(wa), g * (1 - pan)); put(trR, wa, c - .08 - pk(wa), g * (1 + pan))
+    sv = [x['start'] for x in TL if c - .3 < x['start'] < c + .3]; cp = min(c - .22, sv[0] - .3) if sv else c - .22   # finish before the next line's first word
+    ev = [x['end'] for x in TL if cp - .5 < x['end'] < cp + .05]; cp = ev[0] + .5 if ev else cp   # and not over the tail of the previous line
+    put(trL, wa, cp - pk(wa), g * (1 - pan)); put(trR, wa, cp - pk(wa), g * (1 + pan))
 for k, c, g in (('kick_deep', 15.967, .5), ('kick_deep', 23.933, .6), ('timpani_hit', 37.967, .55), ('kick_deep', 53.933, .55)):
-    x = tail(n1(fx2[k])); put(low, x, c - .09 - pk(x), g * .55)
+    x = tail(n1(fx2[k]), .06, .05); put(low, x, c - .05 - pk(x), g * .45)
 low = sosfilt(butter(2, 160 / (SR / 2), output='sos'), low).astype('float32') * 1.6
-gong = n1(fx2['gong_hit']); put(low, gong, 56.933 - pk(gong), .38)      # rings over the end card to the last frame
+gong = n1(fx2['gong_hit']); put(low, gong, T('s16')['end'] + .05 - pk(gong), .34)      # rings over the end card to the last frame
 low *= (1 - .7 * uniform_filter1d(act, int(.06 * SR))); low[int(56.8 * SR):] = low[int(56.8 * SR):]   # (the gong may overlap the closing word on purpose)
 td = 1 - .75 * uniform_filter1d(act, int(.06 * SR)); trL *= td; trR *= td
+tp_ = n1(fx2['tap']); tapb = np.zeros(N, 'float32')
+for c in CUTS: put(tapb, tp_, c - pk(tp_), .5)      # a soft tactile tick exactly on every cut (earshot: sound must attack on the picture event)
+tapb *= (1 - .4 * uniform_filter1d(act, int(.04 * SR))); trL += tapb; trR += tapb
 mix = voice + bed * .26 + amb * .5 + sfx_d * .55 + .5 * (trL + trR) + low
 d = int(.012 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
 pan = .55 * np.sin(2 * np.pi * t / 7.0).astype('float32'); aL = amb * (1 - pan); aR = amb * (1 + pan)
@@ -92,6 +98,8 @@ for s in TL:
             j = min(b, i + int(.25 * SR)); vv = voice[i:j]; oo = oth[i:j]
             if len(vv) < SR // 20: continue
             rat.append(db(np.sqrt((vv ** 2).mean())) - db(np.sqrt((oo ** 2).mean()))); worst.append((round(float(rat[-1]), 1), round(i / SR, 2), w[0]))
+            if os.environ.get('DBG') and rat[-1] < 8:
+                cm = dict(bed=bed * .26, amb=amb * .5, sfx=sfx_d * .55, tr=.5 * (trL + trR), low=low); print('LOW', round(float(rat[-1]), 1), round(i / SR, 2), w[0], {k: round(float(db(np.sqrt((v[i:j] ** 2).mean()))), 1) for k, v in cm.items()}, 'voice', round(float(db(np.sqrt((vv ** 2).mean()))), 1))
 st = np.stack([mixL, mixR], 1); sf.write(W + '/mix-pre.wav', st / (np.abs(st).max() + 1e-9) * .9, SR)
 # two-pass loudnorm to -14 LUFS / -1.2 dBTP
 m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', W + '/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
