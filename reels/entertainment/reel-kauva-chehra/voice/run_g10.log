@@ -1,0 +1,23 @@
+/usr/local/lib/python3.13/site-packages/pydub/utils.py:300: SyntaxWarning: invalid escape sequence '\('
+  m = re.match('([su]([0-9]{1,2})p?) \(([0-9]{1,2}) bit\)$', token)
+/usr/local/lib/python3.13/site-packages/pydub/utils.py:301: SyntaxWarning: invalid escape sequence '\('
+  m2 = re.match('([su]([0-9]{1,2})p?)( \(default\))?$', token)
+/usr/local/lib/python3.13/site-packages/pydub/utils.py:310: SyntaxWarning: invalid escape sequence '\('
+  elif re.match('(flt)p?( \(default\))?$', token):
+/usr/local/lib/python3.13/site-packages/pydub/utils.py:314: SyntaxWarning: invalid escape sequence '\('
+  elif re.match('(dbl)p?( \(default\))?$', token):
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 9181.31it/s]
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files:  23%|██▎       | 3/13 [00:00<00:00, 22.40it/s]Fetching 13 files:  77%|███████▋  | 10/13 [00:00<00:00, 22.49it/s]Fetching 13 files:  92%|█████████▏| 12/13 [00:12<00:00, 22.49it/s]Fetching 13 files: 100%|██████████| 13/13 [00:26<00:00,  2.83s/it]Fetching 13 files: 100%|██████████| 13/13 [00:26<00:00,  2.05s/it]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 193/313 [00:00<00:00, 1926.41it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 2586.40it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  42%|████▏     | 222/527 [00:00<00:00, 2217.15it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 2858.03it/s]
+/usr/local/lib/python3.13/site-packages/torch/nn/functional.py:6876: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+ref f0 134
+g10 0 pitch-var 3.3st ratio 92 terms 100 f0 130 sim 0.951 longest-silence 0.27 rate 3.5 cov 0.85 dur 3.28s score 51.3 (76s)
+g10 1 pitch-var 3.2st ratio 92 terms 100 f0 135 sim 0.932 longest-silence 0.10 rate 3.7 cov 0.85 dur 2.98s score 53.1 (77s)
+g10 2 pitch-var 3.8st ratio 98 terms 100 f0 128 sim 0.887 longest-silence 0.18 rate 3.9 cov 0.96 dur 3.14s score 87.0 (76s)
+g10 3 pitch-var 3.2st ratio 85 terms 100 f0 128 sim 0.930 longest-silence 0.31 rate 3.5 cov 0.81 dur 3.21s score 45.3 (77s)
+g11 0 pitch-var 4.6st ratio 100 terms 100 f0 183 sim 0.900 longest-silence 0.07 rate 3.5 cov 1.00 dur 1.51s score 75.0 (58s)
+g11 1 pitch-var 3.8st ratio 100 terms 100 f0 152 sim 0.923 longest-silence 0.05 rate 3.3 cov 1.00 dur 1.59s score 95.3 (58s)
+worker done ['g10', 'g11']
