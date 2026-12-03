@@ -1,0 +1,21 @@
+/usr/local/lib/python3.13/site-packages/pydub/utils.py:300: SyntaxWarning: invalid escape sequence '\('
+  m = re.match('([su]([0-9]{1,2})p?) \(([0-9]{1,2}) bit\)$', token)
+/usr/local/lib/python3.13/site-packages/pydub/utils.py:301: SyntaxWarning: invalid escape sequence '\('
+  m2 = re.match('([su]([0-9]{1,2})p?)( \(default\))?$', token)
+/usr/local/lib/python3.13/site-packages/pydub/utils.py:310: SyntaxWarning: invalid escape sequence '\('
+  elif re.match('(flt)p?( \(default\))?$', token):
+/usr/local/lib/python3.13/site-packages/pydub/utils.py:314: SyntaxWarning: invalid escape sequence '\('
+  elif re.match('(dbl)p?( \(default\))?$', token):
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 9337.92it/s]
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files:  23%|██▎       | 3/13 [00:00<00:00, 18.45it/s]Fetching 13 files:  54%|█████▍    | 7/13 [00:00<00:00, 27.24it/s]Fetching 13 files:  77%|███████▋  | 10/13 [00:00<00:00, 24.89it/s]Fetching 13 files:  92%|█████████▏| 12/13 [00:15<00:00, 24.89it/s]Fetching 13 files: 100%|██████████| 13/13 [00:18<00:00,  2.28s/it]Fetching 13 files: 100%|██████████| 13/13 [00:18<00:00,  1.44s/it]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 180/313 [00:00<00:00, 1798.23it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 2457.05it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 198/527 [00:00<00:00, 1966.35it/s]Loading weights:  80%|███████▉  | 421/527 [00:00<00:00, 2118.40it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 2560.22it/s]
+/usr/local/lib/python3.13/site-packages/torch/nn/functional.py:6876: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+ref f0 134
+g4 0 pitch-var 3.0st ratio 89 terms 87 f0 148 sim 0.953 longest-silence 0.05 rate 4.0 cov 1.00 dur 2.28s score 93.6 (50s)
+g5 0 pitch-var 4.2st ratio 91 terms 100 f0 182 sim 0.961 longest-silence 0.05 rate 3.9 cov 0.94 dur 1.96s score 78.4 (47s)
+g5 1 pitch-var 5.0st ratio 97 terms 100 f0 155 sim 0.935 longest-silence 0.07 rate 3.8 cov 0.94 dur 1.95s score 92.9 (53s)
+g6 0 pitch-var 2.4st ratio 94 terms 100 f0 140 sim 0.917 longest-silence 0.05 rate 3.7 cov 1.00 dur 1.96s score 92.7 (51s)
+worker done ['g4', 'g5', 'g6']
