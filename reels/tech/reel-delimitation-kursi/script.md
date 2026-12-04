@@ -67,3 +67,15 @@ Families used: Blender PBR/instancing, brick pawns, transmission/particles, data
 
 ## Audio brief
 Marimba/vibraphone score (data-physical palette); the material's own foley: acrylic chair "toks", brass tenth-chair mallet note climbing a pentatonic scale with the count; ice-crack on the freeze, stamp on PASSED, a held low hit before the "not law yet" beat. Voice: OmniVoice clone, 17 breath groups, no pause cutting; earshot `critique` on the final MP4 is a gate (sync ≥45%, music present ≥62%, no dead air).
+
+## Worker pool (standing rule 4 Dec 2026: reuse existing cloud sessions via create_trigger persistent_session_id)
+| Session id | Title | Has installed |
+|---|---|---|
+| session_01TNPvSpgYiQBcRnopEcf3rj | MBH render: hook | bpy, pillow, repo checkout (stale: git pull first) |
+| session_01TNPvSoBYAvQaCK2dpHseQE | MBH render: patti | bpy |
+| session_01TNPvSpujxnjM3etjzfSrbg | MBH render: totals | bpy |
+| session_01TNPvSq2v4HPnqz4yBtuA1i | MBH render: army + toll | bpy |
+| session_01TNPvSnuG93WomVme7S4hPq | MBH render: eighteen + ask | bpy |
+| session_01TNPvSmqPSZDaY2BNcdDZmi / session_01TNPvSosDsnU5fVgkE6q6qj / session_01TNPvSnD5uw6nUavU9JJXex / session_01TNPvSnob4ixQ7NQqHhc8jq | DELIM voice A / B(g6-9) / C(g10-13) / D(g14-17) | OmniVoice, torch, whisper (no bpy yet) |
+| session_01TNPvSoUbbMCTSZuHv3TqA9 / session_01TNPvSm4wFHUfWDvKEvd9g4 / session_01TNPvSpJXtADvLaSBq5KPEU | PETRICHOR voice a / b / c | OmniVoice |
+Archived (Kauva voice, MBH v2 renders) are not part of the pool unless unarchived.

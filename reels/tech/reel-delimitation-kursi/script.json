@@ -12,8 +12,8 @@
   {
    "id": "s2",
    "g": "g2",
-   "B": "लोक सभा में पाँच सौ तैंतालीस कुर्सियाँ हैं। हर कुर्सी पर एक सांसद।",
-   "A": "Lok Sabha mein 543 kursiyan hain. Har kursi par ek saansad.",
+   "B": "लोक सभा में पाँच सौ तैंतालीस कुर्सियाँ हैं। हर कुर्सी पर एक एमपी।",
+   "A": "Lok Sabha mein 543 kursiyan hain. Har kursi par ek MP.",
    "cap": "Lok Sabha mein 543 kursiyan hain. Har kursi par ek MP.",
    "pause_after": 0.5,
    "speed": 1.0
@@ -66,8 +66,17 @@
   {
    "id": "s8",
    "g": "g8",
-   "B": "इसलिए संसद ने नया फ़ॉर्मूला पास किया: हर राज्य की कुर्सियाँ पचास परसेंट बढ़ेंगी। यूपी की अस्सी से एक सौ बीस, तमिलनाडु की उनतालीस से उनसठ।",
-   "A": "Isliye Sansad ne naya formula paas kiya: har rajya ki kursiyan 50 percent badhengi. UP ki 80 se 120, Tamil Nadu ki 39 se 59.",
+   "B": "इसलिए संसद ने नया फ़ॉर्मूला पास किया: हर राज्य की कुर्सियाँ पचास परसेंट बढ़ेंगी।",
+   "A": "Isliye Sansad ne naya formula paas kiya: har rajya ki kursiyan 50 percent badhengi.",
+   "cap": "Isliye Sansad ne naya formula paas kiya: har rajya ki kursiyan 50 percent badhengi. UP ki 80 se 120, Tamil Nadu ki 39 se 59.",
+   "pause_after": 0.35,
+   "speed": 1.0
+  },
+  {
+   "id": "s8b",
+   "g": "g8b",
+   "B": "यूपी की अस्सी से एक सौ बीस, तमिलनाडु की उनतालीस से उनसठ।",
+   "A": "UP ki 80 se 120, Tamil Nadu ki 39 se 59.",
    "cap": "Isliye Sansad ne naya formula paas kiya: har rajya ki kursiyan 50 percent badhengi. UP ki 80 se 120, Tamil Nadu ki 39 se 59.",
    "pause_after": 0.6,
    "speed": 1.0
@@ -84,8 +93,8 @@
   {
    "id": "s10",
    "g": "g10",
-   "B": "पर उत्तर का सवाल यहीं है। पीआरएस के हिसाब से, तमिलनाडु को बत्तीस परसेंट ज़्यादा सीटें मिलती हैं, और बिहार को बाईस परसेंट कम।",
-   "A": "Par uttar ka sawaal yahin hai. PRS ke hisaab se, Tamil Nadu ko 32 percent zyada seats milti hain, aur Bihar ko 22 percent kam.",
+   "B": "पर उत्तर का सवाल यहीं है। पीआरएस के हिसाब से, तमिलनाडु को बत्तीस परसेंट ज़्यादा प्रतिनिधित्व मिलता है, और बिहार को बाईस परसेंट कम।",
+   "A": "Par uttar ka sawaal yahin hai. PRS ke hisaab se, Tamil Nadu ko 32 percent zyada pratinidhitva milta hai, aur Bihar ko 22 percent kam.",
    "cap": "Par uttar ka sawaal yahin hai. PRS ke hisaab se, Tamil Nadu ko 32 percent zyada pratinidhitva milta hai, aur Bihar ko 22 percent kam.",
    "pause_after": 0.5,
    "speed": 1.0
