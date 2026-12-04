@@ -12,8 +12,8 @@
   {
    "id": "s2",
    "g": "g2",
-   "B": "लोक सभा में पाँच सौ तैंतालीस कुर्सियाँ हैं। हर कुर्सी पर एक एमपी।",
-   "A": "Lok Sabha mein 543 kursiyan hain. Har kursi par ek MP.",
+   "B": "लोक सभा में पाँच सौ तैंतालीस कुर्सियाँ हैं। हर कुर्सी पर एक सांसद।",
+   "A": "Lok Sabha mein 543 kursiyan hain. Har kursi par ek saansad.",
    "cap": "Lok Sabha mein 543 kursiyan hain. Har kursi par ek MP.",
    "pause_after": 0.5,
    "speed": 1.0
