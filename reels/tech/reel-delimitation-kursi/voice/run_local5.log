@@ -1,0 +1,21 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 12230.84it/s]
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 1886.78it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 3273.29it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 201/527 [00:00<00:00, 1994.27it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 2879.73it/s]
+/usr/local/lib/python3.11/dist-packages/torch/nn/functional.py:6876: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+ref f0 134
+g8 0 pitch-var 3.9st ratio 81 terms 100 f0 140 sim 0.961 longest-silence 0.08 rate 3.3 cov 0.85 dur 4.30s score 58.4 (66s)
+g8 1 pitch-var 3.3st ratio 82 terms 100 f0 134 sim 0.968 longest-silence 0.09 rate 3.3 cov 0.87 dur 4.32s score 53.7 (75s)
+g8 2 pitch-var 3.4st ratio 81 terms 100 f0 143 sim 0.965 longest-silence 0.10 rate 3.3 cov 0.85 dur 4.29s score 58.5 (73s)
+g8 3 pitch-var 3.0st ratio 82 terms 100 f0 138 sim 0.958 longest-silence 0.07 rate 3.3 cov 0.87 dur 4.32s score 53.9 (73s)
+g8 4 pitch-var 3.2st ratio 81 terms 100 f0 142 sim 0.978 longest-silence 0.28 rate 3.3 cov 0.90 dur 4.29s score 59.4 (74s)
+g8 5 pitch-var 3.6st ratio 79 terms 100 f0 142 sim 0.974 longest-silence 0.08 rate 3.3 cov 0.87 dur 4.25s score 59.9 (73s)
+g8 6 pitch-var 4.3st ratio 81 terms 100 f0 157 sim 0.969 longest-silence 0.16 rate 3.3 cov 0.85 dur 4.28s score 50.0 (74s)
+g8 7 pitch-var 3.7st ratio 81 terms 100 f0 163 sim 0.957 longest-silence 0.09 rate 3.3 cov 0.85 dur 4.28s score 44.3 (74s)
+g8b 0 pitch-var 3.9st ratio 62 terms 100 f0 147 sim 0.967 longest-silence 0.07 rate 3.3 cov 0.80 dur 3.27s score 51.6 (65s)
+g8b 1 pitch-var 3.8st ratio 53 terms 100 f0 170 sim 0.974 longest-silence 0.07 rate 3.4 cov 0.80 dur 3.21s score 32.5 (61s)
+g8b 2 pitch-var 3.4st ratio 62 terms 100 f0 148 sim 0.935 longest-silence 0.08 rate 3.3 cov 0.80 dur 3.17s score 46.8 (58s)
+g8b 3 pitch-var 3.4st ratio 62 terms 100 f0 143 sim 0.952 longest-silence 0.08 rate 3.3 cov 0.80 dur 3.24s score 52.2 (59s)
+worker done ['g8', 'g8b']
