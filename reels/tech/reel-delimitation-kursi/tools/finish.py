@@ -71,8 +71,8 @@ for code, old, new in TLs:
     for i in range(old, new): land.append(f0 + (ORD[code] * .06 + (i - old) / max(1, new - old) * .5) * durf / 1.6 + .45 * .55)
 land.sort(); print('new chairs landing', len(land), round(land[0], 1), round(land[-1], 1), flush=True)
 for n, tl_ in enumerate(land):
-    if n % 4 == 0: put(sfx, n1(fx['tick_glass']) * (.5 if n % 20 else .8), tl_, .09)
-    if (n + 1) % 10 == 0: put(sfx, mar(pent(8 + (n + 1) // 10, 261.63), 1.2, .9), tl_, .22)   # every tenth new chair rings a note climbing the scale
+    if n % 4 == 0: put(sfx, n1(fx['tick_glass']) * (.18 if n % 20 else .3), tl_, .09)
+    if (n + 1) % 10 == 0: put(sfx, mar(pent(8 + (n + 1) // 10, 261.63), 1.2, .35), tl_, .22)   # every tenth new chair rings a note climbing the scale
 put(sfx, n1(fx['land']) * 1.0, wstart('s4', 'रोक|राक') - .2 + 1.2, .6); put(sfx, n1(fx['crack']), wstart('s4', 'रोक|राक') - .2 + 1.4, .45)
 put(sfx, n1(fx['coins']), wstart('s5', 'इक्कीस') - .1, .3); put(sfx, n1(fx['slice']), EV_['proj'] - .2, .4)
 put(sfx, n1(fx['gavel']) , EV_['stamp'], .8); put(sfx, n1(fx['timpani_hit']), EV_['stamp'], .5)
@@ -80,8 +80,8 @@ for n in range(3): put(sfx, n1(fx['slice']), EV_['lines'] + .2 + n * .7 + .5, .3
 put(sfx, n1(mar(pent(9, 261.63), 1.4, 1.0)), EV_['women'], .3); put(sfx, n1(mar(pent(12, 261.63), 1.4, 1.0)), EV_['women'] + .3, .3)
 # ---- ducking under the voice
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
-duck = 1 - .6 * uniform_filter1d(act, int(.25 * SR)); carve = band(music, 1200, 4500); bed = (music - .6 * carve * uniform_filter1d(act, int(.25 * SR))) * duck
-sfx_d = sfx * (1 - .7 * uniform_filter1d(act, int(.08 * SR)))
+duck = 1 - .8 * uniform_filter1d(act, int(.25 * SR)); carve = band(music, 1200, 4500); bed = (music - .6 * carve * uniform_filter1d(act, int(.25 * SR))) * duck
+sfx_d = sfx * (1 - .92 * uniform_filter1d(act, int(.08 * SR)))
 # ---- scene moves: tap exactly on each scene start (sync), soft whoosh finishing before the next line's first word, low hit on the big turns
 tapb = np.zeros(N, 'float32'); trL = np.zeros(N, 'float32'); trR = np.zeros(N, 'float32'); low = np.zeros(N, 'float32')
 wa0 = n1(fx['whoosh_airy']); _p = int(pk(wa0) * SR); wa = tail(wa0[max(0, _p - int(.45 * SR)):], .03, .04); wa[:int(.15 * SR)] *= np.linspace(0, 1, int(.15 * SR)); tp_ = n1(fx['tap'])
@@ -93,12 +93,12 @@ for k, c, g in (('kick_deep', SCN['freeze'], .4), ('kick_deep', SCN['plus'], .45
     x = tail(n1(fx[k]), .06, .05); put(low, x, c - .05 - pk(x), g * .45)
 low = sosfilt(butter(2, 160 / (SR / 2), output='sos'), low).astype('float32') * 1.6
 gong = n1(fx['gong_hit']); put(low, gong, wend('s17', 'डॉट|सी|ओ', True) + .05 - pk(gong), .34)      # rings over the end card to the last frame
-low *= (1 - .7 * uniform_filter1d(act, int(.06 * SR))); td = 1 - .75 * uniform_filter1d(act, int(.06 * SR)); trL *= td; trR *= td
+low *= (1 - .7 * uniform_filter1d(act, int(.06 * SR))); td = 1 - .75 * uniform_filter1d(act, int(.06 * SR)); trL *= td * .6; trR *= td * .6
 tapb *= (1 - .4 * uniform_filter1d(act, int(.04 * SR))); trL += tapb; trR += tapb
-mix = voice + bed * .3 + sfx_d * .8 + .5 * (trL + trR) + low
+mix = voice + bed * .15 + sfx_d * .8 + .5 * (trL + trR) + low
 d = int(.012 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
-mixL = voice + .3 * (.6 * bed + .4 * bR) + .8 * sfx_d + trL + low
-mixR = voice + .3 * (.4 * bed + .6 * bR) + .8 * sfx_d + trR + low
+mixL = voice + .15 * (.6 * bed + .4 * bR) + .8 * sfx_d + trL + low
+mixR = voice + .15 * (.4 * bed + .6 * bR) + .8 * sfx_d + trR + low
 # report: voice vs (music + amb + sfx) on 250 ms windows inside spoken words
 oth = mix - voice; rat = []; worst = []
 for s in TL:
@@ -109,7 +109,7 @@ for s in TL:
             if len(vv) < SR // 20: continue
             rat.append(db(np.sqrt((vv ** 2).mean())) - db(np.sqrt((oo ** 2).mean()))); worst.append((round(float(rat[-1]), 1), round(i / SR, 2), w[0]))
             if os.environ.get('DBG') and rat[-1] < 8:
-                cm = dict(bed=bed * .26, amb=amb * .5, sfx=sfx_d * .55, tr=.5 * (trL + trR), low=low); print('LOW', round(float(rat[-1]), 1), round(i / SR, 2), w[0], {k: round(float(db(np.sqrt((v[i:j] ** 2).mean()))), 1) for k, v in cm.items()}, 'voice', round(float(db(np.sqrt((vv ** 2).mean()))), 1))
+                cm = dict(bed=bed * .26, sfx=sfx_d * .55, tr=.5 * (trL + trR), low=low); print('LOW', round(float(rat[-1]), 1), round(i / SR, 2), w[0], {k: round(float(db(np.sqrt((v[i:j] ** 2).mean()))), 1) for k, v in cm.items()}, 'voice', round(float(db(np.sqrt((vv ** 2).mean()))), 1))
 st = np.stack([mixL, mixR], 1); sf.write(W + '/mix-pre.wav', st / (np.abs(st).max() + 1e-9) * .9, SR)
 # two-pass loudnorm to -14 LUFS / -1.2 dBTP
 m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', W + '/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
@@ -117,7 +117,7 @@ js = json.loads(m1[m1.rindex('{'):m1.rindex('}') + 1])
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', W + '/mix-pre.wav', '-af', f"loudnorm=I=-14:TP=-1.2:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true", '-ar', '48000', '-ac', '2', A + '/final.wav'], check=True)
 m2 = subprocess.run(['ffmpeg', '-hide_banner', '-i', A + '/final.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 lufs = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m2)[-1]); tp = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', m2)[-1])
-rep = dict(lufs=lufs, true_peak=tp, voice_over_rest_db=dict(median=round(float(np.median(rat)), 1), p10=round(float(np.percentile(rat, 10)), 1), min=round(float(np.min(rat)), 1), n=len(rat)), events=[(k, round(x, 2)) for k, x, _ in EV], auditioned=False)
+rep = dict(lufs=lufs, true_peak=tp, voice_over_rest_db=dict(median=round(float(np.median(rat)), 1), p10=round(float(np.percentile(rat, 10)), 1), min=round(float(np.min(rat)), 1), n=len(rat)), auditioned=False)
 rep['worst_windows'] = sorted(worst)[:6]; json.dump(rep, open(A + '/mix-report.json', 'w'), ensure_ascii=False, indent=1); print('mix', rep, flush=True)
 
 # ---------------------------------------------------------------- captions (Roman Hinglish, plain, word highlight)

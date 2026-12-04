@@ -150,8 +150,8 @@ KEYS = [  # (time, (loc, tgt, lens))  authored moves; between keys: ease-in-out;
  (WS(9, '824|आठ') + 1.4, P(MAIN, (0, -11.2, 15.2), (0, -.9, 0), 44)),
  (SC['votes'] - .1, P(MAIN, (0, -11.2, 15.2), (0, -.9, 0), 44)),
  (SC['votes'] + .9, P(VT, (0, -6.2, 8.4), (0, 0, .3), 40)),
- (SC['women'] - .1, P(VT, (0, -6.2, 8.4), (0, 0, .3), 40)),
- (SC['women'] + 1.0, P(MAIN, (0, -2.2, 17.5), (0, -.5, 0), 40)),
+ (SC['women'] - .35, P(VT, (0, -6.2, 8.4), (0, 0, .3), 40)),
+ (SC['women'] + .45, P(MAIN, (0, -2.2, 17.5), (0, -.5, 0), 40)),
  (SC['lines'] - .1, P(MAIN, (0, -2.2, 17.5), (0, -.5, 0), 40)),
  (SC['lines'] + .9, P(LN, (0, -5.4, 7.0), (0, .2, 0), 38)),
  (SC['law'] - .1, P(LN, (0, -5.4, 7.0), (0, .2, 0), 38)),
@@ -240,15 +240,15 @@ def plan():
     PAPER('UP: 80 seats', BT.INTER_XBOLD, 76, 0, .385, SC['n543'] + 1.2, SC['rule'], INK); PAPER('brass chair = every 10th', BT.PLEX_SEMI, 38, 0, .31, SC['n543'] + 1.8, SC['rule'])
     L('EQUAL PEOPLE PER CHAIR', BT.ANTON, 100, 0, .385, INK, SC['rule'] + .8, SC['freeze'], outline=(wh, 5)); L('to REDRAW AFTER EVERY CENSUS = DELIMITATION', BT.PLEX_SEMI, 32, 0, .31, SUB, WS(3, 'डिलिमिटेशन|डिलिमि|डिलि') - .3, SC['freeze'], outline=(wh, 5))
     L('FROZEN SINCE 1971', BT.ANTON, 100, 0, .385, INK, SC['freeze'] + .6, SC['pop'], outline=(wh, 5)); L('543 to 543', BT.INTER_XBOLD, 128, 0, -.09, ACC, WS(4, 'रोक|राक') + .5, SC['pop'], outline=(wh, 6)); L('Source: PRS, Issues paper (Nov 2026)', BT.PLEX_SEMI, 32, 0, .265, SUB, SC['freeze'] + 1.0, SC['pop'], outline=(wh, 5))
-    L('1971: 55 crore', BT.INTER_XBOLD, 64, -.17, .385, INK, WS(5, 'पचपन') - .1, SC['proj'], outline=(wh, 5)); L('2011: 121 crore', BT.INTER_XBOLD, 64, .17, .385, ACC, WS(5, 'इक्कीस') - .1, SC['proj'], outline=(wh, 5)); L('1 brick = 1 crore people · same 543 chairs', BT.PLEX_SEMI, 32, 0, .31, SUB, WS(5, 'पचपन') - .1, SC['proj'], outline=(wh, 5))
+    L('1971: 55 crore', BT.INTER_XBOLD, 54, -.19, .385, INK, WS(5, 'पचपन') - .1, SC['proj'], outline=(wh, 5)); L('2011: 121 crore', BT.INTER_XBOLD, 54, .2, .385, ACC, WS(5, 'इक्कीस') - .1, SC['proj'], outline=(wh, 5)); L('1 brick = 1 crore people · same 543 chairs', BT.PLEX_SEMI, 32, 0, .31, SUB, WS(5, 'पचपन') - .1, SC['proj'], outline=(wh, 5))
     L('IF SEATS FOLLOWED POPULATION*', BT.ANTON, 84, 0, .385, INK, SC['proj'] + .6, SC['plus'] - .2, outline=(wh, 5)); L('TN 39 to 32     UP 80 to 89', BT.INTER_XBOLD, 68, 0, -.09, ACC, WS(6, 'बत्तीस|32') - .3, SC['plus'] - .2, outline=(wh, 6)); L('*PRS ESTIMATE, not an outcome (2011 census, 543 seats)', BT.PLEX_SEMI, 32, 0, .265, SUB, WS(6, 'बत्तीस|32') - .3, SC['plus'] - .2, outline=(wh, 5))
     L('+50% FOR EVERY STATE', BT.ANTON, 100, 0, .385, INK, SC['plus'], SC['votes'], outline=(wh, 5)); L('Parliament passed it · law not complete yet', BT.PLEX_SEMI, 32, 0, .31, SUB, SC['plus'] + 1.0, SC['votes'], outline=(wh, 5))
     L('UP 80 to 120   TN 39 to 59', BT.INTER_XBOLD, 62, 0, -.155, ACC, WS('8b', 'एक सौ बीस|बीस|120') - .3, SC['votes'], outline=(wh, 6))
     L('STATE SHARE FROZEN TILL 2051', BT.ANTON, 72, 0, -.03, TEAL, WS(9, '2051|इक्यावन') - .4, SC['votes'], outline=(wh, 5)); L('Source: PRS, Constitution (132nd Amendment) Bill', BT.PLEX_SEMI, 32, 0, .265, SUB, SC['plus'] + 1.0, SC['votes'], outline=(wh, 5))
     L('ONE VOTE, SAME VALUE?', BT.ANTON, 104, 0, .385, INK, SC['votes'] + .6, SC['women'], outline=(wh, 5)); L('vs national average (PRS, 2027 projection)', BT.PLEX_SEMI, 32, 0, .31, SUB, SC['votes'] + 1.0, SC['women'], outline=(wh, 5))
-    L('TN +32%', BT.INTER_XBOLD, 84, -.2, -.09, TEAL, WS(10, 'बत्तीस|32') - .2, SC['women'], outline=(wh, 6)); L('BIHAR -22%', BT.INTER_XBOLD, 84, .2, -.09, ACC, WS(10, 'बाईस|बाइस|22') - .2, SC['women'], outline=(wh, 6))
+    L('TN +32%', BT.INTER_XBOLD, 72, -.22, -.09, TEAL, WS(10, 'बत्तीस|32') - .2, SC['women'], outline=(wh, 6)); L('BIHAR -22%', BT.INTER_XBOLD, 72, .22, -.09, ACC, WS(10, 'बाईस|बाइस|22') - .2, SC['women'], outline=(wh, 6))
     L('1 IN 3 CHAIRS', BT.ANTON, 118, 0, .385, INK, SC['women'] + .8, SC['lines'], outline=(wh, 5)); L('FOR WOMEN', BT.ANTON, 118, 0, .325, ACC, SC['women'] + .8, SC['lines'], outline=(wh, 5))
-    L('today ≈ 14% (reported)   to   33% of 824 ≈ 275', BT.PLEX_SEMI, 38, 0, -.15, SUB, WS(12, 'चौदह') - .2, ST(13) - .1, outline=(wh, 5)); L('WHEN? only after the first delimitation', BT.PLEX_SEMI, 40, 0, -.15, INK, ST(13) + .2, SC['lines'], outline=(wh, 5)); L('2029 depends on how fast the Commission works', BT.PLEX_SEMI, 32, 0, -.155, ACC, WS(13, '2029|उनतीस') - .2, SC['lines'], outline=(wh, 5))
+    L('today ~14% (reported)   to   33% of 824 = ~275', BT.PLEX_SEMI, 38, 0, -.15, SUB, max(WS(12, 'चौदह') - .2, SC['women'] + .9), ST(13) - .1, outline=(wh, 5)); L('WHEN? only after the first delimitation', BT.PLEX_SEMI, 40, 0, -.15, INK, ST(13) + .2, SC['lines'], outline=(wh, 5)); L('2029 depends on how fast the Commission works', BT.PLEX_SEMI, 32, 0, -.155, ACC, WS(13, '2029|उनतीस') - .2, SC['lines'], outline=(wh, 5))
     L('THE REAL GAME: THE LINES', BT.ANTON, 88, 0, .385, INK, SC['lines'] + .6, SC['law'], outline=(wh, 5)); L('Commission chair: chosen by the government', BT.PLEX_SEMI, 38, 0, -.15, INK, WS(14, 'अध्यक्ष') - .3, ST(15), outline=(wh, 5))
     L('OPPOSITION FEAR: lines may favour one side', BT.PLEX_SEMI, 38, 0, -.15, ACC, WS(15, 'विपक्षी') - .1, WS(15, 'दावा') - .2, outline=(wh, 5)); L("GOVT CLAIM: no state loses a seat", BT.PLEX_SEMI, 38, 0, -.15, TEAL, WS(15, 'दावा') - .1, SC['law'], outline=(wh, 5)); L('Source: PRS, Delimitation (Second) Bill', BT.PLEX_SEMI, 32, 0, .265, SUB, SC['lines'] + 1.0, SC['law'], outline=(wh, 5))
     L('NOT LAW YET', BT.ANTON, 130, 0, .385, ACC, SC['law'] + .4, SC['cta'], outline=(wh, 6)); L('needs 14 of 28 states + President', BT.PLEX_SEMI, 38, 0, .31, INK, WS(16, 'चौदह') - .2, SC['cta'], outline=(wh, 5)); L('Lok Sabha 363–166 · Rajya Sabha 3 Dec  (REPORTED)', BT.PLEX_SEMI, 32, 0, .265, SUB, SC['law'] + 1.0, SC['cta'], outline=(wh, 5))
