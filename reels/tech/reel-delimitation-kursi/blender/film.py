@@ -255,7 +255,7 @@ def plan():
     L('A: SEATS BY POPULATION', BT.INTER_XBOLD, 62, 0, .385, TEAL, SC['cta'] + .6, DUR - 3.2, outline=(wh, 6)); L('B: SHARE STAYS FROZEN', BT.INTER_XBOLD, 62, 0, .31, ACC, SC['cta'] + .9, DUR - 3.2, outline=(wh, 6))
 plan(); BT.init(1080, 1920)
 EVENTS = dict(feed0=WS(8, 'पचास|पचा'), ice=WS(4, 'रोक|राक'), proj=WS(6, 'बत्तीस|32'), law=SC['law'], stamp=SC['law'] + .4, women=WS(12, 'तिहाई'), lines=WS(14, 'लकीर'), dur=DUR, scenes=SC)
-json.dump(EVENTS, open(OUT + '/events.json', 'w'), indent=1)
+json.dump(EVENTS, open(OUT + '/events.json', 'w'), indent=1); json.dump(EVENTS, open(R + '/audio/events.json', 'w'), indent=1)
 N = int(round(DUR * FPS)); t00 = time.time()
 for f in ([int(x) for x in os.environ['FRAMES'].split(',')] if os.environ.get('FRAMES') else range(F0, min(F1, N))):
     t = f / FPS; fn = f'{OUT}/b{f:05d}.png'; fo = f'{OUT}/o{f:05d}.png'; ff = f'{OUT}/f{f:05d}.png'
