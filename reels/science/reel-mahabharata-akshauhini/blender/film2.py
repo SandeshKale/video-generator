@@ -102,10 +102,22 @@ def ratha_collection(S):
 def grid_cells(n, cell):
     k = math.ceil(math.sqrt(n)); pts = sorted(((i - (k - 1) / 2) * cell, (j - (k - 1) / 2) * cell) for i in range(k) for j in range(k))
     pts.sort(key=lambda p: (round(math.hypot(*p), 3), math.atan2(p[1], p[0]))); return pts[:n]
-def block_collection(S, n, cell, name):
+def patti_proxy(S):
+    """same footprint and colours as one patti, as 10 boxes: used where a patti is a few pixels wide (keeps 21,870 pattis inside 15 GB)"""
+    col = bpy.data.collections.new('pattiLo'); bpy.context.scene.collection.children.link(col)
+    def box(x, y, sx, sy, sz, m):
+        bpy.ops.mesh.primitive_cube_add(size=1); o = bpy.context.object; o.scale = (sx, sy, sz); o.location = (x, y, sz / 2); o.data.materials.append(m)
+        for c in list(o.users_collection): c.objects.unlink(o)
+        col.objects.link(o)
+    grey, wood, brown, man = mat_pbr('lo_e', '#6E6A66', .8), mat_pbr('lo_r', '#7A4A26', .6), mat_pbr('lo_h', '#5A3A24', .7), mat_pbr('lo_w', '#3A2A22', .7)
+    box(-1.6, 1.6, 1.4, 3.4, 3.0, grey); box(1.2, 1.7, 1.6, 2.2, 1.6, wood)
+    for k in range(3): box(-1.8 + k * 1.8, 0, .5, 2.2, 1.6, brown)
+    for k in range(5): box(-2.0 + k * 1.0, -1.6, .45, .35, 1.8, man)
+    hide_master(col); return col
+def block_collection(S, n, cell, name, src=None):
     col = bpy.data.collections.new(name); bpy.context.scene.collection.children.link(col)
     for (x, y) in grid_cells(n, cell):
-        e = bpy.data.objects.new('b', None); e.instance_type = 'COLLECTION'; e.instance_collection = S['patti']; col.objects.link(e); e.location = (x, y, 0)
+        e = bpy.data.objects.new('b', None); e.instance_type = 'COLLECTION'; e.instance_collection = src or S['patti']; col.objects.link(e); e.location = (x, y, 0)
     hide_master(col); return col
 # ================================================================== adi: palm leaves by diya light
 def build_adi():
@@ -129,7 +141,7 @@ def back_out(x):
     x = max(0., min(1., x)); c = 1.4; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
 # ================================================================== patti: one unit assembles on its words, camera orbits
 def build_patti():
-    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=7, sun_az=120, strength=.4, haze=0); ground(size=80000, scale=12000)
+    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=3.5, sun_az=195, strength=.35, haze=0); ground(size=600000, scale=90000)
     units(S); ratha_collection(S)
     S['rat'] = instance(S['rc'], name='r'); S['ele'] = instance(S['ec'], name='e'); S['hor'] = [instance(S['hc'], name=f'h{k}') for k in range(3)]; S['war'] = [instance(S['wc'], name=f'w{k}') for k in range(5)]
     S['flags'] = [standard(-8 + 4 * k, 9 + (k % 2) * 2, 5, ['#C8352A', '#D9B26A'][k % 2]) for k in range(5)]
@@ -144,16 +156,16 @@ def upd_patti(S, t):
     for j, h in enumerate(S['hor']): h.location = (lerp(-12 - 2 * j, -1.8 + j * 1.8, u), 0, 0); h.rotation_euler = (0, 0, math.radians(90))
     u = ease(t, cW - 1.2, cW + .8); warrior_pose(S['wa'], t, walk=1.0 - ease(t, cW + .5, cW + 1.0))
     for j, w in enumerate(S['war']): w.location = (-2.0 + j * 1.0, lerp(-14, -1.6, u), 0); w.rotation_euler = (0, 0, 0)
-    ang = math.radians(lerp(-38, 28, k)); r = lerp(15, 12, k); aim(S['cam'], (r * math.sin(ang), -r * math.cos(ang), lerp(4.5, 3.2, k)), (0, .4, .9)); S['cam'].data.dof.focus_distance = r
-    META.update(haze=.0018, haze_start=18, rays=.25, exposure=-.15, warm=.06)
+    ang = math.radians(lerp(-30, 26, k)); r = lerp(15, 12, k); aim(S['cam'], (r * math.sin(ang), r * math.cos(ang), lerp(3.8, 2.6, k)), (0, -.5, 1.2)); S['cam'].data.dof.focus_distance = r
+    META.update(haze=.0022, haze_start=16, rays=.45, exposure=-.3, warm=.07, contrast=1.3, sat=1.15)
 # ================================================================== ladder: x3 seven times, then x10 -- the formation multiplies, camera cranes to the sky
 def build_ladder():
-    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=12, sun_az=150, strength=.45, haze=0); ground(size=80000, scale=12000, disp=1.0)
+    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=4.0, sun_az=10, strength=.35, haze=0); ground(size=600000, scale=90000, disp=1.0)
     units(S); ratha_collection(S); S['patti'] = patti_collection(S)
     S['cells'] = grid_cells(2187, 8.0); S['inst'] = []
     for (x, y) in S['cells']:
         e = bpy.data.objects.new('pi', None); e.instance_type = 'COLLECTION'; e.instance_collection = S['patti']; bpy.context.scene.collection.objects.link(e); e.location = (x, y, -50); S['inst'].append(e)
-    S['blk'] = block_collection(S, 2187, 8.0, 'blk2187'); S['blocks'] = [instance(S['blk'], (-1 if False else 0, 0, -400), name=f'B{k}') for k in range(10)]
+    S['blk'] = block_collection(S, 2187, 8.0, 'blk2187', src=patti_proxy(S)); S['blocks'] = [instance(S['blk'], (-1 if False else 0, 0, -400), name=f'B{k}') for k in range(10)]
     S['cam'] = camera(30); return S
 def upd_ladder(S, t):
     a, b = shot_range('ladder'); t3a = C('s4', 'तीन'); t3b = C('s4', 'और') - .15; t10 = C('s4', 'दस'); dt = (t3b - t3a) / 7
@@ -168,11 +180,11 @@ def upd_ladder(S, t):
         if tenx <= .02: B.location.z = -400; continue
         gx, gy = (k % 5 - 2) * 390, (.5 if k < 5 else -.5) * 400; B.location = (gx * tenx, gy * tenx, 0 if k == 0 else lerp(-30, 0, ease(t, t10 + k * .06, t10 + k * .06 + .5)))
     hcam = span * 1.15 + 12; hs = ease(t, a, t3a + .3); hcam = lerp(12, hcam, max(hs, .0)) if t < t3a + .3 else hcam
-    p0 = Vector((0, -hcam * .55, hcam)); p1 = Vector((0, -2300, 650)); aim(S['cam'], p0.lerp(p1, tenx), Vector((0, 0, 0)).lerp(Vector((0, 150, 0)), tenx))
-    META.update(haze=.0003 if tenx < .5 else .00008, haze_start=60, rays=.15, exposure=-.1, warm=.05, contrast=1.25)
+    p0 = Vector((0, -hcam * 1.25, hcam * .62)); p1 = Vector((0, -2100, 420)); aim(S['cam'], p0.lerp(p1, tenx), Vector((0, hcam * .15, 0)).lerp(Vector((0, 250, 0)), tenx))
+    META.update(haze=.00006, haze_start=200, rays=0, exposure=-.35, warm=.08, contrast=1.38, sat=1.15)   # sun sits below the frame here: no rays, light haze (the first grade washed the field out)
 # ================================================================== totals: four pillars rise 1 : 1 : 3 : 5, each carrying its unit
 def build_totals():
-    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=5, sun_az=250, strength=.45, haze=0); ground(size=80000, scale=12000)
+    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=3.5, sun_az=12, strength=.35, haze=0); ground(size=600000, scale=90000)
     units(S); ratha_collection(S); S['pil'] = []
     for j, (unit, m) in enumerate((('rc', 1), ('ec', 1), ('hc', 3), ('wc', 5))):
         p = stone_pillar(1, 1.7 if unit in ('rc', 'ec') else 1.3); p.location = (j * 7.0 - 10.5, 0, 0); u = instance(S[unit], name='u' + unit)
@@ -186,10 +198,10 @@ def upd_totals(S, t):
         g = ease(t, c - .35, c + .45); h = .05 + 2.2 * m * g; p.scale.z = h; sh = .03 * math.sin(t * 40) * (1 - g) * (g > .01)
         p.location.x += 0; u.location = (p.location.x + sh, 0, h); u.rotation_euler = (0, 0, math.radians({'rc': 0, 'ec': 180, 'hc': 180, 'wc': 0}[unit] - 90 + (90 if unit == 'wc' else 0)))
     x = lerp(-11, 0, k); aim(S['cam'], (x, lerp(-21, -34, k), lerp(2.0, 9.0, k)), (x * .5, 0, lerp(2.5, 6.0, k)))
-    META.update(haze=.0012, haze_start=30, rays=.35, exposure=-.2, warm=.07)
+    META.update(haze=.0016, haze_start=28, rays=.55, exposure=-.3, warm=.08, contrast=1.3, sat=1.15)
 # ================================================================== army: 18 akshauhinis rise across the plain (aerial)
 def build_army():
-    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=6, sun_az=95, strength=.45, haze=0); ground(size=80000, scale=12000, disp=1.2)
+    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=3.5, sun_az=20, strength=.35, haze=0); ground(size=600000, scale=90000, disp=1.2)
     units(S); ratha_collection(S); S['patti'] = patti_collection(S); S['blk'] = block_collection(S, 400, 8.0, 'blk400')
     S['B'] = []
     for side in (-1, 1):
@@ -202,9 +214,9 @@ def upd_army(S, t):
     a, b = shot_range('army'); k = ease(t, a, b); bpy.context.scene.frame_set(int(t * 24)); a18 = C('s6', 'अठारह|18')
     for j, (e, (x, y)) in enumerate(S['B']):
         g = ease(t, a18 - .6 + j * .09, a18 - .2 + j * .09); e.location = (x, y, lerp(-25, 0, g))
-    ang = math.radians(lerp(-20, 15, k)); r = lerp(1100, 1900, k); hgt = lerp(160, 420, k)
+    ang = math.radians(lerp(-24, 12, k)); r = lerp(750, 1300, k); hgt = lerp(70, 230, k)
     aim(S['cam'], (r * math.sin(ang), -r * math.cos(ang), hgt), (0, 0, 0))
-    META.update(haze=.0002, haze_start=250, rays=.3, exposure=-.15, warm=.06, contrast=1.25)
+    META.update(haze=.00025, haze_start=250, rays=.5, exposure=-.25, warm=.08, contrast=1.32, sat=1.15)
 # ================================================================== stri: night after the war
 def build_stri():
     S = {}; _, sd, _ = sky(-4, 60, strength=.06, haze=0); sd.energy = 0; ground(size=400, scale=70)
@@ -224,27 +236,40 @@ def upd_stri(S, t):
     META.update(haze=.012, haze_start=8, haze_col=[.35, .4, .6], rays=0, exposure=.75, warm=.04, teal=.1, bloom=.4, vig=.5)
 # ================================================================== toll: one army block vs a 421-block red column rising into the sky
 def build_toll(clash=False):
-    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=2.5, sun_az=260, strength=.4, haze=0); ground(size=80000, scale=12000, disp=2)
+    S = {}; S['skyn'], _, S['sun'] = sky(sun_el=4, sun_az=240, strength=.4, haze=0); ground(size=8e6, scale=1.2e6, disp=2)   # the camera climbs 42 km: the plain must reach past its horizon
     units(S); ratha_collection(S); S['patti'] = patti_collection(S); S['blk'] = block_collection(S, 144, 8.0, 'blk144'); S['one'] = instance(S['blk'], (-140, 0, 0), name='one')
-    rm = mat_pbr('red', '#B8231A', .35, emit='#FF3A1A', estr=.6)
+    S['flags'] = [standard(-190 + 25 * k, -60, 9, ['#C8352A', '#D9B26A'][k % 2]) for k in range(5)]
+    for p, bn in S['flags']: p.scale = (2.5, 2.5, 2.5); bn.scale = (2.5, 2.5, 2.5); bn.location.z = 22.5 - 2.9
+    rm = mat_pbr('red', '#B8231A', .35, emit='#FF3A1A', estr=.35)
     bpy.ops.mesh.primitive_cube_add(size=1); c = bpy.context.object; c.scale = (96, 96, 96); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     for v in c.data.vertices: v.co.z += 48
     bv = c.modifiers.new('bv', 'BEVEL'); bv.width = 3; ar = c.modifiers.new('ar', 'ARRAY'); ar.use_relative_offset = False; ar.use_constant_offset = True; ar.constant_offset_displace = (0, 0, 100); ar.count = 1
     c.data.materials.append(rm); c.location = (120, 0, 0); S['col'] = c
-    if clash:
-        S['leaf'] = palm_leaf(3, length=1.0)
-    S['cam'] = camera(22 if not clash else 30); return S
+    bpy.ops.mesh.primitive_cube_add(size=96); d = bpy.context.object; d.data.materials.append(rm); S['drop'] = d          # the next block falling onto the stack
+    gl = bpy.data.lights.new('redglow', 'POINT'); gl.energy = 5e5; gl.color = (1, .25, .1); go = bpy.data.objects.new('redglow', gl); bpy.context.scene.collection.objects.link(go); go.location = (60, -80, 60)
+    S['leaves'] = [palm_leaf(k, length=1.0) for k in range(10)] if clash else []
+    S['cam'] = camera(24 if not clash else 26); S['cam'].data.clip_start = 1; S['cam'].data.clip_end = 2e7; return S   # 3 km default clip hid the plain under a 42 km climb
 def upd_toll(S, t):
-    a, b = shot_range('toll'); tb = C('s9', 'करोड़|करोड'); n = int(round(1 + 420 * ease(t, tb - .2, tb + 2.4) ** 1.6)); S['col'].modifiers['ar'].count = max(1, n)
-    tc = T0('s10'); up = ease(t, tc - .2, b - .2); top = 100 * n
-    aim(S['cam'], (-30, -560, lerp(40, 2600, up)), (0, 0, lerp(80, min(top, 30000) * .5 + 400, up)))
-    META.update(haze=.00008, haze_start=500, rays=.3, exposure=-.15, warm=.07, contrast=1.25)
+    a, b = shot_range('toll'); bpy.context.scene.frame_set(int(t * 24)); tb = C('s9', 'करोड़|करोड')
+    g = ease(t, tb - .2, b - .4); n = max(1, int(1 + 420 * g ** 1.7)); S['col'].modifiers['ar'].count = n; top = 100 * n
+    ph = (t * 6) % 1; S['drop'].location = (120, 0, top + 48 + (1 - ph) ** 2 * 380); S['drop'].hide_render = n >= 421
+    pre = ease(t, a, tb); up = ease(t, tb - .1, b - .2)
+    if t < tb:
+        aim(S['cam'], (lerp(-330, -280, pre), lerp(-250, -210, pre), lerp(22, 30, pre)), (lerp(-140, -60, pre), 0, lerp(6, 30, pre)))
+    else:
+        H = top + 96; ang = math.radians(lerp(-35, -10, up)); dist = lerp(330, 420, up); cz = max(30, H - 260)      # ride up beside the stack, just under its top
+        aim(S['cam'], (120 + dist * math.sin(ang), -dist * math.cos(ang), cz), (120, 0, cz + lerp(60, 140, up)))
+    META.update(haze=.00008, haze_start=500, rays=.35, exposure=-.15, warm=.07, contrast=1.25)
 def upd_clash(S, t):
-    a, b = shot_range('clash'); k = ease(t, a, b); S['col'].modifiers['ar'].count = 421
-    ang = math.radians(lerp(-14, 14, k)); aim(S['cam'], (420 * math.sin(ang) - 10, -420 * math.cos(ang), 14), (0, 0, 260))
-    lf = S['leaf']; u = (t - a) / (b - a); cp = S['cam'].location; lf.location = cp + Vector((lerp(-3, 3, u), lerp(8, 6, u), lerp(1.2, -.2, u) + .3 * math.sin(u * 9)))
-    lf.rotation_euler = (u * 7, u * 4 + 1, u * 3)
-    META.update(haze=.00008, haze_start=500, rays=.35, exposure=-.15, warm=.08, contrast=1.25)
+    a, b = shot_range('clash'); k = ease(t, a, b); bpy.context.scene.frame_set(int(t * 24)); S['col'].modifiers['ar'].count = 421; S['drop'].hide_render = True
+    ang = math.radians(lerp(-62, 38, k)); r = lerp(260, 200, k); cx = -10
+    aim(S['cam'], (cx + r * math.sin(ang), -r * math.cos(ang), lerp(18, 34, k)), (cx, 0, lerp(55, 160, k)))
+    cp = S['cam'].location; fwd = (Vector((cx, 0, 90)) - cp).normalized(); side = fwd.cross(Vector((0, 0, 1))).normalized()
+    for j, lf in enumerate(S['leaves']):
+        u = ((t - a) * .55 + j / 10) % 1.0; base = cp + fwd * (5 + (j % 4) * 1.6)
+        lf.location = base + side * lerp(-4, 4, u) + Vector((0, 0, lerp(1.6, -1.4, u) + .4 * math.sin(u * 8 + j)))
+        lf.rotation_euler = (u * 7 + j, u * 4 + j * .5, u * 3)
+    META.update(haze=.00008, haze_start=500, rays=.4, exposure=-.15, warm=.08, contrast=1.25)
 # ================================================================== epic: wind lifts the leaves by diya light
 def build_epic():
     return build_adi()
@@ -260,21 +285,21 @@ def upd_epic(S, t):
 def build_eighteen():
     S = build_army(); S['std'] = []
     for k in range(18):
-        p, bn = standard(-255 + 30 * k, -120, 10, ['#C8352A', '#D9B26A'][k % 2]); p.scale = (2.5, 2.5, 2.5); bn.scale = (2.5, 2.5, 2.5); S['std'].append((p, bn))
+        p, bn = standard(-110 + 13 * k, -880, 10, ['#C8352A', '#D9B26A'][k % 2]); p.scale = (5, 5, 5); bn.scale = (5, 5, 5); S['std'].append((p, bn))
     S['lv'] = [palm_leaf(k, length=1.0) for k in range(18)]; return S
 def upd_eighteen(S, t):
     a, b = shot_range('eighteen'); k = ease(t, a, b); bpy.context.scene.frame_set(int(t * 24))
     cd, ca, cp = C('s14', 'दिन'), C('s14', 'अक्षौहिणी|अक्षाहिनी|अक्षा'), C('s14', 'पर्व')
     for j, (p, bn) in enumerate(S['std']):
-        g = ease(t, cd - .3 + j * .045, cd + .15 + j * .045); p.location.z = lerp(-30, 12.5, g); bn.location = (p.location.x, p.location.y, p.location.z + 12.5 - 2.9)
+        g = ease(t, a + .25 + j * .12, a + .6 + j * .12); p.location.z = lerp(-30, 12.5, g)  # the 18 standards rise one by one while the voice says "18 ka khel dekhiye" (no empty field); bn.location = (p.location.x, p.location.y, p.location.z + 12.5 - 2.9)
     for j, (e, (x, y)) in enumerate(S['B']):
         g = ease(t, ca - .3 + j * .045, ca + .2 + j * .045); e.location = (x, y, lerp(-25, 0, g))
-    aim(S['cam'], (lerp(-120, 120, k), -330, 46), (lerp(-60, 60, k), 60, 8)); cp_ = S['cam'].location
+    aim(S['cam'], (lerp(-60, 60, k), lerp(-1150, -1050, k), lerp(60, 230, k)), (lerp(-40, 40, k), 0, lerp(30, 0, k))); cp_ = S['cam'].location  # crane up behind the standards: all 18 armies in frame
     for j, lf in enumerate(S['lv']):
         u = (t - (cp - .3 + j * .05)) / 1.1
         if u <= 0 or u >= 1: lf.location = (0, 0, -500); continue
         lf.location = cp_ + Vector((lerp(-6, 6, u) + math.sin(j) * 1.5, 9 + (j % 5), lerp(2.5, -1.5, u) + math.cos(j * 1.7) * 1.2)); lf.rotation_euler = (u * 6 + j, u * 3, j)
-    META.update(haze=.0002, haze_start=250, rays=.3, exposure=-.15, warm=.06, contrast=1.25)
+    META.update(haze=.00008, haze_start=500, rays=.4, exposure=-.3, warm=.08, contrast=1.32, sat=1.15)
 # ================================================================== ask: a lone warrior on the ridge at sunset
 def build_ask():
     S = {}; S['skyn'], _, S['sun'] = sky(sun_el=1.5, sun_az=12, strength=.4, haze=0); ground(size=80000, scale=12000, disp=1.0)

@@ -1,0 +1,166 @@
+{
+ "sentences": [
+  {
+   "id": "s1",
+   "g": "g1",
+   "B": "कम बच्चे करो… तो कुर्सी भी कम? ये कैसा रूल है?",
+   "A": "Kam bachche karo… to kursi bhi kam? Ye kaisa rule hai?",
+   "cap": "Kam bachche karo… to kursi bhi kam? Ye kaisa rule hai?",
+   "pause_after": 0.7,
+   "speed": 1.04
+  },
+  {
+   "id": "s2",
+   "g": "g2",
+   "B": "लोक सभा में पाँच सौ तैंतालीस कुर्सियाँ हैं। हर कुर्सी पर एक एमपी।",
+   "A": "Lok Sabha mein 543 kursiyan hain. Har kursi par ek MP.",
+   "cap": "Lok Sabha mein 543 kursiyan hain. Har kursi par ek MP.",
+   "pause_after": 0.5,
+   "speed": 1.0
+  },
+  {
+   "id": "s3",
+   "g": "g3",
+   "B": "रूल सीधा था: हर कुर्सी के पीछे बराबर लोग। इसलिए हर जनगणना के बाद नक्शा दोबारा बनता है। इसे डिलिमिटेशन कहते हैं।",
+   "A": "Rule seedha tha: har kursi ke peeche barabar log. Isliye har census ke baad naksha dobara banta hai. Ise delimitation kehte hain.",
+   "cap": "Rule seedha tha: har kursi ke peeche barabar log. Isliye har census ke baad naksha dobara banta hai. Ise delimitation kehte hain.",
+   "pause_after": 0.8,
+   "speed": 1.0
+  },
+  {
+   "id": "s4",
+   "g": "g4",
+   "B": "लेकिन उन्नीस सौ इकहत्तर में कुर्सियों का बँटवारा रोक दिया गया। ताकि जो राज्य आबादी काबू में रखें, उन्हें सज़ा न मिले।",
+   "A": "Lekin 1971 mein kursiyon ka bantwara rok diya gaya. Taaki jo rajya aabadi kaabu mein rakhein, unhein saza na mile.",
+   "cap": "Lekin 1971 mein kursiyon ka bantwara rok diya gaya. Taaki jo rajya aabadi kaabu mein rakhein, unhein saza na mile.",
+   "pause_after": 0.6,
+   "speed": 1.0
+  },
+  {
+   "id": "s5",
+   "g": "g5",
+   "B": "तब से आबादी पचपन करोड़ से बढ़कर, एक सौ इक्कीस करोड़ हो गई। कुर्सियाँ? वही पाँच सौ तैंतालीस।",
+   "A": "Tab se aabadi 55 crore se badhkar 121 crore ho gayi. Kursiyan? Wahi 543.",
+   "cap": "Tab se aabadi 55 crore se badhkar 121 crore ho gayi. Kursiyan? Wahi 543.",
+   "pause_after": 0.9,
+   "speed": 1.0
+  },
+  {
+   "id": "s6",
+   "g": "g6",
+   "B": "अब मान लो कुर्सियाँ आबादी से बँटतीं। तो तमिलनाडु की उनतालीस से बत्तीस, और यूपी की अस्सी से नवासी। ये पीआरएस का अनुमान है।",
+   "A": "Ab maan lo kursiyan aabadi se bantti. To Tamil Nadu ki 39 se 32, aur UP ki 80 se 89. Ye PRS ka anumaan hai.",
+   "cap": "Ab maan lo kursiyan aabadi se bantti. To Tamil Nadu ki 39 se 32, aur UP ki 80 se 89. Ye PRS ka anumaan hai.",
+   "pause_after": 0.6,
+   "speed": 1.0
+  },
+  {
+   "id": "s7",
+   "g": "g7",
+   "B": "दक्षिण की चिंता यही थी: आबादी हमने संभाली, सज़ा हमें क्यों?",
+   "A": "Dakshin ki chinta yahi thi: aabadi humne sambhali, saza humein kyon?",
+   "cap": "Dakshin ki chinta yahi thi: aabadi humne sambhali, saza humein kyon?",
+   "pause_after": 0.9,
+   "speed": 1.0
+  },
+  {
+   "id": "s8",
+   "g": "g8",
+   "B": "इसलिए संसद ने नया फ़ॉर्मूला पास किया: हर राज्य की कुर्सियाँ पचास परसेंट बढ़ेंगी।",
+   "A": "Isliye Sansad ne naya formula paas kiya: har rajya ki kursiyan 50 percent badhengi.",
+   "cap": "Isliye Sansad ne naya formula paas kiya: har rajya ki kursiyan 50 percent badhengi. UP ki 80 se 120, Tamil Nadu ki 39 se 59.",
+   "pause_after": 0.35,
+   "speed": 1.0
+  },
+  {
+   "id": "s8b",
+   "g": "g8b",
+   "B": "यूपी की अस्सी से एक सौ बीस, तमिलनाडु की उनतालीस से उनसठ।",
+   "A": "UP ki 80 se 120, Tamil Nadu ki 39 se 59.",
+   "cap": "Isliye Sansad ne naya formula paas kiya: har rajya ki kursiyan 50 percent badhengi. UP ki 80 se 120, Tamil Nadu ki 39 se 59.",
+   "pause_after": 0.6,
+   "speed": 1.0
+  },
+  {
+   "id": "s9",
+   "g": "g9",
+   "B": "कुल कुर्सियाँ, पाँच सौ तैंतालीस से आठ सौ चौबीस। हर राज्य का हिस्सा, दो हज़ार इक्यावन तक फ़्रीज़।",
+   "A": "Kul kursiyan, 543 se 824. Har rajya ka hissa, 2051 tak freeze.",
+   "cap": "Kul kursiyan, 543 se 824. Har rajya ka hissa, 2051 tak freeze.",
+   "pause_after": 0.9,
+   "speed": 1.0
+  },
+  {
+   "id": "s10",
+   "g": "g10",
+   "B": "पर उत्तर का सवाल यहीं है। पीआरएस के हिसाब से, तमिलनाडु को बत्तीस परसेंट ज़्यादा प्रतिनिधित्व मिलता है, और बिहार को बाईस परसेंट कम।",
+   "A": "Par uttar ka sawaal yahin hai. PRS ke hisaab se, Tamil Nadu ko 32 percent zyada pratinidhitva milta hai, aur Bihar ko 22 percent kam.",
+   "cap": "Par uttar ka sawaal yahin hai. PRS ke hisaab se, Tamil Nadu ko 32 percent zyada pratinidhitva milta hai, aur Bihar ko 22 percent kam.",
+   "pause_after": 0.5,
+   "speed": 1.0
+  },
+  {
+   "id": "s11",
+   "g": "g11",
+   "B": "यानी हर वोट की कीमत बराबर नहीं रहती।",
+   "A": "Yaani har vote ki keemat barabar nahin rehti.",
+   "cap": "Yaani har vote ki keemat barabar nahin rehti.",
+   "pause_after": 0.9,
+   "speed": 1.0
+  },
+  {
+   "id": "s12",
+   "g": "g12",
+   "B": "तीसरा बदलाव: महिलाओं के लिए एक तिहाई कुर्सियाँ रिज़र्व। आज महिला सांसद लगभग चौदह परसेंट हैं। नई गिनती में करीब दो सौ पचहत्तर कुर्सियाँ।",
+   "A": "Teesra badlaav: mahilaon ke liye ek tihai kursiyan reserve. Aaj mahila saansad lagbhag 14 percent hain. Nayi ginti mein kareeb 275 kursiyan.",
+   "cap": "Teesra badlaav: mahilaon ke liye ek tihai kursiyan reserve. Aaj mahila saansad lagbhag 14 percent hain. Nayi ginti mein kareeb 275 kursiyan.",
+   "pause_after": 0.7,
+   "speed": 1.0
+  },
+  {
+   "id": "s13",
+   "g": "g13",
+   "B": "कब से? पहले डिलिमिटेशन के बाद। दो हज़ार उनतीस तक होगा या नहीं, आयोग की रफ़्तार पर टिका है।",
+   "A": "Kab se? Pehle delimitation ke baad. 2029 tak hoga ya nahin, aayog ki raftaar par tika hai.",
+   "cap": "Kab se? Pehle delimitation ke baad. 2029 tak hoga ya nahin, aayog ki raftaar par tika hai.",
+   "pause_after": 0.8,
+   "speed": 1.0
+  },
+  {
+   "id": "s14",
+   "g": "g14",
+   "B": "और असली खेल है लकीरों का। आपका गाँव किस हलके में जाएगा, ये आयोग तय करेगा, जिसका अध्यक्ष सरकार चुनती है।",
+   "A": "Aur asli khel hai lakeeron ka. Aapka gaon kis halke mein jayega, ye aayog tay karega, jiska adhyaksh sarkar chunti hai.",
+   "cap": "Aur asli khel hai lakeeron ka. Aapka gaon kis halke mein jayega, ye aayog tay karega, jiska adhyaksh sarkar chunti hai.",
+   "pause_after": 0.7,
+   "speed": 1.0
+  },
+  {
+   "id": "s15",
+   "g": "g15",
+   "B": "कुछ विपक्षी दलों को डर है कि लकीरें पक्षपात में खिंच सकती हैं। सरकार का दावा है, हर राज्य की कुर्सियाँ बढ़ीं, किसी की घटी नहीं।",
+   "A": "Kuch vipakshi dalon ko dar hai ki lakeeren pakshpaat mein khinch sakti hain. Sarkar ka daawa hai, har rajya ki kursiyan badhin, kisi ki ghati nahin.",
+   "cap": "Kuch vipakshi dalon ko dar hai ki lakeeren pakshpaat mein khinch sakti hain. Sarkar ka daawa hai, har rajya ki kursiyan badhin, kisi ki ghati nahin.",
+   "pause_after": 0.8,
+   "speed": 1.0
+  },
+  {
+   "id": "s16",
+   "g": "g16",
+   "B": "अभी कानून पूरा नहीं बना। कम से कम चौदह राज्यों की मंज़ूरी, और राष्ट्रपति के हस्ताक्षर बाकी हैं।",
+   "A": "Abhi kaanoon poora nahin bana. Kam se kam 14 rajyon ki manzoori, aur Rashtrapati ke hastakshar baaki hain.",
+   "cap": "Abhi kaanoon poora nahin bana. Kam se kam 14 rajyon ki manzoori, aur Rashtrapati ke hastakshar baaki hain.",
+   "pause_after": 0.8,
+   "speed": 1.0
+  },
+  {
+   "id": "s17",
+   "g": "g17",
+   "B": "आप बताओ: कुर्सियाँ आबादी से बँटें, या हिस्सा फ़्रीज़ रहे? कमेंट में ए या बी लिखो। और लाइक, शेयर, सब्सक्राइब करिए, नर्डलॉजिक डॉट सी ओ को।",
+   "A": "Aap batao: kursiyan aabadi se bantein, ya hissa freeze rahe? Comment mein A ya B likho. Aur like, share, subscribe karein, nerdlogic.co ko.",
+   "cap": "Aap batao: kursiyan aabadi se bantein, ya hissa freeze rahe? Comment mein A ya B likho. Aur like, share, subscribe karein, nerdlogic.co ko.",
+   "pause_after": 0.4,
+   "speed": 1.0
+  }
+ ]
+}

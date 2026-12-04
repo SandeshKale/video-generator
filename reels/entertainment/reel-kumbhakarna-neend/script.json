@@ -1,0 +1,244 @@
+{
+ "sentences": [
+  {
+   "id": "s1",
+   "g": "g1",
+   "slot": [
+    0,
+    4
+   ],
+   "B": "रामायण में एक ऐसा आदमी था, जो छह महीने सोता था। कुंभकर्ण।",
+   "A": "Ramayana mein ek aisa aadmi tha, jo chhah mahine sota tha. Kumbhakarna.",
+   "cap": "Ramayana mein ek aisa aadmi tha, jo chhah mahine sota tha. Kumbhakarna.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "inner_pause": [
+    [
+     "था",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "g": "g2",
+   "slot": [
+    4,
+    8
+   ],
+   "B": "ये श्राप नहीं था। वर था। उसने खुद नींद मांगी थी।",
+   "A": "Yeh shraap nahi tha. Var tha. Usne khud neend maangi thi.",
+   "cap": "Yeh shraap nahi tha. Var tha. Usne khud neend maangi thi.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "inner_pause": [
+    [
+     "वर|था",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "g": "g3",
+   "slot": [
+    8,
+    12
+   ],
+   "B": "असल में उसने इंद्रासन मांगा था। जीभ मुड़ी, शब्द निकला। निद्रासन।",
+   "A": "Asal mein usne Indrasan maanga tha. Jeebh mudi, shabd nikla. Nidrasan.",
+   "cap": "Asal mein usne Indrasan maanga tha. Jeebh mudi, shabd nikla. Nidrasan.",
+   "pause_after": 0.6,
+   "speed": 1.0,
+   "inner_pause": [
+    [
+     "था",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "s4",
+   "g": "g4",
+   "slot": [
+    12,
+    16
+   ],
+   "B": "छह महीने नींद। एक दिन जागना।",
+   "A": "Chhah mahine neend. Ek din jaagna.",
+   "cap": "Chhah mahine neend. Ek din jaagna.",
+   "pause_after": 0.6,
+   "speed": 0.95
+  },
+  {
+   "id": "s5",
+   "g": "g5",
+   "slot": [
+    16,
+    20
+   ],
+   "B": "साइंस इस नींद को जानता है। नाम है: हाइबरनेशन।",
+   "A": "Science is neend ko jaanta hai. Naam hai: hibernation.",
+   "cap": "Science is neend ko jaanta hai. Naam hai: hibernation.",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "inner_pause": [
+    [
+     "जानता+1",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "s6",
+   "g": "g6",
+   "slot": [
+    20,
+    24
+   ],
+   "B": "भालू महीनों सोता है। दिल की धड़कन आधी। शरीर जमा किया हुआ भोजन जलाता है।",
+   "A": "Bhalu mahino sota hai. Dil ki dhadkan aadhi. Sharir jama kiya hua bhojan jalata hai.",
+   "cap": "Bhalu mahino sota hai. Dil ki dhadkan aadhi. Sharir jama kiya hua bhojan jalata hai.",
+   "pause_after": 0.6,
+   "speed": 0.95,
+   "inner_pause": [
+    [
+     "आधी|आदि|आधि",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "s7",
+   "g": "g7",
+   "slot": [
+    24,
+    27
+   ],
+   "B": "मतलब कुंभकर्ण की नींद सिर्फ कहानी नहीं। प्रकृति में उसका रूप है।",
+   "A": "Matlab Kumbhakarna ki neend sirf kahani nahi. Prakriti mein uska roop hai.",
+   "cap": "Matlab Kumbhakarna ki neend sirf kahani nahi. Prakriti mein uska roop hai.",
+   "pause_after": 0.5,
+   "speed": 1.05
+  },
+  {
+   "id": "s8",
+   "g": "g8",
+   "slot": [
+    27,
+    30
+   ],
+   "B": "पर असली कहानी नींद की नहीं है।",
+   "A": "Par asli kahani neend ki nahi hai.",
+   "cap": "Par asli kahani neend ki nahi hai.",
+   "pause_after": 0.5,
+   "speed": 1.0
+  },
+  {
+   "id": "s9",
+   "g": "g9",
+   "slot": [
+    30,
+    34
+   ],
+   "B": "जागने पर उसने भाई से कहा। आप गलत हैं।",
+   "A": "Jaagne par usne bhai se kaha. \"Aap galat hain.\"",
+   "cap": "Jaagne par usne bhai se kaha. \"Aap galat hain.\"",
+   "pause_after": 0.5,
+   "speed": 1.0
+  },
+  {
+   "id": "s10",
+   "g": "g10",
+   "slot": [
+    34,
+    38
+   ],
+   "B": "फिर भी युद्ध में गया। अपनों के लिए।",
+   "A": "Phir bhi yudh mein gaya. Apno ke liye.",
+   "cap": "Phir bhi yudh mein gaya. Apno ke liye.",
+   "pause_after": 0.6,
+   "speed": 0.95
+  },
+  {
+   "id": "s11",
+   "g": "g11",
+   "slot": [
+    38,
+    42
+   ],
+   "B": "जिसने छह महीने सोया, उसने फर्ज नहीं सोया।",
+   "A": "Jis ne chhah mahine soya, usne farz nahi soya.",
+   "cap": "Jis ne chhah mahine soya, usne farz nahi soya.",
+   "pause_after": 0.6,
+   "speed": 1.0
+  },
+  {
+   "id": "s12",
+   "g": "g12",
+   "slot": [
+    42,
+    46
+   ],
+   "B": "हम जागते हुए सोते हैं।",
+   "A": "Hum jaagte hue sote hain.",
+   "cap": "Hum jaagte hue sote hain.",
+   "pause_after": 0.7,
+   "speed": 0.95
+  },
+  {
+   "id": "s13",
+   "g": "g13",
+   "slot": [
+    46,
+    50
+   ],
+   "B": "आँख खुली, अंगूठा स्क्रोल, घंटे गए। मन सोया हुआ।",
+   "A": "Ankh khuli, angootha scroll, ghante gaye. Mann soya hua.",
+   "cap": "Ankh khuli, angootha scroll, ghante gaye. Mann soya hua.",
+   "pause_after": 0.6,
+   "speed": 1.0
+  },
+  {
+   "id": "s14",
+   "g": "g14",
+   "slot": [
+    50,
+    54
+   ],
+   "B": "ये सबसे खतरनाक नींद है।",
+   "A": "Yeh sabse khatarnak neend hai.",
+   "cap": "Yeh sabse khatarnak neend hai.",
+   "pause_after": 0.3,
+   "speed": 1.05
+  },
+  {
+   "id": "s14b",
+   "g": "g14b",
+   "B": "ना शरीर आराम करता है, ना जिंदगी आगे बढ़ती है।",
+   "A": "Na sharir aaram karta hai, na zindagi aage badhti hai.",
+   "cap": "Na sharir aaram karta hai, na zindagi aage badhti hai.",
+   "pause_after": 0.6,
+   "speed": 1.0
+  },
+  {
+   "id": "s15",
+   "g": "g15",
+   "slot": [
+    54,
+    60
+   ],
+   "B": "आज कितने घंटे आपने आँख खुली रख कर सोए? गिनो। कमेंट करो।",
+   "A": "Aaj kitne ghante aapne ankh khuli rakh kar soye? Gino. Comment karo.",
+   "cap": "Aaj kitne ghante aapne ankh khuli rakh kar soye? Gino. Comment karo.",
+   "pause_after": 0,
+   "speed": 1.0,
+   "inner_pause": [
+    [
+     "सोए",
+     0.3
+    ]
+   ]
+  }
+ ]
+}

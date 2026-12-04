@@ -1,0 +1,4 @@
+- "Snoring" by poorenglishjuggler (freesound), CC0 1.0: https://freesound.org/people/poorenglishjuggler/sounds/182758
+- "Forest at night, crickets, cicadas and insects in the Sian Ka'an Biosphere Reserve" by felix.blume (freesound), CC0 1.0: https://freesound.org/people/felix.blume/sounds/328293
+- "Dark ambient drone sound" by martinbeltov (freesound), CC0 1.0: https://freesound.org/people/martinbeltov/sounds/244196
+- "Action music loop with dark ambient drones" by burning-mir (freesound), CC0 1.0: https://freesound.org/people/burning-mir/sounds/155139
