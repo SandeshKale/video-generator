@@ -23,7 +23,7 @@ for x in SL:
     if not GROUPS or GROUPS[-1][0] != x['g']: GROUPS.append((x['g'], []))
     GROUPS[-1][1].append(x['id'])
 GAP = {}
-import sys as _s; _s.path.insert(0, '/home/user/video-generator/scripts'); import pause_rules as _PR
+import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import pause_rules as _PR
 _OV = json.load(open(os.path.join(R, 'script.json'))).get('pause_after', {})
 for _g, _ids in GROUPS: GAP[_g] = _PR.gap_for([S[i]['B'] for i in _ids], _OV.get(_ids[-1]))
 for _g, _ids in GROUPS: GAP[_g] = _OV[_ids[-1]] if _ids[-1] in _OV else min(.6, GAP[_g])   # explicit pause_after wins; other gaps capped
