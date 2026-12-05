@@ -1,3 +1,38 @@
+# QA scorecard — round 5 (v3 road + Earth-chain clips swapped in, 5 Dec 2026)
+
+**VERDICT: NOT SHIPPABLE.** The independent reviewer (fresh agent, frames + script text, audio not assessable) again said DO NOT SHIP.
+
+| Axis | Score (round 5) | Previous (round 4) |
+|---|---|---|
+| Hook | **7** | 6 |
+| Story / clarity | **6** | 7 |
+| Motion / camera | **6** | 6 |
+| Voice (script text only; no take heard by a person) | **8** | 7 |
+| Mix | not assessable by the reviewer; measured: -14.2 LUFS, -1.2 dBTP, voice over music+SFX median 24.2 dB, p10 16.8, min 7.3 dB (below the 13 dB target); earshot "close" 84 %, 0 critical, 2 major (music presence 58 %, salient-hit density 1.93/s), realness p_real 0.80, sync 88 % | - |
+| Polish | **6** | 7 |
+| Realism | **6** | 6 |
+
+## Reviewer's blocking findings (verbatim in substance)
+1. Numbers: headline "15 करोड़ km" vs bar 15.4 vs 14.96, difference called ~3 % (the voice says "पंद्रह करोड़"); use 15.4 consistently.
+2. Miles → km step is only spoken (the "≈ 15.4 करोड़ km" stamp exists but is brief).
+3. An unlabelled orb + ring at ~21 s (part of the v3 road clip: the single "marker").
+4. "हम यहाँ" tag on frame 0 reads as sitting on the Sun surface.
+5. Captions small over busy detail; AI label ~8 px at phone size; low contrast on "= 9.6 करोड़ मील", the Sun-size headline and the gold headline over the sunrise.
+6. CTA card line "फ़ॉलो करो · भेजो" did not match the spoken like/share/subscribe.
+7. Light direction in the Hanuman (13.7 s), sunrise-couple (38 s, 46–58 s) clips; cropped Earth and a beam artefact in the Earth/Sun clip; two-lobed Sun on the last frame.
+8. No "popular reading, not scholarly consensus" line next to the 8-mile yojan on screen.
+
+## Fixes applied after the review (not re-reviewed)
+- Stroke (6 px dark, paint-order) on all headline/caption/tag text for contrast; AI label 30 → 32 px and lighter colour.
+- CTA card line now "सब्सक्राइब करो · भेजो", matching the voice.
+- (Earlier this round) v3 clips converted and swapped in; Earth-chain clip starts at 3.5 s to avoid the lower-lit Earth under a Sun above (see `clip-gates.md`); the stamp width fixed so the odometer stays inside x 150–918 (overlay-lint 0).
+## Still failing (cannot be solved without new clips / voice / redesign)
+Story (numbers: headline/voice round to 15 crore km vs bar 15.4 — fixing the voice means re-recording), Motion (still graphics over slow clips), Polish (small AI label and caption on busy clips), Realism (light direction in the Hanuman and couple clips, cropped Earth, ring marker). Voice and mix not auditioned by a person; the Hindi take problems from earlier rounds (g6, g8 coverage) remain.
+## Gates
+overlay-lint 0 (0.25 s), decode clean (`ffmpeg -xerror`), 1080×1920, 30 fps, H.264, 60.000 s, -14.2 LUFS. earshot full output in `qa/earshot-final.txt`.
+
+---
+# Earlier rounds (kept for history)
 # QA scorecard and stage report — Hanuman Chalisa × सूरज की दूरी (round 4: no new clips; page fixes + audio re-check)
 
 **VERDICT: NOT SHIPPABLE.** Four independent reviewer passes (fresh agents, frames only) have said DO NOT SHIP. After this pass **no axis scores 8**. `reel.mp4` is a complete 60 s candidate.

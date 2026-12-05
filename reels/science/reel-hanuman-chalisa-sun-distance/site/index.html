@@ -11,14 +11,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--night);fon
 svg{position:absolute;left:0;top:0}
 .clip{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;display:none}
 .t{position:absolute;white-space:nowrap;font-weight:800;text-shadow:0 0 0 transparent;-webkit-text-stroke:0;paint-order:stroke fill}
-.ol{-webkit-text-stroke:0;text-shadow:-2px -2px 0 rgba(20,22,60,.9),2px -2px 0 rgba(20,22,60,.9),-2px 2px 0 rgba(20,22,60,.9),2px 2px 0 rgba(20,22,60,.9),0 3px 6px rgba(10,12,40,.55)}
+.ol{-webkit-text-stroke:6px rgba(12,14,44,.92);paint-order:stroke fill;text-shadow:-2px -2px 0 rgba(20,22,60,.9),2px -2px 0 rgba(20,22,60,.9),-2px 2px 0 rgba(20,22,60,.9),2px 2px 0 rgba(20,22,60,.9),0 3px 6px rgba(10,12,40,.55)}
 .eb{position:absolute;left:150px;font:700 34px 'Mukta';letter-spacing:.04em;color:var(--sun);display:flex;align-items:center;gap:14px}
 .eb{text-shadow:-2px -2px 0 rgba(14,16,50,.9),2px -2px 0 rgba(14,16,50,.9),-2px 2px 0 rgba(14,16,50,.9),2px 2px 0 rgba(14,16,50,.9)}
 .eb i{display:block;width:16px;height:16px;border-radius:50%;background:var(--sun)}
 .chip{position:absolute;border-radius:28px;background:var(--r1);border:4px solid var(--r2);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--cream)}
 #cap{position:absolute;left:150px;width:768px;top:1342px;height:130px;text-align:center;font:800 42px/1.3 'Mukta';color:var(--cream)}
 #ov{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:3;pointer-events:none}
-#cap{z-index:4;text-shadow:-2px -2px 0 rgba(14,16,50,.92),2px -2px 0 rgba(14,16,50,.92),-2px 2px 0 rgba(14,16,50,.92),2px 2px 0 rgba(14,16,50,.92),0 3px 8px rgba(10,12,40,.7)}
+#cap{-webkit-text-stroke:6px rgba(12,14,44,.92);paint-order:stroke fill;z-index:4;text-shadow:-2px -2px 0 rgba(14,16,50,.92),2px -2px 0 rgba(14,16,50,.92),-2px 2px 0 rgba(14,16,50,.92),2px 2px 0 rgba(14,16,50,.92),0 3px 8px rgba(10,12,40,.7)}
 #cap span{display:inline-block;margin:0 .14em}
 #cap .on{color:var(--sun)}
 </style></head><body><div id="stage">
@@ -84,7 +84,7 @@ var pay1 = D('t ol', '-webkit-text-stroke:7px rgba(14,16,50,.85);left:150px;widt
 var pay2 = D('t ol', '-webkit-text-stroke:5px rgba(14,16,50,.85);left:150px;width:768px;top:590px;font-size:56px;text-align:center;white-space:normal;color:#FFF4E2', '');
 var sendCard = D('chip', 'left:150px;width:768px;top:480px;height:300px;flex-direction:column;gap:14px;font-size:50px;line-height:1.25;white-space:normal;text-align:center;padding:0 30px;transform-origin:50% 50%', '');
 var PILL = 'font:800 40px Mukta;color:#1D2052;border-radius:20px;padding:6px 22px';
-var endCard = D('', 'position:absolute;left:156px;width:756px;top:1000px;height:272px;border-radius:34px;background:#252A63;border:4px solid #30367C;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;padding:0 34px', '<div style="display:flex;align-items:center;gap:26px"><img src="profile.jpg" style="width:150px;height:150px;border-radius:50%;border:6px solid #FFC84A;box-shadow:0 0 0 4px #1D2052"><div><div style="font:800 62px/1.1 Mukta;color:#FFF4E2">nerdlogic.co</div><div style="font:700 32px/1.3 Mukta;color:#FFC84A;margin-top:2px">फ़ॉलो करो · भेजो</div></div></div><div style="display:flex;gap:14px"><b style="' + PILL + ';background:#FFC84A">LIKE</b><b style="' + PILL + ';background:#3FD8AE">SHARE</b><b style="' + PILL + ';background:#FF6B5E">SUBSCRIBE</b></div>');
+var endCard = D('', 'position:absolute;left:156px;width:756px;top:1000px;height:272px;border-radius:34px;background:#252A63;border:4px solid #30367C;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;padding:0 34px', '<div style="display:flex;align-items:center;gap:26px"><img src="profile.jpg" style="width:150px;height:150px;border-radius:50%;border:6px solid #FFC84A;box-shadow:0 0 0 4px #1D2052"><div><div style="font:800 62px/1.1 Mukta;color:#FFF4E2">nerdlogic.co</div><div style="font:700 32px/1.3 Mukta;color:#FFC84A;margin-top:2px">सब्सक्राइब करो · भेजो</div></div></div><div style="display:flex;gap:14px"><b style="' + PILL + ';background:#FFC84A">LIKE</b><b style="' + PILL + ';background:#3FD8AE">SHARE</b><b style="' + PILL + ';background:#FF6B5E">SUBSCRIBE</b></div>');
 var shapes = S('g', {});                                           // scene-specific SVG (earth row, dots, bars)
 var earthDots = []; for (i = 0; i < 109; i++) earthDots.push(S('circle', { r: 3, fill: C.blue }, shapes));
 var fillDots = []; for (i = 0; i < 520; i++) fillDots.push(S('circle', { r: 3, fill: C.blue }, shapes));
@@ -98,7 +98,7 @@ var stage = document.getElementById('stage'), VID = {}, VDUR = {};
 Object.keys(window.CLIPS || {}).forEach(function (n) { var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = window.CLIPS[n]; v.style.cssText = 'position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;display:none'; stage.insertBefore(v, sv); VID[n] = v; });
 if (window.CLIPS && window.CLIPS.hook) { var ev = document.createElement('video'); ev.muted = true; ev.playsInline = true; ev.preload = 'auto'; ev.src = window.CLIPS.hook; ev.style.cssText = 'position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;display:none;z-index:2'; stage.insertBefore(ev, sv); VID.echo = ev; }
 var scan = D('', 'position:absolute;left:0;width:1080px;height:150px;background:linear-gradient(180deg,rgba(255,244,226,0),rgba(255,244,226,.20),rgba(255,244,226,0));mix-blend-mode:screen');
-var aiTag = D('t ol', 'left:150px;top:1302px;font-size:30px;line-height:1;color:#9298D4;letter-spacing:.03em', 'AI VIDEO · चित्रण, पैमाने पर नहीं');
+var aiTag = D('t ol', 'left:150px;top:1302px;font-size:32px;line-height:1;color:#B7BCEB;letter-spacing:.03em', 'AI VIDEO · चित्रण, पैमाने पर नहीं');
 function whenReady(v) { return new Promise(function (res) { if (v.readyState >= 1) return res(); v.addEventListener('loadedmetadata', function () { res(); }, { once: true }); setTimeout(res, 8000); }); }
 function seekVid(v, tt) { return new Promise(function (res) { var done = false; function f() { if (done) return; done = true; v.removeEventListener('seeked', f); requestAnimationFrame(function () { requestAnimationFrame(res); }); } if (Math.abs(v.currentTime - tt) < 0.002 && v.readyState >= 2) return f(); v.addEventListener('seeked', f); v.currentTime = tt; setTimeout(f, 2500); }); }
 // ---------------- media schedule: which Grok clip is behind the overlays, and at what playback rate ----------------
