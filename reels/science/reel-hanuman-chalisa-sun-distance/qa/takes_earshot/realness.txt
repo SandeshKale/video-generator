@@ -1,0 +1,14 @@
+g1: take_g1.wav: real or pro-produced (p_real 0.83; clip thresholds lo 0.17 / hi 0.77): CLAP head score +1.4 (toward real).   - CLAP head (decides p_real): score +1.4 (toward real); closest reference prompt 'a cheap synthesized beep' 
+
+g3: take_g3.wav: real or pro-produced (p_real 0.87; clip thresholds lo 0.17 / hi 0.77): CLAP head score +1.7 (toward real).   - CLAP head (decides p_real): score +1.7 (toward real); closest reference prompt 'a cheap synthesized beep' 
+
+g5: take_g5.wav: uncertain (p_real 0.76; clip thresholds lo 0.17 / hi 0.77): CLAP head score +1.1 (toward real).   - CLAP head (decides p_real): score +1.1 (toward real); closest reference prompt 'a cheap synthesized beep' (synth side
+
+g6: take_g6.wav: uncertain (p_real 0.63, mean of 2 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 1 of 2 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.7. Leaning synthesized: 0:02.14-0:06.14; none
+
+g7: take_g7.wav: real or pro-produced (p_real 0.84, mean of 2 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 0 of 2 windows lean synthesized (p_real < 0.5); mean CLAP head score +1.6. No window leans synthesized (lo
+
+g8: take_g8.wav: real or pro-produced (p_real 0.87; clip thresholds lo 0.17 / hi 0.77): CLAP head score +1.7 (toward real).   - CLAP head (decides p_real): score +1.7 (toward real); closest reference prompt 'a simple electronic synthe
+
+g11: take_g11.wav: real or pro-produced (p_real 0.80; clip thresholds lo 0.17 / hi 0.77): CLAP head score +1.3 (toward real).   - CLAP head (decides p_real): score +1.3 (toward real); closest reference prompt 'a simple electronic synth
+
