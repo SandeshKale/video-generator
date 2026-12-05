@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Background clips + overlay PNG sequence + final audio -> reel.mp4 (1080x1920, 30 fps, H.264 CRF 18, +faststart).
+Cut list in tools/cuts.json: [{clip, src_in, src_out, dst_in, dst_out, grade}] (dst times on the 60 s timeline).
+Each segment is retimed to its slot (minterpolate when slowed below 0.95x), Grok watermark removed with delogo
+(the clips are disclosed on screen as AI video), scaled 704x1280 -> 1080x1964 (lanczos) and cropped to 1080x1920.
+Segments meet with a 0.30 s dissolve. usage: python3 tools/assemble.py bg|final"""
+import os, sys, json, subprocess
+H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+W = '/tmp/gta/asm'; os.makedirs(W, exist_ok=True)
+CUTS = json.load(open(H + '/tools/cuts.json'))
+FPS = 30; XF = .30; DUR = 60.0
+def run(cmd): print(' '.join(cmd)[:300], flush=True); subprocess.run(cmd, check=True)
+mode = sys.argv[1] if len(sys.argv) > 1 else 'bg'
+if mode == 'bg':
+    segs = []
+    for k, c in enumerate(CUTS):
+        last = k == len(CUTS) - 1
+        slot = (c['dst_out'] - c['dst_in']) + (0 if last else XF)          # extend into the next segment for the dissolve
+        src = c['src_out'] - c['src_in']; f = src / slot                    # playback speed (<1 = slowed)
+        vf = ['delogo=x=626:y=1238:w=70:h=32']
+        if f < .95: vf += [f'setpts=PTS/{f:.5f}', f'minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1']
+        else: vf += [f'setpts=PTS/{f:.5f}', f'fps={FPS}']
+        vf += ['scale=1080:1964:flags=lanczos', 'crop=1080:1920:0:22', c.get('grade', 'eq=contrast=1.04:saturation=1.04'), 'unsharp=5:5:0.35']
+        o = f'{W}/seg{k}.mp4'
+        run(['ffmpeg', '-v', 'error', '-y', '-ss', str(c['src_in']), '-t', f'{src + .1:.3f}', '-i', H + '/clips/' + c['clip'], '-vf', ','.join(vf),
+             '-frames:v', str(round(slot * FPS)), '-an', '-c:v', 'libx264', '-preset', 'fast', '-crf', '12', '-pix_fmt', 'yuv420p', o])
+        segs.append((o, slot))
+    # dissolve chain
+    inp = []; [inp.extend(['-i', s]) for s, _ in segs]
+    fc = []; prev = '[0:v]'; acc = segs[0][1]
+    for k in range(1, len(segs)):
+        off = acc - XF; lab = f'[x{k}]'
+        fc.append(f'{prev}[{k}:v]xfade=transition=fade:duration={XF}:offset={off:.4f}{lab}'); prev = lab; acc = acc - XF + segs[k][1]
+    run(['ffmpeg', '-v', 'error', '-y'] + inp + ['-filter_complex', ';'.join(fc), '-map', prev, '-frames:v', str(round(DUR * FPS)),
+         '-c:v', 'libx264', '-preset', 'fast', '-crf', '12', '-pix_fmt', 'yuv420p', W + '/bg.mp4'])
+if mode == 'final':
+    run(['ffmpeg', '-v', 'error', '-y', '-i', W + '/bg.mp4', '-framerate', str(FPS), '-i', '/tmp/gta/ov/%05d.png', '-i', H + '/audio/final.wav',
+         '-filter_complex', '[0:v][1:v]overlay=0:0:format=auto,format=yuv420p[v]', '-map', '[v]', '-map', '2:a',
+         '-frames:v', str(round(DUR * FPS)), '-r', str(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p',
+         '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-ac', '2', '-t', f'{DUR:.3f}', '-movflags', '+faststart', H + '/reel.mp4'])
