@@ -1,4 +1,4 @@
-# Physics + realism/contact gate — Grok clips 1–5 (clips 6 and 7 not received yet)
+# Physics + realism/contact gate — Grok clips 1–7
 
 Method: each 10 s clip viewed as a 10-frame strip (1 frame/s) and, for the leap and manuscript clips, at full size. This is **one reviewer (me), by eye, on stills**; no independent reviewer has run yet and I cannot judge sub-second motion artefacts from a strip. Verdict words: PASS, PASS-LABELLED (stylised, kept with an on-screen "AI VIDEO · चित्रण, पैमाने पर नहीं" tag), RE-ROLL.
 Processing: bottom 70 px (Grok watermark) cropped, scaled to 1080×1920, audio dropped, VP9 24 fps (`site/clips/*.webm`).
@@ -12,3 +12,9 @@ Processing: bottom 70 px (Grok watermark) cropped, scaled to 1080×1920, audio d
 | 5 | measure (Earth–Sun line) | Slow push; line pulses | Earth lit on the side facing the Sun, consistent | Light beam between the bodies is a graphic, not physical | **Violation:** the Earth is drawn far too large and too close next to the Sun (reality: Sun 109× wider, 15 crore km apart) | none (no people) | PASS-LABELLED — the true scale is carried by the overlay bars and the 109-dot ruler; the tag says "not to scale" |
 
 No clip is RE-ROLL by this review. That is not a claim that a stricter reviewer would pass them: the Earth/Sun lighting in clip 4 and the scale in clip 5 are the weakest points.
+
+## Clips 6 and 7 (received later)
+| # | Slot | Gravity / momentum | Light / shadow | Scale | Contact / anatomy | Verdict |
+|---|---|---|---|---|---|---|
+| 6 | sun size (Earths across the Sun, then filling it) | A row of Earths forms across the Sun's width, then spheres fill the disc in a slow orbiting pattern; no falling or collisions to judge | All Earths are lit evenly from the camera side, not from the Sun's direction; the Sun is self-luminous with a corona | **Violation:** the row shows about 40 Earths, not 109, and spheres near the row's ends poke past the Sun's edge. The on-screen label says "109 धरती" (the real figure); the tag says "धरतियाँ कम दिखाई गई हैं" | none | PASS-LABELLED (count and lighting are illustrative; played at 1.45× so the fill lands on "तेरह लाख") |
+| 7 | payoff (village dawn → two friends with a phone) | Static people on a rooftop, camera cut inside the clip from a wide shot to a close-up (~5 s); no momentum issues | Low sun on the horizon in the wide shot; in the close-up the sun is behind and above, yet faces are evenly lit warm (a backlit face would be darker): a small fill-light inconsistency | Correct (people, roofs, fields) | Both stand on the roof edge in the wide shot (feet on the surface, small shadows); the man's hand holds the phone, the woman looks at it; the same clothes in both shots; hands and faces look normal in the sampled frames | PASS (played at 0.8×, last frame held under the end card, dissolve to the opening Sun in the last 0.8 s) |
