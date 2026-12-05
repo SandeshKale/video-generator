@@ -42,33 +42,30 @@ sfx = np.zeros(N, 'float32')
 put(sfx, fx['kick_deep'], .05, .5); put(sfx, fx['coins'], .35, .3)                      # hook: the number lands
 put(sfx, fx['tick_glass'], wt('g2', 5), .5); put(sfx, fx['tick_metal'], wt('g3', 0), .5); put(sfx, fx['coins'], wt('g3', 2), .35)
 put(sfx, fx['tick_glass'], wt('g3', 11), .5)                                         # caveat chip
-put(sfx, fx['tick_metal'], wt('g4', 7), .5); put(sfx, fx['slice'], wt('g5', 5), .4); put(sfx, fx['tick_glass'], wt('g6', 5), .5); put(sfx, fx['kick_deep'], wt('g6', 11), .55)
-put(sfx, fx['timpani_hit'], wt('g7', 6), .4); put(sfx, fx['whoosh_airy'], G['g8']['start'] - .25, .3); put(sfx, fx['tick_glass'], wt('g8', 9), .5)
+put(sfx, fx['tick_metal'], wt('g4', 7), .5); put(sfx, fx['slice'], wt('g5', 5), .4); put(sfx, fx['tick_glass'], wt('g6', 5), .5); put(sfx, fx['kick_deep'], G['g6']['end'] + .05, .55)
+put(sfx, fx['timpani_hit'], G['g7']['end'] + .05, .4); put(sfx, fx['whoosh_airy'], G['g8']['start'] - .25, .3); put(sfx, fx['tick_glass'], G['g8']['end'] + .05, .5)
 put(sfx, fx['tap'], G['g10']['start'] + .25, .3); put(sfx, fx['gong_hit'], G[ORDER[-1]]['end'] + .3, .5)
 CUTS = [G[k]['start'] - .1 for k in ('g2', 'g3', 'g4', 'g7', 'g9')]                  # picture cuts: the clip changes
 for c in CUTS:
     put(sfx, fx['tap'], c, .6); put(sfx, fx['slice'], c - .25, .25)
 for gk in ('g5', 'g6', 'g8'): put(sfx, fx['tap'], G[gk]['start'] - .02, .3)              # overlay-only scene changes
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
-m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .55 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
+m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .72 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
 sfx_d = sfx * (1 - .92 * uniform_filter1d(act, int(.08 * SR))); sfx_d[int((G['g10']['end'] + .2) * SR):] = sfx[int((G['g10']['end'] + .2) * SR):]
 d = int(.012 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
 mixL = voice + .22 * (.6 * bed + .4 * bR) + .55 * sfx_d; mixR = voice + .22 * (.4 * bed + .6 * bR) + .55 * sfx_d
 # voice-over-rest report on 250 ms windows inside spoken words
-oth = (mixL + mixR) / 2 - voice; rat = []
-for k in G:
-    for w in G[k]['words']:
-        a, b = int(w[1] * SR), int(w[2] * SR)
-        for i in range(a, max(a + 1, b - int(.25 * SR)) + 1, int(.125 * SR)):
-            j = min(b, i + int(.25 * SR)); vv = voice[i:j]; oo = oth[i:j]
-            if len(vv) < SR // 20: continue
-            rat.append(20 * np.log10(max(1e-9, np.sqrt((vv ** 2).mean())) / max(1e-9, np.sqrt((oo ** 2).mean()))))
+oth = (mixL + mixR) / 2 - voice; rat = []; vmax = np.sqrt((voice ** 2).mean()) * 1.0
+for i in range(0, N - int(.25 * SR), int(.125 * SR)):
+    j = i + int(.25 * SR); vv = voice[i:j]; oo = oth[i:j]; vr = np.sqrt((vv ** 2).mean())
+    if vr < vmax * .6: continue                                                # voiced windows only (word spans from Whisper include silence)
+    rat.append((20 * np.log10(vr / max(1e-9, np.sqrt((oo ** 2).mean()))), round(i / SR, 2), 'voiced'))
 st = np.stack([mixL, mixR], 1); sf.write('/tmp/art_gv/mix-pre.wav', st / (np.abs(st).max() + 1e-9) * .9, SR)
 m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', '/tmp/art_gv/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 js = json.loads(m1[m1.rindex('{'):m1.rindex('}') + 1])
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/art_gv/mix-pre.wav', '-af', f"loudnorm=I=-14:TP=-1.2:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true", '-ar', '48000', '-ac', '2', A + '/final.wav'], check=True)
 m2 = subprocess.run(['ffmpeg', '-hide_banner', '-i', A + '/final.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 lufs = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m2)[-1]); tp = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', m2)[-1])
-rep = dict(lufs=lufs, true_peak=tp, voice_over_rest_db=dict(median=round(float(np.median(rat)), 1), p10=round(float(np.percentile(rat, 10)), 1), min=round(float(np.min(rat)), 1), n=len(rat)), auditioned=False)
-json.dump(rep, open(A + '/mix-report.json', 'w'), indent=1); print('mix', rep)
+rep = dict(lufs=lufs, true_peak=tp, voice_over_rest_db=dict(median=round(float(np.median([r[0] for r in rat])), 1), p10=round(float(np.percentile([r[0] for r in rat], 10)), 1), min=round(float(np.min([r[0] for r in rat])), 1), n=len(rat)), auditioned=False)
+rep['worst']=[[float(a),b,c] for a,b,c in sorted(rat)[:12]]; json.dump(rep, open(A + '/mix-report.json', 'w'), indent=1); print('mix', rep)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', PAGE, '-i', A + '/final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-t', str(DUR), '-movflags', '+faststart', OUT], check=True); print('done', OUT)

@@ -6,9 +6,9 @@ const br = await chromium.launch(); const pg = await br.newPage({ viewport: { wi
 await pg.goto(pathToFileURL(R + 'site/index.html').href); await pg.waitForFunction(() => window.__ready === true);
 fs.mkdirSync('/tmp/art_gv/px', { recursive: true }); const rows = [];
 for (let t = 0; t < 60; t += STEP) {
-  await pg.evaluate(async t => { document.getElementById('ov').style.visibility = 'visible'; document.getElementById('cap').style.visibility = 'visible'; document.getElementById('sv').style.visibility = 'visible'; await window.__seek(t); }, t);
+  await pg.evaluate(async t => { document.getElementById('ov').style.visibility = 'visible'; document.getElementById('cap').style.visibility = 'visible'; await window.__seek(t); }, t);
   await pg.screenshot({ path: '/tmp/art_gv/px/a.png' });
-  await pg.evaluate(() => { document.getElementById('ov').style.visibility = 'hidden'; document.getElementById('cap').style.visibility = 'hidden'; document.getElementById('sv').style.visibility = 'hidden'; });
+  await pg.evaluate(() => { document.getElementById('ov').style.visibility = 'hidden'; document.getElementById('cap').style.visibility = 'hidden'; });
   await pg.screenshot({ path: '/tmp/art_gv/px/b.png' });
   const o = spawnSync('python3', ['-c', `
 import sys; from PIL import Image, ImageChops
