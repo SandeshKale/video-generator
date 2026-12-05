@@ -20,7 +20,9 @@ if mode == 'bg':
         vf = ['delogo=x=626:y=1238:w=70:h=32']
         if f < .95: vf += [f'setpts=PTS/{f:.5f}', f'minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1']
         else: vf += [f'setpts=PTS/{f:.5f}', f'fps={FPS}']
-        vf += ['scale=1080:1964:flags=lanczos', 'crop=1080:1920:0:22', c.get('grade', 'eq=contrast=1.04:saturation=1.04'), 'unsharp=5:5:0.35']
+        z = c.get('zoom', 0.0)                                                # slow camera push (+) or pull (-) across the slot, pure function of t
+        zexp = f'(1+{z:.3f}*t/{slot:.4f})' if z >= 0 else f'(1+{-z:.3f}*(1-t/{slot:.4f}))'
+        vf += [f"scale=w='trunc(1080*{zexp}/2)*2':h=-2:eval=frame:flags=lanczos", 'crop=1080:1920', c.get('grade', 'eq=contrast=1.04:saturation=1.04'), 'unsharp=5:5:0.35']
         o = f'{W}/seg{k}.mp4'
         run(['ffmpeg', '-v', 'error', '-y', '-ss', str(c['src_in']), '-t', f'{src + .1:.3f}', '-i', H + '/clips/' + c['clip'], '-vf', ','.join(vf),
              '-frames:v', str(round(slot * FPS)), '-an', '-c:v', 'libx264', '-preset', 'fast', '-crf', '12', '-pix_fmt', 'yuv420p', o])

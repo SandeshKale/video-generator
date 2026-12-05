@@ -24,6 +24,7 @@
 
   // ---------- persistent: AI-video honesty tag + captions
   var tagAI = E('left:150px;top:168px;', 'tag ol', 'AI वीडियो · प्रतीकात्मक दृश्य');
+  var topS = E('left:0;top:0;width:1080px;height:780px;background:linear-gradient(rgba(4,3,8,.62),rgba(4,3,8,.45) 60%,rgba(4,3,8,0));', '', '');
   var cap = E('', 't ol dv', ''); cap.id = 'cap'; cap.style.zIndex = 20; tagAI.style.zIndex = 20;
   var capKey = '';
 
@@ -46,7 +47,7 @@
   var aC2 = E('left:520px;top:700px;color:var(--off);', 't chip ol dv', 'किसी खेल ने नहीं ✕');
 
   // ---------- BEAT B : to-scale panel
-  var bNS = E('left:150px;top:230px;width:768px;text-align:center;font-size:30px;color:var(--mute);', 't olt dv', 'वीडियो के सिक्के पैमाने पर नहीं · नीचे के बार पैमाने पर हैं');
+  var bNS = E('left:150px;top:230px;width:768px;text-align:center;font-size:34px;color:var(--off);', 't olt dv', 'वीडियो के सिक्के पैमाने पर नहीं · नीचे के बार पैमाने पर हैं');
   var PX = 150;                // px per 1 billion dollars (one scale for every bar in the panel)
   var PT = 470, BASE = 690;    // panel top; bar baseline inside the panel
   var scrim = E('left:0;top:0;width:1080px;height:1920px;background:rgba(6,5,12,.62);', '', '');
@@ -65,7 +66,7 @@
   var gapR = pIn('left:596px;width:170px;font-size:44px;color:var(--off);', 't big olt', '1.29×');
   var x3 = pIn('left:20px;width:340px;text-align:center;font-size:64px;color:var(--coral);', 't big olt', '3.13×');
   var tk = [1, 2, 3].map(function (i) { return pIn('left:292px;width:70px;font-size:30px;color:#c9bfff;', 't big olt', i + '×'); });
-  var foot = pIn('left:0;top:' + (BASE + 96) + 'px;width:768px;text-align:center;font-size:24px;color:var(--mute);', 't dv', 'बार पैमाने पर · 1 अरब डॉलर = ' + PX + ' px · स्रोत: Take-Two, Box Office Mojo');
+  var foot = pIn('left:0;top:' + (BASE + 96) + 'px;width:768px;text-align:center;font-size:24px;color:var(--mute);', 't dv', 'सभी बार एक ही पैमाने पर · स्रोत: Take-Two, Box Office Mojo');
   function bar(el, h) { el.style.height = Math.max(0, h) + 'px'; el.style.bottom = (820 - BASE) + 'px'; }
 
   // ---------- BEAT C
@@ -80,11 +81,13 @@
   var pH3 = E('left:150px;top:400px;width:768px;text-align:center;font-size:36px;color:var(--mute);', 't olt dv', 'स्वतंत्र अनुमान (Sensor Tower): ~$2.36 अरब<br>ये बिक्री है, मुनाफ़ा नहीं');
   var pS = E('left:150px;top:250px;width:768px;text-align:center;font-size:56px;', 't big ol', 'गेम सिर्फ़ टाइम-पास नहीं है');
   var pSend = E('left:150px;top:340px;width:768px;text-align:center;', '', '<span class="t chip ol dv" style="position:relative;color:var(--gold)">➤ उस दोस्त को भेजो</span>');
-  var pQ = E('left:150px;top:430px;width:768px;text-align:center;font-size:48px;color:var(--gold2);', 't big ol', 'अगला रिकॉर्ड कौन तोड़ेगा?');
-  var endc = E('left:150px;top:520px;width:768px;height:230px;', '',
-    '<img src="profile.jpg" style="position:absolute;left:70px;top:10px;width:200px;height:200px;border-radius:50%;box-shadow:0 0 0 6px #0b0913,0 0 0 11px #b4f000,0 10px 30px rgba(0,0,0,.6)">' +
-    '<div class="t big ol" style="position:absolute;left:300px;top:30px;font-size:62px;color:#f3f0e8">nerdlogic.co</div>' +
-    '<div class="t ol" style="position:absolute;left:302px;top:118px;font-family:Inter;font-weight:800;font-size:30px;letter-spacing:.08em;color:#b4f000">LIKE · SHARE · SUBSCRIBE</div>');
+  var pQ = E('left:150px;top:430px;width:768px;text-align:center;font-size:48px;color:var(--gold2);background:rgba(8,7,14,.74);border-radius:22px;padding:8px 0 14px;', 't big ol', 'अगला रिकॉर्ड कौन तोड़ेगा?');
+  var pPlate = E('left:150px;top:236px;width:768px;height:292px;border-radius:26px;background:rgba(8,7,14,.74);', '', '');
+  [pH, pH2, pH3, pS, pSend, pQ].forEach(function (el) { st.appendChild(el); });
+  var endc = E('left:150px;top:236px;width:768px;height:236px;border-radius:26px;background:rgba(8,7,14,.9);box-shadow:0 0 0 2px rgba(180,240,0,.35) inset;', '',
+    '<img src="profile.jpg" style="position:absolute;left:34px;top:18px;width:200px;height:200px;border-radius:50%;box-shadow:0 0 0 6px #0b0913,0 0 0 11px #b4f000,0 10px 30px rgba(0,0,0,.6)">' +
+    '<div class="t big ol" style="position:absolute;left:262px;top:40px;font-size:66px;color:#f3f0e8">nerdlogic.co</div>' +
+    '<div class="t ol" style="position:absolute;left:264px;top:136px;font-family:Inter;font-weight:800;font-size:31px;letter-spacing:.02em;white-space:nowrap;color:#b4f000">LIKE · SHARE · SUBSCRIBE</div>');
 
   function capAt(t) {
     var best = null;
@@ -100,7 +103,7 @@
   window.__seek = function (t) {
     // HOOK: odometer from frame 0, lands on "उनासी"
     var tN = CUE('L1', 'उनासी') + .25, wH = 1 - lin(t, B.stakes - .1, B.stakes + .2);
-    var u = eo(lin(t, 0, tN)); hkN.textContent = '$' + fmt(3.79 * u, 2) + ' अरब';
+    var u = eo(lin(t, 0, tN)); hkN.textContent = '$' + fmt(3.79 * (.26 + .74 * u), 2) + ' अरब';
     var slam = t < tN ? 1 : 1 + .14 * Math.exp(-(t - tN) * 9) * Math.cos((t - tN) * 30);
     show(hk1, wH); show(hkN, wH, 0, 0, slam); show(hkS, wH * lin(t, tN, tN + .3));
     // STAKES
@@ -117,7 +120,7 @@
     show(aC2, wA * pop(t, CUE('L7', 'खेल')), 0, 0, pop(t, CUE('L7', 'खेल')));
     // BEAT B
     var wB = win(t, B.b, B.c, .25, .3), tP = LN.L8.start + .55;
-    show(bNS, wB * (1 - lin(t, tP, tP + .3)) * lin(t, B.b, B.b + .3));
+    show(bNS, wB * lin(t, B.b, B.b + .3));
     show(scrim, wB * lin(t, tP - .2, tP + .35)); var pO = wB * lin(t, tP, tP + .35); show(panel, pO, 0, 30 * (1 - eo(lin(t, tP, tP + .35))));
     var tE = CUE('L9', 'चौरानवे'), tE0 = LN.L9.start;
     var hE = 2.94 * PX * eo(lin(t, tE0, tE + .3));
@@ -152,15 +155,17 @@
     show(cL, wC * pop(t, LN.L13.start, .4), 0, 0, .7 + .3 * pop(t, LN.L13.start, .4));
     // PAYOFF
     var tS = LN.L15.start + 1.4, wP = win(t, B.pay, tS, .25, .3);
-    show(pH, wP * pop(t, LN.L14.start), 0, 0, pop(t, LN.L14.start)); show(pH2, wP * lin(t, CUE('L14', 'अनुमान') - .5, CUE('L14', 'अनुमान')));
-    show(pH3, wP * lin(t, CUE('L14', 'अनुमान'), CUE('L14', 'अनुमान') + .3));
+    show(pH, wP * pop(t, LN.L14.start), 0, 0, pop(t, LN.L14.start)); show(pH2, wP * lin(t, LN.L14.start + .5, LN.L14.start + .8));
+    show(pH3, wP * lin(t, LN.L14.start + 1.0, LN.L14.start + 1.3));
     var wE = lin(t, tS + .1, tS + .4);
     show(pS, wE * pop(t, tS), 0, 0, pop(t, tS)); show(pSend, wE * pop(t, Math.max(tS, CUE('L15', 'भेजो'))), 0, 0, pop(t, Math.max(tS, CUE('L15', 'भेजो'))));
-    var tQ = LN.L16.start; show(pQ, pop(t, tQ), 0, 0, pop(t, tQ));
-    var tC = Math.min(tQ + .2, DUR - 3.2), pc = pop(t, tC, .4);
+    var tQ = LN.L16.start, tC = Math.min(tQ + .2, DUR - 3.2), pc = pop(t, tC, .4), eOut = 1 - lin(t, tC - .3, tC);
+    show(pS, wE * eOut * pop(t, tS), 0, 0, pop(t, tS)); show(pSend, wE * eOut * pop(t, Math.max(tS, CUE('L15', 'भेजो'))), 0, 0, pop(t, Math.max(tS, CUE('L15', 'भेजो'))));
+    show(pPlate, Math.max(wP, wE * eOut));
+    show(pQ, pop(t, tQ), 0, t > tC - .3 ? 70 * eo(lin(t, tC - .3, tC)) : -90, pop(t, tQ));
     var pulse = t > tC + .5 ? 1 + .03 * Math.sin((t - tC) * 6.2) : 1;
     show(endc, pc > 0 ? 1 : 0, 0, 0, pc * pulse);
-    show(tagAI, 1 - lin(t, tC - .3, tC));
+    show(tagAI, 1 - lin(t, tC - .3, tC)); var pOt = wB * lin(t, tP - .2, tP + .35); show(topS, Math.max(0, 1 - pOt));
     capAt(t);
   };
   // sound events, same cue times as the picture (dumped by tools/events.mjs for audio_mix.py)
@@ -170,7 +175,7 @@
     [CUE('L5', 'उनासी') + .1, 'pro_impact_short'], [CUE('L5', 'उनासी') + .1, 'pro_shimmer_m2'], [CUE('L6', 'टेक'), 'pro_pop_in_round'],
     [CUE('L7', 'फिल्म'), 'pro_pop_thup'], [CUE('L7', 'खेल'), 'pro_pop_thup'],
     [LN.L8.start + .55, 'pro_whoosh_big_swell'], [LN.L9.start, 'pro_riser_roll'], [LN.L10.start, 'pro_riser_roll'], [CUE('L10', 'पचासी'), 'cut_hit_punch'],
-    [CUE('L11', 'वीकेंड'), 'pro_pop_in_round'], [CUE('L11', 'तीन') - .05, 'pro_pop_thup'], [CUE('L11', 'तीन') + .3, 'pro_pop_thup'], [CUE('L11', 'गुना'), 'cut_hit_punch'],
+    [CUE('L11', 'वीकेंड'), 'pro_pop_in_round'], [CUE('L11', 'गुना'), 'cut_hit_punch'],
     [CUE('L12', 'गेम'), 'pro_pop_in_round'], [CUE('L12', 'हॉलीवुड'), 'pro_pop_in_round'], [LN.L13.start, 'pro_whoosh_big_swell'],
     [LN.L14.start, 'notify_mid_wood'], [Math.max(LN.L15.start + 1.4, CUE('L15', 'भेजो')), 'pro_pop_in_round'], [Math.min(LN.L16.start + .2, DUR - 3.2), 'pro_logo_sting_swell_sting']
   ];

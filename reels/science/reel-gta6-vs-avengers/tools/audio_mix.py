@@ -57,22 +57,22 @@ def sfx(name):
         if sr != SR: a = resample_poly(a, SR, sr).astype('float32')
         SFX[name] = a / (np.abs(a).max() + 1e-9)
     return SFX[name]
-GAIN = {'cut_hit_sub': .5, 'pro_shimmer_m2': .12, 'pro_riser_nblips': .2, 'pro_impact_short': .40, 'pro_pop_in_round': .15, 'cut_hit_punch': .28,
-        'pro_pop_thup': .14, 'pro_whoosh_big_swell': .28, 'pro_riser_roll': .18, 'notify_mid_wood': .3, 'pro_logo_sting_swell_sting': .3, 'whoosh_fast_tight': .17}
-fx = np.zeros(N, 'float32'); evs = list(EV) + [[c['dst_in'] - .12, 'whoosh_fast_tight'] for c in CUTS[1:]]
+GAIN = {'cut_hit_sub': .5, 'pro_shimmer_m2': .12, 'pro_riser_nblips': .2, 'pro_impact_short': .30, 'pro_pop_in_round': .15, 'cut_hit_punch': .15,
+        'pro_pop_thup': .09, 'pro_whoosh_big_swell': .28, 'pro_riser_roll': .18, 'notify_mid_wood': .3, 'pro_logo_sting_swell_sting': .3, 'whoosh_fast_tight': .17}
+fx = np.zeros(N, 'float32'); evs = list(EV) + [[c['dst_in'] + .02, 'whoosh_fast_tight'] for c in CUTS[1:]]
 for t, name in evs:
     a = sfx(name) * GAIN.get(name, .3); pk = int(np.argmax(np.abs(a)))   # align the effect's peak on the event time
     i0 = int(t * SR) - (pk if name not in ('pro_riser_nblips', 'pro_riser_roll', 'pro_shimmer_m2') else 0); i0 = max(0, i0)
     L = min(len(a), N - i0); fx[i0:i0 + L] += a[:L]
     if name in ('pro_impact_short', 'cut_hit_punch', 'cut_hit_sub', 'pro_logo_sting_swell_sting'):   # sub drop under the reveals
-        tt = np.arange(int(1.3 * SR)) / SR; sub = (np.sin(2 * np.pi * (38 + 14 * np.exp(-tt * 6)) * tt) * np.exp(-tt * 3.2) * .3).astype('float32')
+        tt = np.arange(int(1.3 * SR)) / SR; sub = (np.sin(2 * np.pi * (38 + 14 * np.exp(-tt * 6)) * tt) * np.exp(-tt * 3.2) * .2).astype('float32')
         j0 = int(t * SR); Ls = min(len(sub), N - j0); fx[j0:j0 + Ls] += sub[:Ls]
 # ---------------- voice-activity ducking with look-ahead (music + SFX under every word)
 e = np.sqrt(uniform_filter1d(v.astype('float64') ** 2, int(.03 * SR))); e = np.maximum(0, e)
 vad = (e > max(1e-4, np.percentile(e, 99) * .05)).astype('float32')
 vad = maximum_filter1d(vad, int(.25 * SR)); vad = np.roll(vad, -int(.06 * SR))
 duck = uniform_filter1d(vad, int(.12 * SR))
-MUSG = 10 ** (-17 / 20); MD = 10 ** (-11 / 20)         # bed level; extra duck under speech
+MUSG = 10 ** (-13.5 / 20); MD = 10 ** (-8.5 / 20)         # bed level; extra duck under speech
 FXD = 10 ** (-15 / 20)
 mg = MUSG * (1 - duck * (1 - MD)); fg = 1 - duck * (1 - FXD)
 # carve the speech band out of the bed while the voice talks
