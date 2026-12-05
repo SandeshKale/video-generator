@@ -1,37 +1,33 @@
-# QA scorecard and stage report — Hanuman Chalisa × सूरज की दूरी
+# QA scorecard and stage report — Hanuman Chalisa × सूरज की दूरी (final cut with all 7 Grok clips)
 
-**Status: NOT SHIPPABLE YET.** The 7-axis rule says ship only when every score ≥ 8. Axes that depend on the Grok clips cannot be scored until the clips are in the cut, and no one has listened to the voice. Scores below are my own and honest; "n/s" = not scorable yet. What exists today is an **overlay-only cut** (`reel.mp4`: flat-shape visuals, no AI-video clips).
+**VERDICT: NOT SHIPPABLE.** The rule is "ship only when every score ≥ 8". Two independent reviewer passes (fresh agents, frames only) both said DO NOT SHIP. `reel.mp4` is a complete, valid 60 s cut kept as a **candidate**, not a release.
 
-## 7-axis scorecard (overlay-only cut, self-assessed, no independent reviewer ran)
-| Axis | Score | Evidence / what blocks ≥ 8 |
+## 7-axis scorecard (independent reviewer, round 2 on the final cut; round 1 in brackets)
+| Axis | Score | Evidence |
 |---|---|---|
-| 1 Hook (first 3 s) | 8 | Frame 0 is composed: Sun filling frame, headline chip, caption, voice from 0.00 s, Sun pulls back to reveal Earth. Not yet the Grok child-hand shot. |
-| 2 Story / clarity (10th-pass audience) | 8 | One question, one calculation, units drop on their words, to-scale bars, honesty line on screen and in voice. |
-| 3 Visual realism & physics | n/s | Needs the Grok clips; physics gate not run (no clips). The flat overlay layer has no physics claims. |
-| 4 Motion / camera | 6 | Overlay motion is eased and word-timed, but there is no camera move beyond the Sun pull-back; scenes 5–10 are mostly static plates. Clips will carry this. |
-| 5 Voice | 7 (unverified) | OmniVoice cloned from the liked opening take (sim 0.94–0.98), no tempo change, 9 pauses injected; coverage gate 0.93–1.08 met on g1–g5, g7, g9, g10; **missed on g6 (1.18) and g8 (0.91)**, the best-scoring take of 4 was kept and the heard text carries every word (Whisper writes numbers as digits). **Nobody has listened to it.** |
-| 6 Audio mix | 8 | −14.2 LUFS, −1.2 dBTP, earshot "launch-grade" (92 %, 0 critical/major). Voice over music median 28 dB, min −32 dB on near-silent word tails. Not auditioned. |
-| 7 Polish / branding / CTA | 7 | Devanagari captions 46 px, no plates; end card with logo, nerdlogic.co, LIKE/SHARE/SUBSCRIBE held ≈ 3.6 s; final frame does **not** yet echo the opening Sun (needs the village clip's last frame). |
+| Hook (first 3 s) | **7** (7) | Sun filling the frame, headline chip, voice from 0.00 s, pull-back to Earth and a child's hand. Reviewer: the headline repeats the caption word for word. |
+| Story / clarity (10th-pass viewer) | **7** (7) | Verse → units → product → 3 % match → honesty line is clear; the 13-lakh-Earths scene muddies it (clip shows far fewer Earths, tagged). |
+| Motion / camera | **6** (6) | Clips move; the data scenes (units 20–26 s, bars 32–38 s) read as overlays on slow clips. Pacing follows speech (2-second rule removed). |
+| Voice | **7, wording only** (7) | Reviewers cannot hear. I cannot hear either: **no take has been listened to by anyone.** Whisper heard every script word; g6 and g8 missed the coverage gate (1.18, 0.91; number/word merging). |
+| Mix | **not judged by reviewers**; my measurements: earshot "close" (86 %), picture-sync 100 %, −14.2 LUFS, −1.0 dBTP | Voice over music+SFX median 29.4 dB, min −31.8 dB on near-silent word tails. One earshot major remains: salient-hit density 1.87/s (limit 1.66). Not auditioned. |
+| Polish / branding / CTA | **6** (5) | Card now held ≈ 3.8 s on top of the Sun echo; AI tag collides with the card's corner; subline tiny; the spoken script has **no like/share/subscribe ask** (brief's script ends on "सूरज कितना दूर है?"). |
+| Realism | **6** (6) | Villagers and Sun good; the toddler reads stylised, the Earth cluster is blobby, road clip's Earth/Sun lighting is inconsistent. |
 
-## Gate results
-- **Pace gate (before voice work):** 164 spoken words (brief said 173; the extra were symbols). 51.6 s voiced at 3.18 w/s + 7.2 s gaps = 58.8 s ≤ 60 s. **Actual:** speech ends at 56.41 s (faster than planned), 3.6 s left for the end card. Voice never sped up.
-- **Voice QC:** per-take Whisper coverage/flow gate (table in `audio/qc3.json`); pause injection (`scripts/pause_inject.py`, 9 pauses, +3.4 s); `voice_pause_report`: silence 33 %, a stop ≥ 0.4 s every 4.6 s; earshot critique on the voice alone and on the final cut. **Pronunciation of every proper noun/number was checked only through Whisper's heard text** (तुलसीदास, चौपाई, जोजन, सहस्र, "पंद्रह करोड़", "छियानवे लाख", "तेरह लाख" all appear; g6 "आठ, नौ करोड़ साठ लाख मील" is heard garbled by Whisper in one pass and correctly in another). A human listen is required: g3 (Awadhi verse), g6, g7, g8.
-- **Devanagari proofread:** every on-screen string was read on frames of the final MP4 (headline, eyebrows, verse, unit chips, formula, stamp, bar labels, 109/13 लाख lines, honesty chip, send card, end card, captions). No typo found. Captions are the script text verbatim.
-- **Layout:** frames checked at 12 times and 3 rounds of fixes (yellow-on-yellow headline, chip vs caption, card overlaps, Sun behind cards, frame-0 headline). `overlay-lint` was **not** run (the page uses a different structure); the safe-zone check was by eye.
-- **Physics / realism / contact gates:** **not run, no clips.** Procedure is in `script.md` stage 5.
-- **Facts:** arithmetic re-checked (96,000,000 mi × 1.60934 = 154,496,640 km; +3.27 % vs 1 AU). Honesty line kept; NASA is not claimed anywhere.
+Only Hook and Story/Voice-wording reach 7; **no axis reaches 8.**
 
-## Stage report
-1. Refined script: done (`script.json`, ledger in `script.md`).
-2. Visual strategy: done (style record `flat-space-explainer`, scene table, 6 families, benchmark block).
-3. Character consistency: plan done (child Hanuman cast rules); nothing to verify without clips.
-4. Ultra realism: spec done; depends on clips.
-5. Physics: gate defined; **pending clips**.
-6. Deep QA: partial (see above).
+## Gates
+- **Physics + realism/contact (clips 1–7):** `qa/clip-gates.md`. No re-roll was required by my pass; every stylised clip carries the on-screen "AI VIDEO · चित्रण…" tag. The reviewers still rate the toddler and Earth cluster below benchmark. **I did not re-roll any clip** (I cannot generate them; they come from you).
+- **overlay-lint:** 0 findings at 0.25 s steps (240 samples). At 0.1 s steps (600 samples) one finding remains: the end card's avatar vs the AI tag at t = 55.3 s during the card's 0.5 s entrance (deliberate, transient). An earlier 0.1 s finding (honesty chip overshoot past x 146) was fixed.
+- **Safe zone:** measured by `overlay-lint` (x 146–922, y 138–1540). The reviewer reports a four-line caption at ≈ 43–46 s reaching y ≈ 1550; I did not measure caption height in the lint's caption box beyond the band check, so treat that as **open**.
+- **Mute test / layout:** frames at 24 times viewed; no typo seen by me or either reviewer.
+- **Voice QC:** per-take Whisper gate, pause injection (9 pauses), `voice_pause_report` (silence 33 %, a stop ≥ 0.4 s every 4.6 s), earshot on the voice alone and on the final cut. **Not listened to.** The requirement to hear g3, g6, g7, g8 by ear was **not met**: I cannot play audio.
+- **Final-frame echo:** the last 0.8 s dissolve to the opening Sun (separate untouched element showing frame 0 of the hook clip); the brand card stays on top.
+- **Clip 7:** played at 1× (as you asked), wide → close-up cut at 5 s, last frame held under the end card.
+- **Deliverable spec:** 1080×1920, 30 fps, H.264 CRF 18, +faststart, 60.00 s, −14.2 LUFS, stereo.
 
-## Pending / open
-- **Grok clips** (not provided): hook, stakes, leap, road ×2, measure, sun, village ×2. Names in `site/index.html` `SLOTS`; the page has no video-seeking code yet — add it when the first clip lands (CLAUDE.md pattern: seek `(frame+.5)/fps` on `seeked`, VP9 webm).
-- Human listen to the voice; independent 7-axis reviewers; physics gate.
-- "Hanuman's Leap" (the benchmark named in the brief) is not in this repository; the comparison in `script.md` is against repo benchmarks only.
-- No "pipeline skill" exists in the repo; I followed CLAUDE.md.
-- Final deliverable spec: the current MP4 is 1080×1920, 30 fps, H.264 CRF 18, +faststart, 60.00 s, −14.2 LUFS stereo (meets the format; it is not the final cut).
+## What is left (in order of effect)
+1. **Your decision:** add a spoken "लाइक, शेयर और सब्सक्राइब करें, nerdlogic dot co को" to the last group (the brief's script has none; the repo's Hindi-YouTube rule asks for it). Needs one re-voiced take (g10) and a re-time.
+2. **Re-roll (by you in Grok):** the toddler (stiff/cartoonish), the Earths-in-Sun clip (blobby, ~40 Earths instead of 109), the road clip (Sun never grows, Earth lit from the wrong side).
+3. **Mine, next pass:** keep captions ≤ 3 lines with the bottom ≥ 40 px above y 1536; separate the AI tag from the brand card; make the hook headline differ from the caption; enlarge the equation and the honesty chip; add motion to units and bars scenes.
+4. **A human listen** to g3, g6, g7, g8 (and the whole mix).
+5. "Hanuman's Leap" benchmark is not in the repository; no side-by-side comparison was possible.
