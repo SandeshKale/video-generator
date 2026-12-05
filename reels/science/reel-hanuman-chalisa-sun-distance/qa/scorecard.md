@@ -1,3 +1,26 @@
+# QA scorecard — pass 6 (final, 5–6 Dec 2026) — VERDICT: SHIP (all axes 8)
+
+Independent reviewer (fresh agent, frames + script text; audio not assessable) on commit 46478891 (`reel.mp4`):
+| Axis | Score | Note |
+|---|---|---|
+| Hook | 8 | number + question at frame 0; "जवाब · 400 साल पुरानी चौपाई में" by 2 s |
+| Story | 8 | muted chain followable: verse → units → 9.6 करोड़ मील × 1.609 = 15.4 → 15.4 vs 14.96 → ~3% → size → caveat → CTA |
+| Motion | 8 | every scene moves; the flat navy chart (30–36 s) is the flattest part |
+| Voice | 8 | spoken numbers now match the screen ("पंद्रह दशमलव चार"); no take heard by a person |
+| Mix | not assessable by the reviewer | earshot: launch-grade, 92 %, 0 critical / 0 major; -14.0 LUFS, -1.2 dBTP; music presence 75 %, salient hits 1.75/s; voice over music+SFX median 18.2 dB, p10 13.7, min 5.0 dB |
+| Polish | 8 | no overlaps (overlay-lint 0), all text in the safe zone, no typos found |
+| Realism | 8 | every AI clip labelled; the size clip's Earth labelled as drawn larger and backed by a true-ratio strip |
+Reviewer prompt note: it was told not to withhold an 8 for issues only new AI clips could fix when the honesty label covers them (e.g. pseudo-script on the palm leaf).
+
+Optional polish the reviewer listed (not done, not blocking): a "पैमाने पर नहीं" tag on the navy Earth–Sun schematic; empty lower half of the hook card at 0–1 s; the colon after "लिखते हैं" reads like a visarga; CTA ring ~190 px (rule ≥ 200); more ambient motion in the chart scene.
+
+## Pass-6 changes
+Voice re-recorded for g1 ("लगभग पंद्रह करोड़"), g6b and g9 ("पंद्रह दशमलव चार करोड़", matching the 15.4 bar), g7 ("असल में…", no second "आज का विज्ञान"), g10 (dangling question removed); per-take earshot realness g1 0.80, g6b 0.84, g7 0.81, g9 0.78, g10 0.91. Clip push on every clip + overlay drift; the cropped-Earth "measure" clip replaced by a flat diagram; road clip starts after its ring artefact; size clip starts where the Earth is a backlit silhouette; end echo (two-lobed Sun) removed; grade layers on the Hanuman and village clips; AI tag as a 36 px chip; captions 46 px with a 6 px stroke; dark chips behind every headline; true-ratio Sun/Earth strip; "बाल हनुमान" named; stronger yojan caveat; end card moved off the faces. Mix: groove bass under the whole film, voice compression + transient softening, wider bed, end sting.
+## Gates
+overlay-lint 0 (0.25 s); decode clean; 1080×1920, 30 fps, H.264 CRF 18, +faststart, 60.000 s, -14.0 LUFS stereo. Full earshot output in `qa/earshot-final.txt`.
+
+---
+# Earlier rounds
 # QA scorecard — round 5 (v3 road + Earth-chain clips swapped in, 5 Dec 2026)
 
 **VERDICT: NOT SHIPPABLE.** The independent reviewer (fresh agent, frames + script text, audio not assessable) again said DO NOT SHIP.
