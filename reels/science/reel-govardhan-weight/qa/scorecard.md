@@ -1,3 +1,27 @@
+# Scorecard — reel-govardhan-weight
+
+## Round 3 (5 Dec 2026): re-render with openly licensed paintings and photos — fresh independent reviewer
+Reviewer: a fresh agent that didn't build the reel. It extracted frames (every 1 s plus 9 cut points), viewed contact sheets at full and phone size, and ran a frame-diff. Audio was judged from the earshot report only (not auditioned).
+
+| Axis | Score | Evidence (short) |
+|---|---|---|
+| 1. Hook (first 3 s) | 7 | Painting, headline and voice from frame 0, but the miniature is busy and small at phone size; only rain moves until ~4 s |
+| 2. Clarity / story flow | 8 | Clean cause chain; mute test passes; every number on screen |
+| 3. Visual design & realism | 6 | Paintings and photos help, but the data scenes are small vectors in large dead areas (20–22 s, 26 s, 33 s, 53–60 s); no hero video yet |
+| 4. Motion | 6 | Near-static holds at 14–17 s and 53.5–60 s; no camera move carries across a cut |
+| 5. Accuracy & honesty | 9 | Math checks; "मानी" flag; सांकेतिक label; on-screen credits; art reads as art |
+| 6. Audio (not auditioned) | 7 | earshot launch-grade 22/23, 0 major, −14.0 LUFS; but voice over rest min 4.5 dB (house rule ≥ 13) and a thin sub band |
+| 7. Text & layout | 7 | Devanagari correct, safe zones hold; secondary grey labels and credits too small at phone size; mushroom label crowds the Miskin card |
+
+**Verdict: NOT SHIPPABLE** (5 axes below 8).
+Ranked fixes:
+1. Make each data scene a hero object that fills y 300–1200, plus an end-card pulse/loop silhouette.
+2. Hook: push into the Krishna-and-hill area of the 1640 painting from frame 0, with the mushroom morph in the first 2 s.
+3. Re-duck the 4.5 dB word to ≥ 13 dB; add a sub layer under the reveals.
+4. Secondary labels ≥ 26 px in off-white; one exaggeration factor per drawing.
+5. Break the 14–17 s hold; add carry-over moves across cuts.
+The Grok hero clips (pending) are expected to address part of 1, 2 and 4.
+
 # QA scorecard — Govardhan कितना भारी? (round 2, final cut `reel.mp4`)
 
 **VERDICT: NOT SHIPPABLE.** Four axes are below 8. Two of them (Realism, and the Hook's hero picture) can't be fixed without the Grok clips, which have not arrived. An independent reviewer agent (frames only, two rounds) said DO NOT SHIP both times.
