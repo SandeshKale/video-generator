@@ -106,6 +106,8 @@ ev('whoosh_fast_crisp', G['g9']['start'] - .45, .14, -.2); ev('pro_shimmer_m2', 
 ev('fit_bell_small_bell', wt('g10', 9), .17, -.2)
 ev('pro_pop_in_round', G['g11']['start'] - .12, .1, -.3); ev('pro_pop_in_round', wt('g11', 6) - .1, .08, .3)
 ev('whoosh_fast_crisp', G['g12']['start'] - .45, .14); ev('logo_sting_soft_bloom', G['g13']['start'] - .1, .26)
+# image cuts (painting/photo scene changes) get a soft low hit on the cut itself (earshot: visual events need an onset within 100 ms)
+for gid in ('g3', 'g10', 'g11', 'g12'): ev('pro_tap_soft', G[gid]['start'] - .19, .55); ev('mallet_marimba', G[gid]['start'] - .19, .30, 0.0, .75); ev('cut_hit_rumble', G[gid]['start'] - .2, .10)
 # ---------- duck + carve music under the voice ----------
 duck = 1 - .65 * vad   # ~ -9 dB
 for m in (mL, mR):
