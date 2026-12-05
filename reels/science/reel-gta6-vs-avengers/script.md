@@ -68,7 +68,7 @@ Avengers characters are never shown; only a generic cinema screen stands in for 
 | 02 midnight queue | Pass for 0–7.5 s: feet grounded, wet-pavement reflections, consistent neon light. 8–10 s fails: warped raised hands, smeared phone. | src 0–7.5 |
 | 03 vault gold | Pass: hinged door swing, piles rest on the floor, consistent warm key light and contact shadows. | full |
 | 04 coin bars v2 | Pass for gravity and contact: stacks sit on a reflective table with matching reflections. **Scale: the stacks are ~1.9× tall, not 1.29×.** Kept only as background: the opaque to-scale panel covers the stacks from 0.55 s into the beat, and before that a line says "वीडियो के सिक्के पैमाने पर नहीं · नीचे के बार पैमाने पर हैं". No re-roll was possible (no generator access in this sandbox). | background only |
-| 05 cinema hill | Pass after 2 s: backlit sun, shadows fall toward the camera from both legs, feet grounded in the grass, screen on a ground ring. | src 2.0–10 |
+| 05 cinema hill | Pass after 2 s: backlit sun, shadows fall toward the camera from both legs, feet grounded in the grass, screen on a ground ring. | src 4.0–10 (natural speed; the cut moved to 43.0 s so the 3.13× panel holds) |
 | 06 rooftop | Pass: phone held with correct grip, consistent dusk light and parapet contact. | full |
 
 ## 6. Audio brief
@@ -84,3 +84,9 @@ Avengers characters are never shown; only a generic cinema screen stands in for 
   - wood notify on the honesty line
   - logo sting on the end card
   - a tight whoosh on every clip cut
+
+## 7. QA fixes after the first full render (5 Dec 2026)
+- **3.13× payoff held.** It used to be visible for only ~0.4 s before the cut. The to-scale panel now stays up until 1.45 s into L12, and the clip 4 → 5 cut moved from 41.4 s to 43.0 s.
+- **Off-scale coins recede.** A full-frame dark scrim sits behind the panel, so clip 4's ~1.9× coin stacks fade back. Captions and the AI tag stay above the scrim.
+- **Honesty card readable.** It now holds ~2.8 s, the Sensor Tower line is larger, and it hands over to the send line without overlapping.
+- **Mix (earshot fixes).** The pad is Haas-widened, hats are panned, pops and kicks are softer, and a sub drop sits under the reveals.

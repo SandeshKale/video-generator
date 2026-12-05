@@ -54,7 +54,7 @@ Gold and violet bars drawn to scale show GTA 6's one day at $3.79 billion agains
 - **Altered or synthetic content:** **Yes**: realistic AI-generated scenes, and an AI-cloned voice.
 - **Category:** News & Politics (pure news comparison). **Language:** Hindi (Devanagari captions burned in).
 - **Comments:** On (hold potentially spam). **Pinned comment:** the sources block from section 2.
-- **Playlist:** Shastra ya Science. **Thumbnail:** choose the frame at ~36.5 s (to-scale bars with the 3.13× stack) in the Shorts picker. A custom thumbnail is not reliably offered for Shorts; `cover.png` is the Instagram cover.
+- **Playlist:** Shastra ya Science. **Thumbnail:** choose the frame at ~42 s (to-scale bars with the 3.13× stack) in the Shorts picker. A custom thumbnail is not reliably offered for Shorts; `cover.png` is the Instagram cover.
 - **Remixing:** off. **Licence:** Standard YouTube. **Paid promotion:** No.
 - **Format check:** 1080×1920, 30 fps, H.264/AAC, 60.0 s, no third-party watermark (the Grok mark is removed and the clips are disclosed as AI).
 - **Do not forget:** re-check the GTA 6 figure on the day of posting (Take-Two may publish a newer number). No Rockstar or Marvel artwork is used.

@@ -151,10 +151,10 @@
     show(cVs, wC * lin(t, CUE('L12', 'पीछे'), CUE('L12', 'पीछे') + .3));
     show(cL, wC * pop(t, LN.L13.start, .4), 0, 0, .7 + .3 * pop(t, LN.L13.start, .4));
     // PAYOFF
-    var tS = LN.L15.start + 1.4, wP = win(t, B.pay, tS + .2, .25, .25);
+    var tS = LN.L15.start + 1.4, wP = win(t, B.pay, tS, .25, .3);
     show(pH, wP * pop(t, LN.L14.start), 0, 0, pop(t, LN.L14.start)); show(pH2, wP * lin(t, CUE('L14', 'अनुमान') - .5, CUE('L14', 'अनुमान')));
     show(pH3, wP * lin(t, CUE('L14', 'अनुमान'), CUE('L14', 'अनुमान') + .3));
-    var wE = lin(t, tS, tS + .3);
+    var wE = lin(t, tS + .1, tS + .4);
     show(pS, wE * pop(t, tS), 0, 0, pop(t, tS)); show(pSend, wE * pop(t, Math.max(tS, CUE('L15', 'भेजो'))), 0, 0, pop(t, Math.max(tS, CUE('L15', 'भेजो'))));
     var tQ = LN.L16.start; show(pQ, pop(t, tQ), 0, 0, pop(t, tQ));
     var tC = Math.min(tQ + .2, DUR - 3.2), pc = pop(t, tC, .4);
