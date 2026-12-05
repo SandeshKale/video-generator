@@ -206,3 +206,71 @@
 - **The AI clips may be called out:** the GYRE sign, the airborne controller, the Western-looking crowd in an India-facing reel, and the clone voice. The clips and the voice are disclosed in the caption and the YouTube "altered content" box, which is required.
 - **The coin stacks behind the panel are visibly off-scale.** That undercuts the reel's own "drawn to scale" promise if a viewer pauses.
 - **The pace is high** (about 2.9 words/s overall, up to 3.9 in places) for a number-dense Hindi script, so retention may suffer.
+
+---
+
+# Round 2: re-review after fixes (5 Dec 2026)
+
+**What I reviewed:**
+- The re-rendered `reel.mp4`: 25 new frames in `review2/` (0.0–59.9 s) and the new contact sheet.
+- `cover.png`.
+- `audio/mix-report.json`: median 23.9 dB, p10 17.8 dB, min 10.0 dB, −14.0 LUFS, −2.16 dBTP.
+
+As before, I could not hear the audio, and the rules are unchanged: 8 means benchmark level, and nothing is inflated.
+
+## Fixes I confirmed on frames
+- **End card:** now on a dark plate (f_57.20, f_59.90). The logo is clear of faces and LIKE · SHARE · SUBSCRIBE is readable on one line. It is held from 56.8 to 60 s (3.2 s), and the question sits on its own plate.
+- **Honesty card:** now a readable dark plate holding all three lines, including Sensor Tower ~$2.36 अरब and "बिक्री है, मुनाफ़ा नहीं" (f_53.00).
+- **Coin-scale note:** stays up for the whole panel beat (f_35.00). The footer now reads "सभी बार एक ही पैमाने पर".
+- **Headline scrims:** headlines outside the panel now have a top scrim. "आज गेम, फिल्म से बड़ा है" (f_48.80) is now crisp.
+- **Cover:** the bars and logo now sit inside x ≤ 918.
+- **Mix:** the bed is up about 5 dB, there is stereo work and a sub under the reveals, and there are whooshes on the cuts. These are measured changes, not heard ones.
+
+## Round 2 scores
+| Axis | Round 1 | Round 2 | Evidence |
+|---|---|---|---|
+| 1. Hook | 7 | **7** | Frame 0 is still a closed, static dark vault. "$0.99 अरब" is better than $0.00 but still a sub-billion figure, and the caption is still fading in. The number lands by about 2.8 s as before. At 4.05 s the $3.79 headline still dissolves into flying banknotes and coins, and the scrim does not rescue that frame. |
+| 2. Story | 7 | **7** | The script was not changed: the L8 "highest-grossing" claim, L11 with no subject, and the L13 generalisation all remain. The honesty layer is now properly shown (about 5 s, readable), which removes my biggest delivery complaint, but the wording risks keep this at 7. |
+| 3. Motion | 6 | **6** | The 4–7 % push and pull moves add some life, but they are subtle at phone size. The structure is unchanged: six clips, about 19 s on one coin background, uniform 0.3 s dissolves, and the same pop/fade overlay grammar. The 43 s dissolve still double-exposes the off-scale coin stacks over the cinema-hill man, with the scale note already gone (f_43.20). |
+| 4. Voice | 6 | **6** | Unchanged: speed 0.85, up to 3.9 words/s, pauses below the house band, Whisper doubts on Endgame, Hollywood and करोड़. It has not been listened to. |
+| 5. Mix | 6 | **7** | The bed sits at a 23.9 dB median (audible but still under the voice), p10 is 17.8 dB, the stereo is widened, a sub was added and the 49 s cut now has a whoosh. The minimum of 10.0 dB at about 39.5 s is still below the 13 dB floor. Earshot was not re-run after the mix, so the hit-density and stereo scores are unconfirmed. Not auditioned. |
+| 6. Polish | 5 | **7** | The two worst problems (logo over a face, unreadable caveats) are fixed. **What remains:** the end-card plate's bottom edge (y ≈ 470) grazes both men's hairlines, and the question plate crosses the top of their heads (f_59.90). The "AI वीडियो · प्रतीकात्मक दृश्य" tag disappears for the last ~3 s while the AI footage is still on screen. The hook headline still fades gold-on-gold over coins at about 4 s. The cover background is still a soft, upscaled controller frame. |
+| 7. Realism | 7 | **7** | The clips are unchanged: the airborne controller at 2.8–4 s, the GYRE sign, the off-scale stacks still visible around the panel and again in the 43 s dissolve. I also now note that in clip 05 (≈ 47–49 s) the sun is visible through or onto the "screen" surface, which makes the screen look translucent. |
+
+**SHIP: no.** No axis reaches 8. Polish and the mix improved by one and two points; everything else is unchanged, because the script, voice, clips and cut style were left as they were.
+
+## Remaining fixes that need no script, voice or clip change
+1. **Hook frame 0:**
+   - Start the odometer at a large rolling value, or freeze-frame a coin-burst frame for frame 0 instead of the closed vault, with the caption already fully visible.
+   - Give the $3.79 headline a hard exit at about 3.9 s (or a darker local plate) instead of fading it out over coins.
+2. **End card:**
+   - Move the logo plate up about 40–60 px (top near y 180, still below the top exclusion zone), or move the question plate below the logo plate onto the sky, so no plate touches a head.
+   - Keep a small AI-video tag on the end card.
+3. **The 43 s dissolve:**
+   - Cut directly from the panel to the hill, or keep the panel up across the dissolve, so the off-scale stacks never show without the panel or note.
+   - Darken and blur clip 04 behind the panel, so its 1.9:1 stacks don't compete with the to-scale bars.
+4. **Mix:**
+   - Duck the bed or the SFX a further 3 dB around 39.3–39.7 s so the minimum clears 13 dB.
+   - Re-run earshot on the final file to confirm the hit density and stereo width.
+5. **Clip cosmetics without a re-roll:**
+   - Blur or mask the GYRE neon sign (around 10–15 s).
+   - Crop or reframe clip 05 so the sun-through-screen patch is less prominent, or grade it down.
+   - Shorten the hook clip so the airborne controller is on screen for less time (the coin burst already carries the beat).
+6. **Motion:**
+   - Replace at least the hook → queue and panel → hill dissolves with a whoosh-driven whip or match move.
+   - Give one beat a kinetic signature, e.g. the odometer number flying into the bar label at 28 s.
+7. **Cover:** rebuild the background from a sharp frame (a clip 03 vault still, or a clean coin close-up) instead of the soft upscaled controller.
+
+## Items flagged to the creator (they need script, voice or clip work)
+- L8 hedge or a tier-A check, a subject for L11, and softer wording for L13.
+- A script cut of about 15 words, so the read runs at speed 0.9–1.0 with more stops.
+- A native-speaker listen to groups g4, g8 and g9.
+- Re-rolls of clip 04 (true 1.29 ratio), clip 01 (no floating controller) and clip 02 (no fake sign) once generator access returns.
+
+## Residual risks (round 2)
+- Voice and mix are still unheard.
+- The figures are a company estimate, and the Endgame "highest-grossing" status depends on one press source, so expect "Avatar is higher" comments.
+- Retail game sales against film box office is apples to oranges; this is now visibly caveated on screen but still voiced as "game > film".
+- The AI tells remain: the controller, the sign, and the screen translucency.
+- The off-scale background stacks undercut the "to scale" promise if a viewer pauses.
+- The pace is fast for a number-dense Hindi script.
