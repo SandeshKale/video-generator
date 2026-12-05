@@ -149,8 +149,12 @@ if mode in ('assemble', 'all'):
     lens = [len(g['a']) / SR for g in G]
     # sequential placement: first voice onset at .04 s; between groups the punctuation gap (pause_rules), scaled uniformly so the voice ends at VOICE_END
     gaps = [G[k]['gap'] for k in range(len(G) - 1)]; speech = sum(g['off'] - g['on'] for g in G)
-    room = VOICE_END - .04 - speech; scale = room / sum(gaps); scale = max(.55, min(1.6, scale))
-    gaps = [max(.30, x * scale) for x in gaps]
+    room = VOICE_END - .04 - speech
+    # reveal gaps (pause_after >= .9: a number landing) keep >= .80 s; ordinary sentence gaps share what is left (floor .30)
+    rev = [x >= .9 for x in gaps]; rv = [min(x, .80) if r else 0 for x, r in zip(gaps, rev)]
+    rest = room - sum(rv); ordn = sum(x for x, r in zip(gaps, rev) if not r)
+    scale = max(.30 / max(gaps), min(1.6, rest / ordn))
+    gaps = [rv[k] if rev[k] else max(.30, gaps[k] * scale) for k in range(len(gaps))]
     starts = []; t = .04
     for k, g in enumerate(G):
         s0 = t - g['on']; starts.append(s0); t = s0 + g['off'] + (gaps[k] if k < len(gaps) else 0)

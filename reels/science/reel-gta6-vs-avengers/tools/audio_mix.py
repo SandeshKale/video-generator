@@ -56,8 +56,8 @@ def sfx(name):
         if sr != SR: a = resample_poly(a, SR, sr).astype('float32')
         SFX[name] = a / (np.abs(a).max() + 1e-9)
     return SFX[name]
-GAIN = {'cut_hit_sub': .5, 'pro_shimmer_m2': .22, 'pro_riser_nblips': .2, 'pro_impact_short': .45, 'pro_pop_in_round': .25, 'cut_hit_punch': .38,
-        'pro_pop_thup': .3, 'pro_whoosh_big_swell': .28, 'pro_riser_roll': .18, 'notify_mid_wood': .3, 'pro_logo_sting_swell_sting': .4, 'whoosh_fast_tight': .26}
+GAIN = {'cut_hit_sub': .5, 'pro_shimmer_m2': .12, 'pro_riser_nblips': .2, 'pro_impact_short': .40, 'pro_pop_in_round': .25, 'cut_hit_punch': .28,
+        'pro_pop_thup': .24, 'pro_whoosh_big_swell': .28, 'pro_riser_roll': .18, 'notify_mid_wood': .3, 'pro_logo_sting_swell_sting': .3, 'whoosh_fast_tight': .26}
 fx = np.zeros(N, 'float32'); evs = list(EV) + [[c['dst_in'] - .12, 'whoosh_fast_tight'] for c in CUTS[1:]]
 for t, name in evs:
     a = sfx(name) * GAIN.get(name, .3); pk = int(np.argmax(np.abs(a)))   # align the effect's peak on the event time
@@ -68,8 +68,8 @@ e = np.sqrt(uniform_filter1d(v.astype('float64') ** 2, int(.03 * SR))); e = np.m
 vad = (e > max(1e-4, np.percentile(e, 99) * .05)).astype('float32')
 vad = maximum_filter1d(vad, int(.25 * SR)); vad = np.roll(vad, -int(.06 * SR))
 duck = uniform_filter1d(vad, int(.12 * SR))
-MUSG = 10 ** (-17 / 20); MD = 10 ** (-9 / 20)         # bed level; extra duck under speech
-FXD = 10 ** (-6 / 20)
+MUSG = 10 ** (-17 / 20); MD = 10 ** (-11 / 20)         # bed level; extra duck under speech
+FXD = 10 ** (-15 / 20)
 mg = MUSG * (1 - duck * (1 - MD)); fg = 1 - duck * (1 - FXD)
 # carve the speech band out of the bed while the voice talks
 carve = bp(mus.mean(1), 1200, 4500)
@@ -100,3 +100,11 @@ r = np.array(r)
 rep = dict(duration_s=len(y) / SR, channels=2, lufs=round(lufs, 2), true_peak_dbtp=round(float(tp), 2), voice_over_bed_db=dict(n=int(len(r)), median=round(float(np.median(r)), 1),
            p10=round(float(np.percentile(r, 10)), 1), min=round(float(r.min()), 1)), events=len(evs), note='measured, not auditioned by ear')
 json.dump(rep, open(H + '/audio/mix-report.json', 'w'), indent=1); print(json.dumps(rep))
+if os.environ.get('LOWS'):
+    lows = []
+    for i in range(0, N - k, k):
+        vv = v[i:i + k]; bb = bed[i:i + k]
+        if np.sqrt((vv ** 2).mean()) > np.percentile(e, 99) * .12:
+            d = 20 * np.log10(np.sqrt((vv ** 2).mean()) / (np.sqrt((bb ** 2).mean()) + 1e-9))
+            if d < 13: lows.append((round(i / SR, 2), round(d, 1), [n for t, n in evs if -1.5 < i / SR - t < .6]))
+    print(lows)
