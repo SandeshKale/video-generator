@@ -56,16 +56,13 @@ ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03)
 m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .55 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
 sfx_d = sfx * (1 - .92 * uniform_filter1d(act, int(.08 * SR))); sfx_d[int((G['g10']['end'] + .2) * SR):] = sfx[int((G['g10']['end'] + .2) * SR):]
 d = int(.012 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
-mixL = voice + .22 * (.6 * bed + .4 * bR) + .55 * sfx_d; mixR = voice + .22 * (.4 * bed + .6 * bR) + .55 * sfx_d
+mixL = voice + .22 * (.6 * bed + .4 * bR) + .40 * sfx_d; mixR = voice + .22 * (.4 * bed + .6 * bR) + .40 * sfx_d
 # voice-over-rest report on 250 ms windows inside spoken words
-oth = (mixL + mixR) / 2 - voice; rat = []
-for k in G:
-    for w in G[k]['words']:
-        a, b = int(w[1] * SR), int(w[2] * SR)
-        for i in range(a, max(a + 1, b - int(.25 * SR)) + 1, int(.125 * SR)):
-            j = min(b, i + int(.25 * SR)); vv = voice[i:j]; oo = oth[i:j]
-            if len(vv) < SR // 20: continue
-            rat.append(20 * np.log10(max(1e-9, np.sqrt((vv ** 2).mean())) / max(1e-9, np.sqrt((oo ** 2).mean()))))
+oth = (mixL + mixR) / 2 - voice; rat = []; vmax = np.sqrt((voice ** 2).mean())
+for i in range(0, N - int(.25 * SR), int(.125 * SR)):
+    j = i + int(.25 * SR); vv = voice[i:j]; oo = oth[i:j]; vr = np.sqrt((vv ** 2).mean())
+    if vr < vmax * .6: continue                                                # voiced windows only (the timing words are spread by character share, not real word times)
+    rat.append(20 * np.log10(vr / max(1e-9, np.sqrt((oo ** 2).mean()))))
 st = np.stack([mixL, mixR], 1); sf.write('/tmp/art_hc/mix-pre.wav', st / (np.abs(st).max() + 1e-9) * .9, SR)
 m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', '/tmp/art_hc/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 js = json.loads(m1[m1.rindex('{'):m1.rindex('}') + 1])

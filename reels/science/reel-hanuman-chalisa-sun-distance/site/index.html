@@ -72,7 +72,7 @@ var vl1 = D('t ol', 'position:relative;white-space:normal;font-size:62px;line-he
 var chips = []; for (i = 0; i < 3; i++) chips.push(D('chip', 'left:150px;width:768px;height:190px;font-size:64px;gap:24px', '<span style="color:#FFC84A">x</span>'));
 var fm = D('t ol', 'left:150px;width:768px;top:420px;font-size:64px;text-align:center;white-space:normal;color:#FFF4E2', '');
 var fm2 = D('t ol', 'left:150px;width:768px;top:560px;font-size:84px;text-align:center;white-space:normal;color:#FFC84A', '');
-var stamp = D('chip', 'left:190px;width:700px;top:760px;height:170px;font-size:78px;background:#FFC84A;border-color:#F2A12F;color:#1D2052;transform-origin:50% 50%', '');
+var stamp = D('chip', 'left:200px;width:680px;top:760px;height:170px;font-size:78px;background:#FFC84A;border-color:#F2A12F;color:#1D2052;transform-origin:50% 50%', '');
 var barL = D('t ol', 'left:150px;top:420px;font-size:40px;color:#FFF4E2', 'सूरज की दूरी: चौपाई से'), barR = D('t ol', 'left:150px;top:660px;font-size:40px;color:#FFF4E2', 'सूरज की दूरी: आज का विज्ञान');
 var barA = D('chip', 'left:150px;top:480px;height:120px;width:10px;border-radius:20px;background:#FFC84A;border-color:#F2A12F;justify-content:flex-end;padding-right:24px;font-size:52px;color:#1D2052', '');
 var barB = D('chip', 'left:150px;top:720px;height:120px;width:10px;border-radius:20px;background:#3FD8AE;border-color:#22B38C;justify-content:flex-end;padding-right:24px;font-size:52px;color:#1D2052', '');
@@ -102,9 +102,9 @@ var aiTag = D('t ol', 'left:150px;top:1302px;font-size:30px;line-height:1;color:
 function whenReady(v) { return new Promise(function (res) { if (v.readyState >= 1) return res(); v.addEventListener('loadedmetadata', function () { res(); }, { once: true }); setTimeout(res, 8000); }); }
 function seekVid(v, tt) { return new Promise(function (res) { var done = false; function f() { if (done) return; done = true; v.removeEventListener('seeked', f); requestAnimationFrame(function () { requestAnimationFrame(res); }); } if (Math.abs(v.currentTime - tt) < 0.002 && v.readyState >= 2) return f(); v.addEventListener('seeked', f); v.currentTime = tt; setTimeout(f, 2500); }); }
 // ---------------- media schedule: which Grok clip is behind the overlays, and at what playback rate ----------------
-function SCHED() { var VS = wt('g9', 10) - .15, g8s = gs('g8') - .1; var L = [['hook', 0, gs('g2') - .1, 2.0], ['stakes', gs('g2') - .1, gs('g3') - .1, 1], ['leap', gs('g3') - .1, gs('g5') - .1, 1], ['road', gs('g5') - .1, gs('g7') - .1, 0], ['measure', gs('g7') - .1, g8s, 1], ['sun', g8s, VS, 0], ['village', VS, DUR + 1, 1]]; L[3][3] = 9.9 / (L[3][2] - L[3][1]); L[5][3] = 9.9 / (VS - g8s); return L; }
+function SCHED() { var VS = wt('g9', 10) - .15, g8s = gs('g8') - .1; var L = [['hook', 0, gs('g2') - .1, 2.0], ['stakes', gs('g2') - .1, gs('g3') - .1, 1], ['leap', gs('g3') - .1, gs('g5') - .1, 1], ['road', gs('g5') - .1, gs('g7') - .1, 0], ['measure', gs('g7') - .1, g8s, 1], ['sun', g8s, VS, 0], ['village', VS, DUR + 1, 1]]; L[3][3] = 9.9 / (L[3][2] - L[3][1]); L[5][3] = (9.9 - 3.5) / (VS - g8s); L[5][4] = 3.5; return L; }
 var SC_ = null;
-function clipFor(t) { if (!SC_) SC_ = SCHED(); for (var k = 0; k < SC_.length; k++) { var e = SC_[k]; if (t >= e[1] && t < e[2] && VID[e[0]]) return { n: e[0], tt: (t - e[1]) * e[3] }; } return null; }
+function clipFor(t) { if (!SC_) SC_ = SCHED(); for (var k = 0; k < SC_.length; k++) { var e = SC_[k]; if (t >= e[1] && t < e[2] && VID[e[0]]) return { n: e[0], tt: (t - e[1]) * e[3] + (e[4] || 0) }; } return null; }
 // ---------------- the film ----------------
 function show(e, v) { e.style.display = v ? '' : 'none'; }
 function sweep(e, t, ph) { var q = ((t * 70 + ph) % 220) - 40; e.style.backgroundImage = 'linear-gradient(100deg, rgba(255,244,226,0) ' + (q - 18) + '%, rgba(255,244,226,.26) ' + q + '%, rgba(255,244,226,0) ' + (q + 18) + '%)'; }
