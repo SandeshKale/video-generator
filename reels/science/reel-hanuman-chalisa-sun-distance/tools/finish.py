@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Mix: cloned voice (audio/voice.wav) + synth marimba score (restarts at each scene start, one voice added per step) + earshot-bank foley on picture moments,
+ducked under the voice, 2-pass loudnorm -14 LUFS / -1.2 dBTP, stereo; then mux onto the page render. usage: python3 tools/finish.py [page.mp4] [out.mp4]"""
+import os, sys, json, subprocess, re, numpy as np, soundfile as sf
+from scipy.signal import butter, sosfilt
+from scipy.ndimage import uniform_filter1d
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = R + '/audio'; SR = 48000; DUR = 60.0; N = int(DUR * SR)
+PAGE = sys.argv[1] if len(sys.argv) > 1 else '/tmp/art_hc/page.mp4'; OUT = sys.argv[2] if len(sys.argv) > 2 else R + '/reel.mp4'
+TM = json.loads(open(R + '/site/timing.js').read()[len('window.TIMING='):-1]); G = {g['id']: g for g in TM['groups']}
+def wt(g, i): w = G[g]['words']; return w[max(0, min(len(w) - 1, i))][1]
+def load(p):
+    x, sr = sf.read(p); x = x if x.ndim == 1 else x.mean(1)
+    if sr != SR:
+        from scipy.signal import resample_poly; x = resample_poly(x, SR, sr)
+    return x.astype('float32')
+def put(buf, x, t, g=1.0):
+    i = max(0, int(t * SR)); j = min(len(buf), i + len(x))
+    if i < len(buf): buf[i:j] += x[:j - i] * g
+def n1(x): return x / (np.abs(x).max() + 1e-9)
+def band(x, lo, hi): return sosfilt(butter(2, [lo / (SR / 2), hi / (SR / 2)], btype='band', output='sos'), x).astype('float32')
+voice = np.zeros(N, 'float32'); v = load(A + '/voice.wav'); voice[:min(N, len(v))] = v[:N]
+def mar(f, d=1.0, g=1.0):
+    n = int(d * SR); tt = np.arange(n) / SR; y = np.sin(2 * np.pi * f * tt) * np.exp(-tt / .30) + .35 * np.sin(2 * np.pi * 4 * f * tt) * np.exp(-tt / .09) + .12 * np.sin(2 * np.pi * 9.2 * f * tt) * np.exp(-tt / .04)
+    y[:int(.004 * SR)] *= np.linspace(0, 1, int(.004 * SR)); return (y * g).astype('float32')
+def pad(f, d, g=.3):
+    n = int(d * SR); tt = np.arange(n) / SR; y = sum(np.sin(2 * np.pi * f * k * tt + k) / k for k in (1, 2, 3)); env = np.minimum(1, tt / 1.2) * np.minimum(1, (d - tt) / 1.2); return (y * env * g / 3).astype('float32')
+SC = [0, 2, 4, 7, 9]
+def pent(k, root): return root * 2 ** (((k // 5) * 12 + SC[k % 5]) / 12)
+music = np.zeros(N, 'float32'); BPM = 92; beat = 60 / BPM
+starts = [G[k]['start'] for k in sorted(G, key=lambda x: int(x[1:]))] + [DUR]
+roots = [261.63, 261.63, 293.66, 293.66, 329.63, 329.63, 349.23, 392.0, 261.63, 261.63]
+for si in range(10):
+    s0, s1 = starts[si], starts[si + 1]; tt = s0; step = 0; root = roots[si]; pat = [0, 2, 4, 2, 7, 4, 2, 4]
+    put(music, pad(root / 2, s1 - s0 + .6), s0, .35)
+    while tt < s1 - .05:
+        k = pat[step % 8] + (5 if step % 16 >= 8 else 0); put(music, mar(pent(k, root / 2), 1.0, .5 if step % 4 == 0 else .3), tt); tt += beat / 2; step += 1
+music[:int(.3 * SR)] *= np.linspace(0, 1, int(.3 * SR))
+# end: let the last chord ring out over the end card, no hard stop
+tail = mar(261.63, 3.0, .6) + mar(329.63, 3.0, .45) + mar(392.0, 3.0, .4); put(music, tail, G['g10']['end'] + .1, 1.0)
+fx = {k: n1(load(f'{A}/sfx/{k}.wav')) for k in ('tick_glass', 'tick_metal', 'kick_deep', 'gong_hit', 'slice', 'coins', 'tap', 'whoosh_airy', 'timpani_hit')}
+sfx = np.zeros(N, 'float32')
+put(sfx, fx['gong_hit'], .05, .35)                                                  # opening sun
+for i, k in enumerate((0, 3, 6)): put(sfx, fx['tick_metal'], wt('g5', k) - .05, .5)  # unit chips drop on their words
+put(sfx, fx['tick_glass'], wt('g6', 0), .5); put(sfx, fx['tick_glass'], wt('g6', 5), .5); put(sfx, fx['kick_deep'], wt('g6', 9), .55); put(sfx, fx['coins'], wt('g6', 9), .3)
+put(sfx, fx['slice'], wt('g7', 3), .4); put(sfx, fx['slice'], wt('g7', 5), .4); put(sfx, fx['tick_metal'], wt('g7', 17), .6)
+put(sfx, fx['whoosh_airy'], wt('g8', 3) - .2, .3); put(sfx, fx['timpani_hit'], wt('g8', 7), .4)
+put(sfx, fx['kick_deep'], wt('g9', 8), .4)
+put(sfx, fx['tap'], G['g10']['start'] + .25, .5)
+for k in range(1, 10): put(sfx, fx['tap'], starts[k] - .02, .35)                  # tap exactly on each scene start
+ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
+m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .8 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
+sfx_d = sfx * (1 - .92 * uniform_filter1d(act, int(.08 * SR)))
+d = int(.012 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
+mixL = voice + .15 * (.6 * bed + .4 * bR) + .8 * sfx_d; mixR = voice + .15 * (.4 * bed + .6 * bR) + .8 * sfx_d
+# voice-over-rest report on 250 ms windows inside spoken words
+oth = (mixL + mixR) / 2 - voice; rat = []
+for k in G:
+    for w in G[k]['words']:
+        a, b = int(w[1] * SR), int(w[2] * SR)
+        for i in range(a, max(a + 1, b - int(.25 * SR)) + 1, int(.125 * SR)):
+            j = min(b, i + int(.25 * SR)); vv = voice[i:j]; oo = oth[i:j]
+            if len(vv) < SR // 20: continue
+            rat.append(20 * np.log10(max(1e-9, np.sqrt((vv ** 2).mean())) / max(1e-9, np.sqrt((oo ** 2).mean()))))
+st = np.stack([mixL, mixR], 1); sf.write('/tmp/art_hc/mix-pre.wav', st / (np.abs(st).max() + 1e-9) * .9, SR)
+m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', '/tmp/art_hc/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+js = json.loads(m1[m1.rindex('{'):m1.rindex('}') + 1])
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/art_hc/mix-pre.wav', '-af', f"loudnorm=I=-14:TP=-1.2:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true", '-ar', '48000', '-ac', '2', A + '/final.wav'], check=True)
+m2 = subprocess.run(['ffmpeg', '-hide_banner', '-i', A + '/final.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+lufs = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m2)[-1]); tp = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', m2)[-1])
+rep = dict(lufs=lufs, true_peak=tp, voice_over_rest_db=dict(median=round(float(np.median(rat)), 1), p10=round(float(np.percentile(rat, 10)), 1), min=round(float(np.min(rat)), 1), n=len(rat)), auditioned=False)
+json.dump(rep, open(A + '/mix-report.json', 'w'), indent=1); print('mix', rep)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', PAGE, '-i', A + '/final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-t', '60', '-movflags', '+faststart', OUT], check=True); print('done', OUT)
