@@ -1,0 +1,185 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<style>
+@font-face{font-family:'Mukta';font-weight:800;src:url(fonts/mukta-devanagari-800-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'Mukta';font-weight:700;src:url(fonts/mukta-devanagari-700-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'Mukta';font-weight:800;src:url(fonts/mukta-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212,U+00D7;font-display:block}
+@font-face{font-family:'Mukta';font-weight:700;src:url(fonts/mukta-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212,U+00D7;font-display:block}
+:root{--night:#1D2052;--r1:#252A63;--r2:#30367C;--blue:#4D7CFE;--blue2:#3A5FD9;--mint:#3FD8AE;--coral:#FF6B5E;--sun:#FFC84A;--sun2:#F2A12F;--cream:#FFF4E2;--cream2:#F0DCC0;--mist:#9298D4}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--night);font-family:'Mukta',sans-serif;color:var(--cream)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--night)}
+svg{position:absolute;left:0;top:0}
+.clip{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;display:none}
+.t{position:absolute;white-space:nowrap;font-weight:800;text-shadow:0 0 0 transparent;-webkit-text-stroke:0;paint-order:stroke fill}
+.ol{text-shadow:-2px -2px 0 rgba(20,22,60,.9),2px -2px 0 rgba(20,22,60,.9),-2px 2px 0 rgba(20,22,60,.9),2px 2px 0 rgba(20,22,60,.9),0 3px 6px rgba(10,12,40,.55)}
+.eb{position:absolute;left:150px;font:700 30px 'Mukta';letter-spacing:.04em;color:var(--sun);display:flex;align-items:center;gap:14px}
+.eb i{display:block;width:16px;height:16px;border-radius:50%;background:var(--sun)}
+.chip{position:absolute;border-radius:28px;background:var(--r1);border:4px solid var(--r2);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--cream)}
+#cap{position:absolute;left:150px;width:768px;top:1342px;height:130px;text-align:center;font:800 46px/1.3 'Mukta';color:var(--cream)}
+#cap span{display:inline-block;margin:0 .14em}
+#cap .on{color:var(--sun)}
+</style></head><body><div id="stage">
+<video id="v0" class="clip" muted playsinline preload="auto"></video>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div id="ov"></div><div id="cap"></div>
+</div>
+<script src="timing.js"></script>
+<script>
+(function () {
+var T = window.TIMING, G = T.groups, DUR = T.dur, NS = 'http://www.w3.org/2000/svg';
+window.__reelDurationSec = DUR; window.__ready = false;
+var C = { night: '#1D2052', r1: '#252A63', r2: '#30367C', blue: '#4D7CFE', blue2: '#3A5FD9', mint: '#3FD8AE', coral: '#FF6B5E', sun: '#FFC84A', sun2: '#F2A12F', cream: '#FFF4E2', cream2: '#F0DCC0', mist: '#9298D4' };
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function u(t, t0, d) { return clamp((t - t0) / d, 0, 1); }
+function eo(x) { return 1 - Math.pow(1 - x, 3); }
+function eio(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function back(x) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+function hash(n) { var h = (n * 2654435761) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; h ^= h >>> 13; return (h & 0xffff) / 65535; }
+var Gm = {}; G.forEach(function (g) { Gm[g.id] = g; });
+function gs(id) { return Gm[id].start; } function ge(id) { return Gm[id].end; }
+function wt(id, i) { var w = Gm[id].words; return w[Math.max(0, Math.min(w.length - 1, i))][1]; }       // start time of display word i of group id
+var sv = document.getElementById('sv'), ov = document.getElementById('ov'), cap = document.getElementById('cap');
+function S(tag, at, par) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); (par || sv).appendChild(e); return e; }
+function D(cls, css, html, par) { var e = document.createElement('div'); e.className = cls; e.style.cssText = css || ''; e.innerHTML = html || ''; (par || ov).appendChild(e); return e; }
+function set(e, at) { for (var k in at) e.setAttribute(k, at[k]); }
+// ---------------- persistent layers ----------------
+S('rect', { x: 0, y: 0, width: 1080, height: 1920, fill: C.night });
+var stars = S('g', {}); for (var i = 0; i < 70; i++) { var sx = hash(i * 3 + 1) * 1080, sy = hash(i * 3 + 2) * 1900, sr = 1.5 + hash(i * 3 + 3) * 2.4; S('circle', { cx: sx, cy: sy, r: sr, fill: [C.mist, C.cream, C.sun][i % 3], opacity: .55 }, stars); }
+var sparkG = S('g', {}); var sparks = []; for (i = 0; i < 6; i++) { var p = S('path', { d: 'M0,-14 L3,-3 L14,0 L3,3 L0,14 L-3,3 L-14,0 L-3,-3Z', fill: C.cream }, sparkG); sparks.push([p, 120 + hash(i + 40) * 840, 250 + hash(i + 50) * 1200, hash(i + 60) * 6.28]); }
+var world = S('g', {});                                           // everything scene-specific is rebuilt into groups below and toggled
+// Sun (reused: opening, the swallow, the size scene, the loop echo)
+function glowSun(par) {
+  var g = S('g', {}, par); var o2 = S('circle', { r: 1, fill: C.r1 }, g), o1 = S('circle', { r: 1, fill: C.r2 }, g), sh = S('circle', { r: 1, fill: C.sun2 }, g), cl = S('clipPath', { id: 'sunclip' + par.__n }, g); var cc = S('circle', { r: 1 }, cl); var base = S('circle', { r: 1, fill: C.sun, 'clip-path': 'url(#sunclip' + par.__n + ')' }, g);
+  return { g: g, o2: o2, o1: o1, sh: sh, base: base, cc: cc };
+}
+function sunAt(s, x, y, r, a) { set(s.o2, { cx: x, cy: y, r: r * 1.5 }); set(s.o1, { cx: x, cy: y, r: r * 1.22 }); set(s.sh, { cx: x, cy: y, r: r }); set(s.cc, { cx: x, cy: y, r: r }); set(s.base, { cx: x - r * .14, cy: y - r * .14, r: r }); s.g.setAttribute('opacity', a == null ? 1 : a); }
+world.__n = 1; var sun = glowSun(world);
+// Earth (flat, two-tone)
+function earthShape(par, id) { var g = S('g', {}, par), sh = S('circle', { r: 1, fill: C.blue2 }, g), cl = S('clipPath', { id: id }, g), cc = S('circle', { r: 1 }, cl), b = S('circle', { r: 1, fill: C.blue, 'clip-path': 'url(#' + id + ')' }, g), l1 = S('path', { fill: C.mint, 'clip-path': 'url(#' + id + ')' }, g); return { g: g, sh: sh, cc: cc, b: b, l: l1 }; }
+function earthAt(e, x, y, r, a) { set(e.sh, { cx: x, cy: y, r: r }); set(e.cc, { cx: x, cy: y, r: r }); set(e.b, { cx: x - r * .12, cy: y - r * .12, r: r }); set(e.l, { d: 'M' + (x - r * .6) + ',' + (y - r * .1) + ' q' + (r * .3) + ',' + (-r * .5) + ' ' + (r * .8) + ',' + (-r * .2) + ' q' + (r * .2) + ',' + (r * .5) + ' ' + (-r * .1) + ',' + (r * .8) + ' q' + (-r * .6) + ',' + (r * .1) + ' ' + (-r * .7) + ',' + (-r * .5) + 'Z' }); e.g.setAttribute('opacity', a == null ? 1 : a); }
+var earth = earthShape(world, 'eclip');
+// guide-lens mascot (the "next stop" pointer): sun-yellow ring + dashed outer ring + leader
+var ring = S('g', {}); var rg1 = S('circle', { fill: 'none', stroke: C.sun, 'stroke-width': 5 }, ring), rg2 = S('circle', { fill: 'none', stroke: C.sun, 'stroke-width': 3, 'stroke-dasharray': '10 12' }, ring);
+var sight = S('g', {}); var dots = []; for (i = 0; i < 26; i++) dots.push(S('circle', { r: 6, fill: C.sun }, sight));
+// DOM layers
+var eb = D('eb', 'top:150px', '<i></i><span></span>'); var ebTxt = eb.querySelector('span');
+var title = D('t ol', 'left:150px;width:768px;top:215px;font-size:62px;line-height:1.18;white-space:normal;color:#FFF4E2', '');
+var verse = D('', 'position:absolute;left:150px;width:768px;top:420px', '');
+var vl1 = D('t ol', 'position:relative;white-space:normal;font-size:62px;line-height:1.35;color:#FFF4E2', '', verse), vl2 = D('t ol', 'position:relative;white-space:normal;font-size:62px;line-height:1.35;color:#FFC84A;margin-top:10px', '', verse);
+var chips = []; for (i = 0; i < 3; i++) chips.push(D('chip', 'left:150px;width:768px;height:190px;font-size:64px;gap:24px', '<span style="color:#FFC84A">x</span>'));
+var fm = D('t ol', 'left:150px;width:768px;top:420px;font-size:64px;text-align:center;white-space:normal;color:#FFF4E2', '');
+var fm2 = D('t ol', 'left:150px;width:768px;top:560px;font-size:84px;text-align:center;white-space:normal;color:#FFC84A', '');
+var stamp = D('chip', 'left:190px;width:700px;top:760px;height:170px;font-size:78px;background:#FFC84A;border-color:#F2A12F;color:#1D2052;transform-origin:50% 50%', '');
+var barL = D('t ol', 'left:150px;top:420px;font-size:40px;color:#FFF4E2', 'सूरज की दूरी: चौपाई से'), barR = D('t ol', 'left:150px;top:660px;font-size:40px;color:#FFF4E2', 'सूरज की दूरी: आज का विज्ञान');
+var barA = D('chip', 'left:150px;top:480px;height:120px;width:10px;border-radius:20px;background:#FFC84A;border-color:#F2A12F;justify-content:flex-end;padding-right:24px;font-size:52px;color:#1D2052', '');
+var barB = D('chip', 'left:150px;top:720px;height:120px;width:10px;border-radius:20px;background:#3FD8AE;border-color:#22B38C;justify-content:flex-end;padding-right:24px;font-size:52px;color:#1D2052', '');
+var diff = D('chip', 'left:230px;width:620px;top:940px;height:150px;font-size:60px;background:#252A63;border-color:#FFC84A;color:#FFF4E2;transform-origin:50% 50%', '');
+var sizeL1 = D('t ol', 'left:150px;width:768px;top:215px;font-size:58px;white-space:normal;line-height:1.2;text-align:center;color:#FFF4E2', '');
+var sizeL2 = D('t ol', 'left:150px;width:768px;top:1190px;font-size:58px;white-space:normal;line-height:1.2;text-align:center;color:#FFC84A', '');
+var honest = D('chip', 'left:150px;width:768px;top:810px;height:200px;font-size:42px;line-height:1.25;white-space:normal;text-align:center;padding:0 28px;background:#252A63;border-color:#3FD8AE;color:#FFF4E2;transform-origin:50% 50%', '');
+var pay1 = D('t ol', 'left:150px;width:768px;top:430px;font-size:104px;text-align:center;color:#FFC84A', '');
+var pay2 = D('t ol', 'left:150px;width:768px;top:590px;font-size:56px;text-align:center;white-space:normal;color:#FFF4E2', '');
+var sendCard = D('chip', 'left:150px;width:768px;top:480px;height:360px;flex-direction:column;gap:14px;font-size:50px;line-height:1.25;white-space:normal;text-align:center;padding:0 30px;transform-origin:50% 50%', '');
+var endCard = D('', 'position:absolute;left:150px;width:768px;top:900px;height:330px;border-radius:36px;background:#252A63;border:4px solid #30367C;display:flex;align-items:center;gap:30px;padding:0 36px', '<img src="profile.jpg" style="width:200px;height:200px;border-radius:50%;border:6px solid #FFC84A;box-shadow:0 0 0 4px #1D2052"><div><div style="font:800 64px/1.1 Mukta;color:#FFF4E2">nerdlogic.co</div><div style="font:700 40px/1.3 Mukta;color:#FFC84A;margin-top:8px">फ़ॉलो करो · भेजो</div></div>');
+var shapes = S('g', {});                                           // scene-specific SVG (earth row, dots, bars)
+var earthDots = []; for (i = 0; i < 109; i++) earthDots.push(S('circle', { r: 3, fill: C.blue }, shapes));
+var fillDots = []; for (i = 0; i < 520; i++) fillDots.push(S('circle', { r: 3, fill: C.blue }, shapes));
+var arcPath = S('path', { fill: 'none', stroke: C.sun, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-dasharray': '2 14' }, shapes);
+var hero = S('circle', { r: 16, fill: C.sun }, shapes), heroS = S('circle', { r: 16, fill: C.sun2 }, shapes);
+var rulerL = S('line', { stroke: C.cream, 'stroke-width': 4, 'stroke-linecap': 'round' }, shapes); var rulerE1 = S('line', { stroke: C.cream, 'stroke-width': 4, 'stroke-linecap': 'round' }, shapes), rulerE2 = S('line', { stroke: C.cream, 'stroke-width': 4, 'stroke-linecap': 'round' }, shapes);
+var NUMS = { 12000: '12,000', 1000: '1,000' };
+// ---------------- media slots: clips/<name>.mp4 (Grok Imagine) shown behind the overlays when present ----------------
+var SLOTS = [['hook', 'g1'], ['stakes', 'g2'], ['verse', 'g3'], ['leap', 'g4'], ['road', 'g5'], ['road2', 'g6'], ['measure', 'g7'], ['sun', 'g8'], ['village', 'g9'], ['village2', 'g10']];
+var vid = document.getElementById('v0'), vidSrc = '', clipInfo = (window.CLIPS || {});
+function slotFor(t) { var cur = null; for (var k = 0; k < SLOTS.length; k++) { if (t >= gs(SLOTS[k][1]) - .0) cur = SLOTS[k]; } return cur; }
+// ---------------- the film ----------------
+function show(e, v) { e.style.display = v ? '' : 'none'; }
+function enter(e, t, t0, d, dy) { var p = u(t, t0, d || .5), q = back(p); e.style.opacity = p > 0 ? Math.min(1, p * 3) : 0; e.style.transform = 'translateY(' + ((1 - q) * (dy == null ? 30 : dy)) + 'px)'; }
+function ebs(txt) { ebTxt.textContent = txt; }
+function render(t) {
+  var gId = 'g1'; for (var k = 0; k < G.length; k++) if (t >= G[k].start - .02) gId = G[k].id;
+  var ls = [title, verse, fm, fm2, stamp, barL, barR, barA, barB, diff, sizeL1, sizeL2, honest, pay1, pay2, sendCard, endCard].concat(chips); ls.forEach(function (e) { show(e, false); });
+  show(eb, true); set(shapes, { opacity: 0 }); shapes.style.display = 'none'; ring.style.display = 'none'; sight.style.display = 'none'; show(eb, true);
+  var g = Gm[gId], lt = t - g.start;
+  // twinkle
+  sparks.forEach(function (s) { var a = .8 + .16 * Math.sin(t * 1.9 + s[3]); s[0].setAttribute('transform', 'translate(' + s[1] + ',' + s[2] + ') scale(' + a + ')'); });
+  var ex = 160, ey = 1130;   // Earth position (small, lower left) in far views
+  if (gId === 'g1') {
+    ebs('सूरज से दूरी'); var p = eio(u(t, 0, 3.6));   // pull back from the Sun's face to reveal Earth, far below
+    var r = 760 - p * 480; sunAt(sun, 540, 560 + p * 120, r); earthAt(earth, 760, 1130, 22 + p * 6, u(t, 1.2, .8)); show(title, true); title.innerHTML = '<span style="color:#FFC84A">सूरज 15 करोड़ km</span> दूर है!'; enter(title, t, .2, .5);
+  } else if (gId === 'g2') {
+    ebs('400 साल पुरानी चौपाई'); sunAt(sun, 540, 700, 190, 1); earthAt(earth, ex + 80, 1100, 28);
+    // palm-leaf manuscript strip with glowing verse line
+    var p2 = eo(u(lt, .1, .6)); show(title, true); title.innerHTML = 'हनुमान चालीसा<br><span style="color:#FFC84A">चौपाई 18</span>'; title.style.fontSize = '66px'; enter(title, t, g.start + .1, .5);
+    show(chips[0], true); var c = chips[0]; c.style.top = '1040px'; c.style.height = '120px'; c.style.fontSize = '44px'; c.innerHTML = 'तुलसीदास · लगभग 400 साल पहले'; enter(c, t, wt('g2', 3) - .1, .5);
+    show(chips[1], true); c = chips[1]; c.style.top = '1180px'; c.style.height = '120px'; c.style.fontSize = '44px'; c.style.borderColor = '#3FD8AE'; c.innerHTML = 'आज का विज्ञान: नंबर लगभग सही'; enter(c, t, wt('g2', 14) - .1, .5);
+  } else if (gId === 'g3' || gId === 'g4') {
+    ebs(gId === 'g3' ? 'चौपाई 18' : 'मीठा फल?'); var vs = gId === 'g3' ? 1 : 0.6;
+    sunAt(sun, 540, 1000, 170, 1); earthAt(earth, ex + 100, 1190, 24);
+    show(verse, true); var w = Gm.g3.words; var n1 = 5; // "चौपाई अठारह में तुलसीदास लिखते हैं: " -> verse begins at display word index 5
+    var verseA = ['जुग', 'सहस्र', 'जोजन', 'पर', 'भानू।'], verseB = ['लील्यो', 'ताहि', 'मधुर', 'फल', 'जानू॥'];
+    function build(arr, off, now) { return arr.map(function (x, i) { var wi = off + i, ts = w[Math.min(w.length - 1, wi)][1]; return '<span style="display:inline-block;margin-right:.3em;opacity:' + (now >= ts ? 1 : .22) + ';transform:translateY(' + ((1 - eo(clamp((now - ts) / .25, 0, 1))) * 14) + 'px)">' + x + '</span>'; }).join(''); }
+    vl1.innerHTML = build(verseA, 6, t); vl2.innerHTML = build(verseB, 11, t); verse.style.top = '430px'; verse.style.opacity = gId === 'g3' ? 1 : .55; verse.style.transform = gId === 'g3' ? '' : 'translateY(0)';
+    show(title, true); title.innerHTML = gId === 'g3' ? 'तुलसीदास (c.1532–1623)' : ''; title.style.fontSize = '40px'; title.style.top = '330px'; title.style.color = '#9298D4';
+    if (gId === 'g4') {   // the sight line from the guide dot to the Sun, then the swallow: the Sun's rings pulse and shrink slightly
+      show(sunShadowHint, false);
+      var q = eio(u(lt, .15, 2.4)); var hx = 220 + q * 270, hy = 1190 - q * 150 - Math.sin(q * Math.PI) * 120;
+      shapes.style.display = ''; set(shapes, { opacity: 1 }); earthDots.concat(fillDots).forEach(function (d) { d.setAttribute('opacity', 0); }); set(hero, { cx: hx, cy: hy, r: 16 + (u(lt, 2.0, .5) > 0 ? 0 : 0), opacity: 1 }); set(heroS, { cx: hx + 3, cy: hy + 3, r: 8, opacity: .6, fill: C.sun2 });
+      set(arcPath, { d: 'M220,1190 Q380,860 ' + hx + ',' + hy, opacity: .9 }); rulerL.setAttribute('opacity', 0); rulerE1.setAttribute('opacity', 0); rulerE2.setAttribute('opacity', 0);
+      sunAt(sun, 540, 1000, 170 - 18 * eo(u(lt, 2.5, .6)), 1);
+      show(chips[0], true); var c0 = chips[0]; c0.style.top = '1260px'; c0.style.height = '90px'; c0.style.fontSize = '40px'; c0.style.left = '150px'; c0.innerHTML = 'सूरज = मीठा फल'; c0.style.borderColor = '#FFC84A'; enter(c0, t, gs('g4') + 1.0, .5);
+    }
+  } else if (gId === 'g5' || gId === 'g6') {
+    var phase = gId === 'g5' ? 0 : 1; ebs(phase ? 'हिसाब' : 'तीन इकाइयाँ'); sunAt(sun, 900, 1040, 90, .0); earthAt(earth, 0, 0, 1, 0);
+    var items = [['जुग', '12,000', 'wt', 0], ['सहस्र', '1,000', 'wt', 3], ['1 जोजन', '8 मील', 'wt', 8]];
+    items.forEach(function (it, i) {
+      var c = chips[i]; show(c, true); var ts = gId === 'g5' ? wt('g5', [0, 3, 6][i]) : gs('g6'); c.style.width = '768px';
+      if (!phase) { c.style.top = (300 + i * 230) + 'px'; c.style.height = '190px'; c.style.fontSize = '66px'; } else { c.style.top = (250 + i * 120) + 'px'; c.style.height = '100px'; c.style.fontSize = '42px'; }
+      var show1 = phase ? 1 : (t >= ts ? 1 : 0); c.innerHTML = '<span style="color:#FFC84A">' + it[0] + '</span><span style="color:#9298D4">=</span><span>' + it[1] + '</span>'; c.style.opacity = show1 ? 1 : 0; if (!phase) enter(c, t, ts, .45, 40);
+    });
+    if (phase) {
+      show(fm, true); fm.style.top = '640px'; fm.innerHTML = '12,000 × 1,000 × 8'; var f1 = wt('g6', 0); fm.style.opacity = u(t, f1 - .1, .3); fm.style.transform = 'scale(' + (.9 + .1 * back(u(t, f1 - .1, .5))) + ')';
+      show(fm2, true); fm2.style.top = '740px'; fm2.innerHTML = '= 9.6 करोड़ मील'; fm2.style.opacity = u(t, wt('g6', 5), .3); fm2.style.transform = 'translateY(' + ((1 - eo(u(t, wt('g6', 5), .4))) * 26) + 'px)';
+      show(stamp, true); stamp.style.top = '920px'; stamp.innerHTML = '≈ 15.4 करोड़ km'; var sp = u(t, wt('g6', 9) - .1, .5); stamp.style.opacity = sp > 0 ? 1 : 0; stamp.style.transform = 'rotate(-3deg) scale(' + (sp > 0 ? 1.25 - .25 * back(sp) + (sp < 1 ? 0 : 0) : 1) + ')';
+    }
+  } else if (gId === 'g7') {
+    ebs('आज का विज्ञान'); sunAt(sun, 0, 0, 1, 0); earthAt(earth, 0, 0, 1, 0);
+    show(barL, true); show(barR, true); show(barA, true); show(barB, true);
+    var full = 768, lenA = full, lenB = full * 14.96 / 15.4; var pa = eo(u(lt, .2, 1.0)), pb = eo(u(t, wt('g7', 5), 1.0));
+    barL.style.opacity = u(lt, .1, .3); barA.style.width = (10 + (lenA - 10) * pa) + 'px'; barA.innerHTML = pa > .85 ? '15.4' : ''; barR.style.opacity = u(t, wt('g7', 3), .3); barB.style.width = (10 + (lenB - 10) * pb) + 'px'; barB.innerHTML = pb > .85 ? '14.96' : '';
+    barA.style.top = '480px'; barB.style.top = '720px'; barL.innerHTML = 'चौपाई का हिसाब (करोड़ km)'; barR.innerHTML = 'आज का विज्ञान (करोड़ km)'; barL.style.top = '410px'; barR.style.top = '650px';
+    show(diff, true); diff.innerHTML = 'फ़र्क: सिर्फ़ ~3%'; var dp = u(t, wt('g7', 17) - .1, .5); diff.style.opacity = dp > 0 ? 1 : 0; diff.style.transform = 'scale(' + (1.2 - .2 * back(dp)) + ')';
+    shapes.style.display = ''; set(shapes, { opacity: 1 }); earthDots.concat(fillDots).forEach(function (d) { d.setAttribute('opacity', 0); }); set(hero, { opacity: 0 }); set(heroS, { opacity: 0 }); set(arcPath, { opacity: 0 });
+    // ruler with end caps showing the 3% gap (to scale at 768 px)
+    var y = 900, x0 = 150, x1 = x0 + lenB, x2 = x0 + lenA; var rp = u(t, wt('g7', 15), .5); set(rulerL, { x1: x1, y1: y, x2: x1 + (x2 - x1) * rp, y2: y, opacity: rp > 0 ? 1 : 0, stroke: C.coral }); set(rulerE1, { x1: x1, y1: y - 16, x2: x1, y2: y + 16, opacity: rp > 0 ? 1 : 0, stroke: C.coral }); set(rulerE2, { x1: x1 + (x2 - x1) * rp, y1: y - 16, x2: x1 + (x2 - x1) * rp, y2: y + 16, opacity: rp > 0 ? 1 : 0, stroke: C.coral });
+  } else if (gId === 'g8') {
+    ebs('सूरज का आकार'); earthAt(earth, 0, 0, 1, 0); var R = 384, cx = 540, cy = 760; var gl = u(lt, 0, .6); sunAt(sun, cx, cy, R * .0 + R * eo(gl) * .96, gl);
+    show(sizeL1, true); sizeL1.innerHTML = 'सूरज की चौड़ाई = <span style="color:#FFC84A">109 धरती</span>'; sizeL1.style.top = '205px'; sizeL1.style.opacity = u(lt, .3, .4);
+    shapes.style.display = ''; set(shapes, { opacity: 1 }); set(arcPath, { opacity: 0 }); set(hero, { opacity: 0 }); set(heroS, { opacity: 0 }); rulerL.setAttribute('opacity', 0); rulerE1.setAttribute('opacity', 0); rulerE2.setAttribute('opacity', 0);
+    var rowN = Math.floor(109 * eo(u(t, wt('g8', 3), 1.6))); var step = (2 * R * .96) / 109; var er = step * .46;
+    earthDots.forEach(function (d, i) { var vis = i < rowN; set(d, { cx: cx - R * .96 + step * (i + .5), cy: cy, r: er, opacity: vis ? 1 : 0, fill: i % 2 ? C.blue : C.mint }); });
+    // fill: a dense scatter of tiny Earths inside the disc (stands for 1.3 million; 520 drawn, labelled)
+    var fp = eo(u(t, wt('g8', 7), 2.2)); fillDots.forEach(function (d, i) { var a = hash(i * 7 + 1) * 6.283, rr = Math.sqrt(hash(i * 7 + 2)) * R * .88; var vis = i < 520 * fp; set(d, { cx: cx + Math.cos(a) * rr, cy: cy + Math.sin(a) * rr, r: 6, opacity: vis ? .95 : 0, fill: i % 2 ? C.blue : C.mint }); });
+    show(sizeL2, true); sizeL2.innerHTML = 'अंदर समा जाएँ <span style="color:#FFC84A">13 लाख</span> धरती'; sizeL2.style.top = '1190px'; sizeL2.style.opacity = u(t, wt('g8', 6), .4);
+    var note = D;
+  } else if (gId === 'g9') {
+    ebs('एक सच'); sunAt(sun, 540, 1010, 150, .9); earthAt(earth, 0, 0, 1, 0);
+    show(pay1, true); pay1.innerHTML = '15 करोड़ km'; enter(pay1, t, g.start + .1, .5); show(pay2, true); pay2.innerHTML = '400 साल पुरानी चौपाई में'; pay2.style.opacity = u(t, wt('g9', 3), .4);
+    show(honest, true); honest.style.top = '820px'; honest.innerHTML = 'एक सच: जोजन की लंबाई हर ग्रंथ में एक नहीं, इसलिए कुछ लोग इसे संयोग कहते हैं'; var hp = u(t, wt('g9', 8), .6); honest.style.opacity = hp > 0 ? 1 : 0; honest.style.transform = 'scale(' + (1.12 - .12 * back(hp)) + ')';
+  } else {
+    ebs('आपके लिए'); var e2 = eo(u(lt, 0, 1.2)); sunAt(sun, 540, 520 + (1 - e2) * 0, 100 + 90 * e2, 1); earthAt(earth, 0, 0, 1, 0);
+    show(sendCard, true); sendCard.style.top = '680px'; sendCard.style.width = '768px'; sendCard.innerHTML = '<span style="color:#FFC84A;font-size:56px">भेजो उस दोस्त को</span><span style="font-size:46px">जो कहता है: पुरानी किताबें सिर्फ़ कहानी हैं</span>'; var cp = u(lt, .3, .5); sendCard.style.opacity = cp > 0 ? 1 : 0; sendCard.style.transform = 'scale(' + (1.1 - .1 * back(cp)) + ')';
+    show(endCard, true); endCard.style.top = '1000px'; var ep = u(t, Math.max(ge('g10') - 3.0, wt('g10', 12)), .6); endCard.style.opacity = ep > 0 ? 1 : 0; endCard.style.transform = 'translateY(' + ((1 - eo(ep)) * 30) + 'px)';
+  }
+  // captions (word highlight)
+  var cw = g.words, hi = -1; for (var j = 0; j < cw.length; j++) if (t >= cw[j][1] - .02) hi = j;
+  var show_ = t >= g.start - .05 && t <= g.end + .35; cap.style.opacity = show_ ? 1 : 0;
+  var key = gId + ':' + hi; if (cap.__k !== key) { cap.__k = key; cap.innerHTML = cw.map(function (w, i) { return '<span class="' + (i === hi ? 'on' : '') + '">' + w[0] + '</span>'; }).join(' '); }
+  // media slot (Grok clip) behind everything if present
+  var sl = slotFor(t); var src = sl && clipInfo[sl[0]] ? clipInfo[sl[0]] : '';
+}
+var sunShadowHint = { style: {} };
+window.__seek = function (t) { render(t); };
+Promise.all(['800 40px Mukta', '700 40px Mukta'].map(function (f) { return document.fonts.load(f, 'सूरज दूर है 0123 km ≈ ×'); })).then(function () { window.__ready = true; render(0); }).catch(function () { window.__ready = true; render(0); });
+})();
+</script></body></html>
