@@ -59,7 +59,8 @@ Overlays: small Devanagari captions (Mukta 800, no plate, thin dark outline), ev
 | 8 | g10 | Krishna holding the hill, calm, villagers looking up | "13 करोड़ टन × 7 दिन" chip on the hand |
 | 9 | g11 | sunrise over Govardhan ridge | two chips: "उठाना = आस्था" / "वज़न = हिसाब" |
 | 10 | g12–g13 | two friends, one shows a phone | send card + LIKE · SHARE · SUBSCRIBE + nerdlogic.co end card ≥ 2.5 s |
-Families: AI video (Grok), flat vector data objects (to-scale ridge, triangle, dot grid), kinetic Devanagari type/odometer, bespoke DOM cards, synth score + earshot SFX, cloned voice.
+**Real imagery (added 5 Dec 2026, credits in `assets/img/CREDITS.md`, all openly licensed, from Wikimedia Commons):** A = c.1640 Bhagavata Purana painting full frame (frame 0) + Miskin's young blue Krishna (The Met, CC0) card on "कृष्ण"; B = storm sky (labelled सांकेतिक) + Mola Ram's 1790s painting of Vraja dry under the hill; C = photo of Govardhan's real sandstone rocks until the to-scale profile rises; G = Eiffel Tower photo replaces the grey silhouette; H = the 1640 painting returns; I = Kusum Sarovar (Govardhan) behind the two cards. The paintings show the story as devotional art, not as evidence. The abstract light-pillar ridge is now only on the cover. Each image is credited on screen while it is visible.
+Families: real paintings and photos (Commons), AI video (Grok), flat vector data objects (to-scale ridge, triangle, dot grid), kinetic Devanagari type/odometer, bespoke DOM cards, synth score + earshot SFX, cloned voice.
 
 **Hero lock (Krishna, every clip):** young boy Krishna (about seven), blue skin, yellow dhoti, peacock feather in the crown, a bamboo flute tucked at the waist, same face/age/wardrobe in every shot. The hill is a real-looking rocky, forested ridge (not a cone). No other deity iconography.
 

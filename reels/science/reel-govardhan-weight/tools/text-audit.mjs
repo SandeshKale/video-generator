@@ -6,7 +6,7 @@ await p.goto(pathToFileURL(path.resolve('site/index.html')).href); await p.waitF
 const seen = new Map(); const bad = []; const dur = await p.evaluate(() => window.__reelDurationSec);
 for (let t = 0; t < dur; t += 0.1) {
   const r = await p.evaluate(async t => { await window.__seek(t); const out = [];
-    document.querySelectorAll('#ov > *, #cap').forEach(e => { const cs = getComputedStyle(e); if (cs.display === 'none' || +cs.opacity < .5 || !e.innerText.trim()) return; const bb = e.getBoundingClientRect(); out.push([e.id === 'cap' ? 'CAP' : 'OV', e.innerText.replace(/\s+/g, ' ').trim(), Math.round(bb.left), Math.round(bb.top), Math.round(bb.right), Math.round(bb.bottom)]); });
+    document.querySelectorAll('#ov > *, #cap, #cred, .ph.box').forEach(e => { const cs = getComputedStyle(e); if (cs.display === 'none' || +cs.opacity < .5 || !e.innerText.trim()) return; const bb = e.getBoundingClientRect(); out.push([e.id === 'cap' ? 'CAP' : 'OV', e.innerText.replace(/\s+/g, ' ').trim(), Math.round(bb.left), Math.round(bb.top), Math.round(bb.right), Math.round(bb.bottom)]); });
     return out; }, t);
   for (const [k, s, l, tp, rt, bt] of r) { if (!seen.has(k + '|' + s)) seen.set(k + '|' + s, t.toFixed(1)); if (l < 148 || rt > 920 || tp < 145 || (k === 'OV' && bt > 1275) || (k === 'CAP' && bt > 1500)) bad.push(`${t.toFixed(1)} ${k} [${l},${tp},${rt},${bt}] ${s.slice(0, 40)}`); }
 }
