@@ -33,7 +33,7 @@ for si in range(10):
     s0, s1 = starts[si], starts[si + 1]; tt = s0; step = 0; root = roots[si]; pat = [0, 2, 4, 2, 7, 4, 2, 4]
     put(music, pad(root / 2, s1 - s0 + .6), s0, .35)
     while tt < s1 - .05:
-        k = pat[step % 8] + (5 if step % 16 >= 8 else 0); put(music, mar(pent(k, root / 2), 1.0, .38 if step % 4 == 0 else .2), tt); tt += beat / 2; step += 1
+        k = pat[step % 8] + (5 if step % 16 >= 8 else 0); put(music, mar(pent(k, root / 2), 1.0, .3 if step % 4 == 0 else .14), tt); tt += beat / 2; step += 1
 music[:int(.3 * SR)] *= np.linspace(0, 1, int(.3 * SR))
 # end: let the last chord ring out over the end card, no hard stop
 tail = mar(261.63, 3.0, .6) + mar(329.63, 3.0, .45) + mar(392.0, 3.0, .4); put(music, tail, G['g10']['end'] + .1, 2.2)
@@ -45,8 +45,13 @@ put(sfx, fx['tick_glass'], wt('g6', 0), .5); put(sfx, fx['tick_glass'], wt('g6',
 put(sfx, fx['slice'], wt('g7', 3), .4); put(sfx, fx['slice'], wt('g7', 5), .4); put(sfx, fx['tick_metal'], wt('g7', 17), .6)
 put(sfx, fx['whoosh_airy'], wt('g8', 3) - .2, .3); put(sfx, fx['timpani_hit'], wt('g8', 7), .4)
 put(sfx, fx['kick_deep'], wt('g9', 8), .4)
-put(sfx, fx['tap'], G['g10']['start'] + .25, .4); put(sfx, fx['gong_hit'], G['g10']['end'] + .3, .7)
-for k in range(1, 10): put(sfx, fx['tap'], starts[k] - .02, .2)                  # tap exactly on each scene start
+put(sfx, fx['tap'], G['g10']['start'] + .25, .3); put(sfx, fx['gong_hit'], G['g10']['end'] + .3, .7)
+VS_ = wt('g9', 10) - .15
+CUTS = [gs_ - .1 for gs_ in (G['g2']['start'], G['g3']['start'], G['g5']['start'], G['g7']['start'], G['g8']['start'])] + [VS_, VS_ + 5.0]   # picture cuts: clip changes (+ the wide-to-close cut inside the village clip)
+for c in CUTS:
+    put(sfx, fx['tap'], c, .6); put(sfx, fx['slice'], c - .25, .25)                     # a click exactly on the cut, a short swish finishing into it
+for k in (4, 6): put(sfx, fx['tap'], starts[k] - .02, .3)                              # overlay-only scene changes (g4, g6)
+put(sfx, fx['gong_hit'], DUR - .8, .45)                                                 # the dissolve back to the opening Sun                  # tap exactly on each scene start
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
 m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .8 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
 sfx_d = sfx * (1 - .92 * uniform_filter1d(act, int(.08 * SR))); sfx_d[int((G['g10']['end'] + .2) * SR):] = sfx[int((G['g10']['end'] + .2) * SR):]
