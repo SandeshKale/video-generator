@@ -1,0 +1,156 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<style>
+@font-face{font-family:'Teko';font-weight:700;src:url(fonts/teko-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212,U+00D7,U+003E,U+2265;font-display:block}
+@font-face{font-family:'Teko';font-weight:700;src:url(fonts/teko-devanagari-700-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'Teko';font-weight:600;src:url(fonts/teko-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212,U+00D7;font-display:block}
+@font-face{font-family:'Teko';font-weight:600;src:url(fonts/teko-devanagari-600-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'Mukta';font-weight:800;src:url(fonts/mukta-devanagari-800-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'Mukta';font-weight:700;src:url(fonts/mukta-devanagari-700-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'Mukta';font-weight:800;src:url(fonts/mukta-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212,U+00D7;font-display:block}
+@font-face{font-family:'Mukta';font-weight:700;src:url(fonts/mukta-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212,U+00D7;font-display:block}
+:root{--ink:#0A1410;--p1:#0F1F18;--p2:#1B3A2C;--cash:#2BE08A;--cash2:#12A863;--gold:#FFC93C;--gold2:#E09A12;--mag:#FF3E8A;--paper:#F3F7EE;--mist:#8FB3A0}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-family:'Mukta',sans-serif;color:var(--paper)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+#ov{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:3;pointer-events:none}
+.t{position:absolute;white-space:nowrap;font-weight:700}
+.ol{text-shadow:-2px -2px 0 rgba(8,16,12,.92),2px -2px 0 rgba(8,16,12,.92),-2px 2px 0 rgba(8,16,12,.92),2px 2px 0 rgba(8,16,12,.92),0 3px 8px rgba(0,0,0,.6)}
+.pl{position:absolute;border-radius:18px;background:var(--p1);border:4px solid var(--p2);color:var(--paper);overflow:hidden}
+.disp{font-family:'Teko','Mukta',sans-serif;font-weight:700;line-height:1}
+#cap{position:absolute;left:150px;width:768px;top:1342px;height:130px;text-align:center;font:800 40px/1.3 'Mukta';color:var(--paper);z-index:4;text-shadow:-2px -2px 0 rgba(8,16,12,.95),2px -2px 0 rgba(8,16,12,.95),-2px 2px 0 rgba(8,16,12,.95),2px 2px 0 rgba(8,16,12,.95),0 3px 8px rgba(0,0,0,.75)}
+#cap span{display:inline-block;margin:0 .14em}#cap .on{color:var(--gold)}
+.eb{position:absolute;left:150px;top:150px;font:700 32px 'Mukta';letter-spacing:.04em;color:var(--cash);display:flex;align-items:center;gap:14px}
+.eb i{display:block;width:16px;height:16px;border-radius:50%;background:var(--cash)}
+.eb{text-shadow:-2px -2px 0 rgba(8,16,12,.95),2px -2px 0 rgba(8,16,12,.95),-2px 2px 0 rgba(8,16,12,.95),2px 2px 0 rgba(8,16,12,.95)}
+.clip{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;display:none}
+</style></head><body><div id="stage"><div id="ov"></div><div id="cap"></div></div>
+<script src="timing.js"></script><script src="clips.js"></script>
+<script>
+(function () {
+var T = window.TIMING, G = T.groups, DUR = T.dur; window.__reelDurationSec = DUR; window.__ready = false;
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function u(t, t0, d) { return clamp((t - t0) / d, 0, 1); }
+function eo(x) { return 1 - Math.pow(1 - x, 3); }
+function back(x) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+var Gm = {}; G.forEach(function (g) { Gm[g.id] = g; });
+function gs(id) { return Gm[id].start; } function ge(id) { return Gm[id].end; }
+function wt(id, i) { var w = Gm[id].words; return w[Math.max(0, Math.min(w.length - 1, i < 0 ? w.length + i : i))][1]; }
+var ov = document.getElementById('ov'), cap = document.getElementById('cap'), stage = document.getElementById('stage');
+function D(cls, css, html) { var e = document.createElement('div'); e.className = cls; e.style.cssText = css || ''; e.innerHTML = html || ''; ov.appendChild(e); return e; }
+function show(e, v) { e.style.display = v ? '' : 'none'; }
+function enter(e, t, t0, d, dy) { var p = u(t, t0, d || .5), q = back(p); e.style.opacity = p > 0 ? Math.min(1, p * 3) : 0; e.style.transform = 'translateY(' + ((1 - q) * (dy == null ? 30 : dy)) + 'px)'; }
+function sweep(e, t, ph) { var q = ((t * 70 + ph) % 220) - 40; e.style.backgroundImage = 'linear-gradient(100deg, rgba(243,247,238,0) ' + (q - 18) + '%, rgba(243,247,238,.16) ' + q + '%, rgba(243,247,238,0) ' + (q + 18) + '%)'; }
+function fmt(x, d) { return x.toFixed(d); }
+// ---------------- clips ----------------
+var VID = {}, VDUR = {};
+Object.keys(window.CLIPS).forEach(function (n) { var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = window.CLIPS[n]; v.className = 'clip'; stage.insertBefore(v, ov); VID[n] = v; });
+function whenReady(v) { return new Promise(function (res) { if (v.readyState >= 1) return res(); v.addEventListener('loadedmetadata', function () { res(); }, { once: true }); setTimeout(res, 8000); }); }
+function seekVid(v, tt) { return new Promise(function (res) { var done = false; function f() { if (done) return; done = true; v.removeEventListener('seeked', f); requestAnimationFrame(function () { requestAnimationFrame(res); }); } if (Math.abs(v.currentTime - tt) < 0.002 && v.readyState >= 2) return f(); v.addEventListener('seeked', f); v.currentTime = tt; setTimeout(f, 2500); }); }
+// clip schedule: [clip, start, end, rate]; rate = 1 unless the span is longer than the 10 s clip, then slowed (never below .6) and the last frame holds
+function SCHED() {
+  var B = [['hook', 0, gs('g2') - .1], ['stakes', gs('g2') - .1, gs('g3') - .1], ['vault', gs('g3') - .1, gs('g4') - .1], ['bars', gs('g4') - .1, gs('g7') - .1], ['cinema', gs('g7') - .1, gs('g9') - .1], ['rooftop', gs('g9') - .1, DUR + 1]];
+  return B.map(function (b) { var span = b[2] - b[1]; var r = Math.max(.6, Math.min(1, 9.9 / span)); return [b[0], b[1], b[2], r]; });
+}
+var SC_ = null;
+function clipFor(t) { if (!SC_) SC_ = SCHED(); for (var k = 0; k < SC_.length; k++) { var e = SC_[k]; if (t >= e[1] && t < e[2]) return { n: e[0], tt: (t - e[1]) * e[3] }; } return null; }
+// ---------------- overlay objects ----------------
+var eb = D('eb', '', '<i></i><span></span>'), ebT = eb.querySelector('span');
+var hero = D('pl', 'left:150px;width:768px;top:215px;height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-color:#2BE08A;transform-origin:50% 0');
+var heroN = D('disp', 'font-size:176px;color:#FFC93C;line-height:.95', '', ''); var heroS = D('', 'font:800 40px Mukta;color:#F3F7EE', '');
+hero.appendChild(heroN); hero.appendChild(heroS);
+var tag = D('pl', 'left:150px;width:768px;top:215px;height:110px;display:flex;align-items:center;justify-content:center;font:800 44px Mukta;gap:18px;transform-origin:50% 0');
+var cnt = D('pl', 'left:150px;width:768px;top:350px;height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-color:#2BE08A;transform-origin:50% 0');
+var cntN = D('disp', 'font-size:150px;color:#2BE08A', ''), cntS = D('', 'font:800 38px Mukta;color:#F3F7EE', ''); cnt.appendChild(cntN); cnt.appendChild(cntS);
+var vaultCard = D('pl', 'left:150px;width:768px;top:215px;height:215px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-color:#FFC93C;transform-origin:50% 0');
+var honest1 = D('pl', 'left:150px;width:768px;top:470px;height:96px;display:flex;align-items:center;justify-content:center;font:800 40px Mukta;border-color:#FF3E8A;color:#F3F7EE;transform-origin:50% 0');
+// to-scale bar panel: 768 px = $3.79B
+var PAN = D('pl', 'left:150px;width:768px;top:215px;height:640px;border-color:#2BE08A;transform-origin:50% 0;display:block'), BARW = 700, BX = 34;
+var panTitle = D('', 'position:absolute;left:34px;top:14px;font:700 34px Mukta;color:#8FB3A0', '', ''); PAN.appendChild(panTitle);
+var lab1 = D('', 'position:absolute;left:34px;top:70px;font:800 38px Mukta;color:#F3F7EE', ''), lab2 = D('', 'position:absolute;left:34px;top:300px;font:800 38px Mukta;color:#F3F7EE', '');
+var bar1 = D('disp', 'position:absolute;left:34px;top:120px;height:120px;width:8px;border-radius:12px;background:#2BE08A;color:#0A1410;font-size:80px;text-align:right;padding-right:18px;display:flex;align-items:center;justify-content:flex-end;overflow:hidden', ''), bar2 = D('disp', 'position:absolute;left:34px;top:350px;height:120px;width:8px;border-radius:12px;background:#FFC93C;color:#0A1410;font-size:80px;display:flex;align-items:center;justify-content:flex-end;padding-right:18px;overflow:hidden', '');
+var gap = D('', 'position:absolute;top:258px;height:0;border-top:7px solid #FF3E8A;border-radius:4px;width:0', ''), gapL = D('', 'position:absolute;top:238px;height:100px;width:0;border-left:5px solid #FF3E8A', ''), gapR = D('', 'position:absolute;top:238px;height:100px;width:0;border-left:5px solid #FF3E8A', '');
+var gapT = D('disp', 'position:absolute;left:34px;top:520px;width:700px;text-align:center;font-size:112px;color:#FF3E8A', '');
+var mult = D('disp', 'position:absolute;left:34px;top:520px;width:700px;text-align:center;font-size:120px;color:#FFC93C', '');
+[panTitle, lab1, lab2, bar1, bar2, gap, gapL, gapR, gapT, mult].forEach(function (e) { PAN.appendChild(e); });
+var cmp = D('pl', 'left:150px;width:768px;top:215px;height:300px;border-color:#FFC93C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transform-origin:50% 0');
+var srcTag = D('t ol', 'left:150px;top:1260px;font:700 28px Mukta;color:#8FB3A0', '');
+var aiTag = D('t ol', 'left:150px;top:1302px;font:700 28px Mukta;color:#8FB3A0;letter-spacing:.03em', 'AI VIDEO · चित्रण, असली फ़ुटेज नहीं');
+var sendCard = D('pl', 'left:150px;width:768px;top:215px;height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 30px;text-align:center;border-color:#2BE08A;transform-origin:50% 0');
+var q1 = D('pl', 'left:150px;width:768px;top:495px;height:100px;display:flex;align-items:center;justify-content:center;font:800 44px Mukta;border-color:#FFC93C;color:#FFC93C;transform-origin:50% 0');
+var PILL = 'font:800 38px Mukta;color:#0A1410;border-radius:20px;padding:6px 22px';
+var endCard = D('', 'position:absolute;left:156px;width:756px;top:860px;height:290px;border-radius:30px;background:#0F1F18;border:4px solid #1B3A2C;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;padding:0 34px;z-index:5', '<div style="display:flex;align-items:center;gap:26px"><img src="profile.jpg" style="width:170px;height:170px;border-radius:50%;border:6px solid #B4F000;box-shadow:0 0 0 4px #0A1410"><div><div style="font:700 74px/1 Teko;color:#F3F7EE">nerdlogic.co</div><div style="font:800 32px/1.3 Mukta;color:#B4F000;margin-top:2px">फ़ॉलो करो · भेजो</div></div></div><div style="display:flex;gap:14px"><b style="' + PILL + ';background:#FFC93C">LIKE</b><b style="' + PILL + ';background:#2BE08A">SHARE</b><b style="' + PILL + ';background:#FF3E8A">SUBSCRIBE</b></div>');
+var ALL = [hero, tag, cnt, vaultCard, honest1, PAN, cmp, srcTag, sendCard, q1, endCard];
+var PAGES = {}, capm = null;
+function pagesOf(id) {
+  if (PAGES[id]) return PAGES[id]; if (!capm) { capm = document.createElement('div'); capm.style.cssText = 'position:absolute;left:-2000px;top:0;width:768px;text-align:center;font:800 40px/1.3 Mukta;visibility:hidden'; document.body.appendChild(capm); }
+  var w = Gm[id].words, pages = [], a = 0, lineH = 40 * 1.3;
+  for (var i = 0; i < w.length; i++) { capm.innerHTML = w.slice(a, i + 1).map(function (x) { return '<span style="display:inline-block;margin:0 .14em">' + x[0] + '</span>'; }).join(' '); if (capm.getBoundingClientRect().height > lineH * 2 + 4 && i > a) { pages.push([a, i]); a = i; } }
+  pages.push([a, w.length]); PAGES[id] = pages; return pages;
+}
+function render(t) {
+  var gId = 'g1'; for (var k = 0; k < G.length; k++) if (t >= G[k].start - .1) gId = G[k].id;
+  ALL.forEach(function (e) { show(e, false); }); show(eb, true); show(srcTag, false);
+  var g = Gm[gId], lt = t - g.start;
+  if (gId === 'g1') {
+    ebT.textContent = 'GTA 6 · पहला दिन'; show(hero, true);
+    var k1 = t < .15 ? 1 : u(t, 0, .0); heroN.innerHTML = '$3.79 अरब'; heroS.innerHTML = 'सिर्फ़ एक दिन में'; hero.style.opacity = 1; hero.style.transform = 'scale(' + (1 + .012 * Math.sin(t * 6)) + ')';
+    show(srcTag, true); srcTag.textContent = 'स्रोत: Take-Two (20 नवंबर 2026) · कंपनी का अपना अनुमान';
+  } else if (gId === 'g2') {
+    ebT.textContent = 'लॉन्च · 19 नवंबर 2026'; show(tag, true); tag.innerHTML = '<span style="color:#FFC93C">GTA 6</span><span>· PS5 · Xbox Series X|S</span>'; enter(tag, t, g.start + .05, .45);
+    show(cnt, true); var cp = eo(u(t, wt('g2', 5) - .1, 1.6)); cntN.innerHTML = fmt(32.5 * cp, 1) + ' M'; cntS.innerHTML = 'यूनिट पहले ही बिक चुकी थीं (लॉन्च से पहले)'; enter(cnt, t, g.start + .25, .5);
+    show(srcTag, true); srcTag.textContent = 'स्रोत: Take-Two · 32.5 मिलियन = 3 करोड़ 25 लाख';
+  } else if (gId === 'g3') {
+    ebT.textContent = 'पहले दिन की कमाई'; show(vaultCard, true); var vp = u(t, g.start, 1.0); vaultCard.innerHTML = '<div class="disp" style="font-size:150px;color:#FFC93C">$' + fmt(3.79 * eo(vp), 2) + ' B</div><div style="font:800 36px Mukta;color:#F3F7EE">बिक्री · एक दिन · दुनिया भर</div>'; vaultCard.style.opacity = 1;
+    var hp = u(t, wt('g3', 11) - .1, .5); show(honest1, hp > 0); honest1.innerHTML = 'Take-Two का अपना अनुमान'; honest1.style.opacity = hp > 0 ? 1 : 0; honest1.style.transform = 'scale(' + (1.08 - .08 * back(hp)) + ')';
+    show(srcTag, true); srcTag.textContent = 'स्रोत: Take-Two प्रेस रिलीज़ + 8-K, 20 नवंबर 2026';
+  } else if (gId === 'g4' || gId === 'g5' || gId === 'g6') {
+    show(PAN, true); var mode = gId === 'g6' ? 1 : 0; var s6 = gs('g6');
+    var sc = BARW / 3.79; var swap = gId === 'g6' ? u(t, s6 - .05, .35) : 0; PAN.style.opacity = gId === 'g6' && swap < 1 ? 1 - Math.abs(swap - .0) * 0 : 1;
+    if (!mode) {
+      ebT.textContent = 'AVENGERS ENDGAME · पूरी ज़िंदगी'; panTitle.innerHTML = 'पैमाने पर · अरब डॉलर (बिक्री)';
+      lab1.innerHTML = 'GTA 6 · सिर्फ़ पहला दिन'; lab2.innerHTML = 'Endgame · पूरी ज़िंदगी (लगभग)';
+      var pa = eo(u(t, g.start + .1, 1.0)), pb = eo(u(t, wt('g4', 7), 1.2)); // Endgame bar grows on its name / number
+      bar1.style.background = '#2BE08A'; bar1.style.width = (8 + (3.79 * sc - 8) * pa) + 'px'; bar1.innerHTML = pa > .5 ? '$3.79B' : '';
+      bar2.style.background = '#FFC93C'; bar2.style.width = (8 + (2.94 * sc - 8) * pb) + 'px'; bar2.innerHTML = pb > .5 ? '$2.94B' : ''; lab2.style.opacity = u(t, wt('g4', 5) - .1, .3); lab1.style.opacity = 1;
+      [gap, gapL, gapR].forEach(function (e) { e.style.opacity = 0; }); gapT.style.opacity = 0; mult.style.opacity = 0;
+      if (gId === 'g5') {
+        var xr = BX + 2.94 * sc, xl = BX + 3.79 * sc, gp = eo(u(t, g.start + .1, .9)); gap.style.left = xr + 'px'; gap.style.width = (xl - xr) * gp + 'px'; gap.style.opacity = 1; gapL.style.left = xr + 'px'; gapL.style.opacity = 1; gapL.style.width = '0'; gapR.style.left = (xr + (xl - xr) * gp) + 'px'; gapR.style.opacity = 1;
+        var gv = eo(u(t, wt('g5', 5) - .1, 1.0)); gapT.style.opacity = u(t, wt('g5', 5) - .2, .3); gapT.innerHTML = '+$' + Math.round(850 * gv) + ' M'; gapT.style.top = '520px';
+        PAN.querySelector('div').style.opacity = 1;
+      }
+    } else {
+      ebT.textContent = 'ENDGAME · पहला वीकेंड'; panTitle.innerHTML = 'पैमाने पर · अरब डॉलर (बिक्री)'; lab1.innerHTML = 'GTA 6 · एक दिन'; lab2.innerHTML = 'Endgame · सिर्फ़ पहला वीकेंड';
+      var pa2 = eo(u(t, s6 + .05, .8)), pb2 = eo(u(t, wt('g6', 5), 1.0)); bar1.style.width = (8 + (3.79 * sc - 8) * pa2) + 'px'; bar1.innerHTML = pa2 > .5 ? '$3.79B' : ''; bar2.style.width = (8 + (1.209 * sc - 8) * pb2) + 'px'; bar2.innerHTML = pb2 > .6 ? '$1.21B' : ''; bar2.style.fontSize = '60px'; lab2.style.opacity = u(t, wt('g6', 2), .3); lab1.style.opacity = 1;
+      [gap, gapL, gapR].forEach(function (e) { e.style.opacity = 0; }); gapT.style.opacity = 0;
+      var mp = u(t, wt('g6', 11) - .1, .5); mult.style.opacity = mp > 0 ? 1 : 0; mult.innerHTML = '3.13× से ज़्यादा'; mult.style.transform = 'scale(' + (1.2 - .2 * back(mp)) + ')'; mult.style.fontSize = '104px';
+    }
+    show(srcTag, true); srcTag.textContent = gId === 'g6' ? 'स्रोत: Box Office Mojo / Business Today (2 दिसंबर 2026) · बिक्री, मुनाफ़ा नहीं' : 'स्रोत: Take-Two · Business Today (2 दिसंबर 2026) · Endgame = 2019 रन + 2026 री-रिलीज़';
+  } else if (gId === 'g7') {
+    ebT.textContent = 'कमाई में'; show(cmp, true); cmp.innerHTML = '<div class="disp" style="font-size:112px;color:#2BE08A">$3.79B <span style="color:#F3F7EE">&gt;</span> <span style="color:#FFC93C">$2.94B</span></div><div style="font:800 38px Mukta;color:#F3F7EE">GTA 6 · 1 दिन &nbsp;&nbsp; Endgame · पूरी उम्र</div>'; cmp.style.opacity = 1; cmp.style.transform = 'scale(' + (1 + .01 * Math.sin(t * 5)) + ')'; enter(cmp, t, g.start, .5);
+    show(srcTag, true); srcTag.textContent = 'बिक्री की तुलना · मुनाफ़ा नहीं · Take-Two का अपना अनुमान';
+  } else if (gId === 'g8') {
+    ebT.textContent = 'एक सच'; show(vaultCard, true); vaultCard.style.borderColor = '#FF3E8A'; vaultCard.style.height = '230px'; vaultCard.innerHTML = '<div class="disp" style="font-size:96px;color:#FF3E8A">अनुमान</div><div style="font:800 40px/1.25 Mukta;color:#F3F7EE;text-align:center">$3.79B कंपनी का अपना आँकड़ा है</div>'; vaultCard.style.opacity = 1; enter(vaultCard, t, g.start + .05, .5);
+    var bp = u(t, wt('g8', 9) - .1, .5); show(honest1, true); honest1.style.top = '470px'; honest1.style.borderColor = '#FFC93C'; honest1.innerHTML = 'बिक्री है, मुनाफ़ा नहीं'; honest1.style.opacity = bp > 0 ? 1 : 0; honest1.style.transform = 'scale(' + (1.08 - .08 * back(bp)) + ')';
+    show(srcTag, true); srcTag.textContent = 'Sensor Tower का अनुमान इससे कम (~$2.36B) · आँकड़े ऑडिटेड नहीं';
+  } else {
+    ebT.textContent = 'आपके लिए'; show(sendCard, true); sendCard.innerHTML = '<span style="font:800 36px Mukta;color:#2BE08A">भेजो उस दोस्त को</span><span style="font:800 46px/1.25 Mukta;color:#F3F7EE">जो कहता है: गेम सिर्फ़ टाइम-पास है</span>'; var cp2 = u(lt, .1, .5); var epx = gId === 'g10' ? 1 : 0; sendCard.style.opacity = cp2 > 0 ? 1 : 0; sendCard.style.transform = 'scale(' + (1.08 - .08 * back(cp2)) + ')';
+    show(q1, true); q1.innerHTML = 'अगला रिकॉर्ड कौन तोड़ेगा?'; var qp = u(t, wt('g9', 12) - .1, .5); q1.style.opacity = qp > 0 ? 1 : 0; q1.style.transform = 'scale(' + (1.08 - .08 * back(qp)) + ')';
+    if (gId === 'g10') { show(sendCard, false); show(q1, false); }
+    if (gId === 'g10' || t > gs('g10') - .4) { show(endCard, true); endCard.style.display = 'flex'; var ep = u(t, gs('g10') - .2, .6); endCard.style.opacity = ep > 0 ? 1 : 0; endCard.style.transform = 'translateY(' + ((1 - eo(ep)) * 10) + 'px) scale(' + (1 + .015 * Math.sin(t * 5)) + ')'; }
+  }
+  var cw = g.words, hi = -1; for (var j = 0; j < cw.length; j++) if (t >= cw[j][1] - .02) hi = j;
+  var sh = t >= g.start - .05 && t <= g.end + .35; cap.style.opacity = sh ? 1 : 0;
+  var pg = pagesOf(gId), pi = 0; for (var q2 = 0; q2 < pg.length; q2++) if (hi >= pg[q2][0]) pi = q2;
+  var key = gId + ':' + pi + ':' + hi; if (cap.__k !== key) { cap.__k = key; cap.innerHTML = cw.map(function (w, i) { return (i >= pg[pi][0] && i < pg[pi][1]) ? '<span class="' + (i === hi ? 'on' : '') + '">' + w[0] + '</span>' : ''; }).join(' '); }
+  sweep(hero, t, 0); sweep(cnt, t, 40); sweep(vaultCard, t, 20); sweep(cmp, t, 60); sweep(bar1, t, 0); sweep(bar2, t, 70);
+  var cf = clipFor(t); show(aiTag, !!cf && !endCard.style.opacity); aiTag.style.display = cf ? '' : 'none'; return cf;
+}
+window.__seek = function (t) {
+  var cf = render(t);
+  Object.keys(VID).forEach(function (n) { VID[n].style.display = (cf && cf.n === n) ? '' : 'none'; });
+  if (!cf) return Promise.resolve(); var v = VID[cf.n];
+  return whenReady(v).then(function () { return seekVid(v, Math.min(Math.max(0, cf.tt), (v.duration || 10) - .05)); });
+};
+Promise.all(['800 40px Mukta', '700 40px Mukta', '700 120px Teko', '600 40px Teko'].map(function (f) { return document.fonts.load(f, 'GTA अरब डॉलर 0123 $ ×> nerdlogic.co'); })).then(function () { Promise.all(Object.keys(VID).map(function (n) { return whenReady(VID[n]); })).then(function () { window.__ready = true; window.__seek(0); }); }).catch(function () { window.__ready = true; render(0); });
+})();
+</script></body></html>
