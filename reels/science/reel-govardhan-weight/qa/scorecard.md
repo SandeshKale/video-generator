@@ -1,0 +1,22 @@
+# QA scorecard — Govardhan कितना भारी? (round 2, final cut `reel.mp4`)
+
+**VERDICT: NOT SHIPPABLE.** Four axes are below 8. Two of them (Realism, and the Hook's hero picture) can't be fixed without the Grok clips, which have not arrived. An independent reviewer agent (frames only, two rounds) said DO NOT SHIP both times.
+
+| Axis | R1 | R2 | Blocking 8 |
+|---|---|---|---|
+| Hook | 5 | **6** | The question is on screen from frame 0 now. The hero is still an abstract hill on a pillar of light: no Krishna, no hand, no scale. **Needs the hero clip.** |
+| Story / clarity | 7 | **8** | The 13,119 maths matches, the block grid reads, "कितना पत्थर?" works. Minor: the "25 मीटर" prism label has no dimension line. |
+| Motion | 4 | **4** | Static vector scenes with fade-ins. Empty areas at 28 / 33.5 / 40.5 / 53.5 s; 46–48 s repeats the opening shot; no camera moves. |
+| Voice | – | **unscored** | Nobody can listen here. Whisper coverage passes on all 13 takes (0.93–1.03). Whisper heard **"सात" as "साथ"** in g1, g3 and g10: a person must check. |
+| Mix | 7 | **7** | Judged from the numbers: earshot launch-grade (21/22, 0 major), −14.0 LUFS, −1.8 dBTP, voice over the bed median 20.9 dB (min 4.5 dB at a word tail). Not auditioned. |
+| Polish | 6 | **7** | Safe zones are clean (text audit 0 breaches at 0.1 s steps) and the CTA card is clean. The empty frames read as unfinished. |
+| Realism | 3 | **3** | There is no image of the real hill, of Vraj or of Krishna. Photo and clip sources (Wikimedia, Openverse) are blocked from this sandbox. |
+
+## Gates
+- Coverage (`qa/coverage.json`): 13/13 takes within 0.93–1.08. Digits and the Latin "Eiffel Tower" are mapped back to the spoken Devanagari before the comparison.
+- Pause injection: 21 pauses with ±12% jitter, filled with room tone. Comma pauses are 0.26 s, sentence pauses 0.55 s, the question pause 0.90 s, and the reveal (g8) 0.95 s.
+- Speech-only duration: 49.7 s (the takes ran faster than 3.18 words/s at speed 1.0). Total with gaps: 60.0 s; the last word ends at 59.1 s.
+- earshot (`qa/earshot-final.txt`): **launch-grade**, 21/22 metrics in range, 0 critical, 0 major. One minor: thin sub-bass. Realness p_real 0.81.
+- change-cadence: 0 stretches over 2 s (longest 1.5 s).
+- Devanagari gate: `qa/onscreen-text.txt` (every on-screen string). Proofread fixes made: माना → मानी, मान्यता → अनुमान, the chapter reference as स्कंध 10, अध्याय 25, and two emoji/▲ glyphs removed. "व्रज" is kept to match the voice ("ब्रज" was suggested).
+- Clip physics and realism gates: **not run, no clips received** (`qa/clip-gates.md`).

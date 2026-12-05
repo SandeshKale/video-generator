@@ -5,7 +5,7 @@ Folder: `reels/science/reel-govardhan-weight/`. One scale question, one calculat
 ## Honesty frame (non-negotiable)
 - **The lifting is a sacred story (faith).** Bhagavata Purana, Book 10 ch. 25: Krishna, a seven-year-old, holds Govardhana up with one hand "as a child holds a mushroom" (10.25.19) for seven days to shelter Vraja from Indra's storm. Said on screen and in voice as **कथा / आस्था**, never as a measured event.
 - **The weight is our calculation** on the real hill's published dimensions plus stated assumptions. No modern authority is claimed to have "confirmed" anything.
-- The width of the hill is **not published** in any source I found; it is an explicit assumption, said in the voice ("चौड़ाई का नाप नहीं मिलता, तो पाँच सौ मीटर मान ली") and shown as "माना" on screen.
+- The width of the hill is **not published** in any source I found; it is an explicit assumption, said in the voice ("चौड़ाई का नाप नहीं मिलता, तो पाँच सौ मीटर मान ली") and shown as "मानी" on screen.
 
 ## Fact ledger (read 5 Dec 2026; A = primary text / official, B = encyclopedia / reported, ASSUMED = ours)
 | Claim | Tier | Source |
@@ -52,7 +52,7 @@ Overlays: small Devanagari captions (Mukta 800, no plate, thin dark outline), ev
 | 1 | g1–g2 | young Krishna lifts a whole forested hill on one raised hand, villagers and cows below, storm sky | headline "एक हाथ पर पूरा पहाड़!", mushroom → hill icon morph with "भागवत 10.25" tag |
 | 2 | g3–g4 | heavy rain, people and cows dry under the raised hill, lamp light | "7 दिन" day counter ticking, rain-drop tally; "आस्था की कथा" chip; question "कितना भारी?" |
 | 3 | g5 | real-looking low rocky ridge across flat Braj farmland, aerial | **to-scale ridge profile**: 8 km length bar vs 25 m height (vertical exaggeration labelled "ऊँचाई 20× बढ़ाकर"); "मथुरा के पास" pin |
-| 4 | g6 | same ridge, camera moves along it | triangular cross-section (500 m base × 25 m) labelled "माना" in amber; farm-मेड़ icon |
+| 4 | g6 | same ridge, camera moves along it | triangular cross-section (500 m base × 25 m) labelled "मानी" in coral; farm-मेड़ icon |
 | 5 | g7 | — (diagram carries it) | formula builds on its words: ½ × 500 × 25 × 8000 → **5 करोड़ m³** |
 | 6 | g8 | stone quarry block close-up | 1 m³ cube "2.65 टन" → odometer to **13 करोड़ टन** (gradient hero number) |
 | 7 | g9 | Eiffel Tower silhouette at dusk (or flat fallback) | Eiffel silhouette "10,100 टन" + grid of 13,000 tiny towers (130 × 100 dots, labelled "हर बिंदु = 1 एफ़िल") |

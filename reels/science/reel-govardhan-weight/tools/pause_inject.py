@@ -60,7 +60,8 @@ for gid, ids in groups.items():
                 if (k - i) >= int(.03 * SR) and (best is None or (k - i) > best[1] - best[0]): best = (i, k)
                 i = k
             else: i += 1
-        if best is None: report.append((gid, j, kind, round(gap, 2), 0, 'skip(no silence)')); continue
+        if best is None:   # no clean silence: cut at the quietest 5 ms point of the word gap (12 ms fades + room tone hide the join)
+            m = int(np.argmin(e5[lo:hi])); best = (max(0, m - int(.005 * SR)), m + int(.005 * SR)); report.append((gid, j, kind, round(gap, 2), 0, 'valley-min'))
         cut = lo + (best[0] + best[1]) // 2; runlvl = float(np.sqrt((a[lo + best[0]: lo + best[1]] ** 2).mean()))
         n = int(add * SR); f = int(.012 * SR)
         N = noise_like(n, min(runlvl, floor * 1.5) * .8, hash((gid, j)) & 0xffff)
