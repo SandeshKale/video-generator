@@ -73,8 +73,8 @@ var gapT = D('disp', 'position:absolute;left:34px;top:520px;width:660px;text-ali
 var mult = D('disp', 'position:absolute;left:34px;top:520px;width:660px;text-align:center;font-size:120px;color:#FFC93C', '');
 [panTitle, lab1, lab2, bar1, bar2, gap, gapL, gapR, gapT, mult].forEach(function (e) { PAN.appendChild(e); });
 var cmp = D('pl', 'left:170px;width:728px;top:215px;height:300px;border-color:#FFC93C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transform-origin:50% 0');
-var srcTag = D('t ol', 'left:170px;width:728px;top:1214px;white-space:normal;font:700 26px/1.15 Mukta;color:#8FB3A0', '');
-var aiTag = D('t ol', 'left:170px;top:1292px;font:700 26px/1 Mukta;color:#8FB3A0;letter-spacing:.03em', 'AI VIDEO · चित्रण, असली फ़ुटेज नहीं');
+var srcTag = D('t ol', 'left:170px;width:728px;top:1190px;white-space:normal;font:700 30px/1.15 Mukta;color:#8FB3A0', '');
+var aiTag = D('t ol', 'left:170px;top:1288px;font:700 30px/1 Mukta;color:#8FB3A0;letter-spacing:.03em', 'AI VIDEO · चित्रण, असली फ़ुटेज नहीं');
 var sendCard = D('pl', 'left:170px;width:728px;top:215px;height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 30px;text-align:center;border-color:#2BE08A;transform-origin:50% 0');
 var q1 = D('pl', 'left:170px;width:728px;top:495px;height:100px;display:flex;align-items:center;justify-content:center;font:800 44px Mukta;border-color:#FFC93C;color:#FFC93C;transform-origin:50% 0');
 var PILL = 'font:800 38px Mukta;color:#0A1410;border-radius:20px;padding:6px 22px';
@@ -120,7 +120,7 @@ function render(t) {
       }
     } else {
       ebT.textContent = 'ENDGAME · पहला वीकेंड'; panTitle.innerHTML = 'पैमाने पर · अरब डॉलर (बिक्री)'; lab1.innerHTML = 'GTA 6 · एक दिन'; lab2.innerHTML = 'Endgame · सिर्फ़ पहला वीकेंड';
-      var pa2 = eo(u(t, s6 + .05, .8)), pb2 = eo(u(t, wt('g6', 5), 1.0)); bar1.style.width = (8 + (3.79 * sc - 8) * pa2) + 'px'; bar1.innerHTML = pa2 > .5 ? '$3.79B' : ''; bar2.style.width = (8 + (1.209 * sc - 8) * pb2) + 'px'; bar2.style.overflow = 'visible'; bar2.innerHTML = pb2 > .6 ? '<span style="position:absolute;left:calc(100% + 16px);top:28px;color:#FFC93C;font-size:80px">$1.21B</span>' : '';  lab2.style.opacity = u(t, wt('g6', 2), .3); lab1.style.opacity = 1;
+      var pa2 = 1, pb2 = eo(u(t, wt('g6', 5), 1.0)); bar1.style.width = (8 + (3.79 * sc - 8) * pa2) + 'px'; bar1.innerHTML = pa2 > .5 ? '$3.79B' : ''; bar2.style.width = (8 + (1.209 * sc - 8) * pb2) + 'px'; bar2.style.overflow = 'visible'; bar2.innerHTML = pb2 > .6 ? '<span style="position:absolute;left:calc(100% + 16px);top:28px;color:#FFC93C;font-size:80px">$1.21B</span>' : '';  lab2.style.opacity = 1; lab1.style.opacity = 1;
       [gap, gapL, gapR].forEach(function (e) { e.style.opacity = 0; }); gapT.style.opacity = 0;
       var mp = u(t, wt('g6', 11) - .1, .5); mult.style.opacity = mp > 0 ? 1 : 0; mult.innerHTML = '3.13× से ज़्यादा'; mult.style.transform = 'scale(' + (1.06 - .06 * back(mp)) + ')'; mult.style.fontSize = '104px';
     }
