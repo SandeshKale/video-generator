@@ -34,17 +34,18 @@ for b in range(nb):
     bass = tone(mtof(ch[0] - 24), bar) * .22 * env_adsr(n, .02, .2, .7, .3)
     seg = pad + bass; L = min(n, N - i0)
     if L <= 0: break
-    mus[i0:i0 + L, 0] += seg[:L] * .95; mus[i0:i0 + L, 1] += seg[:L] * 1.05
+    pd = np.pad(pad, (int(.014 * SR), 0))[:len(pad)]                      # Haas-delayed copy of the pad on the right: real stereo width
+    mus[i0:i0 + L, 0] += (pad + bass)[:L] * .95; mus[i0:i0 + L, 1] += (pd + bass)[:L] * 1.05
     for q in range(4):                                                    # kick on every beat (soft), hats on 8ths
         tk = t0 + q * beat; k0 = int(tk * SR); kn = int(.25 * SR)
         if k0 + kn < N:
-            tt = np.arange(kn) / SR; kick = np.sin(2 * np.pi * (50 + 70 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 14) * (.55 if q % 2 == 0 else .35)
+            tt = np.arange(kn) / SR; kick = np.sin(2 * np.pi * (50 + 70 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 14) * (.42 if q % 2 == 0 else .2)
             mus[k0:k0 + kn] += kick[:, None].astype('float32')
         for h in (0, .5):
             h0 = int((tk + h * beat) * SR); hn = int(.05 * SR)
             if h0 + hn < N:
                 hat = bp(rng.standard_normal(hn).astype('float32'), 6000, 12000) * np.exp(-np.arange(hn) / SR * 90) * (.09 if h else .06)
-                mus[h0:h0 + hn, 0] += hat * .8; mus[h0:h0 + hn, 1] += hat * 1.2
+                pan = .35 if (q + (h > 0)) % 2 else 1.65; mus[h0:h0 + hn, 0] += hat * .6 * pan; mus[h0:h0 + hn, 1] += hat * .6 * (2 - pan)
 mus *= np.minimum(1, np.arange(N) / (SR * .02))[:, None]
 fade = np.ones(N, 'float32'); fe = int(1.4 * SR); fade[-fe:] = np.linspace(1, 0, fe) ** 1.5; mus *= fade[:, None]
 # ---------------- SFX from the page's events + a whoosh on every clip cut
@@ -56,13 +57,16 @@ def sfx(name):
         if sr != SR: a = resample_poly(a, SR, sr).astype('float32')
         SFX[name] = a / (np.abs(a).max() + 1e-9)
     return SFX[name]
-GAIN = {'cut_hit_sub': .5, 'pro_shimmer_m2': .12, 'pro_riser_nblips': .2, 'pro_impact_short': .40, 'pro_pop_in_round': .25, 'cut_hit_punch': .28,
-        'pro_pop_thup': .24, 'pro_whoosh_big_swell': .28, 'pro_riser_roll': .18, 'notify_mid_wood': .3, 'pro_logo_sting_swell_sting': .3, 'whoosh_fast_tight': .26}
+GAIN = {'cut_hit_sub': .5, 'pro_shimmer_m2': .12, 'pro_riser_nblips': .2, 'pro_impact_short': .40, 'pro_pop_in_round': .15, 'cut_hit_punch': .28,
+        'pro_pop_thup': .14, 'pro_whoosh_big_swell': .28, 'pro_riser_roll': .18, 'notify_mid_wood': .3, 'pro_logo_sting_swell_sting': .3, 'whoosh_fast_tight': .17}
 fx = np.zeros(N, 'float32'); evs = list(EV) + [[c['dst_in'] - .12, 'whoosh_fast_tight'] for c in CUTS[1:]]
 for t, name in evs:
     a = sfx(name) * GAIN.get(name, .3); pk = int(np.argmax(np.abs(a)))   # align the effect's peak on the event time
     i0 = int(t * SR) - (pk if name not in ('pro_riser_nblips', 'pro_riser_roll', 'pro_shimmer_m2') else 0); i0 = max(0, i0)
     L = min(len(a), N - i0); fx[i0:i0 + L] += a[:L]
+    if name in ('pro_impact_short', 'cut_hit_punch', 'cut_hit_sub', 'pro_logo_sting_swell_sting'):   # sub drop under the reveals
+        tt = np.arange(int(1.3 * SR)) / SR; sub = (np.sin(2 * np.pi * (38 + 14 * np.exp(-tt * 6)) * tt) * np.exp(-tt * 3.2) * .3).astype('float32')
+        j0 = int(t * SR); Ls = min(len(sub), N - j0); fx[j0:j0 + Ls] += sub[:Ls]
 # ---------------- voice-activity ducking with look-ahead (music + SFX under every word)
 e = np.sqrt(uniform_filter1d(v.astype('float64') ** 2, int(.03 * SR))); e = np.maximum(0, e)
 vad = (e > max(1e-4, np.percentile(e, 99) * .05)).astype('float32')

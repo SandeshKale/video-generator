@@ -1,8 +1,50 @@
 [
- {"clip":"01.mp4","src_in":1.2,"src_out":5.6,"dst_in":0.0,"dst_out":4.05,"why":"hook: door swing + coin spill (floating controller after 5.6 s cut)"},
- {"clip":"02.mp4","src_in":0.0,"src_out":7.5,"dst_in":4.05,"dst_out":14.05,"why":"stakes L2-L4: queue (warped hands after 7.5 s cut)"},
- {"clip":"03.mp4","src_in":0.0,"src_out":10.0,"dst_in":14.05,"dst_out":24.0,"why":"beat a L5-L7: vault opens on the day-one number"},
- {"clip":"04.mp4","src_in":0.0,"src_out":10.0,"dst_in":24.0,"dst_out":41.4,"why":"beat b L8-L11: coin stacks behind the opaque to-scale panel"},
- {"clip":"05.mp4","src_in":2.0,"src_out":10.0,"dst_in":41.4,"dst_out":49.0,"why":"beat c L12-L13: game character vs the cinema screen (fade-in screen before 2 s cut)"},
- {"clip":"06.mp4","src_in":0.0,"src_out":10.0,"dst_in":49.0,"dst_out":60.0,"why":"payoff L14-L16 + end card: friends share the phone"}
+ {
+  "clip": "01.mp4",
+  "src_in": 1.2,
+  "src_out": 5.6,
+  "dst_in": 0.0,
+  "dst_out": 4.05,
+  "why": "hook: door swing + coin spill (floating controller after 5.6 s cut)"
+ },
+ {
+  "clip": "02.mp4",
+  "src_in": 0.0,
+  "src_out": 7.5,
+  "dst_in": 4.05,
+  "dst_out": 14.05,
+  "why": "stakes L2-L4: queue (warped hands after 7.5 s cut)"
+ },
+ {
+  "clip": "03.mp4",
+  "src_in": 0.0,
+  "src_out": 10.0,
+  "dst_in": 14.05,
+  "dst_out": 24.0,
+  "why": "beat a L5-L7: vault opens on the day-one number"
+ },
+ {
+  "clip": "04.mp4",
+  "src_in": 0.0,
+  "src_out": 10.0,
+  "dst_in": 24.0,
+  "dst_out": 43.0,
+  "why": "beat b L8-L11: coin stacks behind the opaque to-scale panel"
+ },
+ {
+  "clip": "05.mp4",
+  "src_in": 4.0,
+  "src_out": 10.0,
+  "dst_in": 43.0,
+  "dst_out": 49.0,
+  "why": "beat c L12-L13: game character vs the cinema screen (fade-in screen before 2 s cut); src 4-10 at natural speed after the cut moved to 43.0 s"
+ },
+ {
+  "clip": "06.mp4",
+  "src_in": 0.0,
+  "src_out": 10.0,
+  "dst_in": 49.0,
+  "dst_out": 60.0,
+  "why": "payoff L14-L16 + end card: friends share the phone"
+ }
 ]

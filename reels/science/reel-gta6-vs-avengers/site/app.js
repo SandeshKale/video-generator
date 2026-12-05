@@ -19,12 +19,12 @@
   function E(css, cls, html) { var d = document.createElement('div'); d.className = 'abs ' + (cls || ''); d.style.cssText = css; if (html != null) d.innerHTML = html; st.appendChild(d); return d; }
   function show(el, o, x, y, s) { el.style.opacity = o; el.style.display = o > .002 ? 'block' : 'none'; el.style.transform = 'translate(' + (x || 0) + 'px,' + (y || 0) + 'px) scale(' + (s == null ? 1 : s) + ')'; }
   function win(t, a, b, fi, fo) { return Math.min(lin(t, a, a + (fi || .25)), 1 - lin(t, b - (fo || .25), b)); }
-  var B = { hook: 0, stakes: LN.L2.start - .15, a: LN.L5.start - .15, b: LN.L8.start - .15, c: LN.L12.start - .15, pay: LN.L14.start - .15 };
+  var B = { hook: 0, stakes: LN.L2.start - .15, a: LN.L5.start - .15, b: LN.L8.start - .15, c: LN.L12.start + 1.45, pay: LN.L14.start - .15 };
   var GOLD = 'var(--gold)', VIO = 'var(--vio)', COR = 'var(--coral)';
 
   // ---------- persistent: AI-video honesty tag + captions
   var tagAI = E('left:150px;top:168px;', 'tag ol', 'AI वीडियो · प्रतीकात्मक दृश्य');
-  var cap = E('', 't ol dv', ''); cap.id = 'cap';
+  var cap = E('', 't ol dv', ''); cap.id = 'cap'; cap.style.zIndex = 20; tagAI.style.zIndex = 20;
   var capKey = '';
 
   // ---------- HOOK
@@ -49,6 +49,7 @@
   var bNS = E('left:150px;top:230px;width:768px;text-align:center;font-size:30px;color:var(--mute);', 't olt dv', 'वीडियो के सिक्के पैमाने पर नहीं · नीचे के बार पैमाने पर हैं');
   var PX = 150;                // px per 1 billion dollars (one scale for every bar in the panel)
   var PT = 470, BASE = 690;    // panel top; bar baseline inside the panel
+  var scrim = E('left:0;top:0;width:1080px;height:1920px;background:rgba(6,5,12,.62);', '', '');
   var panel = E('', ''); panel.id = 'panel';
   var pIn = function (css, cls, html) { var d = E(css, cls, html); panel.appendChild(d); return d; };
   var barE = pIn('left:100px;width:180px;background:linear-gradient(180deg,#b9adff,#6f5ce6);', 'bar');
@@ -76,7 +77,7 @@
   // ---------- PAYOFF : honesty, send, end card
   var pH = E('left:150px;top:250px;width:768px;text-align:center;font-size:54px;color:var(--gold);', 't big ol', 'एक सच');
   var pH2 = E('left:150px;top:330px;width:768px;text-align:center;font-size:42px;', 't ol dv', '$3.79 अरब = Take-Two का अपना अनुमान');
-  var pH3 = E('left:150px;top:400px;width:768px;text-align:center;font-size:32px;color:var(--mute);', 't olt dv', 'स्वतंत्र अनुमान (Sensor Tower): ~$2.36 अरब · ये बिक्री है, मुनाफ़ा नहीं');
+  var pH3 = E('left:150px;top:400px;width:768px;text-align:center;font-size:36px;color:var(--mute);', 't olt dv', 'स्वतंत्र अनुमान (Sensor Tower): ~$2.36 अरब<br>ये बिक्री है, मुनाफ़ा नहीं');
   var pS = E('left:150px;top:250px;width:768px;text-align:center;font-size:56px;', 't big ol', 'गेम सिर्फ़ टाइम-पास नहीं है');
   var pSend = E('left:150px;top:340px;width:768px;text-align:center;', '', '<span class="t chip ol dv" style="position:relative;color:var(--gold)">➤ उस दोस्त को भेजो</span>');
   var pQ = E('left:150px;top:430px;width:768px;text-align:center;font-size:48px;color:var(--gold2);', 't big ol', 'अगला रिकॉर्ड कौन तोड़ेगा?');
@@ -117,7 +118,7 @@
     // BEAT B
     var wB = win(t, B.b, B.c, .25, .3), tP = LN.L8.start + .55;
     show(bNS, wB * (1 - lin(t, tP, tP + .3)) * lin(t, B.b, B.b + .3));
-    var pO = wB * lin(t, tP, tP + .35); show(panel, pO, 0, 30 * (1 - eo(lin(t, tP, tP + .35))));
+    show(scrim, wB * lin(t, tP - .2, tP + .35)); var pO = wB * lin(t, tP, tP + .35); show(panel, pO, 0, 30 * (1 - eo(lin(t, tP, tP + .35))));
     var tE = CUE('L9', 'चौरानवे'), tE0 = LN.L9.start;
     var hE = 2.94 * PX * eo(lin(t, tE0, tE + .3));
     var tW = CUE('L11', 'वीकेंड'), tW1 = tW + .6; var hW = 1.209 * PX;
@@ -150,11 +151,11 @@
     show(cVs, wC * lin(t, CUE('L12', 'पीछे'), CUE('L12', 'पीछे') + .3));
     show(cL, wC * pop(t, LN.L13.start, .4), 0, 0, .7 + .3 * pop(t, LN.L13.start, .4));
     // PAYOFF
-    var tS = LN.L15.start - .1, wP = win(t, B.pay, tS + .2, .25, .25);
+    var tS = LN.L15.start + 1.4, wP = win(t, B.pay, tS + .2, .25, .25);
     show(pH, wP * pop(t, LN.L14.start), 0, 0, pop(t, LN.L14.start)); show(pH2, wP * lin(t, CUE('L14', 'अनुमान') - .5, CUE('L14', 'अनुमान')));
     show(pH3, wP * lin(t, CUE('L14', 'अनुमान'), CUE('L14', 'अनुमान') + .3));
     var wE = lin(t, tS, tS + .3);
-    show(pS, wE * pop(t, tS), 0, 0, pop(t, tS)); show(pSend, wE * pop(t, CUE('L15', 'भेजो')), 0, 0, pop(t, CUE('L15', 'भेजो')));
+    show(pS, wE * pop(t, tS), 0, 0, pop(t, tS)); show(pSend, wE * pop(t, Math.max(tS, CUE('L15', 'भेजो'))), 0, 0, pop(t, Math.max(tS, CUE('L15', 'भेजो'))));
     var tQ = LN.L16.start; show(pQ, pop(t, tQ), 0, 0, pop(t, tQ));
     var tC = Math.min(tQ + .2, DUR - 3.2), pc = pop(t, tC, .4);
     var pulse = t > tC + .5 ? 1 + .03 * Math.sin((t - tC) * 6.2) : 1;
@@ -171,7 +172,7 @@
     [LN.L8.start + .55, 'pro_whoosh_big_swell'], [LN.L9.start, 'pro_riser_roll'], [LN.L10.start, 'pro_riser_roll'], [CUE('L10', 'पचासी'), 'cut_hit_punch'],
     [CUE('L11', 'वीकेंड'), 'pro_pop_in_round'], [CUE('L11', 'तीन') - .05, 'pro_pop_thup'], [CUE('L11', 'तीन') + .3, 'pro_pop_thup'], [CUE('L11', 'गुना'), 'cut_hit_punch'],
     [CUE('L12', 'गेम'), 'pro_pop_in_round'], [CUE('L12', 'हॉलीवुड'), 'pro_pop_in_round'], [LN.L13.start, 'pro_whoosh_big_swell'],
-    [LN.L14.start, 'notify_mid_wood'], [CUE('L15', 'भेजो'), 'pro_pop_in_round'], [Math.min(LN.L16.start + .2, DUR - 3.2), 'pro_logo_sting_swell_sting']
+    [LN.L14.start, 'notify_mid_wood'], [Math.max(LN.L15.start + 1.4, CUE('L15', 'भेजो')), 'pro_pop_in_round'], [Math.min(LN.L16.start + .2, DUR - 3.2), 'pro_logo_sting_swell_sting']
   ];
   window.__reelDurationSec = DUR;
   window.__ready = false;

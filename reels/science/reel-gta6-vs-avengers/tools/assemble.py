@@ -35,6 +35,6 @@ if mode == 'bg':
          '-c:v', 'libx264', '-preset', 'fast', '-crf', '12', '-pix_fmt', 'yuv420p', W + '/bg.mp4'])
 if mode == 'final':
     run(['ffmpeg', '-v', 'error', '-y', '-i', W + '/bg.mp4', '-framerate', str(FPS), '-i', '/tmp/gta/ov/%05d.png', '-i', H + '/audio/final.wav',
-         '-filter_complex', '[0:v][1:v]overlay=0:0:format=auto,format=yuv420p[v]', '-map', '[v]', '-map', '2:a',
+         '-filter_complex', '[0:v]tpad=stop_mode=clone:stop_duration=0.2[b];[b][1:v]overlay=0:0:format=auto,format=yuv420p[v]', '-map', '[v]', '-map', '2:a',
          '-frames:v', str(round(DUR * FPS)), '-r', str(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p',
          '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-ac', '2', '-t', f'{DUR:.3f}', '-movflags', '+faststart', H + '/reel.mp4'])
