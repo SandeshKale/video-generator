@@ -33,25 +33,25 @@ for si in range(10):
     s0, s1 = starts[si], starts[si + 1]; tt = s0; step = 0; root = roots[si]; pat = [0, 2, 4, 2, 7, 4, 2, 4]
     put(music, pad(root / 2, s1 - s0 + .6), s0, .35)
     while tt < s1 - .05:
-        k = pat[step % 8] + (5 if step % 16 >= 8 else 0); put(music, mar(pent(k, root / 2), 1.0, .5 if step % 4 == 0 else .3), tt); tt += beat / 2; step += 1
+        k = pat[step % 8] + (5 if step % 16 >= 8 else 0); put(music, mar(pent(k, root / 2), 1.0, .38 if step % 4 == 0 else .2), tt); tt += beat / 2; step += 1
 music[:int(.3 * SR)] *= np.linspace(0, 1, int(.3 * SR))
 # end: let the last chord ring out over the end card, no hard stop
-tail = mar(261.63, 3.0, .6) + mar(329.63, 3.0, .45) + mar(392.0, 3.0, .4); put(music, tail, G['g10']['end'] + .1, 1.0)
+tail = mar(261.63, 3.0, .6) + mar(329.63, 3.0, .45) + mar(392.0, 3.0, .4); put(music, tail, G['g10']['end'] + .1, 2.2)
 fx = {k: n1(load(f'{A}/sfx/{k}.wav')) for k in ('tick_glass', 'tick_metal', 'kick_deep', 'gong_hit', 'slice', 'coins', 'tap', 'whoosh_airy', 'timpani_hit')}
 sfx = np.zeros(N, 'float32')
-put(sfx, fx['gong_hit'], .05, .35)                                                  # opening sun
+put(sfx, fx['gong_hit'], .05, .25)                                                  # opening sun
 for i, k in enumerate((0, 3, 6)): put(sfx, fx['tick_metal'], wt('g5', k) - .05, .5)  # unit chips drop on their words
 put(sfx, fx['tick_glass'], wt('g6', 0), .5); put(sfx, fx['tick_glass'], wt('g6', 5), .5); put(sfx, fx['kick_deep'], wt('g6', 9), .55); put(sfx, fx['coins'], wt('g6', 9), .3)
 put(sfx, fx['slice'], wt('g7', 3), .4); put(sfx, fx['slice'], wt('g7', 5), .4); put(sfx, fx['tick_metal'], wt('g7', 17), .6)
 put(sfx, fx['whoosh_airy'], wt('g8', 3) - .2, .3); put(sfx, fx['timpani_hit'], wt('g8', 7), .4)
 put(sfx, fx['kick_deep'], wt('g9', 8), .4)
-put(sfx, fx['tap'], G['g10']['start'] + .25, .5)
-for k in range(1, 10): put(sfx, fx['tap'], starts[k] - .02, .35)                  # tap exactly on each scene start
+put(sfx, fx['tap'], G['g10']['start'] + .25, .4); put(sfx, fx['gong_hit'], G['g10']['end'] + .3, .7)
+for k in range(1, 10): put(sfx, fx['tap'], starts[k] - .02, .2)                  # tap exactly on each scene start
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
 m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .8 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
-sfx_d = sfx * (1 - .92 * uniform_filter1d(act, int(.08 * SR)))
+sfx_d = sfx * (1 - .92 * uniform_filter1d(act, int(.08 * SR))); sfx_d[int((G['g10']['end'] + .2) * SR):] = sfx[int((G['g10']['end'] + .2) * SR):]
 d = int(.012 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
-mixL = voice + .15 * (.6 * bed + .4 * bR) + .8 * sfx_d; mixR = voice + .15 * (.4 * bed + .6 * bR) + .8 * sfx_d
+mixL = voice + .15 * (.6 * bed + .4 * bR) + .55 * sfx_d; mixR = voice + .15 * (.4 * bed + .6 * bR) + .55 * sfx_d
 # voice-over-rest report on 250 ms windows inside spoken words
 oth = (mixL + mixR) / 2 - voice; rat = []
 for k in G:

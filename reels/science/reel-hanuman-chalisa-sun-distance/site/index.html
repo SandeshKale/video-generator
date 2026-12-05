@@ -106,7 +106,7 @@ function render(t) {
   var ex = 160, ey = 1130;   // Earth position (small, lower left) in far views
   if (gId === 'g1') {
     ebs('सूरज से दूरी'); var p = eio(u(t, 0, 3.6));   // pull back from the Sun's face to reveal Earth, far below
-    var r = 760 - p * 480; sunAt(sun, 540, 560 + p * 120, r); earthAt(earth, 760, 1130, 22 + p * 6, u(t, 1.2, .8)); show(title, true); title.style.cssText += ';background:#1D2052;border:4px solid #30367C;border-radius:28px;padding:14px 26px;width:auto;max-width:768px'; title.innerHTML = '<span style="color:#FFC84A">सूरज 15 करोड़ km</span> दूर है!'; enter(title, t, 0, .01, 0);
+    var r = 760 - p * 480; sunAt(sun, 540, 560 + p * 120, r); earthAt(earth, 760, 1130, 22 + p * 6, u(t, 1.2, .8)); show(title, true); title.style.cssText += ';background:#1D2052;border:4px solid #30367C;border-radius:28px;padding:14px 26px;width:auto;max-width:768px'; title.innerHTML = '<span style="color:#FFC84A">सूरज 15 करोड़ km</span> दूर है!'; title.style.opacity = 1; title.style.transform = 'none';
   } else if (gId === 'g2') {
     ebs('400 साल पुरानी चौपाई'); sunAt(sun, 540, 700, 190, 1); earthAt(earth, ex + 80, 1100, 28);
     // palm-leaf manuscript strip with glowing verse line
