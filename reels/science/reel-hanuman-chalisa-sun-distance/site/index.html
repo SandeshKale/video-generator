@@ -16,7 +16,7 @@ svg{position:absolute;left:0;top:0}
 .eb{text-shadow:-2px -2px 0 rgba(14,16,50,.9),2px -2px 0 rgba(14,16,50,.9),-2px 2px 0 rgba(14,16,50,.9),2px 2px 0 rgba(14,16,50,.9)}
 .eb i{display:block;width:16px;height:16px;border-radius:50%;background:var(--sun)}
 .chip{position:absolute;border-radius:28px;background:var(--r1);border:4px solid var(--r2);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--cream)}
-#cap{position:absolute;left:150px;width:768px;top:1342px;height:130px;text-align:center;font:800 42px/1.3 'Mukta';color:var(--cream)}
+#cap{position:absolute;left:150px;width:768px;top:1342px;height:130px;text-align:center;font:800 46px/1.3 'Mukta';color:var(--cream)}
 #ov{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:3;pointer-events:none}
 #cap{-webkit-text-stroke:6px rgba(12,14,44,.92);paint-order:stroke fill;z-index:4;text-shadow:-2px -2px 0 rgba(14,16,50,.92),2px -2px 0 rgba(14,16,50,.92),-2px 2px 0 rgba(14,16,50,.92),2px 2px 0 rgba(14,16,50,.92),0 3px 8px rgba(10,12,40,.7)}
 #cap span{display:inline-block;margin:0 .14em}
@@ -70,7 +70,7 @@ var title = D('t ol', 'left:150px;width:768px;top:215px;font-size:62px;line-heig
 var verse = D('', 'position:absolute;left:150px;width:768px;top:420px', '');
 var vl1 = D('t ol', 'position:relative;white-space:normal;font-size:62px;line-height:1.35;color:#FFF4E2', '', verse), vl2 = D('t ol', 'position:relative;white-space:normal;font-size:62px;line-height:1.35;color:#FFC84A;margin-top:10px', '', verse);
 var chips = []; for (i = 0; i < 3; i++) chips.push(D('chip', 'left:150px;width:768px;height:190px;font-size:64px;gap:24px', '<span style="color:#FFC84A">x</span>'));
-var fm = D('t ol', 'left:150px;width:768px;top:420px;font-size:64px;text-align:center;white-space:normal;color:#FFF4E2', '');
+var popN = D('t ol', 'left:150px;width:768px;top:352px;font-size:34px;white-space:normal;line-height:1.25;color:#FFF4E2', ''); var fm = D('t ol', 'left:150px;width:768px;top:420px;font-size:64px;text-align:center;white-space:normal;color:#FFF4E2', '');
 var fm2 = D('t ol', 'left:150px;width:768px;top:560px;font-size:84px;text-align:center;white-space:normal;color:#FFC84A', '');
 var stamp = D('chip', 'left:200px;width:680px;top:760px;height:170px;font-size:78px;background:#FFC84A;border-color:#F2A12F;color:#1D2052;transform-origin:50% 50%', '');
 var barL = D('t ol', 'left:150px;top:420px;font-size:40px;color:#FFF4E2', 'सूरज की दूरी: चौपाई से'), barR = D('t ol', 'left:150px;top:660px;font-size:40px;color:#FFF4E2', 'सूरज की दूरी: आज का विज्ञान');
@@ -97,12 +97,13 @@ var NUMS = { 12000: '12,000', 1000: '1,000' };
 var stage = document.getElementById('stage'), VID = {}, VDUR = {};
 Object.keys(window.CLIPS || {}).forEach(function (n) { var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = window.CLIPS[n]; v.style.cssText = 'position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;display:none'; stage.insertBefore(v, sv); VID[n] = v; });
 if (window.CLIPS && window.CLIPS.hook) { var ev = document.createElement('video'); ev.muted = true; ev.playsInline = true; ev.preload = 'auto'; ev.src = window.CLIPS.hook; ev.style.cssText = 'position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;display:none;z-index:2'; stage.insertBefore(ev, sv); VID.echo = ev; }
+var grade = document.createElement('div'); grade.style.cssText = 'position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;display:none'; stage.insertBefore(grade, sv);
 var scan = D('', 'position:absolute;left:0;width:1080px;height:150px;background:linear-gradient(180deg,rgba(255,244,226,0),rgba(255,244,226,.20),rgba(255,244,226,0));mix-blend-mode:screen');
-var aiTag = D('t ol', 'left:150px;top:1302px;font-size:32px;line-height:1;color:#B7BCEB;letter-spacing:.03em', 'AI VIDEO · चित्रण, पैमाने पर नहीं');
+var aiTag = D('', 'position:absolute;left:150px;top:1284px;font:800 32px/1 Mukta;color:#ECEEFF;letter-spacing:.02em;background:rgba(14,16,50,.84);border:2px solid #9298D4;border-radius:14px;padding:7px 14px;white-space:nowrap', 'AI VIDEO · चित्रण, पैमाने पर नहीं');
 function whenReady(v) { return new Promise(function (res) { if (v.readyState >= 1) return res(); v.addEventListener('loadedmetadata', function () { res(); }, { once: true }); setTimeout(res, 8000); }); }
 function seekVid(v, tt) { return new Promise(function (res) { var done = false; function f() { if (done) return; done = true; v.removeEventListener('seeked', f); requestAnimationFrame(function () { requestAnimationFrame(res); }); } if (Math.abs(v.currentTime - tt) < 0.002 && v.readyState >= 2) return f(); v.addEventListener('seeked', f); v.currentTime = tt; setTimeout(f, 2500); }); }
 // ---------------- media schedule: which Grok clip is behind the overlays, and at what playback rate ----------------
-function SCHED() { var VS = wt('g9', 10) - .15, g8s = gs('g8') - .1; var L = [['hook', 0, gs('g2') - .1, 2.0], ['stakes', gs('g2') - .1, gs('g3') - .1, 1], ['leap', gs('g3') - .1, gs('g5') - .1, 1], ['road', gs('g5') - .1, gs('g7') - .1, 0], ['measure', gs('g7') - .1, g8s, 1], ['sun', g8s, VS, 0], ['village', VS, DUR + 1, 1]]; L[3][3] = 9.9 / (L[3][2] - L[3][1]); L[5][3] = (9.9 - 3.5) / (VS - g8s); L[5][4] = 3.5; return L; }
+function SCHED() { var VS = wt('g9', 12) - .15, g8s = gs('g8') - .1; var L = [['hook', 0, gs('g2') - .1, 2.0], ['stakes', gs('g2') - .1, gs('g3') - .1, 1], ['leap', gs('g3') - .1, gs('g5') - .1, 1], ['road', gs('g5') - .1, gs('g7') - .1, 0, 6.3], ['sun', g8s, VS, 0, 3.5], ['village', VS, DUR + 1, 1]]; L[3][3] = (9.9 - 6.3) / (L[3][2] - L[3][1]); L[4][3] = (9.9 - 3.5) / (VS - g8s); return L; }
 var SC_ = null;
 function clipFor(t) { if (!SC_) SC_ = SCHED(); for (var k = 0; k < SC_.length; k++) { var e = SC_[k]; if (t >= e[1] && t < e[2] && VID[e[0]]) return { n: e[0], tt: (t - e[1]) * e[3] + (e[4] || 0) }; } return null; }
 // ---------------- the film ----------------
@@ -112,18 +113,18 @@ function enter(e, t, t0, d, dy) { var p = u(t, t0, d || .5), q = back(p); e.styl
 function ebs(txt) { ebTxt.textContent = txt; }
 var PAGES = {}, capm = null;
 function pagesOf(id) {
-  if (PAGES[id]) return PAGES[id]; if (!capm) { capm = document.createElement('div'); capm.style.cssText = 'position:absolute;left:-2000px;top:0;width:768px;text-align:center;font:800 42px/1.3 Mukta;visibility:hidden'; document.body.appendChild(capm); }
-  var w = Gm[id].words, pages = [], a = 0, lineH = 42 * 1.3;
+  if (PAGES[id]) return PAGES[id]; if (!capm) { capm = document.createElement('div'); capm.style.cssText = 'position:absolute;left:-2000px;top:0;width:768px;text-align:center;font:800 46px/1.3 Mukta;visibility:hidden'; document.body.appendChild(capm); }
+  var w = Gm[id].words, pages = [], a = 0, lineH = 46 * 1.3;
   for (var i = 0; i < w.length; i++) { capm.innerHTML = w.slice(a, i + 1).map(function (x) { return '<span style="display:inline-block;margin:0 .14em">' + x[0] + '</span>'; }).join(' '); if (capm.getBoundingClientRect().height > lineH * 2 + 4 && i > a) { pages.push([a, i]); a = i; } }
   pages.push([a, w.length]); PAGES[id] = pages; return pages;
 }
 function render(t) {
   var gId = 'g1'; for (var k = 0; k < G.length; k++) if (t >= G[k].start - .1) gId = G[k].id;
-  title.style.background = 'none'; title.style.border = '0'; title.style.padding = '0'; title.style.width = '768px'; var ls = [title, verse, fm, fm2, stamp, barL, barR, barA, barB, diff, sizeL1, sizeL2, honest, pay1, pay2, sendCard, endCard].concat(chips); ls.forEach(function (e) { show(e, false); });
+  title.style.background = 'none'; title.style.border = '0'; title.style.padding = '0'; title.style.width = '768px'; var ls = [popN, title, verse, fm, fm2, stamp, barL, barR, barA, barB, diff, sizeL1, sizeL2, honest, pay1, pay2, sendCard, endCard].concat(chips); ls.forEach(function (e) { show(e, false); });
   show(eb, true); set(shapes, { opacity: 0 }); shapes.style.display = 'none'; ring.style.display = 'none'; sight.style.display = 'none'; show(eb, true);
   var g = Gm[gId], lt = t - g.start;
   // frame-0 anchor: Earth (us) with a sight line up to the Sun, fading as the real Earth arrives in the clip
-  var av = t < 1.7 ? 1 : clamp(1 - (t - 1.7) / .6, 0, 1); anchor.style.display = av > 0 ? '' : 'none'; show(anchorLbl, av > 0); anchorLbl.style.opacity = av;
+  var av = 0; anchor.style.display = av > 0 ? '' : 'none'; show(anchorLbl, av > 0); anchorLbl.style.opacity = av;
   if (av > 0) { earthAt(anchorEarth, 830, 1112, 44, av); anchorDots.forEach(function (d, k) { var q = (k + 1) / 13; set(d, { cx: 830 + (560 - 830) * q, cy: 1112 + (700 - 1112) * q, opacity: av * (t < .01 ? 1 : clamp((t * 6 - k * .5), 0, 1)) }); }); }
   // twinkle
   sparks.forEach(function (s) { var a = .8 + .16 * Math.sin(t * 1.9 + s[3]); s[0].setAttribute('transform', 'translate(' + s[1] + ',' + s[2] + ') scale(' + a + ')'); });
@@ -154,7 +155,7 @@ function render(t) {
       show(chips[0], true); var c0 = chips[0]; c0.style.top = '1150px'; show(chips[0], false); c0.style.height = '90px'; c0.style.fontSize = '40px'; c0.style.left = '150px'; c0.innerHTML = 'सूरज = मीठा फल'; c0.style.borderColor = '#FFC84A'; enter(c0, t, gs('g4') + 1.0, .5);
     }
   } else if (gId === 'g5' || gId === 'g6' || gId === 'g6b') {
-    var phase = gId === 'g5' ? 0 : 1; ebs(phase ? 'हिसाब' : 'तीन इकाइयाँ'); sunAt(sun, 900, 1040, 90, .0); earthAt(earth, 0, 0, 1, 0);
+    var phase = gId === 'g5' ? 0 : 1; show(popN, !phase); popN.innerHTML = 'लोकप्रिय हिसाब · जोजन की लंबाई हर ग्रंथ में अलग'; popN.style.opacity = phase ? 1 : u(t, gs('g5') + .4, .4); ebs(phase ? 'हिसाब' : 'तीन इकाइयाँ'); sunAt(sun, 900, 1040, 90, .0); earthAt(earth, 0, 0, 1, 0);
     var items = [['जुग', '12,000', 'wt', 0], ['सहस्र', '1,000', 'wt', 3], ['1 जोजन', '8 मील', 'wt', 8]];
     items.forEach(function (it, i) {
       var c = chips[i]; show(c, !phase); var ts = gId === 'g5' ? wt('g5', [0, 3, 6][i]) : gs('g6'); 
@@ -164,10 +165,10 @@ function render(t) {
     if (phase) {
       show(fm, true); fm.style.top = '900px'; fm.style.fontSize = '68px'; fm.style.lineHeight = '1.1'; fm.innerHTML = '12,000 × 1,000 × 8'; var f1 = wt('g6', 0); fm.style.opacity = u(t, f1 - .1, .3); fm.style.transform = 'scale(' + (.9 + .1 * back(u(t, f1 - .1, .5))) + ')';
       show(fm2, true); fm2.style.top = '992px'; fm2.style.fontSize = '82px'; fm2.style.lineHeight = '1.1'; var o1 = u(t, wt('g6', 7), .9); fm2.innerHTML = '= ' + (o1 < 1 ? (9.6 * eo(o1)).toFixed(1) : '9.6') + ' करोड़ मील'; fm2.style.opacity = u(t, wt('g6', 7), .3); fm2.style.transform = 'translateY(' + ((1 - eo(u(t, wt('g6', 7), .4))) * 26) + 'px)';
-      show(stamp, true); stamp.style.top = '1112px'; stamp.style.height = '132px'; stamp.style.fontSize = '64px'; var sp = u(t, wt('g6b', 2) - .1, .5); var o2 = u(t, wt('g6b', 2) - .1, .9); stamp.innerHTML = '≈ ' + (o2 < 1 ? (15.4 * eo(o2)).toFixed(1) : '15.4') + ' करोड़ km'; stamp.style.opacity = sp > 0 ? 1 : 0; stamp.style.transform = 'rotate(-3deg) scale(' + (sp > 0 ? 1.1 - .1 * back(sp) + (sp < 1 ? 0 : 0) : 1) + ')';
+      show(stamp, true); stamp.style.top = '1112px'; stamp.style.height = '132px'; stamp.style.fontSize = '54px'; var sp = u(t, wt('g6b', 2) - .1, .5); var o2 = u(t, wt('g6b', 2) - .1, .9); stamp.innerHTML = '× 1.609 = ' + (o2 < 1 ? (15.4 * eo(o2)).toFixed(1) : '15.4') + ' करोड़ km'; stamp.style.opacity = sp > 0 ? 1 : 0; stamp.style.transform = 'rotate(-3deg) scale(' + (sp > 0 ? 1.1 - .1 * back(sp) + (sp < 1 ? 0 : 0) : 1) + ')';
     }
   } else if (gId === 'g7') {
-    ebs('आज का विज्ञान'); sunAt(sun, 0, 0, 1, 0); earthAt(earth, 0, 0, 1, 0);
+    ebs('आज का विज्ञान'); var ga = eo(u(lt, 0, .8)); sunAt(sun, 820, 1040, 96 + 6 * Math.sin(t * 2.2), ga); earthAt(earth, 250, 1040, 30, ga); sight.style.display = ''; dots.forEach(function (d, k) { var q = ((k / 26) + t * .18) % 1; set(d, { cx: 290 + q * 430, cy: 1040, r: 5, opacity: ga * (.35 + .65 * Math.sin(q * Math.PI)) }); });
     show(barL, true); show(barR, true); show(barA, true); show(barB, true);
     var full = 768, lenA = full, lenB = full * 14.96 / 15.4; var pa = eo(u(lt, .2, 1.0)), pb = eo(u(t, wt('g7', 5), 1.0));
     barL.style.opacity = u(lt, .1, .3); barA.style.width = (10 + (lenA - 10) * pa) + 'px'; barA.innerHTML = pa > .3 ? (pa < 1 ? (15.4 * pa).toFixed(1) : '15.4') : ''; barR.style.opacity = u(t, wt('g7', 3), .3); barB.style.width = (10 + (lenB - 10) * pb) + 'px'; barB.innerHTML = pb > .3 ? (pb < 1 ? (14.96 * pb).toFixed(2) : '14.96') : '';
@@ -175,7 +176,7 @@ function render(t) {
     show(diff, true); diff.innerHTML = 'फ़र्क: सिर्फ़ ~3%'; var dp = u(t, wt('g7', 17) - .1, .5); diff.style.opacity = dp > 0 ? 1 : 0; diff.style.transform = 'scale(' + (1.2 - .2 * back(dp)) + ')';
     shapes.style.display = ''; set(shapes, { opacity: 1 }); earthDots.concat(fillDots).forEach(function (d) { d.setAttribute('opacity', 0); }); set(hero, { opacity: 0 }); set(heroS, { opacity: 0 }); set(arcPath, { opacity: 0 });
     // ruler with end caps showing the 3% gap (to scale at 768 px)
-    var y = 715, x0 = 150, x1 = x0 + lenB, x2 = x0 + lenA; var rp = 0; set(rulerL, { x1: x1, y1: y, x2: x1 + (x2 - x1) * rp, y2: y, opacity: rp > 0 ? 1 : 0, stroke: C.coral }); set(rulerE1, { x1: x1, y1: y - 26, x2: x1, y2: y + 26, opacity: rp > 0 ? 1 : 0, stroke: C.coral }); set(rulerE2, { x1: x1 + (x2 - x1) * rp, y1: y - 26, x2: x1 + (x2 - x1) * rp, y2: y + 26, opacity: rp > 0 ? 1 : 0, stroke: C.coral });
+    var y = 715, x0 = 150, x1 = x0 + lenB, x2 = x0 + lenA; var rp = eo(u(t, wt('g7', 17) - .1, .6)); set(rulerL, { x1: x1, y1: y, x2: x1 + (x2 - x1) * rp, y2: y, opacity: rp > 0 ? 1 : 0, stroke: C.coral }); set(rulerE1, { x1: x1, y1: y - 26, x2: x1, y2: y + 26, opacity: rp > 0 ? 1 : 0, stroke: C.coral }); set(rulerE2, { x1: x1 + (x2 - x1) * rp, y1: y - 26, x2: x1 + (x2 - x1) * rp, y2: y + 26, opacity: rp > 0 ? 1 : 0, stroke: C.coral });
   } else if (gId === 'g8') {
     ebs('सूरज का आकार'); earthAt(earth, 0, 0, 1, 0); var R = 384, cx = 540, cy = 760; var gl = u(lt, 0, .6); sunAt(sun, cx, cy, R * .0 + R * eo(gl) * .96, gl);
     show(sizeL1, true); sizeL1.innerHTML = 'सूरज की चौड़ाई = <span style="color:#FFC84A">109 धरती</span>'; sizeL1.style.top = '205px'; sizeL1.style.opacity = u(lt, .3, .4);
@@ -188,11 +189,11 @@ function render(t) {
     var note = D;
   } else if (gId === 'g9') {
     ebs('एक सच'); sunAt(sun, 540, 1200, 110, .95); earthAt(earth, 0, 0, 1, 0);
-    show(pay1, true); pay1.style.top = '208px'; pay1.style.fontSize = '80px'; pay1.style.lineHeight = '1.1'; pay1.innerHTML = '15 करोड़ km'; enter(pay1, t, g.start + .1, .5); show(pay2, true); pay2.style.top = '318px'; pay2.style.fontSize = '40px'; pay2.style.lineHeight = '1.1'; pay2.innerHTML = '400 साल पुरानी चौपाई में'; pay2.style.opacity = u(t, wt('g9', 3), .4);
-    show(honest, true); honest.style.top = '750px'; honest.style.height = '230px'; honest.style.fontSize = '48px'; honest.innerHTML = 'एक सच: जोजन की लंबाई हर ग्रंथ में एक नहीं, इसलिए कुछ लोग इसे संयोग कहते हैं'; var hp = u(t, wt('g9', 10), .6); honest.style.opacity = hp > 0 ? 1 : 0; honest.style.transform = 'scale(' + (1.04 - .04 * back(hp)) + ')';
+    show(pay1, true); pay1.style.top = '208px'; pay1.style.fontSize = '80px'; pay1.style.lineHeight = '1.1'; pay1.innerHTML = '15.4 करोड़ km'; enter(pay1, t, g.start + .1, .5); show(pay2, true); pay2.style.top = '318px'; pay2.style.fontSize = '40px'; pay2.style.lineHeight = '1.1'; pay2.innerHTML = '400 साल पुरानी चौपाई में'; pay2.style.opacity = u(t, wt('g9', 5), .4);
+    show(honest, true); honest.style.top = '750px'; honest.style.height = '230px'; honest.style.fontSize = '48px'; honest.innerHTML = 'एक सच: जोजन की लंबाई हर ग्रंथ में एक नहीं, इसलिए कुछ लोग इसे संयोग कहते हैं'; var hp = u(t, wt('g9', 12), .6); honest.style.opacity = hp > 0 ? 1 : 0; honest.style.transform = 'scale(' + (1.04 - .04 * back(hp)) + ')';
   } else {
     ebs('आपके लिए'); var e2 = eo(u(lt, 0, 1.2)); sunAt(sun, 540, 360, 90 + 55 * e2, 1); earthAt(earth, 0, 0, 1, 0);
-    show(sendCard, true); sendCard.style.top = '1196px'; sendCard.style.height = '96px'; sendCard.style.gap = '2px'; sendCard.style.width = '768px'; sendCard.innerHTML = '<span style="color:#FFC84A;font-size:34px">भेजो उस दोस्त को</span><span style="font-size:28px">जो कहता है: पुरानी किताबें सिर्फ़ कहानी हैं</span>'; var epx = u(t, (gs('g11') - .2), .6); var cp = u(lt, .3, .5); sendCard.style.opacity = (cp > 0 && epx < .05) ? 1 : 0; sendCard.style.transform = 'scale(' + (1.1 - .1 * back(cp)) + ')';
+    show(sendCard, true); sendCard.style.top = '1176px'; sendCard.style.height = '96px'; sendCard.style.gap = '2px'; sendCard.style.width = '768px'; sendCard.innerHTML = '<span style="color:#FFC84A;font-size:34px">भेजो उस दोस्त को</span><span style="font-size:28px">जो कहता है: पुरानी किताबें सिर्फ़ कहानी हैं</span>'; var epx = u(t, (gs('g11') - .2), .6); var cp = u(lt, .3, .5); sendCard.style.opacity = (cp > 0 && epx < .05) ? 1 : 0; sendCard.style.transform = 'scale(' + (1.1 - .1 * back(cp)) + ')';
     show(endCard, true); endCard.style.display = 'flex'; endCard.style.top = '1000px'; var ep = u(t, (gs('g11') - .2), .6); endCard.style.opacity = ep > 0 ? 1 : 0; endCard.style.transform = 'translateY(' + ((1 - eo(ep)) * 10) + 'px) scale(' + (1 + .015 * Math.sin(t * 5)) + ')';
   }
   // captions (word highlight), paginated so no page is longer than 2 lines
@@ -212,8 +213,12 @@ var ECHO = .8;
 window.__seek = function (t) {
   var cf = render(t), eo2 = u(t, DUR - ECHO, ECHO - .02);
   Object.keys(VID).forEach(function (n) { if (n === 'echo') return; VID[n].style.display = (cf && cf.n === n) ? '' : 'none'; VID[n].style.transform = 'none'; });
+  if (cf) { var se = SC_.filter(function (e) { return e[0] === cf.n; })[0], pp0 = clamp((t - se[1]) / Math.max(.5, Math.min(se[2], DUR) - se[1]), 0, 1); pp0 = pp0 < .5 ? 2 * pp0 * pp0 : 1 - Math.pow(-2 * pp0 + 2, 2) / 2; var org = { hook: '50% 40%', leap: '42% 40%', road: '50% 35%', sun: '50% 45%', village: '50% 45%' }[cf.n] || '50% 50%'; VID[cf.n].style.transformOrigin = org; VID[cf.n].style.transform = 'scale(' + (1.0 + .07 * pp0) + ')'; }
+  var gNow = G[0]; G.forEach(function (g) { if (t >= g.start - .1) gNow = g; }); var gp = clamp((t - gNow.start) / Math.max(1, gNow.end - gNow.start + .5), 0, 1); ov.style.transform = 'translateY(' + (5 - 10 * gp).toFixed(2) + 'px)';
+  var GR = { leap: 'linear-gradient(112deg, rgba(255,170,90,.12) 0%, rgba(0,0,0,0) 38%, rgba(18,8,30,.42) 100%)', village: 'radial-gradient(ellipse at 50% 12%, rgba(255,196,120,.22), rgba(0,0,0,0) 46%), linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(24,10,18,.44) 100%)' };
+  grade.style.display = (cf && GR[cf.n]) ? '' : 'none'; if (cf && GR[cf.n]) grade.style.background = GR[cf.n];
   if (cf && cf.n === 'stakes') { var sa = gs('g2') - .1, sb = gs('g3') - .1, pp = clamp((t - sa) / (sb - sa), 0, 1); pp = pp < .5 ? 2 * pp * pp : 1 - Math.pow(-2 * pp + 2, 2) / 2; VID.stakes.style.transformOrigin = '50% 45%'; VID.stakes.style.transform = 'scale(' + (1 + .09 * pp) + ')'; }
-  if (VID.echo) { VID.echo.style.display = eo2 > 0 ? '' : 'none'; VID.echo.style.opacity = eo2; }
+  if (VID.echo) { VID.echo.style.display = 'none'; }
   if (!cf) return Promise.resolve(); var v = VID[cf.n];
   return whenReady(v).then(function () { return seekVid(v, Math.min(Math.max(0, cf.tt), (v.duration || 10) - .05)); });
 };

@@ -19,11 +19,26 @@ def put(buf, x, t, g=1.0):
 def n1(x): return x / (np.abs(x).max() + 1e-9)
 def band(x, lo, hi): return sosfilt(butter(2, [lo / (SR / 2), hi / (SR / 2)], btype='band', output='sos'), x).astype('float32')
 voice = np.zeros(N, 'float32'); v = load(A + '/voice.wav'); voice[:min(N, len(v))] = v[:N]
+
+def compress(x, thr_db=-28.0, ratio=4.0, att=.008, rel=.09):
+    # simple feed-forward RMS compressor (evens the syllable-to-syllable jumps earshot counts as salient hits)
+    from scipy.signal import lfilter
+    e = np.sqrt(np.maximum(lfilter([1 - np.exp(-1 / (att * SR))], [1, -np.exp(-1 / (att * SR))], x * x), 1e-12))
+    er = np.sqrt(np.maximum(lfilter([1 - np.exp(-1 / (rel * SR))], [1, -np.exp(-1 / (rel * SR))], x * x), 1e-12)); e = np.maximum(e, er)
+    ref = np.abs(x).max(); lv = 20 * np.log10(e / ref); g = np.where(lv > thr_db, (thr_db - lv) * (1 - 1 / ratio), 0.0)
+    return (x * 10 ** (g / 20)).astype('float32')
+voice = compress(voice)
+def soften_attacks(x, amt=float(__import__('os').environ.get('SOFT', '1.3'))):
+    # transient shaper: where the 4 ms envelope rises faster than the 60 ms one, pull it back toward the slow one
+    from scipy.signal import lfilter
+    def env(tc): a_ = np.exp(-1 / (tc * SR)); return np.sqrt(np.maximum(lfilter([1 - a_], [1, -a_], x * x), 1e-12))
+    f, s = env(.004), env(.06); g = np.minimum(1.0, (s / f) ** amt); g = uniform_filter1d(g, int(.004 * SR)); return (x * g).astype('float32')
+voice = soften_attacks(voice); voice *= .89 / (np.abs(voice).max() + 1e-9)
 def mar(f, d=1.0, g=1.0):
     n = int(d * SR); tt = np.arange(n) / SR; y = np.sin(2 * np.pi * f * tt) * np.exp(-tt / .30) + .35 * np.sin(2 * np.pi * 4 * f * tt) * np.exp(-tt / .09) + .12 * np.sin(2 * np.pi * 9.2 * f * tt) * np.exp(-tt / .04)
     y[:int(.004 * SR)] *= np.linspace(0, 1, int(.004 * SR)); return (y * g).astype('float32')
 def pad(f, d, g=.3):
-    n = int(d * SR); tt = np.arange(n) / SR; y = sum(np.sin(2 * np.pi * f * k * tt + k) / k for k in (1, 2, 3)); env = np.minimum(1, tt / 1.2) * np.minimum(1, (d - tt) / 1.2); return (y * env * g / 3).astype('float32')
+    n = int(d * SR); tt = np.arange(n) / SR; y = sum(np.sin(2 * np.pi * f * k * tt + k) / k for k in (1, 2, 3)); env = np.minimum(1, tt / .8) * np.minimum(1, (d - tt) / .8); return (y * env * g / 3).astype('float32')
 SC = [0, 2, 4, 7, 9]
 def pent(k, root): return root * 2 ** (((k // 5) * 12 + SC[k % 5]) / 12)
 music = np.zeros(N, 'float32'); BPM = 92; beat = 60 / BPM
@@ -31,9 +46,20 @@ ORDER = sorted(G, key=lambda k: G[k]['start']); starts = [G[k]['start'] for k in
 roots = [261.63, 261.63, 293.66, 293.66, 329.63, 329.63, 329.63, 349.23, 392.0, 261.63, 261.63, 261.63]
 for si in range(len(ORDER)):
     s0, s1 = starts[si], starts[si + 1]; tt = s0; step = 0; root = roots[si % len(roots)]; pat = [0, 2, 4, 2, 7, 4, 2, 4]
-    put(music, pad(root / 2, s1 - s0 + .6), s0, .35)
+    put(music, pad(root / 2, s1 - s0 + 1.6, .3), s0 - .8, .75); put(music, pad(root, s1 - s0 + 1.6, .3), s0 - .8, .35)
     while tt < s1 - .05:
-        k = pat[step % 8] + (5 if step % 16 >= 8 else 0); put(music, mar(pent(k, root / 2), 1.0, .3 if step % 4 == 0 else .12), tt); tt += beat / 2; step += 1
+        k = pat[step % 8] + (5 if step % 16 >= 8 else 0); put(music, mar(pent(k, root / 2), 1.0, .17 if step % 4 == 0 else .10), tt); tt += beat; step += 1
+
+# groove: soft sustained bass on every beat (slow 30 ms attack, not a salient hit) + quiet off-beat shaker, continuous across scene cuts
+rng = np.random.default_rng(11)
+def bassn(f, d):
+    n = int(d * SR); tt = np.arange(n) / SR; y = (np.sin(2 * np.pi * f * tt) + .3 * np.sin(4 * np.pi * f * tt)) * np.minimum(1, tt / .07) * np.exp(-tt / .45); return y.astype('float32')
+def shaker():
+    n = int(.06 * SR); y = band(rng.standard_normal(n).astype('float32'), 5000, 11000) * np.exp(-np.arange(n) / SR / .018); return y.astype('float32')
+sh = shaker(); tt = .0; k = 0
+while tt < DUR - .2:
+    si = max(i for i in range(len(ORDER)) if starts[i] <= tt + 1e-6); root = roots[si % len(roots)]
+    put(music, bassn(root / 4, beat * .95), tt, .22); put(music, sh, tt + beat / 2, .05); tt += beat; k += 1
 music[:int(.3 * SR)] *= np.linspace(0, 1, int(.3 * SR))
 # end: let the last chord ring out over the end card, no hard stop
 tail = mar(261.63, 3.0, .6) + mar(329.63, 3.0, .45) + mar(392.0, 3.0, .4); put(music, tail, G[ORDER[-1]]['end'] + .1, 1.0)
@@ -44,25 +70,26 @@ for i, k in enumerate((0, 3, 6)): put(sfx, fx['tick_metal'], wt('g5', k) - .05, 
 put(sfx, fx['tick_glass'], wt('g6', 0), .5); put(sfx, fx['tick_glass'], wt('g6', 7), .5); put(sfx, fx['kick_deep'], wt('g6b', 2), .55); put(sfx, fx['coins'], wt('g6b', 2), .3)
 put(sfx, fx['slice'], wt('g7', 3), .4); put(sfx, fx['slice'], wt('g7', 5), .4); put(sfx, fx['tick_metal'], wt('g7', 17), .6)
 put(sfx, fx['whoosh_airy'], wt('g8', 3) - .2, .3); put(sfx, fx['timpani_hit'], wt('g8', 7), .4)
-put(sfx, fx['kick_deep'], wt('g9', 8), .4)
+put(sfx, fx['kick_deep'], wt('g9', 10), .4)
 put(sfx, fx['tap'], G['g10']['start'] + .25, .3); put(sfx, fx['gong_hit'], G[ORDER[-1]]['end'] + .3, .5)
-VS_ = wt('g9', 10) - .15
+VS_ = wt('g9', 12) - .15
 CUTS = [gs_ - .1 for gs_ in (G['g2']['start'], G['g3']['start'], G['g5']['start'], G['g7']['start'], G['g8']['start'])] + [VS_, VS_ + 5.0]   # picture cuts: clip changes (+ the wide-to-close cut inside the village clip)
 for c in CUTS:
-    put(sfx, fx['tap'], c, .6); put(sfx, fx['slice'], c - .25, .25)                     # a click exactly on the cut, a short swish finishing into it
-for gk in ('g4', 'g6', 'g6b'): put(sfx, fx['tap'], G[gk]['start'] - .02, .3)                              # overlay-only scene changes (g4, g6)
-put(sfx, fx['gong_hit'], DUR - .8, .45)                                                 # the dissolve back to the opening Sun                  # tap exactly on each scene start
+    put(sfx, fx['tap'], c, .45)                     # a click exactly on the cut, a short swish finishing into it
+pass                              # overlay-only scene changes (g4, g6)
+pass                                                 # the dissolve back to the opening Sun                  # tap exactly on each scene start
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
-m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .55 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
+m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .30 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
 sfx_d = sfx * (1 - .92 * uniform_filter1d(act, int(.08 * SR))); sfx_d[int((G['g10']['end'] + .2) * SR):] = sfx[int((G['g10']['end'] + .2) * SR):]
-d = int(.012 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
-mixL = voice + .22 * (.6 * bed + .4 * bR) + .40 * sfx_d; mixR = voice + .22 * (.4 * bed + .6 * bR) + .40 * sfx_d
+d = int(.024 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
+mixL = voice + .30 * (.75 * bed + .25 * bR) + .40 * sfx_d; mixR = voice + .30 * (.25 * bed + .75 * bR) + .40 * sfx_d
 # voice-over-rest report on 250 ms windows inside spoken words
 oth = (mixL + mixR) / 2 - voice; rat = []; vmax = np.sqrt((voice ** 2).mean())
 for i in range(0, N - int(.25 * SR), int(.125 * SR)):
     j = i + int(.25 * SR); vv = voice[i:j]; oo = oth[i:j]; vr = np.sqrt((vv ** 2).mean())
     if vr < vmax * .6: continue                                                # voiced windows only (the timing words are spread by character share, not real word times)
     rat.append(20 * np.log10(vr / max(1e-9, np.sqrt((oo ** 2).mean()))))
+sf.write('/tmp/art_hc2/stem_voice.wav', voice, SR); sf.write('/tmp/art_hc2/stem_rest.wav', (mixL + mixR) / 2 - voice, SR)
 st = np.stack([mixL, mixR], 1); sf.write('/tmp/art_hc/mix-pre.wav', st / (np.abs(st).max() + 1e-9) * .9, SR)
 m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', '/tmp/art_hc/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 js = json.loads(m1[m1.rindex('{'):m1.rindex('}') + 1])
