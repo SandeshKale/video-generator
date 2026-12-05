@@ -83,17 +83,21 @@ var honest = D('chip', 'left:164px;width:740px;top:810px;height:200px;font-size:
 var pay1 = D('t ol', '-webkit-text-stroke:7px rgba(14,16,50,.85);left:150px;width:768px;top:430px;font-size:104px;text-align:center;color:#FFC84A', '');
 var pay2 = D('t ol', '-webkit-text-stroke:5px rgba(14,16,50,.85);left:150px;width:768px;top:590px;font-size:56px;text-align:center;white-space:normal;color:#FFF4E2', '');
 var sendCard = D('chip', 'left:150px;width:768px;top:480px;height:300px;flex-direction:column;gap:14px;font-size:50px;line-height:1.25;white-space:normal;text-align:center;padding:0 30px;transform-origin:50% 50%', '');
-var endCard = D('', 'position:absolute;left:150px;width:768px;top:1030px;height:240px;border-radius:30px;background:#252A63;border:4px solid #30367C;display:flex;align-items:center;gap:30px;padding:0 36px', '<img src="profile.jpg" style="width:190px;height:190px;border-radius:50%;border:6px solid #FFC84A;box-shadow:0 0 0 4px #1D2052"><div><div style="font:800 56px/1.1 Mukta;color:#FFF4E2">nerdlogic.co</div><div style="font:700 30px/1.3 Mukta;color:#FFC84A;margin-top:2px">फ़ॉलो करो · भेजो</div><div style="display:flex;gap:10px;margin-top:8px"><b style="font:800 30px Mukta;background:#FFC84A;color:#1D2052;border-radius:16px;padding:4px 16px">LIKE</b><b style="font:800 30px Mukta;background:#3FD8AE;color:#1D2052;border-radius:16px;padding:4px 16px">SHARE</b><b style="font:800 30px Mukta;background:#FF6B5E;color:#1D2052;border-radius:16px;padding:4px 16px">SUBSCRIBE</b></div></div>');
+var PILL = 'font:800 40px Mukta;color:#1D2052;border-radius:20px;padding:6px 22px';
+var endCard = D('', 'position:absolute;left:156px;width:756px;top:1000px;height:272px;border-radius:34px;background:#252A63;border:4px solid #30367C;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;padding:0 34px', '<div style="display:flex;align-items:center;gap:26px"><img src="profile.jpg" style="width:150px;height:150px;border-radius:50%;border:6px solid #FFC84A;box-shadow:0 0 0 4px #1D2052"><div><div style="font:800 62px/1.1 Mukta;color:#FFF4E2">nerdlogic.co</div><div style="font:700 32px/1.3 Mukta;color:#FFC84A;margin-top:2px">फ़ॉलो करो · भेजो</div></div></div><div style="display:flex;gap:14px"><b style="' + PILL + ';background:#FFC84A">LIKE</b><b style="' + PILL + ';background:#3FD8AE">SHARE</b><b style="' + PILL + ';background:#FF6B5E">SUBSCRIBE</b></div>');
 var shapes = S('g', {});                                           // scene-specific SVG (earth row, dots, bars)
 var earthDots = []; for (i = 0; i < 109; i++) earthDots.push(S('circle', { r: 3, fill: C.blue }, shapes));
 var fillDots = []; for (i = 0; i < 520; i++) fillDots.push(S('circle', { r: 3, fill: C.blue }, shapes));
 var arcPath = S('path', { fill: 'none', stroke: C.sun, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-dasharray': '2 14' }, shapes);
 var hero = S('circle', { r: 16, fill: C.sun }, shapes), heroS = S('circle', { r: 16, fill: C.sun2 }, shapes);
 var rulerL = S('line', { stroke: C.cream, 'stroke-width': 7, 'stroke-linecap': 'round' }, shapes); var rulerE1 = S('line', { stroke: C.cream, 'stroke-width': 4, 'stroke-linecap': 'round' }, shapes), rulerE2 = S('line', { stroke: C.cream, 'stroke-width': 4, 'stroke-linecap': 'round' }, shapes);
+var anchor = S('g', {}); var anchorDots = []; for (i = 0; i < 12; i++) anchorDots.push(S('circle', { r: 7, fill: C.cream }, anchor)); var anchorEarth = earthShape(anchor, 'eclipA');
+var anchorLbl = D('chip', 'left:560px;top:1074px;width:212px;height:66px;font-size:34px;border-radius:22px', 'हम यहाँ');
 var NUMS = { 12000: '12,000', 1000: '1,000' };
 var stage = document.getElementById('stage'), VID = {}, VDUR = {};
 Object.keys(window.CLIPS || {}).forEach(function (n) { var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = window.CLIPS[n]; v.style.cssText = 'position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;display:none'; stage.insertBefore(v, sv); VID[n] = v; });
 if (window.CLIPS && window.CLIPS.hook) { var ev = document.createElement('video'); ev.muted = true; ev.playsInline = true; ev.preload = 'auto'; ev.src = window.CLIPS.hook; ev.style.cssText = 'position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;display:none;z-index:2'; stage.insertBefore(ev, sv); VID.echo = ev; }
+var scan = D('', 'position:absolute;left:0;width:1080px;height:150px;background:linear-gradient(180deg,rgba(255,244,226,0),rgba(255,244,226,.20),rgba(255,244,226,0));mix-blend-mode:screen');
 var aiTag = D('t ol', 'left:150px;top:1302px;font-size:30px;line-height:1;color:#9298D4;letter-spacing:.03em', 'AI VIDEO · चित्रण, पैमाने पर नहीं');
 function whenReady(v) { return new Promise(function (res) { if (v.readyState >= 1) return res(); v.addEventListener('loadedmetadata', function () { res(); }, { once: true }); setTimeout(res, 8000); }); }
 function seekVid(v, tt) { return new Promise(function (res) { var done = false; function f() { if (done) return; done = true; v.removeEventListener('seeked', f); requestAnimationFrame(function () { requestAnimationFrame(res); }); } if (Math.abs(v.currentTime - tt) < 0.002 && v.readyState >= 2) return f(); v.addEventListener('seeked', f); v.currentTime = tt; setTimeout(f, 2500); }); }
@@ -118,12 +122,15 @@ function render(t) {
   title.style.background = 'none'; title.style.border = '0'; title.style.padding = '0'; title.style.width = '768px'; var ls = [title, verse, fm, fm2, stamp, barL, barR, barA, barB, diff, sizeL1, sizeL2, honest, pay1, pay2, sendCard, endCard].concat(chips); ls.forEach(function (e) { show(e, false); });
   show(eb, true); set(shapes, { opacity: 0 }); shapes.style.display = 'none'; ring.style.display = 'none'; sight.style.display = 'none'; show(eb, true);
   var g = Gm[gId], lt = t - g.start;
+  // frame-0 anchor: Earth (us) with a sight line up to the Sun, fading as the real Earth arrives in the clip
+  var av = t < 1.7 ? 1 : clamp(1 - (t - 1.7) / .6, 0, 1); anchor.style.display = av > 0 ? '' : 'none'; show(anchorLbl, av > 0); anchorLbl.style.opacity = av;
+  if (av > 0) { earthAt(anchorEarth, 830, 1112, 44, av); anchorDots.forEach(function (d, k) { var q = (k + 1) / 13; set(d, { cx: 830 + (560 - 830) * q, cy: 1112 + (700 - 1112) * q, opacity: av * (t < .01 ? 1 : clamp((t * 6 - k * .5), 0, 1)) }); }); }
   // twinkle
   sparks.forEach(function (s) { var a = .8 + .16 * Math.sin(t * 1.9 + s[3]); s[0].setAttribute('transform', 'translate(' + s[1] + ',' + s[2] + ') scale(' + a + ')'); });
   var ex = 160, ey = 1130;   // Earth position (small, lower left) in far views
   if (gId === 'g1') {
     ebs('सूरज से दूरी'); var p = eio(u(t, 0, 3.6));   // pull back from the Sun's face to reveal Earth, far below
-    var r = 760 - p * 480; sunAt(sun, 540, 560 + p * 120, r); earthAt(earth, 760, 1130, 22 + p * 6, u(t, 1.2, .8)); show(title, true); title.style.cssText += ';background:#1D2052;border:4px solid #30367C;border-radius:28px;padding:14px 26px;width:auto;max-width:768px;line-height:1.3'; title.innerHTML = '<span style="color:#FFC84A;font-size:86px">15 करोड़ km</span><br><span style="font-size:40px">सूरज से हमारी दूरी</span>'; title.style.opacity = 1; title.style.transform = 'none';
+    var r = 760 - p * 480; sunAt(sun, 540, 560 + p * 120, r); earthAt(earth, 760, 1130, 22 + p * 6, u(t, 1.2, .8)); show(title, true); title.style.cssText += ';background:#1D2052;border:4px solid #30367C;border-radius:28px;padding:14px 26px;width:auto;max-width:768px;line-height:1.3'; title.innerHTML = '<span style="color:#FFC84A;font-size:86px">15 करोड़ km</span><br><span style="font-size:40px">सूरज कितना दूर है?</span>'; title.style.opacity = 1; title.style.transform = 'none';
   } else if (gId === 'g2') {
     ebs('400 साल पुरानी चौपाई'); sunAt(sun, 540, 700, 190, 1); earthAt(earth, ex + 80, 1100, 28);
     // palm-leaf manuscript strip with glowing verse line
@@ -136,7 +143,7 @@ function render(t) {
     show(verse, true); var w = Gm.g3.words; var n1 = 5; // "चौपाई अठारह में तुलसीदास लिखते हैं: " -> verse begins at display word index 5
     var verseA = ['जुग', 'सहस्र', 'जोजन', 'पर', 'भानू।'], verseB = ['लील्यो', 'ताहि', 'मधुर', 'फल', 'जानू॥'];
     function build(arr, off, now) { return arr.map(function (x, i) { var wi = off + i, ts = w[Math.min(w.length - 1, wi)][1]; return '<span style="display:inline-block;margin-right:.3em;opacity:' + (now >= ts ? 1 : .55) + ';transform:translateY(' + ((1 - eo(clamp((now - ts) / .25, 0, 1))) * 14) + 'px)">' + x + '</span>'; }).join(''); }
-    vl1.innerHTML = build(verseA, 6, t); vl2.innerHTML = build(verseB, 11, t); verse.style.top = '430px'; verse.style.opacity = gId === 'g3' ? 1 : .55; verse.style.transform = gId === 'g3' ? '' : 'translateY(0)';
+    vl1.innerHTML = build(verseA, 6, t); vl2.innerHTML = build(verseB, 11, t); verse.style.top = '430px'; verse.style.opacity = 1; verse.style.transform = gId === 'g3' ? '' : 'translateY(0)';
     show(title, true); title.innerHTML = gId === 'g3' ? 'तुलसीदास (c.1532–1623)' : ''; title.style.fontSize = '40px'; title.style.top = '330px'; title.style.color = '#9298D4';
     if (gId === 'g4') {   // the sight line from the guide dot to the Sun, then the swallow: the Sun's rings pulse and shrink slightly
       show(sunShadowHint, false);
@@ -185,8 +192,8 @@ function render(t) {
     show(honest, true); honest.style.top = '750px'; honest.style.height = '230px'; honest.style.fontSize = '48px'; honest.innerHTML = 'एक सच: जोजन की लंबाई हर ग्रंथ में एक नहीं, इसलिए कुछ लोग इसे संयोग कहते हैं'; var hp = u(t, wt('g9', 10), .6); honest.style.opacity = hp > 0 ? 1 : 0; honest.style.transform = 'scale(' + (1.04 - .04 * back(hp)) + ')';
   } else {
     ebs('आपके लिए'); var e2 = eo(u(lt, 0, 1.2)); sunAt(sun, 540, 360, 90 + 55 * e2, 1); earthAt(earth, 0, 0, 1, 0);
-    show(sendCard, true); sendCard.style.top = '1090px'; sendCard.style.height = '170px'; sendCard.style.width = '768px'; sendCard.innerHTML = '<span style="color:#FFC84A;font-size:44px">भेजो उस दोस्त को</span><span style="font-size:34px">जो कहता है: पुरानी किताबें सिर्फ़ कहानी हैं</span>'; var epx = u(t, (gs('g11') - .2), .6); var cp = u(lt, .3, .5); sendCard.style.opacity = (cp > 0 && epx < .05) ? 1 : 0; sendCard.style.transform = 'scale(' + (1.1 - .1 * back(cp)) + ')';
-    show(endCard, true); endCard.style.display = 'flex'; endCard.style.top = '1030px'; var ep = u(t, (gs('g11') - .2), .6); endCard.style.opacity = ep > 0 ? 1 : 0; endCard.style.transform = 'translateY(' + ((1 - eo(ep)) * 10) + 'px) scale(' + (1 + .015 * Math.sin(t * 5)) + ')';
+    show(sendCard, true); sendCard.style.top = '1196px'; sendCard.style.height = '96px'; sendCard.style.gap = '2px'; sendCard.style.width = '768px'; sendCard.innerHTML = '<span style="color:#FFC84A;font-size:34px">भेजो उस दोस्त को</span><span style="font-size:28px">जो कहता है: पुरानी किताबें सिर्फ़ कहानी हैं</span>'; var epx = u(t, (gs('g11') - .2), .6); var cp = u(lt, .3, .5); sendCard.style.opacity = (cp > 0 && epx < .05) ? 1 : 0; sendCard.style.transform = 'scale(' + (1.1 - .1 * back(cp)) + ')';
+    show(endCard, true); endCard.style.display = 'flex'; endCard.style.top = '1000px'; var ep = u(t, (gs('g11') - .2), .6); endCard.style.opacity = ep > 0 ? 1 : 0; endCard.style.transform = 'translateY(' + ((1 - eo(ep)) * 10) + 'px) scale(' + (1 + .015 * Math.sin(t * 5)) + ')';
   }
   // captions (word highlight), paginated so no page is longer than 2 lines
   var cw = g.words, hi = -1; for (var j = 0; j < cw.length; j++) if (t >= cw[j][1] - .02) hi = j;
@@ -194,16 +201,18 @@ function render(t) {
   var pg = pagesOf(gId), pi = 0; for (var q2 = 0; q2 < pg.length; q2++) if (hi >= pg[q2][0]) pi = q2;
   var key = gId + ':' + pi + ':' + hi; if (cap.__k !== key) { cap.__k = key; cap.innerHTML = cw.map(function (w, i) { return (i >= pg[pi][0] && i < pg[pi][1]) ? '<span class="' + (i === hi ? 'on' : '') + '">' + w[0] + '</span>' : ''; }).join(' '); }
   sweep(barA, t, 0); sweep(barB, t, 60); chips.forEach(function (c, i) { sweep(c, t, i * 50); }); sweep(stamp, t, 30); sweep(diff, t, 10);
+  show(scan, gId === 'g2'); if (gId === 'g2') scan.style.top = (150 + (((t - gs('g2')) / 1.9) % 1) * 1100) + 'px';
   var cf = clipFor(t); if (cf && (gId === 'g8')) { shapes.style.display = 'none'; } var flat = cf ? 'none' : ''; stars.style.display = flat; sparkG.style.display = flat; world.style.display = flat; bg0.style.display = flat; show(aiTag, !!cf); aiTag.innerHTML = (cf && cf.n === 'village') ? 'AI VIDEO · चित्रण' : 'AI VIDEO · चित्रण, पैमाने पर नहीं';
   if (cf && (gId === 'g3' || gId === 'g4')) { verse.style.top = '215px'; show(title, false); ebs('चौपाई 18 · तुलसीदास (c.1532–1623)'); }
-  verse.style.background = cf ? 'rgba(29,32,82,.95)' : 'none'; verse.style.borderRadius = '26px'; verse.style.padding = cf ? '18px 26px' : '0'; verse.style.left = cf ? '124px' : '150px'; verse.style.width = cf ? '820px' : '768px';
+  verse.style.background = cf ? 'rgba(29,32,82,.95)' : 'none'; verse.style.borderRadius = '26px'; verse.style.padding = cf ? '18px 26px' : '0'; verse.style.left = '150px'; verse.style.width = '768px'; vl1.style.fontSize = vl2.style.fontSize = cf ? '56px' : '62px';
   return cf;
 }
 var sunShadowHint = { style: {} };
 var ECHO = .8;
 window.__seek = function (t) {
   var cf = render(t), eo2 = u(t, DUR - ECHO, ECHO - .02);
-  Object.keys(VID).forEach(function (n) { if (n === 'echo') return; VID[n].style.display = (cf && cf.n === n) ? '' : 'none'; });
+  Object.keys(VID).forEach(function (n) { if (n === 'echo') return; VID[n].style.display = (cf && cf.n === n) ? '' : 'none'; VID[n].style.transform = 'none'; });
+  if (cf && cf.n === 'stakes') { var sa = gs('g2') - .1, sb = gs('g3') - .1, pp = clamp((t - sa) / (sb - sa), 0, 1); pp = pp < .5 ? 2 * pp * pp : 1 - Math.pow(-2 * pp + 2, 2) / 2; VID.stakes.style.transformOrigin = '50% 45%'; VID.stakes.style.transform = 'scale(' + (1 + .09 * pp) + ')'; }
   if (VID.echo) { VID.echo.style.display = eo2 > 0 ? '' : 'none'; VID.echo.style.opacity = eo2; }
   if (!cf) return Promise.resolve(); var v = VID[cf.n];
   return whenReady(v).then(function () { return seekVid(v, Math.min(Math.max(0, cf.tt), (v.duration || 10) - .05)); });
