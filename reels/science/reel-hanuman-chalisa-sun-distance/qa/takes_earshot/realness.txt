@@ -14,3 +14,6 @@ g11: take_g11.wav: real or pro-produced (p_real 0.80; clip thresholds lo 0.17 / 
 
   0.84  real or pro-produced     take_g6b.wav: CLAP head score +1.5 (toward real)
   0.78  real or pro-produced (file) take_g9.wav: 0 of 3 windows lean synthesized (p_real < 0.5); mean CLAP head score +1.2
+  0.80  real or pro-produced     take_g1.wav: CLAP head score +1.3 (toward real)
+  0.81  real or pro-produced     take_g7.wav: CLAP head score +1.3 (toward real)
+  0.91  real or pro-produced     take_g10.wav: CLAP head score +2.0 (toward real)

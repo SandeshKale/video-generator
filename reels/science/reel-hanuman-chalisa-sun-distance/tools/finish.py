@@ -62,7 +62,7 @@ while tt < DUR - .2:
     put(music, bassn(root / 4, beat * .95), tt, .22); put(music, sh, tt + beat / 2, .05); tt += beat; k += 1
 music[:int(.3 * SR)] *= np.linspace(0, 1, int(.3 * SR))
 # end: let the last chord ring out over the end card, no hard stop
-tail = mar(261.63, 3.0, .6) + mar(329.63, 3.0, .45) + mar(392.0, 3.0, .4); put(music, tail, G[ORDER[-1]]['end'] + .1, 1.0)
+tail = mar(261.63, 3.0, .6) + mar(329.63, 3.0, .45) + mar(392.0, 3.0, .4) + mar(130.81, 3.0, .7); put(music, tail, G[ORDER[-1]]['end'] + .3, 2.2)
 fx = {k: n1(load(f'{A}/sfx/{k}.wav')) for k in ('tick_glass', 'tick_metal', 'kick_deep', 'gong_hit', 'slice', 'coins', 'tap', 'whoosh_airy', 'timpani_hit')}
 sfx = np.zeros(N, 'float32')
 put(sfx, fx['gong_hit'], .05, .25)                                                  # opening sun
@@ -71,9 +71,9 @@ put(sfx, fx['tick_glass'], wt('g6', 0), .5); put(sfx, fx['tick_glass'], wt('g6',
 put(sfx, fx['slice'], wt('g7', 3), .4); put(sfx, fx['slice'], wt('g7', 5), .4); put(sfx, fx['tick_metal'], wt('g7', 17), .6)
 put(sfx, fx['whoosh_airy'], wt('g8', 3) - .2, .3); put(sfx, fx['timpani_hit'], wt('g8', 7), .4)
 put(sfx, fx['kick_deep'], wt('g9', 10), .4)
-put(sfx, fx['tap'], G['g10']['start'] + .25, .3); put(sfx, fx['gong_hit'], G[ORDER[-1]]['end'] + .3, .5)
+put(sfx, fx['tap'], G['g10']['start'] + .25, .3); put(sfx, fx['gong_hit'], G[ORDER[-1]]['end'] + .3, 1.0); put(sfx, fx['kick_deep'], G[ORDER[-1]]['end'] + .3, 1.0)   # end sting: the close lands, not fades
 VS_ = wt('g9', 12) - .15
-CUTS = [gs_ - .1 for gs_ in (G['g2']['start'], G['g3']['start'], G['g5']['start'], G['g7']['start'], G['g8']['start'])] + [VS_, VS_ + 5.0]   # picture cuts: clip changes (+ the wide-to-close cut inside the village clip)
+CUTS = [gs_ - .1 for gs_ in (2.0, G['g3']['start'], G['g5']['start'], G['g7']['start'], G['g8']['start'])] + [VS_, VS_ + 5.0]   # picture cuts: clip changes (+ the wide-to-close cut inside the village clip)
 for c in CUTS:
     put(sfx, fx['tap'], c, .45)                     # a click exactly on the cut, a short swish finishing into it
 pass                              # overlay-only scene changes (g4, g6)
