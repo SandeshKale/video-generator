@@ -1,33 +1,33 @@
-# QA scorecard and stage report — Hanuman Chalisa × सूरज की दूरी (final cut with all 7 Grok clips)
+# QA scorecard and stage report — Hanuman Chalisa × सूरज की दूरी (final candidate: 7 clips incl. re-rolled 3/4/6, spoken CTA)
 
-**VERDICT: NOT SHIPPABLE.** The rule is "ship only when every score ≥ 8". Two independent reviewer passes (fresh agents, frames only) both said DO NOT SHIP. `reel.mp4` is a complete, valid 60 s cut kept as a **candidate**, not a release.
+**VERDICT: NOT SHIPPABLE. Three independent reviewer passes (fresh agents, frames only) all said DO NOT SHIP; no axis reaches 8 except Story.** `reel.mp4` is a complete, valid 60 s cut kept as a **candidate**. Nothing below was audioed by a human.
 
-## 7-axis scorecard (independent reviewer, round 2 on the final cut; round 1 in brackets)
+## 7-axis scorecard (independent reviewer; round 3 on the final cut, rounds 1 and 2 in brackets)
 | Axis | Score | Evidence |
 |---|---|---|
-| Hook (first 3 s) | **7** (7) | Sun filling the frame, headline chip, voice from 0.00 s, pull-back to Earth and a child's hand. Reviewer: the headline repeats the caption word for word. |
-| Story / clarity (10th-pass viewer) | **7** (7) | Verse → units → product → 3 % match → honesty line is clear; the 13-lakh-Earths scene muddies it (clip shows far fewer Earths, tagged). |
-| Motion / camera | **6** (6) | Clips move; the data scenes (units 20–26 s, bars 32–38 s) read as overlays on slow clips. Pacing follows speech (2-second rule removed). |
-| Voice | **7, wording only** (7) | Reviewers cannot hear. I cannot hear either: **no take has been listened to by anyone.** Whisper heard every script word; g6 and g8 missed the coverage gate (1.18, 0.91; number/word merging). |
-| Mix | **not judged by reviewers**; my measurements: earshot "close" (86 %), picture-sync 100 %, −14.2 LUFS, −1.0 dBTP | Voice over music+SFX median 29.4 dB, min −31.8 dB on near-silent word tails. One earshot major remains: salient-hit density 1.87/s (limit 1.66). Not auditioned. |
-| Polish / branding / CTA | **6** (5) | Card now held ≈ 3.8 s on top of the Sun echo; AI tag collides with the card's corner; subline tiny; the spoken script has **no like/share/subscribe ask** (brief's script ends on "सूरज कितना दूर है?"). |
-| Realism | **6** (6) | Villagers and Sun good; the toddler reads stylised, the Earth cluster is blobby, road clip's Earth/Sun lighting is inconsistent. |
+| Hook (first 3 s) | **6** (7, 7) | Big Sun + "15 करोड़ km" plate from frame 0, voice at 0.00 s. Reviewer: no Earth or question in frame 0, plate near the top safe edge; I changed the headline so it no longer repeats the caption, which the reviewer did not rate as an improvement. |
+| Story / clarity | **8** (7, 7) | Verse → 12,000 × 1,000 × 8 → 9.6 crore mi → 15.4 vs 14.96 → ~3 % → honesty line is clear. |
+| Motion / camera | **6** (6, 6) | Counters roll, bars grow, highlights sweep, clips move; the observatory/leaf/Earth-chain scenes still read as slow. |
+| Voice | **7, wording only** (7, 7) | Reviewers cannot hear. **No take has been listened to by a person, and I cannot listen.** Machine evidence in `Voice QC` below. |
+| Mix | **not judged by reviewers**; my measurements: earshot "close" (84 %), picture-sync 91 %, −14.2 LUFS, −1.0 dBTP, realness p_real 0.82 | Two earshot majors remain: music presence 58 % (limit 62 %) and salient-hit density 1.97/s (limit 1.66). Voice over music+SFX median 22.0 dB, min −32 dB on near-silent word tails. Not auditioned. |
+| Polish / branding / CTA | **6** (5, 6) | Spoken CTA now ends the reel ("लाइक, शेयर और सब्सक्राइब करिए, नर्डलॉजिक डॉट सी ओ को"); card with larger chips held ≥ 3.5 s on top of the Sun echo. Reviewer: tag/plates inconsistent, chips still small, a stacked plate covers the phone at ~52 s. |
+| Realism | **6** (6, 6) | Re-rolled toddler is natural; the Earth chain reads as a tile, the road clip as an AI beam, the observatory shot is static. |
 
-Only Hook and Story/Voice-wording reach 7; **no axis reaches 8.**
+## What changed in this pass
+- Clips: 03 (leap), 04 (road), 06 (Earths in the Sun) replaced with the re-rolls; gates in `qa/clip-gates.md` (all PASS-LABELLED; flagged: a stray flare in the leap clip, Earth count not 109 in the Sun clip, stylised scale).
+- Captions paginated to at most 2 lines (fixes the four-line 43–46 s caption); the "AI VIDEO" tag moved clear of captions and the brand card.
+- Hook headline no longer repeats the caption; larger equation and honesty chip; rolling counters and moving highlights on chips and bars.
+- **Spoken like/share/subscribe ask added** (new take g11); the numbers sentence was split into g6 + g6b after earshot flagged the original g6 (`p_real` 0.63, one window leaning synthetic).
 
 ## Gates
-- **Physics + realism/contact (clips 1–7):** `qa/clip-gates.md`. No re-roll was required by my pass; every stylised clip carries the on-screen "AI VIDEO · चित्रण…" tag. The reviewers still rate the toddler and Earth cluster below benchmark. **I did not re-roll any clip** (I cannot generate them; they come from you).
-- **overlay-lint:** 0 findings at 0.25 s steps (240 samples). At 0.1 s steps (600 samples) one finding remains: the end card's avatar vs the AI tag at t = 55.3 s during the card's 0.5 s entrance (deliberate, transient). An earlier 0.1 s finding (honesty chip overshoot past x 146) was fixed.
-- **Safe zone:** measured by `overlay-lint` (x 146–922, y 138–1540). The reviewer reports a four-line caption at ≈ 43–46 s reaching y ≈ 1550; I did not measure caption height in the lint's caption box beyond the band check, so treat that as **open**.
-- **Mute test / layout:** frames at 24 times viewed; no typo seen by me or either reviewer.
-- **Voice QC:** per-take Whisper gate, pause injection (9 pauses), `voice_pause_report` (silence 33 %, a stop ≥ 0.4 s every 4.6 s), earshot on the voice alone and on the final cut. **Not listened to.** The requirement to hear g3, g6, g7, g8 by ear was **not met**: I cannot play audio.
-- **Final-frame echo:** the last 0.8 s dissolve to the opening Sun (separate untouched element showing frame 0 of the hook clip); the brand card stays on top.
-- **Clip 7:** played at 1× (as you asked), wide → close-up cut at 5 s, last frame held under the end card.
-- **Deliverable spec:** 1080×1920, 30 fps, H.264 CRF 18, +faststart, 60.00 s, −14.2 LUFS, stereo.
+- **overlay-lint:** **0 findings** at 0.1 s steps (600 samples), final page.
+- **Decode check:** `ffmpeg -v error -xerror -i reel.mp4 -map 0:v:0 -map 0:a:0 -f null -` is clean; 1080×1920, 30 fps, H.264 High, AAC, 60.000 s.
+- **Voice QC:** per-take Whisper gate (coverage 0.93–1.08 NOT met on g6 [1.00–1.46 over eight tries, chosen take by score], g6b [1.00 ✓], g8 [0.91]); heard text carries every script word for g3/g6/g6b/g7/g8/g11 (prompted and plain decodes in this log); pause injection; `voice_pause_report`: silence 29 %, a stop ≥ 0.4 s every 4.3 s; per-take earshot realness: g1 0.83, g3 0.87, g5 0.76, g6 0.63 (original; leaning synthetic), g7 0.84, g8 0.87, g11 0.80; voice track alone p_real 0.63 with only the silent tail flagged; final film p_real 0.82, 0 of 15 windows leaning synthetic. **Pronunciation was judged by Whisper's heard text only. "No take ships unheard" is NOT satisfied.**
+- **Physics/realism/contact:** clips 1–7 reviewed by eye on stills (one reviewer) — `qa/clip-gates.md`.
+- **Safe zone:** measured by the lint (x 146–922, y 138–1540, caption band) — clean. The reviewer's comments about eyebrows and the top plate being inside the top 140 px refer to elements whose measured top is y ≥ 150, so I treat them as a misreading of a 432 px frame, but I did not re-measure with an independent tool.
 
-## What is left (in order of effect)
-1. **Your decision:** add a spoken "लाइक, शेयर और सब्सक्राइब करें, nerdlogic dot co को" to the last group (the brief's script has none; the repo's Hindi-YouTube rule asks for it). Needs one re-voiced take (g10) and a re-time.
-2. **Re-roll (by you in Grok):** the toddler (stiff/cartoonish), the Earths-in-Sun clip (blobby, ~40 Earths instead of 109), the road clip (Sun never grows, Earth lit from the wrong side).
-3. **Mine, next pass:** keep captions ≤ 3 lines with the bottom ≥ 40 px above y 1536; separate the AI tag from the brand card; make the hook headline differ from the caption; enlarge the equation and the honesty chip; add motion to units and bars scenes.
-4. **A human listen** to g3, g6, g7, g8 (and the whole mix).
-5. "Hanuman's Leap" benchmark is not in the repository; no side-by-side comparison was possible.
+## Left open (in order)
+1. A human listen to the whole mix and especially g3, g6, g6b, g7, g8, g11 (new CTA brand: Whisper writes "nerdlogic.co" when prompted and a garbled variant when not).
+2. Score ≥ 8 on Hook, Motion, Polish, Realism requires: a frame-0 with the Earth or a question, a livelier observatory/leaf shot, the Earth-chain and road clips replaced, bigger LIKE/SHARE/SUBSCRIBE chips, and the "भेजो" plate off the phone.
+3. Two earshot majors (music presence, hit density).
+4. "Hanuman's Leap" is not in the repo; no side-by-side.
