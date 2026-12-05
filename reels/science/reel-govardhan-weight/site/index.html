@@ -1,0 +1,287 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<style>
+@font-face{font-family:'Baloo';font-weight:800;src:url(fonts/baloo-2-devanagari-800-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;font-display:block}
+@font-face{font-family:'Baloo';font-weight:800;src:url(fonts/baloo-2-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+00D7,U+00BD,U+00B3;font-display:block}
+@font-face{font-family:'Baloo';font-weight:700;src:url(fonts/baloo-2-devanagari-700-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;font-display:block}
+@font-face{font-family:'Baloo';font-weight:700;src:url(fonts/baloo-2-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+00D7,U+00BD,U+00B3;font-display:block}
+:root{--slate:#0E171B;--slate2:#16242A;--slate3:#20343B;--ochre:#E4A44E;--ochre2:#B97A2C;--teal:#22B8A7;--teal2:#138A7E;--coral:#FF7A5C;--cream:#F6EEDD;--mist:#8FA6A8}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--slate);font-family:'Baloo',sans-serif;color:var(--cream)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--slate)}
+canvas,svg{position:absolute;left:0;top:0}
+.clip{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;opacity:0}
+.o{text-shadow:-2px -2px 0 rgba(6,12,14,.92),2px -2px 0 rgba(6,12,14,.92),-2px 2px 0 rgba(6,12,14,.92),2px 2px 0 rgba(6,12,14,.92),0 4px 12px rgba(0,0,0,.5)}
+.t{position:absolute;white-space:nowrap;font-weight:800;line-height:1.15}
+.eb{position:absolute;left:150px;top:156px;font:700 32px/1 'Baloo';letter-spacing:.04em;display:flex;align-items:center;gap:12px}
+.eb i{display:block;width:16px;height:16px;border-radius:50%}
+.card{position:absolute;border-radius:10px 34px 10px 34px;border:4px solid;display:flex;align-items:center;justify-content:center;font-weight:800;text-align:center;line-height:1.15}
+#cap{position:absolute;left:150px;width:768px;top:1344px;height:128px;text-align:center;font:800 44px/1.38 'Baloo';color:var(--cream);z-index:5}
+#cap span{display:inline-block;margin:0 .13em}
+#cap .on{color:var(--ochre)}
+#ov{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:3}
+.trk{position:absolute;top:150px;right:162px;display:flex;gap:10px}
+.trk div{width:56px;height:44px;border-radius:8px 18px 8px 18px;border:3px solid var(--slate3);font:800 28px/38px 'Baloo';text-align:center;color:var(--mist);background:rgba(14,23,27,.75)}
+.grad{background:linear-gradient(180deg,#FFE0A3 0%,#E4A44E 55%,#B97A2C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+</style></head><body><div id="stage">
+<canvas id="bgc" width="1080" height="1920"></canvas>
+<div id="clips"></div>
+<canvas id="rain" width="1080" height="1920"></canvas>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<canvas id="dots" width="1080" height="1920"></canvas>
+<div id="ov"></div><div id="cap" class="o"></div>
+</div>
+<script src="timing.js"></script><script src="clips.js"></script>
+<script>
+(function () {
+var T = window.TIMING, G = T.groups, DUR = T.dur, NS = 'http://www.w3.org/2000/svg';
+window.__reelDurationSec = DUR; window.__ready = false;
+var C = { slate: '#0E171B', slate2: '#16242A', slate3: '#20343B', ochre: '#E4A44E', ochre2: '#B97A2C', teal: '#22B8A7', teal2: '#138A7E', coral: '#FF7A5C', cream: '#F6EEDD', mist: '#8FA6A8', lamp: '#FFC66B' };
+// ---------- the numbers (one source of truth: every label below is computed from these) ----------
+var L = 8000, W = 500, H = 25, RHO = 2.65, EIFFEL = 10100;
+var VOL = 0.5 * W * H * L, MASS = VOL * RHO, NEIF = Math.round(MASS / EIFFEL);   // 5e7 m3, 1.325e8 t, 13119
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function u(t, t0, d) { return clamp((t - t0) / d, 0, 1); }
+function eo(x) { return 1 - Math.pow(1 - x, 3); }
+function eio(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function back(x) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+function hash(n) { var h = (n * 2654435761) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; h ^= h >>> 13; return (h & 0xffff) / 65535; }
+function inr(n) { n = Math.round(n); var s = String(n), last = s.slice(-3), rest = s.slice(0, -3); if (rest) last = ',' + last; return rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + last; }   // Indian grouping 13,25,00,000
+var Gm = {}; G.forEach(function (g) { Gm[g.id] = g; });
+function gs(id) { return Gm[id].start; } function ge(id) { return Gm[id].end; }
+function wt(id, i) { var w = Gm[id].words; return w[Math.max(0, Math.min(w.length - 1, i))][1]; }
+var sv = document.getElementById('sv'), ov = document.getElementById('ov'), cap = document.getElementById('cap');
+function S(tag, at, par) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); (par || sv).appendChild(e); return e; }
+function D(cls, css, html, par) { var e = document.createElement('div'); e.className = cls; e.style.cssText = css || ''; e.innerHTML = html || ''; (par || ov).appendChild(e); return e; }
+function set(e, at) { for (var k in at) e.setAttribute(k, at[k]); }
+function show(e, a, dy, sc) { e.style.opacity = a; e.style.transform = 'translateY(' + (dy || 0) + 'px)' + (sc != null ? ' scale(' + sc + ')' : ''); e.style.display = a > 0.002 ? '' : 'none'; }
+function pop(e, t, t0, dy) { var k = u(t, t0, .38); show(e, eo(k), (1 - eo(k)) * (dy == null ? 26 : dy)); return k; }
+
+// ---------- scenes (start = first group's start - half crossfade) ----------
+var SC = [['A', 'g1'], ['B', 'g3'], ['C', 'g5'], ['D', 'g6'], ['E', 'g7'], ['F', 'g8'], ['G', 'g9'], ['H', 'g10'], ['I', 'g11'], ['J', 'g12']];
+var XF = .32; SC.forEach(function (s, i) { s.push(i ? gs(s[1]) - .18 : 0); }); SC.forEach(function (s, i) { s.push(i < SC.length - 1 ? SC[i + 1][2] : DUR + 1); });
+function vis(id, t) {   // [opacity, drift] of scene id: sequential crossfade (out in first half, in in second half)
+  var s = SC.filter(function (x) { return x[0] === id; })[0], a = s[2], b = s[3];
+  if (t < a - XF / 2 || t > b + XF / 2) return [0, 0];
+  if (a > 0 && t < a + XF / 2) { var k = u(t, a, XF / 2); return t < a ? [0, 0] : [eo(k), (1 - eo(k)) * 18]; }
+  if (t > b - XF / 2 && b < DUR) { var k2 = u(t, b - XF / 2, XF / 2); return [1 - k2, -k2 * 14]; }
+  return [1, 0];
+}
+function cur(t) { for (var i = SC.length - 1; i >= 0; i--) if (t >= SC[i][2]) return SC[i][0]; return 'A'; }
+
+// ---------- background: monsoon sky gradient + Braj plain horizon (static canvas) + slow light sweep ----------
+var bgc = document.getElementById('bgc').getContext('2d');
+(function () { var g = bgc.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, '#0B1316'); g.addColorStop(.55, '#16242A'); g.addColorStop(1, '#0A1012'); bgc.fillStyle = g; bgc.fillRect(0, 0, 1080, 1920);
+  bgc.fillStyle = 'rgba(32,52,59,.55)'; bgc.beginPath(); bgc.moveTo(0, 1300); for (var x = 0; x <= 1080; x += 40) bgc.lineTo(x, 1290 - 18 * Math.sin(x / 140) - 10 * Math.sin(x / 47)); bgc.lineTo(1080, 1920); bgc.lineTo(0, 1920); bgc.fill(); })();
+var sweep = S('rect', { x: -400, y: 0, width: 260, height: 1920, fill: 'url(#swg)', opacity: .0 });
+var defs = S('defs', {}); defs.innerHTML = '<linearGradient id="swg" x1="0" x2="1"><stop offset="0" stop-color="#F6EEDD" stop-opacity="0"/><stop offset=".5" stop-color="#F6EEDD" stop-opacity=".07"/><stop offset="1" stop-color="#F6EEDD" stop-opacity="0"/></linearGradient>'
+ + '<radialGradient id="glow"><stop offset="0" stop-color="#22B8A7" stop-opacity=".85"/><stop offset=".45" stop-color="#22B8A7" stop-opacity=".25"/><stop offset="1" stop-color="#22B8A7" stop-opacity="0"/></radialGradient>'
+ + '<linearGradient id="beam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9FF3E8" stop-opacity=".95"/><stop offset="1" stop-color="#22B8A7" stop-opacity=".35"/></linearGradient>'
+ + '<linearGradient id="rock" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#C98E45"/><stop offset="1" stop-color="#7A5226"/></linearGradient>';
+
+// ---------- rain (canvas, pure function of t) ----------
+var rc = document.getElementById('rain').getContext('2d');
+var RAIN = { A: .55, B: 1, C: .25, D: .2, E: .15, F: .15, G: .15, H: .55, I: .3, J: .2 };
+var dry = null;   // {x0,x1,y} : no rain below the raised hill
+function drawRain(t, amt) {
+  rc.clearRect(0, 0, 1080, 1920); if (amt <= 0) return; var N = Math.round(420 * amt); rc.lineWidth = 2; rc.lineCap = 'round';
+  for (var k = 0; k < N; k++) {
+    var x0 = hash(k * 7 + 1) * 1240 - 80, v = 1500 + hash(k * 7 + 2) * 700, len = 34 + hash(k * 7 + 3) * 40, y = ((hash(k * 7 + 4) * 2300 + t * v) % 2300) - 200, x = x0 - (y + 200) * .18;
+    if (dry && x > dry.x0 && x < dry.x1 && y + len > dry.y) continue;
+    rc.strokeStyle = 'rgba(190,215,220,' + (.18 + .22 * hash(k * 7 + 5)) + ')'; rc.beginPath(); rc.moveTo(x, y); rc.lineTo(x - len * .18, y + len); rc.stroke();
+  }
+}
+
+// ---------- persistent DOM ----------
+var eb = D('eb o', '', '<i></i><span></span>'), ebDot = eb.querySelector('i'), ebTxt = eb.querySelector('span');
+var trk = D('trk', '', '<div>1</div><div>2</div><div>3</div>'), trkD = trk.querySelectorAll('div');
+
+// ================= scene A/B/H: the raised hill (abstract: one pillar of light holds the ridge; no figure drawn) =================
+var hillG = S('g', {});
+var glow = S('ellipse', { cx: 540, cy: 1040, rx: 260, ry: 120, fill: 'url(#glow)' }, hillG);
+var beam = S('rect', { x: 528, y: 640, width: 24, height: 400, rx: 12, fill: 'url(#beam)' }, hillG);
+function ridgePath(cx, cy, w, h, seed) {   // rocky forested ridge, flat-ish underside with a soil/root fringe
+  var p = 'M' + (cx - w / 2) + ',' + cy, n = 26;
+  for (var i = 0; i <= n; i++) { var f = i / n, x = cx - w / 2 + f * w, env = Math.pow(Math.sin(Math.PI * f), .7), y = cy - h * env * (.78 + .22 * hash(seed + i)) - (i % 3 === 1 ? 10 * env : 0); p += ' L' + x.toFixed(1) + ',' + y.toFixed(1); }
+  for (i = n; i >= 0; i--) { var f2 = i / n, x2 = cx - w / 2 + f2 * w, yb = cy + 46 * Math.pow(Math.sin(Math.PI * f2), 1.6) * (.7 + .3 * hash(seed + 90 + i)); p += ' L' + x2.toFixed(1) + ',' + yb.toFixed(1); }
+  return p + 'Z';
+}
+var hillBody = S('g', {}, hillG);
+S('path', { d: ridgePath(540, 600, 700, 190, 11), fill: 'url(#rock)' }, hillBody);
+S('path', { d: ridgePath(540, 600, 700, 190, 11), fill: 'none', stroke: '#F6EEDD', 'stroke-opacity': .18, 'stroke-width': 3 }, hillBody);
+for (var i = 0; i < 34; i++) { var tf = .06 + .88 * hash(200 + i), tx = 190 + tf * 700, ty = 600 - 190 * Math.pow(Math.sin(Math.PI * tf), .7) * (.75 + .1 * hash(300 + i)) + 22 * hash(400 + i); S('circle', { cx: tx, cy: ty, r: 9 + 9 * hash(500 + i), fill: i % 2 ? '#2F5E3A' : '#3E7445' }, hillBody); }
+for (i = 0; i < 18; i++) { var rx = 230 + i * 36 + 10 * hash(600 + i); S('path', { d: 'M' + rx + ',612 q' + (6 - 12 * hash(700 + i)) + ',' + (16 + 14 * hash(800 + i)) + ' ' + (2 - 4 * hash(900 + i)) + ',' + (30 + 16 * hash(1000 + i)), stroke: '#5A3B1A', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }, hillBody); }
+var lamps = S('g', {}, hillG); for (i = 0; i < 16; i++) S('circle', { cx: 270 + i * 36 + 14 * hash(1100 + i), cy: 1110 + 26 * hash(1200 + i), r: 5 + 3 * hash(1300 + i), fill: C.lamp }, lamps);
+var mush = S('g', {}); S('path', { d: 'M470,880 q70,-90 140,0 z', fill: '#E9D9BE' }, mush); S('rect', { x: 524, y: 876, width: 32, height: 70, rx: 12, fill: '#D8C3A0' }, mush);
+for (i = 0; i < 4; i++) S('circle', { cx: 500 + i * 26, cy: 858 - (i % 2) * 14, r: 6, fill: '#B98C66' }, mush);
+var aHead = D('t o', 'left:150px;width:768px;top:226px;font-size:76px;white-space:normal;text-align:left;line-height:1.08', 'एक हाथ पर<br><span style="color:#E4A44E">पूरा पहाड़!</span>');
+var aTag = D('card', 'left:150px;top:1180px;width:520px;height:74px;font-size:32px;border-color:#22B8A7;background:rgba(14,23,27,.82);color:#F6EEDD', 'भागवत पुराण 10.25 · कथा');
+var aMush = D('t o', 'left:600px;top:920px;font-size:34px;color:#F6EEDD;width:318px;white-space:normal;line-height:1.15', 'जैसे बच्चा<br><span style="color:#22B8A7">कुकुरमुत्ता</span> उठाए');
+var bDay = D('card', 'left:150px;top:226px;width:330px;height:150px;font-size:40px;flex-direction:column;border-color:#22B8A7;background:rgba(14,23,27,.82)', '<div style="font-size:30px;color:#8FA6A8">इंद्र की बारिश</div><div><span id="dayn" style="font-size:72px;color:#22B8A7">दिन 1</span><span style="font-size:36px;color:#8FA6A8"> / 7</span></div>');
+var dayn = bDay.querySelector('#dayn');
+var bDry = D('t o', 'left:520px;top:1150px;font-size:34px;color:#FFC66B;width:398px;white-space:normal;text-align:right', 'पूरा व्रज नीचे सूखा');
+var bFaith = D('card', 'left:540px;top:236px;width:378px;height:84px;font-size:36px;border-color:#22B8A7;background:#138A7E;color:#F6EEDD', 'आस्था की कथा');
+var bQ = D('t o', 'left:150px;width:768px;top:780px;font-size:96px;text-align:center', '<span class="grad">कितना भारी?</span>');
+var hChip = [D('card', 'left:250px;top:380px;width:580px;height:100px;font-size:54px;border-color:#E4A44E;background:rgba(14,23,27,.88);color:#E4A44E', '≈ ' + Math.round(MASS / 1e7) + ' करोड़ टन'),
+             D('card', 'left:150px;top:820px;width:300px;height:84px;font-size:38px;border-color:#22B8A7;background:rgba(14,23,27,.85)', '7 दिन'),
+             D('card', 'left:618px;top:820px;width:300px;height:84px;font-size:38px;border-color:#22B8A7;background:rgba(14,23,27,.85)', 'एक हाथ')];
+
+// ================= scene C: the real hill to scale =================
+var cG = S('g', {});
+var cX0 = 184, cX1 = 884, cY = 760, PXM = (cX1 - cX0) / L;   // 700 px = 8 km
+var cFarm = S('g', {}, cG); for (i = 0; i < 9; i++) S('line', { x1: 150, x2: 918, y1: cY + 18 + i * 22, y2: cY + 18 + i * 22, stroke: i % 2 ? '#3E7445' : '#2F5E3A', 'stroke-width': 8, 'stroke-opacity': .55 }, cFarm);
+var cRidge = S('path', { fill: 'url(#rock)', stroke: '#E4A44E', 'stroke-width': 2 }, cG);
+function profile(ex) { var p = 'M' + cX0 + ',' + cY, n = 60; for (var i = 0; i <= n; i++) { var f = i / n, hm = H * Math.pow(Math.sin(Math.PI * f), .6) * (.82 + .18 * Math.sin(f * 17) * Math.sin(f * 5)); p += ' L' + (cX0 + f * (cX1 - cX0)).toFixed(1) + ',' + (cY - hm * PXM * ex).toFixed(2); } return p + ' L' + cX1 + ',' + cY + 'Z'; }
+var cDim = S('g', {}, cG); S('path', { d: 'M' + cX0 + ',' + (cY + 230) + ' H' + cX1 + ' M' + cX0 + ',' + (cY + 214) + ' v32 M' + cX1 + ',' + (cY + 214) + ' v32', stroke: '#E4A44E', 'stroke-width': 4, fill: 'none' }, cDim);
+var cHdim = S('path', { stroke: '#E4A44E', 'stroke-width': 4, fill: 'none' }, cG);
+var cHead = D('t o', 'left:150px;width:768px;top:226px;font-size:64px;white-space:normal', 'गोवर्धन: <span style="color:#E4A44E">असली पहाड़ी</span>');
+var cPin = D('card', 'left:150px;top:350px;width:400px;height:76px;font-size:34px;border-color:#E4A44E;background:rgba(14,23,27,.85)', '📍 मथुरा के पास');
+var cLen = D('t o', 'left:150px;width:768px;top:' + (cY + 244) + 'px;font-size:46px;text-align:center;color:#E4A44E', 'लंबाई ≈ 8 किलोमीटर');
+var cHt = D('t o', 'left:560px;top:470px;font-size:46px;color:#E4A44E;text-align:right;width:358px', 'ऊँचाई ≈ 25 मीटर');
+var cNote = D('t o', 'left:150px;width:768px;top:' + (cY + 40) + 'px;font-size:34px;text-align:center;color:#F6EEDD;white-space:normal', '');
+var cFloor = D('card', 'left:150px;top:1140px;width:768px;height:84px;font-size:34px;border-color:#20343B;background:rgba(14,23,27,.85);color:#F6EEDD', '25 मीटर ≈ 8 मंज़िला इमारत');
+var cEx = 40;
+
+// ================= scene D: the assumed cross-section =================
+var dG = S('g', {}); var dX0 = 184, dX1 = 884, dY = 900, dPX = (dX1 - dX0) / W, dEx = 8;
+var dTri = S('path', { fill: 'url(#rock)', stroke: '#E4A44E', 'stroke-width': 3 }, dG);
+var dBase = S('path', { d: 'M' + dX0 + ',' + (dY + 40) + ' H' + dX1 + ' M' + dX0 + ',' + (dY + 24) + ' v32 M' + dX1 + ',' + (dY + 24) + ' v32', stroke: '#FF7A5C', 'stroke-width': 5, fill: 'none', 'stroke-dasharray': '16 10' }, dG);
+var dHl = S('path', { stroke: '#E4A44E', 'stroke-width': 4, fill: 'none' }, dG);
+var dHead = D('t o', 'left:150px;width:768px;top:226px;font-size:58px;white-space:normal;line-height:1.12', 'चौड़ाई का नाप <span style="color:#FF7A5C">नहीं मिलता</span>');
+var dW = D('t o', 'left:150px;width:768px;top:' + (dY + 60) + 'px;font-size:46px;text-align:center;color:#FF7A5C', 'चौड़ाई 500 मीटर <span style="font-size:34px;border:3px solid #FF7A5C;border-radius:8px;padding:0 10px">माना</span>');
+var dH = D('t o', 'left:560px;top:' + (dY - 290) + 'px;font-size:42px;color:#E4A44E;width:358px;text-align:right', 'ऊँचाई 25 मीटर');
+var dMed = D('card', 'left:150px;top:380px;width:520px;height:84px;font-size:36px;border-color:#20343B;background:rgba(14,23,27,.85)', 'आकार: खेत की मेड़ जैसा ▲');
+var dNote = D('t o', 'left:150px;width:768px;top:1150px;font-size:32px;text-align:center;color:#8FA6A8', 'ऊँचाई ' + dEx + ' गुना बढ़ाकर दिखाई');
+
+// ================= scene E: volume formula + extruding prism =================
+var eG = S('g', {}); var ePrism = [S('path', { fill: '#7A5226' }, eG), S('path', { fill: '#B97A2C' }, eG), S('path', { fill: '#E4A44E', stroke: '#F6EEDD', 'stroke-opacity': .25, 'stroke-width': 2 }, eG)];
+var eHead = D('t o', 'left:150px;width:768px;top:226px;font-size:58px', 'पत्थर कितना? <span style="color:#E4A44E">आयतन</span>');
+var eF = D('t o', 'left:150px;width:768px;top:360px;font-size:62px;text-align:center', '');
+var eFs = []; ['½', '× 500', '× 25', '× 8,000'].forEach(function (s, k) { eFs.push(D('', 'display:inline-block;margin:0 10px;color:' + (k === 1 ? '#FF7A5C' : '#F6EEDD'), s, eF)); });
+var eLab = D('t o', 'left:150px;width:768px;top:446px;font-size:30px;text-align:center;color:#8FA6A8', 'आधा × चौड़ाई × ऊँचाई × लंबाई (मीटर)');
+var eRes = D('card', 'left:150px;top:1110px;width:768px;height:130px;font-size:64px;border-color:#E4A44E;background:rgba(14,23,27,.9)', '<span class="grad">= ' + Math.round(VOL / 1e7) + ' करोड़ घन मीटर</span>');
+
+// ================= scene F: weight =================
+var fG = S('g', {}); var fCube = [S('path', { fill: '#B97A2C' }, fG), S('path', { fill: '#7A5226' }, fG), S('path', { fill: '#E4A44E' }, fG)];
+var fHead = D('t o', 'left:150px;width:768px;top:226px;font-size:58px', 'वज़न का <span style="color:#E4A44E">हिसाब</span>');
+var fCubeL = D('t o', 'left:150px;width:330px;top:700px;font-size:36px;text-align:center', '1 घन मीटर पत्थर');
+var fW = D('card', 'left:540px;top:500px;width:378px;height:130px;font-size:58px;border-color:#E4A44E;background:rgba(14,23,27,.9);color:#E4A44E', '2.65 टन');
+var fMul = D('t o', 'left:150px;width:768px;top:800px;font-size:40px;text-align:center;color:#8FA6A8', Math.round(VOL / 1e7) + ' करोड़ घन मीटर × 2.65 टन');
+var fOdo = D('t o', 'left:150px;width:768px;top:870px;font-size:84px;text-align:center;font-variant-numeric:tabular-nums', '');
+var fBig = D('t o', 'left:150px;width:768px;top:1020px;font-size:104px;text-align:center', '<span class="grad">≈ ' + Math.round(MASS / 1e7) + ' करोड़ टन</span>');
+
+// ================= scene G: Eiffel towers =================
+var gG = S('g', {});
+function eiffel(x, y, h, par, fill) { var w = h * .42, p = 'M' + x + ',' + (y - h) + ' L' + (x + w * .06) + ',' + (y - h * .62) + ' L' + (x + w * .2) + ',' + (y - h * .32) + ' L' + (x + w * .5) + ',' + y + ' L' + (x + w * .26) + ',' + y + ' Q' + x + ',' + (y - h * .2) + ' ' + (x - w * .26) + ',' + y + ' L' + (x - w * .5) + ',' + y + ' L' + (x - w * .2) + ',' + (y - h * .32) + ' L' + (x - w * .06) + ',' + (y - h * .62) + 'Z';
+  var g = S('g', {}, par); S('path', { d: p, fill: fill }, g); S('rect', { x: x - w * .27, y: y - h * .34, width: w * .54, height: h * .035, fill: fill }, g); S('rect', { x: x - w * .14, y: y - h * .63, width: w * .28, height: h * .03, fill: fill }, g); return g; }
+var gTower = eiffel(270, 700, 420, gG, '#8FA6A8');
+var gHead = D('t o', 'left:150px;width:768px;top:226px;font-size:58px', 'तुलना: <span style="color:#E4A44E">एफ़िल टावर</span>');
+var gT1 = D('card', 'left:440px;top:440px;width:478px;height:130px;font-size:52px;flex-direction:column;border-color:#8FA6A8;background:rgba(14,23,27,.9)', '<div style="font-size:30px;color:#8FA6A8">1 एफ़िल टावर</div><div>' + inr(EIFFEL) + ' टन</div>');
+var gCnt = D('t o', 'left:150px;width:768px;top:1150px;font-size:56px;text-align:center', '');
+var gKey = D('t o', 'left:150px;width:768px;top:722px;font-size:32px;text-align:center;color:#8FA6A8', 'हर बिंदु = 1 एफ़िल टावर');
+var dc = document.getElementById('dots').getContext('2d'); var GX0 = 154, GY0 = 776, GC = 140, GR = Math.ceil(NEIF / 140), GDX = 760 / GC, GDY = 360 / GR;
+
+// ================= scene I: faith vs calculation =================
+var iHead = D('t o', 'left:150px;width:768px;top:226px;font-size:58px', 'दो अलग बातें');
+var iA = D('card', 'left:150px;top:420px;width:768px;height:270px;flex-direction:column;border-color:#22B8A7;background:rgba(19,138,126,.28);font-size:66px', '<div style="font-size:34px;color:#22B8A7">उठाना</div><div>आस्था · कथा</div><div style="font-size:30px;color:#8FA6A8">भागवत पुराण, अध्याय 10.25</div>');
+var iB = D('card', 'left:150px;top:740px;width:768px;height:300px;flex-direction:column;border-color:#E4A44E;background:rgba(185,122,44,.22);font-size:66px', '<div style="font-size:34px;color:#E4A44E">वज़न</div><div>हिसाब</div><div style="font-size:30px;color:#8FA6A8;line-height:1.3">असली लंबाई-ऊँचाई + <span style="color:#FF7A5C">मानी हुई चौड़ाई</span></div>');
+
+// ================= scene J: send + end card (loop echo: the hill returns) =================
+var jSend = D('card', 'left:150px;top:300px;width:768px;height:230px;flex-direction:column;border-color:#22B8A7;background:rgba(14,23,27,.9);font-size:52px;gap:6px', '<div>उस दोस्त को <span style="color:#22B8A7">भेजो ➤</span></div><div style="font-size:36px;color:#8FA6A8">जो पूछता है: पहाड़ कितना भारी था?</div>');
+var jEnd = D('card', 'left:150px;top:820px;width:768px;height:420px;flex-direction:column;border-color:#E4A44E;background:rgba(14,23,27,.94);gap:14px', '<img src="profile.jpg" style="width:150px;height:150px;border-radius:50%;border:6px solid #E4A44E;object-fit:cover"><div style="font-size:64px;line-height:1">nerdlogic.co</div>'
+  + '<div style="display:flex;gap:14px">' + ['लाइक', 'शेयर', 'सब्सक्राइब'].map(function (x, k) { return '<span class="pl" style="font-size:38px;padding:4px 24px;border-radius:30px;background:' + ['#22B8A7', '#E4A44E', '#FF7A5C'][k] + ';color:#0E171B">' + x + '</span>'; }).join('') + '</div>');
+var jPills = jEnd.querySelectorAll('.pl');
+var jEcho = D('t o', 'left:150px;width:768px;top:590px;font-size:56px;text-align:center', '<span class="grad">≈ ' + Math.round(MASS / 1e7) + ' करोड़ टन</span>');
+
+// ---------- captions: chunks of the current group (split at punctuation or 6 words) ----------
+var CH = []; G.forEach(function (g) { var cur = []; g.words.forEach(function (w, i) { cur.push(i); if (/[,।?!]$/.test(w[0]) && cur.length >= 3 || cur.length >= 6) { CH.push([g.id, cur]); cur = []; } }); if (cur.length) CH.push([g.id, cur]); });
+function caption(t) {
+  var best = null; CH.forEach(function (c) { var w = Gm[c[0]].words, a = w[c[1][0]][1] - .12, b = w[c[1][c[1].length - 1]][2] + .35; if (t >= a && t <= b) best = c; });
+  if (!best) { cap.innerHTML = ''; return; } var w = Gm[best[0]].words;
+  cap.innerHTML = best[1].map(function (i) { return '<span class="' + (t >= w[i][1] && t < w[i][2] + .05 ? 'on' : '') + '">' + w[i][0] + '</span>'; }).join(' ');
+}
+
+// ---------- clips (Grok hero video, optional; see clips.js). Each slot = [scene, file, srcStart] ----------
+var CL = (window.CLIPS || []).map(function (c) { var v = document.createElement('video'); v.className = 'clip'; v.muted = true; v.preload = 'auto'; v.src = 'clips/' + c[1]; document.getElementById('clips').appendChild(v); return { sc: c[0], v: v, off: c[2] || 0, dim: c[3] == null ? .45 : c[3] }; });
+function seekVid(v, tt) { return new Promise(function (res) { if (!v.duration) { res(); return; } tt = Math.min(tt, v.duration - .05); if (Math.abs(v.currentTime - tt) < 1e-3) { res(); return; } var f = function () { v.removeEventListener('seeked', f); res(); }; v.addEventListener('seeked', f); v.currentTime = tt; }); }
+
+var EB = { A: ['भागवत पुराण · कथा', C.teal], B: ['इंद्र की बारिश · सात दिन', C.teal], C: ['असली पहाड़ी · मथुरा के पास', C.ochre], D: ['चौड़ाई · हमारी मान्यता', C.coral], E: ['हिसाब 1 · आयतन', C.ochre], F: ['हिसाब 2 · वज़न', C.ochre], G: ['हिसाब 3 · तुलना', C.ochre], H: ['कथा · सात दिन, एक हाथ', C.teal], I: ['आस्था और हिसाब', C.cream], J: ['भेजो · सब्सक्राइब करो', C.teal] };
+
+window.__seek = function (t) {
+  var sc = cur(t), A = vis('A', t), B = vis('B', t), Cc = vis('C', t), Dd = vis('D', t), E = vis('E', t), F = vis('F', t), Gg = vis('G', t), Hh = vis('H', t), I = vis('I', t), J = vis('J', t);
+  var proms = [];
+  CL.forEach(function (c) { var a = vis(c.sc, t)[0]; c.v.style.opacity = a; if (a > 0) { var s = SC.filter(function (x) { return x[0] === c.sc; })[0]; proms.push(seekVid(c.v, Math.max(0, t - s[2] + c.off))); } });
+  // eyebrow + tracker
+  var e = EB[sc]; ebTxt.textContent = e[0]; ebDot.style.background = e[1]; eb.style.color = e[1]; ebDot.style.opacity = .55 + .45 * Math.abs(Math.sin(t * 3.1));
+  var tk = { E: 0, F: 1, G: 2 }[sc]; trk.style.display = tk == null ? 'none' : ''; for (var q = 0; q < 3; q++) { var on = tk != null && q <= tk; trkD[q].style.borderColor = on ? C.ochre : C.slate3; trkD[q].style.color = on ? C.slate : C.mist; trkD[q].style.background = on ? C.ochre : 'rgba(14,23,27,.75)'; }
+  var ebA = Math.max(A[0], B[0], Cc[0], Dd[0], E[0], F[0], Gg[0], Hh[0], I[0], J[0]); eb.style.opacity = ebA; trk.style.opacity = ebA;
+  // light sweep every 1.8 s (ambient; keeps the frame alive without touching the hero)
+  var sp = (t % 1.8) / 1.8; set(sweep, { x: -300 + sp * 1700, opacity: 1 });
+  // ---- raised hill (A, B, H) ----
+  var hA = Math.max(A[0], B[0], Hh[0]), hy = A[0] > 0 ? A[1] : (B[0] > 0 ? B[1] : Hh[1]);
+  hillG.setAttribute('opacity', hA); hillG.style.display = hA > 0 ? '' : 'none';
+  var bob = Math.sin(t * 1.3) * 4, lift = A[0] > 0 ? eo(u(t, 0, 1.2)) : 1, shake = sc === 'B' && t > wt('g4', 8) ? Math.sin(t * 40) * 3 * (1 - u(t, wt('g4', 8) + .2, .6)) : 0;
+  hillBody.setAttribute('transform', 'translate(' + shake + ',' + (hy + bob + (1 - lift) * 140) + ')');
+  set(beam, { y: 640 + bob + hy + (1 - lift) * 140, height: 400 - bob - hy - (1 - lift) * 140, opacity: .75 + .25 * Math.sin(t * 5) });
+  set(glow, { rx: 260 + 20 * Math.sin(t * 2), opacity: .8 + .2 * Math.sin(t * 2.6) });
+  dry = hA > .5 ? { x0: 190, x1: 890, y: 650 + bob } : null;
+  // mushroom: grows on its word, then hands its place to the hill
+  var mT = wt('g2', 11), mk = u(t, mT - .1, .4), mOut = u(t, ge('g2') + .2, .4);
+  mush.setAttribute('opacity', A[0] * eo(mk) * (1 - mOut)); mush.setAttribute('transform', 'translate(' + (240 - 0) + ',0) translate(540,910) scale(' + (.6 + .4 * back(mk)) + ') translate(-540,-910)');
+  mush.style.display = A[0] > 0 && mk > 0 ? '' : 'none';
+  show(aHead, A[0], A[1]); show(aTag, A[0] * eo(u(t, wt('g2', 0), .4)), A[1]); show(aMush, A[0] * eo(mk) * (1 - mOut), A[1]);
+  // B: day counter across g3, faith chip + question on g4
+  show(bDay, B[0] * eo(u(t, gs('g3'), .4)), B[1]); var dn = 1 + Math.floor(6 * u(t, wt('g3', 4), Math.max(.5, ge('g3') - wt('g3', 4)))); dayn.textContent = 'दिन ' + dn;
+  show(bDry, B[0] * eo(u(t, wt('g3', 8), .4)), B[1]);
+  show(bFaith, B[0] * eo(u(t, gs('g4'), .4)), B[1]); var qk = u(t, wt('g4', 5), .45); show(bQ, B[0] * eo(qk), B[1], .7 + .3 * back(qk));
+  hChip.forEach(function (c, k) { var kk = u(t, gs('g10') + [wt('g10', 5) - gs('g10'), wt('g10', 7) - gs('g10'), wt('g10', 9) - gs('g10')][k], .4); show(c, Hh[0] * eo(kk), Hh[1] + (1 - eo(kk)) * 20); });
+  // ---- C: to-scale profile, then height exaggerated on "ऊँचाई" ----
+  cG.setAttribute('opacity', Cc[0]); cG.style.display = Cc[0] > 0 ? '' : 'none'; cG.setAttribute('transform', 'translate(0,' + Cc[1] + ')');
+  var exk = eio(u(t, wt('g5', 10), 1.0)), ex = 1 + (cEx - 1) * exk; set(cRidge, { d: profile(ex) });
+  var hpk = cY - H * PXM * ex; set(cHdim, { d: 'M904,' + cY + ' V' + hpk.toFixed(1) + ' M892,' + hpk.toFixed(1) + ' h24 M892,' + cY + ' h24', opacity: exk });
+  cNote.innerHTML = exk < .02 ? 'असली अनुपात में: बस एक पतली लकीर!' : 'ऊँचाई ' + cEx + ' गुना बढ़ाकर दिखाई'; cNote.style.top = (exk < .02 ? cY + 40 : cY + 120) + 'px'; cNote.style.color = exk < .02 ? C.cream : C.mist;
+  show(cHead, Cc[0], Cc[1]); show(cPin, Cc[0] * eo(u(t, wt('g5', 4), .4)), Cc[1]); show(cLen, Cc[0] * eo(u(t, wt('g5', 6), .4)), Cc[1]);
+  show(cNote, Cc[0] * eo(u(t, wt('g5', 6) + .5, .4)), Cc[1]); show(cHt, Cc[0] * eo(u(t, wt('g5', 10) + .3, .4)), Cc[1]); show(cFloor, Cc[0] * eo(u(t, wt('g5', 12), .4)), Cc[1]);
+  set(cHt, {}); cHt.style.top = (hpk - 70 + Cc[1]) + 'px';
+  // ---- D: cross-section (true scale -> x8) ----
+  dG.setAttribute('opacity', Dd[0]); dG.style.display = Dd[0] > 0 ? '' : 'none'; dG.setAttribute('transform', 'translate(0,' + Dd[1] + ')');
+  var dk = eo(u(t, wt('g6', 4), .7)), dexk = eio(u(t, wt('g6', 9), .9)), dh = H * dPX * (1 + (dEx - 1) * dexk), dw = (dX1 - dX0) * dk;
+  set(dTri, { d: 'M' + (540 - dw / 2) + ',' + dY + ' L540,' + (dY - dh * dk) + ' L' + (540 + dw / 2) + ',' + dY + 'Z' });
+  set(dBase, { opacity: dk, 'stroke-dashoffset': -t * 40 }); set(dHl, { d: 'M904,' + dY + ' V' + (dY - dh) + ' M892,' + (dY - dh) + ' h24 M892,' + dY + ' h24', opacity: dexk });
+  show(dHead, Dd[0], Dd[1]); show(dW, Dd[0] * dk, Dd[1]); show(dMed, Dd[0] * eo(u(t, wt('g6', 9), .4)), Dd[1]); show(dH, Dd[0] * dexk, Dd[1]); show(dNote, Dd[0] * dexk, Dd[1]);
+  // ---- E: formula builds on its words; prism extrudes with "× 8,000" ----
+  eG.setAttribute('opacity', E[0]); eG.style.display = E[0] > 0 ? '' : 'none'; eG.setAttribute('transform', 'translate(0,' + E[1] + ')');
+  [0, 2, 5, 7].forEach(function (wi, k) { var kk = u(t, wt('g7', wi) - .05, .32); eFs[k].style.opacity = eo(kk); eFs[k].style.transform = 'translateY(' + (1 - eo(kk)) * 24 + 'px)'; });
+  show(eHead, E[0], E[1]); show(eF, E[0], E[1]); show(eLab, E[0], E[1]); var rk = u(t, wt('g7', 9), .45); show(eRes, E[0] * eo(rk), E[1], .85 + .15 * back(rk));
+  var ext = eio(u(t, wt('g7', 7), 1.1)), bx = 190, by = 1060, bw = 360, bh = 150 + 80 * u(t, wt('g7', 5), .4), dx = 330 * ext, dy = -330 * ext;
+  set(ePrism[0], { d: 'M' + bx + ',' + by + ' L' + (bx + bw) + ',' + by + ' L' + (bx + bw + dx) + ',' + (by + dy) + ' L' + (bx + dx) + ',' + (by + dy) + 'Z' });
+  set(ePrism[1], { d: 'M' + (bx + bw / 2) + ',' + (by - bh) + ' L' + (bx + bw) + ',' + by + ' L' + (bx + bw + dx) + ',' + (by + dy) + ' L' + (bx + bw / 2 + dx) + ',' + (by - bh + dy) + 'Z' });
+  set(ePrism[2], { d: 'M' + bx + ',' + by + ' L' + (bx + bw / 2) + ',' + (by - bh) + ' L' + (bx + bw) + ',' + by + 'Z', opacity: eo(u(t, wt('g7', 2), .4)) });
+  // ---- F: cube -> weight -> odometer -> hero number ----
+  fG.setAttribute('opacity', F[0]); fG.style.display = F[0] > 0 ? '' : 'none'; fG.setAttribute('transform', 'translate(0,' + F[1] + ')');
+  var ck = back(u(t, gs('g8'), .5)), cs = 120 * ck, cx = 315, cy = 560;
+  set(fCube[0], { d: 'M' + cx + ',' + cy + ' l' + (-cs) + ',' + (-cs * .5) + ' v' + cs + ' l' + cs + ',' + (cs * .5) + 'Z' }); set(fCube[1], { d: 'M' + cx + ',' + cy + ' l' + cs + ',' + (-cs * .5) + ' v' + cs + ' l' + (-cs) + ',' + (cs * .5) + 'Z' }); set(fCube[2], { d: 'M' + cx + ',' + cy + ' l' + (-cs) + ',' + (-cs * .5) + ' l' + cs + ',' + (-cs * .5) + ' l' + cs + ',' + (cs * .5) + 'Z' });
+  show(fHead, F[0], F[1]); show(fCubeL, F[0] * eo(u(t, gs('g8') + .2, .4)), F[1]); var wk = u(t, wt('g8', 4), .4); show(fW, F[0] * eo(wk), F[1], .8 + .2 * back(wk));
+  show(fMul, F[0] * eo(u(t, wt('g8', 9), .4)), F[1]); var ok = eio(u(t, wt('g8', 9), Math.max(.6, wt('g8', 13) - wt('g8', 9)))); show(fOdo, F[0] * eo(u(t, wt('g8', 9), .3)), F[1]); fOdo.textContent = inr(MASS * ok) + ' टन';
+  var bk = u(t, wt('g8', 13), .4); show(fBig, F[0] * eo(bk), F[1], .7 + .3 * back(bk));
+  // ---- G: Eiffel + 13,119-dot grid ----
+  gG.setAttribute('opacity', Gg[0]); gG.style.display = Gg[0] > 0 ? '' : 'none'; gG.setAttribute('transform', 'translate(0,' + (Gg[1] + 120 * (1 - eo(u(t, wt('g9', 1) - .1, .5)))) + ')');
+  show(gHead, Gg[0], Gg[1]); show(gT1, Gg[0] * eo(u(t, wt('g9', 5), .4)), Gg[1]); show(gKey, Gg[0] * eo(u(t, wt('g9', 8), .4)), Gg[1]);
+  var gk = eio(u(t, wt('g9', 8), Math.max(.8, wt('g9', 13) - wt('g9', 8)))), nd = Math.round(NEIF * gk);
+  dc.clearRect(0, 0, 1080, 1920); if (Gg[0] > 0 && nd > 0) { dc.globalAlpha = Gg[0]; for (var k = 0; k < nd; k++) { var col = k % GC, row = Math.floor(k / GC); dc.fillStyle = k > nd - 140 ? '#FFE0A3' : '#E4A44E'; dc.fillRect(GX0 + col * GDX, GY0 + Gg[1] + row * GDY, GDX * .62, GDY * .62); } dc.globalAlpha = 1; }
+  gCnt.innerHTML = '<span style="color:#E4A44E">' + inr(nd) + '</span> एफ़िल टावर'; show(gCnt, Gg[0] * eo(u(t, wt('g9', 8), .3)), Gg[1]);
+  // ---- I ----
+  show(iHead, I[0], I[1]); var ia = u(t, gs('g11'), .4), ib = u(t, wt('g11', 6), .4); show(iA, I[0] * eo(ia), I[1] + (1 - eo(ia)) * 20); show(iB, I[0] * eo(ib), I[1] + (1 - eo(ib)) * 20);
+  // ---- J: send card, end card with pills pulsing (a change every ~1.5 s), loop echo ----
+  show(jSend, J[0] * eo(u(t, gs('g12'), .4)), J[1]); var ek = u(t, gs('g13') - .1, .45); show(jEnd, J[0] * eo(ek), J[1] + (1 - eo(ek)) * 30);
+  for (var p = 0; p < 3; p++) { var ph = ((t - gs('g13')) / 1.5 - p / 3) % 1; jPills[p].style.transform = 'scale(' + (1 + .09 * Math.max(0, Math.sin(ph * Math.PI * 2))) + ')'; }
+  show(jEcho, J[0] * eo(u(t, ge('g13') - .2, .5)), J[1]);
+  // rain + captions
+  var ra = 0; for (var s2 in RAIN) ra = Math.max(ra, vis(s2, t)[0] * RAIN[s2]); drawRain(t, ra); caption(t);
+  return Promise.all(proms);
+};
+var faces = ['800 40px Baloo', '700 40px Baloo'];
+var txt = 'एक हाथ पर पूरा पहाड़ 0123456789 ½×≈'; Promise.all(faces.map(function (f) { return document.fonts.load(f, txt); })).catch(function () { }).then(function () { return document.fonts.ready; })
+ .then(function () { return Promise.all(CL.map(function (c) { return new Promise(function (r) { if (c.v.readyState >= 1) r(); else { c.v.addEventListener('loadedmetadata', r); c.v.addEventListener('error', r); } }); })); })
+ .then(function () { window.__seek(0); window.__ready = true; });
+})();
+</script></body></html>
