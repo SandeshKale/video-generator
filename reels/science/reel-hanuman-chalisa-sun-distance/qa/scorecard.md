@@ -1,3 +1,25 @@
+# QA scorecard — polished cut (commit c3751f0e, 6 Dec 2026) — VERDICT: NOT SHIPPABLE (reviewer: DO NOT SHIP)
+
+Fresh independent reviewer, frames + script text, audio not assessable. Unlike the previous round, the prompt did NOT tell it to overlook AI-clip-only flaws.
+| Axis | Score |
+|---|---|
+| Hook | 8 |
+| Story | 8 |
+| Motion | **7** |
+| Voice | 8 |
+| Mix | not assessable by the reviewer; earshot launch-grade 92 %, 0 critical / 0 major; -14.0 LUFS, -1.2 dBTP; voice over music+SFX median 18.2 dB, min 5.0 dB |
+| Polish | **7** |
+| Realism | **7** |
+
+Blocking findings:
+- 16.5–18.5 s: two suns in the Hanuman clip (red disc behind him + a white sun on the left horizon that actually lights him); unlabelled dotted arc ending on his back.
+- 1.9–9.5 s: leaf manuscript with fake script; its label says "पैमाने पर नहीं", which means nothing on that shot.
+- 36–40 s: the true-ratio Earth marker and legend are unreadable at phone size.
+- 43–47.5 s: eyebrow "एक सच" above the 15.4 recap reads as "truth: 15.4 is in the verse".
+- Hard cuts only; flat diagram scene has an empty lower 40 %; static end card.
+- Minor: caption pages end on the next sentence's first word; AI tag over the child's arm; CTA card over the man's head; "फ़र्क" without nukta; hook cuts 0.5 s before "दूर है!" ends.
+
+---
 # QA scorecard — pass 6 (final, 5–6 Dec 2026) — VERDICT: SHIP (all axes 8)
 
 Independent reviewer (fresh agent, frames + script text; audio not assessable) on commit 46478891 (`reel.mp4`):
