@@ -4,6 +4,7 @@ Folder: `reels/science/reel-kohra-kaise-banta-hai/`. One scale question, one cal
 **Scale question:** how much water is actually in the fog above one hectare of field? **Answer (our calculation):** about 50 litres, under three buckets.
 
 ## Honesty frame
+- **Revision after the independent review (6 Dec 2026):** the first cut said three buckets make the field vanish and tied 0.05 g/m³ to "you can't see 50 m". Kunkel's relation (extinction ≈ 144.7·LWC^0.88 /km) gives visibility ≈ 290–380 m at 0.05 g/m³; 50 m needs ≈ 0.37–0.5 g/m³ (≈ 370–500 L here). The reel now says 50 L is for ordinary fog (hook: "...और पूरे खेत पर कोहरा", question: "आम कोहरे में"), drops the causal "50 मीटर" line, and shows an on-screen note that the densest fog holds "कई गुना" more (labelled our estimate). Voice lines g1, g4, g12 were re-recorded.
 - The 50 L is **our calculation**, not a measurement. It stacks one textbook liquid-water-content value (0.05 g/m³) on two stated assumptions (fog 100 m deep, a 100 m × 100 m field). Both assumptions are said in the voice ("मान लो") and shown on screen ("माना").
 - Real fogs differ a lot. Published ranges for fog water content run from about 0.01 to 0.5 g/m³ (a Paris-fog paper's literature range, seen in a search snippet, not opened) and 0.2–0.4 g/m³ in the core of a Polish radiation-fog study (also snippet). At those values the same field holds ~10–500 L. This is in caption.md as a caveat; the reel states the 0.05 g/m³ value it used.
 - No "authority confirmed it" claims. IMD is cited only for its own visibility readings and categories.
@@ -40,10 +41,10 @@ Folder: `reels/science/reel-kohra-kaise-banta-hai/`. One scale question, one cal
 ## Script (177 spoken words, speech 49 s at OmniVoice speed 1.0 + designed pauses = 60 s)
 | # | Beat | Line (spoken = caption, except "शे यर" respelling for the TTS) |
 |---|---|---|
-| g1 | HOOK | तीन बाल्टी पानी, और पूरा खेत गायब! |
+| g1 | HOOK | तीन बाल्टी पानी, और पूरे खेत पर कोहरा! |
 | g2 | STAKES | पिछले साल अठारह दिसंबर, आगरा और कानपुर में दृश्यता शून्य मीटर। |
 | g3 | STAKES (scale) | मौसम विभाग के लिए, पचास मीटर से कम मतलब बहुत घना कोहरा। |
-| g4 | QUESTION | पर इस कोहरे में कितना पानी होता है? |
+| g4 | QUESTION | पर आम कोहरे में कितना पानी होता है? |
 | g5 | HOW IT FORMS | कोहरा ज़मीन पर उतरा बादल है। सर्दी की साफ़, शांत रात में, ज़मीन गर्मी छोड़कर ठंडी होती है। |
 | g6 | HOW IT FORMS | हवा ओस बिंदु तक ठंडी होती है, और भाप धूल और धुएँ के कणों पर बूँदें बनाती है। |
 | g7 | CALC 1 | अब हिसाब। एक हेक्टेयर खेत, सौ गुणा सौ मीटर, कोहरा सौ मीटर ऊँचा मान लो। |
@@ -51,11 +52,11 @@ Folder: `reels/science/reel-kohra-kaise-banta-hai/`. One scale question, one cal
 | g9 | THE NUMBER | कुल मिलाकर सिर्फ़ पचास लीटर, तीन बाल्टी से भी कम! |
 | g10 | COMPARISON | ग्राम का बीसवाँ हिस्सा, लगभग एक बूँद। हर घन मीटर कोहरे में, बस एक बूँद पानी! |
 | g11 | WHY IT STILL BLINDS | पर वो एक बूँद, एक करोड़ से ज़्यादा बारीक बूँदों में बँटी है। |
-| g12 | PAYOFF | रोशनी इन बूँदों से टकराकर बिखरती है, इसलिए पचास मीटर आगे कुछ नहीं दिखता। |
+| g12 | PAYOFF | रोशनी इन बूँदों से टकराकर बिखरती है, इसलिए कोहरे में दूर का कुछ साफ़ नहीं दिखता। |
 | g13 | SEND PROMPT (named) | उस दोस्त को भेजो, जो कोहरे में बाइक चलाता है। |
 | g14 | CTA (Hindi → YouTube) | लाइक, शेयर और सब्सक्राइब करिए, नर्डलॉजिक डॉट सी ओ को। |
-Loop echo: the end card ends on "3 बाल्टी पानी = पूरा खेत गायब" and the clip cuts back to frame 0's headline "3 बाल्टी पानी".
-Note: g12's "इसलिए पचास मीटर आगे कुछ नहीं दिखता" is the explanatory claim "droplets scatter light". It is textbook optics, not quoted from a source I could open (tier C). It is explanatory only; no number depends on it.
+Loop echo: the end card ends on "3 बाल्टी पानी = पूरे खेत का कोहरा" and the clip cuts back to frame 0's headline "3 बाल्टी पानी".
+Note: g12's "इसलिए कोहरे में दूर का कुछ साफ़ नहीं दिखता" is the explanatory claim "droplets scatter light". It is textbook optics, not quoted from a source I could open (tier C). It is explanatory only; no number depends on it.
 
 ## Visual plan (every scene a real photo + a bespoke drawn object; no AI video)
 | Scene | Group | Photo (Wikimedia Commons, credited on screen) | Drawn object (pure function of t) |

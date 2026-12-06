@@ -285,7 +285,7 @@ M.rays = S('g', {}, M.g); M.ry = []; for (i = 0; i < 18; i++) M.ry.push(S('path'
 M.ruler = S('g', {}, M.g);
 S('line', { x1: 210, y1: 1080, x2: 900, y2: 1080, stroke: '#E8EEF2', 'stroke-width': 5 }, M.ruler);
 for (i = 0; i <= 5; i++) S('line', { x1: 210 + i * 138, y1: 1064, x2: 210 + i * 138, y2: 1096, stroke: '#E8EEF2', 'stroke-width': 5 }, M.ruler);
-M.rl = D('lab o', 'left:150px;top:1100px;width:768px;text-align:center', 'दूरी बढ़ती है <span style="color:#FF6B5B">→ दिखना घटता है</span>');
+M.rl = D('lab o', 'left:150px;top:1100px;width:768px;text-align:center', 'दूरी बढ़ती है <span style="color:#FF8A7A">→ दिखना घटता है</span>');
 M.note = D('glass o', 'left:170px;top:1160px;width:728px;padding:14px 24px;text-align:center', '<div class="lab" style="font-size:32px;white-space:normal;line-height:1.25">सबसे घने कोहरे (&lt;50 मीटर) में इससे <span style="color:#FF6B5B">कई गुना</span> ज़्यादा पानी</div><div class="sm" style="font-size:22px;margin-top:4px">हमारा अनुमान · Kunkel (1984) संबंध से, माप नहीं</div>');
 M.h = D('head o', 'left:150px;top:250px;width:768px;text-align:center;font-size:60px', 'रोशनी <span style="color:#FFB547">बिखर</span> जाती है');
 
@@ -478,8 +478,8 @@ window.__seek = function (t) {
     var kb2 = eo(u(t, sA + .1, .6)); M.beam.setAttribute('opacity', .85 * kb2);
     M.ry.forEach(function (r, i) { var ph = (t * 1.2 + hash(i + 3)) % 1, x0 = 260 + 560 * hash(i + 11), y0 = 760 + (x0 - 210) * (hash(i + 19) - .5) * .55, ang3 = (hash(i + 29) - .5) * 4; set(r, { d: 'M' + (x0 - 40) + ',' + (y0 - (x0 - 210) * .0) + ' L' + x0 + ',' + y0 + ' L' + (x0 + Math.cos(ang3) * 60 * ph) + ',' + (y0 + Math.sin(ang3) * 60 * ph), opacity: kb2 * (1 - ph) * .9 }); });
     pc.globalAlpha = v * kb2; for (var q2 = 0; q2 < 420; q2++) { var px = 220 + 680 * hash(q2 * 5 + 1), spread = (px - 210) * .29, py2 = 760 + (hash(q2 * 5 + 2) * 2 - 1) * spread; py2 += 10 * Math.sin(t * 1.5 + q2); pc.fillStyle = 'rgba(255,227,168,' + (.25 + .6 * hash(q2 * 5 + 3)) * (1 - (px - 210) / 800) + ')'; pc.beginPath(); pc.arc(px + ((t * 30 * hash(q2)) % 30), py2, 2 + 2.5 * hash(q2 * 5 + 4), 0, 6.283); pc.fill(); } pc.globalAlpha = 1;
-    show(M.h, v * eo(u(t, sA + .1, .35))); show(M.rl, v * eo(u(t, wf('g12', 'दूर'), .35))); show(M.note, v * eo(u(t, wf('g12', 'साफ़') + .3, .4)));
-    M.ruler.setAttribute('opacity', eo(u(t, wf('g12', 'दूर') - .2, .4)));
+    show(M.h, v * eo(u(t, sA + .1, .35))); show(M.rl, v * eo(u(t, wf('g12', 'इसलिए') - .1, .35))); show(M.note, v * eo(u(t, wf('g12', 'इसलिए') + .35, .4)));
+    M.ruler.setAttribute('opacity', eo(u(t, wf('g12', 'इसलिए') - .3, .4)));
   }
   // ---- N
   if ((v = vis('N', t)) > 0) {
