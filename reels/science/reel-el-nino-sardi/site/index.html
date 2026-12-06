@@ -205,7 +205,7 @@ var boxLbl = S('text', { fill: '#ffb067', 'font-family': 'NotoD', 'font-weight':
 // dimension lines for the box shot
 var dimG = G(mapG), dimH = S('path', { stroke: '#eef3f7', 'stroke-width': 3, fill: 'none' }, dimG), dimV = S('path', { stroke: '#eef3f7', 'stroke-width': 3, fill: 'none' }, dimG);
 var dimHt = S('text', { fill: '#eef3f7', stroke: '#06121d', 'stroke-width': 8, 'paint-order': 'stroke', 'font-family': 'Teko', 'font-weight': 700, 'font-size': 76, 'text-anchor': 'middle' }, dimG); dimHt.textContent = '50°';
-var dimVt = S('text', { fill: '#eef3f7', stroke: '#06121d', 'stroke-width': 8, 'paint-order': 'stroke', 'font-family': 'Teko', 'font-weight': 700, 'font-size': 76, 'text-anchor': 'end' }, dimG); dimVt.textContent = '10°';
+var dimVt = S('text', { fill: '#eef3f7', stroke: '#06121d', 'stroke-width': 8, 'paint-order': 'stroke', 'font-family': 'Teko', 'font-weight': 700, 'font-size': 76, 'text-anchor': 'start' }, dimG); dimVt.textContent = '10°';
 var latN = S('text', { fill: '#9fd4ff', stroke: '#06121d', 'stroke-width': 8, 'paint-order': 'stroke', 'font-family': 'Mono', 'font-weight': 600, 'font-size': 24, 'text-anchor': 'end' }, dimG); latN.textContent = '5°N';
 var latS = S('text', { fill: '#9fd4ff', stroke: '#06121d', 'stroke-width': 8, 'paint-order': 'stroke', 'font-family': 'Mono', 'font-weight': 600, 'font-size': 24, 'text-anchor': 'end' }, dimG); latS.textContent = '5°S';
 var lonW = S('text', { fill: '#9fd4ff', stroke: '#06121d', 'stroke-width': 8, 'paint-order': 'stroke', 'font-family': 'Mono', 'font-weight': 600, 'font-size': 24, 'text-anchor': 'middle' }, dimG); lonW.textContent = '170°W';
@@ -220,7 +220,7 @@ function rectLL(el, lo0, la1, lo1, la0) { var a = P(lo0, la1), b = P(lo1, la0); 
 
 // ---------- overlay objects ----------
 var eb = D('eb o', '', '<i></i><span></span>', ov), ebTxt = eb.querySelector('span');
-var EBT = { hook: '// प्रशांत महासागर · नवंबर 2026', globe: '// भूमध्य रेखा पर गरम पानी की पट्टी', elnino: '// नाम: एल नीनो', ladder: '// नोआ का रिकॉर्ड, 1950 से अब तक', ask: '// सवाल: पट्टी कितनी बड़ी?', box: '// नीनो-3.4: नाप', tiles: '// बराबर क्षेत्रफल का हिसाब',
+var EBT = { hook: '// प्रशांत महासागर · नवंबर 2026', globe: '// समुद्र-सतह की ऊँचाई, 1997 (तापमान नहीं)', elnino: '// नाम: एल नीनो', ladder: '// नोआ का रिकॉर्ड, 1950 से अब तक', ask: '// सवाल: पट्टी कितनी बड़ी?', box: '// नीनो-3.4: नाप', tiles: '// बराबर क्षेत्रफल का हिसाब',
   nights: '// IMD पूर्वानुमान: दिसं 2026–फ़र 2027', states: '// दिसंबर: शीतलहर का पूर्वानुमान', cold: '// शीतलहर के दिन', razai: '// पिछला एल नीनो: 2023-24', drop: '// 2023-24: उत्तर भारत के मैदान', delhi: '// दिल्ली की जनवरी, उस हिसाब से', sat: '// जनवरी की रात, ऊपर से', zero: '// 14 जनवरी 2024',
   why: '// असली कारण', wd: '// पश्चिमी विक्षोभ: दिसंबर–जनवरी', verdict: '// एल नीनो की सर्दी: पूरा हिसाब', send: '// भेजो', end: '// nerdlogic.co' };
 var CO = { hook: '5°N–5°S · 170°W–120°W', globe: '0° · 1997', elnino: 'NIÑO 3.4', ladder: 'ONI · °C', ask: '0° · PACIFIC', box: '5°N–5°S · 170°W–120°W', tiles: 'A = R²·Δλ·(sin5°+sin5°)', nights: '28.6°N 77.2°E', states: '28.6°N 77.2°E', cold: 'DEC 2026',
@@ -251,7 +251,7 @@ ONI.forEach(function (o, i) {
 });
 var defs = S('defs', {}); var lgE = S('linearGradient', { id: 'gEmber', x1: 0, y1: 0, x2: 0, y2: 1 }, defs); S('stop', { offset: '0', 'stop-color': '#ffd9a8' }, lgE); S('stop', { offset: '.5', 'stop-color': '#ff8a3a' }, lgE); S('stop', { offset: '1', 'stop-color': '#c2410c' }, lgE);
 var stamp = D('t', 'left:560px;top:760px;font:700 40px/1 Teko;color:#06121d;background:#eef3f7;padding:10px 18px 4px;border-radius:4px;border:4px solid #ff7a2f;transform-origin:50% 50%', '1950 से सबसे ऊँचा', ov);
-var ladNote = D('t o', 'left:150px;top:1186px;font:700 26px/1.2 NotoD;color:#c4d2dd', '2026: सितंबर–नवंबर का औसत (अब तक का आँकड़ा)', ov);
+var ladNote = D('t o', 'left:150px;top:224px;font:700 26px/1.2 NotoD;color:#c4d2dd', '2026: सितंबर–नवंबर का औसत (अब तक का आँकड़ा)', ov);
 // ask
 var askT = D('t hd o', 'left:150px;top:660px;width:768px;text-align:center;font-size:140px;color:#eef3f7', 'कितना बड़ा?', ov);
 // box / tiles result
@@ -336,10 +336,10 @@ for (var ci = 0; ci < 7; ci++) { var cg = cloud(600 + (ci % 4) * 90, 430 + Math.
 var wdT2 = S('text', { x: 150, y: 720, fill: '#eef3f7', 'font-family': 'NotoD', 'font-weight': 700, 'font-size': 44 }, wdG); wdT2.textContent = '2023-24';
 var wdN2 = S('text', { x: 150, y: 900, fill: '#ff7a2f', 'font-family': 'Teko', 'font-weight': 700, 'font-size': 230 }, wdG); wdN2.textContent = '0';
 var wdN2s = S('text', { x: 290, y: 880, fill: '#ffb067', 'font-family': 'NotoD', 'font-weight': 700, 'font-size': 52 }, wdG); wdN2s.textContent = 'एक भी सक्रिय नहीं';
-var wdT3 = S('text', { x: 150, y: 1074, fill: '#eef3f7', 'font-family': 'NotoD', 'font-weight': 700, 'font-size': 30 }, wdG); wdT3.textContent = 'पश्चिमी हिमालय, दिसंबर 2023: वर्षा';
+var wdT3 = S('text', { x: 150, y: 1046, fill: '#eef3f7', 'font-family': 'NotoD', 'font-weight': 700, 'font-size': 32 }, wdG); wdT3.textContent = 'पश्चिमी हिमालय, दिसंबर 2023: वर्षा';
 var wdPc = S('text', { x: 150, y: 1204, fill: '#ffb067', 'font-family': 'Teko', 'font-weight': 700, 'font-size': 84 }, wdG); wdPc.textContent = 'करीब −80%';
-var wdBg = S('rect', { x: 150, y: 1100, width: 768, height: 44, rx: 8, fill: 'none', stroke: 'rgba(238,243,247,.5)', 'stroke-width': 3, 'stroke-dasharray': '10 8' }, wdG);
-var wdBar = S('rect', { x: 150, y: 1100, width: 768, height: 44, rx: 8, fill: '#9fd4ff' }, wdG);
+var wdBg = S('rect', { x: 150, y: 1066, width: 768, height: 40, rx: 8, fill: 'none', stroke: 'rgba(238,243,247,.5)', 'stroke-width': 3, 'stroke-dasharray': '10 8' }, wdG);
+var wdBar = S('rect', { x: 150, y: 1066, width: 768, height: 40, rx: 8, fill: '#9fd4ff' }, wdG);
 var wdNote = S('text', { x: 150, y: 958, fill: '#eef3f7', 'font-family': 'NotoD', 'font-weight': 700, 'font-size': 30 }, wdG); wdNote.textContent = 'IMD: दो आए, पर असर गुजरात, पूर्वी राजस्थान, मध्य प्रदेश तक:';
 var wdNote2 = S('text', { x: 150, y: 996, fill: '#ffb067', 'font-family': 'NotoD', 'font-weight': 700, 'font-size': 30 }, wdG); wdNote2.textContent = 'उत्तर-पश्चिम भारत पर एक भी सक्रिय नहीं';
 // verdict
@@ -362,7 +362,7 @@ var sendBtn = D('t', 'left:440px;top:700px;padding:14px 30px 18px;border-radius:
 var endG = D('', 'position:absolute;left:0;top:0;width:1080px;height:1920px', '', ov);
 var endNum = D('t hd grad', 'left:150px;top:195px;font-size:190px', '+2.7°C', endG);
 var endSub = D('t o', 'left:156px;top:390px;font:700 44px/1.2 NotoD;color:#eef3f7', 'असर: आपकी सर्दी पर', endG);
-var endPanel = D('', 'position:absolute;left:130px;top:905px;width:808px;height:300px;border-radius:18px;background:rgba(6,18,29,.92);border:3px solid rgba(159,212,255,.35)', '', endG);
+var endPanel = D('', 'position:absolute;left:140px;top:905px;width:778px;height:300px;border-radius:18px;background:rgba(6,18,29,.92);border:3px solid rgba(159,212,255,.35)', '', endG);
 var prof = D('', 'position:absolute;left:158px;top:930px;width:170px;height:170px;border-radius:50%;background:url(profile.jpg) center/cover;border:6px solid #ff7a2f;box-shadow:0 0 0 6px rgba(6,18,29,.9),0 14px 30px rgba(0,0,0,.6)', '', endG);
 var handle = D('t hd o', 'left:360px;top:935px;font-size:92px;color:#eef3f7', 'nerdlogic.co', endG);
 var handle2 = D('t o', 'left:364px;top:1030px;font:700 34px/1.2 NotoD;color:#ffb067', 'विज्ञान, हिसाब के साथ', endG);
@@ -421,9 +421,9 @@ window.__seek = function (t) {
       dimH.setAttribute('d', 'M' + a0[0] + ' ' + (a0[1] + dy) + ' L' + lerp(a0[0], a1[0], eo(kb)) + ' ' + (a0[1] + dy) + ' M' + a0[0] + ' ' + (a0[1] + dy - 18) + ' v36 M' + a1[0] + ' ' + (a1[1] + dy - 18) + ' v36');
       set(dimHt, { x: (a0[0] + a1[0]) / 2, y: a0[1] + dy - 26 });
       dimV.setAttribute('d', 'M' + (a0[0] - 34) + ' ' + a0[1] + ' L' + (a0[0] - 34) + ' ' + b0[1] + ' M' + (a0[0] - 50) + ' ' + a0[1] + ' h32 M' + (a0[0] - 50) + ' ' + b0[1] + ' h32');
-      set(dimVt, { x: a0[0] - 46, y: (a0[1] + b0[1]) / 2 + 24, 'font-size': 64 }); set(latN, { x: a0[0] - 46, y: a0[1] - 10 }); set(latS, { x: a0[0] - 46, y: b0[1] + 32 });
-      set(lonW, { x: a0[0], y: b0[1] + 46 }); set(lonE, { x: a1[0], y: b0[1] + 46 });
-      var e0 = P(160, 0), e1 = P(268, 0); eqL.setAttribute('d', 'M' + e0[0] + ' ' + e0[1] + ' L' + e1[0] + ' ' + e1[1]); set(eqT, { x: e0[0] + 6, y: e0[1] - 12 });
+      set(dimVt, { x: a0[0] + 16, y: (a0[1] + b0[1]) / 2 - 12, 'font-size': 64 }); set(latN, { x: a0[0] - 40, y: a0[1] - 14 }); set(latS, { x: a0[0] - 40, y: b0[1] + 30 });
+      set(lonW, { x: a0[0] + 24, y: b0[1] + 62 }); set(lonE, { x: a1[0], y: b0[1] + 62 });
+      var e0 = P(160, 0), e1 = P(268, 0); eqL.setAttribute('d', 'M' + e0[0] + ' ' + e0[1] + ' L' + e1[0] + ' ' + e1[1]); set(eqT, { x: -999, y: e0[1] - 12 });
       if (c === 'tiles') { gshow(dimG, 1 - u(t, SH[6][1], .4)); }
     }
     if (c === 'tiles') {
@@ -484,7 +484,7 @@ window.__seek = function (t) {
     pop(vT, L15[0], 0, 14, a); pop(vTag, t, W('g10', 3), 10, a); pop(vC1, t, W('g10', 4) - .05, 20, a); pop(vC2, t, W('g10', 6) - .05, 20, a); pop(vC3, t, W('g10', 8) - .05, 20, a); }
   if ((a = vis('send', t)) > 0) { var L16 = loc('send', t); pop(sendCard, L16[0], 0, 40, a); pop(bub1, L16[0], .15, 16); var kt = u(t, W('g11', 5), .3) * (1 - u(t, W('g11', 7) - .05, .1)); show(typ, a * kt); Array.prototype.forEach.call(typ.children, function (e, i) { e.style.opacity = .3 + .7 * Math.max(0, Math.sin(t * 8 - i * 1.3)); }); pop(bub2, t, W('g11', 7), 16); var kb2 = u(t, W('g11', 9), .35); show(sendBtn, kb2, 0, kb2 > 0 ? .8 + .2 * back(kb2) + .03 * Math.sin(t * 6) : .8); }
   if ((a = vis('end', t)) > 0) { var L17 = loc('end', t); show(endG, a); pop(endNum, L17[0], 0, 20); endNum.style.transform += ' scale(' + (1 + .015 * Math.sin(t * 4.2)) + ')'; pop(endSub, L17[0], .2, 14);
-    pop(prof, L17[0], .3, 20); pop(handle, L17[0], .45, 20); pop(handle2, L17[0], .6, 14);
+    pop(prof, L17[0], .05, 20); pop(handle, L17[0], .12, 20); pop(handle2, L17[0], .2, 14);
     btns.forEach(function (b, i) { var tb = [W('g12', 0), W('g12', 1), W('g12', 3)][i]; var kb3 = u(t, tb - .05, .35); show(b, Math.min(1, kb3 * 3), 0, kb3 > 0 ? .8 + .2 * back(kb3) : .8);
       var pulse2 = (t - tb) > .5 ? 1 + .04 * Math.max(0, Math.sin((t - tb) * 3.2 - i)) : 1; if (kb3 >= 1) b.style.transform = 'scale(' + pulse2 + ')'; }); }
   // a soft flash on the two hard turns of the story
