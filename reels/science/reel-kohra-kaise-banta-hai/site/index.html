@@ -219,7 +219,7 @@ F.shell = S('circle', { cx: 720, cy: 690, r: 9, fill: 'rgba(111,214,242,.55)', s
 F.vap = S('g', {}, F.g); F.vp = []; for (i = 0; i < 26; i++) F.vp.push(S('circle', { r: 5, fill: '#BDF0FC', opacity: .8 }, F.vap));
 F.c1 = D('sm o', 'left:560px;top:480px;width:330px;text-align:center;font-size:28px;color:#D5DEE4', 'धूल/धुएँ का कण<br>~0.0002 मिमी');
 F.c2 = D('lab o', 'left:560px;top:900px;width:330px;text-align:center;color:#6FD6F2', 'बूँद ~0.02 मिमी');
-F.tag = D('chip o', 'left:600px;top:1180px;border-color:#FFB547;color:#FFB547;background:rgba(13,23,36,.6);font-size:24px', 'आकार हज़ारों गुना बड़ा करके');
+F.tag = D('chip o', 'left:545px;top:1180px;border-color:#FFB547;color:#FFB547;background:rgba(13,23,36,.6);font-size:24px', 'प्रतीकात्मक चित्र · अनुपात सही नहीं');
 
 // ================= H: the calculation — 1 hectare field, fog 100 m deep (assumed) =================
 var H = {};
@@ -296,7 +296,7 @@ N.card = D('glass o', 'left:170px;top:420px;width:728px;height:400px;padding:40p
 var O = {};
 O.pic = D('o', 'left:390px;top:330px;width:300px;height:300px;border-radius:50%;overflow:hidden;border:6px solid #6FD6F2;box-shadow:0 0 0 10px rgba(111,214,242,.18),0 18px 40px rgba(0,0,0,.5)', '<img src="img/nerd.jpg" style="width:100%;height:100%;object-fit:cover">');
 O.name = D('o', 'left:150px;top:670px;width:768px;text-align:center;font:800 76px/1 Mukta;color:#E8EEF2', 'nerdlogic.co');
-O.btns = D('o', 'left:150px;top:800px;width:768px;display:flex;justify-content:center;gap:22px', ['LIKE', 'SHARE', 'SUBSCRIBE'].map(function (b, i) { return '<div class="chip" style="font:800 34px/1 Mukta;padding:18px 26px;border-color:' + (i === 2 ? '#FF6B5B' : '#6FD6F2') + ';color:' + (i === 2 ? '#0D1724' : '#E8EEF2') + ';background:' + (i === 2 ? '#FF6B5B' : 'rgba(13,23,36,.6)') + '">' + b + '</div>'; }).join(''));
+O.btns = D('o', 'left:150px;top:800px;width:768px', '<div style="display:flex;justify-content:center;gap:22px">' + ['LIKE', 'SHARE', 'SUBSCRIBE'].map(function (b, i) { return '<div class="chip" style="font:800 40px/1 Mukta;padding:20px 30px;text-shadow:none;border-color:' + (i === 2 ? '#FF6B5B' : '#6FD6F2') + ';color:' + (i === 2 ? '#0D1724' : '#E8EEF2') + ';background:' + (i === 2 ? '#FF6B5B' : 'rgba(13,23,36,.6)') + '">' + b + '</div>'; }).join('') + '</div>');
 O.btn = O.btns.querySelectorAll('.chip');
 O.loop = D('o', 'left:150px;top:960px;width:768px;text-align:center;font:400 62px/1 Rozha;color:#6FD6F2', '3 बाल्टी पानी = पूरा खेत गायब');
 
@@ -335,6 +335,10 @@ function hideAll() { OVX.forEach(hide); SVX.forEach(function (e) { sOp(e, 0); })
 
 window.__seek = function (t) {
   hideAll(); pc.clearRect(0, 0, 1080, 1920);
+  // ambient layer: a soft headlight sweep crosses the whole stage every 1.7 s (pure function of t)
+  (function () { var ph = (t % 1.7) / 1.7; pc.save(); pc.translate(540, -320 + ph * 2560); pc.rotate(-.2);
+    var g = pc.createLinearGradient(0, -230, 0, 230); g.addColorStop(0, 'rgba(210,240,250,0)'); g.addColorStop(.5, 'rgba(210,240,250,.2)'); g.addColorStop(1, 'rgba(210,240,250,0)');
+    pc.fillStyle = g; pc.fillRect(-1100, -230, 2200, 460); pc.restore(); })();
   for (var p in PH) { PH[p].el.style.opacity = 0; PH[p].el.style.display = 'none'; }
   var credTxt = '', fogD = 0, fogY = 120, sc = SC.filter(function (s) { return t >= s[2]; }).pop()[0];
   ebTxt.textContent = EB[sc]; show(eb, sc === 'O' ? 0 : 1);
