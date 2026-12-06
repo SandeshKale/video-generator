@@ -37,10 +37,10 @@ NOT SCORED (style choices, shown for context):
   position of the loudest 3 s                                      0.42   refs p10-p90 0.10 .. 0.83
   final hit ring-out                                             3.20 s   refs p10-p90 1.06 s .. 3.58 s
   stop-downs                                                  22.0 /min   refs p10-p90 0.0 /min .. 9.1 /min
-  visual events (cuts, big changes)                             0.10 /s   refs p10-p90 0.31 /s .. 1.42 /s
-  visual events with a salient hit +-100 ms            67% (chance 34%)   refs p10-p90 8% .. 49%
-  visual events with an onset +-1 frame                33% (chance 47%)   refs p10-p90 34% .. 59%
-  visual events on the beat grid +-70 ms               17% (chance 28%)   refs p10-p90 20% .. 45%
+  visual events (cuts, big changes)                             0.08 /s   refs p10-p90 0.31 /s .. 1.42 /s
+  visual events with a salient hit +-100 ms            60% (chance 34%)   refs p10-p90 8% .. 49%
+  visual events with an onset +-1 frame                40% (chance 46%)   refs p10-p90 34% .. 59%
+  visual events on the beat grid +-70 ms                0% (chance 26%)   refs p10-p90 20% .. 45%
   brightness (median spectral centroid)                         1542 Hz   refs p10-p90 1183 Hz .. 3030 Hz
   L/R correlation                                                  0.92   refs p10-p90 0.58 .. 0.86
 realness: reel.mp4: uncertain (p_real 0.67, mean of 15 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 2 of 15 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.7. Leaning synthesized: 0:08.00-0:12.00, 0:20.00-0:24.00; none at or below the 4 s-window threshold 0.17.
