@@ -1,51 +1,47 @@
-(earshot: downloading the listening model MIT/ast-finetuned-audioset-10-10-0.4593@f826b80 (about 346 MB, once) into /root/.cache/earshot/hf; `earshot doctor --fetch` downloads the models ahead of time)
-Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Fetching 3 files:  33%|███▎      | 1/3 [00:00<00:01,  1.40it/s]Fetching 3 files:  67%|██████▋   | 2/3 [00:00<00:00,  2.30it/s]Fetching 3 files: 100%|██████████| 3/3 [00:04<00:00,  1.66s/it]Fetching 3 files: 100%|██████████| 3/3 [00:04<00:00,  1.36s/it]
-(earshot: downloading the listening model laion/larger_clap_general@16c8cc3 (about 776 MB, once) into /root/.cache/earshot/hf; `earshot doctor --fetch` downloads the models ahead of time)
 earshot critique: reel.mp4 (60.0 s) vs 7 reference films (bundled launch films)
-VERDICT: launch-grade - 21 of 23 scored metrics in range (weighted 95%), 0 critical and 0 major issues.
+VERDICT: needs work - 21 of 23 scored metrics in range (weighted 89%), 1 critical and 0 major issues.
 FIX FIRST (most important first):
-  1. [minor] realness is uncertain (p_real 0.60; real or pro-produced sound scores >= 0.77); lowest-scoring 4 s windows: 0:24.00-0:28.00 (0.37), 0:44.00-0:48.00 (0.38), 0:56.00-1:00.00 (0.45): if the film should sound recorded or produced, find and replace the layer that sounds synthetic; judge each stem with `earshot realness stem.wav` (a finished mix is harder to judge than its sources)
-  2. [minor] thin bottom: add a sub layer (sub drop or kick) under reveals, or pick music with real low end (-18.9 dB share, refs -16.2 dB .. -4.1 dB)
-  tip: 2 of 11 visual events get no sound at all (no onset within 100 ms, no whoosh / riser peak within 300 ms, no level peak within 150 ms; the matcher earshot timeline uses): 0:02.27, 0:10.80; give the ones that matter a whoosh into the cut, a hit or a UI click, or keep one as a deliberate stop-down; 2 more are met only by a level peak (a soft swell, or just the bed: check 0:06.73, 0:52.20 on the sheet)
+  1. [critical] music is heard in only 50% of 5 s windows (refs 67% .. 100%); no music at 0:00.00-0:10.00, 0:15.00-0:25.00, 0:40.00-0:45.00, 0:50.00-0:55.00: run one continuous track under the whole film and duck it under VO instead of stopping it
+  2. [minor] realness is uncertain (p_real 0.58; real or pro-produced sound scores >= 0.77); lowest-scoring 4 s windows: 0:04.00-0:08.00 (0.47), 0:32.00-0:36.00 (0.46), 0:56.00-1:00.00 (0.44): if the film should sound recorded or produced, find and replace the layer that sounds synthetic; judge each stem with `earshot realness stem.wav` (a finished mix is harder to judge than its sources)
+  tip: 4 of 14 visual events get no sound at all (no onset within 100 ms, no whoosh / riser peak within 300 ms, no level peak within 150 ms; the matcher earshot timeline uses): 0:06.90, 0:29.23, 0:43.73, 0:55.27; give the ones that matter a whoosh into the cut, a hit or a UI click, or keep one as a deliberate stop-down; 3 more are met only by a level peak (a soft swell, or just the bed: check 0:02.47, 0:24.17, 0:34.37 on the sheet)
   tip: voice detected in 100% of windows: duck music 3-6 dB under the voice and keep SFX out of 1-4 kHz while it speaks
 SCORECARD                                      value   ok range                        ref median  status
   loudness integrated loudness             -14.0 LUFS   -16.0 LUFS .. -9.0 LUFS (web)   -14.8 LUFS  ok
   loudness true peak                        -1.7 dBTP   <= 0.0 dBTP (decoded lossy)       0.6 dBTP  ok
-  realness realness (p_real)                     0.60   >= 0.77 (realness model)                    low (minor)
-  music    music presence                         67%   >= 62%                                100%  ok
-  sync     onset on visual events +-100ms         64%   >= 45%                                 81%  ok
-  loudness loudness range                      2.2 LU   0.7 LU .. 13.2 LU                   5.5 LU  ok
-  loudness loudest 3 s above integrated        1.2 LU   0.6 LU .. 4.0 LU                    2.3 LU  ok
+  realness realness (p_real)                     0.58   >= 0.77 (realness model)                    low (minor)
+  music    music presence                         50%   >= 62%                                100%  low (critical)
+  sync     onset on visual events +-100ms         57%   >= 45%                                 81%  ok
+  loudness loudness range                      2.0 LU   0.7 LU .. 13.2 LU                   5.5 LU  ok
+  loudness loudest 3 s above integrated        1.3 LU   0.6 LU .. 4.0 LU                    2.3 LU  ok
   arc      time to first sound                 0.03 s   <= 0.58 s                           0.13 s  ok
   ending   dead air at the end                 0.01 s   <= 2.15 s                           0.04 s  ok
   arc      longest silent gap inside           0.00 s   <= 1.91 s                           0.02 s  ok
-  ending   final moment vs integrated          2.8 LU   -3.7 LU .. 7.1 LU                   0.2 LU  ok
-  density  onset density                      5.08 /s   2.16 /s .. 8.52 /s                 5.66 /s  ok
-  density  salient hit density                1.50 /s   0.05 /s .. 1.86 /s                 1.25 /s  ok
-  arc      opening level (first 10%)           0.3 LU   -19.0 LU .. 3.7 LU                 -1.1 LU  ok
-  arc      closing level (last 10%)           -0.6 LU   -15.8 LU .. 1.2 LU                 -3.0 LU  ok
-  ending   final fade / ring-out length        0.90 s   <= 3.04 s                           0.27 s  ok
-  spectrum sub 20-60 Hz share                -18.9 dB   -17.7 dB .. -2.6 dB                -6.6 dB  low (minor)
+  ending   final moment vs integrated          3.0 LU   -3.7 LU .. 7.1 LU                   0.2 LU  ok
+  density  onset density                      5.20 /s   2.16 /s .. 8.52 /s                 5.66 /s  ok
+  density  salient hit density                1.55 /s   0.05 /s .. 1.86 /s                 1.25 /s  ok
+  arc      opening level (first 10%)           0.2 LU   -19.0 LU .. 3.7 LU                 -1.1 LU  ok
+  arc      closing level (last 10%)           -0.3 LU   -15.8 LU .. 1.2 LU                 -3.0 LU  ok
+  ending   final fade / ring-out length        0.30 s   <= 3.04 s                           0.27 s  ok
+  spectrum sub 20-60 Hz share                -17.2 dB   -17.7 dB .. -2.6 dB                -6.6 dB  ok
   spectrum low 60-250 Hz share                -5.4 dB   -8.2 dB .. -0.6 dB                 -4.2 dB  ok
-  spectrum low-mid 250-1k share               -2.1 dB   -18.3 dB .. -0.2 dB                -5.3 dB  ok
+  spectrum low-mid 250-1k share               -2.2 dB   -18.3 dB .. -0.2 dB                -5.3 dB  ok
   spectrum mid 1-4 kHz share                 -11.2 dB   -20.6 dB .. -9.0 dB               -12.4 dB  ok
   spectrum presence 4-8 kHz share            -22.3 dB   -31.8 dB .. -11.6 dB              -17.8 dB  ok
-  spectrum air 8-16 kHz share                -25.4 dB   -35.7 dB .. -9.7 dB               -23.6 dB  ok
-  stereo   stereo width (side vs mid)        -14.4 dB   -15.5 dB .. -4.0 dB                -8.5 dB  ok
+  spectrum air 8-16 kHz share                -24.9 dB   -35.7 dB .. -9.7 dB               -23.6 dB  ok
+  stereo   stereo width (side vs mid)        -11.8 dB   -15.5 dB .. -4.0 dB                -8.5 dB  ok
 LOUDNESS ARC (LU vs integrated at 0%, 10% .. 100% of the film; not scored):
-  this film      +0.2   +0.0   -0.6   -0.3   -0.3   -0.2   -1.3   -0.6   +0.2   -0.7   -1.0
+  this film      -0.3   +0.3   +0.0   -0.3   -0.1   +0.0   -1.0   -0.3   +0.6   -0.4   -0.7
   refs median    -1.3   -0.8   +0.3   -0.3   -0.2   +0.2   +0.0   -0.4   +0.9   -0.3   -7.4
 NOT SCORED (style choices, shown for context):
   voice / speech presence                                          100%   refs p10-p90 0% .. 100%
-  tempo                                                         117 BPM   refs p10-p90 115 BPM .. 136 BPM
+  tempo                                                         136 BPM   refs p10-p90 115 BPM .. 136 BPM
   position of the loudest 3 s                                      0.35   refs p10-p90 0.10 .. 0.83
-  final hit ring-out                                             2.94 s   refs p10-p90 1.06 s .. 3.58 s
-  stop-downs                                                  20.0 /min   refs p10-p90 0.0 /min .. 9.1 /min
-  visual events (cuts, big changes)                             0.18 /s   refs p10-p90 0.31 /s .. 1.42 /s
-  visual events with a salient hit +-100 ms             0% (chance 34%)   refs p10-p90 8% .. 49%
-  visual events with an onset +-1 frame                45% (chance 45%)   refs p10-p90 34% .. 59%
-  visual events on the beat grid +-70 ms               36% (chance 30%)   refs p10-p90 20% .. 45%
-  brightness (median spectral centroid)                         1280 Hz   refs p10-p90 1183 Hz .. 3030 Hz
-  L/R correlation                                                  0.93   refs p10-p90 0.58 .. 0.86
-realness: reel.mp4: uncertain (p_real 0.60, mean of 15 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 5 of 15 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.5. Leaning synthesized: 0:24.00-0:32.00, 0:40.00-0:48.00, 0:56.00-1:00.00; none at or below the 4 s-window threshold 0.17.
+  final hit ring-out                                             3.19 s   refs p10-p90 1.06 s .. 3.58 s
+  stop-downs                                                  21.0 /min   refs p10-p90 0.0 /min .. 9.1 /min
+  visual events (cuts, big changes)                             0.23 /s   refs p10-p90 0.31 /s .. 1.42 /s
+  visual events with a salient hit +-100 ms            21% (chance 29%)   refs p10-p90 8% .. 49%
+  visual events with an onset +-1 frame                36% (chance 44%)   refs p10-p90 34% .. 59%
+  visual events on the beat grid +-70 ms               29% (chance 37%)   refs p10-p90 20% .. 45%
+  brightness (median spectral centroid)                         1254 Hz   refs p10-p90 1183 Hz .. 3030 Hz
+  L/R correlation                                                  0.88   refs p10-p90 0.58 .. 0.86
+realness: reel.mp4: uncertain (p_real 0.58, mean of 15 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 5 of 15 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.4. Leaning synthesized: 0:04.00-0:08.00, 0:28.00-0:36.00, 0:40.00-0:44.00, 0:56.00-1:00.00; none at or below the 4 s-window threshold 0.17.

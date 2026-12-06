@@ -5,27 +5,27 @@
  "profile_n": 7,
  "lossy": true,
  "profile": "bundled launch films",
- "verdict": "launch-grade",
- "score": 0.946,
+ "verdict": "needs work",
+ "score": 0.892,
  "in_range": 21,
  "scored": 23,
- "critical_issues": 0,
+ "critical_issues": 1,
  "major_issues": 0,
  "partial": [],
  "actions": [
   {
-   "weight": "minor",
-   "metric": "p_real",
-   "action": "realness is uncertain (p_real 0.60; real or pro-produced sound scores >= 0.77); lowest-scoring 4 s windows: 0:24.00-0:28.00 (0.37), 0:44.00-0:48.00 (0.38), 0:56.00-1:00.00 (0.45): if the film should sound recorded or produced, find and replace the layer that sounds synthetic; judge each stem with `earshot realness stem.wav` (a finished mix is harder to judge than its sources)"
+   "weight": "critical",
+   "metric": "music_frac",
+   "action": "music is heard in only 50% of 5 s windows (refs 67% .. 100%); no music at 0:00.00-0:10.00, 0:15.00-0:25.00, 0:40.00-0:45.00, 0:50.00-0:55.00: run one continuous track under the whole film and duck it under VO instead of stopping it"
   },
   {
    "weight": "minor",
-   "metric": "band_sub",
-   "action": "thin bottom: add a sub layer (sub drop or kick) under reveals, or pick music with real low end (-18.9 dB share, refs -16.2 dB .. -4.1 dB)"
+   "metric": "p_real",
+   "action": "realness is uncertain (p_real 0.58; real or pro-produced sound scores >= 0.77); lowest-scoring 4 s windows: 0:04.00-0:08.00 (0.47), 0:32.00-0:36.00 (0.46), 0:56.00-1:00.00 (0.44): if the film should sound recorded or produced, find and replace the layer that sounds synthetic; judge each stem with `earshot realness stem.wav` (a finished mix is harder to judge than its sources)"
   }
  ],
  "tips": [
-  "2 of 11 visual events get no sound at all (no onset within 100 ms, no whoosh / riser peak within 300 ms, no level peak within 150 ms; the matcher earshot timeline uses): 0:02.27, 0:10.80; give the ones that matter a whoosh into the cut, a hit or a UI click, or keep one as a deliberate stop-down; 2 more are met only by a level peak (a soft swell, or just the bed: check 0:06.73, 0:52.20 on the sheet)",
+  "4 of 14 visual events get no sound at all (no onset within 100 ms, no whoosh / riser peak within 300 ms, no level peak within 150 ms; the matcher earshot timeline uses): 0:06.90, 0:29.23, 0:43.73, 0:55.27; give the ones that matter a whoosh into the cut, a hit or a UI click, or keep one as a deliberate stop-down; 3 more are met only by a level peak (a soft swell, or just the bed: check 0:02.47, 0:24.17, 0:34.37 on the sheet)",
   "voice detected in 100% of windows: duck music 3-6 dB under the voice and keep SFX out of 1-4 kHz while it speaks"
  ],
  "metrics": [
@@ -73,7 +73,7 @@
    "metric": "p_real",
    "label": "realness (p_real)",
    "group": "realness",
-   "value": 0.597,
+   "value": 0.578,
    "unit": "p",
    "range": [
     0.77,
@@ -86,14 +86,14 @@
    "weight": "minor",
    "why": "the reference launch films use real recordings and produced music; next to them, code-synthesized sound reads as cheap and generic",
    "actions": [
-    "realness is uncertain (p_real 0.60; real or pro-produced sound scores >= 0.77); lowest-scoring 4 s windows: 0:24.00-0:28.00 (0.37), 0:44.00-0:48.00 (0.38), 0:56.00-1:00.00 (0.45): if the film should sound recorded or produced, find and replace the layer that sounds synthetic; judge each stem with `earshot realness stem.wav` (a finished mix is harder to judge than its sources)"
+    "realness is uncertain (p_real 0.58; real or pro-produced sound scores >= 0.77); lowest-scoring 4 s windows: 0:04.00-0:08.00 (0.47), 0:32.00-0:36.00 (0.46), 0:56.00-1:00.00 (0.44): if the film should sound recorded or produced, find and replace the layer that sounds synthetic; judge each stem with `earshot realness stem.wav` (a finished mix is harder to judge than its sources)"
    ]
   },
   {
    "metric": "music_frac",
    "label": "music presence",
    "group": "music",
-   "value": 0.67,
+   "value": 0.5,
    "unit": "share",
    "range": [
     0.62,
@@ -105,15 +105,18 @@
     0.802,
     1.0
    ],
-   "status": "ok",
+   "status": "low",
    "weight": "critical",
-   "why": "the references are music-led: one continuous track carries the energy and hides edit seams"
+   "why": "the references are music-led: one continuous track carries the energy and hides edit seams",
+   "actions": [
+    "music is heard in only 50% of 5 s windows (refs 67% .. 100%); no music at 0:00.00-0:10.00, 0:15.00-0:25.00, 0:40.00-0:45.00, 0:50.00-0:55.00: run one continuous track under the whole film and duck it under VO instead of stopping it"
+   ]
   },
   {
    "metric": "cuts_with_sound",
    "label": "onset on visual events +-100ms",
    "group": "sync",
-   "value": 0.64,
+   "value": 0.57,
    "unit": "share",
    "range": [
     0.45,
@@ -128,13 +131,13 @@
    "status": "ok",
    "weight": "major",
    "why": "a cut or big visual change with no sound under it feels dead; viewers expect sound on motion",
-   "chance": 0.82
+   "chance": 0.79
   },
   {
    "metric": "lra",
    "label": "loudness range",
    "group": "loudness",
-   "value": 2.2,
+   "value": 2.0,
    "unit": "LU",
    "range": [
     0.7,
@@ -154,7 +157,7 @@
    "metric": "crest_lu",
    "label": "loudest 3 s above integrated",
    "group": "loudness",
-   "value": 1.2,
+   "value": 1.3,
    "unit": "LU",
    "range": [
     0.6000000000000001,
@@ -234,7 +237,7 @@
    "metric": "final_lu",
    "label": "final moment vs integrated",
    "group": "ending",
-   "value": 2.8,
+   "value": 3.0,
    "unit": "LU",
    "range": [
     -3.7,
@@ -254,7 +257,7 @@
    "metric": "onset_rate",
    "label": "onset density",
    "group": "density",
-   "value": 5.08,
+   "value": 5.2,
    "unit": "/s",
    "range": [
     2.16,
@@ -274,7 +277,7 @@
    "metric": "hit_rate",
    "label": "salient hit density",
    "group": "density",
-   "value": 1.5,
+   "value": 1.55,
    "unit": "/s",
    "range": [
     0.05,
@@ -294,7 +297,7 @@
    "metric": "intro_lu",
    "label": "opening level (first 10%)",
    "group": "arc",
-   "value": 0.3,
+   "value": 0.2,
    "unit": "LU",
    "range": [
     -19.0,
@@ -314,7 +317,7 @@
    "metric": "end_lu",
    "label": "closing level (last 10%)",
    "group": "arc",
-   "value": -0.6,
+   "value": -0.3,
    "unit": "LU",
    "range": [
     -15.8,
@@ -334,7 +337,7 @@
    "metric": "fade_s",
    "label": "final fade / ring-out length",
    "group": "ending",
-   "value": 0.9,
+   "value": 0.3,
    "unit": "s",
    "range": [
     null,
@@ -354,7 +357,7 @@
    "metric": "band_sub",
    "label": "sub 20-60 Hz share",
    "group": "spectrum",
-   "value": -18.9,
+   "value": -17.2,
    "unit": "dB",
    "range": [
     -17.7,
@@ -366,12 +369,9 @@
     -12.36,
     -4.58
    ],
-   "status": "low",
+   "status": "ok",
    "weight": "minor",
-   "why": "sub (20-60 Hz) weight under hits and music",
-   "actions": [
-    "thin bottom: add a sub layer (sub drop or kick) under reveals, or pick music with real low end (-18.9 dB share, refs -16.2 dB .. -4.1 dB)"
-   ]
+   "why": "sub (20-60 Hz) weight under hits and music"
   },
   {
    "metric": "band_low",
@@ -397,7 +397,7 @@
    "metric": "band_lowmid",
    "label": "low-mid 250-1k share",
    "group": "spectrum",
-   "value": -2.1,
+   "value": -2.2,
    "unit": "dB",
    "range": [
     -18.3,
@@ -457,7 +457,7 @@
    "metric": "band_air",
    "label": "air 8-16 kHz share",
    "group": "spectrum",
-   "value": -25.4,
+   "value": -24.9,
    "unit": "dB",
    "range": [
     -35.7,
@@ -477,7 +477,7 @@
    "metric": "side_to_mid_db",
    "label": "stereo width (side vs mid)",
    "group": "stereo",
-   "value": -14.4,
+   "value": -11.8,
    "unit": "dB",
    "range": [
     -15.5,
@@ -517,7 +517,7 @@
    "metric": "tempo",
    "label": "tempo",
    "group": "music",
-   "value": 117,
+   "value": 136,
    "unit": "BPM",
    "range": [
     108.0,
@@ -557,7 +557,7 @@
    "metric": "tail_s",
    "label": "final hit ring-out",
    "group": "ending",
-   "value": 2.94,
+   "value": 3.19,
    "unit": "s",
    "range": [
     0.13,
@@ -577,7 +577,7 @@
    "metric": "stopdowns_min",
    "label": "stop-downs",
    "group": "density",
-   "value": 20.0,
+   "value": 21.0,
    "unit": "/min",
    "range": [
     null,
@@ -597,7 +597,7 @@
    "metric": "cut_rate",
    "label": "visual events (cuts, big changes)",
    "group": "sync",
-   "value": 0.18,
+   "value": 0.23,
    "unit": "/s",
    "range": [
     0.3,
@@ -617,7 +617,7 @@
    "metric": "cut_hit_frac",
    "label": "visual events with a salient hit +-100 ms",
    "group": "sync",
-   "value": 0.0,
+   "value": 0.21,
    "unit": "share",
    "range": [
     0.03,
@@ -632,13 +632,13 @@
    "status": "info",
    "weight": "info",
    "why": "visual events with a salient hit (references: near chance)",
-   "chance": 0.34
+   "chance": 0.29
   },
   {
    "metric": "cut_frame_sync",
    "label": "visual events with an onset +-1 frame",
    "group": "sync",
-   "value": 0.45,
+   "value": 0.36,
    "unit": "share",
    "range": [
     0.28,
@@ -653,13 +653,13 @@
    "status": "info",
    "weight": "info",
    "why": "visual events with an onset within one frame (references: near chance)",
-   "chance": 0.45
+   "chance": 0.44
   },
   {
    "metric": "cuts_on_beat",
    "label": "visual events on the beat grid +-70 ms",
    "group": "sync",
-   "value": 0.36,
+   "value": 0.29,
    "unit": "share",
    "range": [
     0.18,
@@ -674,13 +674,13 @@
    "status": "info",
    "weight": "info",
    "why": "visual events on the beat grid (references: near chance)",
-   "chance": 0.3
+   "chance": 0.37
   },
   {
    "metric": "brightness_hz",
    "label": "brightness (median spectral centroid)",
    "group": "spectrum",
-   "value": 1280,
+   "value": 1254,
    "unit": "Hz",
    "range": [
     1169.0,
@@ -700,7 +700,7 @@
    "metric": "correlation",
    "label": "L/R correlation",
    "group": "stereo",
-   "value": 0.93,
+   "value": 0.88,
    "unit": "r",
    "range": [
     0.52,
@@ -720,249 +720,264 @@
  "reference_match": null,
  "events": {
   "visual": [
-   2.267,
+   2.467,
    6.733,
-   10.8,
-   13.333,
-   19.333,
-   24.067,
-   34.233,
-   43.667,
+   6.9,
+   10.9,
+   13.467,
+   19.467,
+   24.167,
+   29.233,
+   34.367,
+   38.133,
+   43.733,
    47.267,
-   52.2,
-   55.2
+   52.267,
+   55.267
   ],
   "visual_without_onset": [
-   2.267,
-   6.733,
-   10.8,
-   55.2
+   2.467,
+   6.9,
+   10.9,
+   24.167,
+   34.367,
+   43.733
   ],
   "visual_without_any_sound": [
-   2.267,
-   10.8
+   6.9,
+   29.233,
+   43.733,
+   55.267
   ],
   "visual_without_hit": [
-   2.267,
-   6.733,
-   10.8,
-   13.333,
-   19.333,
-   24.067,
-   34.233,
-   43.667,
+   2.467,
+   6.9,
+   10.9,
+   13.467,
+   19.467,
+   29.233,
+   34.367,
+   38.133,
+   43.733,
    47.267,
-   52.2,
-   55.2
+   55.267
   ],
   "hits": [
-   1.28,
-   1.554,
-   1.728,
-   2.49,
-   2.844,
-   4.19,
-   4.664,
-   4.91,
-   5.548,
-   7.16,
-   7.652,
-   8.29,
-   8.8,
-   9.13,
-   9.58,
-   9.796,
-   11.008,
-   11.288,
-   11.68,
-   13.568,
-   14.316,
-   15.508,
-   16.49,
-   16.964,
-   17.384,
-   17.924,
-   18.302,
-   18.774,
-   19.634,
-   20.378,
-   20.816,
-   21.588,
-   21.82,
-   23.378,
-   23.952,
-   24.348,
-   25.538,
-   25.88,
-   26.302,
-   27.072,
-   27.51,
-   29.382,
-   29.83,
-   30.02,
-   30.81,
-   31.306,
-   32.492,
-   33.896,
-   34.452,
-   34.89,
-   35.298,
-   35.814,
-   36.294,
-   38.28,
-   38.544,
-   39.178,
-   39.55,
-   40.032,
-   40.854,
-   41.478,
-   42.1,
-   42.53,
-   42.73,
-   43.066,
-   43.882,
-   44.36,
-   45.124,
-   46.694,
-   47.542,
-   47.858,
-   48.628,
-   49.326,
-   49.958,
-   50.236,
-   50.732,
-   51.41,
-   51.614,
-   52.624,
-   52.886,
-   53.602,
-   54.43,
-   55.532,
-   56.092,
-   56.564,
-   56.752,
-   57.058,
-   57.706,
-   58.296,
-   58.484,
-   58.844
+   1.244,
+   1.678,
+   2.66,
+   3.014,
+   4.37,
+   4.828,
+   5.088,
+   5.716,
+   6.78,
+   7.312,
+   7.804,
+   8.416,
+   8.894,
+   9.268,
+   9.912,
+   10.778,
+   11.116,
+   11.468,
+   12.142,
+   12.92,
+   13.712,
+   14.46,
+   15.384,
+   15.708,
+   16.69,
+   17.166,
+   17.552,
+   18.472,
+   18.91,
+   19.778,
+   20.52,
+   20.96,
+   21.508,
+   21.942,
+   23.488,
+   24.084,
+   24.426,
+   25.578,
+   25.974,
+   26.41,
+   27.596,
+   29.486,
+   29.892,
+   30.082,
+   30.768,
+   31.426,
+   32.644,
+   34.208,
+   34.574,
+   35.03,
+   35.42,
+   35.936,
+   36.432,
+   37.758,
+   38.34,
+   38.636,
+   39.272,
+   39.658,
+   40.14,
+   40.914,
+   41.568,
+   42.218,
+   42.572,
+   42.836,
+   43.466,
+   43.946,
+   44.416,
+   45.146,
+   46.348,
+   46.668,
+   47.558,
+   47.708,
+   49.104,
+   49.342,
+   49.746,
+   50.126,
+   50.994,
+   51.338,
+   51.704,
+   52.208,
+   52.702,
+   52.964,
+   53.67,
+   54.468,
+   55.57,
+   56.096,
+   56.81,
+   57.066,
+   57.72,
+   58.314,
+   58.494,
+   58.854,
+   59.132
   ],
   "stopdowns": [
    [
-    2.0,
-    0.42,
-    25.7
-   ],
-   [
-    3.86,
-    0.24,
-    24.8
-   ],
-   [
-    10.34,
-    0.58,
-    25.1
-   ],
-   [
-    14.86,
-    0.56,
-    20.8
-   ],
-   [
-    16.2,
-    0.2,
-    23.3
-   ],
-   [
-    17.12,
-    0.18,
-    23.4
-   ],
-   [
-    18.92,
-    0.36,
-    17.9
-   ],
-   [
-    21.12,
-    0.2,
-    24.9
-   ],
-   [
-    27.18,
-    0.26,
-    25.5
-   ],
-   [
-    28.74,
-    0.56,
-    25.3
-   ],
-   [
-    32.06,
-    0.2,
+    2.04,
+    0.32,
     22.5
    ],
    [
-    35.96,
-    0.26,
-    22.7
-   ],
-   [
-    39.3,
-    0.16,
-    21.0
-   ],
-   [
-    40.26,
-    0.48,
-    23.8
-   ],
-   [
-    41.82,
-    0.2,
-    25.7
-   ],
-   [
-    44.74,
-    0.3,
-    20.7
-   ],
-   [
-    47.08,
-    0.36,
+    4.04,
+    0.24,
     25.2
    ],
    [
-    49.74,
-    0.16,
-    24.5
+    15.0,
+    0.2,
+    22.3
    ],
    [
-    53.3,
-    0.22,
+    16.4,
+    0.2,
+    23.4
+   ],
+   [
+    17.32,
+    0.16,
+    23.7
+   ],
+   [
+    19.46,
+    0.2,
+    24.3
+   ],
+   [
+    21.26,
+    0.16,
+    25.5
+   ],
+   [
+    27.28,
+    0.24,
+    25.1
+   ],
+   [
+    28.82,
+    0.54,
+    24.8
+   ],
+   [
+    30.5,
+    0.16,
+    20.3
+   ],
+   [
+    31.18,
+    0.16,
     22.0
    ],
    [
-    54.82,
-    0.54,
-    24.1
+    32.18,
+    0.24,
+    24.3
+   ],
+   [
+    36.08,
+    0.28,
+    23.9
+   ],
+   [
+    37.26,
+    0.22,
+    18.6
+   ],
+   [
+    39.4,
+    0.16,
+    22.7
+   ],
+   [
+    40.36,
+    0.46,
+    24.3
+   ],
+   [
+    41.9,
+    0.22,
+    25.7
+   ],
+   [
+    44.8,
+    0.26,
+    21.0
+   ],
+   [
+    49.52,
+    0.16,
+    25.6
+   ],
+   [
+    53.4,
+    0.18,
+    21.6
+   ],
+   [
+    54.9,
+    0.5,
+    22.5
    ]
   ]
  },
  "arc": {
   "film": [
-   0.2,
+   -0.3,
+   0.3,
    0.0,
-   -0.6,
    -0.3,
+   -0.1,
+   0.0,
+   -1.0,
    -0.3,
-   -0.2,
-   -1.3,
-   -0.6,
-   0.2,
-   -0.7,
-   -1.0
+   0.6,
+   -0.4,
+   -0.7
   ],
   "refs_median": [
    -1.3,
@@ -1005,105 +1020,105 @@
   ]
  },
  "realness": {
-  "p_real": 0.597,
+  "p_real": 0.578,
   "verdict": "uncertain",
   "synth_windows": 0,
   "segments": [
    {
     "start": 0.0,
     "end": 4.0,
-    "p_real": 0.663,
+    "p_real": 0.668,
     "verdict": "uncertain"
    },
    {
     "start": 4.0,
     "end": 8.0,
-    "p_real": 0.739,
+    "p_real": 0.469,
     "verdict": "uncertain"
    },
    {
     "start": 8.0,
     "end": 12.0,
-    "p_real": 0.579,
+    "p_real": 0.588,
     "verdict": "uncertain"
    },
    {
     "start": 12.0,
     "end": 16.0,
-    "p_real": 0.623,
+    "p_real": 0.613,
     "verdict": "uncertain"
    },
    {
     "start": 16.0,
     "end": 20.0,
-    "p_real": 0.687,
+    "p_real": 0.716,
     "verdict": "uncertain"
    },
    {
     "start": 20.0,
     "end": 24.0,
-    "p_real": 0.727,
+    "p_real": 0.682,
     "verdict": "uncertain"
    },
    {
     "start": 24.0,
     "end": 28.0,
-    "p_real": 0.371,
+    "p_real": 0.627,
     "verdict": "uncertain"
    },
    {
     "start": 28.0,
     "end": 32.0,
-    "p_real": 0.481,
+    "p_real": 0.477,
     "verdict": "uncertain"
    },
    {
     "start": 32.0,
     "end": 36.0,
-    "p_real": 0.62,
+    "p_real": 0.459,
     "verdict": "uncertain"
    },
    {
     "start": 36.0,
     "end": 40.0,
-    "p_real": 0.69,
+    "p_real": 0.65,
     "verdict": "uncertain"
    },
    {
     "start": 40.0,
     "end": 44.0,
-    "p_real": 0.494,
+    "p_real": 0.496,
     "verdict": "uncertain"
    },
    {
     "start": 44.0,
     "end": 48.0,
-    "p_real": 0.383,
+    "p_real": 0.641,
     "verdict": "uncertain"
    },
    {
     "start": 48.0,
     "end": 52.0,
-    "p_real": 0.777,
-    "verdict": "real or pro-produced"
+    "p_real": 0.605,
+    "verdict": "uncertain"
    },
    {
     "start": 52.0,
     "end": 56.0,
-    "p_real": 0.678,
+    "p_real": 0.54,
     "verdict": "uncertain"
    },
    {
     "start": 56.0,
     "end": 60.0,
-    "p_real": 0.447,
+    "p_real": 0.441,
     "verdict": "uncertain"
    }
   ],
-  "summary": "reel.mp4: uncertain (p_real 0.60, mean of 15 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 5 of 15 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.5. Leaning synthesized: 0:24.00-0:32.00, 0:40.00-0:48.00, 0:56.00-1:00.00; none at or below the 4 s-window threshold 0.17."
+  "summary": "reel.mp4: uncertain (p_real 0.58, mean of 15 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 5 of 15 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.4. Leaning synthesized: 0:04.00-0:08.00, 0:28.00-0:36.00, 0:40.00-0:44.00, 0:56.00-1:00.00; none at or below the 4 s-window threshold 0.17."
  },
- "seconds": 48.0,
+ "seconds": 29.3,
  "not_measured": {},
- "summary": "reel.mp4 vs 7 reference films (bundled launch films): launch-grade - 21 of 23 scored metrics in range (weighted 95%), 0 critical and 0 major issues. Fix first: realness is uncertain (p_real 0.60; real or pro-produced sound scores >= 0.77); lowest-scoring 4 s windows: 0:24.00-0:28.00 (0.37), 0:44.00-0:48.00 (0.38), 0:56.00-1:00.00 (0.45): if the film should sound recorded or produced, find and replace the layer that sounds synthetic; judge each stem with `earshot realness stem.wav` (a finished mix is harder to judge than its sources).",
- "text": "earshot critique: reel.mp4 (60.0 s) vs 7 reference films (bundled launch films)\nVERDICT: launch-grade - 21 of 23 scored metrics in range (weighted 95%), 0 critical and 0 major issues.\nFIX FIRST (most important first):\n  1. [minor] realness is uncertain (p_real 0.60; real or pro-produced sound scores >= 0.77); lowest-scoring 4 s windows: 0:24.00-0:28.00 (0.37), 0:44.00-0:48.00 (0.38), 0:56.00-1:00.00 (0.45): if the film should sound recorded or produced, find and replace the layer that sounds synthetic; judge each stem with `earshot realness stem.wav` (a finished mix is harder to judge than its sources)\n  2. [minor] thin bottom: add a sub layer (sub drop or kick) under reveals, or pick music with real low end (-18.9 dB share, refs -16.2 dB .. -4.1 dB)\n  tip: 2 of 11 visual events get no sound at all (no onset within 100 ms, no whoosh / riser peak within 300 ms, no level peak within 150 ms; the matcher earshot timeline uses): 0:02.27, 0:10.80; give the ones that matter a whoosh into the cut, a hit or a UI click, or keep one as a deliberate stop-down; 2 more are met only by a level peak (a soft swell, or just the bed: check 0:06.73, 0:52.20 on the sheet)\n  tip: voice detected in 100% of windows: duck music 3-6 dB under the voice and keep SFX out of 1-4 kHz while it speaks\nSCORECARD                                      value   ok range                        ref median  status\n  loudness integrated loudness             -14.0 LUFS   -16.0 LUFS .. -9.0 LUFS (web)   -14.8 LUFS  ok\n  loudness true peak                        -1.7 dBTP   <= 0.0 dBTP (decoded lossy)       0.6 dBTP  ok\n  realness realness (p_real)                     0.60   >= 0.77 (realness model)                    low (minor)\n  music    music presence                         67%   >= 62%                                100%  ok\n  sync     onset on visual events +-100ms         64%   >= 45%                                 81%  ok\n  loudness loudness range                      2.2 LU   0.7 LU .. 13.2 LU                   5.5 LU  ok\n  loudness loudest 3 s above integrated        1.2 LU   0.6 LU .. 4.0 LU                    2.3 LU  ok\n  arc      time to first sound                 0.03 s   <= 0.58 s                           0.13 s  ok\n  ending   dead air at the end                 0.01 s   <= 2.15 s                           0.04 s  ok\n  arc      longest silent gap inside           0.00 s   <= 1.91 s                           0.02 s  ok\n  ending   final moment vs integrated          2.8 LU   -3.7 LU .. 7.1 LU                   0.2 LU  ok\n  density  onset density                      5.08 /s   2.16 /s .. 8.52 /s                 5.66 /s  ok\n  density  salient hit density                1.50 /s   0.05 /s .. 1.86 /s                 1.25 /s  ok\n  arc      opening level (first 10%)           0.3 LU   -19.0 LU .. 3.7 LU                 -1.1 LU  ok\n  arc      closing level (last 10%)           -0.6 LU   -15.8 LU .. 1.2 LU                 -3.0 LU  ok\n  ending   final fade / ring-out length        0.90 s   <= 3.04 s                           0.27 s  ok\n  spectrum sub 20-60 Hz share                -18.9 dB   -17.7 dB .. -2.6 dB                -6.6 dB  low (minor)\n  spectrum low 60-250 Hz share                -5.4 dB   -8.2 dB .. -0.6 dB                 -4.2 dB  ok\n  spectrum low-mid 250-1k share               -2.1 dB   -18.3 dB .. -0.2 dB                -5.3 dB  ok\n  spectrum mid 1-4 kHz share                 -11.2 dB   -20.6 dB .. -9.0 dB               -12.4 dB  ok\n  spectrum presence 4-8 kHz share            -22.3 dB   -31.8 dB .. -11.6 dB              -17.8 dB  ok\n  spectrum air 8-16 kHz share                -25.4 dB   -35.7 dB .. -9.7 dB               -23.6 dB  ok\n  stereo   stereo width (side vs mid)        -14.4 dB   -15.5 dB .. -4.0 dB                -8.5 dB  ok\nLOUDNESS ARC (LU vs integrated at 0%, 10% .. 100% of the film; not scored):\n  this film      +0.2   +0.0   -0.6   -0.3   -0.3   -0.2   -1.3   -0.6   +0.2   -0.7   -1.0\n  refs median    -1.3   -0.8   +0.3   -0.3   -0.2   +0.2   +0.0   -0.4   +0.9   -0.3   -7.4\nNOT SCORED (style choices, shown for context):\n  voice / speech presence                                          100%   refs p10-p90 0% .. 100%\n  tempo                                                         117 BPM   refs p10-p90 115 BPM .. 136 BPM\n  position of the loudest 3 s                                      0.35   refs p10-p90 0.10 .. 0.83\n  final hit ring-out                                             2.94 s   refs p10-p90 1.06 s .. 3.58 s\n  stop-downs                                                  20.0 /min   refs p10-p90 0.0 /min .. 9.1 /min\n  visual events (cuts, big changes)                             0.18 /s   refs p10-p90 0.31 /s .. 1.42 /s\n  visual events with a salient hit +-100 ms             0% (chance 34%)   refs p10-p90 8% .. 49%\n  visual events with an onset +-1 frame                45% (chance 45%)   refs p10-p90 34% .. 59%\n  visual events on the beat grid +-70 ms               36% (chance 30%)   refs p10-p90 20% .. 45%\n  brightness (median spectral centroid)                         1280 Hz   refs p10-p90 1183 Hz .. 3030 Hz\n  L/R correlation                                                  0.93   refs p10-p90 0.58 .. 0.86\nrealness: reel.mp4: uncertain (p_real 0.60, mean of 15 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 5 of 15 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.5. Leaning synthesized: 0:24.00-0:32.00, 0:40.00-0:48.00, 0:56.00-1:00.00; none at or below the 4 s-window threshold 0.17."
+ "summary": "reel.mp4 vs 7 reference films (bundled launch films): needs work - 21 of 23 scored metrics in range (weighted 89%), 1 critical and 0 major issues. Fix first: music is heard in only 50% of 5 s windows (refs 67% .. 100%); no music at 0:00.00-0:10.00, 0:15.00-0:25.00, 0:40.00-0:45.00, 0:50.00-0:55.00: run one continuous track under the whole film and duck it under VO instead of stopping it.",
+ "text": "earshot critique: reel.mp4 (60.0 s) vs 7 reference films (bundled launch films)\nVERDICT: needs work - 21 of 23 scored metrics in range (weighted 89%), 1 critical and 0 major issues.\nFIX FIRST (most important first):\n  1. [critical] music is heard in only 50% of 5 s windows (refs 67% .. 100%); no music at 0:00.00-0:10.00, 0:15.00-0:25.00, 0:40.00-0:45.00, 0:50.00-0:55.00: run one continuous track under the whole film and duck it under VO instead of stopping it\n  2. [minor] realness is uncertain (p_real 0.58; real or pro-produced sound scores >= 0.77); lowest-scoring 4 s windows: 0:04.00-0:08.00 (0.47), 0:32.00-0:36.00 (0.46), 0:56.00-1:00.00 (0.44): if the film should sound recorded or produced, find and replace the layer that sounds synthetic; judge each stem with `earshot realness stem.wav` (a finished mix is harder to judge than its sources)\n  tip: 4 of 14 visual events get no sound at all (no onset within 100 ms, no whoosh / riser peak within 300 ms, no level peak within 150 ms; the matcher earshot timeline uses): 0:06.90, 0:29.23, 0:43.73, 0:55.27; give the ones that matter a whoosh into the cut, a hit or a UI click, or keep one as a deliberate stop-down; 3 more are met only by a level peak (a soft swell, or just the bed: check 0:02.47, 0:24.17, 0:34.37 on the sheet)\n  tip: voice detected in 100% of windows: duck music 3-6 dB under the voice and keep SFX out of 1-4 kHz while it speaks\nSCORECARD                                      value   ok range                        ref median  status\n  loudness integrated loudness             -14.0 LUFS   -16.0 LUFS .. -9.0 LUFS (web)   -14.8 LUFS  ok\n  loudness true peak                        -1.7 dBTP   <= 0.0 dBTP (decoded lossy)       0.6 dBTP  ok\n  realness realness (p_real)                     0.58   >= 0.77 (realness model)                    low (minor)\n  music    music presence                         50%   >= 62%                                100%  low (critical)\n  sync     onset on visual events +-100ms         57%   >= 45%                                 81%  ok\n  loudness loudness range                      2.0 LU   0.7 LU .. 13.2 LU                   5.5 LU  ok\n  loudness loudest 3 s above integrated        1.3 LU   0.6 LU .. 4.0 LU                    2.3 LU  ok\n  arc      time to first sound                 0.03 s   <= 0.58 s                           0.13 s  ok\n  ending   dead air at the end                 0.01 s   <= 2.15 s                           0.04 s  ok\n  arc      longest silent gap inside           0.00 s   <= 1.91 s                           0.02 s  ok\n  ending   final moment vs integrated          3.0 LU   -3.7 LU .. 7.1 LU                   0.2 LU  ok\n  density  onset density                      5.20 /s   2.16 /s .. 8.52 /s                 5.66 /s  ok\n  density  salient hit density                1.55 /s   0.05 /s .. 1.86 /s                 1.25 /s  ok\n  arc      opening level (first 10%)           0.2 LU   -19.0 LU .. 3.7 LU                 -1.1 LU  ok\n  arc      closing level (last 10%)           -0.3 LU   -15.8 LU .. 1.2 LU                 -3.0 LU  ok\n  ending   final fade / ring-out length        0.30 s   <= 3.04 s                           0.27 s  ok\n  spectrum sub 20-60 Hz share                -17.2 dB   -17.7 dB .. -2.6 dB                -6.6 dB  ok\n  spectrum low 60-250 Hz share                -5.4 dB   -8.2 dB .. -0.6 dB                 -4.2 dB  ok\n  spectrum low-mid 250-1k share               -2.2 dB   -18.3 dB .. -0.2 dB                -5.3 dB  ok\n  spectrum mid 1-4 kHz share                 -11.2 dB   -20.6 dB .. -9.0 dB               -12.4 dB  ok\n  spectrum presence 4-8 kHz share            -22.3 dB   -31.8 dB .. -11.6 dB              -17.8 dB  ok\n  spectrum air 8-16 kHz share                -24.9 dB   -35.7 dB .. -9.7 dB               -23.6 dB  ok\n  stereo   stereo width (side vs mid)        -11.8 dB   -15.5 dB .. -4.0 dB                -8.5 dB  ok\nLOUDNESS ARC (LU vs integrated at 0%, 10% .. 100% of the film; not scored):\n  this film      -0.3   +0.3   +0.0   -0.3   -0.1   +0.0   -1.0   -0.3   +0.6   -0.4   -0.7\n  refs median    -1.3   -0.8   +0.3   -0.3   -0.2   +0.2   +0.0   -0.4   +0.9   -0.3   -7.4\nNOT SCORED (style choices, shown for context):\n  voice / speech presence                                          100%   refs p10-p90 0% .. 100%\n  tempo                                                         136 BPM   refs p10-p90 115 BPM .. 136 BPM\n  position of the loudest 3 s                                      0.35   refs p10-p90 0.10 .. 0.83\n  final hit ring-out                                             3.19 s   refs p10-p90 1.06 s .. 3.58 s\n  stop-downs                                                  21.0 /min   refs p10-p90 0.0 /min .. 9.1 /min\n  visual events (cuts, big changes)                             0.23 /s   refs p10-p90 0.31 /s .. 1.42 /s\n  visual events with a salient hit +-100 ms            21% (chance 29%)   refs p10-p90 8% .. 49%\n  visual events with an onset +-1 frame                36% (chance 44%)   refs p10-p90 34% .. 59%\n  visual events on the beat grid +-70 ms               29% (chance 37%)   refs p10-p90 20% .. 45%\n  brightness (median spectral centroid)                         1254 Hz   refs p10-p90 1183 Hz .. 3030 Hz\n  L/R correlation                                                  0.88   refs p10-p90 0.58 .. 0.86\nrealness: reel.mp4: uncertain (p_real 0.58, mean of 15 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 5 of 15 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.4. Leaning synthesized: 0:04.00-0:08.00, 0:28.00-0:36.00, 0:40.00-0:44.00, 0:56.00-1:00.00; none at or below the 4 s-window threshold 0.17."
 }
