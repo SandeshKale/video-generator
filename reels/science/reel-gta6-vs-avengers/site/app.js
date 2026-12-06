@@ -161,7 +161,7 @@
     show(pH3, wP * lin(t, LN.L14.start + 1.0, LN.L14.start + 1.3));
     var wE = lin(t, tS + .1, tS + .4);
     show(pS, wE * pop(t, tS), 0, 0, pop(t, tS)); show(pSend, wE * pop(t, Math.max(tS, CUE('L15', 'भेजो'))), 0, 0, pop(t, Math.max(tS, CUE('L15', 'भेजो'))));
-    var tQ = LN.L16.start, tC = Math.min(tQ + .2, DUR - 3.2), pc = pop(t, tC, .4), eOut = 1 - lin(t, tC - .3, tC);
+    var tQ = LN.L16.start, tC = Math.min(LN.L16.end + .3, DUR - 3.2), pc = pop(t, tC, .4), eOut = 1 - lin(t, tC - .3, tC);
     show(pS, wE * eOut * pop(t, tS), 0, 0, pop(t, tS)); show(pSend, wE * eOut * pop(t, Math.max(tS, CUE('L15', 'भेजो'))), 0, 0, pop(t, Math.max(tS, CUE('L15', 'भेजो'))));
     show(pPlate, Math.max(wP, wE * eOut));
     show(pQ, pop(t, tQ), 0, t > tC - .3 ? 20 * eo(lin(t, tC - .3, tC)) : -90, pop(t, tQ));
@@ -179,7 +179,7 @@
     [LN.L8.start + .55, 'pro_whoosh_big_swell'], [LN.L9.start, 'pro_riser_roll'], [LN.L10.start, 'pro_riser_roll'], [CUE('L10', 'पचासी'), 'cut_hit_punch'],
     [CUE('L11', 'वीकेंड'), 'pro_pop_in_round'], [CUE('L11', 'गुना'), 'cut_hit_punch'],
     [CUE('L12', 'गेम'), 'pro_pop_in_round'], [CUE('L12', 'हॉलीवुड'), 'pro_pop_in_round'], [LN.L13.start, 'pro_whoosh_big_swell'],
-    [LN.L14.start, 'notify_mid_wood'], [Math.max(LN.L15.start + 1.4, CUE('L15', 'भेजो')), 'pro_pop_in_round'], [Math.min(LN.L16.start + .2, DUR - 3.2), 'pro_logo_sting_swell_sting']
+    [LN.L14.start, 'notify_mid_wood'], [Math.max(LN.L15.start + 1.4, CUE('L15', 'भेजो')), 'pro_pop_in_round'], [Math.min(LN.L16.end + .3, DUR - 3.2), 'pro_logo_sting_swell_sting']
   ];
   window.__reelDurationSec = DUR;
   window.__ready = false;

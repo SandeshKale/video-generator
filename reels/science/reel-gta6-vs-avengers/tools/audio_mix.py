@@ -68,7 +68,7 @@ for t, name in evs:
         tt = np.arange(int(1.3 * SR)) / SR; sub = (np.sin(2 * np.pi * (38 + 14 * np.exp(-tt * 6)) * tt) * np.exp(-tt * 3.2) * .2).astype('float32')
         j0 = int(t * SR); Ls = min(len(sub), N - j0); fx[j0:j0 + Ls] += sub[:Ls]
 # ---------------- voice-activity ducking with look-ahead (music + SFX under every word)
-e = np.sqrt(uniform_filter1d(v.astype('float64') ** 2, int(.03 * SR))); e = np.maximum(0, e)
+e = np.sqrt(np.maximum(0, uniform_filter1d(v.astype('float64') ** 2, int(.03 * SR))))
 vad = (e > max(1e-4, np.percentile(e, 99) * .05)).astype('float32')
 vad = maximum_filter1d(vad, int(.25 * SR)); vad = np.roll(vad, -int(.06 * SR))
 duck = uniform_filter1d(vad, int(.12 * SR))
