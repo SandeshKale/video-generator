@@ -1,3 +1,26 @@
+# QA scorecard — final fix pass (commit 7d042c51, 6 Dec 2026) — VERDICT: NOT SHIPPABLE (reviewer: DO NOT SHIP)
+
+**The live cut on all platforms is 4affcd5e (earlier SHIP-rated). Nothing here replaces it.** `reel.mp4` in the repo is now the 7d042c51 render, which this stricter reviewer scored below 8.
+Strict independent reviewer (fresh agent, frames + script text, no leniency instruction; audio not assessable):
+| Axis | Score |
+|---|---|
+| Hook | 7 |
+| Story | 7 |
+| Motion | **6** |
+| Voice | 8 |
+| Mix | not assessable by the reviewer; earshot launch-grade 92 %, 0 critical / 0 major; -14.0 LUFS, -1.2 dBTP; voice over music+SFX median 18.2 dB, min 5.0 dB |
+| Polish | **6** |
+| Realism | **6.5** |
+
+What this pass fixed: leap clip trimmed to its first 5.2 s (second sun gone) then held; dotted arc over the child removed; real verse on a blurred plate over the leaf; bigger Earth marker + 36 px legend; "चौपाई का हिसाब" eyebrow ahead of the caveat's "एक सच"; captions page at sentence ends; AI tag moved to the top right; compact end card with pulsing ring and pills; recap chain in the flat diagram; designed dips at most cuts. (Note: "हनुमान" takes no nukta in standard Hindi, so it was left alone; "फ़र्क" already carries one.)
+
+Still blocking (reviewer):
+- Polish: AI tag sits 3–8 px from the left chip at 36–44 s; verse plate 5 px above the तुलसीदास bar; empty dark plate area at 6.5–9.5 s; CTA card x 147–922 (3–4 px outside the safe zone), 20 px above the caption and over the woman's mouth; dim unspoken-word state illegible at 360 px; stale header plates over the couple scene; stray triangle under the chain; orphan "हैं।"; duplicate plate/caption lines.
+- Motion: Hanuman clip freezes 16.7–18.4 s (my hold); dome clip near-static 7–9.4 s; flat diagram still 40 % empty; end card nearly static; two hard cuts (9.5 s, ~49.5 s).
+- Realism: the "sun" behind the child is a flat red disc that reads as a balloon/moon; fake script on the leaf is unblurred for 2–4.9 s (plate only appears at ~4.9 s); the size-clip Earth is a dark featureless ball and contradicts the 1/109 strip.
+- Story: the size block (36–44 s) reads as a tangent; the caveat plate is small over a busy shot.
+
+---
 # QA scorecard — polished cut (commit c3751f0e, 6 Dec 2026) — VERDICT: NOT SHIPPABLE (reviewer: DO NOT SHIP)
 
 Fresh independent reviewer, frames + script text, audio not assessable. Unlike the previous round, the prompt did NOT tell it to overlook AI-clip-only flaws.
