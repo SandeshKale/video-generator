@@ -3,18 +3,14 @@
 Everything below was checked against the sources listed in the first comment on 6 Dec 2026. Nothing here is a promise about your city's weather.
 
 ## Instagram caption (Hindi)
-प्रशांत महासागर का एक टुकड़ा +2.7°C गरम है, और असर आपकी सर्दी पर पड़ता है 🌊❄️
+उस दोस्त को भेजो जो कहता है "इस बार सर्दी नहीं पड़ेगी" 👇
 
-NOAA के रिकॉर्ड में 1950 से अब तक इतना ऊँचा एल नीनो आँकड़ा नहीं दिखा (ONI, सितंबर–नवंबर 2026: +2.7°C)। इसका "नीनो-3.4" इलाका भूमध्य रेखा के दोनों तरफ़ 5° और 50° चौड़ा है: क़रीब 62 लाख वर्ग किमी, यानी लगभग 2 भारत।
+प्रशांत महासागर का एक टुकड़ा +2.7°C गरम है (NOAA ONI, सितंबर–नवंबर 2026: 1950 से अब तक सबसे ऊँचा)। यह "नीनो-3.4" इलाका क़रीब 62 लाख वर्ग किमी है, यानी लगभग 2 भारत।
 
-मौसम विभाग (IMD) का पूर्वानुमान: इस सर्दी रातें सामान्य से गरम रहेंगी और दिसंबर में उत्तर-पश्चिम भारत में शीतलहर के 2 से 3 दिन कम। पर रज़ाई मत समेटो: पिछले एल नीनो वाली सर्दी (2023-24) में उत्तर भारत के मैदानों में दिन का तापमान 5 से 8 डिग्री नीचे रहा, 14 जनवरी को अमृतसर से डिब्रूगढ़ तक शून्य दृश्यता मिली। वजह: पश्चिमी विक्षोभ नहीं आए (आम तौर पर 5–7, उस बार एक भी सक्रिय नहीं)।
+IMD का पूर्वानुमान: रातें सामान्य से गरम, दिसंबर में शीतलहर के 2–3 दिन कम। पर 2023-24 की एल नीनो सर्दी में मैदानों में दिन 5–8°C ठंडे रहे और 14 जनवरी को शून्य दृश्यता मिली: पश्चिमी विक्षोभ ही नहीं आए। यह पूर्वानुमान है, गारंटी नहीं।
 
-यानी: गरम रातें, कम शीतलहर, पर कोहरे में काँपते दिन भी। यह पूर्वानुमान है, गारंटी नहीं।
-
-उस दोस्त को भेजो जो कहता है "इस बार सर्दी नहीं पड़ेगी"। 👇
 लाइक, शेयर और सब्सक्राइब करिए: nerdlogic.co
-
-🎙️ आवाज़: मेरी आवाज़ का AI क्लोन। स्क्रिप्ट, रिसर्च और एडिट मेरे हैं। तस्वीरें: NASA / NOAA (सार्वजनिक), जो "सांकेतिक" लिखी हैं वे उसी मौसम/इलाके की अलग तारीख़ की तस्वीरें हैं, उस दिन की नहीं।
+🎙️ आवाज़: मेरी आवाज़ का AI क्लोन; स्क्रिप्ट, रिसर्च, एडिट मेरे। तस्वीरें: NASA/NOAA (सार्वजनिक); "सांकेतिक" वाली दूसरी तारीख़ की हैं।
 
 ## Caption (English)
 A patch of the Pacific is +2.7°C warm, and it reaches your winter. NOAA's ONI for Sep–Nov 2026 is +2.7°C, the highest in its table since 1950. The Niño-3.4 box (5°N–5°S, 170°W–120°W) is about 6.2 million km², roughly 1.9 Indias. IMD's outlook: warmer-than-normal nights and 2–3 fewer December cold-wave days over parts of the north-west. But the last El Niño winter (2023-24) still had plains maximums 5–8°C below normal and zero visibility from Amritsar to Dibrugarh on 14 Jan: no active western disturbance reached the region. A forecast, not a guarantee. Send it to the friend who says "no winter this year".

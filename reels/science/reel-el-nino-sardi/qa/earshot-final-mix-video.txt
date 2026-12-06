@@ -1,16 +1,16 @@
 earshot critique: final.wav (60.0 s) vs 7 reference films (bundled launch films)
 VERDICT: launch-grade - 20 of 23 scored metrics in range (weighted 92%), 0 critical and 0 major issues.
 FIX FIRST (most important first):
-  1. [minor] realness is uncertain (p_real 0.57; real or pro-produced sound scores >= 0.77); lowest-scoring 4 s windows: 0:08.00-0:12.00 (0.46), 0:28.00-0:32.00 (0.33), 0:44.00-0:48.00 (0.34): if the film should sound recorded or produced, find and replace the layer that sounds synthetic; judge each stem with `earshot realness stem.wav` (a finished mix is harder to judge than its sources)
+  1. [minor] realness is uncertain (p_real 0.57; real or pro-produced sound scores >= 0.77); lowest-scoring 4 s windows: 0:08.00-0:12.00 (0.44), 0:28.00-0:32.00 (0.33), 0:44.00-0:48.00 (0.34): if the film should sound recorded or produced, find and replace the layer that sounds synthetic; judge each stem with `earshot realness stem.wav` (a finished mix is harder to judge than its sources)
   2. [minor] thin bottom: add a sub layer (sub drop or kick) under reveals, or pick music with real low end (-33.7 dB share, refs -16.2 dB .. -4.1 dB)
   3. [minor] nearly mono (side -23.3 dB vs mid; refs -14.5 dB .. -5.0 dB): use stereo music and ambience, pan SFX with the motion
-  tip: voice detected in 92% of windows: duck music 3-6 dB under the voice and keep SFX out of 1-4 kHz while it speaks
+  tip: voice detected in 100% of windows: duck music 3-6 dB under the voice and keep SFX out of 1-4 kHz while it speaks
 SCORECARD                                      value   ok range                        ref median  status
   loudness integrated loudness             -14.0 LUFS   -16.0 LUFS .. -9.0 LUFS (web)   -14.8 LUFS  ok
   loudness true peak                        -1.5 dBTP   <= -1.0 dBTP (web)                0.6 dBTP  ok
   realness realness (p_real)                     0.57   >= 0.77 (realness model)                    low (minor)
   music    music presence                         83%   >= 62%                                100%  ok
-  sync     onset on visual events +-100ms         78%   >= 45%                                 81%  ok
+  sync     onset on visual events +-100ms         72%   >= 45%                                 81%  ok
   loudness loudness range                      2.4 LU   0.7 LU .. 13.2 LU                   5.5 LU  ok
   loudness loudest 3 s above integrated        1.0 LU   0.6 LU .. 4.0 LU                    2.3 LU  ok
   arc      time to first sound                 0.04 s   <= 0.58 s                           0.13 s  ok
@@ -33,15 +33,15 @@ LOUDNESS ARC (LU vs integrated at 0%, 10% .. 100% of the film; not scored):
   this film      -0.1   -1.5   +0.2   -0.3   +0.5   -0.2   +0.4   -1.6   -0.3   -0.1   +0.2
   refs median    -1.3   -0.8   +0.3   -0.3   -0.2   +0.2   +0.0   -0.4   +0.9   -0.3   -7.4
 NOT SCORED (style choices, shown for context):
-  voice / speech presence                                           92%   refs p10-p90 0% .. 100%
+  voice / speech presence                                          100%   refs p10-p90 0% .. 100%
   tempo                                                         133 BPM   refs p10-p90 115 BPM .. 136 BPM
   position of the loudest 3 s                                      0.36   refs p10-p90 0.10 .. 0.83
   final hit ring-out                                             3.68 s   refs p10-p90 1.06 s .. 3.58 s
   stop-downs                                                  28.0 /min   refs p10-p90 0.0 /min .. 9.1 /min
-  visual events (cuts, big changes)                             0.38 /s   refs p10-p90 0.31 /s .. 1.42 /s
-  visual events with a salient hit +-100 ms            17% (chance 32%)   refs p10-p90 8% .. 49%
-  visual events with an onset +-1 frame                52% (chance 46%)   refs p10-p90 34% .. 59%
-  visual events on the beat grid +-70 ms               30% (chance 33%)   refs p10-p90 20% .. 45%
+  visual events (cuts, big changes)                             0.42 /s   refs p10-p90 0.31 /s .. 1.42 /s
+  visual events with a salient hit +-100 ms            16% (chance 31%)   refs p10-p90 8% .. 49%
+  visual events with an onset +-1 frame                48% (chance 47%)   refs p10-p90 34% .. 59%
+  visual events on the beat grid +-70 ms               32% (chance 33%)   refs p10-p90 20% .. 45%
   brightness (median spectral centroid)                         1309 Hz   refs p10-p90 1183 Hz .. 3030 Hz
   L/R correlation                                                  0.99   refs p10-p90 0.58 .. 0.86
 realness: final.wav: uncertain (p_real 0.57, mean of 15 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 6 of 15 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.4. Leaning synthesized: 0:08.00-0:12.00, 0:24.00-0:36.00, 0:44.00-0:48.00, 0:56.00-1:00.00; none at or below the 4 s-window threshold 0.17.

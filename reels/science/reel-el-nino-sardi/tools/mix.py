@@ -76,8 +76,8 @@ ev('whoosh_soft', wt('g1', 10) - .15, .18, -.3)                                 
 ev('pop_soft', wt('g1', 10) + .35, .16, .2); ev('whoosh_soft', gs('g2') - .2, .16, .3)
 ev('pop_bubble', gs('g2') + .35, .2, -.2)
 s3 = gs('g2') - .05 + 1.0
-for k in range(3): ev('tick_glass', wt('g2', 5) + .1 + k * .25, .14, -.3 + .3 * k)                         # ONI ladder bars rise
-ev('stamp_press', wt('g2', 16) + .45, .45, .1)                                                         # "1950 se sabse unchaa" stamp
+for k, tk in enumerate((wt('g2', 5) + .1, wt('g2', 5) + .35, wt('g2', 12) + .1)): ev('tick_glass', tk, .14, -.3 + .3 * k)   # ONI ladder bars rise
+ev('stamp_press', wt('g2', 17) + .05, .45, .1)                                                         # "1950 se sabse unchaa" stamp
 ev('whoosh_deep', gs('g3') - .25, .22, -.2); ev('boom_deep', gs('g3') + .05, .30)                      # "kitna bada?"
 ev('whoosh_airy', gs('g4') - .22, .2, .3)
 for k in range(3): ev('tick_glass', gs('g4') + .3 + k * .22, .10, .35)                                   # dimension lines
