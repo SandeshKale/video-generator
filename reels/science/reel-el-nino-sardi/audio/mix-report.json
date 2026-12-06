@@ -1,13 +1,13 @@
 {
- "lufs": -13.98,
+ "lufs": -13.99,
  "true_peak": -1.5,
  "voice_over_rest_db": {
-  "median": 26.8,
-  "p10": 21.5,
-  "min": 14.0,
+  "median": 24.6,
+  "p10": 19.6,
+  "min": 14.6,
   "n": 186
  },
- "sfx_events": 73,
+ "sfx_events": 92,
  "music": "one continuous synth score (pad + heartbeat pulse warm half, bell arpeggio + cold pad after the turn), synthesized wind bed, earshot-made SFX (Openverse throttled in this session)",
  "auditioned": false
 }

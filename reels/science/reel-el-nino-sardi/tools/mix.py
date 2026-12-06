@@ -47,7 +47,7 @@ for i, (t0, notes) in enumerate(CH):
     t1 = CH[i + 1][0] if i + 1 < len(CH) else DUR; d = t1 - t0 + 2.0; y = pad(notes, d, i * .7); n = len(y)
     fade = np.minimum(1, np.arange(n) / (2.0 * SR)) * np.minimum(1, (n - np.arange(n)) / (2.0 * SR)); y = (y * np.sqrt(fade) * (.55 if i == len(CH) - 1 else 1)).astype('float32')
     put(y, t0 - 1.0 if t0 else 0, 1.0, -.2, MB); put(y * .8, t0 - 1.0 + .02 if t0 else .02, 1.0, .25, MB)
-sub = np.sin(2 * np.pi * hz(38) * t).astype('float32') * .12 * (1 + .3 * np.sin(2 * np.pi * (1 / (beat * 2)) * t)); mL += sub; mR += sub
+sub = np.sin(2 * np.pi * hz(38) * t).astype('float32') * .30 * (1 + .3 * np.sin(2 * np.pi * (1 / (beat * 2)) * t)); mL += sub; mR += sub
 def thump(g=1.0):
     n = int(.4 * SR); tt = np.arange(n) / SR; f = 52 + 60 * np.exp(-tt / .035); y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / .18); return (y * g).astype('float32')
 k0 = 0.0
@@ -107,7 +107,12 @@ duck = 1 - .80 * vad
 for m in (mL, mR):
     band = filt(m, 'band', [1200, 4500]); m -= band * .55 * vad; m *= duck
 sfx_duck = 1 - .72 * vad; L *= sfx_duck; Rr *= sfx_duck
-dl = int(.013 * SR); mR[:] = np.r_[np.zeros(dl, 'float32'), mR[:-dl]] * .9 + mR * .1
+# cut accents: one crisp, un-ducked onset exactly on every shot boundary (earshot: visual events need a new attack within 100 ms); boundaries mirror SH[] in site/index.html
+W_ = lambda g, i: wt(g, i)
+CUTS = [W_('g1', 10), gs('g2') - .05, W_('g2', 5), gs('g3') - .1, gs('g4') - .1, W_('g4', 10), gs('g5') - .1, gs('g6') - .1, W_('g6', 8), gs('g7') - .1, W_('g7', 4), gs('g8') - .1, W_('g8', 12), W_('g8', 16), gs('g9') - .1, W_('g9', 5), gs('g10') - .1, gs('g11') - .1, gs('g12') - .15]
+for k, cb in enumerate(CUTS):
+    put(fx['tap_tone'], cb - .02, .13, (-.25 if k % 2 else .25)); put(fx['tick_glass'] * .6, cb - .02, .06, (.25 if k % 2 else -.25)); EV.append((round(cb, 3), 'cut_accent'))
+dl = int(.027 * SR); dl2 = int(.011 * SR); mR[:] = np.r_[np.zeros(dl, 'float32'), mR[:-dl]] * .75 - np.r_[np.zeros(dl2, 'float32'), mL[:-dl2]] * .25; mL[:] = mL * .85 + np.r_[np.zeros(dl2, 'float32'), mL[:-dl2]] * .15
 VG = float(os.environ.get('VG', '1.35')); MUS = float(os.environ.get('MUS', '.11')); AMB = float(os.environ.get('AMB', '.2'))
 L *= AMB; Rr *= AMB; L += mL * MUS + voice * VG; Rr += mR * MUS + voice * VG
 fo = int(.4 * SR); L[-fo:] *= np.linspace(1, .55, fo); Rr[-fo:] *= np.linspace(1, .55, fo)

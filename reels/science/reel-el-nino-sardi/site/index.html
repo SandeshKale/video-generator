@@ -224,7 +224,7 @@ var EBT = { hook: '// प्रशांत महासागर · नवं�
   nights: '// IMD पूर्वानुमान: दिसं 2026–फ़र 2027', states: '// दिसंबर: शीतलहर का पूर्वानुमान', cold: '// शीतलहर के दिन', razai: '// पिछला एल नीनो: 2023-24', drop: '// 2023-24: उत्तर भारत के मैदान', delhi: '// दिल्ली की जनवरी, उस हिसाब से', sat: '// जनवरी की रात, ऊपर से', zero: '// 14 जनवरी 2024',
   why: '// असली कारण', wd: '// पश्चिमी विक्षोभ: दिसंबर–जनवरी', verdict: '// एल नीनो की सर्दी: पूरा हिसाब', send: '// भेजो', end: '// nerdlogic.co' };
 var CO = { hook: '5°N–5°S · 170°W–120°W', globe: '0° · 1997', elnino: 'NIÑO 3.4', ladder: 'ONI · °C', ask: '0° · PACIFIC', box: '5°N–5°S · 170°W–120°W', tiles: 'A = R²·Δλ·(sin5°+sin5°)', nights: '28.6°N 77.2°E', states: '28.6°N 77.2°E', cold: 'DEC 2026',
-  razai: '28.6°N 77.2°E', drop: 'DEC 2023 – JAN 2024', delhi: '28.6°N 77.2°E', sat: '31.6°N 74.9°E → 27.5°N 94.9°E', zero: 'VIS 0 m', why: '35°N · WESTERLIES', wd: 'DEC–JAN', verdict: 'DJF 2026-27', send: '', end: '5°N–5°S · 170°W–120°W' };
+  razai: '28.6°N 77.2°E', drop: 'DEC 2023 – JAN 2024', delhi: '28.6°N 77.2°E', sat: '31.6°N 74.9°E → 27.5°N 94.9°E', zero: 'VIS 0 m', why: '35°N · WESTERLIES', wd: 'DEC–JAN', verdict: 'DJF 2026-27', send: '', end: '' };
 
 // hook
 var hookNum = D('t hd grad', 'left:150px;top:228px;font-size:230px', '+2.7°C', ov);
@@ -355,8 +355,8 @@ var bub2 = D('t', 'left:150px;top:330px;padding:22px 30px;border-radius:26px 26p
 var sendBtn = D('t', 'left:440px;top:560px;padding:14px 30px 18px;border-radius:40px;background:#0c2133;font:700 46px/1 NotoD;color:#eef3f7', 'भेजो ➜', sendCard);
 // end card
 var endG = D('', 'position:absolute;left:0;top:0;width:1080px;height:1920px', '', ov);
-var endNum = D('t hd grad', 'left:150px;top:230px;font-size:200px', '+2.7°C', endG);
-var endSub = D('t o', 'left:156px;top:430px;font:700 44px/1.2 NotoD;color:#eef3f7', 'असर: आपकी सर्दी पर', endG);
+var endNum = D('t hd grad', 'left:150px;top:195px;font-size:190px', '+2.7°C', endG);
+var endSub = D('t o', 'left:156px;top:372px;font:700 44px/1.2 NotoD;color:#eef3f7', 'असर: आपकी सर्दी पर', endG);
 var endPanel = D('', 'position:absolute;left:130px;top:905px;width:808px;height:300px;border-radius:18px;background:rgba(6,18,29,.92);border:3px solid rgba(159,212,255,.35)', '', endG);
 var prof = D('', 'position:absolute;left:158px;top:930px;width:170px;height:170px;border-radius:50%;background:url(profile.jpg) center/cover;border:6px solid #ff7a2f;box-shadow:0 0 0 6px rgba(6,18,29,.9),0 14px 30px rgba(0,0,0,.6)', '', endG);
 var handle = D('t hd o', 'left:360px;top:935px;font-size:92px;color:#eef3f7', 'nerdlogic.co', endG);
