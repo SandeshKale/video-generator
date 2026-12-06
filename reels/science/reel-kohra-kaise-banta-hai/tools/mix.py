@@ -106,7 +106,7 @@ ev('reverse_swell_short', wf('g4', 'कितना') - .55, .26); ev('pro_sub_d
 ev('whoosh_fast_crisp', S('g5') - .45, .15, -.3); ev('pro_tap_soft', S('g5') - .19, .5); ev('cut_hit_rumble', wf('g5', 'गर्मी') - .05, .14)
 ev('whoosh_fast_crisp', S('g6') - .45, .14, .3); ev('pro_tap_soft', S('g6') - .19, .5); ev('pro_tap_soft', wf('g6', 'ओस'), .25); ev('pro_shimmer_m2', wf('g6', 'बूँदें'), .22)
 ev('whoosh_fast_crisp', S('g7') - .45, .14); ev('pro_tap_soft', S('g7') - .19, .5)
-for k, wd in enumerate(('हेक्टेयर', 'सौ', 'सौ', 'ऊँचा')): ev('mallet_marimba', wf('g7', wd, 1 if k == 2 else 0) - .03, .26, -.3 + .2 * k, [1.0, 1.12, 1.26, 1.5][k])
+for k, wd in enumerate(('हेक्टेयर', 'सौ', 'सौ', 'ऊँचा')): ev('mallet_marimba', wf('g7', wd, 1 if k == 2 else 0) + .12, .17, -.3 + .2 * k, [1.0, 1.12, 1.26, 1.5][k])
 ev('pro_pop_in_round', S('g8'), .22, -.3); ev('pro_tap_soft', S('g8') - .19, .5)
 o0, o1 = S('g8') + .1, wf('g8', 'लाख') + .2; tt = o0
 while tt < o1: ev('hover_tick_mid', tt, .05, .2); tt += .22
@@ -121,10 +121,10 @@ ev('whoosh_fast_crisp', S('g12') - .45, .14); ev('pro_tap_soft', S('g12') - .19,
 ev('whoosh_fast_crisp', S('g13') - .45, .14); ev('pro_tap_soft', S('g13') - .19, .5); ev('pro_pop_in_round', wf('g13', 'भेजो'), .14)
 ev('logo_sting_soft_bloom', S('g14') - .1, .26); ev('pro_tap_soft', S('g14') - .19, .5)
 # ---------- duck + carve music under the voice ----------
-duck = 1 - .65 * vad   # ~ -9 dB
+duck = 1 - .84 * vad   # ~ -13 dB
 for m in (mL, mR):
     band = filt(m, 'band', [1200, 4500]); m -= band * .55 * vad; m *= duck
-rain_duck = 1 - .6 * vad; L *= rain_duck; Rr *= rain_duck     # rain + SFX bus ducks a little too
+rain_duck = 1 - .92 * vad; L *= rain_duck; Rr *= rain_duck     # rain + SFX bus ducks a little too
 dl = int(.013 * SR); mR[:] = np.r_[np.zeros(dl, 'float32'), mR[:-dl]] * .9 + mR * .1
 VG = float(os.environ.get('VG', '1.35'))
 MUS = float(os.environ.get('MUS', '.25')); L *= float(os.environ.get('AMB', '.35')); Rr *= float(os.environ.get('AMB', '.35'))
