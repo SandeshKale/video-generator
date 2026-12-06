@@ -107,7 +107,7 @@ ev('fit_bell_small_bell', wt('g10', 9), .17, -.2)
 ev('pro_pop_in_round', G['g11']['start'] - .12, .1, -.3); ev('pro_pop_in_round', wt('g11', 6) - .1, .08, .3)
 ev('whoosh_fast_crisp', G['g12']['start'] - .45, .14); ev('logo_sting_soft_bloom', G['g13']['start'] - .1, .26)
 # image cuts (painting/photo scene changes) get a soft low hit on the cut itself (earshot: visual events need an onset within 100 ms)
-for gid in ('g3', 'g10', 'g11', 'g12'): ev('pro_tap_soft', G[gid]['start'] - .19, .55); ev('mallet_marimba', G[gid]['start'] - .19, .30, 0.0, .75); ev('cut_hit_rumble', G[gid]['start'] - .2, .10)
+for gid in ('g3', 'g10', 'g11', 'g12'): ev('cut_hit_rumble', G[gid]['start'] - .2, .10)
 # ---------- duck + carve music under the voice ----------
 duck = 1 - .65 * vad   # ~ -9 dB
 for m in (mL, mR):
@@ -120,14 +120,37 @@ MUS = float(os.environ.get('MUS', '.25')); L *= float(os.environ.get('AMB', '.35
 def subhit(g=1.0, d=1.2):
     n = int(d * SR); tt = np.arange(n) / SR; y = np.sin(2 * np.pi * 49 * tt) * np.minimum(1, tt / .03) * np.exp(-tt / .45); return (y * g).astype('float32')
 for tt0 in (wt('g4', 5), wt('g8', 13), wt('g9', 11), wt('g10', 9)):
-    x = subhit(.9); put(x, tt0, 1, 0, MB)
+    x = subhit(.22); put(x, tt0, 1, 0, MB)
 # voice protect: music + rain + SFX held >= 16 dB under the voice on every 100 ms of speech (house rule: min >= 13 dB on the report)
 mL *= MUS; mR *= MUS
-restm = (L + mL + Rr + mR) / 2; vv0 = voice * VG; w = int(.1 * SR)
-re = np.sqrt(uniform_filter1d(restm ** 2, w)) + 1e-9; ve = np.sqrt(uniform_filter1d(vv0 ** 2, w))
-gp = np.where(vad > .3, np.clip(ve / (re * 10 ** (16 / 20)), 0, 1), 1.0).astype('float32')
-gp = -uniform_filter1d(-gp, int(.08 * SR)); from scipy.ndimage import minimum_filter1d; gp = uniform_filter1d(minimum_filter1d(gp, int(.12 * SR)), int(.06 * SR))
-for arr in (L, Rr, mL, mR): arr *= gp
+# rain + SFX bus held 16 dB under the voice; the music bed (already ducked and carved) only 11 dB, so it keeps reading as music
+from scipy.ndimage import minimum_filter1d
+vv0 = voice * VG; w = int(.1 * SR); ve = np.sqrt(uniform_filter1d(vv0 ** 2, w))
+def protect(sig, db):
+    re = np.sqrt(uniform_filter1d(sig ** 2, w)) + 1e-9
+    g = np.where(vad > .3, np.clip(ve / (re * 10 ** (db / 20)), 0, 1), 1.0).astype('float32')
+    return uniform_filter1d(minimum_filter1d(g, int(.12 * SR)), int(.06 * SR))
+ga = protect((L + Rr) / 2, 16)
+L *= ga; Rr *= ga
+def protect_on(meas, db):   # gain from a measurement signal (music above 150 Hz, so the steady sub drone doesn't trigger it)
+    re = np.sqrt(uniform_filter1d(meas ** 2, w)) + 1e-9
+    g = np.where(vad > .3, np.clip(ve / (re * 10 ** (db / 20)), 0, 1), 1.0).astype('float32')
+    return uniform_filter1d(minimum_filter1d(g, int(.12 * SR)), int(.06 * SR))
+lowL, lowR = filt(mL, 'low', 180), filt(mR, 'low', 180)   # kick + bass + sub: protect only this band; the mid/high band carries the music
+gm = protect_on((lowL + lowR) / 2, 14); mL += lowL * (gm - 1); mR += lowR * (gm - 1)
+# fader-ride automation: only the 250 ms speech windows still under 14 dB get the music's upper band turned down there (keeps the bed reading as music)
+hiL, hiR = mL - lowL * gm, mR - lowR * gm; vv1 = voice * VG; win1 = int(.25 * SR); ride = np.ones(N, 'float32'); vref = np.sqrt((vv1[vad > .5] ** 2).mean())
+for i0 in range(0, N - win1, win1 // 2):
+    sl = slice(i0, i0 + win1)
+    if vad[sl].mean() > .8 and np.sqrt((vv1[sl] ** 2).mean()) > .5 * vref:
+        rst = ((L[sl] + Rr[sl] + mL[sl] + mR[sl]) / 2); a1 = np.sqrt((vv1[sl] ** 2).mean()); b1 = np.sqrt((rst ** 2).mean()) + 1e-9; r = 20 * np.log10(a1 / b1)
+        if r < 14.5:
+            hb = np.sqrt((((hiL[sl] + hiR[sl]) / 2) ** 2).mean()) + 1e-9; need = b1 / (10 ** ((14.5 - r) / 20))   # target rest level
+            g1 = max(0.15, 1 - (b1 - need) / hb); ride[sl] = np.minimum(ride[sl], g1)
+ride = uniform_filter1d(minimum_filter1d(ride, int(.1 * SR)), int(.08 * SR)); mL += hiL * (ride - 1); mR += hiR * (ride - 1)
+# image cuts (painting/photo scene changes): a soft tap + low mallet on the cut itself, added after the protect so the duck can't swallow it
+AMBG = float(os.environ.get('AMB', '.35'))
+for gid in ('g3', 'g10', 'g11', 'g12'): ev('pro_tap_soft', G[gid]['start'] - .19, .55 * AMBG); ev('mallet_marimba', G[gid]['start'] - .19, (.12 if gid == 'g11' else .30) * AMBG, 0.0, .75)
 L += mL + voice * VG; Rr += mR + voice * VG
 # end: let it ring, short fade in the last 0.4 s
 fo = int(.4 * SR); L[-fo:] *= np.linspace(1, .55, fo); Rr[-fo:] *= np.linspace(1, .55, fo)
