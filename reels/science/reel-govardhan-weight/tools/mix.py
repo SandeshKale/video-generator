@@ -90,6 +90,7 @@ def ev(name, tt, g, pan=0.0, pitch=1.0):
     put(x, tt, g, pan); EV.append((round(tt, 3), name))
 ev('logo_sting_soft_bloom', 0.0, .18); ev('pro_sub_drop_soft', 0.0, .40)
 ev('pro_pop_in_round', wt('g2', 11) - .05, .28, .3)
+ev('pro_tap_soft', wt('g1', 0) + .05, .6 * float(os.environ.get('AMB', '.35')) / .35 * .5); ev('pro_tap_soft', wt('g1', 5) - .05, .6 * float(os.environ.get('AMB', '.35')) / .35 * .5)
 ev('pro_whoosh_big_windy', G['g3']['start'] - .45, .25, -.3)
 dn0, dn1 = wt('g3', 4), G['g3']['end']
 for k in range(1, 7): ev('hover_tick_mid', dn0 + (dn1 - dn0) * k / 6 - .02, .09, .4)
@@ -150,6 +151,7 @@ for i0 in range(0, N - win1, win1 // 2):
 ride = uniform_filter1d(minimum_filter1d(ride, int(.1 * SR)), int(.08 * SR)); mL += hiL * (ride - 1); mR += hiR * (ride - 1)
 # image cuts (painting/photo scene changes): a soft tap + low mallet on the cut itself, added after the protect so the duck can't swallow it
 AMBG = float(os.environ.get('AMB', '.35'))
+for gid in ('g8', 'g9'): ev('pro_tap_soft', G[gid]['start'] - .19, .5 * AMBG)
 for gid in ('g3', 'g10', 'g11', 'g12'): ev('pro_tap_soft', G[gid]['start'] - .19, .55 * AMBG); ev('mallet_marimba', G[gid]['start'] - .19, (.12 if gid == 'g11' else .30) * AMBG, 0.0, .75)
 L += mL + voice * VG; Rr += mR + voice * VG
 # end: let it ring, short fade in the last 0.4 s
