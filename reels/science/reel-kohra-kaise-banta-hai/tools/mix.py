@@ -93,7 +93,7 @@ def ev(name, tt, g, pan=0.0, pitch=1.0):
     put(x, tt, g, pan); EV.append((round(tt, 3), name))
 S = lambda g: G[g]['start']; E_ = lambda g: G[g]['end']
 ev('logo_sting_soft_bloom', 0.0, .18); ev('pro_sub_drop_soft', 0.0, .40)                       # g1 hook: frame-0 hit
-ev('pro_pop_in_round', wf('g1', 'गायब') - .05, .28, .3)
+ev('pro_pop_in_round', wf('g1', 'कोहरा') - .05, .28, .3)
 ev('whoosh_fast_crisp', S('g2') - .45, .15, -.3); ev('pro_tap_soft', S('g2') - .19, .5)           # g2 cut to Agra
 t0 = wf('g2', 'दृश्यता'); t1 = wf('g2', 'शून्य')
 for k in range(1, 6): ev('hover_tick_mid', t0 + (t1 - t0) * k / 6, .09, .4)

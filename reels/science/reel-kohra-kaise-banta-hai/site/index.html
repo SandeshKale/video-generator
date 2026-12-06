@@ -97,13 +97,13 @@ function kb(id, a, k, z0, z1, x0, x1, y0, y1, blur, bright) {   // cover-fit, zo
   p.im.style.filter = 'blur(' + (blur || 0) + 'px) brightness(' + (bright == null ? 1 : bright) + ')';
 }
 var CRED = {
-  field: 'फ़ोटो: Aryan paswan · CC BY-SA 3.0 · Wikimedia Commons',
-  path: 'फ़ोटो: AdyaUp · CC BY-SA 4.0 · Wikimedia Commons',
-  tajf: 'फ़ोटो: Rounik Ghosh · CC BY-SA 4.0 · Wikimedia Commons',
-  tajw: 'फ़ोटो: Siddhant Vohra221 · CC BY-SA 4.0 · Wikimedia Commons',
-  field2: 'फ़ोटो: Saikumar45 · CC BY-SA 4.0 · Wikimedia Commons',
-  hum: 'फ़ोटो: Sudipta Maulik · CC BY-SA 4.0 · Wikimedia Commons',
-  street: 'फ़ोटो: Rohit Agarwal · CC BY-SA 4.0 · Wikimedia Commons'
+  field: 'फ़ोटो: Aryan paswan · CC BY-SA 3.0 · Commons · संपादित',
+  path: 'फ़ोटो: AdyaUp · CC BY-SA 4.0 · Commons · संपादित',
+  tajf: 'फ़ोटो: Rounik Ghosh · CC BY-SA 4.0 · Commons · संपादित',
+  tajw: 'फ़ोटो: Siddhant Vohra221 · CC BY-SA 4.0 · Commons · संपादित',
+  field2: 'फ़ोटो: Saikumar45 · CC BY-SA 4.0 · Commons · संपादित',
+  hum: 'फ़ोटो: Sudipta Maulik · CC BY-SA 4.0 · Commons · संपादित',
+  street: 'फ़ोटो: Rohit Agarwal · CC BY-SA 4.0 · Commons · संपादित'
 };
 window.__setCred = function (o) { for (var k in o) CRED[k] = o[k]; };
 
@@ -132,7 +132,7 @@ defs.innerHTML = '<linearGradient id="water" x1="0" x2="0" y1="0" y2="1"><stop o
  + '<linearGradient id="cubeT" x1="0" x2="1"><stop offset="0" stop-color="#DCE8EE" stop-opacity=".55"/><stop offset="1" stop-color="#DCE8EE" stop-opacity=".25"/></linearGradient>';
 
 // ---------- persistent eyebrow + step tracker ----------
-var eb = D('o', 'left:150px;top:150px;font:700 30px/1 Mukta;letter-spacing:.06em;color:#C3D0D8;display:flex;align-items:center;gap:12px', '<i style="display:block;width:16px;height:16px;border-radius:50%;background:#6FD6F2"></i><span></span>');
+var eb = D('o', 'left:150px;top:150px;font:700 30px/1 Mukta;letter-spacing:.06em;color:#C3D0D8;display:flex;align-items:center;gap:12px', '<i style="display:block;flex:none;margin-right:14px;width:16px;height:16px;border-radius:50%;background:#6FD6F2"></i><span></span>');
 var ebTxt = eb.querySelector('span'), ebDot = eb.querySelector('i');
 
 // helpers to draw shapes
@@ -155,13 +155,13 @@ A.ledge = S('rect', { x: 200, y: 950, width: 680, height: 34, rx: 10, fill: '#1B
 A.sh = [0,1,2].map(function (i) { return S('ellipse', { cx: 330 + i * 210, cy: 952, rx: 78, ry: 9, fill: 'rgba(0,0,0,.45)' }, A.g); });
 A.b = [bucket(A.g, 330, 860, 1), bucket(A.g, 540, 860, 1), bucket(A.g, 750, 860, 1)];
 A.h1 = D('head o', 'left:150px;top:220px;width:768px;text-align:center', '<span style="font:400 124px/1 Rozha;color:#F4FAFD;text-shadow:0 0 22px rgba(13,23,36,.95),0 6px 20px rgba(13,23,36,.9),0 2px 4px #0D1724">3 बाल्टी पानी</span>');
-A.h2 = D('head o', 'left:150px;top:1030px;width:768px;text-align:center;font-size:70px;text-shadow:0 0 18px rgba(13,23,36,.95),0 4px 14px rgba(13,23,36,.9)', 'और पूरा खेत <span style="color:#FF8A7A">गायब!</span>');
+A.h2 = D('head o', 'left:150px;top:1030px;width:768px;text-align:center;font-size:70px;text-shadow:0 0 18px rgba(13,23,36,.95),0 4px 14px rgba(13,23,36,.9)', 'और पूरे खेत पर <span style="color:#FF8A7A">कोहरा!</span>');
 
 // ================= B: Agra, 18 Dec 2025 — visibility 0 m =================
 var B = {};
-B.card = D('glass o', 'left:170px;top:300px;width:728px;height:430px;padding:34px 40px', '<div class="sm" style="letter-spacing:.08em">मौसम विभाग (IMD) · 18 दिसंबर 2025</div><div class="lab" style="margin-top:14px;font-size:40px">आगरा · कानपुर</div><div style="margin-top:6px;font:700 32px/1 Mukta;color:#C3D0D8">दृश्यता</div><div style="display:flex;align-items:baseline;gap:18px;margin-top:4px"><span class="hero" id="bNum" style="color:#FF6B5B;font-size:190px">0</span><span style="font:800 64px/1 Mukta;color:#FF6B5B">मीटर</span></div>');
+B.card = D('glass o', 'left:170px;top:380px;width:728px;height:520px;padding:44px 40px', '<div class="sm" style="letter-spacing:.08em">मौसम विभाग (IMD) · 18 दिसंबर 2025</div><div class="lab" style="margin-top:14px;font-size:40px">आगरा · कानपुर</div><div style="margin-top:6px;font:700 32px/1 Mukta;color:#C3D0D8">दृश्यता</div><div style="display:flex;align-items:baseline;gap:18px;margin-top:4px"><span class="hero" id="bNum" style="color:#FF6B5B;font-size:190px">0</span><span style="font:800 64px/1 Mukta;color:#FF6B5B">मीटर</span></div>');
 B.num = B.card.querySelector('#bNum');
-B.src = D('chip o', 'left:170px;top:760px;border-color:rgba(232,238,242,.4);color:#C3D0D8;background:rgba(13,23,36,.55)', 'स्रोत: IMD प्रेस विज्ञप्ति, 18.12.2025');
+B.src = D('chip o', 'left:170px;top:950px;border-color:rgba(232,238,242,.4);color:#C3D0D8;background:rgba(13,23,36,.55)', 'IMD 18.12.2025: रीडिंग 0 मीटर · गिनती प्रतीकात्मक');
 
 // ================= C: IMD ladder (verified bands only) =================
 var C = {};
@@ -186,7 +186,7 @@ Q.drop = S('path', { d: dropPath(540, 720, 150), fill: 'rgba(111,214,242,.10)', 
 Q.cl = 'qclip'; S('clipPath', { id: Q.cl }, defs).innerHTML = '<path d="' + dropPath(540, 720, 150) + '"/>';
 Q.lvl = S('rect', { x: 380, y: 950, width: 320, height: 0, fill: 'url(#water)', 'clip-path': 'url(#qclip)', opacity: .9 }, sv);
 Q.qm = D('o', 'left:440px;top:600px;width:200px;text-align:center;font:400 230px/1 Rozha;color:#E8EEF2', '?');
-Q.h = D('head o', 'left:150px;top:260px;width:768px;text-align:center', 'कोहरे में <span style="color:#6FD6F2">कितना पानी?</span>');
+Q.h = D('head o', 'left:150px;top:260px;width:768px;text-align:center', 'आम कोहरे में <span style="color:#6FD6F2">कितना पानी?</span>');
 
 // ================= E: a cloud on the ground + the night (ground loses heat) =================
 var E = {};
@@ -200,8 +200,8 @@ E.cloud = S('g', {}, E.g);
 E.arrows = S('g', {}, E.g);
 E.arr = []; for (i = 0; i < 7; i++) { var ax = 200 + i * 112; E.arr.push(S('path', { d: 'M' + ax + ',1030 l0,-150 m-22,26 l22,-26 l22,26', stroke: '#FFB547', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, E.arrows)); }
 E.h = D('head o', 'left:150px;top:240px;width:768px;text-align:center;font-size:62px', 'ज़मीन पर उतरा <span style="color:#6FD6F2">बादल</span>');
-E.l1 = D('chip o', 'left:170px;top:880px;border-color:#E8EEF2;color:#E8EEF2;background:rgba(13,23,36,.6)', 'साफ़ आसमान');
-E.l2 = D('chip o', 'left:620px;top:880px;border-color:#E8EEF2;color:#E8EEF2;background:rgba(13,23,36,.6)', 'शांत हवा');
+E.l1 = D('chip o', 'left:170px;top:640px;border-color:#E8EEF2;color:#E8EEF2;background:rgba(13,23,36,.6)', 'साफ़ आसमान');
+E.l2 = D('chip o', 'left:620px;top:640px;border-color:#E8EEF2;color:#E8EEF2;background:rgba(13,23,36,.6)', 'शांत हवा');
 E.l3 = D('lab o', 'left:150px;top:1120px;width:768px;text-align:center;color:#FFB547', 'ज़मीन गर्मी छोड़ती है → ठंडी');
 E.thermo = D('glass o', 'left:770px;top:1120px;width:150px;height:90px;display:flex;align-items:center;justify-content:center;font:800 44px/1 Mukta;color:#6FD6F2', '');
 
@@ -224,16 +224,16 @@ F.tag = D('chip o', 'left:545px;top:1180px;border-color:#FFB547;color:#FFB547;ba
 // ================= H: the calculation — 1 hectare field, fog 100 m deep (assumed) =================
 var H = {};
 H.g = S('g', {});
-function iso(x, y, z) { return [540 + (x - y) * 2.6, 1000 + (x + y) * 1.3 - z * 3.2]; }   // 100 m -> 260 px across
+function iso(x, y, z) { return [540 + (x - y) * 2.6, 830 + (x + y) * 1.3 - z * 3.2]; }   // 100 m -> 260 px across
 function poly(pts) { return 'M' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' L') + 'Z'; }
 H.field = S('path', { d: poly([iso(0, 0, 0), iso(100, 0, 0), iso(100, 100, 0), iso(0, 100, 0)]), fill: '#5F7F2C', stroke: '#E9D86A', 'stroke-width': 4 }, H.g);
 H.rows = S('g', {}, H.g); for (i = 1; i < 10; i++) { var a1 = iso(i * 10, 0, 0), b1 = iso(i * 10, 100, 0); S('line', { x1: a1[0], y1: a1[1], x2: b1[0], y2: b1[1], stroke: '#E9D86A', 'stroke-opacity': .35, 'stroke-width': 3 }, H.rows); }
 H.boxL = S('path', { fill: 'rgba(232,238,242,.35)', stroke: '#E8EEF2', 'stroke-width': 3 }, H.g);
 H.boxR = S('path', { fill: 'rgba(232,238,242,.22)', stroke: '#E8EEF2', 'stroke-width': 3 }, H.g);
 H.boxT = S('path', { fill: 'url(#cubeT)', stroke: '#E8EEF2', 'stroke-width': 3 }, H.g);
-H.l1 = D('lab o', 'left:180px;top:1180px', '100 मीटर');
-H.l2 = D('lab o', 'left:740px;top:1180px', '100 मीटर');
-H.l3 = D('o', 'left:840px;top:620px;text-align:left', '<div class="lab">100 मी</div><div class="chip" style="margin-top:8px;border-color:#FFB547;color:#FFB547;font-size:24px;padding:4px 14px">माना</div>');
+H.l1 = D('lab o', 'left:180px;top:1010px', '100 मीटर');
+H.l2 = D('lab o', 'left:740px;top:1010px', '100 मीटर');
+H.l3 = D('o', 'left:840px;top:450px;text-align:left', '<div class="lab">100 मी</div><div class="chip" style="margin-top:8px;border-color:#FFB547;color:#FFB547;font-size:24px;padding:4px 14px">माना</div>');
 H.h = D('head o', 'left:150px;top:230px;width:768px;text-align:center;font-size:62px', '1 हेक्टेयर खेत');
 
 // ================= I: 10 lakh m3; each m3 holds 1/20 g =================
@@ -285,7 +285,8 @@ M.rays = S('g', {}, M.g); M.ry = []; for (i = 0; i < 18; i++) M.ry.push(S('path'
 M.ruler = S('g', {}, M.g);
 S('line', { x1: 210, y1: 1080, x2: 900, y2: 1080, stroke: '#E8EEF2', 'stroke-width': 5 }, M.ruler);
 for (i = 0; i <= 5; i++) S('line', { x1: 210 + i * 138, y1: 1064, x2: 210 + i * 138, y2: 1096, stroke: '#E8EEF2', 'stroke-width': 5 }, M.ruler);
-M.rl = D('lab o', 'left:150px;top:1110px;width:768px;text-align:center', '0 ——— <span style="color:#FF6B5B">50 मीटर</span>');
+M.rl = D('lab o', 'left:150px;top:1100px;width:768px;text-align:center', 'दूरी बढ़ती है <span style="color:#FF6B5B">→ दिखना घटता है</span>');
+M.note = D('glass o', 'left:170px;top:1160px;width:728px;padding:14px 24px;text-align:center', '<div class="lab" style="font-size:32px;white-space:normal;line-height:1.25">सबसे घने कोहरे (&lt;50 मीटर) में इससे <span style="color:#FF6B5B">कई गुना</span> ज़्यादा पानी</div><div class="sm" style="font-size:22px;margin-top:4px">हमारा अनुमान · Kunkel (1984) संबंध से, माप नहीं</div>');
 M.h = D('head o', 'left:150px;top:250px;width:768px;text-align:center;font-size:60px', 'रोशनी <span style="color:#FFB547">बिखर</span> जाती है');
 
 // ================= N: send prompt =================
@@ -298,7 +299,7 @@ O.pic = D('o', 'left:390px;top:330px;width:300px;height:300px;border-radius:50%;
 O.name = D('o', 'left:150px;top:670px;width:768px;text-align:center;font:800 76px/1 Mukta;color:#E8EEF2', 'nerdlogic.co');
 O.btns = D('o', 'left:150px;top:800px;width:768px', '<div style="display:flex;justify-content:center;gap:22px">' + ['LIKE', 'SHARE', 'SUBSCRIBE'].map(function (b, i) { return '<div class="chip" style="font:800 40px/1 Mukta;padding:20px 30px;text-shadow:none;border-color:' + (i === 2 ? '#FF6B5B' : '#6FD6F2') + ';color:' + (i === 2 ? '#0D1724' : '#E8EEF2') + ';background:' + (i === 2 ? '#FF6B5B' : 'rgba(13,23,36,.6)') + '">' + b + '</div>'; }).join('') + '</div>');
 O.btn = O.btns.querySelectorAll('.chip');
-O.loop = D('o', 'left:150px;top:960px;width:768px;text-align:center;font:400 62px/1 Rozha;color:#6FD6F2', '3 बाल्टी पानी = पूरा खेत गायब');
+O.loop = D('o', 'left:150px;top:960px;width:768px;text-align:center;font:400 62px/1.15 Rozha;color:#F4FAFD;text-shadow:0 0 20px rgba(13,23,36,.95),0 4px 14px rgba(13,23,36,.9)', '3 बाल्टी पानी = पूरे खेत का कोहरा');
 
 // ---------- captions: phrase chunks, current word highlighted ----------
 var CH = [];
@@ -328,7 +329,7 @@ function drawCap(t) {
 }
 
 // ---------- the frame ----------
-var EB = { A: 'कोहरा कैसे बनता है?', B: 'आगरा, पिछली सर्दी', C: 'मौसम विभाग का पैमाना', Dq: 'आज का सवाल', E: 'रात का खेल', F: 'भाप से बूँद', H: 'हिसाब · 1', I: 'हिसाब · 2', J: 'जवाब', K: 'तुलना', L: 'राज़', M: 'दिखता क्यों नहीं', N: 'भेजो', O: 'nerdlogic.co' };
+var EB = { A: 'कोहरा कैसे बनता है?', B: 'आगरा · फ़ोटो प्रतीकात्मक', C: 'मौसम विभाग का पैमाना', Dq: 'आज का सवाल', E: 'रात का खेल', F: 'भाप से बूँद', H: 'हिसाब · 1', I: 'हिसाब · 2', J: 'जवाब', K: 'तुलना', L: 'राज़', M: 'दिखता क्यों नहीं', N: 'भेजो', O: 'nerdlogic.co' };
 var ALL = [A, B, C, Q, E, F, H, I, J, K, L, M, N, O];
 var OVX = [].slice.call(ov.querySelectorAll('.x')).filter(function (e) { return e !== eb; }), SVX = [].slice.call(sv.children).filter(function (e) { return e !== defs; });
 function hideAll() { OVX.forEach(hide); SVX.forEach(function (e) { sOp(e, 0); }); }
@@ -346,7 +347,7 @@ window.__seek = function (t) {
 
   // ---- A
   if ((v = vis('A', t)) > 0) {
-    var e = SCm.A[3], tg = wf('g1', 'गायब');
+    var e = SCm.A[3], tg = wf('g1', 'कोहरा');
     kb('field', v, u(t, 0, e), 1.0, 1.14, 0, 0, 40, -30, 0, .82);
     credTxt = CRED.field; fogD = .35 + .65 * eio(u(t, tg - .4, 1.0));
     sOp(A.g, v);
@@ -400,7 +401,7 @@ window.__seek = function (t) {
     show(E.l1, v * eo(u(t, wf('g5', 'साफ़'), .3))); show(E.l2, v * eo(u(t, wf('g5', 'शांत'), .3)));
     var ka = u(t, wf('g5', 'गर्मी'), .3);
     E.arr.forEach(function (a, i) { var ph = ((t * .9 + i * .37) % 1); a.setAttribute('transform', 'translate(0,' + (-120 * ph) + ')'); a.setAttribute('opacity', ka * (1 - ph) * .95); });
-    show(E.l3, v * eo(ka)); show(E.thermo, v * eo(ka)); E.thermo.textContent = (14 - Math.round(8 * u(t, wf('g5', 'गर्मी'), ge('g5') - wf('g5', 'गर्मी') + .4))) + '°C';
+    show(E.l3, v * eo(ka));
   }
   // ---- F
   if ((v = vis('F', t)) > 0) {
@@ -417,7 +418,7 @@ window.__seek = function (t) {
   // ---- H
   if ((v = vis('H', t)) > 0) {
     var s5 = SCm.H[2], e5 = SCm.H[3], th = wf('g7', 'हेक्टेयर'), tz = wf('g7', 'ऊँचा');
-    kb('field2', v, u(t, s5, e5 - s5), 1.0, 1.1, 0, 0, 0, 0, 6, .32); credTxt = CRED.field2;
+    kb('field2', v, u(t, s5, e5 - s5), 1.0, 1.1, 0, 0, 0, 0, 6, .5); credTxt = CRED.field2;
     sOp(H.g, v); fogD = .1; fogY = 200;
     var kf2 = eo(u(t, s5 + .1, .5)); H.g.setAttribute('transform', 'translate(0,' + (40 * (1 - kf2)) + ')');
     var zz = 100 * eio(u(t, wf('g7', 'कोहरा') - .1, tz - wf('g7', 'कोहरा') + .5));
@@ -429,7 +430,7 @@ window.__seek = function (t) {
   // ---- I
   if ((v = vis('I', t)) > 0) {
     var s6 = SCm.I[2], th2 = wf('g8', 'हर');
-    kb('hum', v, u(t, s6, SCm.I[3] - s6), 1.05, 1.15, 30, -30, 0, 0, 7, .3); credTxt = CRED.hum;
+    kb('hum', v, u(t, s6, SCm.I[3] - s6), 1.05, 1.15, 30, -30, 0, 0, 7, .46); credTxt = CRED.hum;
     sOp(I.g, v); fogD = .1;
     var kn2 = eo(u(t, s6 + .05, .9)); I.num.textContent = inr(Math.round(VOL * kn2));
     show(I.n, v * eo(u(t, s6 + .05, .3)));
@@ -440,7 +441,7 @@ window.__seek = function (t) {
   // ---- J
   if ((v = vis('J', t)) > 0) {
     var s7 = SCm.J[2], tl = wf('g9', 'पचास');
-    kb('field', v, u(t, s7, SCm.J[3] - s7), 1.1, 1.2, 0, 0, 0, -40, 7, .3); credTxt = CRED.field;
+    kb('field', v, u(t, s7, SCm.J[3] - s7), 1.1, 1.2, 0, 0, 0, -40, 7, .46); credTxt = CRED.field;
     sOp(J.g, v); fogD = .1;
     var kw = eio(u(t, s7 + .2, tl - s7 + .3)), lit = WATER_L * kw; J.num.textContent = Math.round(lit);
     show(J.n, v * eo(u(t, s7 + .1, .3)), 0, 1 + .06 * Math.max(0, 1 - Math.abs(t - tl - .3) / .3));
@@ -450,7 +451,7 @@ window.__seek = function (t) {
   // ---- K
   if ((v = vis('K', t)) > 0) {
     var s8 = SCm.K[2], tb2 = wf('g10', 'बूँद');
-    kb('street', v, u(t, s8, SCm.K[3] - s8), 1.05, 1.15, -30, 30, 0, 0, 7, .3); credTxt = CRED.street;
+    kb('street', v, u(t, s8, SCm.K[3] - s8), 1.05, 1.15, -30, 30, 0, 0, 7, .46); credTxt = CRED.street;
     sOp(K.g, v); fogD = .12;
     K.cube.setAttribute('transform', 'translate(540,820) rotate(' + (3 * Math.sin(t * 1.1)) + ')');
     var kd = u(t, tb2 - .2, .6); K.drop.setAttribute('transform', 'translate(0,' + (-260 * (1 - eo(kd)) + 6 * Math.sin(t * 4)) + ')'); K.drop.setAttribute('opacity', kd > 0 ? 1 : 0);
@@ -459,11 +460,11 @@ window.__seek = function (t) {
   // ---- L
   if ((v = vis('L', t)) > 0) {
     var s9 = SCm.L[2], tk = wf('g11', 'करोड़'), tsplit = wf('g11', 'बारीक') - .3;
-    kb('tajw', v, u(t, s9, SCm.L[3] - s9), 1.15, 1.3, 0, 0, 0, 0, 8, .28); credTxt = CRED.tajw;
+    kb('tajw', v, u(t, s9, SCm.L[3] - s9), 1.15, 1.3, 0, 0, 0, 0, 8, .44); credTxt = CRED.tajw;
     fogD = .2 + .5 * u(t, tsplit, 1.5); fogY = 500;
     var ks = u(t, tsplit - .5, 1.6);
     sOp(L.drop, v * (1 - u(t, tsplit - .1, .25))); L.drop.setAttribute('transform', 'translate(0,' + 6 * Math.sin(t * 5) + ')');
-    var n = Math.round(1 + (DROPLETS - 1) * Math.pow(eio(u(t, s9 + .3, tk - s9)), 3));
+    var n = Math.round(1 + (DROPLETS - 1) * Math.pow(eio(u(t, s9 + .3, tk - s9 - .4)), 3));
     L.num.textContent = n >= 1e7 ? '1 करोड़+' : inr(n);
     show(L.n, v * eo(u(t, s9 + .1, .3))); show(L.l, v * eo(u(t, tk, .35))); show(L.tag, v * eo(u(t, tk + .4, .35)));
     if (ks > 0) { pc.globalAlpha = v; var NN = 900; for (var q = 0; q < NN; q++) { var ang2 = hash(q * 3 + 1) * 6.283, rad = (60 + 420 * Math.sqrt(hash(q * 3 + 2))) * eio(ks), dx = Math.cos(ang2) * rad + 18 * Math.sin(t * .8 + q), dy = Math.sin(ang2) * rad * .9 + 14 * Math.cos(t * .7 + q * 1.3); pc.fillStyle = 'rgba(189,240,252,' + (.35 + .5 * hash(q * 3 + 3)) + ')'; pc.beginPath(); pc.arc(540 + dx, 820 + dy, 2 + 3.5 * hash(q * 7), 0, 6.283); pc.fill(); } pc.globalAlpha = 1; }
@@ -477,8 +478,8 @@ window.__seek = function (t) {
     var kb2 = eo(u(t, sA + .1, .6)); M.beam.setAttribute('opacity', .85 * kb2);
     M.ry.forEach(function (r, i) { var ph = (t * 1.2 + hash(i + 3)) % 1, x0 = 260 + 560 * hash(i + 11), y0 = 760 + (x0 - 210) * (hash(i + 19) - .5) * .55, ang3 = (hash(i + 29) - .5) * 4; set(r, { d: 'M' + (x0 - 40) + ',' + (y0 - (x0 - 210) * .0) + ' L' + x0 + ',' + y0 + ' L' + (x0 + Math.cos(ang3) * 60 * ph) + ',' + (y0 + Math.sin(ang3) * 60 * ph), opacity: kb2 * (1 - ph) * .9 }); });
     pc.globalAlpha = v * kb2; for (var q2 = 0; q2 < 420; q2++) { var px = 220 + 680 * hash(q2 * 5 + 1), spread = (px - 210) * .29, py2 = 760 + (hash(q2 * 5 + 2) * 2 - 1) * spread; py2 += 10 * Math.sin(t * 1.5 + q2); pc.fillStyle = 'rgba(255,227,168,' + (.25 + .6 * hash(q2 * 5 + 3)) * (1 - (px - 210) / 800) + ')'; pc.beginPath(); pc.arc(px + ((t * 30 * hash(q2)) % 30), py2, 2 + 2.5 * hash(q2 * 5 + 4), 0, 6.283); pc.fill(); } pc.globalAlpha = 1;
-    show(M.h, v * eo(u(t, sA + .1, .35))); show(M.rl, v * eo(u(t, wf('g12', 'पचास'), .35)));
-    M.ruler.setAttribute('opacity', eo(u(t, wf('g12', 'पचास') - .2, .4)));
+    show(M.h, v * eo(u(t, sA + .1, .35))); show(M.rl, v * eo(u(t, wf('g12', 'दूर'), .35))); show(M.note, v * eo(u(t, wf('g12', 'साफ़') + .3, .4)));
+    M.ruler.setAttribute('opacity', eo(u(t, wf('g12', 'दूर') - .2, .4)));
   }
   // ---- N
   if ((v = vis('N', t)) > 0) {
@@ -490,7 +491,7 @@ window.__seek = function (t) {
   // ---- O (end card >= 2.5 s, a visible change every ~1 s, loops to frame 0)
   if ((v = vis('O', t)) > 0) {
     var sC = SCm.O[2];
-    kb('field', v, u(t, sC, DUR - sC), 1.25, 1.0, 0, 0, -60, 40, 6 * (1 - u(t, DUR - 1.4, 1.2)), .45 + .55 * u(t, DUR - 1.4, 1.2));
+    kb('field', v, u(t, sC, DUR - sC), 1.25, 1.0, 0, 0, -60, 40, 6 * (1 - u(t, DUR - 1.4, 1.2)), .45 + .3 * u(t, DUR - 1.4, 1.2));
     credTxt = CRED.field; fogD = .5 + .3 * u(t, DUR - 1.4, 1.2);
     show(O.pic, v * eo(u(t, sC + .1, .35)), 0, .9 + .1 * back(u(t, sC + .1, .45)));
     show(O.name, v * eo(u(t, sC + .3, .35)));
