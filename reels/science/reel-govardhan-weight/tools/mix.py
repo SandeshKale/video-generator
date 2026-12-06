@@ -116,7 +116,19 @@ rain_duck = 1 - .6 * vad; L *= rain_duck; Rr *= rain_duck     # rain + SFX bus d
 dl = int(.013 * SR); mR[:] = np.r_[np.zeros(dl, 'float32'), mR[:-dl]] * .9 + mR * .1
 VG = float(os.environ.get('VG', '1.35'))
 MUS = float(os.environ.get('MUS', '.25')); L *= float(os.environ.get('AMB', '.35')); Rr *= float(os.environ.get('AMB', '.35'))
-L += mL * MUS + voice * VG; Rr += mR * MUS + voice * VG
+# sub weight under the reveals (thin sub band in the last review): a short 49 Hz swell on the question, the tonnage, the tower count, the payoff
+def subhit(g=1.0, d=1.2):
+    n = int(d * SR); tt = np.arange(n) / SR; y = np.sin(2 * np.pi * 49 * tt) * np.minimum(1, tt / .03) * np.exp(-tt / .45); return (y * g).astype('float32')
+for tt0 in (wt('g4', 5), wt('g8', 13), wt('g9', 11), wt('g10', 9)):
+    x = subhit(.9); put(x, tt0, 1, 0, MB)
+# voice protect: music + rain + SFX held >= 16 dB under the voice on every 100 ms of speech (house rule: min >= 13 dB on the report)
+mL *= MUS; mR *= MUS
+restm = (L + mL + Rr + mR) / 2; vv0 = voice * VG; w = int(.1 * SR)
+re = np.sqrt(uniform_filter1d(restm ** 2, w)) + 1e-9; ve = np.sqrt(uniform_filter1d(vv0 ** 2, w))
+gp = np.where(vad > .3, np.clip(ve / (re * 10 ** (16 / 20)), 0, 1), 1.0).astype('float32')
+gp = -uniform_filter1d(-gp, int(.08 * SR)); from scipy.ndimage import minimum_filter1d; gp = uniform_filter1d(minimum_filter1d(gp, int(.12 * SR)), int(.06 * SR))
+for arr in (L, Rr, mL, mR): arr *= gp
+L += mL + voice * VG; Rr += mR + voice * VG
 # end: let it ring, short fade in the last 0.4 s
 fo = int(.4 * SR); L[-fo:] *= np.linspace(1, .55, fo); Rr[-fo:] *= np.linspace(1, .55, fo)
 mix = np.stack([L, Rr], 1); mix /= np.abs(mix).max() * 1.05
