@@ -1,5 +1,19 @@
 # Scorecard — reel-govardhan-weight
 
+## Rounds 4–9 (5–6 Dec 2026): fresh independent reviewer each round, audio judged from earshot only (not auditioned)
+
+| Round | Hook | Clarity | Visual | Motion | Accuracy | Audio | Text | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| 4 | 8 | 8 | 7 | 7 | 9 | 8 | 7 | not shippable |
+| 5 | 7 | 9 | 8 | 7 | 9 | 8 | 8 | not shippable |
+| 6 | 7 | 8 | 7 | 7 | 8 | 8 | 7 | not shippable |
+| 7 | 6 | 8 | 7 | 6 | 8 | 7 | 7 | not shippable |
+| 8 | 7 | 8 | 7 | 7 | 8 | 8 | 7 | not shippable |
+| 9 (final, commit eee7af6f) | 7 | 9 | 8 | 7 | 9 | 8 | 7 | **not shippable** (Hook, Motion, Text at 7) |
+
+Round 9 open defects: the hook picture shows no lifted mountain at frame 0 (the hill is the pink mass; no hero video exists); 0–6 s and 8–14 s holds move only by rain, slow push and caption highlight; credit lines (~30 px) are small at phone width; the caption over the Eiffel lattice has no scrim; audio minors (realness p 0.67, thin sub-bass, hit density 1.75/s vs 1.6 target).
+Gates at the final render: text-audit 0 safe-zone breaches, change-cadence 0 stretches over 2 s (longest 1.25 s), earshot launch-grade (0 critical, 0 major), -14.0 LUFS, -1.8 dBTP, voice over rest median 21.6 dB / min 13.9 dB (measured, not auditioned).
+
 ## Round 3 (5 Dec 2026): re-render with openly licensed paintings and photos — fresh independent reviewer
 Reviewer: a fresh agent that didn't build the reel. It extracted frames (every 1 s plus 9 cut points), viewed contact sheets at full and phone size, and ran a frame-diff. Audio was judged from the earshot report only (not auditioned).
 
