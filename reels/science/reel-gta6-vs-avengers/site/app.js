@@ -73,7 +73,7 @@
   var cC1 = E('left:150px;top:270px;color:var(--gold);', 't chip ol dv', 'GTA 6 · 1 दिन');
   var cC2 = E('left:520px;top:270px;color:#c9bfff;', 't chip ol dv', 'Endgame · पूरी ज़िंदगी');
   var cVs = E('left:150px;top:350px;width:768px;text-align:center;font-size:40px;color:var(--mute);', 't olt dv', '$3.79 अरब  &gt;  $2.94 अरब');
-  var cL = E('left:150px;top:420px;width:768px;text-align:center;font-size:76px;', 't big ol', 'आज गेम, फिल्म से बड़ा है');
+  var cL = E('left:150px;top:420px;width:768px;text-align:center;font-size:76px;', 't big ol', 'आज गेम, फिल्मों को टक्कर देते हैं');
 
   // ---------- PAYOFF : honesty, send, end card
   var pH = E('left:150px;top:250px;width:768px;text-align:center;font-size:54px;color:var(--gold);', 't big ol', 'एक सच');
