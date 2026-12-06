@@ -15,9 +15,9 @@ if mode == 'bg':
     segs = []
     for k, c in enumerate(CUTS):
         last = k == len(CUTS) - 1
-        slot = (c['dst_out'] - c['dst_in']) + (0 if last else XF)          # extend into the next segment for the dissolve
+        xn = 0 if last else CUTS[k + 1].get('xf', XF); slot = (c['dst_out'] - c['dst_in']) + xn          # extend into the next segment for the dissolve
         src = c['src_out'] - c['src_in']; f = src / slot                    # playback speed (<1 = slowed)
-        vf = ['delogo=x=626:y=1238:w=70:h=32']
+        vf = ['delogo=x=626:y=1238:w=70:h=32'] + ([c['pre']] if c.get('pre') else [])
         if f < .95: vf += [f'setpts=PTS/{f:.5f}', f'minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1']
         else: vf += [f'setpts=PTS/{f:.5f}', f'fps={FPS}']
         z = c.get('zoom', 0.0)                                                # slow camera push (+) or pull (-) across the slot, pure function of t
@@ -31,8 +31,8 @@ if mode == 'bg':
     inp = []; [inp.extend(['-i', s]) for s, _ in segs]
     fc = []; prev = '[0:v]'; acc = segs[0][1]
     for k in range(1, len(segs)):
-        off = acc - XF; lab = f'[x{k}]'
-        fc.append(f'{prev}[{k}:v]xfade=transition=fade:duration={XF}:offset={off:.4f}{lab}'); prev = lab; acc = acc - XF + segs[k][1]
+        xf = CUTS[k].get('xf', XF); off = acc - xf; lab = f'[x{k}]'
+        fc.append(f'{prev}[{k}:v]xfade=transition=fade:duration={xf}:offset={off:.4f}{lab}'); prev = lab; acc = acc - xf + segs[k][1]
     run(['ffmpeg', '-v', 'error', '-y'] + inp + ['-filter_complex', ';'.join(fc), '-map', prev, '-frames:v', str(round(DUR * FPS)),
          '-c:v', 'libx264', '-preset', 'fast', '-crf', '12', '-pix_fmt', 'yuv420p', W + '/bg.mp4'])
 if mode == 'final':

@@ -84,10 +84,11 @@
   var pQ = E('left:150px;top:430px;width:768px;text-align:center;font-size:48px;color:var(--gold2);background:rgba(8,7,14,.74);border-radius:22px;padding:8px 0 14px;', 't big ol', 'अगला रिकॉर्ड कौन तोड़ेगा?');
   var pPlate = E('left:150px;top:236px;width:768px;height:292px;border-radius:26px;background:rgba(8,7,14,.74);', '', '');
   [pH, pH2, pH3, pS, pSend, pQ].forEach(function (el) { st.appendChild(el); });
-  var endc = E('left:150px;top:236px;width:768px;height:236px;border-radius:26px;background:rgba(8,7,14,.9);box-shadow:0 0 0 2px rgba(180,240,0,.35) inset;', '',
+  var endc = E('left:150px;top:180px;width:768px;height:250px;border-radius:26px;background:rgba(8,7,14,.9);box-shadow:0 0 0 2px rgba(180,240,0,.35) inset;', '',
     '<img src="profile.jpg" style="position:absolute;left:34px;top:18px;width:200px;height:200px;border-radius:50%;box-shadow:0 0 0 6px #0b0913,0 0 0 11px #b4f000,0 10px 30px rgba(0,0,0,.6)">' +
     '<div class="t big ol" style="position:absolute;left:262px;top:40px;font-size:66px;color:#f3f0e8">nerdlogic.co</div>' +
-    '<div class="t ol" style="position:absolute;left:264px;top:136px;font-family:Inter;font-weight:800;font-size:31px;letter-spacing:.02em;white-space:nowrap;color:#b4f000">LIKE · SHARE · SUBSCRIBE</div>');
+    '<div class="t ol" style="position:absolute;left:264px;top:136px;font-family:Inter;font-weight:800;font-size:31px;letter-spacing:.02em;white-space:nowrap;color:#b4f000">LIKE · SHARE · SUBSCRIBE</div>' +
+    '<div class="t" style="position:absolute;left:264px;top:196px;font-family:NotoDeva,Inter;font-weight:600;font-size:22px;color:rgba(243,240,232,.62)">AI वीडियो · AI आवाज़ (मेरी अपनी आवाज़ का क्लोन)</div>');
 
   function capAt(t) {
     var best = null;
@@ -95,14 +96,14 @@
     if (!best) { cap.style.display = 'none'; return; }
     var html = best.tok.map(function (w) { var on = t >= w[1] && t < w[2] + .06; return '<span class="w' + (on ? ' on' : '') + '">' + w[0] + '</span>'; }).join(' ');
     if (html !== capKey) { cap.innerHTML = html; capKey = html; }
-    var o = Math.min(lin(t, best.start - .15, best.start + .05), 1 - lin(t, best.end + .25, best.end + .45));
+    var o = Math.min(best.id === 'L1' ? 1 : lin(t, best.start - .15, best.start + .05), 1 - lin(t, best.end + .25, best.end + .45));
     show(cap, o);
   }
   function fmt(x, d) { return x.toFixed(d); }
 
   window.__seek = function (t) {
     // HOOK: odometer from frame 0, lands on "उनासी"
-    var tN = CUE('L1', 'उनासी') + .25, wH = 1 - lin(t, B.stakes - .1, B.stakes + .2);
+    var tN = CUE('L1', 'उनासी') + .25, wH = t < B.stakes ? 1 : 0;   // hard out on the clip cut (no fade over the coins)
     var u = eo(lin(t, 0, tN)); hkN.textContent = '$' + fmt(3.79 * (.26 + .74 * u), 2) + ' अरब';
     var slam = t < tN ? 1 : 1 + .14 * Math.exp(-(t - tN) * 9) * Math.cos((t - tN) * 30);
     show(hk1, wH); show(hkN, wH, 0, 0, slam); show(hkS, wH * lin(t, tN, tN + .3));
@@ -119,7 +120,7 @@
     show(aC1, wA * pop(t, CUE('L7', 'फिल्म')), 0, 0, pop(t, CUE('L7', 'फिल्म')));
     show(aC2, wA * pop(t, CUE('L7', 'खेल')), 0, 0, pop(t, CUE('L7', 'खेल')));
     // BEAT B
-    var wB = win(t, B.b, B.c, .25, .3), tP = LN.L8.start + .55;
+    var wB = win(t, B.b, B.c, .25, .04), tP = LN.L8.start + .55;
     show(bNS, wB * lin(t, B.b, B.b + .3));
     show(scrim, wB * lin(t, tP - .2, tP + .35)); var pO = wB * lin(t, tP, tP + .35); show(panel, pO, 0, 30 * (1 - eo(lin(t, tP, tP + .35))));
     var tE = CUE('L9', 'चौरानवे'), tE0 = LN.L9.start;
@@ -162,7 +163,7 @@
     var tQ = LN.L16.start, tC = Math.min(tQ + .2, DUR - 3.2), pc = pop(t, tC, .4), eOut = 1 - lin(t, tC - .3, tC);
     show(pS, wE * eOut * pop(t, tS), 0, 0, pop(t, tS)); show(pSend, wE * eOut * pop(t, Math.max(tS, CUE('L15', 'भेजो'))), 0, 0, pop(t, Math.max(tS, CUE('L15', 'भेजो'))));
     show(pPlate, Math.max(wP, wE * eOut));
-    show(pQ, pop(t, tQ), 0, t > tC - .3 ? 70 * eo(lin(t, tC - .3, tC)) : -90, pop(t, tQ));
+    show(pQ, pop(t, tQ), 0, t > tC - .3 ? 20 * eo(lin(t, tC - .3, tC)) : -90, pop(t, tQ));
     var pulse = t > tC + .5 ? 1 + .03 * Math.sin((t - tC) * 6.2) : 1;
     show(endc, pc > 0 ? 1 : 0, 0, 0, pc * pulse);
     show(tagAI, 1 - lin(t, tC - .3, tC)); var pOt = wB * lin(t, tP - .2, tP + .35); show(topS, Math.max(0, 1 - pOt));

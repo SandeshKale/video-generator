@@ -1,56 +1,59 @@
 [
  {
   "clip": "01.mp4",
-  "src_in": 1.2,
-  "src_out": 5.6,
+  "src_in": 1.8,
+  "src_out": 4.6,
   "dst_in": 0.0,
-  "dst_out": 4.05,
-  "why": "hook: door swing + coin spill (floating controller after 5.6 s cut)",
-  "zoom": 0.07
+  "dst_out": 3.987,
+  "zoom": 0.07,
+  "why": "hook: frame 0 already shows gold light in the opening door; ends before the controller rises out of the coins"
  },
  {
   "clip": "02.mp4",
   "src_in": 0.0,
   "src_out": 7.5,
-  "dst_in": 4.05,
-  "dst_out": 14.05,
-  "why": "stakes L2-L4: queue (warped hands after 7.5 s cut)",
-  "zoom": -0.06
+  "dst_in": 3.987,
+  "dst_out": 14.067,
+  "zoom": -0.06,
+  "xf": 0.03333333333333333,
+  "pre": "split[m][s];[s]crop=330:250:374:0,boxblur=22:2,format=yuva420p,geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='255*min(1,min(X/50,(H-Y)/50))'[s2];[m][s2]overlay=374:0",
+  "why": "stakes L2-L4: queue (warped hands after 7.5 s cut); generated GYRE sign blurred; hard cut with the hook headline"
  },
  {
   "clip": "03.mp4",
   "src_in": 0.0,
   "src_out": 10.0,
-  "dst_in": 14.05,
-  "dst_out": 24.0,
-  "why": "beat a L5-L7: vault opens on the day-one number",
-  "zoom": 0.06
+  "dst_in": 14.067,
+  "dst_out": 24.005,
+  "zoom": 0.06,
+  "why": "beat a L5-L7: vault opens on the day-one number"
  },
  {
   "clip": "04.mp4",
   "src_in": 0.0,
   "src_out": 10.0,
-  "dst_in": 24.0,
-  "dst_out": 43.0,
-  "why": "beat b L8-L11: coin stacks behind the opaque to-scale panel",
-  "zoom": 0.04
+  "dst_in": 24.005,
+  "dst_out": 43.095,
+  "zoom": 0.04,
+  "why": "beat b L8-L11: background only under the scrim + opaque to-scale panel (stacks ~1.9:1, not 1.29:1)"
  },
  {
   "clip": "05.mp4",
-  "src_in": 4.0,
-  "src_out": 10.0,
-  "dst_in": 43.0,
-  "dst_out": 49.0,
-  "why": "beat c L12-L13: game character vs the cinema screen (fade-in screen before 2 s cut); src 4-10 at natural speed after the cut moved to 43.0 s",
-  "zoom": 0.06
+  "src_in": 2.5,
+  "src_out": 7.5,
+  "dst_in": 43.095,
+  "dst_out": 48.995,
+  "zoom": 0.06,
+  "xf": 0.03333333333333333,
+  "why": "beat c L12-L13: cinema screen (materialises before 2 s; sun shows through the screen after ~8 s); hard cut as the panel ends"
  },
  {
   "clip": "06.mp4",
   "src_in": 0.0,
   "src_out": 10.0,
-  "dst_in": 49.0,
+  "dst_in": 48.995,
   "dst_out": 60.0,
-  "why": "payoff L14-L16 + end card: friends share the phone",
-  "zoom": -0.05
+  "zoom": -0.05,
+  "why": "payoff L14-L16 + end card: friends share the phone"
  }
 ]

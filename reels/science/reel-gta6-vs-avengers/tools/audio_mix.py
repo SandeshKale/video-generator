@@ -78,7 +78,17 @@ mg = MUSG * (1 - duck * (1 - MD)); fg = 1 - duck * (1 - FXD)
 # carve the speech band out of the bed while the voice talks
 carve = bp(mus.mean(1), 1200, 4500)
 musc = mus - (duck * .6)[:, None] * carve[:, None]
-mix = musc * mg[:, None] + (fx * fg)[:, None] + v[:, None]
+bedst = musc * mg[:, None] + (fx * fg)[:, None]
+# floor guard: wherever a voiced 250 ms window would sit < 13.5 dB over music+SFX, dip the bed there (smoothed), never the voice
+kw = int(.25 * SR); gd = np.ones(N, 'float32'); thr = np.percentile(e, 99) * .12
+for i in range(0, N - kw, kw):
+    vv = v[i:i + kw]; vr = np.sqrt((vv ** 2).mean())
+    if vr > thr:
+        br = np.sqrt((bedst[i:i + kw].mean(1) ** 2).mean()) + 1e-9; d = 20 * np.log10(vr / br)
+        if d < 13.5: gd[max(0, i - kw // 2):i + kw + kw // 2] = np.minimum(gd[max(0, i - kw // 2):i + kw + kw // 2], 10 ** (-(13.5 - d + .7) / 20))
+gd = uniform_filter1d(minimum_filter1d(gd, int(.08 * SR)), int(.08 * SR)).astype('float32')
+bedst = bedst * gd[:, None]
+mix = bedst + v[:, None]
 # ---------------- loudness to -14 LUFS with a look-ahead limiter at -1.0 dBTP
 CEIL = 10 ** (-1.0 / 20); LA = int(.003 * SR); REL = .06
 def limit(x):
@@ -94,7 +104,7 @@ sf.write(H + '/audio/final.wav', y, SR, subtype='PCM_24')
 lufs = meter.integrated_loudness(y); tp = 20 * np.log10(np.abs(resample_poly(y, 4, 1, axis=0)).max())
 # voice over (music + SFX) on voiced 250 ms windows inside speech
 gs = y.mean(1) / (np.abs(mix).max() + 1e-9)
-k = int(.25 * SR); bed = (musc * mg[:, None]).mean(1) + fx * fg
+k = int(.25 * SR); bed = bedst.mean(1)
 r = []
 for i in range(0, N - k, k):
     vv = v[i:i + k]; bb = bed[i:i + k]
