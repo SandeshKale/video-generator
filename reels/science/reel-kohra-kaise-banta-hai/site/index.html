@@ -1,0 +1,506 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<style>
+@font-face{font-family:'Mukta';font-weight:800;src:url(fonts/mukta-devanagari-800-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;font-display:block}
+@font-face{font-family:'Mukta';font-weight:800;src:url(fonts/mukta-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+00D7,U+00B3,U+00B9,U+00B2;font-display:block}
+@font-face{font-family:'Mukta';font-weight:700;src:url(fonts/mukta-devanagari-700-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;font-display:block}
+@font-face{font-family:'Mukta';font-weight:700;src:url(fonts/mukta-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+00D7,U+00B3,U+00B9,U+00B2;font-display:block}
+@font-face{font-family:'Rozha';font-weight:400;src:url(fonts/rozha-one-devanagari-400-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;font-display:block}
+@font-face{font-family:'Rozha';font-weight:400;src:url(fonts/rozha-one-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2212,U+00D7;font-display:block}
+:root{--ink:#0D1724;--ink2:#15233A;--fog:#E8EEF2;--mist:#A9BAC6;--dew:#6FD6F2;--dew2:#2BA7CF;--amber:#FFB547;--coral:#FF6B5B}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-family:'Mukta',sans-serif;color:var(--fog)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+.ph{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;opacity:0}
+.ph img{position:absolute;left:50%;top:50%;transform-origin:50% 50%}
+canvas,svg{position:absolute;left:0;top:0}
+#fog{width:1080px;height:1920px;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 74%);mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 74%)}
+#grade{position:absolute;left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,rgba(13,23,36,.55) 0%,rgba(13,23,36,0) 22%,rgba(13,23,36,0) 58%,rgba(13,23,36,.78) 76%,rgba(13,23,36,.92) 100%)}
+.o{text-shadow:0 4px 14px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.85)}
+#ov{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.x{position:absolute;opacity:0}
+.head{font:800 70px/1.12 'Mukta';letter-spacing:-.01em;color:var(--fog);white-space:nowrap}
+.hero{font:400 150px/1 'Rozha';white-space:nowrap}
+.lab{font:700 34px/1.2 'Mukta';color:var(--fog);white-space:nowrap}
+.sm{font:700 27px/1.2 'Mukta';color:var(--mist);white-space:nowrap}
+.glass{background:rgba(13,23,36,.62);border:2px solid rgba(232,238,242,.28);border-radius:30px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.chip{padding:8px 20px;border-radius:999px;font:700 28px/1.2 'Mukta';white-space:nowrap;border:2px solid}
+.grad{background:linear-gradient(180deg,#E8FBFF 0%,#6FD6F2 55%,#2BA7CF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+#cap{position:absolute;left:150px;width:768px;top:1338px;height:140px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 54px/1.3 'Mukta';color:var(--fog);z-index:6}
+#cap span{display:inline-block;margin:0 .12em}
+#cap .on{color:var(--dew)}
+#cred{position:absolute;left:150px;width:768px;top:1282px;font:700 21px/1.2 'Mukta';color:#C3D0D8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:6}
+#rule{position:absolute;left:150px;width:768px;top:1322px;height:0;border-top:2px dashed rgba(111,214,242,.45);z-index:6}
+</style></head><body><div id="stage">
+<div id="photos"></div>
+<div id="grade"></div>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<canvas id="pt" width="1080" height="1920"></canvas>
+<canvas id="fog" width="540" height="960"></canvas>
+<div id="ov"></div><div id="cred" class="o"></div><div id="rule"></div><div id="cap" class="o"></div>
+</div>
+<script src="timing.js"></script>
+<script>
+(function () {
+var T = window.TIMING, G = T.groups, DUR = T.dur, NS = 'http://www.w3.org/2000/svg';
+window.__reelDurationSec = DUR; window.__ready = false;
+// ---------- the numbers: one source of truth, every label is computed from these ----------
+var SIDE = 100, DEPTH = 100, LWC = 0.05, DROP_ML = 0.05, BUCKET_L = 18, DROPLET_MM = 0.02;
+var VOL = SIDE * SIDE * DEPTH;                 // 1,000,000 m3
+var WATER_L = VOL * LWC / 1000;                // 50 L (1 g of water = 1 mL)
+var BUCKETS = WATER_L / BUCKET_L;              // 2.78
+var DROPLETS = (DROP_ML * 1e-6) / (Math.PI / 6 * Math.pow(DROPLET_MM * 1e-3, 3));   // 1.19e7 droplets in one drop
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function u(t, t0, d) { return clamp((t - t0) / d, 0, 1); }
+function eo(x) { return 1 - Math.pow(1 - x, 3); }
+function eio(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function back(x) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+function hash(n) { var h = (n * 2654435761) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; h ^= h >>> 13; return (h & 0xffff) / 65535; }
+function inr(n) { n = Math.round(n); var s = String(n), last = s.slice(-3), rest = s.slice(0, -3); if (rest) last = ',' + last; return rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + last; }
+var Gm = {}; G.forEach(function (g) { Gm[g.id] = g; });
+function gs(id) { return Gm[id].start; } function ge(id) { return Gm[id].end; }
+function wt(id, i) { var w = Gm[id].words; return w[Math.max(0, Math.min(w.length - 1, i < 0 ? w.length + i : i))][1]; }
+function wf(id, frag, n) { var w = Gm[id].words, c = 0; for (var i = 0; i < w.length; i++) if (w[i][0].indexOf(frag) >= 0) { if (c === (n || 0)) return w[i][1]; c++; } console.warn('word not found', id, frag); return gs(id); }
+var sv = document.getElementById('sv'), ov = document.getElementById('ov'), cap = document.getElementById('cap'), cred = document.getElementById('cred');
+function S(tag, at, par) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); (par || sv).appendChild(e); return e; }
+function D(cls, css, html, par) { var e = document.createElement('div'); e.className = 'x ' + cls; e.style.cssText = css || ''; e.innerHTML = html || ''; (par || ov).appendChild(e); return e; }
+function set(e, at) { for (var k in at) e.setAttribute(k, at[k]); }
+function show(e, a, dy, sc, dx) { e.style.opacity = a; e.style.transform = 'translate(' + (dx || 0) + 'px,' + (dy || 0) + 'px)' + (sc != null ? ' scale(' + sc + ')' : ''); e.style.display = a > 0.002 ? '' : 'none'; }
+function hide(e) { e.style.opacity = 0; e.style.display = 'none'; }
+function pop(e, t, t0, dy, t1) { var k = u(t, t0, .38), o = eo(k); if (t1 != null) o *= 1 - u(t, t1 - .25, .25); show(e, o, (1 - eo(k)) * (dy == null ? 26 : dy)); return k; }
+function sOp(e, a) { e.setAttribute('opacity', a); e.style.display = a > 0.002 ? '' : 'none'; }
+var EV = [];   // picture events for the mix: [time, kind]
+
+// ---------- scenes: [id, first group, (start), (end)] ----------
+var SC = [['A', 'g1'], ['B', 'g2'], ['C', 'g3'], ['Dq', 'g4'], ['E', 'g5'], ['F', 'g6'], ['H', 'g7'], ['I', 'g8'], ['J', 'g9'], ['K', 'g10'], ['L', 'g11'], ['M', 'g12'], ['N', 'g13'], ['O', 'g14']];
+SC.forEach(function (s, i) { s.push(i ? gs(s[1]) - .22 : 0); }); SC.forEach(function (s, i) { s.push(i < SC.length - 1 ? SC[i + 1][2] : DUR + 1); });
+var SCm = {}; SC.forEach(function (s) { SCm[s[0]] = s; });
+var XF = .30;
+function vis(id, t) {   // sequential crossfade: out in the first half, in in the second (never double-exposed text)
+  var s = SCm[id], a = s[2], b = s[3];
+  if (t < a || t > b + XF / 2) return 0;
+  if (a > 0 && t < a + XF / 2) return eo(u(t, a, XF / 2));
+  if (t > b - XF / 2 && b < DUR) return 1 - u(t, b - XF / 2, XF / 2);
+  return 1;
+}
+function inS(id, t) { var s = SCm[id]; return t >= s[2] - .01 && t <= s[3] + XF; }
+SC.forEach(function (s, i) { if (i) EV.push([+s[2].toFixed(3), 'cut']); });
+
+// ---------- photos (Ken Burns, pure function of t) ----------
+var PH = {};
+function photo(id, src, w, h) { var d = document.createElement('div'); d.className = 'ph'; var im = new Image(); im.src = 'img/' + src; d.appendChild(im); document.getElementById('photos').appendChild(d); PH[id] = { el: d, im: im, w: w, h: h }; }
+photo('field', 'field.jpg', 1920, 2560); photo('path', 'path.jpg', 1920, 2550); photo('tajf', 'taj_fort.jpg', 1920, 1440); photo('tajw', 'taj_walk.jpg', 1920, 1080); photo('field2', 'field2.jpg', 1920, 1080); photo('hum', 'humayun.jpg', 1920, 1280); photo('street', 'delhi_street.jpg', 1920, 1440);
+function kb(id, a, k, z0, z1, x0, x1, y0, y1, blur, bright) {   // cover-fit, zoom z0->z1, pan in px of the frame
+  var p = PH[id]; p.el.style.opacity = a; p.el.style.display = a > .002 ? '' : 'none'; if (a <= .002) return;
+  var cov = Math.max(1080 / p.w, 1920 / p.h), z = cov * 1.1 * (z0 + (z1 - z0) * k), x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k;
+  p.im.style.width = p.w + 'px'; p.im.style.height = p.h + 'px';
+  p.im.style.transform = 'translate(-50%,-50%) translate(' + x + 'px,' + y + 'px) scale(' + z + ')';
+  p.im.style.filter = 'blur(' + (blur || 0) + 'px) brightness(' + (bright == null ? 1 : bright) + ')';
+}
+var CRED = {
+  field: 'फ़ोटो: Aryan paswan · CC BY-SA 3.0 · Wikimedia Commons',
+  path: 'फ़ोटो: AdyaUp · CC BY-SA 4.0 · Wikimedia Commons',
+  tajf: 'फ़ोटो: Rounik Ghosh · CC BY-SA 4.0 · Wikimedia Commons',
+  tajw: 'फ़ोटो: Siddhant Vohra221 · CC BY-SA 4.0 · Wikimedia Commons',
+  field2: 'फ़ोटो: Saikumar45 · CC BY-SA 4.0 · Wikimedia Commons',
+  hum: 'फ़ोटो: Sudipta Maulik · CC BY-SA 4.0 · Wikimedia Commons',
+  street: 'फ़ोटो: Rohit Agarwal · CC BY-SA 4.0 · Wikimedia Commons'
+};
+window.__setCred = function (o) { for (var k in o) CRED[k] = o[k]; };
+
+// ---------- fog layer: drifting puffs (the through-line), density is a function of the story ----------
+var fc = document.getElementById('fog').getContext('2d');
+var puff = document.createElement('canvas'); puff.width = puff.height = 256;
+(function () { var c = puff.getContext('2d'), g = c.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, 'rgba(236,242,246,.55)'); g.addColorStop(.5, 'rgba(236,242,246,.22)'); g.addColorStop(1, 'rgba(236,242,246,0)'); c.fillStyle = g; c.fillRect(0, 0, 256, 256); })();
+function drawFog(t, dens, yTop) {
+  fc.clearRect(0, 0, 540, 960); if (dens <= .003) return;
+  var N = 46; fc.globalAlpha = 1;
+  for (var k = 0; k < N; k++) {
+    var sp = 6 + 14 * hash(k * 3 + 1), w = 260 + 300 * hash(k * 3 + 2), y = (yTop == null ? 120 : yTop) + (960 - (yTop == null ? 120 : yTop)) * hash(k * 3 + 3), x = ((hash(k * 5 + 7) * (540 + w) + t * sp) % (540 + w)) - w / 2 - w / 4;
+    fc.globalAlpha = clamp(dens * (.45 + .55 * hash(k * 9 + 4)), 0, 1); fc.drawImage(puff, x, y - w * .28, w, w * .56);
+  }
+  fc.globalAlpha = 1;
+}
+
+// ---------- particles canvas (droplets, scattering) ----------
+var pc = document.getElementById('pt').getContext('2d');
+
+// ---------- SVG defs ----------
+var defs = S('defs', {});
+defs.innerHTML = '<linearGradient id="water" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9BE7FA"/><stop offset="1" stop-color="#2BA7CF"/></linearGradient>'
+ + '<radialGradient id="beam" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#FFE3A8" stop-opacity=".95"/><stop offset=".5" stop-color="#FFB547" stop-opacity=".35"/><stop offset="1" stop-color="#FFB547" stop-opacity="0"/></radialGradient>'
+ + '<linearGradient id="night" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#081020"/><stop offset="1" stop-color="#1B2D45"/></linearGradient>'
+ + '<linearGradient id="cubeT" x1="0" x2="1"><stop offset="0" stop-color="#DCE8EE" stop-opacity=".55"/><stop offset="1" stop-color="#DCE8EE" stop-opacity=".25"/></linearGradient>';
+
+// ---------- persistent eyebrow + step tracker ----------
+var eb = D('o', 'left:150px;top:150px;font:700 30px/1 Mukta;letter-spacing:.06em;color:#C3D0D8;display:flex;align-items:center;gap:12px', '<i style="display:block;width:16px;height:16px;border-radius:50%;background:#6FD6F2"></i><span></span>');
+var ebTxt = eb.querySelector('span'), ebDot = eb.querySelector('i');
+
+// helpers to draw shapes
+function bucket(par, x, y, s) {   // returns {g, fill(level 0..1)}
+  var g = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + s + ')' }, par);
+  var clipId = 'bk' + Math.round(x) + '_' + Math.round(y);
+  S('clipPath', { id: clipId }, g).innerHTML = '<path d="M-60,-70 L60,-70 L48,70 L-48,70 Z"/>';
+  var wtr = S('rect', { x: -70, y: 70, width: 140, height: 0, fill: 'url(#water)', 'clip-path': 'url(#' + clipId + ')' }, g);
+  S('path', { d: 'M-60,-70 L60,-70 L48,70 L-48,70 Z', fill: 'none', stroke: '#E8EEF2', 'stroke-width': 6, 'stroke-linejoin': 'round' }, g);
+  S('path', { d: 'M-58,-70 Q0,-150 58,-70', fill: 'none', stroke: '#E8EEF2', 'stroke-width': 5 }, g);
+  S('ellipse', { cx: 0, cy: -70, rx: 60, ry: 10, fill: 'none', stroke: '#E8EEF2', 'stroke-width': 5 }, g);
+  return { g: g, fill: function (lv) { var h = 140 * clamp(lv, 0, 1); set(wtr, { y: 70 - h, height: h }); } };
+}
+function dropPath(cx, cy, r) { return 'M' + cx + ',' + (cy - r * 1.55) + ' C' + (cx + r * .55) + ',' + (cy - r * .75) + ' ' + (cx + r) + ',' + (cy - r * .25) + ' ' + (cx + r) + ',' + (cy + r * .2) + ' A' + r + ',' + r + ' 0 1 1 ' + (cx - r) + ',' + (cy + r * .2) + ' C' + (cx - r) + ',' + (cy - r * .25) + ' ' + (cx - r * .55) + ',' + (cy - r * .75) + ' ' + cx + ',' + (cy - r * 1.55) + 'Z'; }
+
+// ================= A: hook — the whole field vanishes, 3 buckets of water =================
+var A = {};
+A.g = S('g', {});
+A.ledge = S('rect', { x: 200, y: 950, width: 680, height: 34, rx: 10, fill: '#1B2B40', stroke: '#E8EEF2', 'stroke-width': 3 }, A.g);
+A.sh = [0,1,2].map(function (i) { return S('ellipse', { cx: 330 + i * 210, cy: 952, rx: 78, ry: 9, fill: 'rgba(0,0,0,.45)' }, A.g); });
+A.b = [bucket(A.g, 330, 860, 1), bucket(A.g, 540, 860, 1), bucket(A.g, 750, 860, 1)];
+A.h1 = D('head o', 'left:150px;top:220px;width:768px;text-align:center', '<span style="font:400 124px/1 Rozha;color:#F4FAFD;text-shadow:0 0 22px rgba(13,23,36,.95),0 6px 20px rgba(13,23,36,.9),0 2px 4px #0D1724">3 बाल्टी पानी</span>');
+A.h2 = D('head o', 'left:150px;top:1030px;width:768px;text-align:center;font-size:70px;text-shadow:0 0 18px rgba(13,23,36,.95),0 4px 14px rgba(13,23,36,.9)', 'और पूरा खेत <span style="color:#FF8A7A">गायब!</span>');
+
+// ================= B: Agra, 18 Dec 2025 — visibility 0 m =================
+var B = {};
+B.card = D('glass o', 'left:170px;top:300px;width:728px;height:430px;padding:34px 40px', '<div class="sm" style="letter-spacing:.08em">मौसम विभाग (IMD) · 18 दिसंबर 2025</div><div class="lab" style="margin-top:14px;font-size:40px">आगरा · कानपुर</div><div style="margin-top:6px;font:700 32px/1 Mukta;color:#C3D0D8">दृश्यता</div><div style="display:flex;align-items:baseline;gap:18px;margin-top:4px"><span class="hero" id="bNum" style="color:#FF6B5B;font-size:190px">0</span><span style="font:800 64px/1 Mukta;color:#FF6B5B">मीटर</span></div>');
+B.num = B.card.querySelector('#bNum');
+B.src = D('chip o', 'left:170px;top:760px;border-color:rgba(232,238,242,.4);color:#C3D0D8;background:rgba(13,23,36,.55)', 'स्रोत: IMD प्रेस विज्ञप्ति, 18.12.2025');
+
+// ================= C: IMD ladder (verified bands only) =================
+var C = {};
+C.g = S('g', {});
+C.bar = S('rect', { x: 250, y: 330, width: 34, height: 820, rx: 17, fill: 'rgba(232,238,242,.18)' }, C.g);
+C.fill = S('rect', { x: 250, y: 330, width: 34, height: 0, rx: 17, fill: '#6FD6F2' }, C.g);
+C.rows = [
+  { y: 360, v: '1000 मीटर से कम', l: 'कोहरा', c: '#E8EEF2' },
+  { y: 760, v: '50–199 मीटर', l: 'घना कोहरा', c: '#FFB547' },
+  { y: 1060, v: '50 मीटर से कम', l: 'बहुत घना', c: '#FF6B5B' }
+].map(function (r) {
+  var tick = S('rect', { x: 236, y: r.y - 3, width: 62, height: 6, rx: 3, fill: r.c }, C.g);
+  var d = D('o', 'left:330px;top:' + (r.y - 42) + 'px', '<div class="lab" style="color:' + r.c + ';font-size:44px">' + r.l + '</div><div class="sm" style="font-size:30px;color:#D5DEE4">' + r.v + '</div>');
+  return { tick: tick, d: d, y: r.y };
+});
+C.ptr = S('path', { d: 'M0,0 L-30,-18 L-30,18 Z', fill: '#FF6B5B' }, C.g);
+C.src = D('sm o', 'left:330px;top:1180px;font-size:24px', 'IMD श्रेणियाँ · कोहरा = 1 किमी से कम (Wikipedia: Fog)');
+
+// ================= Dq: the question =================
+var Q = {};
+Q.drop = S('path', { d: dropPath(540, 720, 150), fill: 'rgba(111,214,242,.10)', stroke: '#6FD6F2', 'stroke-width': 8 }, sv);
+Q.cl = 'qclip'; S('clipPath', { id: Q.cl }, defs).innerHTML = '<path d="' + dropPath(540, 720, 150) + '"/>';
+Q.lvl = S('rect', { x: 380, y: 950, width: 320, height: 0, fill: 'url(#water)', 'clip-path': 'url(#qclip)', opacity: .9 }, sv);
+Q.qm = D('o', 'left:440px;top:600px;width:200px;text-align:center;font:400 230px/1 Rozha;color:#E8EEF2', '?');
+Q.h = D('head o', 'left:150px;top:260px;width:768px;text-align:center', 'कोहरे में <span style="color:#6FD6F2">कितना पानी?</span>');
+
+// ================= E: a cloud on the ground + the night (ground loses heat) =================
+var E = {};
+E.g = S('g', {});
+E.sky = S('rect', { x: 0, y: 0, width: 1080, height: 1920, fill: 'url(#night)' }, E.g);
+E.stars = S('g', {}, E.g); for (var i = 0; i < 70; i++) S('circle', { cx: 160 + 760 * hash(40 + i), cy: 170 + 640 * hash(140 + i), r: 1.5 + 2.2 * hash(240 + i), fill: '#E8EEF2', opacity: .5 + .5 * hash(340 + i) }, E.stars);
+E.moon = S('circle', { cx: 790, cy: 300, r: 46, fill: '#F4EBD0' }, E.g);
+E.ground = S('path', { d: 'M0,1060 Q270,1035 540,1052 T1080,1048 L1080,1920 L0,1920 Z', fill: '#24331F' }, E.g);
+E.cloud = S('g', {}, E.g);
+[[-150, 0, 120], [-40, -40, 150], [90, -20, 130], [190, 10, 100], [20, 30, 140]].forEach(function (c) { S('circle', { cx: c[0], cy: c[1], r: c[2], fill: '#DDE6EC', opacity: .9 }, E.cloud); });
+E.arrows = S('g', {}, E.g);
+E.arr = []; for (i = 0; i < 7; i++) { var ax = 200 + i * 112; E.arr.push(S('path', { d: 'M' + ax + ',1030 l0,-150 m-22,26 l22,-26 l22,26', stroke: '#FFB547', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, E.arrows)); }
+E.h = D('head o', 'left:150px;top:240px;width:768px;text-align:center;font-size:62px', 'ज़मीन पर उतरा <span style="color:#6FD6F2">बादल</span>');
+E.l1 = D('chip o', 'left:170px;top:880px;border-color:#E8EEF2;color:#E8EEF2;background:rgba(13,23,36,.6)', 'साफ़ आसमान');
+E.l2 = D('chip o', 'left:620px;top:880px;border-color:#E8EEF2;color:#E8EEF2;background:rgba(13,23,36,.6)', 'शांत हवा');
+E.l3 = D('lab o', 'left:150px;top:1120px;width:768px;text-align:center;color:#FFB547', 'ज़मीन गर्मी छोड़ती है → ठंडी');
+E.thermo = D('glass o', 'left:770px;top:1120px;width:150px;height:90px;display:flex;align-items:center;justify-content:center;font:800 44px/1 Mukta;color:#6FD6F2', '');
+
+// ================= F: dew point + a nucleus becomes a droplet =================
+var F = {};
+F.g = S('g', {});
+F.tube = S('rect', { x: 230, y: 360, width: 60, height: 600, rx: 30, fill: 'rgba(232,238,242,.12)', stroke: '#E8EEF2', 'stroke-width': 5 }, F.g);
+F.bulb = S('circle', { cx: 260, cy: 990, r: 56, fill: '#FF6B5B', stroke: '#E8EEF2', 'stroke-width': 5 }, F.g);
+F.merc = S('rect', { x: 245, y: 500, width: 30, height: 480, rx: 15, fill: '#FF6B5B' }, F.g);
+F.dline = S('line', { x1: 200, y1: 760, x2: 470, y2: 760, stroke: '#6FD6F2', 'stroke-width': 6, 'stroke-dasharray': '16 12' }, F.g);
+F.dlab = D('lab o', 'left:330px;top:700px;color:#6FD6F2;font-size:38px', 'ओस बिंदु');
+F.tlab = D('sm o', 'left:330px;top:440px;font-size:30px;color:#D5DEE4', 'हवा का तापमान');
+F.core = S('circle', { cx: 720, cy: 690, r: 9, fill: '#8A7A66' }, F.g);
+F.shell = S('circle', { cx: 720, cy: 690, r: 9, fill: 'rgba(111,214,242,.55)', stroke: '#BDF0FC', 'stroke-width': 4 }, F.g);
+F.vap = S('g', {}, F.g); F.vp = []; for (i = 0; i < 26; i++) F.vp.push(S('circle', { r: 5, fill: '#BDF0FC', opacity: .8 }, F.vap));
+F.c1 = D('sm o', 'left:560px;top:480px;width:330px;text-align:center;font-size:28px;color:#D5DEE4', 'धूल/धुएँ का कण<br>~0.0002 मिमी');
+F.c2 = D('lab o', 'left:560px;top:900px;width:330px;text-align:center;color:#6FD6F2', 'बूँद ~0.02 मिमी');
+F.tag = D('chip o', 'left:600px;top:1180px;border-color:#FFB547;color:#FFB547;background:rgba(13,23,36,.6);font-size:24px', 'आकार हज़ारों गुना बड़ा करके');
+
+// ================= H: the calculation — 1 hectare field, fog 100 m deep (assumed) =================
+var H = {};
+H.g = S('g', {});
+function iso(x, y, z) { return [540 + (x - y) * 2.6, 1000 + (x + y) * 1.3 - z * 3.2]; }   // 100 m -> 260 px across
+function poly(pts) { return 'M' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' L') + 'Z'; }
+H.field = S('path', { d: poly([iso(0, 0, 0), iso(100, 0, 0), iso(100, 100, 0), iso(0, 100, 0)]), fill: '#5F7F2C', stroke: '#E9D86A', 'stroke-width': 4 }, H.g);
+H.rows = S('g', {}, H.g); for (i = 1; i < 10; i++) { var a1 = iso(i * 10, 0, 0), b1 = iso(i * 10, 100, 0); S('line', { x1: a1[0], y1: a1[1], x2: b1[0], y2: b1[1], stroke: '#E9D86A', 'stroke-opacity': .35, 'stroke-width': 3 }, H.rows); }
+H.boxL = S('path', { fill: 'rgba(232,238,242,.35)', stroke: '#E8EEF2', 'stroke-width': 3 }, H.g);
+H.boxR = S('path', { fill: 'rgba(232,238,242,.22)', stroke: '#E8EEF2', 'stroke-width': 3 }, H.g);
+H.boxT = S('path', { fill: 'url(#cubeT)', stroke: '#E8EEF2', 'stroke-width': 3 }, H.g);
+H.l1 = D('lab o', 'left:180px;top:1180px', '100 मीटर');
+H.l2 = D('lab o', 'left:740px;top:1180px', '100 मीटर');
+H.l3 = D('o', 'left:840px;top:620px;text-align:left', '<div class="lab">100 मी</div><div class="chip" style="margin-top:8px;border-color:#FFB547;color:#FFB547;font-size:24px;padding:4px 14px">माना</div>');
+H.h = D('head o', 'left:150px;top:230px;width:768px;text-align:center;font-size:62px', '1 हेक्टेयर खेत');
+
+// ================= I: 10 lakh m3; each m3 holds 1/20 g =================
+var I = {};
+I.n = D('o', 'left:150px;top:300px;width:768px;text-align:center', '<div class="hero grad" id="iNum" style="font-size:136px">0</div><div class="lab" style="margin-top:8px">घन मीटर कोहरा</div>');
+I.num = I.n.querySelector('#iNum');
+I.g = S('g', {});
+function cube(par, cx, cy, s, op) { var g = S('g', { transform: 'translate(' + cx + ',' + cy + ')' }, par);
+  S('path', { d: 'M0,' + (-s) + ' L' + (s * .87) + ',' + (-s * .5) + ' L0,0 L' + (-s * .87) + ',' + (-s * .5) + 'Z', fill: 'rgba(232,238,242,' + (.45 * op) + ')', stroke: '#E8EEF2', 'stroke-width': 4 }, g);
+  S('path', { d: 'M' + (-s * .87) + ',' + (-s * .5) + ' L0,0 L0,' + s + ' L' + (-s * .87) + ',' + (s * .5) + 'Z', fill: 'rgba(232,238,242,' + (.28 * op) + ')', stroke: '#E8EEF2', 'stroke-width': 4 }, g);
+  S('path', { d: 'M' + (s * .87) + ',' + (-s * .5) + ' L0,0 L0,' + s + ' L' + (s * .87) + ',' + (s * .5) + 'Z', fill: 'rgba(232,238,242,' + (.18 * op) + ')', stroke: '#E8EEF2', 'stroke-width': 4 }, g); return g; }
+I.cube = cube(I.g, 540, 880, 190, 1);
+I.cl = D('lab o', 'left:150px;top:1135px;width:768px;text-align:center', 'हर 1 घन मीटर में');
+I.w = D('o', 'left:150px;top:1185px;width:768px;text-align:center', '<span style="font:400 74px/1 Rozha;color:#6FD6F2">1/20 ग्राम</span><span class="lab"> पानी</span>');
+I.src = D('sm o', 'left:150px;top:560px;width:768px;text-align:center;font-size:23px', 'कोहरा ≈ 0.05 ग्राम/घन मीटर (Wikipedia: Liquid water content)');
+
+// ================= J: total 50 L — less than 3 buckets =================
+var J = {};
+J.n = D('o', 'left:150px;top:270px;width:768px;text-align:center', '<span class="hero grad" id="jNum">0</span><span style="font:800 70px/1 Mukta;color:#6FD6F2"> लीटर</span>');
+J.num = J.n.querySelector('#jNum');
+J.g = S('g', {});
+J.b = [bucket(J.g, 320, 840, 1.25), bucket(J.g, 540, 840, 1.25), bucket(J.g, 760, 840, 1.25)];
+J.lv = D('lab o', 'left:150px;top:1080px;width:768px;text-align:center', '<span style="color:#FF6B5B">तीन बाल्टी से भी कम!</span>');
+J.as = D('sm o', 'left:150px;top:1150px;width:768px;text-align:center;font-size:24px', '1 बाल्टी ≈ ' + BUCKET_L + ' लीटर (माना) · 10,00,000 × 0.05 ग्राम = 50 किलो');
+
+// ================= K: 1/20 g ≈ one drop; every m3 holds just one drop =================
+var K = {};
+K.g = S('g', {});
+K.cube = cube(K.g, 540, 820, 230, .7);
+K.drop = S('path', { d: dropPath(540, 790, 34), fill: 'url(#water)', stroke: '#E8FBFF', 'stroke-width': 4 }, K.g);
+K.eq = D('o', 'left:150px;top:250px;width:768px;text-align:center', '<span style="font:400 76px/1 Rozha;color:#E8EEF2">1/20 ग्राम</span><span style="font:800 60px/1 Mukta;color:#C3D0D8"> ≈ </span><span style="font:400 76px/1 Rozha;color:#6FD6F2">1 बूँद</span>');
+K.h = D('lab o', 'left:150px;top:1150px;width:768px;text-align:center;font-size:44px', 'हर घन मीटर में <span style="color:#6FD6F2">बस एक बूँद</span>');
+K.src = D('sm o', 'left:150px;top:370px;width:768px;text-align:center;font-size:23px', '1 बूँद ≈ 0.05 मिलीलीटर (Wikipedia: Drop (unit))');
+
+// ================= L: one drop -> more than 1 crore droplets =================
+var L = {};
+L.n = D('o', 'left:150px;top:270px;width:768px;text-align:center', '<span class="hero grad" id="lNum" style="font-size:132px">1</span>');
+L.num = L.n.querySelector('#lNum');
+L.l = D('lab o', 'left:150px;top:430px;width:768px;text-align:center', 'बारीक बूँदें · हर एक ~0.02 मिमी');
+L.drop = S('path', { d: dropPath(540, 820, 60), fill: 'url(#water)', stroke: '#E8FBFF', 'stroke-width': 4 }, sv);
+L.tag = D('chip o', 'left:150px;top:1170px;border-color:#FFB547;color:#FFB547;background:rgba(13,23,36,.6);font-size:24px', 'गिनती = 0.05 मिली ÷ 0.02 मिमी बूँद का आयतन');
+
+// ================= M: light scatters — nothing visible 50 m ahead =================
+var M = {};
+M.g = S('g', {});
+M.lamp = S('circle', { cx: 210, cy: 760, r: 34, fill: '#FFE3A8' }, M.g);
+M.beam = S('path', { d: 'M210,760 L900,560 L900,960 Z', fill: 'url(#beam)', opacity: .8 }, M.g);
+M.rays = S('g', {}, M.g); M.ry = []; for (i = 0; i < 18; i++) M.ry.push(S('path', { stroke: '#FFE3A8', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', opacity: 0 }, M.rays));
+M.ruler = S('g', {}, M.g);
+S('line', { x1: 210, y1: 1080, x2: 900, y2: 1080, stroke: '#E8EEF2', 'stroke-width': 5 }, M.ruler);
+for (i = 0; i <= 5; i++) S('line', { x1: 210 + i * 138, y1: 1064, x2: 210 + i * 138, y2: 1096, stroke: '#E8EEF2', 'stroke-width': 5 }, M.ruler);
+M.rl = D('lab o', 'left:150px;top:1110px;width:768px;text-align:center', '0 ——— <span style="color:#FF6B5B">50 मीटर</span>');
+M.h = D('head o', 'left:150px;top:250px;width:768px;text-align:center;font-size:60px', 'रोशनी <span style="color:#FFB547">बिखर</span> जाती है');
+
+// ================= N: send prompt =================
+var N = {};
+N.card = D('glass o', 'left:170px;top:420px;width:728px;height:400px;padding:40px;text-align:center', '<div style="font:800 60px/1.2 Mukta;color:#E8EEF2">उस दोस्त को भेजो</div><div style="font:700 40px/1.3 Mukta;color:#C3D0D8;margin-top:16px">जो कोहरे में बाइक चलाता है</div><div style="margin-top:34px;display:inline-flex;gap:22px;align-items:center;font:800 40px/1 Mukta;color:#6FD6F2"><svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#6FD6F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:static"><path d="M10 14l11 -11"/><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"/></svg>भेजो</div>');
+
+// ================= O: end card =================
+var O = {};
+O.pic = D('o', 'left:390px;top:330px;width:300px;height:300px;border-radius:50%;overflow:hidden;border:6px solid #6FD6F2;box-shadow:0 0 0 10px rgba(111,214,242,.18),0 18px 40px rgba(0,0,0,.5)', '<img src="img/nerd.jpg" style="width:100%;height:100%;object-fit:cover">');
+O.name = D('o', 'left:150px;top:670px;width:768px;text-align:center;font:800 76px/1 Mukta;color:#E8EEF2', 'nerdlogic.co');
+O.btns = D('o', 'left:150px;top:800px;width:768px;display:flex;justify-content:center;gap:22px', ['LIKE', 'SHARE', 'SUBSCRIBE'].map(function (b, i) { return '<div class="chip" style="font:800 34px/1 Mukta;padding:18px 26px;border-color:' + (i === 2 ? '#FF6B5B' : '#6FD6F2') + ';color:' + (i === 2 ? '#0D1724' : '#E8EEF2') + ';background:' + (i === 2 ? '#FF6B5B' : 'rgba(13,23,36,.6)') + '">' + b + '</div>'; }).join(''));
+O.btn = O.btns.querySelectorAll('.chip');
+O.loop = D('o', 'left:150px;top:960px;width:768px;text-align:center;font:400 62px/1 Rozha;color:#6FD6F2', '3 बाल्टी पानी = पूरा खेत गायब');
+
+// ---------- captions: phrase chunks, current word highlighted ----------
+var CH = [];
+G.forEach(function (g) {
+  var ph = [], cur = [];
+  g.words.forEach(function (w, i) { cur.push(w); if (/[,।?!]$/.test(w[0]) || i === g.words.length - 1) { ph.push(cur); cur = []; } });
+  var len = function (a) { return a.map(function (w) { return w[0]; }).join(' ').length; };
+  var out = [];
+  ph.forEach(function (p) {
+    if (len(p) > 30) { var n = Math.ceil(len(p) / 28), per = Math.ceil(p.length / n); for (var k = 0; k < p.length; k += per) out.push(p.slice(k, k + per)); }
+    else if (out.length && len(out[out.length - 1]) + len(p) + 1 <= 30 && out[out.length - 1].g === g.id) out[out.length - 1] = out[out.length - 1].concat(p);
+    else out.push(p);
+    out[out.length - 1].g = g.id;
+  });
+  for (var k = out.length - 1; k > 0; k--) if (out[k].length <= 2 && len(out[k - 1]) + len(out[k]) <= 36) { var m = out[k - 1].concat(out[k]); out.splice(k - 1, 2, m); }
+  out.forEach(function (c) { CH.push({ g: g.id, w: c, t0: c[0][1] }); });
+});
+CH.forEach(function (c, i) { var n = CH[i + 1]; c.t1 = n ? Math.min(n.t0, c.w[c.w.length - 1][2] + .9) : DUR; if (n && n.t0 - c.t1 < .35) c.t1 = n.t0; });
+var capKey = '';
+function drawCap(t) {
+  var c = null; for (var i = 0; i < CH.length; i++) if (t >= CH[i].t0 - .06 && t < CH[i].t1) c = CH[i];
+  if (!c) { cap.innerHTML = ''; capKey = ''; return; }
+  var txt = c.w.map(function (w) { return w[0]; }).join(' ');
+  var key = c.t0 + '|';
+  if (capKey !== key) { cap.innerHTML = c.w.map(function (w) { return '<span>' + w[0] + '</span>'; }).join(''); cap.style.fontSize = txt.length > 24 ? '48px' : '54px'; capKey = key; }
+  var sp = cap.children; for (var k = 0; k < sp.length; k++) sp[k].className = (t >= c.w[k][1] && t < c.w[k][2] + .05) ? 'on' : '';
+}
+
+// ---------- the frame ----------
+var EB = { A: 'कोहरा कैसे बनता है?', B: 'आगरा, पिछली सर्दी', C: 'मौसम विभाग का पैमाना', Dq: 'आज का सवाल', E: 'रात का खेल', F: 'भाप से बूँद', H: 'हिसाब · 1', I: 'हिसाब · 2', J: 'जवाब', K: 'तुलना', L: 'राज़', M: 'दिखता क्यों नहीं', N: 'भेजो', O: 'nerdlogic.co' };
+var ALL = [A, B, C, Q, E, F, H, I, J, K, L, M, N, O];
+var OVX = [].slice.call(ov.querySelectorAll('.x')).filter(function (e) { return e !== eb; }), SVX = [].slice.call(sv.children).filter(function (e) { return e !== defs; });
+function hideAll() { OVX.forEach(hide); SVX.forEach(function (e) { sOp(e, 0); }); }
+
+window.__seek = function (t) {
+  hideAll(); pc.clearRect(0, 0, 1080, 1920);
+  for (var p in PH) { PH[p].el.style.opacity = 0; PH[p].el.style.display = 'none'; }
+  var credTxt = '', fogD = 0, fogY = 120, sc = SC.filter(function (s) { return t >= s[2]; }).pop()[0];
+  ebTxt.textContent = EB[sc]; show(eb, sc === 'O' ? 0 : 1);
+  var v;
+
+  // ---- A
+  if ((v = vis('A', t)) > 0) {
+    var e = SCm.A[3], tg = wf('g1', 'गायब');
+    kb('field', v, u(t, 0, e), 1.0, 1.14, 0, 0, 40, -30, 0, .82);
+    credTxt = CRED.field; fogD = .35 + .65 * eio(u(t, tg - .4, 1.0));
+    sOp(A.g, v);
+    A.b.forEach(function (b, i) { b.g.setAttribute('transform', 'translate(' + (330 + i * 210) + ',' + (880 + 2 * Math.sin(t * 5 + i)) + ')'); b.fill(i < 2 ? 1 : .78); });
+    A.g.setAttribute('opacity', v * (1 - .55 * eio(u(t, tg, .8))));
+    show(A.h1, v * (t < .01 ? 1 : eo(u(t, 0, .3))), 0, 1 + .04 * Math.sin(t * 2.4));
+    show(A.h2, v * eo(u(t, tg - .25, .3)), (1 - eo(u(t, tg - .25, .3))) * 20);
+  }
+  // ---- B
+  if ((v = vis('B', t)) > 0) {
+    var s0 = SCm.B[2], e0 = SCm.B[3];
+    kb('tajf', v, u(t, s0, e0 - s0), 1.05, 1.22, 0, 60, 0, -20, 0, .95);
+    credTxt = CRED.tajf; fogD = .55;
+    var k0 = u(t, wf('g2', 'दृश्यता'), .9); B.num.textContent = inr(Math.round(1000 * (1 - eo(k0))));
+    show(B.card, v * eo(u(t, s0 + .15, .35)), (1 - eo(u(t, s0 + .15, .35))) * 30);
+    show(B.src, v * eo(u(t, s0 + .6, .35)));
+    if (Math.abs(t - wf('g2', 'शून्य')) < 1 / 60) {}
+  }
+  // ---- C
+  if ((v = vis('C', t)) > 0) {
+    var s1 = SCm.C[2], e1 = SCm.C[3];
+    kb('tajw', v, u(t, s1, e1 - s1), 1.1, 1.25, -60, 40, 0, 0, 0, .8);
+    credTxt = CRED.tajw; fogD = .6;
+    sOp(C.g, v);
+    var tp = wf('g3', 'पचास'), kf = eio(u(t, s1 + .2, tp - s1 - .1));
+    set(C.fill, { height: 30 + 790 * kf });
+    C.rows.forEach(function (r, i) { var kk = eo(u(t, s1 + .2 + i * .45, .35)); show(r.d, v * kk, 0, null, (1 - kk) * 40); r.tick.setAttribute('opacity', kk); });
+    var py = 360 + 700 * eio(u(t, s1 + .4, Math.max(.5, wf('g3', 'घना') - s1 - .3)));
+    C.ptr.setAttribute('transform', 'translate(236,' + py + ')'); show(C.src, v * eo(u(t, s1 + .8, .4)));
+  }
+  // ---- Dq
+  if ((v = vis('Dq', t)) > 0) {
+    var s2 = SCm.Dq[2], e2 = SCm.Dq[3];
+    kb('path', v, u(t, s2, e2 - s2 + 1), 1.0, 1.16, 0, 0, 60, 0, 0, .7);
+    credTxt = CRED.path; fogD = .75;
+    sOp(Q.drop, v); sOp(Q.lvl, v);
+    var lv = .5 + .5 * Math.sin(t * 3.1); set(Q.lvl, { y: 950 - 260 * lv * eo(u(t, s2 + .3, .8)), height: 400 });
+    show(Q.h, v * eo(u(t, s2 + .1, .35)), (1 - eo(u(t, s2 + .1, .35))) * 24);
+    var kq = u(t, wf('g4', 'कितना'), .4); show(Q.qm, v * eo(kq), 0, .6 + .4 * back(kq));
+  }
+  // ---- E
+  if ((v = vis('E', t)) > 0) {
+    var s3 = SCm.E[2], e3 = SCm.E[3], tn = wf('g5', 'सर्दी');
+    var kc = u(t, s3 + .1, tn - s3 - .2);   // cloud descends to the ground
+    sOp(E.g, v); fogD = .15 + .5 * eio(kc) * (1 - u(t, tn, .8)) ; fogY = 700;
+    E.cloud.setAttribute('transform', 'translate(540,' + (420 + 600 * eio(kc)) + ') scale(' + (1 + .9 * eio(kc)) + ',' + (1 - .35 * eio(kc)) + ')');
+    E.cloud.setAttribute('opacity', 1 - .75 * u(t, tn, .6));
+    show(E.h, v * eo(u(t, s3 + .15, .35)) * (1 - u(t, tn - .2, .3)));
+    var kn = u(t, tn, .4);
+    E.stars.setAttribute('opacity', .3 + .7 * kn); E.moon.setAttribute('opacity', kn);
+    show(E.l1, v * eo(u(t, wf('g5', 'साफ़'), .3))); show(E.l2, v * eo(u(t, wf('g5', 'शांत'), .3)));
+    var ka = u(t, wf('g5', 'गर्मी'), .3);
+    E.arr.forEach(function (a, i) { var ph = ((t * .9 + i * .37) % 1); a.setAttribute('transform', 'translate(0,' + (-120 * ph) + ')'); a.setAttribute('opacity', ka * (1 - ph) * .95); });
+    show(E.l3, v * eo(ka)); show(E.thermo, v * eo(ka)); E.thermo.textContent = (14 - Math.round(8 * u(t, wf('g5', 'गर्मी'), ge('g5') - wf('g5', 'गर्मी') + .4))) + '°C';
+  }
+  // ---- F
+  if ((v = vis('F', t)) > 0) {
+    var s4 = SCm.F[2], e4 = SCm.F[3], tb = wf('g6', 'भाप');
+    sOp(F.g, v); fogD = .25 + .5 * u(t, tb, 2); fogY = 300;
+    var km = eio(u(t, s4 + .1, wf('g6', 'ठंडी') - s4 + .2)); set(F.merc, { y: 500 + 260 * km, height: 480 - 260 * km });
+    show(F.tlab, v * eo(u(t, s4 + .1, .3))); show(F.dlab, v * eo(u(t, wf('g6', 'ओस'), .3)));
+    F.dline.setAttribute('opacity', eo(u(t, wf('g6', 'ओस'), .3)));
+    var kg = eio(u(t, tb, ge('g6') - tb)); set(F.shell, { r: 9 + 150 * kg });
+    show(F.c1, v * eo(u(t, wf('g6', 'धूल'), .3)) * (1 - .6 * kg)); show(F.c2, v * eo(u(t, ge('g6') - .6, .4)));
+    F.vp.forEach(function (c, i) { var ang = hash(i + 7) * 6.283, ph = (t * .7 + hash(i + 70)) % 1, rr = 330 - (330 - (12 + 150 * kg)) * ph; set(c, { cx: 720 + Math.cos(ang) * rr, cy: 690 + Math.sin(ang) * rr, opacity: .8 * (1 - ph) * u(t, tb - .3, .4) }); });
+    show(F.tag, v * eo(u(t, tb, .4)));
+  }
+  // ---- H
+  if ((v = vis('H', t)) > 0) {
+    var s5 = SCm.H[2], e5 = SCm.H[3], th = wf('g7', 'हेक्टेयर'), tz = wf('g7', 'ऊँचा');
+    kb('field2', v, u(t, s5, e5 - s5), 1.0, 1.1, 0, 0, 0, 0, 6, .32); credTxt = CRED.field2;
+    sOp(H.g, v); fogD = .1; fogY = 200;
+    var kf2 = eo(u(t, s5 + .1, .5)); H.g.setAttribute('transform', 'translate(0,' + (40 * (1 - kf2)) + ')');
+    var zz = 100 * eio(u(t, wf('g7', 'कोहरा') - .1, tz - wf('g7', 'कोहरा') + .5));
+    var p00 = iso(0, 0, 0), p10 = iso(100, 0, 0), p11 = iso(100, 100, 0), p01 = iso(0, 100, 0), q00 = iso(0, 0, zz), q10 = iso(100, 0, zz), q11 = iso(100, 100, zz), q01 = iso(0, 100, zz);
+    set(H.boxL, { d: poly([p01, p11, q11, q01]), opacity: zz > 1 ? 1 : 0 }); set(H.boxR, { d: poly([p10, p11, q11, q10]), opacity: zz > 1 ? 1 : 0 }); set(H.boxT, { d: poly([q00, q10, q11, q01]), opacity: zz > 1 ? 1 : 0 });
+    show(H.h, v * eo(u(t, th - .2, .35))); show(H.l1, v * eo(u(t, wf('g7', 'सौ'), .3))); show(H.l2, v * eo(u(t, wf('g7', 'सौ', 1), .3))); show(H.l3, v * eo(u(t, tz - .2, .35)));
+    H.rows.setAttribute('opacity', .5 + .5 * Math.sin(t * 2));
+  }
+  // ---- I
+  if ((v = vis('I', t)) > 0) {
+    var s6 = SCm.I[2], th2 = wf('g8', 'हर');
+    kb('hum', v, u(t, s6, SCm.I[3] - s6), 1.05, 1.15, 30, -30, 0, 0, 7, .3); credTxt = CRED.hum;
+    sOp(I.g, v); fogD = .1;
+    var kn2 = eo(u(t, s6 + .05, .9)); I.num.textContent = inr(Math.round(VOL * kn2));
+    show(I.n, v * eo(u(t, s6 + .05, .3)));
+    var kc2 = back(u(t, th2 - .2, .5)); I.g.setAttribute('transform', 'translate(540,880) scale(' + (.2 + .8 * kc2) + ') translate(-540,-880)'); I.g.setAttribute('opacity', u(t, th2 - .2, .2));
+    I.g.setAttribute('transform', I.g.getAttribute('transform') + ' rotate(' + (2 * Math.sin(t * 1.3)) + ' 540 880)');
+    show(I.cl, v * eo(u(t, th2, .3))); show(I.w, v * eo(u(t, wf('g8', 'ग्राम'), .35)), 0, 1); show(I.src, v * eo(u(t, wf('g8', 'ग्राम') + .3, .35)));
+  }
+  // ---- J
+  if ((v = vis('J', t)) > 0) {
+    var s7 = SCm.J[2], tl = wf('g9', 'पचास');
+    kb('field', v, u(t, s7, SCm.J[3] - s7), 1.1, 1.2, 0, 0, 0, -40, 7, .3); credTxt = CRED.field;
+    sOp(J.g, v); fogD = .1;
+    var kw = eio(u(t, s7 + .2, tl - s7 + .3)), lit = WATER_L * kw; J.num.textContent = Math.round(lit);
+    show(J.n, v * eo(u(t, s7 + .1, .3)), 0, 1 + .06 * Math.max(0, 1 - Math.abs(t - tl - .3) / .3));
+    J.b.forEach(function (b, i) { b.fill(clamp((lit - i * BUCKET_L) / BUCKET_L, 0, 1)); });
+    show(J.lv, v * eo(u(t, wf('g9', 'तीन'), .35))); show(J.as, v * eo(u(t, tl + .5, .4)));
+  }
+  // ---- K
+  if ((v = vis('K', t)) > 0) {
+    var s8 = SCm.K[2], tb2 = wf('g10', 'बूँद');
+    kb('street', v, u(t, s8, SCm.K[3] - s8), 1.05, 1.15, -30, 30, 0, 0, 7, .3); credTxt = CRED.street;
+    sOp(K.g, v); fogD = .12;
+    K.cube.setAttribute('transform', 'translate(540,820) rotate(' + (3 * Math.sin(t * 1.1)) + ')');
+    var kd = u(t, tb2 - .2, .6); K.drop.setAttribute('transform', 'translate(0,' + (-260 * (1 - eo(kd)) + 6 * Math.sin(t * 4)) + ')'); K.drop.setAttribute('opacity', kd > 0 ? 1 : 0);
+    show(K.eq, v * eo(u(t, s8 + .1, .35))); show(K.src, v * eo(u(t, tb2, .35))); show(K.h, v * eo(u(t, wf('g10', 'हर'), .35)), (1 - eo(u(t, wf('g10', 'हर'), .35))) * 20);
+  }
+  // ---- L
+  if ((v = vis('L', t)) > 0) {
+    var s9 = SCm.L[2], tk = wf('g11', 'करोड़'), tsplit = wf('g11', 'बारीक') - .3;
+    kb('tajw', v, u(t, s9, SCm.L[3] - s9), 1.15, 1.3, 0, 0, 0, 0, 8, .28); credTxt = CRED.tajw;
+    fogD = .2 + .5 * u(t, tsplit, 1.5); fogY = 500;
+    var ks = u(t, tsplit - .5, 1.6);
+    sOp(L.drop, v * (1 - u(t, tsplit - .1, .25))); L.drop.setAttribute('transform', 'translate(0,' + 6 * Math.sin(t * 5) + ')');
+    var n = Math.round(1 + (DROPLETS - 1) * Math.pow(eio(u(t, s9 + .3, tk - s9)), 3));
+    L.num.textContent = n >= 1e7 ? '1 करोड़+' : inr(n);
+    show(L.n, v * eo(u(t, s9 + .1, .3))); show(L.l, v * eo(u(t, tk, .35))); show(L.tag, v * eo(u(t, tk + .4, .35)));
+    if (ks > 0) { pc.globalAlpha = v; var NN = 900; for (var q = 0; q < NN; q++) { var ang2 = hash(q * 3 + 1) * 6.283, rad = (60 + 420 * Math.sqrt(hash(q * 3 + 2))) * eio(ks), dx = Math.cos(ang2) * rad + 18 * Math.sin(t * .8 + q), dy = Math.sin(ang2) * rad * .9 + 14 * Math.cos(t * .7 + q * 1.3); pc.fillStyle = 'rgba(189,240,252,' + (.35 + .5 * hash(q * 3 + 3)) + ')'; pc.beginPath(); pc.arc(540 + dx, 820 + dy, 2 + 3.5 * hash(q * 7), 0, 6.283); pc.fill(); } pc.globalAlpha = 1; }
+  }
+  // ---- M
+  if ((v = vis('M', t)) > 0) {
+    var sA = SCm.M[2], eA = SCm.M[3];
+    kb('path', v, u(t, sA, eA - sA), 1.2, 1.32, 0, -40, 0, 0, 2, .38);
+    credTxt = CRED.path; fogD = .85; fogY = 300;
+    sOp(M.g, v);
+    var kb2 = eo(u(t, sA + .1, .6)); M.beam.setAttribute('opacity', .85 * kb2);
+    M.ry.forEach(function (r, i) { var ph = (t * 1.2 + hash(i + 3)) % 1, x0 = 260 + 560 * hash(i + 11), y0 = 760 + (x0 - 210) * (hash(i + 19) - .5) * .55, ang3 = (hash(i + 29) - .5) * 4; set(r, { d: 'M' + (x0 - 40) + ',' + (y0 - (x0 - 210) * .0) + ' L' + x0 + ',' + y0 + ' L' + (x0 + Math.cos(ang3) * 60 * ph) + ',' + (y0 + Math.sin(ang3) * 60 * ph), opacity: kb2 * (1 - ph) * .9 }); });
+    pc.globalAlpha = v * kb2; for (var q2 = 0; q2 < 420; q2++) { var px = 220 + 680 * hash(q2 * 5 + 1), spread = (px - 210) * .29, py2 = 760 + (hash(q2 * 5 + 2) * 2 - 1) * spread; py2 += 10 * Math.sin(t * 1.5 + q2); pc.fillStyle = 'rgba(255,227,168,' + (.25 + .6 * hash(q2 * 5 + 3)) * (1 - (px - 210) / 800) + ')'; pc.beginPath(); pc.arc(px + ((t * 30 * hash(q2)) % 30), py2, 2 + 2.5 * hash(q2 * 5 + 4), 0, 6.283); pc.fill(); } pc.globalAlpha = 1;
+    show(M.h, v * eo(u(t, sA + .1, .35))); show(M.rl, v * eo(u(t, wf('g12', 'पचास'), .35)));
+    M.ruler.setAttribute('opacity', eo(u(t, wf('g12', 'पचास') - .2, .4)));
+  }
+  // ---- N
+  if ((v = vis('N', t)) > 0) {
+    var sB = SCm.N[2], eB = SCm.N[3];
+    kb('field', v, u(t, sB, eB - sB), 1.18, 1.25, 0, 0, -40, -60, 3, .55);
+    credTxt = CRED.field; fogD = .5;
+    show(N.card, v * eo(u(t, sB + .1, .35)), (1 - eo(u(t, sB + .1, .35))) * 30, 1 + .015 * Math.sin(t * 5));
+  }
+  // ---- O (end card >= 2.5 s, a visible change every ~1 s, loops to frame 0)
+  if ((v = vis('O', t)) > 0) {
+    var sC = SCm.O[2];
+    kb('field', v, u(t, sC, DUR - sC), 1.25, 1.0, 0, 0, -60, 40, 6 * (1 - u(t, DUR - 1.4, 1.2)), .45 + .55 * u(t, DUR - 1.4, 1.2));
+    credTxt = CRED.field; fogD = .5 + .3 * u(t, DUR - 1.4, 1.2);
+    show(O.pic, v * eo(u(t, sC + .1, .35)), 0, .9 + .1 * back(u(t, sC + .1, .45)));
+    show(O.name, v * eo(u(t, sC + .3, .35)));
+    show(O.btns, v * eo(u(t, sC + .5, .35)));
+    var bi = Math.floor((t - sC) / .8) % 3; for (var b = 0; b < 3; b++) O.btn[b].style.transform = 'scale(' + (b === bi && t > sC + .6 ? 1.12 : 1) + ')';
+    show(O.loop, v * eo(u(t, DUR - 1.6, .4)));
+  }
+  drawFog(t, fogD, fogY);
+  cred.textContent = credTxt; cred.style.opacity = credTxt ? 1 : 0;
+  drawCap(t);
+};
+window.EV = EV;
+var faces = ['800 54px Mukta', '700 30px Mukta', '400 100px Rozha'];
+var imgs = Object.keys(PH).map(function (k) { return PH[k].im.decode ? PH[k].im.decode().catch(function () {}) : Promise.resolve(); });
+Promise.all(faces.map(function (f) { return document.fonts.load(f, 'कोहरा 0123'); }).concat(imgs)).then(function () { return document.fonts.ready; }).catch(function () {}).then(function () { window.__seek(0); window.__ready = true; });
+})();
+</script></body></html>
