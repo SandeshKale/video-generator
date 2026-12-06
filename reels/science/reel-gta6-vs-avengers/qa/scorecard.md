@@ -339,3 +339,26 @@ At the coordinator's request, I don't score L8 ("highest-grossing film") or L13 
 - **Two sources give different Endgame lifetime figures** ($2.94B against $2.925B); harmless under "लगभग", but a commenter may point it out.
 - **AI tells remain:** the airborne controller, the off-scale coin stacks behind the panel, and stock-looking crowds. All are disclosed on screen and in the caption.
 - **The CTA's synthetic-sounding audio** may read as cheap right at the end.
+
+---
+## After round 3 (6 Dec 2026): fixes applied, not re-scored
+
+I fixed the items from the round 3 report that need no new clips and no change to the voice or script. The reviewer has **not** re-scored the result.
+
+- **Payoff overlap:** the question plate no longer covers the "send" chip.
+- **End card:** it fades in rather than scaling up from near zero. The AI line is 27 px (was 22).
+- **Vault → coins cut:** now a hard cut, so the off-scale stacks no longer double-expose.
+- **Music bed:** widened, so earshot's stereo-width gap went from 29 dB to 16 dB (refs 14.5 dB).
+
+**Final file, measured:** 60.00 s, 1080×1920, 30 fps, −14.0 LUFS, −1.4 dBFS peak. Voice over bed: median 23.9 dB, minimum 13.8 dB. earshot says "launch-grade", 21 of 23 metrics in range, 0 critical and 0 major (`earshot-final.txt`).
+
+**Not fixed (reviewer's open items, no new clips possible, or the creator's call):**
+- **Voice (6):**
+  - It is not auditioned, and L7, L12 and L13 read fast (4.7–5.3 words/s).
+  - Whisper mishears "लॉन्च" and the L14 number when run without a prompt. A native listener should check g2, g4 and g10 (the L14 "तीन अरब उनासी करोड़" especially).
+  - Silence is 36.5 % against the 28–34 % band.
+- **Realism (7):** the AI clips are unchanged (the airborne controller in the hook, the 1.9:1 coin stacks in clip 04 as background only).
+- **Mix:** earshot still calls the music synthetic-sounding at 56–60 s.
+- **Data note:** the reel uses Business Today's $2.94B for Endgame, while `script.md` cites $2.925B from Deadline/THR for the "highest-grossing" claim. At $2.925B the gap would be ~$865M, not $850M. The creator's numbers are unchanged; check which figure you want to cite on posting day.
+
+**Shippable: no.** Voice (6) and four axes at 7 are below the bar of 8 that the brief set.
