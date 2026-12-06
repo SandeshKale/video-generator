@@ -20,3 +20,8 @@
 
   **This is below the house target of ~30 % silence and a stop every ~3 s.** Fitting 173 words into 60 s leaves no room for more pauses without speeding up.
 - **Heard-text notes:** Whisper merges or misspells some words (g3 "सबसब बड़ा", g8 "अंडगेम", g9 "हौलिवूद", g10 "कापना"). These are probably Whisper noise, but **the voice has not been auditioned by ear: one human listen is needed**, especially for "एंडगेम" and "हॉलीवुड".
+
+**Re-voice, 6 Dec 2026:**
+- **g8 (L11) re-generated** for the creator-approved wording. It passed on its 2nd try: seed 7872, coverage 1.0, ratio 100, similarity .949, 3.37 words/s.
+- Whisper wrote "एक अरब इक्कीस करोड़" as digits, so the coverage check was read from the skeleton.
+- The line is ~1 s longer. Gaps between groups are now scaled by 0.508: reveal gaps stay at 0.80 s, the other gaps are 0.30 s. Speech ends at 59.32 s.

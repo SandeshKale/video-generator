@@ -2,12 +2,12 @@
  "duration_s": 60.0,
  "channels": 2,
  "lufs": -14.0,
- "true_peak_dbtp": -2.16,
+ "true_peak_dbtp": -2.11,
  "voice_over_bed_db": {
   "n": 193,
-  "median": 23.9,
-  "p10": 17.8,
-  "min": 13.8
+  "median": 23.8,
+  "p10": 18.0,
+  "min": 13.6
  },
  "events": 29,
  "note": "measured, not auditioned by ear"

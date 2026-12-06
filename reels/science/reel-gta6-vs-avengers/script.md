@@ -19,14 +19,16 @@ The source of truth is `voice/script.json`: `text` is what appears on screen and
 | L8 | b | अब Avengers Endgame को देखो — दुनिया की सबसे ज़्यादा कमाने वाली फिल्म। | |
 | L9 | b | पूरी ज़िंदगी में उसने लगभग दो अरब चौरानवे करोड़ डॉलर कमाए। | ~$2.94B lifetime |
 | L10 | b | GTA 6 ने एक दिन में उससे पचासी करोड़ डॉलर ज़्यादा कमा लिए। | +$850M; 1.29× (on screen) |
-| L11 | b | Endgame के पहले वीकेंड — एक अरब इक्कीस करोड़ — उससे भी तीन गुना ज़्यादा। | $1.209B; 3.13× |
+| L11 | b | GTA 6 ने Endgame के पहले वीकेंड — एक अरब इक्कीस करोड़ — से भी तीन गुना ज़्यादा कमाया। | $1.209B; 3.13× |
 | L12 | c | मतलब — एक गेम ने एक दिन में, Hollywood की सबसे बड़ी फिल्म को पीछे छोड़ दिया। | |
 | L13 | c | आज गेम, फिल्म से बड़ा है। | |
 | L14 | payoff | एक सच — ये तीन अरब उनासी करोड़ डॉलर कंपनी का अपना अनुमान है। | honesty line (kept) |
 | L15 | payoff | ये उस दोस्त को भेजो जो कहता है गेम सिर्फ़ टाइम-पास है। | send prompt |
 | L16 | payoff | अगला रिकॉर्ड कौन तोड़ेगा? | loop question |
 
-**The only wording change is in L3.** The creator's draft said "तीन करोड़ पच्चीस लाख **लोगों ने इसे खरीद लिया था**". Take-Two's figure is 32.5 million pre-release **copies**, not people, and the creator's own on-screen line already says copies. L3 now reads "…कॉपियाँ बिक चुकी थीं". The number is unchanged. The script is 173 words.
+**Two wording changes: L3, and L11 (approved by the creator on 6 Dec 2026).** L11 had no subject; it now names GTA 6 and the verb ("…से भी तीन गुना ज़्यादा कमाया"), with the number unchanged.
+
+**L3:** The creator's draft said "तीन करोड़ पच्चीस लाख **लोगों ने इसे खरीद लिया था**". Take-Two's figure is 32.5 million pre-release **copies**, not people, and the creator's own on-screen line already says copies. L3 now reads "…कॉपियाँ बिक चुकी थीं". The number is unchanged. The script is 173 words.
 
 **Honesty** (from research §4, all on screen): the $3.79B is Take-Two's own estimate, both voiced (L6, L14) and shown. The independent Sensor Tower estimate (~$2.36B) appears on screen, not voiced. "Retail sales, not profit" also appears on screen. The Endgame figure includes the Oct 2026 Encore re-release, which is the conservative comparison. The clips carry an "AI वीडियो · प्रतीकात्मक दृश्य" tag.
 
@@ -90,3 +92,15 @@ Avengers characters are never shown; only a generic cinema screen stands in for 
 - **Off-scale coins recede.** A full-frame dark scrim sits behind the panel, so clip 4's ~1.9× coin stacks fade back. Captions and the AI tag stay above the scrim.
 - **Honesty card readable.** It now holds ~2.8 s, the Sensor Tower line is larger, and it hands over to the send line without overlapping.
 - **Mix (earshot fixes).** The pad is Haas-widened, hats are panned, pops and kicks are softer, and a sub drop sits under the reveals.
+
+## 8. Round-2 fixes (6 Dec 2026, after the second independent review)
+- **Hook:** starts on src 1.8 s of clip 01 (the door is already open onto gold light). The caption is fully visible at frame 0. The $3.79 headline ends on a hard cut into the queue clip.
+- **Cut list:** generated from the voice timing (`tools/make_cuts.py`). The panel → hill cut is hard, so clip 04's off-scale stacks never appear without the panel over them.
+- **Clips:**
+  - GYRE sign: blurred with a feathered mask (`tools/pre02.txt`).
+  - Clip 05: uses src 2.5–7.5 s, so the sun never shows through the screen.
+  - Controller: airborne for only the last ~0.8 s of the hook.
+- **End card:** moved up clear of both heads, with an AI-disclosure line ("AI वीडियो · AI आवाज़").
+- **Captions:** lines over 64 characters set at 35 px, so every caption stays on 2 lines.
+- **Mix floor guard:** every voiced 250 ms window sits ≥ 13.5 dB over music + SFX. The bed dips there and the voice is never touched.
+- **Cover:** rebuilt on a sharp vault frame from clip 03, with the bars on a dark plate.

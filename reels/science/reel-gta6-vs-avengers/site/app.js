@@ -96,6 +96,7 @@
     if (!best) { cap.style.display = 'none'; return; }
     var html = best.tok.map(function (w) { var on = t >= w[1] && t < w[2] + .06; return '<span class="w' + (on ? ' on' : '') + '">' + w[0] + '</span>'; }).join(' ');
     if (html !== capKey) { cap.innerHTML = html; capKey = html; }
+    cap.style.fontSize = best.text.length > 64 ? '35px' : '40px';
     var o = Math.min(best.id === 'L1' ? 1 : lin(t, best.start - .15, best.start + .05), 1 - lin(t, best.end + .25, best.end + .45));
     show(cap, o);
   }

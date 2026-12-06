@@ -28,3 +28,5 @@ Every on-screen string was proofread: all strings in `site/app.js` (chips, tags,
 **Notes:**
 - The footer on the to-scale panel reads "1 अरब डॉलर = 150 px". It is a technical unit, but it is correct, and it tells viewers the bars are drawn to scale.
 - Mixed-script words (GTA 6, Take-Two, Endgame, Hollywood, Sensor Tower) are kept in Latin on purpose, as brand names.
+
+**Re-check, 6 Dec 2026:** the new L11 caption reads "GTA 6 ने Endgame के पहले वीकेंड — एक अरब इक्कीस करोड़ — से भी तीन गुना ज़्यादा कमाया।" It is correct. The end-card disclosure line "AI वीडियो · AI आवाज़ (मेरी अपनी आवाज़ का क्लोन)" is also correct. Pass.
