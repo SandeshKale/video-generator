@@ -17,7 +17,7 @@ canvas,svg{position:absolute;left:0;top:0}
 .shine{position:absolute;top:0;bottom:0;width:180px;background:linear-gradient(90deg,rgba(255,240,210,0),rgba(255,240,210,.22),rgba(255,240,210,0));transform:skewX(-18deg);pointer-events:none}
 .ph.box{border:4px solid #E4A44E;border-radius:10px 34px 10px 34px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
 .ph .sc{position:absolute;left:0;top:0;width:100%;height:100%}
-#cred{position:absolute;left:150px;width:768px;top:1240px;font:700 26px/1.2 'Baloo';color:#EEF3F3;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cred{position:absolute;left:150px;width:768px;top:1236px;font:700 30px/1.25 'Baloo';color:#F6F8F8;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .clip{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;opacity:0}
 .o{text-shadow:-2px -2px 0 rgba(6,12,14,.92),2px -2px 0 rgba(6,12,14,.92),-2px 2px 0 rgba(6,12,14,.92),2px 2px 0 rgba(6,12,14,.92),0 4px 12px rgba(0,0,0,.5)}
 .t{position:absolute;white-space:nowrap;font-weight:800;line-height:1.15}
@@ -127,6 +127,7 @@ for (i = 0; i < 4; i++) S('circle', { cx: 500 + i * 26, cy: 858 - (i % 2) * 14, 
 var aHead = D('t o', 'left:150px;width:768px;top:222px;font-size:84px;white-space:normal;text-align:left;line-height:1.1', 'एक हाथ पर पूरा पहाड़!<br><span class="grad" style="font-size:100px">कितना भारी था?</span>');
 var aSt = [D('card', 'left:170px;top:520px;width:260px;height:130px;font-size:72px;border-width:6px;border-color:#FF7A5C;background:rgba(14,23,27,.9);color:#FF9C82;transform-origin:50% 50%', '7 साल'),
            D('card', 'left:628px;top:520px;width:260px;height:130px;font-size:72px;border-width:6px;border-color:#22B8A7;background:rgba(14,23,27,.9);color:#7FE3D6;transform-origin:50% 50%', '1 हाथ')];
+var aHill = D('card', 'left:250px;top:700px;width:580px;height:76px;font-size:38px;border-color:#E4A44E;background:rgba(14,23,27,.9);color:#FFE0A3', '↑ ये पूरा गोवर्धन पहाड़');
 var aTag = D('card', 'left:150px;top:1146px;width:520px;height:74px;font-size:32px;border-color:#22B8A7;background:rgba(14,23,27,.82);color:#F6EEDD', 'भागवत पुराण 10.25 · कथा');
 var aMush = D('t o', 'left:624px;top:930px;font-size:34px;color:#F6EEDD;width:294px;white-space:normal;line-height:1.15', 'जैसे बच्चा<br><span style="color:#22B8A7">कुकुरमुत्ता</span> उठाए');
 var bDay = D('card', 'left:150px;top:226px;width:330px;height:150px;font-size:40px;flex-direction:column;border-color:#22B8A7;background:rgba(14,23,27,.82)', '<div style="font-size:30px;color:#D3DEDE">इंद्र की बारिश</div><div><span id="dayn" style="font-size:72px;color:#22B8A7">दिन 1</span><span style="font-size:36px;color:#D3DEDE"> / 7</span></div>');
@@ -134,6 +135,7 @@ var dayn = bDay.querySelector('#dayn');
 var bDry = D('t o', 'left:520px;top:1150px;font-size:34px;color:#FFC66B;width:398px;white-space:normal;text-align:right', 'पूरा व्रज नीचे सूखा');
 var bFaith = D('card', 'left:540px;top:236px;width:378px;height:84px;font-size:36px;border-color:#22B8A7;background:#138A7E;color:#F6EEDD', 'आस्था की कथा');
 var bQ = D('t o', 'left:200px;width:680px;top:780px;font-size:96px;text-align:center', '<span class="grad">कितना भारी?</span>');
+var hRange = D('t o', 'left:150px;width:768px;top:380px;font-size:34px;text-align:center;color:#F6EEDD;white-space:normal;line-height:1.2', 'मानी हुई चौड़ाई और घनत्व के साथ: <span style="color:#FFC66B">11 से 16 करोड़ टन के बीच</span>');
 var hChip = [D('card', 'left:250px;top:268px;width:580px;height:100px;font-size:54px;border-color:#E4A44E;background:rgba(14,23,27,.88);color:#E4A44E', '≈ ' + Math.round(MASS / 1e7) + ' करोड़ टन'),
              D('card', 'left:150px;top:1080px;width:300px;height:92px;font-size:46px;border-color:#22B8A7;background:rgba(14,23,27,.85)', '7 दिन'),
              D('card', 'left:618px;top:1080px;width:300px;height:92px;font-size:46px;border-color:#22B8A7;background:rgba(14,23,27,.85)', 'एक हाथ')];
@@ -151,7 +153,7 @@ var cHead = D('t o', 'left:150px;width:768px;top:226px;font-size:64px;white-spac
 var cPin = D('card', 'left:150px;top:350px;width:400px;height:76px;font-size:34px;border-color:#E4A44E;background:rgba(14,23,27,.85)', 'मथुरा के पास');
 var cLen = D('t o', 'left:150px;width:768px;top:' + (cY + 172) + 'px;font-size:46px;text-align:center;color:#E4A44E', 'लंबाई ≈ 8 किलोमीटर');
 var cHt = D('t o', 'left:540px;top:470px;font-size:44px;color:#E4A44E;text-align:right;width:350px', 'ऊँचाई ≈ 25 मीटर');
-var cNote = D('t o', 'left:150px;width:768px;top:' + (cY + 40) + 'px;font-size:34px;text-align:center;color:#F6EEDD;white-space:normal', '');
+var cNote = D('t o', 'left:150px;width:768px;top:' + (cY + 40) + 'px;font-size:38px;text-align:center;color:#F6EEDD;white-space:normal', '');
 var cFloor = D('card', 'left:150px;top:600px;width:768px;height:84px;font-size:34px;border-color:#20343B;background:rgba(14,23,27,.85);color:#F6EEDD', '25 मीटर ≈ 8 मंज़िला इमारत');
 var cEx = 100;
 
@@ -165,7 +167,7 @@ var dHead = D('t o', 'left:150px;width:768px;top:226px;font-size:58px;white-spac
 var dW = D('t o', 'left:150px;width:768px;top:' + (dY + 60) + 'px;font-size:46px;text-align:center;color:#FF9C82', 'चौड़ाई 500 मीटर <span style="font-size:34px;border:3px solid #FF7A5C;border-radius:8px;padding:0 10px">मानी</span>');
 var dH = D('t o', 'left:620px;top:' + (dY - 25 * dPX * dEx + 30) + 'px;font-size:40px;color:#E4A44E;width:260px;text-align:right', 'ऊँचाई 25 मीटर');
 var dMed = D('card', 'left:150px;top:380px;width:520px;height:84px;font-size:36px;border-color:#20343B;background:rgba(14,23,27,.85)', 'आकार: खेत की मेड़ जैसा');
-var dNote = D('t o', 'left:150px;width:768px;top:486px;font-size:38px;text-align:center;color:#D3DEDE', '');
+var dNote = D('t o', 'left:190px;width:688px;top:480px;font-size:40px;text-align:center;color:#F6EEDD;background:rgba(14,23,27,.88);border:3px solid #E4A44E;border-radius:10px 24px;padding:4px 0', '');
 
 // ================= scene E: volume formula + extruding prism =================
 var eG = S('g', {}); var ePrism = [S('path', { fill: '#7A5226' }, eG), S('path', { fill: '#B97A2C' }, eG), S('path', { fill: '#E4A44E', stroke: '#F6EEDD', 'stroke-opacity': .25, 'stroke-width': 2 }, eG)];
@@ -181,7 +183,7 @@ var eRes = D('card', 'left:190px;top:1168px;width:700px;height:100px;font-size:5
 var fG = S('g', {}); var fCube = [S('path', { fill: '#B97A2C' }, fG), S('path', { fill: '#7A5226' }, fG), S('path', { fill: '#E4A44E' }, fG)];
 var fHead = D('t o', 'left:150px;width:768px;top:226px;font-size:58px', 'वज़न का <span style="color:#E4A44E">हिसाब</span>');
 var fCubeL = D('t o', 'left:540px;width:350px;top:650px;font-size:42px;text-align:center', '1 घन मीटर पत्थर');
-var fW = D('card', 'left:540px;top:500px;width:350px;height:130px;font-size:58px;border-color:#E4A44E;background:rgba(14,23,27,.9);color:#E4A44E', '2.65 टन');
+var fW = D('card', 'left:540px;top:500px;width:350px;height:130px;font-size:58px;border-color:#E4A44E;background:rgba(14,23,27,.9);color:#E4A44E', '<div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="line-height:1">2.65 टन</div><div style="font-size:28px;color:#FF9C82;line-height:1">मानी औसत घनत्व</div></div>');
 var fMul = D('t o', 'left:150px;width:768px;top:880px;font-size:40px;text-align:center;color:#D3DEDE', Math.round(VOL / 1e7) + ' करोड़ घन मीटर × 2.65 टन');
 var fOdo = D('t o', 'left:150px;width:768px;top:945px;font-size:84px;text-align:center;font-variant-numeric:tabular-nums', '');
 var fBig = D('t o', 'left:200px;width:680px;top:1070px;font-size:100px;text-align:center', '<span class="grad">≈ ' + Math.round(MASS / 1e7) + ' करोड़ टन</span>');
@@ -210,11 +212,11 @@ var jPills = jEnd.querySelectorAll('.pl'); jEnd.style.overflow = 'hidden'; var j
 var jEcho = D('t o', 'left:170px;width:728px;top:590px;font-size:56px;text-align:center', '<span class="grad">≈ ' + Math.round(MASS / 1e7) + ' करोड़ टन</span>');
 
 // ---------- captions: chunks of the current group (split at punctuation or 6 words) ----------
-var CH = []; G.forEach(function (g) { var cur = []; g.words.forEach(function (w, i) { cur.push(i); if (/[,।?!]$/.test(w[0]) && cur.length >= 3 || cur.length >= 6) { CH.push([g.id, cur]); cur = []; } }); if (cur.length) CH.push([g.id, cur]); });
+var CH = []; G.forEach(function (g) { var cur = []; g.words.forEach(function (w, i) { cur.push(i); if (/[,।?!]$/.test(w[0]) && cur.length >= 3 || (cur.length >= 6 && !/^एफ़िल/.test(w[0]))) { CH.push([g.id, cur]); cur = []; } }); if (cur.length) CH.push([g.id, cur]); });
 function caption(t) {
   var best = null; CH.forEach(function (c) { var w = Gm[c[0]].words, a = w[c[1][0]][1] - .12, b = w[c[1][c[1].length - 1]][2] + .35; if (t >= a && t <= b) best = c; });
   if (!best) { cap.innerHTML = ''; return; } var w = Gm[best[0]].words;
-  cap.innerHTML = best[1].map(function (i) { return '<span class="' + (t >= w[i][1] && t < w[i][2] + .05 ? 'on' : '') + '">' + w[i][0] + '</span>'; }).join(' ');
+  cap.innerHTML = best[1].map(function (i, k) { var sp = '<span class="' + (t >= w[i][1] && t < w[i][2] + .05 ? 'on' : '') + '">' + w[i][0] + '</span>'; return k === 0 ? sp : (/^एफ़िल/.test(w[best[1][k - 1]][0]) ? '&nbsp;' : ' ') + sp; }).join('');
 }
 
 // ---------- clips (Grok hero video, optional; see clips.js). Each slot = [scene, file, srcStart] ----------
@@ -309,18 +311,19 @@ window.__seek = function (t) {
   mush.style.display = A[0] > 0 && mk > 0 ? '' : 'none';
   var stT = [wt('g1', 0) + .05, wt('g1', 5) - .05], stE = wt('g2', 4) - .25;
   aSt.forEach(function (e, k) { var kk = u(t, stT[k], .22), out = 1 - u(t, stE, .3); show(e, A[0] * Math.min(1, kk * 3) * out, A[1], (1.15 - .15 * eo(kk)) * (.92 + .08 * out)); e.style.transform += ' rotate(' + ((k ? 4 : -4) * (1 - eo(kk))) + 'deg)'; });
-  show(aHead, A[0], A[1]); show(aTag, A[0] * eo(u(t, wt('g2', 0), .4)), A[1]); show(aMush, A[0] * eo(mk) * (1 - mOut), A[1]);
+  show(aHead, A[0], A[1]); var hk = u(t, .35, .3); show(aHill, A[0] * eo(hk) * (1 - u(t, stE, .3)), A[1], .85 + .15 * back(hk)); show(aTag, A[0] * eo(u(t, wt('g2', 0), .4)), A[1]); show(aMush, A[0] * eo(mk) * (1 - mOut), A[1]);
   // B: day counter across g3, faith chip + question on g4
   show(bDay, B[0] * eo(u(t, gs('g3'), .4)), B[1]); var dn = 1 + Math.floor(6 * u(t, wt('g3', 4), Math.max(.5, ge('g3') - wt('g3', 4)))); dayn.textContent = 'दिन ' + dn;
   show(bDry, B[0] * eo(u(t, wt('g3', 8), .4)), B[1]);
   show(bFaith, B[0] * eo(u(t, gs('g4'), .4)), B[1]); var qk = u(t, wt('g4', 5), .45); show(bQ, B[0] * eo(qk), B[1], .7 + .3 * back(qk));
+  show(hRange, Hh[0] * eo(u(t, wt('g10', 5) + .45, .35)), Hh[1]);
   hChip.forEach(function (c, k) { var kk = u(t, gs('g10') + [wt('g10', 5) - gs('g10'), wt('g10', 7) - gs('g10'), wt('g10', 9) - gs('g10')][k], .4); show(c, Hh[0] * eo(kk), Hh[1] + (1 - eo(kk)) * 20); });
   // ---- C: to-scale profile, then height exaggerated on "ऊँचाई" ----
   cG.setAttribute('opacity', Cc[0]); cG.style.display = Cc[0] > 0 ? '' : 'none'; cG.setAttribute('transform', 'translate(0,' + Cc[1] + ')');
   var exk = eio(u(t, wt('g5', 10), 1.0)), ex = 1 + (cEx - 1) * exk; set(cRidge, { d: profile(ex) });
   var tf = ((t * .42) % 1), ty = cY - H * Math.pow(Math.sin(Math.PI * tf), .6) * (.82 + .18 * Math.sin(tf * 17) * Math.sin(tf * 5)) * PXM * ex; set(cTr, { cx: (cX0 + tf * (cX1 - cX0)).toFixed(1), cy: ty.toFixed(1), opacity: Cc[0] * eo(u(t, wt('g5', 6) + .3, .3)) });
   var hpk = cY - H * PXM * ex; set(cHdim, { d: 'M904,' + cY + ' V' + hpk.toFixed(1) + ' M892,' + hpk.toFixed(1) + ' h24 M892,' + cY + ' h24', opacity: exk });
-  cNote.innerHTML = exk < .02 ? 'असली अनुपात में: बस एक पतली लकीर!' : 'ऊँचाई ' + Math.round(ex) + ' गुना बढ़ाकर दिखाई'; cNote.style.top = (exk < .02 ? cY - 110 : cY + 60) + 'px'; cNote.style.color = exk < .02 ? C.cream : '#D3DEDE';
+  cNote.innerHTML = exk < .02 ? 'असली अनुपात में: बस एक पतली लकीर!' : 'ऊँचाई ' + Math.round(ex) + ' गुना बढ़ाकर दिखाई'; cNote.style.top = (exk < .02 ? cY - 110 : cY + 60) + 'px'; cNote.style.color = C.cream;
   show(cHead, Cc[0], Cc[1]); show(cPin, Cc[0] * eo(u(t, wt('g5', 4), .4)), Cc[1]); show(cLen, Cc[0] * eo(u(t, wt('g5', 6), .4)), Cc[1]);
   show(cNote, Cc[0] * eo(u(t, wt('g5', 6) + .5, .4)), Cc[1]); show(cHt, Cc[0] * eo(u(t, wt('g5', 10) + .3, .4)), Cc[1]); show(cFloor, Cc[0] * eo(u(t, wt('g5', 12), .4)), Cc[1]);
   set(cHt, {}); cHt.style.top = (hpk - 70 + Cc[1]) + 'px';
