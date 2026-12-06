@@ -274,3 +274,68 @@ As before, I could not hear the audio, and the rules are unchanged: 8 means benc
 - The AI tells remain: the controller, the sign, and the screen translucency.
 - The off-scale background stacks undercut the "to scale" promise if a viewer pauses.
 - The pace is fast for a number-dense Hindi script.
+
+---
+
+# Round 3: final re-review (6 Dec 2026)
+
+**What I reviewed:**
+- The final picture: 29 frames in `review5/` plus the contact sheet, and extra frames I pulled at 54.3, 54.9, 55.6 and 56.1 s.
+- The new `cover.png`.
+- `voice/README.md`, `voice/qc.json`, `voice/script.json` (165 words) and `site/timing.js` (per-line speaking rates).
+- `audio/mix-report.json`: median 23.9 dB, p10 18.3 dB, min 13.8 dB, −14.0 LUFS, −1.91 dBTP.
+- `qa/earshot-final.txt`: launch-grade, 21 of 23 metrics in range, 0 critical, 0 major.
+- My own re-transcription of `voice/narration.wav` at 4.8–10.8 s (L2–L3) and 46.9–50.2 s (L14), using faster-whisper medium, with and without a prompt.
+
+As in rounds 1 and 2, I could not hear the audio, and the rules are unchanged: 8 means benchmark level, and nothing is inflated.
+
+At the coordinator's request, I don't score L8 ("highest-grossing film") or L13 ("आज गेम, फिल्म से बड़ा है") as open risks. They are creator decisions, and the re-release ranking is sourced.
+
+## Fixes I confirmed on frames
+- **Frame 0** is now the open vault with gold pouring out. "$0.99 अरब" is rolling, the headline sits on a scrim and the caption is visible.
+- **Hook:** a hard cut after the headline at ~4.8 s.
+- **GYRE sign:** blurred.
+- **Clip 05:** trimmed, so the sun no longer shows through the screen.
+- **Panel → hill:** a hard cut at ~42.2 s.
+- **Honesty plate:** readable at 49–54 s.
+- **End card:** sits off the heads with an AI line, and appears after the last word (~56.0–60 s).
+- **L11:** now has a subject.
+- **Cover:** rebuilt on a sharp vault frame, with clean type and to-scale bars.
+
+## Round 3 scores
+| Axis | R1 | R2 | R3 | Evidence |
+|---|---|---|---|---|
+| 1. Hook | 7 | 7 | **8** | **What works:** frame 0 is now a full gold burst, not a closed door. The voice starts at 0.04 s, the number lands on "उनासी" at ~2.3–2.7 s, the slam is on screen by ~2.8 s, and the hook headline cuts out hard. Earshot puts the loudest 3 s at the very start. **Small residue:** "$0.99" is an odd first number, and the AI controller tumbles through the burst at ~3–4 s. Neither stops the hook working. |
+| 2. Story | 7 | 7 | **8** | **What works:** a clean chain in 165 words (one day vs a lifetime, then the gap, then 3.13× the opening weekend, then the honesty line, then the send prompt). The numbers match across voice, panel and caption, the bars are to scale, L11 now parses, and the caveats (company estimate, Sensor Tower ~$2.36B, sales not profit) are voiced or on screen for ~5 s. **Consistency nit, not a blocker:** `script.md` cites $2.925B (Deadline/THR) as the verification for L8, but the reel uses Business Today's $2.94B. On $2.925B the gap would be about $865M, not $850M, so "लगभग" covers it. L14 now drops "डॉलर" ("तीन अरब उनासी करोड़ कंपनी का…"), which is fine in context. |
+| 3. Motion | 6 | 6 | **7** | **What works:** the hard cuts at the hook exit and panel → hill, push and pull on every clip, and the bar sequence (odometer → bars → bracket → stacked weekends), which is genuinely good. **Still below benchmark:** six clips in 60 s (earshot counts 0.07 visual events per second against 0.31–1.42 for the references), about 19 s on one coin background, and the vault → coin-stack dissolve at ~22.8 s, which still double-exposes the off-scale stacks. **The new overlay transition at 54.7–56.0 s is messy:** the question plate pops in on top of the "गेम सिर्फ़ टाइम-पास नहीं है" plate. Its overshoot runs wider than the plate beneath, and it covers the "➤ उस दोस्त को भेजो" chip, whose gold outline still pokes out above it. That lasts about 1.3 s, until the end card pops in from a tiny scale (56.1 s). |
+| 4. Voice | 6 | 6 | **6** | **What works:** speed 1.0 as the creator asked, all 11 groups pass coverage 0.95–1.06 and similarity ≥ 0.95, and nothing is time-stretched. **Problems:** (a) Several lines are now rushed for number-heavy Hindi. From `timing.js`: L7 runs at 5.3 words/s, L13 at 5.1, L12 at 4.7, L15 at 4.5, L14 at 4.4 and L11 at 4.3. g9 sits right at the 4.2 gate, and g4 needed speed 0.9 after 8 tries. (b) Fast bursts separated by fixed 1.1–1.4 s gaps give a stop-start rhythm; silence is 36.5 %, above the 28–34 % band. (c) Pronunciation is not proven. Without a prompt, my re-transcription hears "लाउन्ज" for लॉन्च (twice), "नुनिस" for उन्नीस, and "3,89,000,000" for "तीन अरब उनासी करोड़" in L14. With a prompt it hears the right words. g2 and g10 never passed the ratio gate (84.8 and 65.5, best of 5 and 8 tries), and g4 is heard as "Take दो". These may all be Whisper noise, but **nobody has listened**, and the honesty line's number is the one most at risk. |
+| 5. Mix | 6 | 7 | **7** | **What works:** every numeric target is met. Voice over bed median 23.9 dB, p10 18.3, min 13.8 (clears 13). −14 LUFS, −1.9 dBTP. Sub share is now in range, hit density is 1.57/s, 100 % of visual events have onsets, and earshot rates it launch-grade with 0 major issues. **Why not 8:** (a) it is still near-mono (side −26.9 dB against −15.5 to −4.0 for the references); (b) earshot's realness model scores 56–60 s, the CTA window, at p_real 0.06 ("code-synthesised"), so the new ending bed and sting are the most synthetic-sounding part of the reel; (c) not auditioned. |
+| 6. Polish | 5 | 7 | **7** | **What works:** Devanagari is clean, captions sit in the band, the honesty plate and the to-scale panel read well, and the end card is clear of faces. The cover is now sharp, readable at grid size, and its bars stay inside x ≤ 918; the panel plate ends at about x 940, which is cosmetic. **Problems:** (a) The overlapping plates at 54.7–56.0 s described under Motion, which is a visible layout bug in the payoff. (b) On the end card the question plate still grazes the right man's hairline (f_59.90). (c) The end-card AI line ("AI वीडियो · AI आवाज़ …") is about 20 px tall at full size, too small to read on a phone. (d) The scale note over the coin stacks is muted grey on gold-brown and only borderline legible at 22.8 s. |
+| 7. Realism | 7 | 7 | **7** | **What works:** the GYRE sign is blurred and the sun-through-screen problem is gone, and light, contact and faces are good in clips 03, 05 and 06. **What remains (no re-roll possible):** the controller is airborne at ~3–4 s, the 1.9:1 coin stacks show around the panel and in the 22.8 s dissolve (the note is on screen there now), and the queue crowd and the cinema-hill man read as generic AI stock. |
+
+**SHIP: no.** Hook and Story now reach 8. Motion, Mix, Polish and Realism are at 7, and Voice is at 6.
+
+## Remaining fixes that need no new clips
+1. **Payoff plates (54.7–56.0 s):**
+   - Fade out the "गेम सिर्फ़ टाइम-पास नहीं है" plate and the send chip before the question plate pops in, or place the question plate below it, so they never stack.
+   - Clamp the question plate's pop overshoot to the plate width.
+   - Start the end card with a short fade, not a scale-up from near zero.
+2. **End card:**
+   - Move the question plate 20–30 px up, or merge it into the logo plate, so it clears the right man's hair.
+   - Make the AI line at least 26–28 px, or put it in the caption band.
+3. **Vault → coin-stack dissolve at ~22.8 s:** make it a hard cut, or bring the panel in at the cut, so the off-scale stacks never show double-exposed. Brighten the scale note to off-white.
+4. **Mix:**
+   - Widen the bed (stereo pad or ambience) toward a side level of about −15 dB.
+   - Replace or soften the synthetic-sounding ending layer at 56–60 s (re-check with `earshot realness` on the stems).
+   - Get one human listen.
+5. **Voice:** this needs a creator decision.
+   - One native listen to g2 (उन्नीस, लॉन्च ×2), g4 ("टेक टू") and g10 (that L14 really says "तीन अरब उनासी करोड़").
+   - If a re-voice is allowed, re-roll L7, L12 and L13 at 0.9–0.95 and trim the fixed 1.1 s gaps to about 0.6–0.8 s, so the rhythm is even rather than burst-and-pause.
+6. **Data note:** align the lifetime figure with the cited verification ($2.925B gives +$86.5 करोड़ and 1.30×), or cite Business Today as the source of $2.94B in `script.md`. The caption already cites it.
+
+## Residual risks
+- **The voice and mix are unheard.** The honesty-line number and "लॉन्च" are the pronunciations most at risk.
+- **The $3.79B is a company estimate** and may be revised before posting; re-check it on posting day.
+- **Two sources give different Endgame lifetime figures** ($2.94B against $2.925B); harmless under "लगभग", but a commenter may point it out.
+- **AI tells remain:** the airborne controller, the off-scale coin stacks behind the panel, and stock-looking crowds. All are disclosed on screen and in the caption.
+- **The CTA's synthetic-sounding audio** may read as cheap right at the end.

@@ -90,6 +90,8 @@ for i in range(0, N - kw, kw):
         if d < 13.5: gd[max(0, i - kw // 2):i + kw + kw // 2] = np.minimum(gd[max(0, i - kw // 2):i + kw + kw // 2], 10 ** (-(13.5 - d + .7) / 20))
 gd = uniform_filter1d(minimum_filter1d(gd, int(.08 * SR)), int(.08 * SR)).astype('float32')
 bedst = bedst * gd[:, None]
+mm = bedst.mean(1, keepdims=True); sd = (bedst[:, :1] - bedst[:, 1:]) / 2            # widen the bed (side x3.5); the voice stays centred
+bedst = np.concatenate([mm + 3.5 * sd, mm - 3.5 * sd], 1).astype('float32')
 mix = bedst + v[:, None]
 # ---------------- loudness to -14 LUFS with a look-ahead limiter at -1.0 dBTP
 CEIL = 10 ** (-1.0 / 20); LA = int(.003 * SR); REL = .06

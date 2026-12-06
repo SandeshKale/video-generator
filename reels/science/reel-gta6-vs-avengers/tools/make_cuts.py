@@ -13,7 +13,7 @@ cuts = [
  dict(clip='01.mp4', src_in=1.8, src_out=4.6, dst_in=0.0, dst_out=c1, zoom=.07, why='hook: frame 0 already shows gold light in the opening door; ends before the controller rises out of the coins'),
  dict(clip='02.mp4', src_in=0.0, src_out=7.5, dst_in=c1, dst_out=c2, zoom=-.06, xf=HARD, pre=pre02, why='stakes L2-L4: queue (warped hands after 7.5 s cut); generated GYRE sign blurred; hard cut with the hook headline'),
  dict(clip='03.mp4', src_in=0.0, src_out=10.0, dst_in=c2, dst_out=c3, zoom=.06, why='beat a L5-L7: vault opens on the day-one number'),
- dict(clip='04.mp4', src_in=0.0, src_out=10.0, dst_in=c3, dst_out=c4, zoom=.04, why='beat b L8-L11: background only under the scrim + opaque to-scale panel (stacks ~1.9:1, not 1.29:1)'),
+ dict(clip='04.mp4', src_in=0.0, src_out=10.0, dst_in=c3, dst_out=c4, zoom=.04, xf=HARD, why='beat b L8-L11: background only under the scrim + opaque to-scale panel (stacks ~1.9:1, not 1.29:1)'),
  dict(clip='05.mp4', src_in=2.5, src_out=7.5, dst_in=c4, dst_out=c5, zoom=.06, xf=HARD, why='beat c L12-L13: cinema screen (materialises before 2 s; sun shows through the screen after ~8 s); hard cut as the panel ends'),
  dict(clip='06.mp4', src_in=0.0, src_out=10.0, dst_in=c5, dst_out=60.0, zoom=-.05, why='payoff L14-L16 + end card: friends share the phone'),
 ]

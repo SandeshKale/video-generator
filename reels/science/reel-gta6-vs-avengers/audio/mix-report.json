@@ -2,7 +2,7 @@
  "duration_s": 60.0,
  "channels": 2,
  "lufs": -14.0,
- "true_peak_dbtp": -1.91,
+ "true_peak_dbtp": -1.35,
  "voice_over_bed_db": {
   "n": 167,
   "median": 23.9,

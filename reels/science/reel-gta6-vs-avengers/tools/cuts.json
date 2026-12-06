@@ -35,6 +35,7 @@
   "dst_in": 22.676,
   "dst_out": 42.192,
   "zoom": 0.04,
+  "xf": 0.03333333333333333,
   "why": "beat b L8-L11: background only under the scrim + opaque to-scale panel (stacks ~1.9:1, not 1.29:1)"
  },
  {

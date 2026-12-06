@@ -88,7 +88,7 @@
     '<img src="profile.jpg" style="position:absolute;left:34px;top:18px;width:200px;height:200px;border-radius:50%;box-shadow:0 0 0 6px #0b0913,0 0 0 11px #b4f000,0 10px 30px rgba(0,0,0,.6)">' +
     '<div class="t big ol" style="position:absolute;left:262px;top:40px;font-size:66px;color:#f3f0e8">nerdlogic.co</div>' +
     '<div class="t ol" style="position:absolute;left:264px;top:136px;font-family:Inter;font-weight:800;font-size:31px;letter-spacing:.02em;white-space:nowrap;color:#b4f000">LIKE · SHARE · SUBSCRIBE</div>' +
-    '<div class="t" style="position:absolute;left:264px;top:196px;font-family:NotoDeva,Inter;font-weight:600;font-size:22px;color:rgba(243,240,232,.62)">AI वीडियो · AI आवाज़ (मेरी अपनी आवाज़ का क्लोन)</div>');
+    '<div class="t" style="position:absolute;left:264px;top:196px;font-family:NotoDeva,Inter;font-weight:600;font-size:27px;color:rgba(243,240,232,.78)">AI वीडियो · AI क्लोन आवाज़</div>');
 
   function capAt(t) {
     var best = null;
@@ -164,9 +164,9 @@
     var tQ = LN.L16.start, tC = Math.min(LN.L16.end + .3, DUR - 3.2), pc = pop(t, tC, .4), eOut = 1 - lin(t, tC - .3, tC);
     show(pS, wE * eOut * pop(t, tS), 0, 0, pop(t, tS)); show(pSend, wE * eOut * pop(t, Math.max(tS, CUE('L15', 'भेजो'))), 0, 0, pop(t, Math.max(tS, CUE('L15', 'भेजो'))));
     show(pPlate, Math.max(wP, wE * eOut));
-    show(pQ, pop(t, tQ), 0, t > tC - .3 ? 20 * eo(lin(t, tC - .3, tC)) : -90, pop(t, tQ));
+    show(pQ, lin(t, tQ, tQ + .2), 0, 24 * eo(lin(t, tC - .3, tC)), .96 + .04 * Math.min(1, pop(t, tQ)));
     var pulse = t > tC + .5 ? 1 + .03 * Math.sin((t - tC) * 6.2) : 1;
-    show(endc, pc > 0 ? 1 : 0, 0, 0, pc * pulse);
+    show(endc, lin(t, tC, tC + .25), 0, 0, (.96 + .04 * Math.min(1, pc)) * pulse);
     show(tagAI, 1 - lin(t, tC - .3, tC)); var pOt = wB * lin(t, tP - .2, tP + .35); show(topS, Math.max(0, 1 - pOt));
     capAt(t);
   };
