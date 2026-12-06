@@ -179,7 +179,7 @@
     [LN.L8.start + .55, 'pro_whoosh_big_swell'], [LN.L9.start, 'pro_riser_roll'], [LN.L10.start, 'pro_riser_roll'], [CUE('L10', 'पचासी'), 'cut_hit_punch'],
     [CUE('L11', 'वीकेंड'), 'pro_pop_in_round'], [CUE('L11', 'गुना'), 'cut_hit_punch'],
     [CUE('L12', 'गेम'), 'pro_pop_in_round'], [CUE('L12', 'हॉलीवुड'), 'pro_pop_in_round'], [LN.L13.start, 'pro_whoosh_big_swell'],
-    [LN.L14.start, 'notify_mid_wood'], [Math.max(LN.L15.start + 1.4, CUE('L15', 'भेजो')), 'pro_pop_in_round'], [Math.min(LN.L16.end + .3, DUR - 3.2), 'pro_logo_sting_swell_sting']
+    [LN.L14.start, 'notify_mid_wood'], [Math.max(LN.L15.start + 1.4, CUE('L15', 'भेजो')), 'pro_pop_in_round'], [Math.min(LN.L16.end + .3, DUR - 3.2), 'pro_logo_sting_swell_sting'], [DUR - 1.0, 'cut_hit_sub'], [DUR - 1.0, 'pro_impact_short']
   ];
   window.__reelDurationSec = DUR;
   window.__ready = false;

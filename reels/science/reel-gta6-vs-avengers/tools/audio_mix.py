@@ -47,7 +47,7 @@ for b in range(nb):
                 hat = bp(rng.standard_normal(hn).astype('float32'), 6000, 12000) * np.exp(-np.arange(hn) / SR * 90) * (.09 if h else .06)
                 pan = .35 if (q + (h > 0)) % 2 else 1.65; mus[h0:h0 + hn, 0] += hat * .6 * pan; mus[h0:h0 + hn, 1] += hat * .6 * (2 - pan)
 mus *= np.minimum(1, np.arange(N) / (SR * .02))[:, None]
-fade = np.ones(N, 'float32'); fe = int(1.4 * SR); fade[-fe:] = np.linspace(1, 0, fe) ** 1.5; mus *= fade[:, None]
+fade = np.ones(N, 'float32'); fe = int(.6 * SR); fade[-fe:] = np.linspace(1, 0, fe) ** 1.5; mus *= fade[:, None]
 # ---------------- SFX from the page's events + a whoosh on every clip cut
 SFX = {}
 def sfx(name):
@@ -58,7 +58,7 @@ def sfx(name):
         SFX[name] = a / (np.abs(a).max() + 1e-9)
     return SFX[name]
 GAIN = {'cut_hit_sub': .5, 'pro_shimmer_m2': .12, 'pro_riser_nblips': .2, 'pro_impact_short': .30, 'pro_pop_in_round': .15, 'cut_hit_punch': .15,
-        'pro_pop_thup': .09, 'pro_whoosh_big_swell': .28, 'pro_riser_roll': .18, 'notify_mid_wood': .3, 'pro_logo_sting_swell_sting': .3, 'whoosh_fast_tight': .17}
+        'pro_pop_thup': .09, 'pro_whoosh_big_swell': .28, 'pro_riser_roll': .18, 'notify_mid_wood': .3, 'pro_logo_sting_swell_sting': .6, 'whoosh_fast_tight': .17}
 fx = np.zeros(N, 'float32'); evs = list(EV) + [[c['dst_in'] + .02, 'whoosh_fast_tight'] for c in CUTS[1:]]
 for t, name in evs:
     a = sfx(name) * GAIN.get(name, .3); pk = int(np.argmax(np.abs(a)))   # align the effect's peak on the event time
@@ -75,6 +75,8 @@ duck = uniform_filter1d(vad, int(.12 * SR))
 MUSG = 10 ** (-13.5 / 20); MD = 10 ** (-8.5 / 20)         # bed level; extra duck under speech
 FXD = 10 ** (-15 / 20)
 mg = MUSG * (1 - duck * (1 - MD)); fg = 1 - duck * (1 - FXD)
+vend = np.where(vad[:N - int(.3 * SR)] > .5)[0][-1] / SR                                      # voice has finished: the end card gets a full-level bed and a real ending
+mg = mg * (1 + 1.6 * np.clip((np.arange(N) / SR - vend - .25) / .6, 0, 1))
 # carve the speech band out of the bed while the voice talks
 carve = bp(mus.mean(1), 1200, 4500)
 musc = mus - (duck * .6)[:, None] * carve[:, None]

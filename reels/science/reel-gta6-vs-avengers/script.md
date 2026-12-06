@@ -4,35 +4,39 @@ Fresh build on branch `claude/reel-gta6-vs-avengers-fresh`, made from the creato
 
 Build order, as the creator fixed it: (1) script, (2) visual strategy, (3) character consistency, (4) ultra realism, (5) physics, (6) deep QA.
 
-## 1. Script (creator's text, numbers unchanged)
-The source of truth is `voice/script.json`: `text` is what appears on screen and in captions, and `tts` is a phonetic respelling sent only to the TTS.
+## 1. Script (final, 6 Dec 2026; numbers unchanged)
+The source of truth is `voice/script.json`: `text` is what appears on screen and in captions, and `tts` is a phonetic respelling sent only to the TTS. **165 words** (the creator's draft was 173).
 
-| # | Beat | Line (on screen) | Number it carries |
-|---|---|---|---|
-| L1 | hook 0–3 s | एक गेम ने एक दिन में तीन अरब उनासी करोड़ डॉलर कमा लिए! | $3.79B |
-| L2 | stakes | ये है GTA 6 — उन्नीस नवंबर को लॉन्च हुआ। | 19 Nov 2026 |
-| L3 | stakes | लॉन्च से पहले ही तीन करोड़ पच्चीस लाख कॉपियाँ बिक चुकी थीं। | 32.5M pre-release copies |
-| L4 | stakes | इतनी भीड़ कि ये सबसे बड़ा लॉन्च बन गया। | |
-| L5 | a | पहले दिन की कमाई — तीन अरब उनासी करोड़ डॉलर। | $3.79B |
-| L6 | a | ये Take-Two कंपनी का अपना हिसाब है। | company estimate |
-| L7 | a | इतना पैसा एक दिन में — ना किसी फिल्म ने कमाया, ना किसी खेल ने। | |
-| L8 | b | अब Avengers Endgame को देखो — दुनिया की सबसे ज़्यादा कमाने वाली फिल्म। | |
-| L9 | b | पूरी ज़िंदगी में उसने लगभग दो अरब चौरानवे करोड़ डॉलर कमाए। | ~$2.94B lifetime |
-| L10 | b | GTA 6 ने एक दिन में उससे पचासी करोड़ डॉलर ज़्यादा कमा लिए। | +$850M; 1.29× (on screen) |
-| L11 | b | GTA 6 ने Endgame के पहले वीकेंड — एक अरब इक्कीस करोड़ — से भी तीन गुना ज़्यादा कमाया। | $1.209B; 3.13× |
-| L12 | c | मतलब — एक गेम ने एक दिन में, Hollywood की सबसे बड़ी फिल्म को पीछे छोड़ दिया। | |
-| L13 | c | आज गेम, फिल्म से बड़ा है। | |
-| L14 | payoff | एक सच — ये तीन अरब उनासी करोड़ डॉलर कंपनी का अपना अनुमान है। | honesty line (kept) |
-| L15 | payoff | ये उस दोस्त को भेजो जो कहता है गेम सिर्फ़ टाइम-पास है। | send prompt |
-| L16 | payoff | अगला रिकॉर्ड कौन तोड़ेगा? | loop question |
+| # | Beat | Line (on screen) |
+|---|---|---|
+| L1 | hook | एक गेम ने एक दिन में तीन अरब उनासी करोड़ डॉलर कमा लिए! |
+| L2 | stakes | GTA 6 — उन्नीस नवंबर को लॉन्च हुआ। |
+| L3 | stakes | लॉन्च से पहले ही तीन करोड़ पच्चीस लाख कॉपियाँ बिक गईं। |
+| L4 | stakes | इसीलिए ये सबसे बड़ा लॉन्च बना। |
+| L5 | a | पहले दिन की कमाई — तीन अरब उनासी करोड़ डॉलर। |
+| L6 | a | ये Take-Two का अपना हिसाब है। |
+| L7 | a | एक दिन में इतना पैसा — ना फिल्म ने कमाया, ना खेल ने। |
+| L8 | b | अब Avengers Endgame को देखो — दुनिया की सबसे ज़्यादा कमाने वाली फिल्म। |
+| L9 | b | पूरी ज़िंदगी में लगभग दो अरब चौरानवे करोड़ डॉलर कमाए। |
+| L10 | b | GTA 6 ने एक दिन में उससे पचासी करोड़ डॉलर ज़्यादा कमाए। |
+| L11 | b | GTA 6 ने Endgame के पहले वीकेंड — एक अरब इक्कीस करोड़ — से भी तीन गुना ज़्यादा कमाया। |
+| L12 | c | मतलब — एक गेम ने एक दिन में, Hollywood की सबसे बड़ी फिल्म को पीछे छोड़ दिया। |
+| L13 | c | आज गेम, फिल्म से बड़ा है। |
+| L14 | payoff | एक सच — ये तीन अरब उनासी करोड़ कंपनी का अपना अनुमान है। |
+| L15 | payoff | ये उस दोस्त को भेजो जो कहता है गेम सिर्फ़ टाइम-पास है। |
+| L16 | payoff | अगला रिकॉर्ड कौन तोड़ेगा? |
 
-**Two wording changes: L3, and L11 (approved by the creator on 6 Dec 2026).** L11 had no subject; it now names GTA 6 and the verb ("…से भी तीन गुना ज़्यादा कमाया"), with the number unchanged.
+**Wording changes from the creator's draft** (numbers and facts unchanged):
+- **L3:** says "कॉपियाँ", not "लोगों ने खरीद लिया". Take-Two's 32.5 M is copies, not people.
+- **L11:** now has a subject ("GTA 6 ने … से भी तीन गुना ज़्यादा कमाया"); the creator approved this.
+- **Shortened:** L2, L3, L4, L6, L7, L9, L10 and L14 each lose 1–2 words, so the read can run at speed 1.0 with real pauses.
+- **Kept as written, by creator decision:**
+  - **L8 and L13.** L8's "highest-grossing film" is verified: Endgame retook the top spot with the Oct 2026 re-release ($2.925B vs Avatar's $2.923B, Deadline 4 Oct and THR), and "लगभग" covers the thin margin.
+  - L13 stays as is.
 
-**L3:** The creator's draft said "तीन करोड़ पच्चीस लाख **लोगों ने इसे खरीद लिया था**". Take-Two's figure is 32.5 million pre-release **copies**, not people, and the creator's own on-screen line already says copies. L3 now reads "…कॉपियाँ बिक चुकी थीं". The number is unchanged. The script is 173 words.
+**Honesty** (all on screen): the $3.79B is Take-Two's own estimate, both voiced (L6, L14) and shown. The independent Sensor Tower estimate (~$2.36B) appears on screen, not voiced. "Retail sales, not profit" also appears on screen. The Endgame figure includes the Oct 2026 Encore re-release. The clips carry an "AI वीडियो · प्रतीकात्मक दृश्य" tag.
 
-**Honesty** (from research §4, all on screen): the $3.79B is Take-Two's own estimate, both voiced (L6, L14) and shown. The independent Sensor Tower estimate (~$2.36B) appears on screen, not voiced. "Retail sales, not profit" also appears on screen. The Endgame figure includes the Oct 2026 Encore re-release, which is the conservative comparison. The clips carry an "AI वीडियो · प्रतीकात्मक दृश्य" tag.
-
-**Not voiced, on purpose:** the YouTube CTA "like, share, subscribe" is not spoken, because the creator gave a fixed 175-word script ending on the question. The end card shows LIKE · SHARE · SUBSCRIBE next to the nerdlogic.co logo instead.
+**Not voiced, on purpose:** the YouTube CTA "like, share, subscribe" is not spoken, because the creator gave a fixed script ending on the question. The end card shows LIKE · SHARE · SUBSCRIBE next to the nerdlogic.co logo instead.
 
 ## 2. Visual strategy (scale-zoom explainer over real-looking clips)
 - **One clip per beat**, joined by 0.30 s dissolves at sentence boundaries. Each clip is used only where it passes the physics gate (§5).
@@ -69,8 +73,8 @@ Avengers characters are never shown; only a generic cinema screen stands in for 
 | 01 vault/controller | Partial pass. Door swing, light spill and coins pouring down are fine. From ~5 s the controller floats in mid-air for ~5 s with no support, which fails "nothing floating". | src 1.2–5.6 s only (no floating controller) |
 | 02 midnight queue | Pass for 0–7.5 s: feet grounded, wet-pavement reflections, consistent neon light. 8–10 s fails: warped raised hands, smeared phone. | src 0–7.5 |
 | 03 vault gold | Pass: hinged door swing, piles rest on the floor, consistent warm key light and contact shadows. | full |
-| 04 coin bars v2 | Pass for gravity and contact: stacks sit on a reflective table with matching reflections. **Scale: the stacks are ~1.9× tall, not 1.29×.** Kept only as background: the opaque to-scale panel covers the stacks from 0.55 s into the beat, and before that a line says "वीडियो के सिक्के पैमाने पर नहीं · नीचे के बार पैमाने पर हैं". No re-roll was possible (no generator access in this sandbox). | background only |
-| 05 cinema hill | Pass after 2 s: backlit sun, shadows fall toward the camera from both legs, feet grounded in the grass, screen on a ground ring. | src 4.0–10 (natural speed; the cut moved to 43.0 s so the 3.13× panel holds) |
+| 04 coin bars v2 | Pass for gravity and contact: stacks sit on a reflective table with matching reflections. **Scale: the stacks are ~1.9× tall, not 1.29×.** Kept only as background: a dark scrim plus the opaque to-scale panel cover them, and before the panel a line says "वीडियो के सिक्के पैमाने पर नहीं · नीचे के बार पैमाने पर हैं". No re-roll was possible (no generator access in this sandbox). | background only |
+| 05 cinema hill | Pass after 2 s: backlit sun, shadows fall toward the camera from both legs, feet grounded in the grass, screen on a ground ring. | src 2.5–7.5 (the cut is a hard cut as the to-scale panel ends, so the 3.13× panel holds) |
 | 06 rooftop | Pass: phone held with correct grip, consistent dusk light and parapet contact. | full |
 
 ## 6. Audio brief
@@ -104,3 +108,9 @@ Avengers characters are never shown; only a generic cinema screen stands in for 
 - **Captions:** lines over 64 characters set at 35 px, so every caption stays on 2 lines.
 - **Mix floor guard:** every voiced 250 ms window sits ≥ 13.5 dB over music + SFX. The bed dips there and the voice is never touched.
 - **Cover:** rebuilt on a sharp vault frame from clip 03, with the bars on a dark plate.
+
+## 9. Final state (6 Dec 2026)
+- **Voice:** re-generated at speed 1.0 (g4 alone at 0.9); see `voice/README.md`.
+- **Cut list:** generated from the voice timing by `tools/make_cuts.py`; the two hard cuts are hook → queue and panel → hill.
+- **End card:** appears on the last spoken word and holds ≥ 3.2 s.
+- **Audio ending:** a full-level bed after the last word, a bigger logo sting, a closing hit at 59.0 s. earshot on the final MP4 says "launch-grade" (qa/earshot-final.txt).

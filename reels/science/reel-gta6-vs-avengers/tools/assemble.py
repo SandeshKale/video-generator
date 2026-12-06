@@ -24,14 +24,15 @@ if mode == 'bg':
         zexp = f'(1+{z:.3f}*t/{slot:.4f})' if z >= 0 else f'(1+{-z:.3f}*(1-t/{slot:.4f}))'
         vf += [f"scale=w='trunc(1080*{zexp}/2)*2':h=-2:eval=frame:flags=lanczos", 'crop=1080:1920', c.get('grade', 'eq=contrast=1.04:saturation=1.04'), 'unsharp=5:5:0.35']
         o = f'{W}/seg{k}.mp4'
-        run(['ffmpeg', '-v', 'error', '-y', '-ss', str(c['src_in']), '-t', f'{src + .1:.3f}', '-i', H + '/clips/' + c['clip'], '-vf', ','.join(vf),
+        if not (os.environ.get('SKIPSEG') and os.path.exists(o)): run(['ffmpeg', '-v', 'error', '-y', '-ss', str(c['src_in']), '-t', f'{src + .1:.3f}', '-i', H + '/clips/' + c['clip'], '-vf', ','.join(vf),
              '-frames:v', str(round(slot * FPS)), '-an', '-c:v', 'libx264', '-preset', 'fast', '-crf', '12', '-pix_fmt', 'yuv420p', o])
-        segs.append((o, slot))
+        nfr = int(subprocess.check_output(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', o]).decode().strip())
+        segs.append((o, nfr / FPS))                                         # real length (whole frames), so a 1-frame hard-cut crossfade always lands inside the segment
     # dissolve chain
     inp = []; [inp.extend(['-i', s]) for s, _ in segs]
     fc = []; prev = '[0:v]'; acc = segs[0][1]
     for k in range(1, len(segs)):
-        xf = CUTS[k].get('xf', XF); off = acc - xf; lab = f'[x{k}]'
+        xf = CUTS[k].get('xf', XF); off = max(0, acc - xf - 1 / FPS / 2); lab = f'[x{k}]'
         fc.append(f'{prev}[{k}:v]xfade=transition=fade:duration={xf}:offset={off:.4f}{lab}'); prev = lab; acc = acc - xf + segs[k][1]
     run(['ffmpeg', '-v', 'error', '-y'] + inp + ['-filter_complex', ';'.join(fc), '-map', prev, '-frames:v', str(round(DUR * FPS)),
          '-c:v', 'libx264', '-preset', 'fast', '-crf', '12', '-pix_fmt', 'yuv420p', W + '/bg.mp4'])
