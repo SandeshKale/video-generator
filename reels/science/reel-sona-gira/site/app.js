@@ -41,11 +41,11 @@ shot(S1, function (el, o) {
   o.eb = E('div', 'y', 'position:absolute;left:150px;top:300px;font-size:88px;color:#ffe3a0', 'एक दिन में', el);
   o.big = E('div', 'y', 'position:absolute;left:140px;top:410px;font-size:212px;line-height:1;color:#ff5b3a;transform-origin:0 50%', '−₹2,800', el);
   o.sub = E('div', 'd', 'position:absolute;left:150px;top:660px;font-size:44px;color:#f6ead0;text-shadow:0 3px 10px rgba(0,0,0,.7)', '10 ग्राम सोना · 99.9% शुद्ध', el);
-  o.arr = E('div', 'y', 'position:absolute;left:760px;top:300px;font-size:150px;color:#ff5b3a', '↓', el);
+  o.arr = E('div', 'y', 'position:absolute;left:650px;top:250px;font-size:120px;line-height:1;color:#ff5b3a', '↓', el);
 }, function (t, lt, o) {
   kb(o.im, lt, 3, 1.18, 1.32, 0, -40, 40, 80);
   op(o.dt, 1); op(o.eb, 1); var x = u(t, 0, .35); tf(o.big, 'scale(' + lerp(1.12, 1, eo(x)) + ')'); op(o.sub, 1);
-  tf(o.arr, 'translateY(' + (Math.sin(t * 5) * 10 + lt * 30) + 'px)');
+  tf(o.arr, 'translateY(' + (Math.sin(t * 5) * 8) + 'px)');
 }, 'bars');
 shot(S1b, function (el, o) {
   o.im = photo(el, 'bars'); E('div', 'grade', '', null, el);
