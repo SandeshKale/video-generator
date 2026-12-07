@@ -28,7 +28,7 @@ canvas,svg{position:absolute;left:0;top:0}
 #cap{position:absolute;left:150px;width:768px;top:1338px;height:140px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 54px/1.3 'Mukta';color:var(--fog);z-index:6}
 #cap span{display:inline-block;margin:0 .12em}
 #cap .on{color:var(--dew)}
-#cred{position:absolute;left:150px;width:768px;top:1282px;font:700 21px/1.2 'Mukta';color:#C3D0D8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:6}
+#cred{position:absolute;left:150px;width:768px;top:1282px;font:700 23px/1.2 'Mukta';color:#C3D0D8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:6}
 #rule{position:absolute;left:150px;width:768px;top:1322px;height:0;border-top:2px dashed rgba(111,214,242,.45);z-index:6}
 </style></head><body><div id="stage">
 <div id="photos"></div>
@@ -132,7 +132,7 @@ defs.innerHTML = '<linearGradient id="water" x1="0" x2="0" y1="0" y2="1"><stop o
  + '<linearGradient id="cubeT" x1="0" x2="1"><stop offset="0" stop-color="#DCE8EE" stop-opacity=".55"/><stop offset="1" stop-color="#DCE8EE" stop-opacity=".25"/></linearGradient>';
 
 // ---------- persistent eyebrow + step tracker ----------
-var eb = D('o', 'left:150px;top:150px;font:700 30px/1 Mukta;letter-spacing:.06em;color:#C3D0D8;display:flex;align-items:center;gap:12px', '<i style="display:block;flex:none;margin-right:14px;width:16px;height:16px;border-radius:50%;background:#6FD6F2"></i><span></span>');
+var eb = D('o', 'left:150px;top:150px;font:700 30px/1 Mukta;letter-spacing:.06em;color:#C3D0D8;', '<div style="display:flex;align-items:center;gap:16px"><i style="display:block;flex:none;width:16px;height:16px;border-radius:50%;background:#6FD6F2"></i><span></span></div>');
 var ebTxt = eb.querySelector('span'), ebDot = eb.querySelector('i');
 
 // helpers to draw shapes
@@ -155,17 +155,20 @@ A.ledge = S('rect', { x: 200, y: 950, width: 680, height: 34, rx: 10, fill: '#1B
 A.sh = [0,1,2].map(function (i) { return S('ellipse', { cx: 330 + i * 210, cy: 952, rx: 78, ry: 9, fill: 'rgba(0,0,0,.45)' }, A.g); });
 A.b = [bucket(A.g, 330, 860, 1), bucket(A.g, 540, 860, 1), bucket(A.g, 750, 860, 1)];
 A.h1 = D('head o', 'left:150px;top:220px;width:768px;text-align:center', '<span style="font:400 124px/1 Rozha;color:#F4FAFD;text-shadow:0 0 22px rgba(13,23,36,.95),0 6px 20px rgba(13,23,36,.9),0 2px 4px #0D1724">3 बाल्टी पानी</span>');
-A.h2 = D('head o', 'left:150px;top:1030px;width:768px;text-align:center;font-size:70px;text-shadow:0 0 18px rgba(13,23,36,.95),0 4px 14px rgba(13,23,36,.9)', 'और पूरे खेत पर <span style="color:#FF8A7A">कोहरा!</span>');
+A.h2 = D('head o', 'left:150px;top:1030px;width:768px;text-align:center;font-size:70px;text-shadow:0 0 18px rgba(13,23,36,.95),0 4px 14px rgba(13,23,36,.9)', '1 हेक्टेयर खेत का <span style="color:#FF8A7A">कोहरा</span>');
 
 // ================= B: Agra, 18 Dec 2025 — visibility 0 m =================
 var B = {};
-B.card = D('glass o', 'left:170px;top:380px;width:728px;height:520px;padding:44px 40px', '<div class="sm" style="letter-spacing:.08em">मौसम विभाग (IMD) · 18 दिसंबर 2025</div><div class="lab" style="margin-top:14px;font-size:40px">आगरा · कानपुर</div><div style="margin-top:6px;font:700 32px/1 Mukta;color:#C3D0D8">दृश्यता</div><div style="display:flex;align-items:baseline;gap:18px;margin-top:4px"><span class="hero" id="bNum" style="color:#FF6B5B;font-size:190px">0</span><span style="font:800 64px/1 Mukta;color:#FF6B5B">मीटर</span></div>');
+B.card = D('glass o', 'left:170px;top:380px;width:728px;height:520px;padding:44px 40px;overflow:hidden', '<div class="sm" style="letter-spacing:.08em">मौसम विभाग (IMD) · 18 दिसंबर 2025</div><div class="lab" style="margin-top:14px;font-size:40px">आगरा · कानपुर</div><div style="margin-top:6px;font:700 32px/1 Mukta;color:#C3D0D8">दृश्यता</div><div style="display:flex;align-items:baseline;gap:18px;margin-top:4px"><span class="hero" id="bNum" style="color:#FF6B5B;font-size:190px">0</span><span style="font:800 64px/1 Mukta;color:#FF6B5B">मीटर</span></div><div id="bScan" style="position:absolute;left:0;right:0;top:-90px;height:90px;background:linear-gradient(180deg,rgba(111,214,242,0),rgba(111,214,242,.26),rgba(111,214,242,0))"></div>');
+B.scan = B.card.querySelector('#bScan');
+B.bar = D('o', 'left:170px;top:1010px;width:728px', '<div style="height:28px;border-radius:14px;background:rgba(232,238,242,.16);overflow:hidden"><div id="bFill" style="height:100%;width:100%;background:linear-gradient(90deg,#FF6B5B,#6FD6F2)"></div></div><div style="display:flex;justify-content:space-between;margin-top:12px;font:700 28px/1 Mukta;color:#C3D0D8"><span>0</span><span>दृश्यता (मीटर) · प्रतीकात्मक पैमाना</span><span>1000</span></div>');
+B.fill = B.bar.querySelector('#bFill');
 B.num = B.card.querySelector('#bNum');
 B.src = D('chip o', 'left:170px;top:950px;border-color:rgba(232,238,242,.4);color:#C3D0D8;background:rgba(13,23,36,.55)', 'IMD 18.12.2025: रीडिंग 0 मीटर · गिनती प्रतीकात्मक');
 
 // ================= C: IMD ladder (verified bands only) =================
 var C = {};
-C.g = S('g', {});
+C.g = S('g', { transform: 'translate(120,0)' });
 C.bar = S('rect', { x: 250, y: 330, width: 34, height: 820, rx: 17, fill: 'rgba(232,238,242,.18)' }, C.g);
 C.fill = S('rect', { x: 250, y: 330, width: 34, height: 0, rx: 17, fill: '#6FD6F2' }, C.g);
 C.rows = [
@@ -174,11 +177,11 @@ C.rows = [
   { y: 1060, v: '50 मीटर से कम', l: 'बहुत घना', c: '#FF6B5B' }
 ].map(function (r) {
   var tick = S('rect', { x: 236, y: r.y - 3, width: 62, height: 6, rx: 3, fill: r.c }, C.g);
-  var d = D('o', 'left:330px;top:' + (r.y - 42) + 'px', '<div class="lab" style="color:' + r.c + ';font-size:44px">' + r.l + '</div><div class="sm" style="font-size:30px;color:#D5DEE4">' + r.v + '</div>');
+  var d = D('o', 'left:450px;top:' + (r.y - 46) + 'px', '<div class="lab" style="color:' + r.c + ';font-size:58px">' + r.l + '</div><div class="sm" style="font-size:40px;color:#D5DEE4">' + r.v + '</div>');
   return { tick: tick, d: d, y: r.y };
 });
 C.ptr = S('path', { d: 'M0,0 L-30,-18 L-30,18 Z', fill: '#FF6B5B' }, C.g);
-C.src = D('sm o', 'left:330px;top:1180px;font-size:24px', 'IMD श्रेणियाँ · कोहरा = 1 किमी से कम (Wikipedia: Fog)');
+C.src = D('sm o', 'left:450px;top:1190px;font-size:24px', 'IMD श्रेणियाँ · कोहरा = 1 किमी से कम (Wikipedia: Fog)');
 
 // ================= Dq: the question =================
 var Q = {};
@@ -195,6 +198,7 @@ E.sky = S('rect', { x: 0, y: 0, width: 1080, height: 1920, fill: 'url(#night)' }
 E.stars = S('g', {}, E.g); for (var i = 0; i < 70; i++) S('circle', { cx: 160 + 760 * hash(40 + i), cy: 170 + 640 * hash(140 + i), r: 1.5 + 2.2 * hash(240 + i), fill: '#E8EEF2', opacity: .5 + .5 * hash(340 + i) }, E.stars);
 E.moon = S('circle', { cx: 790, cy: 300, r: 46, fill: '#F4EBD0' }, E.g);
 E.ground = S('path', { d: 'M0,1060 Q270,1035 540,1052 T1080,1048 L1080,1920 L0,1920 Z', fill: '#24331F' }, E.g);
+for (i = 0; i < 9; i++) S('line', { x1: -360 + i * 220, y1: 1920, x2: 540 + (i - 4) * 38, y2: 1062, stroke: 'rgba(232,238,242,.08)', 'stroke-width': 3 }, E.g);
 E.cloud = S('g', {}, E.g);
 [[-150, 0, 120], [-40, -40, 150], [90, -20, 130], [190, 10, 100], [20, 30, 140]].forEach(function (c) { S('circle', { cx: c[0], cy: c[1], r: c[2], fill: '#DDE6EC', opacity: .9 }, E.cloud); });
 E.arrows = S('g', {}, E.g);
@@ -224,16 +228,19 @@ F.tag = D('chip o', 'left:545px;top:1180px;border-color:#FFB547;color:#FFB547;ba
 // ================= H: the calculation — 1 hectare field, fog 100 m deep (assumed) =================
 var H = {};
 H.g = S('g', {});
-function iso(x, y, z) { return [540 + (x - y) * 2.6, 830 + (x + y) * 1.3 - z * 3.2]; }   // 100 m -> 260 px across
+function iso(x, y, z) { return [540 + (x - y) * 3.2, 880 + (x + y) * 1.6 - z * 4.0]; }   // 100 m -> 260 px across
 function poly(pts) { return 'M' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' L') + 'Z'; }
 H.field = S('path', { d: poly([iso(0, 0, 0), iso(100, 0, 0), iso(100, 100, 0), iso(0, 100, 0)]), fill: '#5F7F2C', stroke: '#E9D86A', 'stroke-width': 4 }, H.g);
 H.rows = S('g', {}, H.g); for (i = 1; i < 10; i++) { var a1 = iso(i * 10, 0, 0), b1 = iso(i * 10, 100, 0); S('line', { x1: a1[0], y1: a1[1], x2: b1[0], y2: b1[1], stroke: '#E9D86A', 'stroke-opacity': .35, 'stroke-width': 3 }, H.rows); }
 H.boxL = S('path', { fill: 'rgba(232,238,242,.35)', stroke: '#E8EEF2', 'stroke-width': 3 }, H.g);
 H.boxR = S('path', { fill: 'rgba(232,238,242,.22)', stroke: '#E8EEF2', 'stroke-width': 3 }, H.g);
 H.boxT = S('path', { fill: 'url(#cubeT)', stroke: '#E8EEF2', 'stroke-width': 3 }, H.g);
-H.l1 = D('lab o', 'left:180px;top:1010px', '100 मीटर');
-H.l2 = D('lab o', 'left:740px;top:1010px', '100 मीटर');
-H.l3 = D('o', 'left:840px;top:450px;text-align:left', '<div class="lab">100 मी</div><div class="chip" style="margin-top:8px;border-color:#FFB547;color:#FFB547;font-size:24px;padding:4px 14px">माना</div>');
+(function () { var t00 = iso(0, 0, 100), t10 = iso(100, 0, 100), t11 = iso(100, 100, 100), t01 = iso(0, 100, 100), b10 = iso(100, 0, 0), b11 = iso(100, 100, 0), b01 = iso(0, 100, 0);
+  H.ghost = S('path', { d: poly([t00, t10, t11, t01]) + ' M' + b10[0] + ',' + b10[1] + ' L' + t10[0] + ',' + t10[1] + ' M' + b11[0] + ',' + b11[1] + ' L' + t11[0] + ',' + t11[1] + ' M' + b01[0] + ',' + b01[1] + ' L' + t01[0] + ',' + t01[1], fill: 'none', stroke: 'rgba(232,238,242,.5)', 'stroke-width': 3, 'stroke-dasharray': '12 10' }, H.g); })();
+H.l1 = D('lab o', 'left:150px;top:1070px', '100 मीटर');
+H.l2 = D('lab o', 'left:760px;top:1070px', '100 मीटर');
+H.l3 = D('o', 'left:150px;top:330px;width:768px;text-align:center', '<span class="lab">100 मी ऊँचा</span> <span class="chip" style="margin-left:12px;border-color:#FFB547;color:#FFB547;font-size:24px;padding:4px 14px">माना</div>');
+H.dot = S('circle', { r: 11, fill: '#FFE680' }, H.g);
 H.h = D('head o', 'left:150px;top:230px;width:768px;text-align:center;font-size:62px', '1 हेक्टेयर खेत');
 
 // ================= I: 10 lakh m3; each m3 holds 1/20 g =================
@@ -286,7 +293,7 @@ M.ruler = S('g', {}, M.g);
 S('line', { x1: 210, y1: 1080, x2: 900, y2: 1080, stroke: '#E8EEF2', 'stroke-width': 5 }, M.ruler);
 for (i = 0; i <= 5; i++) S('line', { x1: 210 + i * 138, y1: 1064, x2: 210 + i * 138, y2: 1096, stroke: '#E8EEF2', 'stroke-width': 5 }, M.ruler);
 M.rl = D('lab o', 'left:150px;top:1100px;width:768px;text-align:center', 'दूरी बढ़ती है <span style="color:#FF8A7A">→ दिखना घटता है</span>');
-M.note = D('glass o', 'left:170px;top:1160px;width:728px;padding:14px 24px;text-align:center', '<div class="lab" style="font-size:32px;white-space:normal;line-height:1.25">सबसे घने कोहरे (&lt;50 मीटर) में इससे <span style="color:#FF6B5B">कई गुना</span> ज़्यादा पानी</div><div class="sm" style="font-size:22px;margin-top:4px">हमारा अनुमान · Kunkel (1984) संबंध से, माप नहीं</div>');
+M.note = D('glass o', 'left:170px;top:1110px;width:728px;padding:14px 24px;text-align:center', '<div class="lab" style="font-size:32px;white-space:normal;line-height:1.25">सबसे घने कोहरे (&lt;50 मीटर) में इससे <span style="color:#FF6B5B">कई गुना</span> ज़्यादा पानी</div><div class="sm" style="font-size:22px;margin-top:4px">हमारा अनुमान · Kunkel (1984) संबंध से, माप नहीं</div>');
 M.h = D('head o', 'left:150px;top:250px;width:768px;text-align:center;font-size:60px', 'रोशनी <span style="color:#FFB547">बिखर</span> जाती है');
 
 // ================= N: send prompt =================
@@ -351,7 +358,7 @@ window.__seek = function (t) {
     kb('field', v, u(t, 0, e), 1.0, 1.14, 0, 0, 40, -30, 0, .82);
     credTxt = CRED.field; fogD = .35 + .65 * eio(u(t, tg - .4, 1.0));
     sOp(A.g, v);
-    A.b.forEach(function (b, i) { b.g.setAttribute('transform', 'translate(' + (330 + i * 210) + ',' + (880 + 2 * Math.sin(t * 5 + i)) + ')'); b.fill(i < 2 ? 1 : .78); });
+    A.b.forEach(function (b, i) { b.g.setAttribute('transform', 'translate(' + (330 + i * 210) + ',' + (880 + 2 * Math.sin(t * 5 + i)) + ')'); b.fill((i < 2 ? 1 : .78) * (.35 + .65 * eo(u(t, 0, 1.3 + i * .3)))); });
     A.g.setAttribute('opacity', v * (1 - .55 * eio(u(t, tg, .8))));
     show(A.h1, v * (t < .01 ? 1 : eo(u(t, 0, .3))), 0, 1 + .04 * Math.sin(t * 2.4));
     show(A.h2, v * eo(u(t, tg - .25, .3)), (1 - eo(u(t, tg - .25, .3))) * 20);
@@ -362,7 +369,8 @@ window.__seek = function (t) {
     kb('tajf', v, u(t, s0, e0 - s0), 1.05, 1.22, 0, 60, 0, -20, 0, .95);
     credTxt = CRED.tajf; fogD = .55;
     var k0 = u(t, wf('g2', 'दृश्यता'), .9); B.num.textContent = inr(Math.round(1000 * (1 - eo(k0))));
-    show(B.card, v * eo(u(t, s0 + .15, .35)), (1 - eo(u(t, s0 + .15, .35))) * 30);
+    show(B.card, v * eo(u(t, s0 - .1, .3)), (1 - eo(u(t, s0 - .1, .3))) * 24);
+    B.scan.style.top = (-90 + ((t % 1.3) / 1.3) * 640) + 'px'; B.fill.style.width = (100 * (1 - eo(k0))) + '%'; show(B.bar, v * eo(u(t, s0 + .35, .4)));
     show(B.src, v * eo(u(t, s0 + .6, .35)));
     if (Math.abs(t - wf('g2', 'शून्य')) < 1 / 60) {}
   }
@@ -397,7 +405,7 @@ window.__seek = function (t) {
     E.cloud.setAttribute('opacity', 1 - .75 * u(t, tn, .6));
     show(E.h, v * eo(u(t, s3 + .15, .35)) * (1 - u(t, tn - .2, .3)));
     var kn = u(t, tn, .4);
-    E.stars.setAttribute('opacity', .3 + .7 * kn); E.moon.setAttribute('opacity', kn);
+    E.stars.setAttribute('opacity', .3 + .7 * kn); Array.prototype.forEach.call(E.stars.children, function (c, si) { c.setAttribute('opacity', (.5 + .5 * hash(340 + si)) * (.55 + .45 * Math.sin(t * 2.8 + si * 1.9))); }); E.moon.setAttribute('opacity', kn);
     show(E.l1, v * eo(u(t, wf('g5', 'साफ़'), .3))); show(E.l2, v * eo(u(t, wf('g5', 'शांत'), .3)));
     var ka = u(t, wf('g5', 'गर्मी'), .3);
     E.arr.forEach(function (a, i) { var ph = ((t * .9 + i * .37) % 1); a.setAttribute('transform', 'translate(0,' + (-120 * ph) + ')'); a.setAttribute('opacity', ka * (1 - ph) * .95); });
@@ -418,19 +426,20 @@ window.__seek = function (t) {
   // ---- H
   if ((v = vis('H', t)) > 0) {
     var s5 = SCm.H[2], e5 = SCm.H[3], th = wf('g7', 'हेक्टेयर'), tz = wf('g7', 'ऊँचा');
-    kb('field2', v, u(t, s5, e5 - s5), 1.0, 1.1, 0, 0, 0, 0, 6, .5); credTxt = CRED.field2;
+    kb('field2', v, u(t, s5, e5 - s5), 1.0, 1.1, 0, 0, 0, 0, 6, .6); credTxt = CRED.field2;
     sOp(H.g, v); fogD = .1; fogY = 200;
     var kf2 = eo(u(t, s5 + .1, .5)); H.g.setAttribute('transform', 'translate(0,' + (40 * (1 - kf2)) + ')');
     var zz = 100 * eio(u(t, wf('g7', 'कोहरा') - .1, tz - wf('g7', 'कोहरा') + .5));
     var p00 = iso(0, 0, 0), p10 = iso(100, 0, 0), p11 = iso(100, 100, 0), p01 = iso(0, 100, 0), q00 = iso(0, 0, zz), q10 = iso(100, 0, zz), q11 = iso(100, 100, zz), q01 = iso(0, 100, zz);
-    set(H.boxL, { d: poly([p01, p11, q11, q01]), opacity: zz > 1 ? 1 : 0 }); set(H.boxR, { d: poly([p10, p11, q11, q10]), opacity: zz > 1 ? 1 : 0 }); set(H.boxT, { d: poly([q00, q10, q11, q01]), opacity: zz > 1 ? 1 : 0 });
+    H.ghost.setAttribute('opacity', zz > 99 ? .0 : .8 - .8 * eo(zz / 100)); set(H.boxL, { d: poly([p01, p11, q11, q01]), opacity: zz > 1 ? 1 : 0 }); set(H.boxR, { d: poly([p10, p11, q11, q10]), opacity: zz > 1 ? 1 : 0 }); set(H.boxT, { d: poly([q00, q10, q11, q01]), opacity: zz > 1 ? 1 : 0 });
     show(H.h, v * eo(u(t, th - .2, .35))); show(H.l1, v * eo(u(t, wf('g7', 'सौ'), .3))); show(H.l2, v * eo(u(t, wf('g7', 'सौ', 1), .3))); show(H.l3, v * eo(u(t, tz - .2, .35)));
     H.rows.setAttribute('opacity', .5 + .5 * Math.sin(t * 2));
+    var hp = ((t / 2.4) % 1) * 4, hs = Math.floor(hp), hf = hp - hs, hq = [p00, p10, p11, p01, p00]; set(H.dot, { cx: hq[hs][0] + (hq[hs + 1][0] - hq[hs][0]) * hf, cy: hq[hs][1] + (hq[hs + 1][1] - hq[hs][1]) * hf });
   }
   // ---- I
   if ((v = vis('I', t)) > 0) {
     var s6 = SCm.I[2], th2 = wf('g8', 'हर');
-    kb('hum', v, u(t, s6, SCm.I[3] - s6), 1.05, 1.15, 30, -30, 0, 0, 7, .46); credTxt = CRED.hum;
+    kb('hum', v, u(t, s6, SCm.I[3] - s6), 1.05, 1.15, 30, -30, 0, 0, 7, .58); credTxt = CRED.hum;
     sOp(I.g, v); fogD = .1;
     var kn2 = eo(u(t, s6 + .05, .9)); I.num.textContent = inr(Math.round(VOL * kn2));
     show(I.n, v * eo(u(t, s6 + .05, .3)));
@@ -441,7 +450,7 @@ window.__seek = function (t) {
   // ---- J
   if ((v = vis('J', t)) > 0) {
     var s7 = SCm.J[2], tl = wf('g9', 'पचास');
-    kb('field', v, u(t, s7, SCm.J[3] - s7), 1.1, 1.2, 0, 0, 0, -40, 7, .46); credTxt = CRED.field;
+    kb('field', v, u(t, s7, SCm.J[3] - s7), 1.1, 1.2, 0, 0, 0, -40, 7, .58); credTxt = CRED.field;
     sOp(J.g, v); fogD = .1;
     var kw = eio(u(t, s7 + .2, tl - s7 + .3)), lit = WATER_L * kw; J.num.textContent = Math.round(lit);
     show(J.n, v * eo(u(t, s7 + .1, .3)), 0, 1 + .06 * Math.max(0, 1 - Math.abs(t - tl - .3) / .3));
@@ -451,7 +460,7 @@ window.__seek = function (t) {
   // ---- K
   if ((v = vis('K', t)) > 0) {
     var s8 = SCm.K[2], tb2 = wf('g10', 'बूँद');
-    kb('street', v, u(t, s8, SCm.K[3] - s8), 1.05, 1.15, -30, 30, 0, 0, 7, .46); credTxt = CRED.street;
+    kb('street', v, u(t, s8, SCm.K[3] - s8), 1.05, 1.15, -30, 30, 0, 0, 7, .58); credTxt = CRED.street;
     sOp(K.g, v); fogD = .12;
     K.cube.setAttribute('transform', 'translate(540,820) rotate(' + (3 * Math.sin(t * 1.1)) + ')');
     var kd = u(t, tb2 - .2, .6); K.drop.setAttribute('transform', 'translate(0,' + (-260 * (1 - eo(kd)) + 6 * Math.sin(t * 4)) + ')'); K.drop.setAttribute('opacity', kd > 0 ? 1 : 0);
@@ -460,7 +469,7 @@ window.__seek = function (t) {
   // ---- L
   if ((v = vis('L', t)) > 0) {
     var s9 = SCm.L[2], tk = wf('g11', 'करोड़'), tsplit = wf('g11', 'बारीक') - .3;
-    kb('tajw', v, u(t, s9, SCm.L[3] - s9), 1.15, 1.3, 0, 0, 0, 0, 8, .44); credTxt = CRED.tajw;
+    kb('tajw', v, u(t, s9, SCm.L[3] - s9), 1.15, 1.3, 0, 0, 0, 0, 8, .56); credTxt = CRED.tajw;
     fogD = .2 + .5 * u(t, tsplit, 1.5); fogY = 500;
     var ks = u(t, tsplit - .5, 1.6);
     sOp(L.drop, v * (1 - u(t, tsplit - .1, .25))); L.drop.setAttribute('transform', 'translate(0,' + 6 * Math.sin(t * 5) + ')');
@@ -478,8 +487,8 @@ window.__seek = function (t) {
     var kb2 = eo(u(t, sA + .1, .6)); M.beam.setAttribute('opacity', .85 * kb2);
     M.ry.forEach(function (r, i) { var ph = (t * 1.2 + hash(i + 3)) % 1, x0 = 260 + 560 * hash(i + 11), y0 = 760 + (x0 - 210) * (hash(i + 19) - .5) * .55, ang3 = (hash(i + 29) - .5) * 4; set(r, { d: 'M' + (x0 - 40) + ',' + (y0 - (x0 - 210) * .0) + ' L' + x0 + ',' + y0 + ' L' + (x0 + Math.cos(ang3) * 60 * ph) + ',' + (y0 + Math.sin(ang3) * 60 * ph), opacity: kb2 * (1 - ph) * .9 }); });
     pc.globalAlpha = v * kb2; for (var q2 = 0; q2 < 420; q2++) { var px = 220 + 680 * hash(q2 * 5 + 1), spread = (px - 210) * .29, py2 = 760 + (hash(q2 * 5 + 2) * 2 - 1) * spread; py2 += 10 * Math.sin(t * 1.5 + q2); pc.fillStyle = 'rgba(255,227,168,' + (.25 + .6 * hash(q2 * 5 + 3)) * (1 - (px - 210) / 800) + ')'; pc.beginPath(); pc.arc(px + ((t * 30 * hash(q2)) % 30), py2, 2 + 2.5 * hash(q2 * 5 + 4), 0, 6.283); pc.fill(); } pc.globalAlpha = 1;
-    show(M.h, v * eo(u(t, sA + .1, .35))); show(M.rl, v * eo(u(t, wf('g12', 'इसलिए') - .1, .35))); show(M.note, v * eo(u(t, wf('g12', 'इसलिए') + .35, .4)));
-    M.ruler.setAttribute('opacity', eo(u(t, wf('g12', 'इसलिए') - .3, .4)));
+    show(M.h, v * eo(u(t, sA + .1, .35))); hide(M.rl); show(M.note, v * eo(u(t, wf('g12', 'इसलिए') + .35, .4)));
+    M.ruler.setAttribute('opacity', 0);
   }
   // ---- N
   if ((v = vis('N', t)) > 0) {

@@ -5,9 +5,9 @@ BUILD ONLY. Nothing here has been posted.
 ## Caption (Hindi)
 एक हेक्टेयर खेत पर छाए आम कोहरे में कितना पानी होता है? सिर्फ़ करीब 50 लीटर, यानी तीन बाल्टी से भी कम! 🌫️
 
-हिसाब: 100 मी × 100 मी खेत × 100 मी ऊँचा कोहरा (हमारी मानी हुई ऊँचाई) = 10,00,000 घन मीटर। कोहरे में लगभग 0.05 ग्राम पानी प्रति घन मीटर (पाठ्यपुस्तक वाला मान) → 50 किलो ≈ 50 लीटर। हर घन मीटर में बस एक बूँद, पर वो करीब 1 करोड़ बारीक बूँदों में बँटी है, इसलिए रोशनी बिखरती है और 50 मीटर आगे भी कुछ नहीं दिखता।
+हिसाब: 100 मी × 100 मी खेत × 100 मी ऊँचा कोहरा (हमारी मानी हुई ऊँचाई) = 10,00,000 घन मीटर। कोहरे में लगभग 0.05 ग्राम पानी प्रति घन मीटर (पाठ्यपुस्तक वाला मान) → 50 किलो ≈ 50 लीटर। हर घन मीटर में बस एक बूँद, पर वो करीब 1 करोड़ बारीक बूँदों में बँटी है, इसलिए रोशनी बिखरती है और दूर की चीज़ें धुँधली दिखती हैं।
 
-ध्यान दें: यह हमारा हिसाब है, माप नहीं, और 50 लीटर आम (हल्के-मध्यम) कोहरे का है। असली कोहरों में पानी की मात्रा बहुत बदलती है (छपे दायरे लगभग 0.01 से 0.5 ग्राम/घन मीटर), तो इसी खेत में 10 से 500 लीटर तक हो सकता है। 50 मीटर से कम दृश्यता वाला सबसे घना कोहरा इससे कई गुना ज़्यादा पानी रखता है: Kunkel (1984) के संबंध से हमारा अनुमान लगभग 0.4–0.5 ग्राम/घन मीटर, यानी इसी खेत पर करीब 370–500 लीटर (माप नहीं)। फ़ोटो क्रेडिट: पहले कमेंट में।
+ध्यान दें: यह हमारा हिसाब है, माप नहीं, और 50 लीटर आम (हल्के-मध्यम) कोहरे का है, जिसमें दृश्यता लगभग 300 मीटर रहती है (Kunkel 1984 संबंध से हमारा अनुमान)। असली कोहरों में पानी की मात्रा बहुत बदलती है (छपे दायरे लगभग 0.01 से 0.5 ग्राम/घन मीटर), तो इसी खेत में 10 से 500 लीटर तक हो सकता है। 50 मीटर से कम दृश्यता वाला सबसे घना कोहरा इससे कई गुना ज़्यादा पानी रखता है: Kunkel (1984) के संबंध से हमारा अनुमान लगभग 0.4–0.5 ग्राम/घन मीटर, यानी इसी खेत पर करीब 370–500 लीटर (माप नहीं)। फ़ोटो क्रेडिट: पहले कमेंट में।
 
 उस दोस्त को भेजो जो कोहरे में बाइक चलाता है। 🏍️
 👍 लाइक · 🔁 शेयर · 🔔 सब्सक्राइब — nerdlogic.co
@@ -17,9 +17,9 @@ BUILD ONLY. Nothing here has been posted.
 ## Caption (English)
 How much water is in the typical fog covering one hectare of field? Only about 50 litres, less than three buckets. 🌫️
 
-The maths: 100 m × 100 m field × 100 m of fog (our assumed depth) = 1,000,000 m³. Fog holds roughly 0.05 g of liquid water per m³ (a textbook value) → 50 kg ≈ 50 L. Each cubic metre holds about one drop, split into ~10 million tiny droplets, so light scatters and you can't see 50 m ahead.
+The maths: 100 m × 100 m field × 100 m of fog (our assumed depth) = 1,000,000 m³. Fog holds roughly 0.05 g of liquid water per m³ (a textbook value) → 50 kg ≈ 50 L. Each cubic metre holds about one drop, split into ~10 million tiny droplets, so light scatters and distant things look hazy.
 
-This is our calculation, not a measurement, and 50 L is for ordinary (light-to-moderate) fog. Real fogs vary a lot (published ranges run roughly 0.01–0.5 g/m³), so the same field could hold anywhere from ~10 to ~500 L. The very dense fog IMD flags (visibility under 50 m) holds several times more: our estimate from Kunkel's (1984) extinction relation is about 0.4–0.5 g/m³, i.e. roughly 370–500 L over this field (an estimate, not a measurement). Photo credits are in the first comment.
+This is our calculation, not a measurement, and 50 L is for ordinary (light-to-moderate) fog, where visibility is roughly 300 m (our estimate from Kunkel's 1984 relation). Real fogs vary a lot (published ranges run roughly 0.01–0.5 g/m³), so the same field could hold anywhere from ~10 to ~500 L. The very dense fog IMD flags (visibility under 50 m) holds several times more: our estimate from Kunkel's (1984) extinction relation is about 0.4–0.5 g/m³, i.e. roughly 370–500 L over this field (an estimate, not a measurement). Photo credits are in the first comment.
 
 Send this to the friend who rides a bike in the fog. 🏍️
 Like · Share · Subscribe — nerdlogic.co
