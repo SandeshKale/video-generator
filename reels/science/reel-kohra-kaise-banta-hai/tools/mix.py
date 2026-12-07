@@ -6,6 +6,7 @@ usage: python3 tools/mix.py [page.mp4 out.mp4]"""
 import os, sys, json, subprocess, re, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, resample_poly
 from scipy.ndimage import uniform_filter1d
+TAP = float(os.environ.get('TAP', '.38')); HOLD = float(os.environ.get('HOLD', '.08'))
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = R + '/audio'; SR = 48000; DUR = 60.0; N = int(DUR * SR)
 TM = json.loads(open(R + '/site/timing.js').read()[len('window.TIMING='):-1]); G = {g['id']: g for g in TM['groups']}
 def wt(g, i): w = G[g]['words']; return w[max(0, min(len(w) - 1, i))][1]
@@ -27,7 +28,7 @@ def put(x, t, g=1.0, pan=0.0, bus=None):
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', A + '/voice.wav', '-af', 'acompressor=threshold=-26dB:ratio=4:attack=2:release=120:makeup=2', A + '/voice_comp.wav'], check=True)   # softens syllable onsets (earshot hit density)
 v = load(A + '/voice_comp.wav'); voice = np.zeros(N, 'float32'); voice[:min(N, len(v))] = v[:N]
 env = np.sqrt(uniform_filter1d(voice ** 2, int(.05 * SR))); vad = (env > env.max() * .06).astype('float32'); vad = uniform_filter1d(np.maximum.accumulate(vad[::-1])[::-1] * 0 + vad, int(.25 * SR))
-vad = np.clip(uniform_filter1d(np.maximum(np.maximum(vad, np.roll(vad, -int(.12 * SR))), np.roll(vad, int(.08 * SR))), int(.15 * SR)) * 1.6, 0, 1)
+vad = np.clip(uniform_filter1d(np.maximum(np.maximum(vad, np.roll(vad, -int(.12 * SR))), np.roll(vad, int(HOLD * SR))), int(.15 * SR)) * 1.6, 0, 1)
 # ---------- score (one continuous track, 84 BPM, D) ----------
 mL = np.zeros(N, 'float32'); mR = np.zeros(N, 'float32'); MB = (mL, mR); t = np.arange(N) / SR; BPM = 78; beat = 60 / BPM
 def drone(f, ph):
@@ -95,36 +96,37 @@ def ev(name, tt, g, pan=0.0, pitch=1.0):
 S = lambda g: G[g]['start']; E_ = lambda g: G[g]['end']
 ev('logo_sting_soft_bloom', 0.0, .18); ev('pro_sub_drop_soft', 0.0, .40)                       # g1 hook: frame-0 hit
 ev('pro_pop_in_round', wf('g1', 'कोहरा') - .05, .28, .3)
-ev('whoosh_fast_crisp', S('g2') - .45, .15, -.3); ev('pro_tap_soft', S('g2') - .19, .38)           # g2 cut to Agra
+ev('whoosh_fast_crisp', S('g2') - .45, .15, -.3); ev('pro_tap_soft', S('g2') - .19, TAP)           # g2 cut to Agra
 t0 = wf('g2', 'दृश्यता'); t1 = wf('g2', 'शून्य')
 for k in range(1, 6): ev('hover_tick_mid', t0 + (t1 - t0) * k / 6, .09, .4)
 ev('pro_sub_drop_soft', t1, .42); ev('logo_sting_soft_bloom', t1, .16)
-ev('whoosh_fast_crisp', S('g3') - .45, .15, .3); ev('pro_tap_soft', S('g3') - .19, .38)           # g3 ladder
+ev('whoosh_fast_crisp', S('g3') - .45, .15, .3); ev('pro_tap_soft', S('g3') - .19, TAP)           # g3 ladder
 d0, d1 = wf('g3', 'पचास'), E_('g3')
 for k in range(1, 5): ev('hover_tick_mid', d0 + (d1 - d0) * k / 5 - .02, .09, -.3)
 ev('cut_hit_rumble', wf('g3', 'घना') - .05, .16)
 ev('reverse_swell_short', wf('g4', 'कितना') - .55, .26); ev('pro_sub_drop_soft', wf('g4', 'कितना'), .30)   # g4 question
-ev('whoosh_fast_crisp', S('g5') - .45, .15, -.3); ev('pro_tap_soft', S('g5') - .19, .38); ev('cut_hit_rumble', wf('g5', 'गर्मी') - .05, .14)
-ev('whoosh_fast_crisp', S('g6') - .45, .14, .3); ev('pro_tap_soft', S('g6') - .19, .38); ev('pro_tap_soft', wf('g6', 'ओस'), .25); ev('pro_shimmer_m2', wf('g6', 'बूँदें'), .22)
-ev('whoosh_fast_crisp', S('g7') - .45, .14); ev('pro_tap_soft', S('g7') - .19, .38)
+ev('whoosh_fast_crisp', S('g5') - .45, .15, -.3); ev('pro_tap_soft', S('g5') - .19, TAP); ev('cut_hit_rumble', wf('g5', 'गर्मी') - .05, .14)
+ev('whoosh_fast_crisp', S('g6') - .45, .14, .3); ev('pro_tap_soft', S('g6') - .19, TAP); ev('pro_tap_soft', wf('g6', 'ओस'), .25); ev('pro_shimmer_m2', wf('g6', 'बूँदें'), .22)
+ev('whoosh_fast_crisp', S('g7') - .45, .14); ev('pro_tap_soft', S('g7') - .19, TAP)
 for k, wd in enumerate(('हेक्टेयर', 'सौ', 'सौ', 'ऊँचा')): ev('mallet_marimba', wf('g7', wd, 1 if k == 2 else 0) + .18, .12, -.3 + .2 * k, [1.0, 1.12, 1.26, 1.5][k])
-ev('pro_pop_in_round', S('g8'), .22, -.3); ev('pro_tap_soft', S('g8') - .19, .38)
+ev('pro_pop_in_round', S('g8'), .22, -.3); ev('pro_tap_soft', S('g8') - .19, TAP)
 o0, o1 = S('g8') + .1, wf('g8', 'लाख') + .2; tt = o0
 while tt < o1: ev('hover_tick_mid', tt, .05, .2); tt += .22
 ev('pro_sub_drop_soft', wf('g8', 'बीसवाँ'), .38); ev('pro_tap_soft', wf('g8', 'हर'), .25, .3)
-ev('whoosh_fast_crisp', S('g9') - .45, .14, -.2); ev('pro_tap_soft', S('g9') - .19, .38)
+ev('whoosh_fast_crisp', S('g9') - .45, .14, -.2); ev('pro_tap_soft', S('g9') - .19, TAP)
 j0, j1 = S('g9') + .2, wf('g9', 'पचास') + .3; tt = j0
 while tt < j1: ev('hover_tick_mid', tt, .05, -.2); tt += .2
 ev('pro_sub_drop_soft', wf('g9', 'पचास') + .15, .42); ev('pro_shimmer_m2', wf('g9', 'तीन'), .20, .3); ev('fit_bell_small_bell', wf('g9', 'कम'), .22)
-ev('pro_tap_soft', S('g10') - .19, .38); ev('fit_bell_small_bell', wf('g10', 'बूँद', 0), .17, -.2); ev('pro_pop_in_round', wf('g10', 'बस'), .14, .3)
-ev('pro_tap_soft', S('g11') - .19, .38); ev('pro_pop_in_round', wf('g11', 'बारीक') - .1, .1, -.3); ev('pro_shimmer_m2', wf('g11', 'करोड़'), .2, .3)
-ev('whoosh_fast_crisp', S('g12') - .45, .14); ev('pro_tap_soft', S('g12') - .19, .38); ev('pro_shimmer_m2', wf('g12', 'बिखरती'), .18, -.3)
-ev('whoosh_fast_crisp', S('g13') - .45, .14); ev('pro_tap_soft', S('g13') - .19, .38); ev('pro_pop_in_round', wf('g13', 'भेजो'), .14)
-ev('logo_sting_soft_bloom', S('g14') - .1, .26); ev('pro_tap_soft', S('g14') - .19, .38)
+ev('pro_tap_soft', S('g10') - .19, TAP); ev('fit_bell_small_bell', wf('g10', 'बूँद', 0), .17, -.2); ev('pro_pop_in_round', wf('g10', 'बस'), .14, .3)
+ev('pro_tap_soft', S('g11') - .19, TAP); ev('pro_pop_in_round', wf('g11', 'बारीक') - .1, .1, -.3); ev('pro_shimmer_m2', wf('g11', 'करोड़'), .2, .3)
+ev('whoosh_fast_crisp', S('g12') - .45, .14); ev('pro_tap_soft', S('g12') - .19, TAP); ev('pro_shimmer_m2', wf('g12', 'बिखरती'), .18, -.3)
+ev('whoosh_fast_crisp', S('g13') - .45, .14); ev('pro_tap_soft', S('g13') - .19, TAP); ev('pro_pop_in_round', wf('g13', 'भेजो'), .14)
+ev('logo_sting_soft_bloom', S('g14') - .1, .26); ev('pro_tap_soft', S('g14') - .19, TAP)
 # ---------- duck + carve music under the voice ----------
-duck = 1 - .84 * vad   # ~ -13 dB
+duck = 1 - float(os.environ.get('DUCK', '.84')) * vad   # ~ -13 dB
 for m in (mL, mR):
-    band = filt(m, 'band', [1200, 4500]); m -= band * .55 * vad; m *= duck
+    band = filt(m, 'band', [1200, 4500]); m -= band * .55 * vad
+    lowb = filt(m, 'low', 120); m[:] = (m - lowb) * duck + lowb * (1 - float(os.environ.get('LOWD', '.84')) * vad)      # sub/bass underlay ducks less (it barely overlaps the words)
     m *= 1 + float(os.environ.get('GAPB', '2.0')) * (1 - np.clip(uniform_filter1d(vad, int(.35 * SR)) * 1.5, 0, 1))      # the bed opens up in the silent gaps only
 rain_duck = 1 - .92 * vad; L *= rain_duck; Rr *= rain_duck     # rain + SFX bus ducks a little too
 dl = int(.013 * SR); mR[:] = np.r_[np.zeros(dl, 'float32'), mR[:-dl]] * .9 + mR * .1
