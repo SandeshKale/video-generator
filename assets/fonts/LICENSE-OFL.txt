@@ -98,3 +98,5 @@ Mukta (Ek Type; latin + devanagari 700, 800): SIL OFL 1.1, vendored via @fontsou
 Teko (Indian Type Foundry; latin + devanagari 600, 700): SIL OFL 1.1, vendored via @fontsource on 18 Nov 2026 for reel-ipl-swap-purse.
 
 Yatra One (Catharsis Fonts; latin + devanagari 400): SIL OFL 1.1, vendored via @fontsource on 1 Dec 2026 for reel-mahabharata-akshauhini.
+
+Khand (assets/fonts/khand/) — Copyright (c) 2014 Indian Type Foundry. SIL Open Font License 1.1. Vendored from @fontsource/khand (devanagari + latin, 600/700).
