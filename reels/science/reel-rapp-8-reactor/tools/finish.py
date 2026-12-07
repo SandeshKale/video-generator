@@ -99,7 +99,7 @@ act_d = np.maximum.reduce([act, _sh(act, int(.12 * SR)), _sh(act, int(.25 * SR))
 m_act = uniform_filter1d(act_d, int(.14 * SR)); duck = 1 - float(os.environ.get("DUCK", ".62")) * m_act; dk = np.where(np.arange(N) / SR > DUR - 1.0, 1.0, duck).astype('float32'); bedL = (musL - .7 * band(musL, 1200, 4500) * m_act) * dk; bedR = (musR - .7 * band(musR, 1200, 4500) * m_act) * dk; bed = (bedL + bedR) / 2
 # stereo width (earshot: nearly mono): a decorrelated, high-passed 17 ms copy of the bed goes +side on L, -side on R
 _side = np.concatenate([np.zeros(int(.017 * SR), 'float32'), bed[:-int(.017 * SR)]]); _side = _side - lp(_side, 400); bedL = bedL + .55 * _side; bedR = bedR - .55 * _side
-sfx_d = sfx * (1 - .93 * uniform_filter1d(act, int(.08 * SR)))
+sfx_d = sfx * (1 - .97 * uniform_filter1d(act_d, int(.06 * SR)))   # SFX also duck 0.25 s ahead of a word (cut whooshes must not touch a first syllable)
 
 G_BED = float(os.environ.get('BED', '.36')); G_FX = float(os.environ.get('FX', '.40'))
 mixL = voice + G_BED * bedL + G_FX * sfx_d; mixR = voice + G_BED * bedR + G_FX * sfx_d
