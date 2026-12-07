@@ -1,0 +1,378 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<!-- Geminids reel. Style: Lemo caption-news adapted to 9:16 (real photos as ground, keyword chunks, numbers that roll, a source tag on every figure).
+     Canvas = photos + diagrams (pure functions of t); DOM = all text (so overlay-lint can see it). -->
+<style>
+@font-face{font-family:'Mukta';font-weight:800;src:url(fonts/mukta-devanagari-800-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'Mukta';font-weight:700;src:url(fonts/mukta-devanagari-700-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'Mukta';font-weight:800;src:url(fonts/mukta-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212,U+00D7,U+00F7;font-display:block}
+@font-face{font-family:'Mukta';font-weight:700;src:url(fonts/mukta-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212,U+00D7,U+00F7;font-display:block}
+@font-face{font-family:'Num';font-weight:800;src:url(fonts/inter-latin-800-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Num';font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');font-display:block}
+:root{--ink:#070A18;--navy:#0E1330;--ice:#EAF3FF;--gold:#FFC23D;--sodium:#FF8A3D;--violet:#9C8CFF;--teal:#5FE0D0;--grey:#8E95B8}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-family:'Mukta',sans-serif;color:var(--ice)}
+#stage{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+canvas{position:absolute;left:0;top:0}
+#ov{position:absolute;inset:0;z-index:3;pointer-events:none}
+.hd{position:absolute;left:150px;width:fit-content;max-width:768px;font:800 76px/1.12 'Mukta';color:var(--ice);text-shadow:0 4px 14px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.9);letter-spacing:-.01em}
+.hd .k{display:inline-block;background:var(--gold);color:#120E02;padding:12px 12px 0;line-height:.95;border-radius:6px;text-shadow:none;margin:0 4px}
+.hd .r{color:var(--sodium)} .hd .v{color:var(--teal)}
+.tag{position:absolute;left:150px;max-width:768px;overflow:hidden;font:700 26px/1 'Mukta';color:var(--ice);background:rgba(7,10,24,.72);border-left:5px solid var(--gold);padding:9px 12px 6px;white-space:nowrap}
+.tag b{color:var(--gold);font-weight:800;margin-right:8px}
+.lab{position:absolute;font:800 34px/1.1 'Mukta';color:var(--ice);white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.num{position:absolute;font:800 120px/1 'Num';color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.chip{position:absolute;font:800 36px/1 'Mukta';white-space:nowrap;padding:14px 20px 8px;border-radius:10px;background:rgba(14,19,48,.9);border:3px solid var(--grey);color:var(--ice)}
+#cap{position:absolute;left:150px;width:768px;top:1318px;height:150px;text-align:center;font:800 54px/1.32 'Mukta';color:#F1F3F8;z-index:4;text-shadow:0 3px 10px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.95)}
+#cap.sm{font-size:48px}
+#cap span{display:inline-block;margin:0 .13em}
+#cap .on{color:var(--gold)}
+</style></head><body><div id="stage">
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="ov"></div><div id="cap"></div>
+</div>
+<script src="timing.js"></script>
+<script>
+(function () {
+var T = window.TIMING, G = T.groups, DUR = T.dur;
+window.__reelDurationSec = DUR; window.__ready = false;
+var cv = document.getElementById('cv'), X = cv.getContext('2d'), ov = document.getElementById('ov'), cap = document.getElementById('cap');
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function u(t, t0, d) { return clamp((t - t0) / d, 0, 1); }
+function eo(x) { return 1 - Math.pow(1 - x, 3); }
+function eio(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function back(x) { var c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+function hash(n) { var h = (n * 2654435761) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; h ^= h >>> 13; return (h & 0xffff) / 65535; }
+function lerp(a, b, x) { return a + (b - a) * x; }
+var Gm = {}; G.forEach(function (g) { Gm[g.id] = g; });
+function GS(id) { return Gm[id].start; } function GE(id) { return Gm[id].end; }
+function W(id, i) { var w = Gm[id].words; return w[Math.max(0, Math.min(w.length - 1, i))][1]; }
+// word by text (first word containing the substring, optional nth)
+function WT(id, s, n) { var w = Gm[id].words, k = 0; for (var i = 0; i < w.length; i++) if (w[i][0].indexOf(s) >= 0) { if (k === (n || 0)) return w[i][1]; k++; } console.warn('WT miss', id, s); return GS(id); }
+var EV = window.EV = [];   // sound events for the mix
+function ev(t, k, g) { EV.push({ t: +t.toFixed(3), k: k, g: g || 1 }); }
+// ---------------- images ----------------
+var IMG = {}, NAMES = ['NHQ202108110005', 'NHQ202108110003', 'NHQ202108100009', 'NHQ202508030001', 'NHQ202108110001', 'PIA22185', 'iss073e0685684', 'iss071e041652', 'KSC-20191031-PH-GEB01_0004', 'iss073e0982261', 'india-night', 'moon', 'milky-way-panorama-eso', 'profile'];
+function cover(im, fx, fy, z, alpha, ox, oy, ow, oh) {    // draw image covering the box, zoom z about focus (fx,fy in image px)
+  ox = ox || 0; oy = oy || 0; ow = ow || 1080; oh = oh || 1920;
+  var s = Math.max(ow / im.width, oh / im.height) * z, w = ow / s, h = oh / s;
+  var sx = clamp(fx - w / 2, 0, im.width - w), sy = clamp(fy - h / 2, 0, im.height - h);
+  X.globalAlpha = alpha == null ? 1 : alpha; X.drawImage(im, sx, sy, w, h, ox, oy, ow, oh); X.globalAlpha = 1;
+  return { s: s, sx: sx, sy: sy, ox: ox, oy: oy };            // image->screen mapping
+}
+function i2s(m, x, y) { return [m.ox + (x - m.sx) * m.s, m.oy + (y - m.sy) * m.s]; }
+function grade(top, bot) {   // darken top (headline) and bottom (caption) bands
+  var g = X.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, 'rgba(7,10,24,' + top + ')'); g.addColorStop(1, 'rgba(7,10,24,0)'); X.fillStyle = g; X.fillRect(0, 0, 1080, 640);
+  g = X.createLinearGradient(0, 1180, 0, 1920); g.addColorStop(0, 'rgba(7,10,24,0)'); g.addColorStop(.35, 'rgba(7,10,24,' + bot + ')'); g.addColorStop(1, 'rgba(7,10,24,' + bot + ')'); X.fillStyle = g; X.fillRect(0, 1180, 1080, 740);
+}
+function ring(x, y, r, a, col) { X.save(); X.globalAlpha = a; X.strokeStyle = col || '#FFC23D'; X.lineWidth = 5; X.beginPath(); X.arc(x, y, r, 0, 7); X.stroke(); X.restore(); }
+function card(x, y, w, h, a) {   // dark ledger card
+  X.save(); X.globalAlpha = a; X.fillStyle = 'rgba(10,14,36,.93)'; X.fillRect(x, y, w, h); X.strokeStyle = 'rgba(234,243,255,.05)'; X.lineWidth = 1;
+  for (var yy = y + 54; yy < y + h; yy += 54) { X.beginPath(); X.moveTo(x, yy); X.lineTo(x + w, yy); X.stroke(); }
+  X.strokeStyle = 'rgba(255,194,61,.55)'; X.lineWidth = 2; X.beginPath(); X.moveTo(x + 40, y); X.lineTo(x + 40, y + h); X.moveTo(x + 47, y); X.lineTo(x + 47, y + h); X.stroke(); X.restore();
+}
+function starfield(seed, n, a, drift, t) {   // procedural background stars (only on diagram cards, never on photos)
+  X.save(); for (var i = 0; i < n; i++) { var x = (hash(seed + i * 3) * 1080 + t * drift * (0.4 + hash(i)) ) % 1080, y = hash(seed + i * 3 + 1) * 1920, r = .6 + hash(seed + i * 3 + 2) * 1.8;
+    X.globalAlpha = a * (.35 + .65 * hash(i + seed)); X.fillStyle = '#EAF3FF'; X.beginPath(); X.arc(x, y, r, 0, 7); X.fill(); } X.restore();
+}
+function streak(x0, y0, ang, len, p, col, w) {   // a meteor streak drawn on a DIAGRAM: head runs 0->len, tail fades
+  if (p <= 0 || p >= 1.4) return; var hp = Math.min(1, p) * len, tl = Math.min(hp, len * .55) * (p > 1 ? clamp(1.4 - p, 0, .4) / .4 : 1);
+  var hx = x0 + Math.cos(ang) * hp, hy = y0 + Math.sin(ang) * hp, tx = hx - Math.cos(ang) * tl, ty = hy - Math.sin(ang) * tl;
+  var g = X.createLinearGradient(tx, ty, hx, hy); g.addColorStop(0, 'rgba(234,243,255,0)'); g.addColorStop(1, col || 'rgba(234,243,255,.95)');
+  X.save(); X.strokeStyle = g; X.lineWidth = w || 4; X.lineCap = 'round'; X.beginPath(); X.moveTo(tx, ty); X.lineTo(hx, hy); X.stroke();
+  if (p < 1) { X.fillStyle = '#fff'; X.globalAlpha = .9; X.beginPath(); X.arc(hx, hy, (w || 4) * .9, 0, 7); X.fill(); } X.restore();
+}
+// ---------------- DOM text with on/off windows ----------------
+var TX = [];
+function txt(cls, css, html, t0, t1, anim) { if ((cls === 'num' || cls === 'chip') && t0 > .05) ev(t0, cls); var e = document.createElement('div'); e.className = cls; e.style.cssText = css; e.innerHTML = html; ov.appendChild(e); TX.push({ e: e, t0: t0, t1: t1, a: anim || 'slam' }); return e; }
+function txtUpd(t) {
+  TX.forEach(function (o) {
+    var on = t >= o.t0 && t < o.t1; o.e.style.display = on ? '' : 'none'; if (!on) return;
+    var x = u(t, o.t0, .16), tr = '';
+    if (o.a === 'slam') tr = 'scale(' + (1.12 - .12 * back(x)) + ')';
+    else if (o.a === 'rise') tr = 'translateY(' + (14 * (1 - eo(u(t, o.t0, .22)))) + 'px)';
+    else if (o.a === 'slide') tr = 'translateX(' + (30 * (1 - eo(u(t, o.t0, .2)))) + 'px)';
+    o.e.style.transform = tr; o.e.style.transformOrigin = 'left center'; o.e.style.opacity = o.a === 'none' ? 1 : Math.min(1, u(t, o.t0, .06) + (o.t0 <= 0.001 ? 1 : 0));
+  });
+}
+function hd(top, html, t0, t1, cls) { if (t0 > .05) ev(t0, 'slam'); return txt('hd' + (cls ? ' ' + cls : ''), 'top:' + top + 'px', html, t0, t1, 'slam'); }
+function tag(top, html, t0, t1) { return txt('tag', 'top:' + top + 'px', html, t0, t1, 'slide'); }
+var SRC_NASA = '<b>असली फ़ोटो</b>';
+// ---------------- shots ----------------
+var SH = [];   // {t0,t1,f(t,lt,d)}
+function shot(t0, t1, f) { SH.push({ t0: t0, t1: t1, f: f }); }
+var CUTS = [];
+function build() {
+  var g = function (id) { return GS(id); };
+  var END = DUR;
+  // g1 HOOK: real meteor photo, the 150 counter rolls at frame 0
+  var c1 = W('g1', 4);   // "इसी" -> cut
+  shot(0, c1, function (t, lt, d) {
+    var m = cover(IMG['NHQ202108110005'], 960, 640, 1.0 + .10 * eo(lt / d), 1); grade(.85, .7);
+    var p = i2s(m, 960, 595); ring(p[0], p[1], 120 + 10 * Math.sin(t * 6), .9);
+  });
+  hd(190, 'एक घंटे में', 0, c1); var n1 = txt('num', 'left:150px;top:300px;font-size:230px', '150', 0, c1, 'none');
+  hd(560, 'टूटते तारे?', 0, c1);
+  tag(1210, SRC_NASA + 'पर्सीड उल्का बौछार 2021 · NASA/Bill Ingalls', 0, c1);
+  POS.push(function (t) { n1.style.transform = 'scale(' + (1 + .04 * Math.max(0, Math.sin(t * 7))) + ')'; n1.style.transformOrigin = 'left center'; });
+  shot(c1, g('g2'), function (t, lt, d) {
+    var m = cover(IMG['NHQ202108110003'], 595, 500, 1.25 + .2 * eo(lt / d), 1); grade(.8, .7);
+    var p = i2s(m, 595, 488); ring(p[0], p[1], 150 * (1 - .15 * eo(u(lt, 0, .5))), .9);
+  });
+  hd(200, '<span class="k">इसी हफ़्ते</span>', c1, g('g2')); hd(320, 'आपके आसमान में', c1 + .25, g('g2'));
+  tag(1210, SRC_NASA + 'पर्सीड बौछार, अगस्त 2021 · NASA', c1, g('g2'));
+  CUTS.push(c1);
+  // g2 NAME + RADIANT DIAGRAM: all streaks point back to one spot in Gemini (schematic)
+  var c2 = WT('g2', 'पर');
+  shot(g('g2'), c2, function (t, lt, d) {
+    X.fillStyle = '#060918'; X.fillRect(0, 0, 1080, 1920); starfield(11, 260, .8, 0, 0);
+    var rx = 540, ry = 760;   // radiant
+    // Castor & Pollux (the twins) next to the radiant
+    [[rx - 40, ry - 70, 9, 'कैस्टर'], [rx + 70, ry + 10, 11, 'पोलक्स']].forEach(function (s) { X.fillStyle = '#FFF6E0'; X.beginPath(); X.arc(s[0], s[1], s[2], 0, 7); X.fill(); });
+    for (var i = 0; i < 18; i++) { var ang = hash(i + 3) * 6.283, st = .25 + i * .2, r0 = 120 + hash(i + 9) * 120; streak(rx + Math.cos(ang) * r0, ry + Math.sin(ang) * r0, ang, 230 + hash(i + 7) * 200, (lt - st) / .55, 'rgba(234,243,255,.95)', 4); }
+    X.save(); X.globalAlpha = .55 * eo(u(lt, .2, .5)); X.setLineDash([8, 10]); X.strokeStyle = '#FFC23D'; X.lineWidth = 3; X.beginPath(); X.arc(rx, ry, 70, 0, 7); X.stroke(); X.restore();
+  });
+  hd(190, 'जेमिनिड', g('g2'), c2); hd(290, '<span class="k">उल्का बौछार</span>', WT('g2', 'उल्का'), c2);
+  txt('lab', 'left:575px;top:828px;color:#FFC23D', 'मिथुन तारामंडल', g('g2') + .5, c2, 'rise');
+  tag(1210, '<b>आरेख</b>सब धारियाँ एक ही दिशा से आती दिखती हैं', g('g2') + .3, c2);
+  shot(c2, g('g3'), function (t, lt, d) {   // "but these are not stars": the real streak, stamped
+    var m = cover(IMG['NHQ202108100009'], 815, 470, 1.6 + .15 * eo(lt / d), 1); grade(.85, .75);
+    var p = i2s(m, 815, 480); ring(p[0], p[1], 170, .85);
+  });
+  hd(200, 'ये <span class="k">तारे नहीं</span> हैं', c2, g('g3'));
+  txt('chip', 'left:150px;top:420px;border-color:#FF8A3D;color:#FF8A3D;transform-origin:left center', '✕ तारा', c2 + .2, g('g3'), 'slam');
+  tag(1210, SRC_NASA + 'उल्का, पर्सीड 2021 · NASA/Bill Ingalls', c2, g('g3'));
+  CUTS.push(g('g2'), c2);
+  // g3 PHAETHON: radar image, then the orbit to scale
+  var c3 = WT('g3', 'हर');
+  shot(g('g3'), c3, function (t, lt, d) {
+    X.fillStyle = '#050505'; X.fillRect(0, 0, 1080, 1920); var im = IMG['PIA22185'];
+    // the radar sheet holds 24 frames of the rotating asteroid (6 x 4); show it as a slow scan, then punch into one frame
+    var z = lerp(1, 2.2, eio(u(lt, .6, 1.2))); cover(im, lerp(720, 210, eio(u(lt, .6, 1.2))), lerp(480, 140, eio(u(lt, .6, 1.2))), z, 1, 0, 470, 1080, 720);
+    X.fillStyle = 'rgba(7,10,24,1)'; X.fillRect(0, 0, 1080, 470); X.fillRect(0, 1190, 1080, 730);
+  });
+  hd(190, '<span class="k">3200 फ़ेथॉन</span>', g('g3'), c3); hd(300, 'एक क्षुद्रग्रह', WT('g3', 'क्षुद्र'), c3);
+  tag(1210, '<b>असली रडार चित्र</b>Arecibo/NASA/NSF · 17 दिसंबर 2017', g('g3'), c3);
+  var OR = { sx: 700, sy: 860, au: 220 };   // orbit diagram: Sun position, px per AU
+  shot(c3, g('g4'), function (t, lt, d) {
+    X.fillStyle = '#060918'; X.fillRect(0, 0, 1080, 1920); starfield(23, 160, .55, 0, 0);
+    var a = 1.271, e = .890, b = a * Math.sqrt(1 - e * e), c = a * e, rot = 0.0;   // perihelion direction (screen) chosen so the Earth crossing sits on the left
+    function op(E) { var x = a * (Math.cos(E) - e), y = b * Math.sin(E); return [OR.sx + (x * Math.cos(rot) - y * Math.sin(rot)) * OR.au, OR.sy + (x * Math.sin(rot) + y * Math.cos(rot)) * OR.au]; }
+    // Earth orbit
+    X.strokeStyle = 'rgba(95,224,208,.55)'; X.lineWidth = 3; X.beginPath(); X.arc(OR.sx, OR.sy, OR.au, 0, 7); X.stroke();
+    // Phaethon orbit draws itself
+    var pd = eo(u(lt, 0, 1.0)); X.strokeStyle = 'rgba(255,194,61,.8)'; X.lineWidth = 3; X.beginPath();
+    for (var k = 0; k <= 200 * pd; k++) { var p = op(k / 200 * 6.283); k ? X.lineTo(p[0], p[1]) : X.moveTo(p[0], p[1]); } X.stroke();
+    // dust trail: particles spread along the orbit, drifting
+    for (var i = 0; i < 420; i++) { var E = hash(i + 101) * 6.283 + lt * .08, p2 = op(E), j = (hash(i + 7) - .5) * 14, jj = (hash(i + 8) - .5) * 14;
+      X.globalAlpha = .55 * eo(u(lt, .6, .8)); X.fillStyle = '#FFE3A0'; X.fillRect(p2[0] + j, p2[1] + jj, 2.4, 2.4); }
+    X.globalAlpha = 1;
+    // Sun
+    var sg = X.createRadialGradient(OR.sx, OR.sy, 0, OR.sx, OR.sy, 46); sg.addColorStop(0, '#FFF3C4'); sg.addColorStop(.5, '#FFC23D'); sg.addColorStop(1, 'rgba(255,140,40,0)'); X.fillStyle = sg; X.beginPath(); X.arc(OR.sx, OR.sy, 46, 0, 7); X.fill();
+    // Earth moves along its orbit into the crossing (crossing = where |r(E)| = 1 AU on the outbound leg)
+    var Ec = 0; for (var E2 = 0.3; E2 < 3.1; E2 += .001) { if (a * (1 - e * Math.cos(E2)) >= 1) { Ec = E2; break; } }
+    var cp = op(Ec), ca = Math.atan2(cp[1] - OR.sy, cp[0] - OR.sx), ea = ca - .9 * (1 - eio(u(lt, .5, 2.2)));
+    var ex = OR.sx + Math.cos(ea) * OR.au, ey = OR.sy + Math.sin(ea) * OR.au;
+    X.fillStyle = '#5FE0D0'; X.beginPath(); X.arc(ex, ey, 17, 0, 7); X.fill(); X.strokeStyle = '#EAF3FF'; X.lineWidth = 3; X.stroke();
+    if (lt > 2.6) ring(cp[0], cp[1], 30 + 26 * ((lt - 2.6) % .9), clamp(1 - ((lt - 2.6) % .9), 0, 1) * .9);
+    LBL.earth = [ex, ey]; LBL.cross = cp;
+  });
+  var le = txt('lab', 'color:#5FE0D0', 'धरती', c3 + .4, g('g4'), 'rise'); var lc = txt('lab', 'color:#FFC23D', 'दिसंबर: धूल की पट्टी', c3 + 2.4, g('g4'), 'rise');
+  txt('lab', 'left:735px;top:880px;color:#FFF3C4;font-size:28px', 'सूरज', c3 + .2, g('g4'), 'rise');
+  txt('lab', 'left:170px;top:1010px;color:#FFC23D;font-size:30px', 'फ़ेथॉन की कक्षा', c3 + .6, g('g4'), 'rise');
+  POS.push(function () { if (LBL.earth) { le.style.left = (LBL.earth[0] - 40) + 'px'; le.style.top = (LBL.earth[1] + 26) + 'px'; } if (LBL.cross) { lc.style.left = clamp(LBL.cross[0] - 60, 150, 560) + 'px'; lc.style.top = (LBL.cross[1] - 84) + 'px'; } });
+  hd(190, 'हर <span class="k">दिसंबर</span>', c3, g('g4')); hd(300, 'धरती धूल से गुज़रती है', c3 + .3, g('g4'));
+  tag(1210, '<b>पैमाने पर आरेख</b>ऊपर से देखा, झुकाव छोड़कर · कक्षा: JPL', c3, g('g4'));
+  CUTS.push(g('g3'), c3);
+  // g4 GRAIN -> STREAK: a sand grain at 35 km/s
+  var c4 = WT('g4', 'जल');
+  shot(g('g4'), c4, function (t, lt, d) {
+    X.fillStyle = '#060918'; X.fillRect(0, 0, 1080, 1920);
+    // atmosphere band (schematic)
+    var gg = X.createLinearGradient(0, 760, 0, 1180); gg.addColorStop(0, 'rgba(70,120,220,0)'); gg.addColorStop(1, 'rgba(70,120,220,.45)'); X.fillStyle = gg; X.fillRect(0, 760, 1080, 420);
+    starfield(31, 140, .6, 0, 0);
+    // grain flies in from top-right, enters the air, starts glowing
+    var p = eio(u(lt, .3, 1.8)), gx = lerp(900, 330, p), gy = lerp(560, 1080, p), inAir = gy > 820;
+    if (inAir) streak(900, 560, Math.atan2(520, -570), Math.hypot(570, 520) * p, .99, 'rgba(255,210,120,.95)', 8);
+    X.fillStyle = inAir ? '#FFF2C8' : '#C9B79A'; X.beginPath(); X.arc(gx, gy, inAir ? 9 : 6, 0, 7); X.fill();
+    // magnified grain (inset, illustration)
+    var ia = eo(u(lt, .1, .4)); X.save(); X.globalAlpha = ia; X.strokeStyle = 'rgba(234,243,255,.5)'; X.lineWidth = 3; X.beginPath(); X.arc(780, 400, 120, 0, 7); X.stroke();
+    X.fillStyle = '#B8A07C'; X.beginPath(); for (var k = 0; k <= 24; k++) { var aa = k / 24 * 6.283, rr = 70 * (0.82 + .3 * hash(k % 24 + 70)); k ? X.lineTo(780 + Math.cos(aa) * rr, 400 + Math.sin(aa) * rr) : X.moveTo(780 + Math.cos(aa) * rr, 400 + Math.sin(aa) * rr); } X.closePath(); X.fill();
+    X.fillStyle = 'rgba(80,60,40,.5)'; for (k = 0; k < 9; k++) { X.beginPath(); X.arc(780 + (hash(k + 90) - .5) * 80, 400 + (hash(k + 91) - .5) * 80, 4 + 6 * hash(k + 92), 0, 7); X.fill(); }
+    X.strokeStyle = 'rgba(234,243,255,.35)'; X.setLineDash([6, 8]); X.beginPath(); X.moveTo(700, 490); X.lineTo(gx, gy); X.stroke(); X.restore();
+    if (inAir) { var hg = X.createRadialGradient(gx, gy, 0, gx, gy, 46); hg.addColorStop(0, 'rgba(255,220,140,.9)'); hg.addColorStop(1, 'rgba(255,140,40,0)'); X.fillStyle = hg; X.beginPath(); X.arc(gx, gy, 46, 0, 7); X.fill(); }
+  });
+  hd(190, 'रेत जितना कण', g('g4'), c4);
+  var n4 = txt('num', 'left:150px;top:310px;font-size:150px', '0', WT('g4', 'पैंतीस') - .1, c4, 'none'); txt('lab', 'left:150px;top:470px;color:#EAF3FF', 'किलोमीटर / सेकंड', WT('g4', 'पैंतीस'), c4, 'rise');
+  ROLL.push({ e: n4, t0: WT('g4', 'पैंतीस') - .1, t1: WT('g4', 'पैंतीस') + .7, a: 0, b: 35, f: function (v) { return Math.round(v); } });
+  txt('lab', 'left:690px;top:540px;color:#EAF3FF;font-size:28px', 'कण, बड़ा करके', g('g4') + .3, c4, 'rise'); txt('lab', 'left:150px;top:1060px;color:#9BB8FF;font-size:30px', 'हवा की परत', g('g4') + .4, c4, 'rise');
+  tag(1210, '<b>आरेख</b>रफ़्तार: IMO · पैमाने पर नहीं', g('g4'), c4);
+  shot(c4, g('g5'), function (t, lt, d) {
+    var m = cover(IMG['NHQ202508030001'], 1215, 650, 1.7 + .2 * eo(lt / d), 1); grade(.85, .75);
+    var p = i2s(m, 1215, 660); ring(p[0], p[1], 160, .85);
+  });
+  hd(200, 'और <span class="k">जल उठते</span> हैं', c4, g('g5'));
+  tag(1210, SRC_NASA + 'उल्का, पर्सीड 2025 · NASA', c4, g('g5'));
+  CUTS.push(g('g4'), c4);
+  // g5-g6 THE CALCULATION on a ledger card, a 60-second dial with marks every 24 s
+  shot(g('g5'), g('g7'), function (t, lt, d) {
+    X.fillStyle = '#060918'; X.fillRect(0, 0, 1080, 1920); starfield(41, 120, .4, 0, 0); card(110, 170, 860, 1090, 1);
+    var t6 = GS('g6') - GS('g5');
+    {   // dial (faint until the division lands)
+      var cx = 540, cy = 930, R = 230, a0 = .25 + .75 * u(lt, t6 - .2, .3);
+      X.save(); X.globalAlpha = a0; X.strokeStyle = 'rgba(234,243,255,.25)'; X.lineWidth = 10; X.beginPath(); X.arc(cx, cy, R, 0, 7); X.stroke();
+      for (var k = 0; k < 60; k++) { var an = k / 60 * 6.283 - 1.5708, r1 = k % 5 ? R - 16 : R - 30; X.strokeStyle = 'rgba(234,243,255,.4)'; X.lineWidth = k % 5 ? 2 : 4; X.beginPath(); X.moveTo(cx + Math.cos(an) * r1, cy + Math.sin(an) * r1); X.lineTo(cx + Math.cos(an) * (R - 6), cy + Math.sin(an) * (R - 6)); X.stroke(); }
+      // the hand sweeps a full minute in ~4 s (time-lapse, labelled) and a meteor flash fires at 0, 24, 48 s
+      var sw = u(lt, t6 + .1, 4.2), sec = sw * 60, an2 = sec / 60 * 6.283 - 1.5708;
+      X.strokeStyle = '#FFC23D'; X.lineWidth = 6; X.beginPath(); X.moveTo(cx, cy); X.lineTo(cx + Math.cos(an2) * (R - 40), cy + Math.sin(an2) * (R - 40)); X.stroke();
+      [0, 24, 48].forEach(function (s, i) { if (sec >= s) { var a3 = s / 60 * 6.283 - 1.5708, mx = cx + Math.cos(a3) * (R + 46), my = cy + Math.sin(a3) * (R + 46), fl = clamp(1 - (sec - s) / 12, 0, 1);
+        X.fillStyle = '#FFC23D'; X.beginPath(); X.arc(mx, my, 16 + 14 * fl, 0, 7); X.fill(); ring(mx, my, 30 + 40 * (1 - fl), fl); } });
+      X.fillStyle = '#FFC23D'; X.beginPath(); X.arc(cx, cy, 12, 0, 7); X.fill(); X.restore();
+      LBL.sec = Math.floor(sec);
+    }
+  });
+  var t5a = WT('g5', 'घंटा'), t5b = WT('g5', 'छत्तीस'), t5c = WT('g5', 'भाग'), t6a = GS('g6'), t6b = WT('g6', 'मिनट');
+  hd(200, 'अब <span class="k">हिसाब</span>', GS('g5'), t6a);
+  txt('lab', 'left:200px;top:360px;font:800 64px/1 Mukta', '1 घंटा', t5a, t6a, 'slam');
+  txt('lab', 'left:470px;top:360px;font:800 64px/1 Num;color:#FFC23D', '= 3,600 सेकंड', t5b, t6a, 'slam');
+  txt('lab', 'left:200px;top:480px;font:800 64px/1 Num', '÷ 150', t5c, t6a, 'slam');
+  txt('lab', 'left:200px;top:620px;font:800 40px/1.2 Mukta;color:#8E95B8;white-space:normal;width:700px', 'डेढ़ सौ = एकदम अँधेरे आसमान की गिनती (IMO, ZHR)', t5c + .3, t6a, 'rise');
+  hd(200, 'हर <span class="k">24 सेकंड</span>', t6a, GS('g7')); hd(310, 'में एक टूटता तारा', t6a + .2, t6b);
+  hd(310, '<span class="v">1 मिनट = 2 से 3</span>', t6b, GS('g7'));
+  var secL = txt('lab', 'left:470px;top:1215px;font:600 30px/1 Num;color:#8E95B8', '', t6a + .1, GS('g7'), 'none');
+  POS.push(function (t) { if (LBL.sec != null) secL.textContent = '0:' + ('0' + LBL.sec).slice(-2) + ' / 1:00'; });
+  tag(1150, '<b>तेज़ किया</b>1 मिनट = 4 सेकंड · औसत, असली में अनियमित', t6a + .1, GS('g7'));
+  [0, 24, 48].forEach(function (s, i) { ev(t6a + .1 + s / 60 * 4.2, 'ping'); });
+  CUTS.push(g('g5'));
+  // g7 CITY: Delhi from the ISS, then the bar comparison
+  var c7 = WT('g7', 'शहर');
+  shot(g('g7'), c7, function (t, lt, d) {
+    var m = cover(IMG['NHQ202108110001'], 1000, 700, 1.15 + .08 * eo(lt / d), 1); grade(.85, .75);
+  });
+  hd(190, 'ये गिनती', g('g7'), c7); hd(290, '<span class="k">पूरे अँधेरे</span> आसमान की', g('g7') + .3, c7);
+  tag(1210, SRC_NASA + 'अँधेरा आसमान · NASA/Bill Ingalls', g('g7'), c7);
+  shot(c7, g('g8'), function (t, lt, d) {
+    var m = cover(IMG['iss073e0685684'], 980, 520, 1.15 + .12 * eo(lt / d), 1); grade(.9, .82);
+    // bars: dark sky 150 vs city ~15
+    var p = eo(u(lt, .9, .8)), x0 = 230, y0 = 1150, h1 = 460 * p, h2 = 52 * eo(u(lt, 1.4, .6));
+    X.fillStyle = 'rgba(156,140,255,.95)'; X.fillRect(x0, y0 - h1, 160, h1); X.fillStyle = 'rgba(255,138,61,.95)'; X.fillRect(x0 + 380, y0 - h2, 160, h2);
+    X.fillStyle = 'rgba(234,243,255,.6)'; X.fillRect(180, y0, 720, 3);
+  });
+  hd(190, 'शहर की <span class="r">रोशनी</span> में', c7, g('g8'));
+  txt('num', 'left:230px;top:500px;font-size:80px;color:#9C8CFF', '150', c7 + 1.0, g('g8'), 'slam'); txt('num', 'left:610px;top:990px;font-size:80px;color:#FF8A3D', '~15', c7 + 1.5, g('g8'), 'slam');
+  txt('lab', 'left:215px;top:1170px;font-size:30px', 'अँधेरा गाँव', c7 + .9, g('g8'), 'rise'); txt('lab', 'left:625px;top:1170px;font-size:30px', 'शहर', c7 + 1.4, g('g8'), 'rise');
+  tag(1200, '<b>हमारा अनुमान</b>IMO r=2.6, दिखती चमक 6.5 बनाम 4', c7 + 1.6, g('g8'));
+  tag(1252, SRC_NASA + 'दिल्ली, अंतरिक्ष स्टेशन से · NASA', c7, g('g8'));
+  CUTS.push(g('g7'), c7);
+  // g8-g9 INDIA AT NIGHT: lights = cities, dark = villages; dark-sky places pinned
+  var ID = { lon0: 66, lon1: 98, lat0: 6, lat1: 37.5 };
+  var PL = [['हानले', 78.96, 32.78, 'g9', 'हानले'], ['स्पीति', 78.0, 32.25, 'g9', 'स्पीति'], ['कच्छ', 69.8, 23.75, 'g9', 'कच्छ'], ['जैसलमेर', 70.9, 26.9, 'g9', 'जैसल']];
+  var MAP = { x: 110, y: 380, w: 860, h: 846 };
+  function mp(lon, lat) { return [MAP.x + (lon - ID.lon0) / (ID.lon1 - ID.lon0) * MAP.w, MAP.y + (ID.lat1 - lat) / (ID.lat1 - ID.lat0) * MAP.h]; }
+  var c9 = WT('g9', 'स्पीति');
+  shot(g('g8'), c9, function (t, lt, d) {
+    X.fillStyle = '#02030A'; X.fillRect(0, 0, 1080, 1920);
+    var im = IMG['india-night'], z = 1 + .06 * eo(lt / d);
+    X.save(); X.translate(540, 800); X.scale(z, z); X.translate(-540, -800);
+    X.drawImage(im, MAP.x, MAP.y, MAP.w, MAP.h);
+    PL.forEach(function (p, i) { var tt = p[3] === 'g9' ? WT('g9', p[4]) : 999; if (t < tt - .1) return; var q = mp(p[1], p[2]), a = eo(u(t, tt - .1, .3));
+      X.fillStyle = '#5FE0D0'; X.globalAlpha = a; X.beginPath(); X.arc(q[0], q[1], 12, 0, 7); X.fill(); ring(q[0], q[1], 22 + 16 * ((t - tt) % 1), (1 - (t - tt) % 1) * a, '#5FE0D0'); X.globalAlpha = 1; });
+    X.restore();
+  });
+  hd(190, 'यहाँ <span class="k">गाँव</span> जीतता है', g('g8'), GS('g9'));
+  txt('lab', 'left:610px;top:640px;color:#FF8A3D', 'रोशनी = शहर', g('g8') + 1.0, GS('g9'), 'rise');
+  txt('lab', 'left:150px;top:1010px;color:#9C8CFF', 'अँधेरा = गाँव', WT('g8', 'गाँव', 1), GS('g9'), 'rise');
+  hd(190, 'भारत का पहला', GS('g9'), c9); hd(290, '<span class="k">डार्क स्काई रिज़र्व</span>', WT('g9', 'डार्क'), c9);
+  var lH = txt('lab', 'color:#5FE0D0', 'हानले, लद्दाख', WT('g9', 'हानले'), c9, 'rise');
+  tag(1250, '<b>असली उपग्रह चित्र</b>भारत रात में · NASA Black Marble', g('g8'), c9);
+  POS.push(function () { var q = mp(78.96, 32.78); lH.style.left = (q[0] + 26) + 'px'; lH.style.top = (q[1] - 20) + 'px'; });
+  CUTS.push(g('g8'));
+  shot(c9, g('g10'), function (t, lt, d) {   // Kutch from orbit, then the dark-sky photo with "your roof"
+    var t9b = WT('g9', 'गाँव') - c9;
+    if (lt < t9b) { var m = cover(IMG['iss071e041652'], 1250, 640, 1.2 + .1 * eo(lt / t9b), 1); grade(.85, .7); }
+    else { cover(IMG['KSC-20191031-PH-GEB01_0004'], 600, 800, 1.05 + .08 * eo((lt - t9b) / (d - t9b)), 1); grade(.85, .7); }
+  });
+  var t9b = WT('g9', 'गाँव');
+  hd(190, 'स्पीति · कच्छ · जैसलमेर', c9, t9b); tag(1210, SRC_NASA + 'कच्छ का रण, अंतरिक्ष स्टेशन से · NASA', c9, t9b);
+  hd(190, 'या आपके <span class="k">गाँव की छत</span>', t9b, GS('g10')); tag(1210, SRC_NASA + 'अँधेरा आसमान · NASA/Glenn Benson', t9b, GS('g10'));
+  CUTS.push(c9, t9b);
+  // g10 WHEN: night timeline 18:00 -> 06:00 with moonset and the radiant's climb
+  shot(g('g10'), g('g11'), function (t, lt, d) {
+    X.fillStyle = '#060918'; X.fillRect(0, 0, 1080, 1920); starfield(55, 200, .7, 0, 0);
+    var x0 = 230, x1 = 850, y0 = 1060;   // 18:00 .. 06:00
+    function hx(h) { return x0 + (h - 18) / 12 * (x1 - x0); }
+    X.fillStyle = 'rgba(234,243,255,.5)'; X.fillRect(x0, y0, x1 - x0, 3);
+    for (var h = 18; h <= 30; h += 2) { X.fillRect(hx(h) - 1, y0 - 10, 3, 20); }
+    // radiant altitude curve (Delhi, 14-15 Dec, computed): rises ~18:30, highest 87 deg at 02:17
+    var pr = eo(u(lt, .3, 1.6)); X.strokeStyle = '#FFC23D'; X.lineWidth = 5; X.beginPath();
+    for (var k = 0; k <= 120 * pr; k++) { var hh = 18 + k / 10, alt = Math.max(0, Math.sin(Math.max(0, Math.min(1, (hh - 18.6) / (26.3 - 18.6))) * Math.PI / 2) * (hh <= 26.3 ? 1 : Math.cos((hh - 26.3) / 7.7 * Math.PI / 2)));
+      var px = hx(hh), py = y0 - alt * 380; k ? X.lineTo(px, py) : X.moveTo(px, py); } X.stroke();
+    // window after midnight
+    var wa = eo(u(lt, WT('g10', 'आधी') - GS('g10'), .4)); X.fillStyle = 'rgba(95,224,208,' + (.16 * wa) + ')'; X.fillRect(hx(24), y0 - 420, hx(29.5) - hx(24), 420);
+    // Moon sets at ~21:00-22:00 (computed for Delhi): drawn as a crescent sliding down
+    var mt = WT('g10', 'चाँद') - GS('g10'), mp_ = eo(u(lt, mt - .3, 1.2)), mx = lerp(hx(19), hx(21.6), mp_), my = lerp(y0 - 170, y0 + 6, mp_);
+    X.save(); X.beginPath(); X.rect(0, 0, 1080, y0); X.clip(); X.drawImage(IMG.moon, mx - 34, my - 34, 68, 68); X.fillStyle = '#060918'; X.beginPath(); X.arc(mx - 18, my - 3, 34, 0, 7); X.fill(); X.restore();
+  });
+  hd(190, '<span class="k">13 और 14 दिसंबर</span>', g('g10'), GE('g10') + .3); hd(300, 'आधी रात के बाद', WT('g10', 'आधी'), GE('g10') + .3);
+  [['6 शाम', 18], ['12 रात', 24], ['6 सुबह', 30]].forEach(function (q) { txt('lab', 'left:' + (230 + (q[1] - 18) / 12 * 620 - 40) + 'px;top:1090px;font-size:28px;color:#8E95B8', q[0], g('g10') + .2, GE('g10') + .3, 'rise'); });
+  txt('lab', 'left:520px;top:600px;font-size:30px;color:#FFC23D', 'उल्काओं की दिशा ऊपर चढ़ती', g('g10') + 1.0, GE('g10') + .3, 'rise');
+  txt('lab', 'left:180px;top:880px;font-size:30px;color:#EAF3FF', 'चाँद डूबा', WT('g10', 'चाँद') + .6, GE('g10') + .3, 'rise');
+  tag(1180, '<b>हमारी गणना</b>दिल्ली · चाँद ~9:07 बजे डूबे (13 दिसं.)', g('g10') + .3, GE('g10') + .3);
+  CUTS.push(g('g10'));
+  // g11 LOOK UP: real dark sky, a 20-minute ring for eyes
+  shot(GE('g10') + .3, g('g12'), function (t, lt, d) {
+    cover(IMG['NHQ202108110001'], 1000, 500, 1.6 - .5 * eio(u(lt, 0, d)), 1); grade(.8, .75);
+    var p = eo(u(lt, .2, d - .4)); X.strokeStyle = 'rgba(234,243,255,.25)'; X.lineWidth = 14; X.beginPath(); X.arc(540, 830, 150, 0, 7); X.stroke();
+    X.strokeStyle = '#5FE0D0'; X.beginPath(); X.arc(540, 830, 150, -1.5708, -1.5708 + p * 6.283); X.stroke();
+  });
+  hd(190, '<span class="k">20 मिनट</span> अँधेरे में', GE('g10') + .3, g('g12')); hd(300, 'फिर बस ऊपर देखिए', WT('g11', 'ऊपर'), g('g12'));
+  var n11 = txt('num', 'left:390px;width:300px;text-align:center;top:780px;font-size:96px;color:#EAF3FF', '0', GE('g10') + .3, g('g12'), 'none');
+  ROLL.push({ e: n11, t0: GE('g10') + .5, t1: g('g12') - .2, a: 0, b: 20, f: function (v) { return Math.round(v) + "'"; }, c: true });
+  tag(1210, SRC_NASA + 'अँधेरा आसमान · NASA/Bill Ingalls', GE('g10') + .3, g('g12'));
+  CUTS.push(GE('g10') + .3);
+  // g12 CTA + loop echo
+  shot(g('g12'), END, function (t, lt, d) {
+    X.fillStyle = '#060918'; X.fillRect(0, 0, 1080, 1920); cover(IMG['NHQ202108110005'], 960, 640, 1.0 + .05 * eo(lt / d), .45); grade(.7, .8);
+    var pr = IMG.profile, cx = 540, cy = 640, R = 120, pul = 1 + .04 * Math.sin(lt * 5);
+    X.save(); X.beginPath(); X.arc(cx, cy, R * pul + 10, 0, 7); X.fillStyle = '#0E1330'; X.fill(); X.strokeStyle = '#FFC23D'; X.lineWidth = 8; X.stroke();
+    X.beginPath(); X.arc(cx, cy, R * pul, 0, 7); X.clip(); X.drawImage(pr, cx - R * pul, cy - R * pul, 2 * R * pul, 2 * R * pul); X.restore();
+    // a meteor every 2.4 s across the card (diagram streaks, labelled)
+    for (var k = 0; k < 6; k++) streak(820 - k * 30, 240 + k * 40, 2.4, 300, (lt - .3 - k * 1.0) / .5, 'rgba(234,243,255,.9)', 4);
+  });
+  hd(190, 'उस दोस्त को <span class="k">भेजिए</span>', g('g12'), END);
+  txt('lab', 'left:150px;width:768px;text-align:center;top:800px;font:800 60px/1 Num;color:#EAF3FF', 'nerdlogic.co', WT('g12', 'nerdlogic') - 1.2, END, 'none');
+  [['LIKE', 'लाइक', 160], ['SHARE', 'शेयर', 420], ['SUBSCRIBE', 'सब्स', 660]].forEach(function (b) { txt('chip', 'left:' + b[2] + 'px;top:920px;font-family:Num;border-color:#FFC23D;color:#FFC23D', b[0], WT('g12', b[1]), END, 'slam'); });
+  hd(1080, 'हर <span class="k">24 सेकंड</span> में एक', WT('g12', 'nerdlogic') + .2, END);
+  CUTS.push(g('g12'));
+  CUTS.forEach(function (c) { ev(c, 'cut'); });
+}
+var ROLL = [], POS = [], LBL = {};
+// ---------------- captions (small, plain) ----------------
+function capUpd(t) {
+  var gcur = null; for (var i = 0; i < G.length; i++) if (t >= G[i].start - .05 && t < G[i].end + .25) gcur = G[i];
+  if (!gcur) { cap.innerHTML = ''; return; }
+  var w = gcur.words, pages = [], cur = [], len = 0;
+  w.forEach(function (x, k) { cur.push(k); len += x[0].length + 1; if (len > 34 || /[।?!]$/.test(x[0]) || k === w.length - 1) { pages.push(cur); cur = []; len = 0; } });
+  var pg = pages[0]; pages.forEach(function (p) { if (t >= w[p[0]][1] - .05) pg = p; });
+  var L = pg.reduce(function (s, k) { return s + w[k][0].length + 1; }, 0); cap.className = L > 28 ? 'sm' : '';
+  cap.innerHTML = pg.map(function (k) { return '<span class="' + (t >= w[k][1] && t < w[k][2] + .12 ? 'on' : '') + '">' + w[k][0] + '</span>'; }).join(' ');
+  if (t > DUR - .2) cap.innerHTML = '';
+}
+function seek(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.fillStyle = '#070A18'; X.fillRect(0, 0, 1080, 1920);
+  for (var i = 0; i < SH.length; i++) { var s = SH[i]; if (t >= s.t0 && t < s.t1 || (i === SH.length - 1 && t >= s.t0)) { s.f(t, t - s.t0, s.t1 - s.t0); break; } }
+  // cut flash: 2 frames
+  CUTS.forEach(function (c) { var x = t - c; if (x >= 0 && x < .07) { X.fillStyle = 'rgba(255,255,255,' + (.22 * (1 - x / .07)) + ')'; X.fillRect(0, 0, 1080, 1920); } });
+  POS.forEach(function (f) { f(t); });
+  ROLL.forEach(function (r) { var x = r.c ? u(t, r.t0, r.t1 - r.t0) : eo(u(t, r.t0, r.t1 - r.t0)); r.e.textContent = r.f(lerp(r.a, r.b, x)); });
+  txtUpd(t); capUpd(t);
+}
+window.__seek = seek;
+var left = NAMES.length;
+NAMES.forEach(function (n) { var im = new Image(); im.onload = im.onerror = function () { if (--left === 0) start(); }; im.src = 'img/' + n + '.jpg'; IMG[n] = im; });
+function start() {
+  Promise.all(['800 40px Mukta', '700 40px Mukta', '800 40px Num', '600 40px Num'].map(function (f) { return document.fonts.load(f, 'अआ 0123'); })).catch(function () {}).then(function () {
+    build(); EV.sort(function (a, b) { return a.t - b.t; }); seek(0); window.__ready = true;
+  });
+}
+})();
+</script></body></html>
