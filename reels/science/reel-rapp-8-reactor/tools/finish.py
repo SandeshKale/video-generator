@@ -94,7 +94,11 @@ CUTS = json.load(open(A + '/cuts.json')) if os.path.exists(A + '/cuts.json') els
 for c in CUTS: put(sfx, fx['tap'], c, .14); put(sfx, lp(fx['whoosh'], 3000), c - .18, .05)
 # ---- ducking + stereo ----
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
-m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .62 * m_act; dk = np.where(np.arange(N) / SR > DUR - 1.0, 1.0, duck).astype('float32'); bedL = (musL - .7 * band(musL, 1200, 4500) * m_act) * dk; bedR = (musR - .7 * band(musR, 1200, 4500) * m_act) * dk; bed = (bedL + bedR) / 2
+def _sh(x, n): return np.concatenate([x[n:], np.zeros(n, 'float32')]) if n > 0 else np.concatenate([np.zeros(-n, 'float32'), x[:n]])
+act_d = np.maximum.reduce([act, _sh(act, int(.12 * SR)), _sh(act, int(.25 * SR)), _sh(act, -int(.12 * SR))])   # duck starts 0.25 s before a word and holds 0.12 s after
+m_act = uniform_filter1d(act_d, int(.14 * SR)); duck = 1 - float(os.environ.get("DUCK", ".62")) * m_act; dk = np.where(np.arange(N) / SR > DUR - 1.0, 1.0, duck).astype('float32'); bedL = (musL - .7 * band(musL, 1200, 4500) * m_act) * dk; bedR = (musR - .7 * band(musR, 1200, 4500) * m_act) * dk; bed = (bedL + bedR) / 2
+# stereo width (earshot: nearly mono): a decorrelated, high-passed 17 ms copy of the bed goes +side on L, -side on R
+_side = np.concatenate([np.zeros(int(.017 * SR), 'float32'), bed[:-int(.017 * SR)]]); _side = _side - lp(_side, 400); bedL = bedL + .55 * _side; bedR = bedR - .55 * _side
 sfx_d = sfx * (1 - .93 * uniform_filter1d(act, int(.08 * SR)))
 
 G_BED = float(os.environ.get('BED', '.36')); G_FX = float(os.environ.get('FX', '.40'))
@@ -104,6 +108,9 @@ for i in range(0, N - int(.25 * SR), int(.125 * SR)):
     j = i + int(.25 * SR); vv = voice[i:j]; oo = oth[i:j]; vr = np.sqrt((vv ** 2).mean())
     if vr < vmax * .6: continue
     rat.append(20 * np.log10(vr / max(1e-9, np.sqrt((oo ** 2).mean())))); RT.append(i / SR)
+for j in np.argsort(rat)[:6]:
+    i0 = int(RT[j] * SR); i1 = i0 + int(.25 * SR); rm = lambda x: 20 * np.log10(np.sqrt((x[i0:i1] ** 2).mean()) + 1e-9)
+    print('worst %.2f s  voice %.1f  bed %.1f  sfx %.1f dBFS' % (RT[j], rm(voice), rm(G_BED * (bedL + bedR) / 2), rm(G_FX * sfx_d)))
 st = np.stack([mixL, mixR], 1); sf.write(WORK + '/mix-pre.wav', st / (np.abs(st).max() + 1e-9) * .9, SR)
 m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', WORK + '/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 js = json.loads(m1[m1.rindex('{'):m1.rindex('}') + 1])
