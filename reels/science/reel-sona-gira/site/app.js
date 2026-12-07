@@ -315,6 +315,16 @@ shot(S13, function (el, o) {
 }, function (t, lt, o) { kb(o.im, lt, 4, 1.32, 1.18, -40, 0, 80, 40); rise(o.dt, lt, 0, .3); rise(o.eb, lt, .1, .3); pop(o.big, t, WT('g13', 'कितना') - .1, .4, .7); rise(o.sub, lt, .6, .3); op(o.mini, 1); op(o.mt, 1); }, 'bars');
 SH.sort(function (a, b) { return a.a - b.a; });
 for (var i = 0; i < SH.length; i++) SH[i].b = i + 1 < SH.length ? SH[i + 1].a : DUR + 1;
+// ---------- sound events for the mix (dumped by tools/events.mjs) ----------
+var EV = window.EV = [];
+SH.forEach(function (s, i) { if (i) EV.push({ t: s.a, k: 'cut' }); });
+EV.push({ t: 0.02, k: 'boom' }, { t: S1b + .05, k: 'whoosh' }, { t: WT('g2', '1,25,500'), k: 'punch' }, { t: S2b + .55, k: 'glock' });
+EV.push({ t: WT('g3', 'सोना'), k: 'stamp' }, { t: S4 + .45, k: 'coins' }, { t: WT('g4', '₹280'), k: 'glock' }, { t: WT('g5', '₹3,265'), k: 'glock' });
+EV.push({ t: WT('g6', 'काग़ज़'), k: 'stamp' }, { t: WT('g7', '2.2'), k: 'punch' }, { t: R2, k: 'tick' }, { t: R3, k: 'tick' }, { t: S8 + .05, k: 'tick' });
+EV.push({ t: WT('g9', '6%'), k: 'glock' }, { t: WT('g10', 'काग़ज़') + .5, k: 'stamp' });
+for (var q = 0; q < 3; q++) EV.push({ t: S10b + .5 + q * .45 + .3, k: 'flip' });
+['लाइक', 'शेयर', 'सब्सक्राइब'].forEach(function (w) { EV.push({ t: WT('g12', w) - .1, k: 'thock' }); });
+EV.push({ t: WT('g13', 'कितना') - .1, k: 'boom' });
 // ---------- captions: pages of ≤2 lines, current word highlighted ----------
 var PAGES = [];
 G.forEach(function (g) {
