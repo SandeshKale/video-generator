@@ -94,7 +94,7 @@ var SH = [
   ['send', gs('g11') - .1, gs('g12') - .15], ['end', gs('g12') - .15, DUR + 1]
 ];
 window.__SH = SH; var XF = .28;
-var TRK = { globe: 'push', elnino: 'whipL', ladder: 'rise', ask: 'whipR', box: 'push', nights: 'whipL', cold: 'rise', razai: 'whipR', delhi: 'whipL', sat: 'push', zero: 'rise', why: 'whipR', verdict: 'whipL', send: 'rise', end: 'push' };
+var TRK = { wd: 'push', globe: 'push', elnino: 'whipL', ladder: 'rise', ask: 'whipR', box: 'push', nights: 'whipL', cold: 'rise', razai: 'whipR', delhi: 'whipL', sat: 'push', zero: 'rise', why: 'whipR', verdict: 'whipL', send: 'rise', end: 'push' };
 function worldFx(t) {   // varied cut grammar on top of the sequential cut: whip (blurred slide), rise, push (dive); 'dip' = plain fade for continuous map shots
   var tx = 0, ty = 0, sc = 1, bl = 0;
   for (var i = 1; i < SH.length; i++) { var a = SH[i][1], k = TRK[SH[i][0]]; if (!k || t < a - XF / 2 || t > a + XF / 2) continue;
@@ -107,9 +107,10 @@ function worldFx(t) {   // varied cut grammar on top of the sequential cut: whip
 function vis(id, t) {   // sequential cut: outgoing fades in the first half, incoming in the second (never double-exposed text)
   for (var i = 0; i < SH.length; i++) if (SH[i][0] === id) break;
   var a = SH[i][1], b = SH[i][2];
+  var kin = i > 0 && TRK[SH[i][0]], kout = i < SH.length - 1 && TRK[SH[i + 1][0]];
   if (t < a - XF / 2 || t > b + XF / 2) return 0;
-  if (i > 0 && t < a + XF / 2) return t < a ? 0 : eo(u(t, a, XF / 2));
-  if (i < SH.length - 1 && t > b - XF / 2) return 1 - u(t, b - XF / 2, XF / 2);
+  if (i > 0 && t < a + XF / 2) return t < a ? 0 : (kin ? u(t, a, .05) : eo(u(t, a, XF / 2)));
+  if (i < SH.length - 1 && t > b - XF / 2) return kout ? 1 - u(t, b - .05, .05) : 1 - u(t, b - XF / 2, XF / 2);
   return 1;
 }
 function loc(id, t) { for (var i = 0; i < SH.length; i++) if (SH[i][0] === id) return [t - SH[i][1], SH[i][2] - SH[i][1]]; }
@@ -155,15 +156,15 @@ var PH = {
   sat: photo('sat', 'misr_plains.jpg', 'bleed', 'rgba(6,18,29,.90)'),
   zero: photo('zero', 'n_nindia_night.jpg', 'bleed', 'rgba(6,18,29,.72)'),
   why: photo('why', 'misr_plains.jpg', 'bleed', 'rgba(6,18,29,.90)'),
-  wd: photo('wd', 'n_kashmir_snow.jpg', 'bleed', 'rgba(6,18,29,.70)'),
+  wd: photo('wd', 'n_himalaya_night.jpg', 'bleed', 'rgba(6,18,29,.70)'),
   send: photo('send', 'iss_himalaya_night.jpg', 'bleed', 'linear-gradient(180deg,rgba(6,18,29,.60) 0%,rgba(6,18,29,.25) 50%,rgba(6,18,29,.75) 100%)')
 };
 var CA = {
   sat: card('sat', IM.sat || 'misr_plains.jpg', 150, 330, 768, 860),
   why: card('why', IM.why || 'misr_plains.jpg', 150, 400, 768, 760),
-  vtop: card('vtop', 'iss_delhi_night.jpg', 150, 330, 768, 420),
+  vtop: card('vtop', 'n_delhi_night.jpg', 150, 330, 768, 420),
   zero: card('zero', IM.zero || 'misr_plains.jpg', 150, 700, 768, 500),
-  vbot: card('vbot', IM.vbot || 'misr_plains.jpg', 150, 780, 768, 360)
+  vbot: card('vbot', 'n_misr_delhi.jpg', 150, 780, 768, 360)
 };
 var CRED = {
   hook: 'नक्शा: NOAA CPC, समुद्री सतह तापमान विचलन, नवंबर 2026',
@@ -175,7 +176,7 @@ var CRED = {
   states: 'IMD, 30 नव 2026 · NASA ISS-73, 21 अगस्त 2025 (सांकेतिक)', cold: 'IMD, 30 नव 2026 · NASA ISS-74, मार्च 2026 (सांकेतिक)',
   razai: IM.razaiCred || '', drop: 'IMD, 18 जन 2024 · NASA ISS-72, 6 मार्च 2025 (सांकेतिक)',
   delhi: 'सामान्य: IMD 1991–2020 · NASA ISS-73, अगस्त 2025', sat: 'NASA ISS-46, 18 जन 2016 · उत्तर भारत, रात (सांकेतिक)', zero: 'IMD, 18 जन 2024 · NASA MISR, 16 नव 2016 · ISS-46, जन 2016',
-  why: IM.whyCred || '', wd: 'स्रोत: IMD, 18 जनवरी 2024', verdict: 'स्रोत: IMD पूर्वानुमान 2026-27 और 2023-24 की रिपोर्ट',
+  why: IM.whyCred || '', wd: 'स्रोत: IMD, 18 जनवरी 2024', verdict: 'स्रोत: IMD 2026-27 पूर्वानुमान, 2023-24 रिपोर्ट · तस्वीरें सांकेतिक',
   send: 'NASA ISS-74, मार्च 2026', end: 'नक्शा: NOAA CPC, नवंबर 2026'
 };
 var credEl = D('cred o', '', '', ov);
@@ -337,7 +338,7 @@ var zBarBg = D('', 'position:absolute;left:150px;top:640px;width:768px;height:24
 var zBar = D('', 'position:absolute;left:150px;top:640px;width:768px;height:24px;border-radius:12px;background:#9fd4ff;transform-origin:0 50%', '', ov);
 var zVal = D('t hd o', 'left:700px;top:560px;width:218px;text-align:right;font-size:84px;color:#ffb067', '0 m', ov);
 var zTag = D('t o', 'left:160px;top:1146px;font:700 26px/1.2 NotoD;color:#eef3f7;background:rgba(6,18,29,.86);padding:6px 12px;border-radius:6px', 'सांकेतिक: 2016 की प्रदूषण-धुंध (NASA MISR), कोहरा नहीं', ov);
-var zS = D('t o', 'left:154px;top:500px;font:700 40px/1.3 NotoD;color:#eef3f7', 'पूरे उत्तर भारतीय मैदान में (IMD)', ov);
+var zS = D('t o', 'left:154px;top:500px;font:700 40px/1.3 NotoD;color:#eef3f7', 'अमृतसर से डिब्रूगढ़ तक (IMD)', ov);
 // why
 var whyT = D('t hd grad', 'left:150px;top:228px;font-size:150px', 'कारण?', ov);
 var whyL = D('t o', 'left:154px;top:1170px;font:700 34px/1.2 NotoD;color:#eef3f7', 'पश्चिमी विक्षोभ: पश्चिम से आने वाले बादल-तंत्र', ov);
@@ -361,6 +362,8 @@ var wdNote2 = S('text', { x: 150, y: 996, fill: '#ffb067', 'font-family': 'NotoD
 var vC1 = D('chip o', 'left:180px;top:360px;font-size:56px;color:#06121d;background:#ffb067;border-color:#ff7a2f', 'गरम रातें', ov);
 var vC2 = D('chip o', 'left:180px;top:460px;font-size:56px;color:#06121d;background:#ffb067;border-color:#ff7a2f', 'कम शीतलहर', ov);
 var vC3 = D('chip o', 'left:180px;top:820px;font-size:56px;color:#06121d;background:#9fd4ff;border-color:#5aa7e6', 'पर कोहरे में काँपते दिन', ov);
+var vTagA = D('t o', 'left:160px;top:694px;font:700 24px/1.2 NotoD;color:#eef3f7;background:rgba(6,18,29,.86);padding:5px 10px;border-radius:6px', 'सांकेतिक: दिल्ली क्षेत्र, रात (NASA ISS-72, 2025)', ov);
+var vTagB = D('t o', 'left:160px;top:1094px;font:700 24px/1.2 NotoD;color:#eef3f7;background:rgba(6,18,29,.86);padding:5px 10px;border-radius:6px', 'सांकेतिक: 2016 की धुंध (NASA MISR), कोहरा नहीं', ov);
 var vTag = D('t o', 'left:150px;top:1156px;font:700 34px/1.2 NotoD;color:#ffb067', 'यह पूर्वानुमान है, गारंटी नहीं', ov);
 var vT = D('t hd o', 'left:150px;top:236px;font-size:84px;color:#eef3f7', 'एल नीनो की सर्दी =', ov);
 // send card
@@ -371,18 +374,20 @@ D('t', 'left:110px;top:24px;font:700 38px/1.2 NotoD;color:#0c2133', 'वो द�
 var bub1 = D('t', 'left:40px;top:150px;padding:22px 30px;border-radius:26px 26px 26px 6px;background:#d9e6f0;font:700 44px/1.25 NotoD;color:#0c2133', 'इस बार सर्दी नहीं पड़ेगी!', sendCard);
 D('', 'position:absolute;left:40px;top:250px;width:648px;height:210px;border-radius:16px;background:#0c2133 url(img/sst.png) -300px -90px/1400px auto;border:3px solid #9fd4ff;overflow:hidden', '<div style="position:absolute;left:0;bottom:0;width:100%;padding:8px 16px 10px;background:rgba(6,18,29,.88);font:700 30px/1.2 NotoD;color:#eef3f7">▶ एल नीनो वाली सर्दी · nerdlogic.co</div>', sendCard);
 var typ = D('t', 'left:470px;top:500px;padding:16px 30px 22px;border-radius:26px 26px 6px 26px;background:#ffb067;font:700 40px/1 NotoD;color:#06121d;letter-spacing:.2em', '<span>●</span><span>●</span><span>●</span>', sendCard);
+var sk2 = D('', 'position:absolute;left:150px;top:500px;width:530px;height:190px;border-radius:26px;border:4px dashed rgba(12,33,51,.35)', '', sendCard);
+var sk3 = D('', 'position:absolute;left:440px;top:700px;width:230px;height:76px;border-radius:40px;border:4px dashed rgba(12,33,51,.3)', '', sendCard);
 var bub2 = D('t', 'left:150px;top:500px;padding:22px 30px;border-radius:26px 26px 6px 26px;background:#ff7a2f;font:700 40px/1.3 NotoD;color:#06121d;white-space:normal;width:530px', 'रातें गरम, हाँ। पर 2023-24 याद है? कोहरा, काँपते दिन।', sendCard);
 var sendBtn = D('t', 'left:440px;top:700px;padding:14px 30px 18px;border-radius:40px;background:#0c2133;font:700 46px/1 NotoD;color:#eef3f7', 'भेजो ➜', sendCard);
 // end card
 var endG = D('', 'position:absolute;left:0;top:0;width:1080px;height:1920px', '', ov);
 var endNum = D('t hd grad', 'left:150px;top:195px;font-size:190px', '+2.7°C', endG);
 var endSub = D('t o', 'left:156px;top:390px;font:700 44px/1.2 NotoD;color:#eef3f7', 'असर: आपकी सर्दी पर', endG);
-var endPanel = D('', 'position:absolute;left:140px;top:905px;width:778px;height:300px;border-radius:18px;background:rgba(6,18,29,.92);border:3px solid rgba(159,212,255,.35)', '', endG);
-var prof = D('', 'position:absolute;left:158px;top:930px;width:170px;height:170px;border-radius:50%;background:url(profile_creator.jpg) center/cover;border:6px solid #ff7a2f;box-shadow:0 0 0 6px rgba(6,18,29,.9),0 14px 30px rgba(0,0,0,.6)', '', endG);
-var handle = D('t hd o', 'left:356px;top:925px;font-size:66px;color:#eef3f7;white-space:nowrap', '@sandesh_explains', endG);
-var handle2 = D('t o', 'left:358px;top:1006px;font:700 32px/1.2 NotoD;color:#ffb067;white-space:nowrap', 'nerdlogic.co · विज्ञान, हिसाब के साथ', endG);
+var endPanel = D('', 'position:absolute;left:150px;top:905px;width:768px;height:322px;border-radius:18px;background:rgba(6,18,29,.92);border:3px solid rgba(159,212,255,.35)', '', endG);
+var prof = D('', 'position:absolute;left:170px;top:925px;width:200px;height:200px;border-radius:50%;background:url(profile_creator.jpg) center/cover;border:6px solid #ff7a2f;box-shadow:0 0 0 6px rgba(6,18,29,.9),0 14px 30px rgba(0,0,0,.6)', '', endG);
+var handle = D('t hd o', 'left:392px;top:922px;font-size:60px;color:#eef3f7;white-space:nowrap', '@sandesh_explains', endG);
+var handle2 = D('t o', 'left:394px;top:1000px;font:700 44px/1.2 NotoD;color:#ffb067;white-space:nowrap', 'nerdlogic.co<br><span style="font-size:28px;color:#eef3f7">विज्ञान, हिसाब के साथ</span>', endG);
 var BTN = ['LIKE', 'SHARE', 'SUBSCRIBE'], btns = [];
-BTN.forEach(function (b, i) { btns.push(D('t', 'left:' + [158, 370, 602][i] + 'px;top:1118px;padding:14px 24px 8px;border-radius:6px;font:700 52px/1 Teko;letter-spacing:.04em;color:#06121d;background:' + (i === 2 ? '#ff7a2f' : '#eef3f7'), b, endG)); });
+BTN.forEach(function (b, i) { btns.push(D('t', 'left:' + [172, 384, 616][i] + 'px;top:1142px;padding:14px 24px 8px;border-radius:6px;font:700 52px/1 Teko;letter-spacing:.04em;color:#06121d;background:' + (i === 2 ? '#ff7a2f' : '#eef3f7'), b, endG)); });
 
 // ---------- captions: phrase chunks (<= ~2 lines), current word highlighted ----------
 var capin = document.getElementById('capin'), CH = [];
@@ -404,7 +409,7 @@ function drawCap(t) {
 }
 
 // ---------- the frame ----------
-var ALLOV = [vTag, zTag, zLab, zBarBg, zBar, zVal, hookNum, hookSub, legend, globeT, globeS, elT, elS, stamp, ladNote, askT, areaNum, areaSub, tileNote, nT1, nT2, nChip, stNote, coldT, coldN, coldNote, rzT, rzT2, dropChip, dropNote, dlA, dlStrike, dlB, dlL1, dlL2, rAt, rBt, zT, zS, whyT, whyL, vC1, vC2, vC3, vT, sendCard, endG].concat(stChips, stBars, stLab);
+var ALLOV = [vTagA, vTagB, vTag, zTag, zLab, zBarBg, zBar, zVal, hookNum, hookSub, legend, globeT, globeS, elT, elS, stamp, ladNote, askT, areaNum, areaSub, tileNote, nT1, nT2, nChip, stNote, coldT, coldN, coldNote, rzT, rzT2, dropChip, dropNote, dlA, dlStrike, dlB, dlL1, dlL2, rAt, rBt, zT, zS, whyT, whyL, vC1, vC2, vC3, vT, sendCard, endG].concat(stChips, stBars, stLab);
 window.__seek = function (t) {
   t = clamp(t, 0, DUR); drawBg(t);
   ALLOV.forEach(function (e) { e.style.display = 'none'; });
@@ -476,7 +481,7 @@ window.__seek = function (t) {
       var ks2 = u(t, W('g6', 10 + i) - .05, .35); d.x.setAttribute('stroke-dashoffset', 0); d.x.style.opacity = ks2 > 0 ? 1 : 0; d.x.setAttribute('d', d.x.getAttribute('d')); d.x.setAttribute('stroke-width', 14 * ks2 + .01); }); }
   if ((a = vis('razai', t)) > 0) { var L9 = loc('razai', t); bounce(rzT, L9[0], 0, a); pop(rzT2, t, W('g7', 2) - .05, 24, a); }
   if ((a = vis('drop', t)) > 0) { var L10 = loc('drop', t); gshow(dropG, a); pop(dropChip, L10[0], 0, 16, a); pop(dropNote, t, W('g7', 15), 12, a);
-    var kd = eio(u(t, W('g7', 17) - .2, 1.1)), lv = normY + kd * 8 * perC;
+    var kd = Math.max(eio(u(t, W('g7', 17) - .2, 1.1)), .16 * eio(u(L10[0], .25, 3.2))), lv = normY + kd * 8 * perC;
     set(thFill, { y: lv, height: 1100 - lv }); thRead.textContent = (kd < .005 ? '' : '−') + (kd * 8).toFixed(1) + '°'; set(thRead, { opacity: u(L10[0], .2, .3) }); set(thReadL, { opacity: u(L10[0], .2, .3) }); var gph = (t * .7) % 1; set(thGleam, { y: lerp(1090, 380, gph) - 60, opacity: .38 * Math.sin(gph * Math.PI) }); set(thermo, { 'stroke-opacity': .65 + .35 * Math.sin(t * 5) }); snow.forEach(function (c, i) { var ph = ((t * (.05 + .01 * (i % 5)) + i * .137) % 1); c.setAttribute('cx', 380 + ((i * 97) % 520) + 24 * Math.sin(t * 1.3 + i)); c.setAttribute('cy', 330 + ph * 800); c.setAttribute('opacity', .55 * Math.sin(ph * Math.PI)); });
     set(band, { opacity: u(t, W('g7', 17), .4) }); set(bandT, { opacity: u(t, W('g7', 18), .4) }); }
   if ((a = vis('delhi', t)) > 0) { var L11 = loc('delhi', t); pop(dlA, L11[0], .0, 18, a); pop(dlL1, L11[0], .3, 12, a);
@@ -496,8 +501,8 @@ window.__seek = function (t) {
     var wq = u(t, W('g9', 11) - .1, .3); wdN2.setAttribute('opacity', wq); wdQ.setAttribute('opacity', .55 * (1 - wq) * u(L14[0], .5, .4) * (.65 + .35 * Math.sin(t * 7))); wdN2s.setAttribute('opacity', u(t, W('g9', 13), .3)); wdNote.setAttribute('opacity', u(L14[0], 1.2, .4)); wdNote2.setAttribute('opacity', u(L14[0], 1.5, .4));
     var kw = eo(u(L14[0], 1.5, 1.0)); set(wdBar, { width: lerp(768, 768 * .2, kw) }); set(wdPc, { opacity: u(kw, .5, .5) }); set(wdT3, { opacity: u(L14[0], 1.4, .3) }); set(wdBg, { opacity: u(L14[0], 1.4, .3) }); if (L14[0] < 1.4) set(wdBar, { width: 0 }); }
   if ((a = vis('verdict', t)) > 0) { var L15 = loc('verdict', t); show(CA.vtop.el, a); show(CA.vbot.el, a); kbCard(CA.vtop, clamp(L15[0] / 5, 0, 1), 1.05, 1.15, .5, .4, .55, .45); kbCard(CA.vbot, clamp(L15[0] / 5, 0, 1), 1.0, 1.12, .5, .5, .45, .5);
-    pop(vT, L15[0], 0, 14, a); pop(vTag, t, W('g10', 3), 10, a); pop(vC1, t, W('g10', 4) - .05, 20, a); pop(vC2, t, W('g10', 6) - .05, 20, a); pop(vC3, t, W('g10', 8) - .05, 20, a); }
-  if ((a = vis('send', t)) > 0) { var L16 = loc('send', t); pop(sendCard, L16[0], 0, 40, a); pop(bub1, L16[0], .15, 16); var kt = u(t, W('g11', 5), .3) * (1 - u(t, W('g11', 7) - .05, .1)); show(typ, a * kt); Array.prototype.forEach.call(typ.children, function (e, i) { e.style.opacity = .3 + .7 * Math.max(0, Math.sin(t * 8 - i * 1.3)); }); pop(bub2, t, W('g11', 7), 16); var kb2 = u(t, W('g11', 9), .35); show(sendBtn, kb2, 0, kb2 > 0 ? .8 + .2 * back(kb2) + .03 * Math.sin(t * 6) : .8); }
+    pop(vT, L15[0], 0, 14, a); pop(vTag, t, W('g10', 3), 10, a); pop(vC1, t, W('g10', 4) - .05, 20, a); pop(vTagA, t, W('g10', 4), 8, a); pop(vTagB, t, W('g10', 8), 8, a); pop(vC2, t, W('g10', 6) - .05, 20, a); pop(vC3, t, W('g10', 8) - .05, 20, a); }
+  if ((a = vis('send', t)) > 0) { var L16 = loc('send', t); pop(sendCard, L16[0], 0, 40, a); pop(bub1, L16[0], .15, 16); var kt = u(t, W('g11', 5), .3) * (1 - u(t, W('g11', 7) - .05, .1)); show(typ, a * kt); Array.prototype.forEach.call(typ.children, function (e, i) { e.style.opacity = .3 + .7 * Math.max(0, Math.sin(t * 8 - i * 1.3)); }); pop(bub2, t, W('g11', 7), 16); var sk = (1 - u(t, W('g11', 7), .2)) * (.55 + .25 * Math.sin(t * 5)); sk2.style.opacity = sk; sk3.style.opacity = (1 - u(t, W('g11', 9), .2)) * .55; var kb2 = u(t, W('g11', 9), .35); show(sendBtn, kb2, 0, kb2 > 0 ? .8 + .2 * back(kb2) + .03 * Math.sin(t * 6) : .8); }
   if ((a = vis('end', t)) > 0) { var L17 = loc('end', t); show(endG, a); pop(endNum, L17[0], 0, 20); endNum.style.transform += ' scale(' + (1 + .015 * Math.sin(t * 4.2)) + ')'; pop(endSub, L17[0], .2, 14);
     pop(prof, L17[0], .05, 20); pop(handle, L17[0], .12, 20); pop(handle2, L17[0], .2, 14);
     btns.forEach(function (b, i) { var tb = [W('g12', 0), W('g12', 1), W('g12', 3)][i]; var kb3 = u(t, tb - .05, .35); show(b, Math.min(1, kb3 * 3), 0, kb3 > 0 ? .8 + .2 * back(kb3) : .8);
