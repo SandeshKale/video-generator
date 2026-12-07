@@ -104,7 +104,7 @@ for gi, (gid, ids) in enumerate(GROUPS):
     if gid in qc and os.path.exists(wp): continue
     text = ' '.join(S[i]['B'] for i in ids); best = None
     for tr in range(8 if gid in RETRY else 4):
-        t0 = time.time(); a = gen(text, 2000 + 41*gi + tr, S[ids[0]].get('speed', 1.0)); words = transcribe(a); tx = ' '.join(w[0] for w in words)
+        t0 = time.time(); a = gen(text, 2000 + 41*gi + tr + int(os.environ.get('SEEDOFF', '0')), S[ids[0]].get('speed', 1.0)); words = transcribe(a); tx = ' '.join(w[0] for w in words)
         ratio = fuzz.ratio(skel(nn(text)), skel(nn(tx))); terms = [t for t in TERMS if skel(t) in skel(text)]
         hit = float(np.mean([fuzz.partial_ratio(skel(t), skel(tx)) for t in terms])) if terms else 100.0
         f0 = f0med(a); td = sim(timbre(a), REF_T)

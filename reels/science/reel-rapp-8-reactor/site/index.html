@@ -21,15 +21,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--g0);color:
 .hd b{color:var(--amb);font-weight:700}.hd i{font-style:normal;color:var(--teal)}
 .eb{position:absolute;left:150px;top:266px;font:600 26px/1 'Plex','NotoD';letter-spacing:.12em;color:var(--teal);display:flex;align-items:center;gap:12px;text-shadow:0 2px 8px rgba(0,0,0,.8)}
 .eb:before{content:'';width:14px;height:14px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
-.lbl{position:absolute;font:600 22px/1.3 'Plex','NotoD';letter-spacing:.06em;color:var(--mute);text-shadow:0 2px 6px rgba(0,0,0,.9)}
+.lbl{position:absolute;font:600 25px/1.3 'Plex','NotoD';letter-spacing:.06em;color:var(--mute);text-shadow:0 2px 6px rgba(0,0,0,.9)}
 .pan{position:absolute;left:0;width:1080px;overflow:hidden;border-top:4px solid #2EE6C5;border-bottom:4px solid #1A2F2A;box-shadow:0 20px 60px rgba(0,0,0,.6)}.pan img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
-.cr{position:absolute;left:150px;width:768px;top:1312px;font:600 21px/1.2 'Plex','NotoD';color:rgba(243,238,228,.62);text-shadow:0 1px 4px #000}
+.cr{position:absolute;left:150px;width:768px;top:1312px;font:600 22px/1.25 'Plex','NotoD';color:rgba(243,238,228,.62);text-shadow:0 1px 4px #000}
 .plate{position:absolute;background:rgba(17,32,28,.92);border:3px solid var(--g2);border-left:10px solid var(--teal);padding:18px 26px;color:var(--paper)}
 .big{font:700 150px/0.9 'Teko';color:var(--amb);text-shadow:0 6px 24px rgba(0,0,0,.6)}
 .chip{position:absolute;padding:6px 18px;border:3px solid var(--teal);font:700 46px/1.1 'Teko';color:var(--paper);background:rgba(10,19,17,.9)}
 .ctr{text-align:center}
 #meter{position:absolute;left:150px;top:150px;width:768px;height:92px;background:rgba(10,19,17,.9);border:3px solid var(--g2);display:flex;align-items:center;padding:0 18px;gap:16px;z-index:5}
-#meter .k{font:600 22px/1.2 'InterL','NotoD';color:var(--mute);letter-spacing:.02em;width:330px}
+#meter .k{font:600 24px/1.18 'InterL','NotoD';color:#B9CCC6;letter-spacing:0;width:400px}
 #meter .bar{position:relative;flex:1;height:30px;background:var(--g1);border:2px solid var(--g2);overflow:hidden}
 #meter .bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--amb2),var(--amb))}
 #meter .v{font:700 44px/1 'Teko';color:var(--amb);width:130px;text-align:right}
@@ -83,14 +83,15 @@ function shot(a, b, f) { var el = D('shot'); var s = { a: a, b: b, el: el, f: nu
 var t1b = wt('g1', 7);
 shot(0, function () { return t1b; }, function (el) {
   var p = photo(el, 'bulb.jpg', 'फ़ोटो: Unsplash', [1.12, 1.0, 0, -40]);
+  p.img.style.filter = 'brightness(1.35) contrast(1.08) saturate(1.15)'; el.querySelector('.shade').style.opacity = .55;
   var eb = D('eb', '', 'एक घर · एक साल', el);
   var h = D('hd', 'top:318px', 'आपके घर की<br><b>पूरे साल</b> की बिजली?', el);
   var y = D('plate', 'left:150px;top:1080px;width:768px', '<div style="font:600 26px/1.6 InterL,NotoD;color:#9DB3AC;margin-bottom:6px">औसत भारतीय घर · एक साल</div><div style="font:700 92px/1.15 Teko;color:#FFB443">1,200 यूनिट <span style="font-size:52px;color:#F3EEE4">(kWh)</span></div>', el);
-  return function (t) { kbAt(p, t, 0, 3); op(eb, 1); op(h, 1); h.style.transform = 'none'; pop(y, t, .55); };
+  return function (t) { kbAt(p, t, 0, 3); op(eb, 1); op(h, 1); h.style.transform = 'none'; pop(y, t, .12); };
 });
 // 1B hook: 7 seconds stopwatch
 shot(function () { return t1b; }, function () { return gs('g2'); }, function (el) {
-  var p = photo(el, 'kak_cover.jpg', (window.CRED && CRED.kakrapar || '') + ' · ककरापार', [1.0, 1.1, 30, 0]);
+  var p = photo(el, 'kak_cover.jpg', (window.CRED && CRED.kakrapar || ''), [1.0, 1.1, 30, 0]);
   var eb = D('eb', '', 'RAPP-8 · अगर पूरे 630 MW पर चले', el);
   var h = D('hd', 'top:318px', 'ये रिएक्टर: सिर्फ़', el);
   var big = D('big ctr', 'position:absolute;left:150px;width:768px;top:430px;font-size:190px', '7 सेकंड', el);
@@ -98,8 +99,8 @@ shot(function () { return t1b; }, function () { return gs('g2'); }, function (el
   var ring0 = S('circle', { cx: 540, cy: 960, r: 210, fill: 'rgba(10,19,17,.78)', stroke: C.g2, 'stroke-width': 26 }, sv);
   var ring = S('circle', { cx: 540, cy: 960, r: 210, fill: 'none', stroke: C.amb, 'stroke-width': 26, 'stroke-linecap': 'round', transform: 'rotate(-90 540 960)', 'stroke-dasharray': '0 2000' }, sv);
   var num = D('ctr', 'position:absolute;left:390px;width:300px;top:880px;font:700 150px/1 Teko;color:#F3EEE4', '', el);
-  var lb = D('lbl ctr', 'left:150px;width:768px;top:1230px', 'पूरी ताकत पर: 1,200 kWh ÷ 6,30,000 kW ≈ 6.9 s', el);
-  var idl = D('lbl ctr', 'left:150px;width:768px;top:1272px;color:#FFB443', 'फोटो: ककरापार (गुजरात), इसी डिज़ाइन की यूनिट · RAPP-8 नहीं', el); idl.setAttribute('data-ov', '1');
+  var lb = D('lbl ctr', 'left:150px;width:768px;top:1230px', 'पूरी ताकत पर: 1,200 kWh ÷ 6,30,000 kW ≈ 6.9 s', el); lb.style.fontSize = '27px'; lb.style.color = '#F3EEE4';
+  var idl = D('lbl ctr', 'left:150px;width:768px;top:1262px;color:#FFB443;font-size:27px;background:rgba(10,19,17,.9);padding:6px 12px;width:768px;text-align:center', 'फोटो: ककरापार (गुजरात), इसी डिज़ाइन की यूनिट · RAPP-8 की नहीं', el); idl.setAttribute('data-ov', '1');
   return function (t) { kbAt(p, t, t1b, gs('g2')); op(eb, 1); pop(h, t, t1b - .05); pop(big, t, wt('g1', 10) - .1, 20); var x = clamp(t / 6.857, 0, 1); set(ring, { 'stroke-dasharray': (2 * Math.PI * 210 * x) + ' 2000' }); num.textContent = Math.min(t, 6.857).toFixed(1); pop(lb, t, t1b + .3); pop(idl, t, t1b + .5); };
 });
 // 2A name + place
@@ -145,17 +146,23 @@ shot(function () { return gs('g3'); }, function () { return t3b; }, function (el
   var h2 = D('hd', 'top:430px;font-size:72px;white-space:nowrap', 'भारी पानी वाला रिएक्टर', el);
   var d2o = D('plate', 'left:150px;top:1090px;width:768px', '<span style="font:700 72px/1 Teko;color:#2EE6C5">D₂O</span><span style="font:600 28px/1.3 InterL,NotoD;margin-left:16px">भारी पानी: न्यूट्रॉन धीमे करता है, ठंडा भी रखता है</span>', el);
   var lb = D('lbl', 'left:150px;top:1050px', '700 MWe PHWR का मॉडल (असली प्लांट नहीं)', el);
-  return function (t) { var a = gs('g3'); kbAt(p, t, a, t3b); pop(eb, t, a); pop(h, t, a + .05); pop(h2, t, wt('g3', 4) - .1); pop(d2o, t, wt('g3', 5)); pop(lb, t, a + .3); };
+  var tl = D('', 'position:absolute;left:150px;top:1236px;width:768px;height:120px', '', el);
+  D('', 'position:absolute;left:10px;top:22px;width:748px;height:6px;background:#1A2F2A', '', tl); var tlf = D('', 'position:absolute;left:10px;top:22px;width:0;height:6px;background:#FFB443', '', tl);
+  D('', 'position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:#FFB443;border:4px solid #0A1311', '', tl); var tld = D('', 'position:absolute;left:738px;top:10px;width:30px;height:30px;border-radius:50%;background:#FF6B5E;border:4px solid #0A1311', '', tl);
+  D('', 'position:absolute;left:0;top:54px;font:600 24px/1.25 InterL,NotoD;color:#F3EEE4;text-shadow:0 2px 6px #000', '19 सितंबर 2026<br><span style="color:#9DB3AC">ईंधन भरना शुरू</span>', tl); D('', 'position:absolute;right:0;top:54px;text-align:right;font:600 24px/1.25 InterL,NotoD;color:#F3EEE4;text-shadow:0 2px 6px #000', '30 नवंबर 2026<br><span style="color:#9DB3AC">पहली क्रिटिकैलिटी</span>', tl);
+  var tl72 = D('', 'position:absolute;left:300px;width:168px;top:-26px;text-align:center;font:700 44px/1 Teko;color:#FFB443;text-shadow:0 2px 6px #000', '72 दिन', tl);
+  return function (t) { var a = gs('g3'); kbAt(p, t, a, t3b); pop(eb, t, a); pop(h, t, a + .05); pop(h2, t, wt('g3', 4) - .1); pop(d2o, t, wt('g3', 5)); pop(lb, t, a + .3); var tx = eo(u(t, a + .5, 1.6)); pop(tl, t, a + .45); tlf.style.width = (748 * tx) + 'px'; op(tld, tx > .98 ? 1 : .35); op(tl72, u(t, a + 1.7, .3)); };
 });
 // 3B gross vs net bars
 shot(function () { return t3b; }, function () { return gs('g4'); }, function (el) {
   var p = panel(el, 'kakrapar.jpg', 430, 280, window.CRED && CRED.kakrapar, [1.0, 1.15, 0, 20]); p.img.style.objectPosition = '50% 60%';
-  var eb = D('eb', '', 'बिजली की ताकत · MWe', el); var kl = D('lbl', 'left:150px;top:' + (430 + 280 - 40) + 'px;color:#F3EEE4', 'इसी डिज़ाइन की यूनिट, ककरापार (गुजरात)', el); kl.setAttribute('data-ov', '1');
+  var eb = D('eb', '', 'बिजली की ताकत · MWe', el); var kl = D('lbl', 'left:150px;top:' + (430 + 280 - 40) + 'px;color:#F3EEE4', 'इसी डिज़ाइन की यूनिट, ककरापार (गुजरात) · RAPP-8 की नहीं', el); kl.style.background = 'rgba(10,19,17,.9)'; kl.style.padding = '5px 12px'; kl.style.fontSize = '24px'; kl.style.top = (430 + 280 - 46) + 'px'; kl.setAttribute('data-ov', '1');
   var h = D('hd', 'top:318px', 'कुल <b>700</b> मेगावॉट', el);
   var rows = [['कुल बनती है', 700, C.amb], ['ग्रिड को जाती है', 630, C.teal]], els = [];
-  rows.forEach(function (r, i) { var y = 760 + i * 190; var lab = D('', 'position:absolute;left:150px;top:' + y + 'px;font:700 46px/1 InterL,NotoD;color:#F3EEE4;text-shadow:0 2px 8px #000', r[0], el); var bx = D('', 'position:absolute;left:150px;top:' + (y + 60) + 'px;height:96px;background:' + r[2] + ';width:0', '', el); var v = D('', 'position:absolute;top:' + (y + 62) + 'px;font:700 96px/1 Teko;color:#0A1311', String(r[1]), el); els.push([lab, bx, v, r[1]]); });
+  rows.forEach(function (r, i) { var y = 784 + i * 186; var lab = D('', 'position:absolute;left:150px;top:' + y + 'px;font:700 46px/1 InterL,NotoD;color:#F3EEE4;text-shadow:0 2px 8px #000', r[0], el); var bx = D('', 'position:absolute;left:150px;top:' + (y + 60) + 'px;height:96px;background:' + r[2] + ';width:0', '', el); var v = D('', 'position:absolute;top:' + (y + 62) + 'px;font:700 96px/1 Teko;color:#0A1311', String(r[1]), el); els.push([lab, bx, v, r[1]]); });
+  var kw = D('chip', 'left:150px;width:768px;text-align:center;top:1296px;font-size:40px;border-color:#2EE6C5', '630 MW = 6,30,000 kW &nbsp;(1 MW = 1,000 kW)', el);
   var note = D('plate', 'left:150px;top:1160px;width:768px;border-left-color:#FFB443', '<span style="font:700 60px/1 Teko;color:#FFB443">70 MW</span><span style="font:600 32px/1.3 InterL,NotoD;margin-left:18px">का फ़र्क़: कुल बनाम ग्रिड को जाने वाली</span>', el);
-  return function (t) { var a = t3b; kbAt(p, t, a, gs('g4')); pop(eb, t, a); pop(h, t, a - .1); els.forEach(function (e, i) { var t0 = i ? wt('g3', 11) - .1 : a; var x = eo(u(t, t0, .7)); pop(e[0], t, t0); var w = 768 * e[3] / 700 * x; e[1].style.width = w + 'px'; e[2].style.left = (150 + Math.max(10, w - 190)) + 'px'; op(e[2], x > .3 ? 1 : 0); }); pop(note, t, wt('g3', 14)); };
+  return function (t) { var a = t3b; kbAt(p, t, a, gs('g4')); pop(eb, t, a); pop(h, t, a - .1); els.forEach(function (e, i) { var t0 = i ? wt('g3', 11) - .1 : a; var x = eo(u(t, t0, .7)); pop(e[0], t, t0); var w = 768 * e[3] / 700 * x; e[1].style.width = w + 'px'; e[2].style.left = (150 + Math.max(10, w - 190)) + 'px'; op(e[2], x > .3 ? 1 : 0); }); pop(note, t, wt('g3', 14)); pop(kw, t, a + .7); };
 });
 // 4 the question
 var t4b = wt('g4', 3);
@@ -180,7 +187,8 @@ shot(function () { return gs('g5'); }, function () { return t5b; }, function (el
   var legend = [['f', 'ईंधन', '#FFB443'], ['j', 'जाँच', '#9DB3AC'], ['m', 'मरम्मत', '#FF6B5E']], lg = [];
   legend.forEach(function (l, i) { lg.push([D('chip', 'left:' + (150 + i * 262) + 'px;top:1112px;font-size:44px;border-color:' + l[2], '<span style="display:inline-block;width:22px;height:22px;background:' + l[2] + ';margin-right:12px"></span>' + l[1], el), l[0], l[2], i]); });
   var lb = D('lbl', 'left:150px;top:1236px', 'चित्रण: दिन असली शेड्यूल नहीं, सिर्फ़ अंदाज़ा दिखाने को', el);
-  return function (t) { var a = gs('g5'); pop(eb, t, a); pop(h, t, a + .05); cells.forEach(function (c, k) { op(c[0], u(t, a + .1 + k * .0025, .2)); var L = c[1] ? legend.filter(function (l) { return l[0] === c[1]; })[0] : null; var ti = L ? wt('g5', { f: 8, j: 9, m: 10 }[c[1]]) - .1 : 1e9; c[0].style.background = t >= ti ? L[2] : '#15A891'; }); lg.forEach(function (o) { pop(o[0], t, wt('g5', 8 + o[3]) - .15); }); pop(lb, t, wt('g5', 8)); };
+  var d80 = D('chip', 'left:150px;width:768px;text-align:center;top:1290px;font-size:40px;border-color:#FFB443', '365 × 80% = <b style="color:#FFB443">292</b> दिन पूरी ताकत · 73 दिन बंद', el);
+  return function (t) { var a = gs('g5'); pop(eb, t, a); pop(h, t, a + .05); cells.forEach(function (c, k) { op(c[0], u(t, a + .1 + k * .0025, .2)); var L = c[1] ? legend.filter(function (l) { return l[0] === c[1]; })[0] : null; var ti = L ? wt('g5', { f: 8, j: 9, m: 10 }[c[1]]) - .1 : 1e9; c[0].style.background = t >= ti ? L[2] : '#15A891'; }); lg.forEach(function (o) { pop(o[0], t, wt('g5', 8 + o[3]) - .15); }); pop(lb, t, wt('g5', 8)); pop(d80, t, a + .9); };
 });
 // 5B 80% gauge
 shot(function () { return t5b; }, function () { return gs('g6'); }, function (el) {
@@ -204,7 +212,9 @@ shot(function () { return gs('g6'); }, function () { return t6b; }, function (el
   var h = D('hd', 'top:318px', 'साल भर में <b>कितनी</b> बिजली?', el);
   var rows = [['630', 'मेगावॉट', 'ग्रिड को', C.teal, 0], ['× 8,760', 'घंटे', 'साल के (365 × 24)', C.paper, 5], ['× 80%', '', 'पूरी ताकत का समय', C.amb, 8], ['= 7,008', 'घंटे', 'पूरी ताकत के बराबर', C.paper, 9]], els = [];
   rows.forEach(function (r, i) { var y = 540 + i * 195; els.push([D('plate', 'left:150px;top:' + y + 'px;width:768px;height:172px;border-left-color:' + r[3], '<div style="font:700 120px/1 Teko;color:' + r[3] + ';display:inline-block;width:390px">' + r[0] + '</div><div style="display:inline-block;vertical-align:top;margin-top:20px"><div style="font:700 50px/1.1 InterL,NotoD">' + r[1] + '</div><div style="font:600 24px/1.3 Plex,NotoD;color:#9DB3AC">' + r[2] + '</div></div>', el), r[4]]); });
-  return function (t) { var a = gs('g6'); pop(eb, t, a); pop(h, t, a); els.forEach(function (e) { pop(e[0], t, wt('g6', e[1]) - .15, 0); e[0].style.transform = 'translateX(' + ((1 - eo(u(t, wt('g6', e[1]) - .15, .4))) * -80) + 'px)'; }); };
+  var sk = rows.map(function (r, i) { return D('', 'position:absolute;left:150px;top:' + (540 + i * 195) + 'px;width:768px;height:172px;border:3px dashed #2B4A42;background:rgba(17,32,28,.35)', '<div data-ov="1" style="font:600 22px/1 Plex,NotoD;color:#4E6B63;padding:18px 24px">' + ['ग्रिड को कितने मेगावॉट', '× साल के कितने घंटे', '× कितना समय पूरी ताकत', '= पूरी ताकत के कुल घंटे'][i] + '</div>', el); });
+  sk.forEach(function (q) { q.setAttribute('data-ov', '1'); });
+  return function (t) { var a = gs('g6'); pop(eb, t, a); pop(h, t, a); sk.forEach(function (q, i) { var d = 1 - u(t, wt('g6', rows[i][4]) - .15, .25); op(q, Math.min(u(t, a + .15 + i * .1, .2), d) * (.75 + .25 * Math.sin(t * 5 + i))); }); els.forEach(function (e) { pop(e[0], t, wt('g6', e[1]) - .15, 0); e[0].style.transform = 'translateX(' + ((1 - eo(u(t, wt('g6', e[1]) - .15, .4))) * -80) + 'px)'; }); };
 });
 // 6B result odometer
 shot(function () { return t6b; }, function () { return gs('g7'); }, function (el) {
@@ -214,8 +224,10 @@ shot(function () { return t6b; }, function () { return gs('g7'); }, function (el
   var od = D('ctr', 'position:absolute;left:150px;width:768px;top:560px;font:700 250px/0.9 Teko;color:#FFB443;text-shadow:0 0 40px rgba(255,180,67,.35)', '', el);
   var un = D('hd ctr', 'top:800px;font-size:110px', 'करोड़ यूनिट', el);
   var raw = D('plate ctr', 'left:150px;top:1000px;width:768px;border-left-width:3px', '<div style="font:600 26px/1.3 Plex,NotoD;color:#9DB3AC">6,30,000 kW × 8,760 × 0.8 =</div><div style="font:700 64px/1.1 Teko;color:#F3EEE4">4,41,50,40,000 kWh</div>', el);
+  var sk2 = D('', 'position:absolute;left:150px;top:1000px;width:768px;height:150px;border:3px dashed #5A4A1E;background:rgba(42,36,16,.35)', '<div style="font:600 22px/1 Plex,NotoD;color:#8A7436;padding:18px 24px">पूरा गुणा, kWh में</div>', el);
+  var cr = D('chip', 'left:150px;width:768px;text-align:center;top:1296px;font-size:40px;border-color:#FFB443', '1 करोड़ = 1,00,00,000 यूनिट', el);
   var lb = D('lbl ctr', 'left:150px;width:768px;top:1210px', '1 यूनिट = 1 kWh · 441.5 करोड़ को गोल: करीब 440 करोड़', el);
-  return function (t) { var a = t6b; pop(eb, t, a); pop(h, t, a); var x = eo(u(t, wt('g6', 12) - .2, 1.2)); od.textContent = Math.round(440 * x); op(od, u(t, a, .2)); pop(un, t, wt('g6', 14) - .1); pop(raw, t, wt('g6', 15)); pop(lb, t, wt('g6', 15) + .3); };
+  return function (t) { var a = t6b; pop(eb, t, a); pop(h, t, a); var x = eo(u(t, wt('g6', 12) - .2, 1.2)); od.textContent = Math.round(440 * x); op(od, u(t, a, .2)); pop(un, t, wt('g6', 14) - .1); pop(raw, t, wt('g6', 15)); pop(lb, t, wt('g6', 15) + .3); op(sk2, Math.min(u(t, a + .2, .2), 1 - u(t, wt('g6', 15) - .05, .2)) * (.75 + .25 * Math.sin(t * 5))); pop(cr, t, a + .6); };
 });
 // 7 the average home: meter + 12-month bill
 shot(function () { return gs('g7'); }, function () { return gs('g8'); }, function (el) {
@@ -225,7 +237,7 @@ shot(function () { return gs('g7'); }, function () { return gs('g8'); }, functio
   var h = D('hd', 'top:318px', 'महीने में <b>~100</b> यूनिट', el);
   var card = D('plate', 'left:150px;top:700px;width:768px;height:470px;border-left-width:3px;border-top:10px solid #FFB443', '', el);
   var bars = [], ghosts = []; var M = ['जन', 'फर', 'मार', 'अप्र', 'मई', 'जून', 'जुल', 'अग', 'सित', 'अक्ट', 'नव', 'दिस'];
-  for (var i = 0; i < 12; i++) { var b = D('', 'position:absolute;bottom:70px;left:' + (24 + i * 59) + 'px;width:42px;background:#FFB443;height:0', '', card); D('', 'position:absolute;bottom:18px;left:' + (14 + i * 59) + 'px;width:62px;text-align:center;font:600 21px/1 InterL,NotoD;color:#9DB3AC', M[i], card); bars.push(b); var gb = D('', 'position:absolute;bottom:70px;left:' + (24 + i * 59) + 'px;width:42px;height:300px;border:2px dashed rgba(255,180,67,.35);box-sizing:border-box', '', card); ghosts.push(gb); }
+  for (var i = 0; i < 12; i++) { var b = D('', 'position:absolute;bottom:70px;left:' + (24 + i * 59) + 'px;width:42px;background:#FFB443;height:0', '', card); D('', 'position:absolute;bottom:18px;left:' + (15 + i * 59) + 'px;width:59px;text-align:center;font:600 22px/1 InterL,NotoD;color:#B9CCC6', M[i], card); bars.push(b); var gb = D('', 'position:absolute;bottom:70px;left:' + (24 + i * 59) + 'px;width:42px;height:300px;border:2px dashed rgba(255,180,67,.35);box-sizing:border-box', '', card); ghosts.push(gb); }
   var tot = D('', 'position:absolute;left:24px;top:22px;font:700 72px/1 Teko;color:#F3EEE4', '', card);
   var src = D('lbl', 'left:150px;top:1196px', 'घरेलू खर्च सर्वे 2023-24: 98 यूनिट/माह', el);
   return function (t) { var a = gs('g7'); kbAt(p, t, a, gs('g8')); pop(eb, t, a); pop(h, t, a + .05); pop(card, t, wt('g7', 6) - .3); var n = 0; bars.forEach(function (b, i) { var x = eo(u(t, wt('g7', 9) + i * .09, .25)); b.style.height = (300 * x) + 'px'; if (x > .5) n++; }); tot.textContent = 'साल: ' + fmtIN(n * 100) + ' यूनिट'; pop(src, t, wt('g7', 6)); };
@@ -254,9 +266,10 @@ shot(function () { return gs('g9'); }, function () { return t9b; }, function (el
   var sv = S('svg', { width: 1080, height: 1920 }, el);
   var wire = S('path', { d: 'M150,960 C350,1020 730,1020 918,960', fill: 'none', stroke: C.teal, 'stroke-width': 6 }, sv), pk = [];
   for (var i = 0; i < 10; i++) pk.push(S('circle', { r: 12, fill: C.amb }, sv));
+  var lg1 = D('', 'position:absolute;left:150px;width:768px;top:1306px;font:600 28px/1.3 InterL,NotoD;color:#F3EEE4;text-shadow:0 2px 6px #000', '<span style="color:#FFB443">●</span> घर तक पहुँची &nbsp;&nbsp;&nbsp; <span style="color:#FF6B5E">●</span> रास्ते में गई (अंदाज़ा: आकार प्रतीकात्मक)', el);
   var st = D('chip', 'left:150px;top:560px;border-color:#FF6B5E', 'ये गिनती नुकसान घटाने से पहले की', el);
   var ok = D('hd', 'top:650px;font-size:72px', 'फिर भी <b>लाखों</b> घर', el);
-  return function (t) { var a = gs('g9'); pop(lbI, t, a + .3); pop(eb, t, a); pop(h, t, a + .05); pk.forEach(function (c, i) { var ph = ((t - a) * .35 + i / 10) % 1; var x = 150 + 768 * ph, y = 960 + 240 * ph * (1 - ph) * .9; var lost = i % 4 === 1 && ph > .5; set(c, { cx: x, cy: y + (lost ? (ph - .5) * 400 : 0), fill: lost ? C.red : C.amb, opacity: lost ? Math.max(0, 1 - (ph - .5) * 2.4) : 1 }); }); pop(st, t, wt('g9', 4) - .1); pop(ok, t, wt('g9', 9) - .1); };
+  return function (t) { var a = gs('g9'); pop(lbI, t, a + .3); pop(eb, t, a); pop(h, t, a + .05); pk.forEach(function (c, i) { var ph = ((t - a) * .35 + i / 10) % 1; var x = 150 + 768 * ph, y = 960 + 240 * ph * (1 - ph) * .9; var lost = i % 4 === 1 && ph > .5; set(c, { cx: x, cy: y + (lost ? (ph - .5) * 400 : 0), fill: lost ? C.red : C.amb, opacity: lost ? Math.max(0, 1 - (ph - .5) * 2.4) : 1 }); }); pop(st, t, wt('g9', 4) - .1); pop(ok, t, wt('g9', 9) - .1); pop(lg1, t, a + .5); };
 });
 // 9B send + recap card
 shot(function () { return t9b; }, function () { return gs('g10'); }, function (el) {
@@ -265,14 +278,15 @@ shot(function () { return t9b; }, function () { return gs('g10'); }, function (e
   var h = D('hd', 'top:318px;font-size:80px', 'उस दोस्त को भेजिए जो <b>बिजली का ज्ञान</b> देता है', el);
   var card = D('plate', 'left:150px;top:560px;width:768px;border-left-color:#FFB443;padding:26px 30px', '', el), rows = [];
   [['RAPP-8 · ग्रिड को', '630 MW'], ['× साल के घंटे', '8,760'], ['× पूरी ताकत का समय', '80%'], ['= साल की बिजली', '≈ 440 करोड़ यूनिट'], ['÷ एक घर का साल', '1,200 यूनिट'], ['≈ घर (नुकसान से पहले)', '37 लाख']].forEach(function (r, i) { rows.push(D('', 'display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px dashed #1A2F2A;padding:8px 0;' + (i == 5 ? 'border:0' : ''), '<span style="font:600 32px/1.3 InterL,NotoD;color:#9DB3AC">' + r[0] + '</span><span style="font:700 ' + (i == 5 ? 84 : 58) + 'px/1 Teko;color:' + (i == 5 ? '#FFB443' : '#F3EEE4') + '">' + r[1] + '</span>', card)); });
+  var srcl = D('lbl', 'left:150px;width:768px;top:1296px', 'स्रोत: NPCIL · WNN · MoSPI HCES 2023-24 · हिसाब हमारा, अनुमान पर आधारित', el);
   var send = D('chip', 'left:150px;top:1200px;border-color:#FFB443;font-size:48px', '➤ भेजिए', el);
-  return function (t) { var a = t9b; pop(eb, t, a); pop(h, t, a); pop(card, t, a + .1); rows.forEach(function (r, i) { pop(r, t, a + .25 + i * .22, 14); }); popS(send, t, wt('g9', 18) - .1); send.style.boxShadow = '0 0 ' + (10 + 10 * Math.sin(t * 6)) + 'px rgba(255,180,67,.6)'; };
+  return function (t) { var a = t9b; pop(eb, t, a); pop(h, t, a); pop(card, t, a + .1); rows.forEach(function (r, i) { pop(r, t, a + .25 + i * .22, 14); }); popS(send, t, wt('g9', 18) - .1); pop(srcl, t, a + .9); send.style.boxShadow = '0 0 ' + (10 + 10 * Math.sin(t * 6)) + 'px rgba(255,180,67,.6)'; };
 });
 // 10 end card + loop echo
 shot(function () { return gs('g10'); }, function () { return DUR + 1; }, function (el) {
   D('', 'position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 40%,#14302A,#0A1311 70%)', '', el);
   var pf = D('', 'position:absolute;left:390px;top:300px;width:300px;height:300px;border-radius:50%;overflow:hidden;border:8px solid #FFB443;box-shadow:0 0 0 8px #0A1311,0 0 40px rgba(255,180,67,.5)', '<img src="img/profile.jpg" style="width:100%;height:100%;object-fit:cover">', el);
-  var hn = D('ctr', 'position:absolute;left:150px;width:768px;top:640px;font:700 96px/1 Teko;color:#F3EEE4', 'nerdlogic.co', el);
+  var hn = D('ctr', 'position:absolute;left:150px;width:768px;top:640px;font:700 96px/1 Teko;color:#F3EEE4', '@nerdlogic.co', el);
   var bt = D('ctr', 'position:absolute;left:150px;width:768px;top:780px', '<span class="btn">LIKE</span><span class="btn">SHARE</span><span class="btn" style="background:#FFB443;color:#0A1311">SUBSCRIBE</span>', el);
   var bts = bt.querySelectorAll('.btn');
   var echo = D('ctr', 'position:absolute;left:150px;width:768px;top:930px;white-space:nowrap;font:700 104px/1 Teko;color:#F3EEE4', 'पूरा साल = <b style="color:#FFB443">7 सेकंड</b>', el);
@@ -281,13 +295,15 @@ shot(function () { return gs('g10'); }, function () { return DUR + 1; }, functio
   var rg = S('circle', { cx: 540, cy: 1290, r: 80, fill: 'none', stroke: C.amb, 'stroke-width': 16, 'stroke-linecap': 'round', transform: 'rotate(-90 540 1290)' }, sv);
   var glow = D('', 'position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 55%,rgba(255,180,67,.34),rgba(255,180,67,0) 62%)', '', el); glow.setAttribute('data-ov', '1'); el.insertBefore(glow, el.children[1]);
   var hh = [], hg = S('g', {}, sv); for (var q = 0; q < 12; q++) { var gg = S('g', { transform: 'translate(' + (150 + q * 66) + ',1090)' }, hg); hh.push(S('path', { d: 'M0,18 L22,0 L44,18 L44,48 L0,48Z', fill: C.amb, stroke: C.g0, 'stroke-width': 3 }, gg)); }
+  var hl = D('lbl ctr', 'left:150px;width:768px;top:1166px;color:#F3EEE4;font-size:27px', 'पूरी ताकत पर हर 6.9 सेकंड में एक घर का पूरा साल', el);
   var rn = D('ctr', 'position:absolute;left:440px;width:200px;top:1250px;font:700 72px/1 Teko;color:#F3EEE4', '', el);
-  return function (t) { var a = gs('g10'); glow.style.opacity = .35 + .65 * (.5 + .5 * Math.sin(t * 4.2)); hh.forEach(function (h, i) { var on = (Math.floor(t / .22) % 14) >= i; set(h, { fill: on ? C.amb : C.g2 }); }); popS(pf, t, a - .1); pop(hn, t, a + .1); for (var i = 0; i < 3; i++) { var on = t >= wt('g10', i) - .05; bts[i].style.transform = 'scale(' + (on ? 1 + .15 * Math.max(0, 1 - (t - wt('g10', i)) * 4) : 1) + ')'; op(bts[i], on ? 1 : .35); } pop(echo, t, wt('g10', 5) - .2); var t0r = DUR - 6.857, lt = Math.max(0, t - t0r); var x = Math.min(1, lt / 6.4); set(rg, { 'stroke-dasharray': (2 * Math.PI * 80 * x) + ' 1000', opacity: 1 }); rn.textContent = (6.857 * x).toFixed(1); op(rn, 1); };
+  return function (t) { var a = gs('g10'); glow.style.opacity = .35 + .65 * (.5 + .5 * Math.sin(t * 4.2)); hh.forEach(function (h, i) { var on = (Math.floor(t / .22) % 14) >= i; set(h, { fill: on ? C.amb : C.g2 }); }); popS(pf, t, a - .1); pop(hn, t, a + .1); for (var i = 0; i < 3; i++) { var on = t >= wt('g10', i) - .05; bts[i].style.transform = 'scale(' + (on ? 1 + .15 * Math.max(0, 1 - (t - wt('g10', i)) * 4) : 1) + ')'; op(bts[i], on ? 1 : .35); } pop(echo, t, wt('g10', 5) - .2); pop(hl, t, a + .3); var t0r = DUR - 6.857, lt = Math.max(0, t - t0r); var x = Math.min(1, lt / 6.4); set(rg, { 'stroke-dasharray': (2 * Math.PI * 80 * x) + ' 1000', opacity: 1 }); rn.textContent = (6.857 * x).toFixed(1); op(rn, 1); };
 });
 
 // ---------- captions: phrases of display words, <=2 lines ----------
 var CH = [];
-T.groups.forEach(function (g) { var cur = [], len = 0; g.words.forEach(function (w, i) { cur.push(w); len += w[0].length + 1; var brk = /[,।?!:]$/.test(w[0]) && len > 14 || len > 34 || i === g.words.length - 1; if (brk) { CH.push({ w: cur, a: cur[0][1], len: len }); cur = []; len = 0; } }); });
+var FW = { 'के': 1, 'की': 1, 'का': 1, 'में': 1, 'को': 1, 'से': 1, 'पर': 1, 'ये': 1, 'है': 1, 'भी': 1, 'और': 1, 'तो': 1, 'जो': 1, 'कि': 1, '×': 1, '÷': 1, '=': 1, '≈': 1, 'मानिए': 1, 'सिर्फ़': 1, 'इस': 1, 'इसमें': 1, 'उस': 1, 'एक': 1 };
+T.groups.forEach(function (g) { var cur = [], len = 0, ws = g.words.filter(function (w) { return w[0].trim() !== '·'; }); ws.forEach(function (w, i) { cur.push(w); len += w[0].length + 1; var pun = /[,।?!:]$/.test(w[0]) && len > 14, last = i === ws.length - 1, brk = pun || len > 34 || last; if (brk) { var carry = []; if (!pun && !last) while (cur.length > 2 && FW[cur[cur.length - 1][0].replace(/[,।?!:\s]/g, '')]) carry.unshift(cur.pop()); CH.push({ w: cur, a: cur[0][1], len: cur.reduce(function (q, x) { return q + x[0].length + 1; }, 0) }); cur = carry; len = carry.reduce(function (q, x) { return q + x[0].length + 1; }, 0); } }); });
 CH.forEach(function (c, i) { var nx = CH[i + 1]; c.b = nx ? Math.min(nx.a, c.w[c.w.length - 1][2] + .8) : DUR; });
 var capEl = document.getElementById('cap'), lastCap = -2;
 function capAt(t) { var k = -1; for (var i = 0; i < CH.length; i++) if (t >= CH[i].a - .05 && t < CH[i].b) k = i; if (k !== lastCap) { lastCap = k; capEl.innerHTML = k < 0 ? '' : '<div class="' + (CH[k].len > 25 ? 'sm' : '') + '">' + CH[k].w.map(function (w) { return '<span>' + w[0] + '</span>'; }).join('') + '</div>'; } if (k >= 0) { var sp = capEl.querySelectorAll('span'); CH[k].w.forEach(function (w, j) { sp[j].className = (t >= w[1] - .02 && (j === CH[k].w.length - 1 || t < CH[k].w[j + 1][1] - .02)) ? 'on' : ''; }); } }
