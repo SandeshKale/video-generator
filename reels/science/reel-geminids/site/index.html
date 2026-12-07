@@ -128,7 +128,7 @@ function build() {
     var rx = 540, ry = 760;   // radiant
     // Castor & Pollux (the twins) next to the radiant
     [[rx - 40, ry - 70, 9, 'कैस्टर'], [rx + 70, ry + 10, 11, 'पोलक्स']].forEach(function (s) { X.fillStyle = '#FFF6E0'; X.beginPath(); X.arc(s[0], s[1], s[2], 0, 7); X.fill(); });
-    for (var i = 0; i < 18; i++) { var ang = hash(i + 3) * 6.283, st = .25 + i * .2, r0 = 120 + hash(i + 9) * 120; streak(rx + Math.cos(ang) * r0, ry + Math.sin(ang) * r0, ang, 230 + hash(i + 7) * 200, (lt - st) / .55, 'rgba(234,243,255,.95)', 4); }
+    for (var i = 0; i < 24; i++) { var ang = hash(i + 3) * 6.283, st = .02 + i * .15, r0 = 120 + hash(i + 9) * 120; streak(rx + Math.cos(ang) * r0, ry + Math.sin(ang) * r0, ang, 230 + hash(i + 7) * 200, (lt - st) / .55, 'rgba(234,243,255,.95)', 4); }
     X.save(); X.globalAlpha = .55 * eo(u(lt, .2, .5)); X.setLineDash([8, 10]); X.strokeStyle = '#FFC23D'; X.lineWidth = 3; X.beginPath(); X.arc(rx, ry, 70, 0, 7); X.stroke(); X.restore();
   });
   hd(190, 'जेमिनिड', g('g2'), c2); hd(290, '<span class="k">उल्का बौछार</span>', WT('g2', 'उल्का'), c2);
@@ -177,9 +177,9 @@ function build() {
     LBL.earth = [ex, ey]; LBL.cross = cp;
   });
   var le = txt('lab', 'color:#5FE0D0', 'धरती', c3 + .4, g('g4'), 'rise'); var lc = txt('lab', 'color:#FFC23D', 'दिसंबर: धूल की पट्टी', c3 + 2.4, g('g4'), 'rise');
-  txt('lab', 'left:735px;top:880px;color:#FFF3C4;font-size:28px', 'सूरज', c3 + .2, g('g4'), 'rise');
-  txt('lab', 'left:170px;top:1010px;color:#FFC23D;font-size:30px', 'फ़ेथॉन की कक्षा', c3 + .6, g('g4'), 'rise');
-  POS.push(function () { if (LBL.earth) { le.style.left = (LBL.earth[0] - 40) + 'px'; le.style.top = (LBL.earth[1] + 26) + 'px'; } if (LBL.cross) { lc.style.left = clamp(LBL.cross[0] - 60, 150, 560) + 'px'; lc.style.top = (LBL.cross[1] - 84) + 'px'; } });
+  txt('lab', 'left:668px;top:790px;color:#FFF3C4;font-size:28px', 'सूरज', c3 + .2, g('g4'), 'rise');
+  txt('lab', 'left:170px;top:676px;color:#FFC23D;font-size:30px', 'फ़ेथॉन की कक्षा', c3 + .6, g('g4'), 'rise');
+  POS.push(function () { if (LBL.earth) { le.style.left = (LBL.earth[0] + 28) + 'px'; le.style.top = (LBL.earth[1] - 24) + 'px'; } if (LBL.cross) { lc.style.left = clamp(LBL.cross[0] - 360, 150, 560) + 'px'; lc.style.top = (LBL.cross[1] + 36) + 'px'; } });
   hd(190, 'हर <span class="k">दिसंबर</span>', c3, g('g4')); hd(300, 'धरती धूल से गुज़रती है', c3 + .3, g('g4'));
   tag(1210, '<b>पैमाने पर आरेख</b>ऊपर से देखा, झुकाव छोड़कर · कक्षा: JPL', c3, g('g4'));
   CUTS.push(g('g3'), c3);
@@ -296,7 +296,7 @@ function build() {
   hd(190, 'या आपके <span class="k">गाँव की छत</span>', t9b, GS('g10')); tag(1210, SRC_NASA + 'अँधेरा आसमान · NASA/Glenn Benson', t9b, GS('g10'));
   CUTS.push(c9, t9b);
   // g10 WHEN: night timeline 18:00 -> 06:00 with moonset and the radiant's climb
-  shot(g('g10'), g('g11'), function (t, lt, d) {
+  shot(g('g10'), GE('g10') + .3, function (t, lt, d) {
     X.fillStyle = '#060918'; X.fillRect(0, 0, 1080, 1920); starfield(55, 200, .7, 0, 0);
     var x0 = 230, x1 = 850, y0 = 1060;   // 18:00 .. 06:00
     function hx(h) { return x0 + (h - 18) / 12 * (x1 - x0); }
@@ -314,7 +314,7 @@ function build() {
   });
   hd(190, '<span class="k">13 और 14 दिसंबर</span>', g('g10'), GE('g10') + .3); hd(300, 'आधी रात के बाद', WT('g10', 'आधी'), GE('g10') + .3);
   [['6 शाम', 18], ['12 रात', 24], ['6 सुबह', 30]].forEach(function (q) { txt('lab', 'left:' + (230 + (q[1] - 18) / 12 * 620 - 40) + 'px;top:1090px;font-size:28px;color:#8E95B8', q[0], g('g10') + .2, GE('g10') + .3, 'rise'); });
-  txt('lab', 'left:520px;top:600px;font-size:30px;color:#FFC23D', 'उल्काओं की दिशा ऊपर चढ़ती', g('g10') + 1.0, GE('g10') + .3, 'rise');
+  txt('lab', 'left:400px;top:600px;font-size:30px;color:#FFC23D', 'बौछार की दिशा: 2:17 पर सबसे ऊँची', g('g10') + 1.0, GE('g10') + .3, 'rise');
   txt('lab', 'left:180px;top:880px;font-size:30px;color:#EAF3FF', 'चाँद डूबा', WT('g10', 'चाँद') + .6, GE('g10') + .3, 'rise');
   tag(1180, '<b>हमारी गणना</b>दिल्ली · चाँद ~9:07 बजे डूबे (13 दिसं.)', g('g10') + .3, GE('g10') + .3);
   CUTS.push(g('g10'));
@@ -352,6 +352,7 @@ function capUpd(t) {
   if (!gcur) { cap.innerHTML = ''; return; }
   var w = gcur.words, pages = [], cur = [], len = 0;
   w.forEach(function (x, k) { cur.push(k); len += x[0].length + 1; if (len > 34 || /[।?!]$/.test(x[0]) || k === w.length - 1) { pages.push(cur); cur = []; len = 0; } });
+  for (var q = pages.length - 1; q > 0; q--) if (pages[q].length <= 2 && pages[q - 1].length + pages[q].length <= 9 && !/[।?!]$/.test(w[pages[q - 1][pages[q - 1].length - 1]][0])) { pages[q - 1] = pages[q - 1].concat(pages[q]); pages.splice(q, 1); }
   var pg = pages[0]; pages.forEach(function (p) { if (t >= w[p[0]][1] - .05) pg = p; });
   var L = pg.reduce(function (s, k) { return s + w[k][0].length + 1; }, 0); cap.className = L > 28 ? 'sm' : '';
   cap.innerHTML = pg.map(function (k) { return '<span class="' + (t >= w[k][1] && t < w[k][2] + .12 ? 'on' : '') + '">' + w[k][0] + '</span>'; }).join(' ');
