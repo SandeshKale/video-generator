@@ -42,6 +42,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--g0);color:
 #amb{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:3;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(255,180,67,.16),rgba(255,180,67,0) 65%)}
 svg{position:absolute;left:0;top:0;overflow:visible}
 .btn{display:inline-block;padding:10px 22px;margin:0 10px;border:3px solid var(--amb);font:700 44px/1 'Teko';color:var(--paper);letter-spacing:.04em}
+#cap .nw{font:inherit;font-style:normal;white-space:nowrap;display:inline}
 </style></head><body><div id="stage">
 <div id="shots"></div>
 <div id="scan" data-ov="1"></div><div id="amb" data-ov="1"></div>
@@ -308,7 +309,7 @@ var FW = { 'के': 1, 'की': 1, 'का': 1, 'में': 1, 'को': 1, '
 T.groups.forEach(function (g) { var cur = [], len = 0, ws = g.words.filter(function (w) { return w[0].trim() !== '·'; }); ws.forEach(function (w, i) { cur.push(w); len += w[0].length + 1; var pun = /[,।?!:]$/.test(w[0]) && len > 14, last = i === ws.length - 1, nxt = ws[i + 1] ? ws[i + 1][0].replace(/[,।?!:\s]/g, '') : '', brk = pun || (len > 34 && !POST[nxt]) || (len > 44 && !POST[nxt]) || len > 54 || last; if (brk) { var carry = []; if (!pun && !last) while (cur.length > 2 && FW[cur[cur.length - 1][0].replace(/[,।?!:\s]/g, '')]) carry.unshift(cur.pop()); CH.push({ w: cur, a: cur[0][1], len: cur.reduce(function (q, x) { return q + x[0].length + 1; }, 0) }); cur = carry; len = carry.reduce(function (q, x) { return q + x[0].length + 1; }, 0); } }); });
 CH.forEach(function (c, i) { var nx = CH[i + 1]; c.b = nx ? Math.min(nx.a, c.w[c.w.length - 1][2] + .8) : DUR; });
 var capEl = document.getElementById('cap'), lastCap = -2;
-function capAt(t) { var k = -1; for (var i = 0; i < CH.length; i++) if (t >= CH[i].a - .05 && t < CH[i].b) k = i; if (k !== lastCap) { lastCap = k; capEl.innerHTML = k < 0 ? '' : '<div class="' + (CH[k].len > 25 ? 'sm' : '') + '">' + CH[k].w.map(function (w) { return '<span>' + w[0] + '</span>'; }).join('') + '</div>'; } if (k >= 0) { var sp = capEl.querySelectorAll('span'); CH[k].w.forEach(function (w, j) { sp[j].className = (t >= w[1] - .02 && (j === CH[k].w.length - 1 || t < CH[k].w[j + 1][1] - .02)) ? 'on' : ''; }); } }
+function capAt(t) { var k = -1; for (var i = 0; i < CH.length; i++) if (t >= CH[i].a - .05 && t < CH[i].b) k = i; if (k !== lastCap) { lastCap = k; capEl.innerHTML = k < 0 ? '' : '<div class="' + (CH[k].len > 25 ? 'sm' : '') + '">' + (function () { var gr = []; CH[k].w.forEach(function (w, j) { if (j && POST[w[0].replace(/[,।?!:\s]/g, '')]) gr[gr.length - 1].push(w); else gr.push([w]); }); return gr.map(function (g) { var h = g.map(function (w) { return '<span>' + w[0] + '</span>'; }).join(''); return g.length > 1 ? '<em class="nw">' + h + '</em>' : h; }).join(''); })() + '</div>'; } if (k >= 0) { var sp = capEl.querySelectorAll('span'); CH[k].w.forEach(function (w, j) { sp[j].className = (t >= w[1] - .02 && (j === CH[k].w.length - 1 || t < CH[k].w[j + 1][1] - .02)) ? 'on' : ''; }); } }
 
 // ---------- persistent meter: a home's year at 630 MW, real time ----------
 var mfill = document.getElementById('mfill'), mval = document.getElementById('mval'), meter = document.getElementById('meter'), mk = meter.querySelector('.k');
