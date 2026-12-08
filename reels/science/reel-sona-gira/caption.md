@@ -36,5 +36,5 @@ Vertical video with Hindi text on a red and gold ledger look. It opens on a pile
 - **Audience:** No, it's not made for kids. **Category:** Education. **Language:** Hindi (on-screen Devanagari captions burned in).
 - **Altered or synthetic content:** Yes — the voice is an AI clone of the creator's voice. No generated images.
 - **Comments:** On (hold potentially spam). **Pinned comment:** the first comment above.
-- **Remixing:** Off (third-party photos under CC BY / BY-SA). **Paid promotion:** No.
+- **Remixing:** On (the bangles photo is CC BY-SA 4.0, so remixing cannot be switched off; credited in the pinned comment). **Paid promotion:** No.
 - **Format:** 1080×1920, 60.00 s, H.264/AAC.
