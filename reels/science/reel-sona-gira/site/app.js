@@ -106,7 +106,7 @@ shot(S3, function (el, o) {
 }, function (t, lt, o) { kb(o.im, lt, 3, 1.05, 1.18, 0, 0, 0, -50); rise(o.h, lt, 0, .4); slam(o.st, t, WT('g3', 'सोना') ); }, 'village');
 shot(S3b, function (el, o) {
   o.im = photo(el, 'mangalsutra'); E('div', 'grade', '', null, el);
-  o.h = E('div', 'y', 'position:absolute;left:150px;top:220px;font-size:104px;line-height:1.12', 'आपका,<br><span style="color:#ff5b3a">कितना घटा?</span>', el);
+  o.h = E('div', 'y', 'position:absolute;left:150px;top:220px;font-size:104px;line-height:1.12', 'आपके सोने में,<br><span style="color:#ff5b3a">कितना घटा?</span>', el);
 }, function (t, lt, o) { kb(o.im, lt, 3, 1.25, 1.1, 0, 0, -80, 0); pop(o.h, lt, .05, .4, .85); }, 'mangalsutra');
 // ===== g4: per gram =====
 var S4 = gs('g4') - .15, S4b = WT('g4', 'यानी') - .15;

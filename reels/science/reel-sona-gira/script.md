@@ -16,9 +16,9 @@ That reel's blockers were a static end card, hard cuts, empty plate areas and AI
 ## Script (Devanagari spoken text in `script.json` field `B`; on-screen captions field `cap`)
 | # | Spoken | Picture (object built for the claim) |
 |---|---|---|
-| g1 | एक ही दिन में, सोना दो हज़ार आठ सौ रुपये गिर गया! | gold bars photo; −₹2,800 already on frame 0; date tag; then a price line crashing |
+| g1 | एक ही दिन में, सोना दो हजार आठ सौ रुपये सस्ता हो गया! | gold bars photo; −₹2,800 already on frame 0; date tag; then a price line crashing |
 | g2 | चार दिसंबर को दिल्ली में, दस ग्राम सोना, एक लाख अट्ठाईस हज़ार तीन सौ से, एक लाख पच्चीस हज़ार पाँच सौ पर आ गया। | ledger rate board rolls 1,28,300 → 1,25,500 on the word; source tag; two to-scale columns with the 2,800 gap glowing |
-| g3 | गाँव में, सोना ही बचत खाता है। तो आपका, कितना घटा? | village house + "बचत खाता" stamp "सोना"; mangalsutra + question |
+| g3 | गाँव में, सोना ही बचत खाता है। तो आपके सोने में, कितना घटा? | village house + "बचत खाता" stamp "सोना"; mangalsutra + question |
 | g4 | दस ग्राम पर दो हज़ार आठ सौ, यानी एक ग्राम पर, दो सौ अस्सी रुपये। | 10 g bar photo = a stack of drawn notes (5×500 + 3×100); ledger division → ₹280 / g |
 | g5 | एक तोला, लगभग ग्यारह दशमलव छह छह ग्राम। उस पर, करीब तीन हज़ार दो सौ पैंसठ रुपये। | goldsmith photo + swinging tarazu; ledger 280 × 11.66 ≈ 3,265; chip "1 तोला ≈ ₹1,46,333 (4 Dec rate)" |
 | g6 | घर में पचास ग्राम गहने हों, तो कागज़ पर, चौदह हज़ार कम। | bangles + "मान लीजिए" assumption chip; ledger 280 × 50 = 14,000; stamp "काग़ज़ पर"; footnote: 22 K jewellery loses a bit less |

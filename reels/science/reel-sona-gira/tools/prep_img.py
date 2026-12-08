@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""Copy research/photos/*.jpg into site/img (long side 1600 px) and write site/credits.js from CREDITS.json.
+A shot whose photo is not downloaded uses FALLBACK (another real photo already credited), so the page always renders."""
+import json, os
+from PIL import Image
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); P = R + '/research/photos'; O = R + '/site/img'
+NEED = ['bars', 'bangles1', 'bangles3', 'village', 'mangalsutra', 'chipbar', 'goldsmith', 'ingot', 'sovereigns', 'dollar', 'bazaar', 'rbi', 'thali']
+FALLBACK = {'bangles3': 'bangles1', 'ingot': 'chipbar', 'sovereigns': 'bars', 'mangalsutra': 'bangles1', 'thali': 'bangles1', 'goldsmith': 'chipbar', 'village': 'bars', 'bazaar': 'bars', 'dollar': 'chipbar', 'rbi': 'chipbar'}
+cred = json.load(open(P + '/CREDITS.json')); out = {}; used = {}
+for k in NEED:
+    src = k if os.path.exists(f'{P}/{k}.jpg') and k in cred else FALLBACK.get(k)
+    if not src or not os.path.exists(f'{P}/{src}.jpg'): print('MISSING', k); continue
+    im = Image.open(f'{P}/{src}.jpg').convert('RGB'); s = 1600 / max(im.size)
+    if s < 1: im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    im.save(f'{O}/{k}.jpg', quality=90); c = cred[src]; used[k] = src
+    out[k] = dict(author=c['author'][:60], license=c['license'], src=src)
+open(R + '/site/credits.js', 'w').write('window.CREDITS=' + json.dumps(out, ensure_ascii=False) + ';\n')
+print('used', used)
