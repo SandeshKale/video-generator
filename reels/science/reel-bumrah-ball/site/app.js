@@ -83,9 +83,9 @@
     reg('card:' + main, x0, y, w, h, 'card'); return { x: x0, y, w, h };
   }
   function tag(x, y, s, col, a = 1, al) {            // small honesty / source tag (mono, letter-spaced)
-    if (a <= 0) return; C.save(); C.font = `500 22px ${MONO}`; const w = C.measureText(s).width + 26; const x0 = al === 'right' ? x - w : al === 'center' ? x - w / 2 : x;
-    C.globalAlpha = a; C.fillStyle = 'rgba(8,11,16,.82)'; C.beginPath(); C.roundRect(x0, y, w, 38, 19); C.fill(); C.strokeStyle = col; C.lineWidth = 2; C.stroke();
-    C.fillStyle = col; C.textBaseline = 'middle'; C.fillText(s, x0 + 13, y + 20); C.restore(); if (a > .3) reg('tag:' + s, x0, y, w, 38, 'tag');
+    if (a <= 0) return; C.save(); C.font = `500 28px ${MONO}`; const w = C.measureText(s).width + 30; const x0 = al === 'right' ? x - w : al === 'center' ? x - w / 2 : x;
+    C.globalAlpha = a; C.fillStyle = 'rgba(8,11,16,.82)'; C.beginPath(); C.roundRect(x0, y, w, 48, 24); C.fill(); C.strokeStyle = col; C.lineWidth = 2; C.stroke();
+    C.fillStyle = col; C.textBaseline = 'middle'; C.fillText(s, x0 + 15, y + 25); C.restore(); if (a > .3) reg('tag:' + s, x0, y, w, 48, 'tag');
   }
   // big number with a solid block behind the key word
   function bigNum(s, x, y, size, col, u, opt = {}) {
@@ -198,7 +198,7 @@
       const A = [m.X(PT.near[0]) + 150, m.Y(PT.near[1]) - 10], B = [m.X(PT.far[0]) + 110, m.Y(PT.far[1])];
       const e = stroke([A, B], cl((lt - .3) / .8), CY, 8); if (lt > 1.1) { arrowHead(B, A, CY, 26); arrowHead(A, B, CY, 26); }
       label(170, 640, 'बाईस गज़', '22 YARDS · STUMPS TO STUMPS', CY, cl((wt('g3', 3) - t + .9) > 0 ? (t - wt('g3', 3) + .3) / .5 : 0) || cl((lt - .6) / .5), { size: 50 });
-      credit('फ़ोटो: Charlwood Cricket Ground · CC BY-SA 4.0', cl(lt / .4)); bug(t, 'ANALYSIS', CY);
+      credit('फ़ोटो: Charlwood CC · BY-SA 4.0', cl(lt / .4)); bug(t, 'ANALYSIS', CY);
     });
     shot(wt('g3', 5) - .15, (t, lt) => {
       board(t); drawPitchTop(t, lt, 1); bug(t, 'हिसाब', OR);
@@ -277,7 +277,7 @@
     // S9 — release half a metre closer (side view on the board), then the ball in hand
     shot(gs('g9') - .05, (t, lt) => {
       board(t); bug(t, 'TV विश्लेषण', CY); sideView(t, lt);
-      tag(540, 1180, 'TV आँकड़े (ESPNcricinfo) · लगभग, आधिकारिक माप नहीं', 'rgba(244,241,232,.75)', cl((lt - .4) / .4), 'center');
+      tag(540, 1180, 'TV आँकड़े · अनुमान, आधिकारिक नहीं', 'rgba(244,241,232,.75)', cl((lt - .4) / .4), 'center');
     });
     shot(wt('g9', 9) - .1, (t, lt) => {
       const m = photo(IM.trent, camAt({ x: 1690, y: 470, z: 1.75 }, { x: 1700, y: 460, z: 1.9 }, ss(lt / 3)), { filter: 'saturate(.62) contrast(1.05)' }); grade(.9, .12);
@@ -311,7 +311,7 @@
     shot(gs('g12') - .05, (t, lt) => {
       const m = photo(IM.trent, camAt({ x: 860, y: 760, z: 1.9 }, { x: 850, y: 770, z: 2.05 }, ss(lt / 3)), { filter: 'saturate(.62)' }); grade(.9, .15);
       ring(m.X(TB.batFeet[0]), m.Y(TB.batFeet[1]), 150, cl(lt / .5), CY, t);
-      txt('0.47 सेकंड में', 540, 470, 90, OR, { al: 'center', alpha: cl(lt / .4), k: 'q1' }); txt('खेल लोगे?', 540, 590, 90, CH, { al: 'center', alpha: cl((lt - .25) / .4), k: 'q2' });
+      txt('0.47 सेकंड में', 540, 470, 90, '#FFB070', { al: 'center', alpha: cl(lt / .4), k: 'q1' }); txt('खेल लोगे?', 540, 590, 90, CH, { al: 'center', alpha: cl((lt - .25) / .4), k: 'q2' });
       label(540, 1010, 'उस दोस्त को भेजो', 'SEND TO THAT FRIEND', CY, cl((t - wt('g12', 0)) / .5), { al: 'center', size: 50 }); bug(t, 'CHALLENGE', CY);
     });
     // S13 — end card
@@ -325,7 +325,7 @@
     C.save(); C.strokeStyle = 'rgba(244,241,232,.4)'; C.lineWidth = 2; C.beginPath(); C.roundRect(90, y, cw, h, 10); C.stroke(); C.restore(); reg('pcard', 90, y, cw, h, 'card');
     return { X: x => ox + x * s, Y: y => oy + y * s, s, bottom: y + h };
   }
-  const BOWLER_TAG = 'गेंदबाज़: भारत, 2018 · पहचान नहीं बताई गई';
+  const BOWLER_TAG = 'फ़ोटो में बुमराह नहीं · मैच 2018';
   // ---------- bespoke objects ----------
   function drawPitchTop(t, lt, a) {               // flat board pitch, stumps to stumps, with a ruler
     const x0 = 360, x1 = 720, y0 = 700, y1 = 1110; C.save(); C.globalAlpha = a;
@@ -375,10 +375,10 @@
     bigNum('≈ 0.5 m', 540, 1080, 120, RD, cl((lt - 1.6) / .35), { pop: true }); txt('→ बल्लेबाज़ की ओर', x1, y - 40, 34, MUTE, { al: 'right', k: 'dir' });
   }
   function endBar(t, lt) {                        // compact follow card under the replayed delivery (profile chip, handle, three action pills)
-    C.save(); C.fillStyle = 'rgba(8,11,16,.92)'; C.beginPath(); C.roundRect(150, 1090, 768, 180, 14); C.fill(); C.fillStyle = LIME; C.fillRect(150, 1090, 8, 180); C.restore(); reg('endbar', 150, 1090, 768, 180, 'card');
-    const cx = 240, cy = 1180, r = 60; C.save(); C.fillStyle = '#05070a'; C.beginPath(); C.arc(cx, cy, r + 8, 0, 7); C.fill(); C.strokeStyle = LIME; C.lineWidth = 6; C.shadowColor = LIME; C.shadowBlur = 16 * (.6 + .4 * Math.sin(lt * 4)); C.beginPath(); C.arc(cx, cy, r + 4, 0, 7); C.stroke(); C.shadowBlur = 0; C.beginPath(); C.arc(cx, cy, r, 0, 7); C.clip(); C.drawImage(IM.profile, cx - r, cy - r, 2 * r, 2 * r); C.restore();
-    txt('nerdlogic.co', 330, 1166, 58, CH, { f: NUM, w: 800, shadow: false, k: 'handle2' });
-    [['लाइक', LIME, 330, 130], ['शेयर', CY, 480, 130], ['सब्सक्राइब', OR, 630, 200]].forEach((q, i) => { const sc = 1 + .05 * Math.max(0, Math.sin(lt * 3 - i * .8)); C.save(); C.translate(q[2] + q[3] / 2, 1226); C.scale(sc, sc); C.fillStyle = q[1]; C.beginPath(); C.roundRect(-q[3] / 2, -24, q[3], 48, 24); C.fill(); C.restore(); txt(q[0], q[2] + q[3] / 2, 1238, 32, '#07090d', { al: 'center', shadow: false, k: 'p2' + i }); });
+    C.save(); C.fillStyle = 'rgba(8,11,16,.92)'; C.beginPath(); C.roundRect(150, 1090, 768, 250, 14); C.fill(); C.fillStyle = LIME; C.fillRect(150, 1090, 8, 250); C.restore(); reg('endbar', 150, 1090, 768, 250, 'card');
+    const cx = 270, cy = 1215, r = 88; C.save(); C.fillStyle = '#05070a'; C.beginPath(); C.arc(cx, cy, r + 8, 0, 7); C.fill(); C.strokeStyle = LIME; C.lineWidth = 6; C.shadowColor = LIME; C.shadowBlur = 16 * (.6 + .4 * Math.sin(lt * 4)); C.beginPath(); C.arc(cx, cy, r + 4, 0, 7); C.stroke(); C.shadowBlur = 0; C.beginPath(); C.arc(cx, cy, r, 0, 7); C.clip(); C.drawImage(IM.profile, cx - r, cy - r, 2 * r, 2 * r); C.restore();
+    txt('nerdlogic.co', 390, 1180, 68, CH, { f: NUM, w: 800, shadow: false, k: 'handle2' });
+    [['लाइक', LIME, 380, 140], ['शेयर', CY, 535, 140], ['सब्सक्राइब', OR, 690, 215]].forEach((q, i) => { const sc = 1 + .05 * Math.max(0, Math.sin(lt * 3 - i * .8)); C.save(); C.translate(q[2] + q[3] / 2, 1280); C.scale(sc, sc); C.fillStyle = q[1]; C.beginPath(); C.roundRect(-q[3] / 2, -32, q[3], 64, 32); C.fill(); C.restore(); txt(q[0], q[2] + q[3] / 2, 1294, 40, '#07090d', { al: 'center', shadow: false, k: 'p2' + i }); });
   }
   function endCard(t, lt) {
     board(t); const u = cl(lt / .5), cx = 540;
