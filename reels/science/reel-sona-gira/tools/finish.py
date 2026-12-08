@@ -49,10 +49,10 @@ while tt < END:
     tt += beat / 2; step += 1
 # close: a slow Bhupali cadence ringing under the end card, then the loop line
 for i, k in enumerate((7, 6, 5, 4, 5)): put(music, santoor(note(k), 2.4, .24), END + .2 + i * .42)
-put(music, santoor(note(5), 3.5, .3), G['g13']['w1'] + .1); put(music, santoor(note(0), 3.5, .3), G['g13']['w1'] + .1)
-music[:int(.05 * SR)] *= np.linspace(0, 1, int(.05 * SR)); music[-int(1.2 * SR):] *= np.linspace(1, 0, int(1.2 * SR))
+put(music, santoor(note(5), 3.5, .55), G['g13']['w1'] + .1); put(music, santoor(note(0), 3.5, .6), G['g13']['w1'] + .1); put(music, santoor(note(7), 3.5, .4), G['g13']['w1'] + .1)
+music[:int(.05 * SR)] *= np.linspace(0, 1, int(.05 * SR)); music[-int(.4 * SR):] *= np.linspace(1, 0, int(.4 * SR))
 FX = {k: n1(load(f'{A}/sfx/{k}.wav')) for k in ('boom', 'whoosh', 'punch', 'glock', 'coins', 'thock', 'tick', 'flip')}
-GAIN = {'boom': .55, 'whoosh': .3, 'punch': .45, 'glock': .28, 'coins': .4, 'thock': .3, 'tick': .3, 'flip': .3, 'stamp': .5, 'cut': .16}
+GAIN = {'boom': .6, 'whoosh': .24, 'punch': .4, 'glock': .2, 'coins': .3, 'thock': .22, 'tick': .15, 'flip': .16, 'stamp': .5, 'cut': .07}
 sfx = np.zeros(N, 'float32')
 for e in EV:
     k = e['k']; t = e['t']
