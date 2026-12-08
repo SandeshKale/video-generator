@@ -26,3 +26,4 @@ Tiers: A = primary/official read first-hand, B = reported by a named outlet (rea
 ## 8 Dec cross-check
 - Repo 5.50% → 6.00% on 4 Dec 2026: a second search on 8 Dec returned an RBI press-release URL (prid=64116, title not opened) plus Deccan Herald live blog, Moneylife, Outlook Money, Swarajya, Drishti and TaxGuru, all saying +50 bp to 6.00%, 5-1 vote. RBI's own page could not be read from this sandbox (rbi.org.in does not resolve), so the figure stays tier B (multi-outlet). One Goodreturns body text says 5.75% against its own headline: ignored.
 - No Delhi Sarafa figure for 8 Dec could be found; the reel dates every price 4 Dec 2026.
+- 22-carat jewellery (91.6%) on 50 g: 280 x (91.6 / 99.9) x 50 = 12,837, shown as "लगभग ₹12,800" in the on-screen footnote (our calculation; assumes the fall scales with purity, making is not included).
