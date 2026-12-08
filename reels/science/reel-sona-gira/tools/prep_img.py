@@ -5,10 +5,13 @@ import json, os
 from PIL import Image
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); P = R + '/research/photos'; O = R + '/site/img'
 NEED = ['bars', 'bangles1', 'bangles3', 'village', 'mangalsutra', 'chipbar', 'goldsmith', 'ingot', 'sovereigns', 'dollar', 'bazaar', 'rbi', 'thali']
-FALLBACK = {'bangles3': 'bangles1', 'ingot': 'chipbar', 'sovereigns': 'bars', 'mangalsutra': 'bangles1', 'thali': 'bangles1', 'goldsmith': 'chipbar', 'village': 'bars', 'bazaar': 'bars', 'dollar': 'chipbar', 'rbi': 'chipbar'}
+FALLBACK = {'bangles3': 'bangles1', 'ingot': 'chipbar', 'sovereigns': 'bars', 'mangalsutra': 'bangles1', 'thali': 'bangles1', 'goldsmith': 'chipbar', 'village': 'bars', 'bazaar': 'bars', 'dollar': '#plain', 'rbi': '#plain'}   # '#plain' = no photo: a drawn ledger-red ground, nothing credited
 cred = json.load(open(P + '/CREDITS.json')); out = {}; used = {}
 for k in NEED:
     src = k if os.path.exists(f'{P}/{k}.jpg') and k in cred else FALLBACK.get(k)
+    if src == '#plain':
+        from PIL import ImageFilter
+        g = Image.new('RGB', (1080, 1920), (60, 12, 18)); g.save(f'{O}/{k}.jpg', quality=90); used[k] = '(plain ground)'; continue
     if not src or not os.path.exists(f'{P}/{src}.jpg'): print('MISSING', k); continue
     im = Image.open(f'{P}/{src}.jpg').convert('RGB'); s = 1600 / max(im.size)
     if s < 1: im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)

@@ -22,10 +22,11 @@ Follow nerdlogic.co
 #GoldPrice #सोनेकाभाव #PersonalFinanceIndia #शास्त्रयाविज्ञान #nerdlogic
 
 ## First comment (sources)
-PHOTO_CREDITS_PLACEHOLDER
+Sources: gold price = PTI report quoting the All India Sarafa Association, Delhi, 99.9% purity, 10 g, incl. taxes, 4 Dec 2026 (₹1,28,300 → ₹1,25,500), as carried by DT Next and Free Press Journal. Reasons (profit booking, firmer dollar, weak demand) = same report, analysts quoted. RBI repo rate 5.50% → 6.00% on 4 Dec 2026 = press summaries of the MPC decision (shown as same-day news, not as the cause). ₹280/g, ₹3,265 per tola (11.66 g), ₹14,000 on 50 g, 2.2% = our arithmetic on those two prices. 50 g of jewellery is an example; 22-carat jewellery loses a bit less per gram. This is the 4 Dec price, not today's: ask your jeweller for today's rate. Not financial advice.
+Photo credits (Wikimedia Commons): "Gold bullion bars" by Stevebidmead (CC0); "Chip gold bullion bar" by Kjmonkey (CC0); "Gold bangles with intricate patterns in a jewelry display, Bangladesh" by A S M Jobaer (CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0). Banknotes, scales, charts and the calendar are drawn. The bar and bangle photos are illustrative, not the amounts discussed.
 
 ## Alt text (≤ 1000 characters)
-ALT_PLACEHOLDER
+Vertical video with Hindi text on a red and gold ledger look. It opens on a pile of gold bars with the figure minus 2,800 rupees. A ledger card shows Delhi gold falling from 1,28,300 to 1,25,500 rupees per 10 grams on 4 December 2026. Drawn notes show 2,800 rupees as five 500 notes and three 100 notes, then 280 rupees per gram. A scale shows one tola, about 11.66 grams, losing about 3,265 rupees. A card shows 50 grams of jewellery losing 14,000 rupees on paper. A pie chart shows the same 2.2 percent fall for a gram or a kilo. Cards list three reasons and the RBI repo rate moving from 5.5 to 6 percent. A calendar page says the price changes daily. The end card shows the nerdlogic.co logo with Like, Share and Subscribe buttons.
 
 ## YouTube Shorts sheet
 - **Title:** सोना ₹2,800 गिरा: आपके 10 ग्राम में कितना घाटा? | Gold price fall explained

@@ -121,11 +121,11 @@ function notes(par, x, y) {      // ₹2,800 as 5 × ₹500 + 3 × ₹100 (drawn
 shot(S4, function (el, o) {
   o.im = photo(el, 'chipbar'); E('div', 'grade', 'background:rgba(30,5,7,.55)', null, el);
   o.bar = E('div', 'card', 'left:150px;top:330px;width:340px;height:420px', '<img src="img/chipbar.jpg" style="width:100%;height:100%;object-fit:cover">', el);
-  o.bl = E('div', 'tag', 'left:150px;top:770px', '10 ग्राम', el); o.bl.style.fontFamily = 'Deva';
+  o.bl = E('div', 'tag', 'left:150px;top:770px', '10 ग्राम · तस्वीर सांकेतिक', el); o.bl.style.fontFamily = 'Deva';
   o.eq = E('div', 'y', 'position:absolute;left:510px;top:450px;font-size:110px', '=', el);
-  o.ns = notes(el, 590, 640);
+  o.ns = notes(el, 565, 640);
   o.nl = E('div', 'y', 'position:absolute;left:600px;top:250px;font-size:78px;color:#ff5b3a', '₹2,800', el);
-  o.sym = E('div', 'src', 'left:600px;top:820px', '5 × ₹500 + 3 × ₹100 · drawn', el);
+  o.sym = E('div', 'src', 'left:575px;top:820px', '5 × ₹500 + 3 × ₹100 · drawn', el);
 }, function (t, lt, o) {
   kb(o.im, lt, 3, 1.35, 1.45, 0, -30, 0, 0);
   rise(o.bar, lt, 0, .4); op(o.bl, u(lt, .2, .3)); pop(o.eq, lt, .35, .3);
@@ -206,11 +206,11 @@ shot(S7b, function (el, o) {
     E('div', 'y', 'position:absolute;left:0;top:0;font-size:88px', lbl, c);
     var b = E('div', '', 'position:absolute;left:40px;top:140px;width:250px;height:340px;border-radius:14px;background:linear-gradient(180deg,#ffe3a0,#c99a2e);overflow:hidden', '', c);
     var cut = E('div', '', 'position:absolute;left:0;top:0;width:100%;height:' + (340 * .022 * 3) + 'px;background:#ff5b3a', '', b);
-    E('div', 'y', 'position:absolute;left:0;top:510px;font-size:72px;color:#ff5b3a', loss, c);
+    E('div', 'y', 'position:absolute;left:0;top:510px;font-size:58px;color:#ff5b3a;white-space:nowrap', loss, c);
     E('div', 'src', 'left:4px;top:600px', val, c);
     return { c: c, cut: cut };
   }
-  o.ca = col(150, '1 ग्राम', '−₹280', '−2.2%'); o.cb = col(590, '1 किलो', '−₹2,80,000', '−2.2%');
+  o.ca = col(150, '1 ग्राम', '−₹280', '−2.2%'); o.cb = col(540, '1 किलो', '−₹2,80,000', '−2.2%');
   o.n = E('div', 'src', 'left:150px;top:1010px', 'red band drawn 3× taller for visibility', el);
 }, function (t, lt, o) {
   kb(o.im, lt, 3, 1.2, 1.3, 0, 0, 0, 0); rise(o.ca.c, lt, 0, .35); rise(o.cb.c, lt, .5, .35);
@@ -240,7 +240,7 @@ shot(S9, function (el, o) {
   o.g = E('div', '', 'position:absolute;left:150px;top:430px;width:768px;height:200px;border-radius:16px;background:rgba(20,4,5,.75);border:3px solid rgba(63,193,168,.7)', '', el);
   o.fill = E('div', '', 'position:absolute;left:12px;top:12px;height:176px;border-radius:10px;background:linear-gradient(90deg,#2a8f7e,#3fc1a8)', '', o.g);
   o.v = E('div', 'y', 'position:absolute;left:40px;top:40px;font-size:110px;line-height:1', '5.50%', o.g);
-  o.d = E('div', 'y', 'position:absolute;left:560px;top:60px;font-size:80px;color:#ffe3a0', '', o.g);
+  o.d = E('div', 'y', 'position:absolute;left:520px;top:60px;font-size:80px;color:#ffe3a0', '', o.g);
   o.n = E('div', 'dsrc', 'left:150px;top:660px', 'एक ही दिन की दो ख़बरें · यहाँ वजह नहीं जोड़ी गई', el);
 }, function (t, lt, o) {
   kb(o.im, lt, 3.5, 1.1, 1.25, 0, 0, 60, -20); op(o.dt, 1); rise(o.h, lt, 0, .3); rise(o.g, lt, .15, .35);
@@ -259,15 +259,16 @@ shot(S10b, function (el, o) {
   o.h = E('div', 'y', 'position:absolute;left:150px;top:200px;font-size:90px', 'भाव रोज़ बदलता है', el);
   o.pg = []; var dd = ['4', '5', '6', '7'];
   for (var i = 3; i >= 0; i--) {
-    var c = E('div', 'paper', 'left:290px;top:400px;width:500px;height:560px;transform-origin:50% 0', '', el);
-    E('div', '', 'position:absolute;left:0;top:0;width:100%;height:120px;background:#9b1c22;border-radius:14px 14px 0 0', '', c);
-    E('div', 'd', 'position:absolute;left:0;width:100%;top:28px;text-align:center;font-size:52px;color:#f6ead0', 'दिसंबर', c);
-    E('div', 'y', 'position:absolute;left:0;width:100%;top:150px;text-align:center;font-size:220px;color:#24140f;text-shadow:none', dd[i], c);
-    E('div', 'd', 'position:absolute;left:0;width:100%;top:430px;text-align:center;font-size:44px;color:' + (i ? '#7a5a3a' : '#c0341f'), i ? 'भाव: अपने सुनार से पूछिए' : '₹1,25,500 / 10 ग्राम', c);
+    var c = E('div', 'paper', 'left:220px;top:380px;width:640px;height:780px;transform-origin:50% 0', '', el);
+    E('div', '', 'position:absolute;left:0;top:0;width:100%;height:150px;background:#9b1c22;border-radius:14px 14px 0 0', '', c);
+    E('div', 'd', 'position:absolute;left:0;width:100%;top:40px;text-align:center;font-size:64px;color:#f6ead0', 'दिसंबर', c);
+    E('div', 'y', 'position:absolute;left:0;width:100%;top:200px;text-align:center;font-size:310px;color:#24140f;text-shadow:none', dd[i], c);
+    E('div', 'd', 'position:absolute;left:0;width:100%;top:600px;text-align:center;font-size:50px;color:' + (i ? '#7a5a3a' : '#c0341f'), i ? 'भाव: अपने सुनार से पूछिए' : '₹1,25,500 / 10 ग्राम', c);
     o.pg[i] = c;
   }
+  o.sr = E('div', 'src', 'left:150px;top:1230px', 'भाव: 4 दिसंबर 2026 · PTI / ऑल इंडिया सर्राफा एसोसिएशन · दिल्ली 99.9%', el);
 }, function (t, lt, o) {
-  rise(o.h, lt, 0, .3);
+  rise(o.h, lt, 0, .3); op(o.sr, u(lt, .3, .3));
   for (var i = 0; i < 4; i++) { var x = eio(u(lt, .5 + i * .45, .35)); if (i === 3) x = 0; tf(o.pg[i], 'perspective(1200px) rotateX(' + (x * 100) + 'deg)'); op(o.pg[i], i === 3 || x < .98 ? 1 : 0); }
 }, null);
 // ===== g11: send prompt =====
@@ -293,7 +294,7 @@ shot(S12, function (el, o) {
   o.ring = E('div', '', 'position:absolute;left:390px;top:330px;width:300px;height:300px;border-radius:50%;background:#0b1020;border:10px solid #b4f000;box-shadow:0 0 0 8px #15090a,0 20px 50px rgba(0,0,0,.6);overflow:hidden', '<img src="profile.jpg" style="width:100%;height:100%;object-fit:cover">', el);
   o.h = E('div', '', 'position:absolute;left:150px;top:680px;width:768px;text-align:center;font:600 76px/1 Ui;color:#f6ead0;letter-spacing:.02em', 'nerdlogic.co', el);
   o.b = []; ['LIKE', 'SHARE', 'SUBSCRIBE'].forEach(function (w, i) {
-    o.b.push(E('div', '', 'position:absolute;top:820px;left:' + [150, 370, 600][i] + 'px;width:' + [200, 210, 318][i] + 'px;height:96px;border-radius:48px;display:flex;align-items:center;justify-content:center;font:600 36px/1 Ui;letter-spacing:.08em;' + (i === 2 ? 'background:#ff5b3a;color:#fff' : 'background:#f2c14e;color:#24140f'), w, el));
+    o.b.push(E('div', '', 'position:absolute;top:820px;left:' + [150, 360, 580][i] + 'px;width:' + [190, 200, 300][i] + 'px;height:96px;border-radius:48px;display:flex;align-items:center;justify-content:center;font:600 36px/1 Ui;letter-spacing:.08em;' + (i === 2 ? 'background:#ff5b3a;color:#fff' : 'background:#f2c14e;color:#24140f'), w, el));
   });
   o.s = E('div', 'd', 'position:absolute;left:150px;top:960px;width:768px;text-align:center;font-size:44px;color:#ffe3a0', 'सोने का हिसाब · आसान भाषा में', el);
 }, function (t, lt, o) {
@@ -352,11 +353,11 @@ window.__seek = function (t) {
   weave.style.transform = 'translate(' + (-(t * 6) % 14) + 'px,' + (-(t * 9) % 14) + 'px)';
   var phName = null, fl = 0;
   for (var i = 0; i < SH.length; i++) {
-    var s = SH[i], vis = t >= s.a && t < s.end + XF;
+    var s = SH[i], vis = t >= s.a && t < s.end;
     s.el.style.display = vis ? 'block' : 'none';
     if (!vis) continue;
     var lt = t - s.a; s.upd(t, lt, s);
-    var fin = i === 0 ? 1 : eo(u(t, s.a, XF)); s.el.style.opacity = fin; s.el.style.zIndex = i + 1;
+    var fin = i === 0 ? 1 : eo(u(t, s.a + .03, .14)), fout = i === SH.length - 1 ? 1 : 1 - eo(u(t, s.end - .15, .13)); s.el.style.opacity = Math.min(fin, fout); s.el.style.zIndex = i + 1;
     s.el.style.transform = 'scale(' + lerp(1.04, 1, fin) + ')';
     if (t < s.end) phName = s.ph;
     if (i > 0) fl = Math.max(fl, .16 * (1 - u(t, s.a, .18)) * (t >= s.a ? 1 : 0));
