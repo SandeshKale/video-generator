@@ -210,11 +210,11 @@ shot(S7b, function (el, o) {
     E('div', 'src', 'left:4px;top:600px', val, c);
     return { c: c, cut: cut };
   }
-  o.a = col(150, '1 ग्राम', '−₹280', '−2.2%'); o.b = col(590, '1 किलो', '−₹2,80,000', '−2.2%');
+  o.ca = col(150, '1 ग्राम', '−₹280', '−2.2%'); o.cb = col(590, '1 किलो', '−₹2,80,000', '−2.2%');
   o.n = E('div', 'src', 'left:150px;top:1010px', 'red band drawn 3× taller for visibility', el);
 }, function (t, lt, o) {
-  kb(o.im, lt, 3, 1.2, 1.3, 0, 0, 0, 0); rise(o.a.c, lt, 0, .35); rise(o.b.c, lt, .5, .35);
-  op(o.a.cut, u(lt, .3, .3)); op(o.b.cut, u(lt, .8, .3)); op(o.n, u(lt, 1, .3));
+  kb(o.im, lt, 3, 1.2, 1.3, 0, 0, 0, 0); rise(o.ca.c, lt, 0, .35); rise(o.cb.c, lt, .5, .35);
+  op(o.ca.cut, u(lt, .3, .3)); op(o.cb.cut, u(lt, .8, .3)); op(o.n, u(lt, 1, .3));
 }, 'ingot');
 // ===== g8: why =====
 var S8 = gs('g8') - .15, R1 = WT('g8', 'मुनाफ़ा') - .15, R2 = WT('g8', 'डॉलर|मज़बूत') - .15, R3 = WT('g8', 'कमज़ोर') - .15;
@@ -275,15 +275,15 @@ var S11 = gs('g11') - .15;
 shot(S11, function (el, o) {
   o.im = photo(el, 'thali'); E('div', 'grade', '', null, el);
   o.h = E('div', 'y', 'position:absolute;left:150px;top:200px;font-size:92px;line-height:1.15', 'ये हिसाब<br><span style="color:#f2c14e">भेजिए</span>', el);
-  o.ph = E('div', '', 'position:absolute;left:470px;top:440px;width:448px;height:560px;border-radius:40px;background:#15090a;border:6px solid #3a2a20;box-shadow:0 20px 40px rgba(0,0,0,.6)', '', el);
+  o.phone = E('div', '', 'position:absolute;left:470px;top:440px;width:448px;height:560px;border-radius:40px;background:#15090a;border:6px solid #3a2a20;box-shadow:0 20px 40px rgba(0,0,0,.6)', '', el);
   o.rows = [];
   ['मम्मी', 'दादी'].forEach(function (nm, i) {
-    var r = E('div', '', 'position:absolute;left:30px;top:' + (70 + i * 150) + 'px;width:376px;height:120px;border-radius:24px;background:#2a1a14;display:flex;align-items:center;gap:22px;padding-left:22px', '<div style="width:76px;height:76px;border-radius:50%;background:' + (i ? '#3fc1a8' : '#f2c14e') + '"></div><div class="d" style="font-size:50px;color:#f6ead0">' + nm + '</div>', o.ph);
+    var r = E('div', '', 'position:absolute;left:30px;top:' + (70 + i * 150) + 'px;width:376px;height:120px;border-radius:24px;background:#2a1a14;display:flex;align-items:center;gap:22px;padding-left:22px', '<div style="width:76px;height:76px;border-radius:50%;background:' + (i ? '#3fc1a8' : '#f2c14e') + '"></div><div class="d" style="font-size:50px;color:#f6ead0">' + nm + '</div>', o.phone);
     o.rows.push(r);
   });
-  o.btn = E('div', 'd', 'position:absolute;left:30px;top:390px;width:376px;height:110px;border-radius:24px;background:#f2c14e;color:#24140f;font-size:52px;display:flex;align-items:center;justify-content:center', 'भेजें ➤', o.ph);
+  o.btn = E('div', 'd', 'position:absolute;left:30px;top:390px;width:376px;height:110px;border-radius:24px;background:#f2c14e;color:#24140f;font-size:52px;display:flex;align-items:center;justify-content:center', 'भेजें ➤', o.phone);
 }, function (t, lt, o) {
-  kb(o.im, lt, 3, 1.15, 1.25, 0, 0, 0, -40); rise(o.h, lt, 0, .35); rise(o.ph, lt, .2, .4, 80);
+  kb(o.im, lt, 3, 1.15, 1.25, 0, 0, 0, -40); rise(o.h, lt, 0, .35); rise(o.phone, lt, .2, .4, 80);
   o.rows.forEach(function (r, i) { var x = u(t, WT('g11', i ? 'दादी' : 'मम्मी') - .05, .3); r.style.background = x > 0 ? 'rgba(242,193,78,' + (.15 + .25 * x) + ')' : '#2a1a14'; r.style.outline = x > 0 ? '4px solid #f2c14e' : 'none'; });
   var p = u(t, WT('g11', 'भेजिए') , .3); tf(o.btn, 'scale(' + (1 + .08 * Math.sin(p * Math.PI)) + ')');
 }, 'thali');
@@ -314,7 +314,7 @@ shot(S13, function (el, o) {
   o.mt = E('div', '', 'position:absolute;left:250px;top:1172px;font:600 34px/1 Ui;color:#f6ead0', 'nerdlogic.co', el);
 }, function (t, lt, o) { kb(o.im, lt, 4, 1.32, 1.18, -40, 0, 80, 40); rise(o.dt, lt, 0, .3); rise(o.eb, lt, .1, .3); pop(o.big, t, WT('g13', 'कितना') - .1, .4, .7); rise(o.sub, lt, .6, .3); op(o.mini, 1); op(o.mt, 1); }, 'bars');
 SH.sort(function (a, b) { return a.a - b.a; });
-for (var i = 0; i < SH.length; i++) SH[i].b = i + 1 < SH.length ? SH[i + 1].a : DUR + 1;
+for (var i = 0; i < SH.length; i++) SH[i].end = i + 1 < SH.length ? SH[i + 1].a : DUR + 1;
 // ---------- sound events for the mix (dumped by tools/events.mjs) ----------
 var EV = window.EV = [];
 SH.forEach(function (s, i) { if (i) EV.push({ t: s.a, k: 'cut' }); });
@@ -337,7 +337,8 @@ G.forEach(function (g) {
   }
   if (cur.length) PAGES.push({ g: g, w: cur });
 });
-PAGES.forEach(function (p, i) { p.a = p.w[0][1] - .05; var nx = PAGES[i + 1]; p.b = Math.min(p.w[p.w.length - 1][2] + .7, nx ? nx.a : 1e9); });
+PAGES.forEach(function (p) { p.a = p.w[0][1] - .05; });
+PAGES.forEach(function (p, i) { var nx = PAGES[i + 1]; p.b = Math.min(p.w[p.w.length - 1][2] + .7, nx ? nx.a : 1e9); });
 function capAt(t) {
   var p = null; for (var i = 0; i < PAGES.length; i++) if (t >= PAGES[i].a && t < PAGES[i].b) p = PAGES[i];
   if (!p) { cap.innerHTML = ''; return; }
@@ -346,17 +347,18 @@ function capAt(t) {
 }
 // ---------- seek ----------
 var XF = .22;
+window.__dbg = function () { return { SH: SH.map(function (s) { return [s.ph, s.a, s.end]; }), P: PAGES.slice(0, 3).map(function (p) { return [p.a, p.b, p.w.length]; }) }; };
 window.__seek = function (t) {
   weave.style.transform = 'translate(' + (-(t * 6) % 14) + 'px,' + (-(t * 9) % 14) + 'px)';
   var phName = null, fl = 0;
   for (var i = 0; i < SH.length; i++) {
-    var s = SH[i], vis = t >= s.a && t < s.b + XF;
+    var s = SH[i], vis = t >= s.a && t < s.end + XF;
     s.el.style.display = vis ? 'block' : 'none';
     if (!vis) continue;
     var lt = t - s.a; s.upd(t, lt, s);
     var fin = i === 0 ? 1 : eo(u(t, s.a, XF)); s.el.style.opacity = fin; s.el.style.zIndex = i + 1;
     s.el.style.transform = 'scale(' + lerp(1.04, 1, fin) + ')';
-    if (t < s.b) phName = s.ph;
+    if (t < s.end) phName = s.ph;
     if (i > 0) fl = Math.max(fl, .16 * (1 - u(t, s.a, .18)) * (t >= s.a ? 1 : 0));
   }
   flash.style.opacity = fl;
