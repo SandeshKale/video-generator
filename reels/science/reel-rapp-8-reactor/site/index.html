@@ -88,7 +88,7 @@ shot(0, function () { return t1b; }, function (el) {
   var eb = D('eb', '', 'एक घर · एक साल', el);
   var h = D('hd', 'top:318px', 'आपके घर की<br><b>पूरे साल</b> की बिजली?', el);
   var y = D('plate', 'left:150px;top:1080px;width:768px', '<div style="font:600 26px/1.6 InterL,NotoD;color:#9DB3AC;margin-bottom:6px">औसत भारतीय घर · एक साल</div><div style="font:700 92px/1.15 Teko;color:#FFB443">1,200 यूनिट <span style="font-size:52px;color:#F3EEE4">(kWh)</span></div>', el);
-  return function (t) { kbAt(p, t, 0, 3); op(eb, 1); op(h, 1); h.style.transform = 'none'; op(y, 1); y.style.transform = 'none'; };
+  return function (t) { kbAt(p, t, 0, 3); p.img.style.filter = 'brightness(' + (1.12 + .2 * Math.max(0, Math.sin(t * 11)) * Math.exp(-t * .9)) + ') contrast(1.08) saturate(1.1) blur(1.2px)'; op(eb, 1); op(h, 1); h.style.transform = 'none'; op(y, 1); y.style.transform = 'none'; };
 });
 // 1B hook: 7 seconds stopwatch
 shot(function () { return t1b; }, function () { return gs('g2'); }, function (el) {

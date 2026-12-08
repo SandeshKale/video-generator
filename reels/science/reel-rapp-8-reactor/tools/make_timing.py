@@ -69,6 +69,14 @@ for t in TL:
     for sx, (ra, rb) in zip(ss, rng):
         words += _align(sx['cap'].split(), sx['B'].split(), _V(ra), _V(rb))
     G.append(dict(id=t['group'], start=t['start'], end=t['end'], w0=round(w0, 3), w1=round(w1, 3), words=words))
+# hand anchors (display-token index -> real voice onset, read from faster-whisper on the final audio); the group's times are warped piecewise-linearly through them
+ANCH = {'g1': [(7, 1.93)], 'g2': [(4, 7.3), (14, 10.15)], 'g6': [(5, 30.25), (8, 31.95), (9, 32.62), (12, 33.4), (13, 33.86)], 'g9': [(9, 46.4), (13, 47.4)]}
+for g in G:
+    an = ANCH.get(g['id'])
+    if not an: continue
+    xs = [g['words'][0][1]] + [g['words'][i][1] for i, _ in an] + [g['words'][-1][2]]; ys = [g['words'][0][1]] + [t for _, t in an] + [g['words'][-1][2]]
+    assert all(b > a for a, b in zip(xs, xs[1:])) and all(b > a for a, b in zip(ys, ys[1:])), (g['id'], xs, ys)
+    for w in g['words']: w[1] = round(float(np.interp(w[1], xs, ys)), 3); w[2] = round(float(np.interp(w[2], xs, ys)), 3)
 DUR = float(os.environ.get('DUR', '60'))
 open(R + '/site/timing.js', 'w').write('window.TIMING=' + json.dumps(dict(dur=DUR, groups=G), ensure_ascii=False) + ';')
 print('timing.js', len(G), 'groups; last ends', G[-1]['end'])

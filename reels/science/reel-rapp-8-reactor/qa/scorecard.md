@@ -1,40 +1,40 @@
-# Scorecard — RAPP-8 · "पूरा साल, 7 सेकंड" (Hindi, 60.00 s, 1080×1920@30)
+# RAPP-8 reel — QA scorecard (final state)
 
-**Verdict: NOT cleared to post as-is. Build-complete, close, with named gaps below.** Nothing has been posted.
+Independent reviewers: fresh agents (reviews 1–7, files `qa/review-agent*.md`) that did not build the reel. **Nobody can hear audio in this environment**, so Voice and Mix are judged on proxies only (Whisper re-transcription, silence/energy measures, ffmpeg loudness, earshot). A proxy cannot prove a voice sounds natural or a mix sounds balanced; those two axes need a native Hindi listener.
 
-## Independent 7-axis review (two fresh reviewer agents, frames only, audio NOT heard)
-Review 1 (`qa/review-agent.md`) found a major honesty problem (hook/meter read as live production) plus overlaps; all were fixed. Review 2 (`qa/review-agent-2.md`) scored the fixed cut:
+## Scores (>= 8 required to ship)
 
-| Axis | Review 2 | Status after the final fixes |
-|---|---|---|
-| Hook | 7 | Not raised: first 1.9 s still the bulb photo, "7 सेकंड" lands just after 3 s (needs a voice re-time) |
-| Story | 8 | ok |
-| Motion | 7 | Not raised: lower third thin in scenes 8, 9, 12 and the recap |
-| Voice | 6 (proxy) | Unproven: calculation takes g6/g8 score lowest; Whisper hears "सात" as "साथ", "लाख" as "लाग". Must be heard by a Hindi speaker |
-| Mix | 7 (proxy) | median 25.6 dB, p10 20.8, **min 12.7 dB (target 13)**; earshot "needs work" 86 %, 1 critical (realness 0.49: synthesised score) |
-| Polish | 7 | Cascade label overprint, hook/dam photo identity, month letters, caption orphans, empty chart panel, end-ring value: **fixed** (below) |
-| Realism / honesty | 8 | ok; hook photo and dam photo now say what they are |
+| Axis | Review 7 (v5) | Basis | Ship bar met? |
+|---|---|---|---|
+| Hook | 7 | "7 सेकंड" voiced at 2.64 s; frame 0 fully composed. Bulb still was soft and blown out; flicker + de-blow added after review 7 (not re-reviewed) | not proven |
+| Story | 8 | one cause chain, setup paid off on the end card | yes |
+| Motion | 7 | no near-static stretch (`change-cadence`: 0 stretches, longest 0.50 s); a few scene entrances are still sparse for 0.3–0.5 s | no |
+| Voice | 7 (proxy only) | Whisper hears every key number correctly except "सात" → "साथ" at 2.64 s and 53.9 s; not auditioned | cannot be proven |
+| Mix | 7 (proxy only) | −14.0 LUFS, −1.2 dBTP; voice over music+SFX median 26.4 dB, min 16.1 dB (targets 19 / 13). 26 dB may mean the music is barely audible on a phone; not auditioned | cannot be proven |
+| Polish | 6 → fixes after review | caption breaks, cut times and the g2/g6/g9 cues were corrected after review 7; small type (credits, HUD chip, month labels) is still ~7 px at 360 px | not proven |
+| Realism / honesty | 8 | arithmetic re-checked (4,415,040,000 kWh; 36.8 lakh homes; 6.857 s); hypothetical framing, assumptions and the grid-loss caveat on screen; identity labels on photos | yes |
 
-Axes still below 8 (Hook 7, Motion 7, Voice 6, Mix 7) means the ≥8-everywhere gate is **not met**.
+**Honest verdict: not proven shippable.** Story and Realism meet 8. Hook, Motion and Polish are 7 in the last independent review and the final fixes (below) were not re-scored by a fourth reviewer. Voice and Mix cannot reach a proven 8 without a human listener.
 
-## Fixed after review 2 (verified on frames of the final MP4)
-- Cascade label no longer crosses the tree (rows 150→128 px, label moved).
-- Hook photo labelled "फोटो: ककरापार (गुजरात), इसी डिज़ाइन की यूनिट · RAPP-8 नहीं"; dam photo labelled "पास का राणा प्रताप सागर बाँध, रिएक्टर नहीं".
-- Month labels are now जन फर मार अप्र मई जून जुल अग सित अक्ट नव दिस; dashed ghost bars fill the chart panel before the bars rise.
-- Captions use `text-wrap: balance` (no single-word second lines).
-- End ring completes before the last frame and reads 6.9 (same as the hook formula).
+## What was fixed across reviews 3–7
+- Hook: voice starts at 0.00 s, payoff "7 सेकंड" lands by ~2.7 s; the pause after "बिजली?" was cut from 0.9 s to ~0.32 s (that is the voice's own phrasing gap; a new take would be needed to go lower).
+- On-screen cues now follow the voice per sentence (`tools/make_timing.py`: voiced-time axis, per-sentence alignment, spoken-word weights, hand anchors read from Whisper on the final audio for g1, g2, g6, g9).
+- Per-cut tap/whoosh SFX use the page's real shot start times (`audio/cuts.json`, regenerated from the page).
+- Captions keep postpositions with their word (`साल के`, `महीने में`); one credit line shortened so it no longer wraps.
+- End card: @nerdlogic.co, profile photo, LIKE · SHARE · SUBSCRIBE, house row labelled "यहाँ 31× तेज़ गति में", ring clear of the label.
+- Odometer reaches 440 as "440" is spoken; edge/safe-zone overshoots removed (`overlay-lint`: 0 findings).
 
-## Checks run on the final cut
-- `reel.mp4`: 60.000 s, h264 1080×1920 30 fps, AAC stereo, decodes clean, ~29.7 MB (CRF 18 + faststart).
-- `overlay-lint`: 0 findings (240 samples). `change-cadence`: 0 stretches (longest 0.5 s).
-- Mix: −14.0 LUFS, −1.2 dBTP; voice over music+SFX median 25.6 dB, p10 20.8, **min 12.7 dB** (worst windows 47.4, 44.4, 7.6, 46.3, 10.9 s).
-- Earshot (`qa/earshot-final.txt`, run before the last visual-only fixes; audio is unchanged): 19/22 in range, critical = realness 0.49 (code-synthesised score; last 4 s lowest), minor = near-mono, thin sub.
-- Calculation re-checked by hand: 630,000 kW × 8,760 h × 0.8 = 4,415,040,000 kWh ≈ 441.5 crore (spoken "करीब 440 करोड़"); ÷ 1,200 = 36.8 lakh ≈ 37 lakh homes; 1,200 kWh ÷ 630,000 kW = 6.86 s.
+## Measurements (final MP4)
+- 1080×1920, 30 fps, H.264 + AAC, exactly 60.000 s.
+- Loudness −14.0 LUFS, true peak −1.2 dBTP.
+- Voice over rest (voiced frames): median 26.4 dB, p10 ~22 dB, min 16.1 dB.
+- `change-cadence`: 0 stretches over 2 s. `overlay-lint`: 0 findings at 0.25 s steps.
+- Earshot (`qa/earshot-final.txt`): "launch-grade", 0 critical / 0 major; minor: realness p_real ≈ 0.50 (synthetic voice), near-mono, thin bottom. Earshot is a model estimate, not a listener.
 
 ## Known, unfixed
-1. **Voice and mix were never listened to by a person** (no playback here). Check "सात सेकंड" (3.5 s, 54.4 s), the two calculation sentences (29.5–36 s, 40.8–43.6 s), "बारह सौ", "लाख", "आर-ए-पी-पी आठ", and the brand name.
-2. Hook re-timing (0.9 s gap after "बिजली?") would need a new voice take; not done.
-3. All facts are tier B; NPCIL/PIB/WNN primary pages were not opened first-hand. Open them before posting.
-4. The transmission-line and cascade scenes are drawn illustrations (labelled). 3D and mocap families were not used.
-5. The score is synthesised; no real recording.
-6. End card shows nerdlogic.co only (no @handle) — matches the script; confirm intent.
+- Voice and mix not auditioned; "सात" heard as "साथ" by the recogniser; the pause before "30" and before "37 लाख" need a native ear.
+- Sources are tier B (secondary reporting); NPCIL/PIB/WNN primaries were never opened (`research/sources.md`).
+- Small type (credits, source lines, legends) is hard to read at phone-feed size.
+- Several scene entrances are sparse for 0.3–0.5 s; the first 1.4 s of the hook is a still photo with a light flicker.
+- Realness: the voice is a cloned/synthetic voice; a listener may notice.
+- Openverse file hosts were blocked by the sandbox proxy, so no extra open-licence audio/photos were added.
