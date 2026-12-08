@@ -105,7 +105,7 @@ function build() {
   var g = function (id) { return GS(id); };
   var END = DUR;
   // g1 HOOK: real meteor photo, the 150 counter rolls at frame 0
-  var c1 = W('g1', 4);   // "इसी" -> cut
+  var c1 = W('g1', 7);   // "इसी" -> cut
   shot(0, c1, function (t, lt, d) {
     var m = cover(IMG['NHQ202108110005'], 960, 640, 1.0 + .10 * eo(lt / d), 1); grade(.85, .7);
     var p = i2s(m, 960, 595); ring(p[0], p[1], 120 + 10 * Math.sin(t * 6), .9);
@@ -235,7 +235,7 @@ function build() {
   txt('lab', 'left:200px;top:360px;font:800 64px/1 Mukta', '1 घंटा', t5a, t6a, 'slam');
   txt('lab', 'left:470px;top:360px;font:800 64px/1 Num;color:#FFC23D', '= 3,600 सेकंड', t5b, t6a, 'slam');
   txt('lab', 'left:200px;top:480px;font:800 64px/1 Num', '÷ 150', t5c, t6a, 'slam');
-  txt('lab', 'left:200px;top:620px;font:800 40px/1.2 Mukta;color:#8E95B8;white-space:normal;width:700px', 'डेढ़ सौ = एकदम अँधेरे आसमान की गिनती (IMO, ZHR)', t5c + .3, t6a, 'rise');
+  txt('lab', 'left:420px;top:478px;font:800 30px/1.25 Mukta;color:#8E95B8;white-space:normal;width:490px', 'डेढ़ सौ = एकदम अँधेरे आसमान की गिनती (IMO, ZHR)', t5c + .3, t6a, 'rise');
   hd(200, 'हर <span class="k">24 सेकंड</span>', t6a, GS('g7')); hd(310, 'में एक टूटता तारा', t6a + .2, t6b);
   hd(310, '<span class="v">1 मिनट = 2 से 3</span>', t6b, GS('g7'));
   var secL = txt('lab', 'left:470px;top:1215px;font:600 30px/1 Num;color:#8E95B8', '', t6a + .1, GS('g7'), 'none');
@@ -258,7 +258,7 @@ function build() {
     X.fillStyle = 'rgba(234,243,255,.6)'; X.fillRect(180, y0, 720, 3);
   });
   hd(190, 'शहर की <span class="r">रोशनी</span> में', c7, g('g8'));
-  txt('num', 'left:230px;top:500px;font-size:80px;color:#9C8CFF', '150', c7 + 1.0, g('g8'), 'slam'); txt('num', 'left:610px;top:990px;font-size:80px;color:#FF8A3D', '~15', c7 + 1.5, g('g8'), 'slam');
+  txt('num', 'left:230px;top:500px;font-size:80px;color:#EAF3FF', '150', c7 + 1.0, g('g8'), 'slam'); txt('num', 'left:610px;top:990px;font-size:80px;color:#FF8A3D', '~15', c7 + 1.5, g('g8'), 'slam');
   txt('lab', 'left:215px;top:1170px;font-size:30px', 'अँधेरा गाँव', c7 + .9, g('g8'), 'rise'); txt('lab', 'left:625px;top:1170px;font-size:30px', 'शहर', c7 + 1.4, g('g8'), 'rise');
   tag(1200, '<b>हमारा अनुमान</b>IMO r=2.6, दिखती चमक 6.5 बनाम 4', c7 + 1.6, g('g8'));
   tag(1252, SRC_NASA + 'दिल्ली, अंतरिक्ष स्टेशन से · NASA', c7, g('g8'));

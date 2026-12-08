@@ -63,6 +63,7 @@ while tt < DUR - .2:
 music[:int(.3 * SR)] *= np.linspace(0, 1, int(.3 * SR))
 # end: let the last chord ring out over the end card, no hard stop
 tail = mar(220.0, 3.0, .6) + mar(277.18, 3.0, .45) + mar(329.63, 3.0, .4) + mar(110.0, 3.0, .7); put(music, tail, G[ORDER[-1]]['end'] + .3, 2.2)
+te = G[ORDER[-1]]['end'] + .3; put(music, pad(110.0, DUR - te + .2, .3), te, .9); put(music, pad(220.0, DUR - te + .2, .3), te, .5)   # hold the chord under the end card (no fade-out)
 EVS = json.load(open(R + '/audio/events.json'))
 FX = ['whoosh_fast_crisp', 'pro_tap_glass', 'pro_shimmer_m2', 'mallet_celesta', 'pro_sub_drop_soft', 'pro_impact_short', 'logo_sting_soft_bloom', 'riser_air', 'pro_pop_in_round', 'swish_soft']
 fx = {k: n1(load(f'{A}/sfx/{k}.wav')) for k in FX}
@@ -82,11 +83,12 @@ for e in EVS:
 put(sfx, fx['riser_air'], G['g5']['start'] - 1.6, .25); put(sfxR, fx['riser_air'], G['g5']['start'] - 1.6, .25)
 put(sfx, fx['logo_sting_soft_bloom'], G['g12']['start'], .5); put(sfxR, fx['logo_sting_soft_bloom'], G['g12']['start'], .5)
 put(sfx, fx['pro_sub_drop_soft'], G[ORDER[-1]]['end'] + .3, .6); put(sfxR, fx['pro_sub_drop_soft'], G[ORDER[-1]]['end'] + .3, .6)
+for ch in (sfx, sfxR): put(ch, fx['pro_impact_short'], DUR - .9, .8); put(ch, fx['pro_sub_drop_soft'], DUR - .9, .7); put(ch, fx['mallet_celesta'], DUR - .9, .5)   # final sting on the last beat
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
 m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .30 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
 dk = (1 - .85 * uniform_filter1d(act, int(.08 * SR))); sfx_d = sfx * dk; sfxR_d = sfxR * dk
 d = int(.024 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
-mixL = voice + .30 * (.75 * bed + .25 * bR) + .40 * sfx_d; mixR = voice + .30 * (.25 * bed + .75 * bR) + .40 * sfxR_d
+mixL = voice + .30 * (.92 * bed + .08 * bR) + .40 * sfx_d; mixR = voice + .30 * (.08 * bed + .92 * bR) + .40 * sfxR_d
 # voice-over-rest report on 250 ms windows inside spoken words
 oth = (mixL + mixR) / 2 - voice; rat = []; vmax = np.sqrt((voice ** 2).mean())
 for i in range(0, N - int(.25 * SR), int(.125 * SR)):
