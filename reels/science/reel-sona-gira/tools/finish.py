@@ -56,26 +56,27 @@ GAIN = {'boom': .55, 'whoosh': .3, 'punch': .45, 'glock': .28, 'coins': .4, 'tho
 sfx = np.zeros(N, 'float32')
 for e in EV:
     k = e['k']; t = e['t']
-    if k == 'stamp': put(sfx, FX['punch'], t, GAIN[k]); put(sfx, FX['thock'], t, .4)
+    if k == 'stamp': put(sfx, FX['punch'], t, .3); put(sfx, FX['thock'], t, .22)
     elif k == 'cut': put(sfx, FX['whoosh'][int(.06 * SR):], t - .12, GAIN[k])
     else: put(sfx, FX[k], t, GAIN[k])
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
 m_act = uniform_filter1d(act, int(.25 * SR)); bed = (music - .6 * band(music, 1200, 4500) * m_act) * (1 - .45 * m_act)
-sfx_d = sfx * (1 - .55 * uniform_filter1d(act, int(.08 * SR)))
+sfx_d = sfx * (1 - .85 * uniform_filter1d(act, int(.08 * SR)))
 d = int(.022 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
-MG = float(os.environ.get('MG', '.32'))
+MG = float(os.environ.get('MG', '.24'))
 mixL = voice + MG * (.75 * bed + .25 * bR) + .40 * sfx_d; mixR = voice + MG * (.25 * bed + .75 * bR) + .40 * sfx_d
-oth = (mixL + mixR) / 2 - voice; rat = []; vmax = np.sqrt((voice ** 2).mean())
+oth = (mixL + mixR) / 2 - voice; rat = []; rt = []; vmax = np.sqrt((voice ** 2).mean())
 for i in range(0, N - int(.25 * SR), int(.125 * SR)):
     j = i + int(.25 * SR); vv = voice[i:j]; oo = oth[i:j]; vr = np.sqrt((vv ** 2).mean())
     if vr < vmax * .6: continue
-    rat.append(20 * np.log10(vr / max(1e-9, np.sqrt((oo ** 2).mean()))))
+    rat.append(20 * np.log10(vr / max(1e-9, np.sqrt((oo ** 2).mean())))); rt.append(i / SR)
 st = np.stack([mixL, mixR], 1); pre = TMP + '/mix-pre.wav'; sf.write(pre, st / (np.abs(st).max() + 1e-9) * .9, SR)
-m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', pre, '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', pre, '-af', 'loudnorm=I=-14:TP=-2.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 js = json.loads(m1[m1.rindex('{'):m1.rindex('}') + 1])
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pre, '-af', f"loudnorm=I=-14:TP=-1.2:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true", '-ar', '48000', '-ac', '2', '-t', '60', A + '/final.wav'], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pre, '-af', f"loudnorm=I=-14:TP=-2.5:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true", '-ar', '48000', '-ac', '2', '-t', '60', A + '/final.wav'], check=True)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', PAGE, '-i', A + '/final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-t', '60', '-movflags', '+faststart', OUT], check=True)
 m2 = subprocess.run(['ffmpeg', '-hide_banner', '-i', OUT, '-map', '0:a', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 lufs = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m2)[-1]); tp = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', m2)[-1])
 rep = dict(measured_on='delivered mp4 (aac)', lufs=lufs, true_peak=tp, voice_over_rest_db=dict(median=round(float(np.median(rat)), 1), p10=round(float(np.percentile(rat, 10)), 1), min=round(float(np.min(rat)), 1), n=len(rat)), auditioned=False)
+rep['worst']=[(round(float(rt[j]),2),round(float(rat[j]),1)) for j in np.argsort(rat)[:6]]
 json.dump(rep, open(A + '/mix-report.json', 'w'), indent=1); print('mix', rep); print('done', OUT)
