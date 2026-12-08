@@ -97,6 +97,6 @@
  ],
  "note": "pause_after sits on the FIRST sentence of each breath group and is the designed gap after that group (build_voice.place reads it there).",
  "pause_tok": {
-  "बिजली?": 0.1
+  "बिजली?": 0.0
  }
 }
