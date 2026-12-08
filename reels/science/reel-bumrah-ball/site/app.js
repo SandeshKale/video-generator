@@ -151,7 +151,7 @@
   function setup() {
     const T1 = 0, D = .517;   // hook: the delivery plays at 1x from frame 0
     // S1 hook — full-bleed, ball released at frame 0, clock counts to 0.517, freeze on the bat
-    shot(0, (t) => {
+    const hook = (t, loop) => {
       const play = cl(t / D), fr = t >= D; const cam = camAt({ x: 1560, y: 560, z: 1.0 }, { x: 980, y: 700, z: 1.06 }, eio(cl(t / .62)));
       const z = punch(t, D); const m = photo(IM.trent, { x: cam.x, y: cam.y, z: cam.z * z }, { filter: fr ? 'saturate(.62) contrast(1.05)' : 'saturate(.95)' }); grade(.9, fr ? .12 : 0);
       const tr = []; for (let k = 12; k >= 0; k--) { const p = ballPath(cl(play - k * .012)); tr.push([m.X(p[0]), m.Y(p[1])]); }
@@ -161,10 +161,13 @@
       bigNum('0.52', 470, 560, 210, OR, 1, {}); txt('सेकंड', 690, 560, 86, CH, { k: 'hook-sec' });
       txt('पूरी पिच, 140 km/h पर', 540, 650, 44, CH, { al: 'center', k: 'hook-sub' });
       clockHUD(Math.min(t, D).toFixed(3) + ' s', 1, OR, fr ? '❚❚ FREEZE' : '▶ 1×');
-      if (fr) label(160, 1020, 'बल्लेबाज़', 'BATTER · DECIDES IN 0.5 s', CY, cl((t - D - .45) / .5));
-      tag(918, 1180, 'फ़ोटो: IND v ENG, ट्रेंट ब्रिज 2018 · CC BY 2.0', 'rgba(244,241,232,.75)', 1, 'right');
-      bug(t, fr ? 'ANALYSIS' : 'LIVE', fr ? OR : RD);
-    });
+      if (fr && !loop) label(160, 1020, 'बल्लेबाज़', 'BATTER · DECIDES IN 0.5 s', CY, cl((t - D - .45) / .5));
+      if (!loop) tag(918, 1180, 'फ़ोटो: IND v ENG, ट्रेंट ब्रिज 2018 · CC BY 2.0', 'rgba(244,241,232,.75)', 1, 'right');
+      bug(t, loop ? 'END' : fr ? 'ANALYSIS' : 'LIVE', loop ? LIME : fr ? OR : RD);
+    };
+    shot(0, (t) => hook(t, false));
+    // loop echo: the opening delivery plays again (frame-0 look), twice, under a compact follow card
+    shot(wt('g13', 15) - .1, (t, lt) => { hook(lt % 2.4, true); endBar(t, lt); });
     // second beat of the hook: freeze held, the gap between release and bat measured on the picture
     shot(wt('g1', 4) - .05, (t, lt) => {
       const m = pitchCard(600, 'saturate(.7) contrast(1.05)');
@@ -288,7 +291,9 @@
       bigNum('≈ 13 ms', 540, 680, 190, RD, cl((t - wt('g10', 3)) / .35), { pop: true }); flash(t, wt('g10', 3), .25);
       const x0 = 150, x1 = 918, w = x1 - x0, u = eo(cl((lt - .3) / .8)); C.save(); C.fillStyle = 'rgba(244,241,232,.12)'; C.fillRect(x0, 820, w, 60); C.fillStyle = CY; C.fillRect(x0, 820, w * (1 - .025) * u, 60); C.fillStyle = RD; C.fillRect(x0 + w * (1 - .025), 820, w * .025 * cl((lt - 1.1) / .3), 60); C.restore(); reg('tl', x0, 820, w, 60, 'card');
       txt('0.517 s', x0, 940, 38, CY, { f: NUM, w: 800, k: 'a' }); txt('हर 40 में से 1 हिस्सा कम', x1, 940, 38, RD, { al: 'right', alpha: cl((lt - 1.2) / .3), k: 'b' });
-      tag(540, 1110, 'हमारा हिसाब · बुमराह की असली गेंद का माप नहीं', 'rgba(244,241,232,.75)', cl((lt - .6) / .4), 'center');
+      const v2 = eo(cl((t - wt('g10', 6) + .1) / .5)); if (v2 > 0) { const y2 = 1010; txt('एक पलक', x0, y2 - 18, 36, CY, { k: 'bl1' }); C.save(); C.fillStyle = 'rgba(92,225,255,.5)'; C.fillRect(x0, y2, w * v2, 36); C.fillStyle = RD; C.fillRect(x0, y2 + 54, w * .043 * v2, 36); C.restore();
+        txt('300 ms', x1, y2 - 18, 36, CY, { al: 'right', f: NUM, w: 800, k: 'bl2' }); txt('13 ms', x0 + w * .043 + 20, y2 + 84, 36, RD, { f: NUM, w: 800, alpha: v2, k: 'bl3' }); }
+      tag(540, 1170, 'हमारा हिसाब · बुमराह की असली गेंद का माप नहीं', 'rgba(244,241,232,.75)', cl((lt - .6) / .4), 'center');
     });
     // S11 — read the hand: ball-in-hand photo, ring on the grip
     shot(gs('g11') - .05, (t, lt) => {
@@ -361,11 +366,19 @@
     C.save(); C.strokeStyle = CH; C.lineWidth = 4; C.beginPath(); C.moveTo(x0, y); C.lineTo(x1, y); C.stroke(); C.restore();
     const crease = x0 + 1.2 * sc; C.save(); C.strokeStyle = CH; C.lineWidth = 6; C.beginPath(); C.moveTo(crease, y - 20); C.lineTo(crease, y + 20); C.stroke(); C.restore();
     txt('क्रीज़', crease, y + 70, 36, MUTE, { al: 'center', k: 'crease' });
+    for (let m = 0; m <= 5; m++) { const xx = crease + m * sc * .5 - 0; C.save(); C.strokeStyle = 'rgba(244,241,232,.5)'; C.lineWidth = 3; C.beginPath(); C.moveTo(xx, y); C.lineTo(xx, y + 16); C.stroke(); C.restore(); if (m && m % 2 === 0) txt((m * .5).toFixed(0) + ' m', xx, y + 58, 28, MUTE, { al: 'center', f: MONO, w: 500, k: 'tk' + m, shadow: false }); }
     const u = cl((lt - .2) / .6), v = cl((lt - .9) / .6), rel1 = crease + .05 * sc, rel2 = crease + .55 * sc;
+    if (lt > 1.5) { C.save(); C.globalAlpha = .28 * cl((lt - 1.5) / .4); C.fillStyle = RD; C.fillRect(rel1, 520, rel2 - rel1, y - 520); C.restore(); }
     stroke([[rel1, 520], [rel1, y - 30]], u, CY, 5, [10, 10]); ballDot(rel1, 520, 14 * cl(u * 3), .6); txt('बाक़ी गेंदबाज़', rel1 - 14, 480, 40, CY, { al: 'right', alpha: u, k: 'oth' });
     stroke([[rel2, 600], [rel2, y - 30]], v, OR, 5, [10, 10]); ballDot(rel2, 600, 16 * cl(v * 3)); txt('बुमराह', rel2 + 20, 600, 48, OR, { alpha: v, k: 'bum' });
     if (lt > 1.4) { stroke([[rel1, 760], [rel2, 760]], cl((lt - 1.4) / .4), RD, 8); arrowHead([rel1, 760], [rel2, 760], RD, 22, cl((lt - 1.6) / .2)); }
     bigNum('≈ 0.5 m', 540, 1080, 120, RD, cl((lt - 1.6) / .35), { pop: true }); txt('→ बल्लेबाज़ की ओर', x1, y - 40, 34, MUTE, { al: 'right', k: 'dir' });
+  }
+  function endBar(t, lt) {                        // compact follow card under the replayed delivery (profile chip, handle, three action pills)
+    C.save(); C.fillStyle = 'rgba(8,11,16,.92)'; C.beginPath(); C.roundRect(150, 1090, 768, 180, 14); C.fill(); C.fillStyle = LIME; C.fillRect(150, 1090, 8, 180); C.restore(); reg('endbar', 150, 1090, 768, 180, 'card');
+    const cx = 240, cy = 1180, r = 60; C.save(); C.fillStyle = '#05070a'; C.beginPath(); C.arc(cx, cy, r + 8, 0, 7); C.fill(); C.strokeStyle = LIME; C.lineWidth = 6; C.shadowColor = LIME; C.shadowBlur = 16 * (.6 + .4 * Math.sin(lt * 4)); C.beginPath(); C.arc(cx, cy, r + 4, 0, 7); C.stroke(); C.shadowBlur = 0; C.beginPath(); C.arc(cx, cy, r, 0, 7); C.clip(); C.drawImage(IM.profile, cx - r, cy - r, 2 * r, 2 * r); C.restore();
+    txt('nerdlogic.co', 330, 1166, 58, CH, { f: NUM, w: 800, shadow: false, k: 'handle2' });
+    [['लाइक', LIME, 330, 130], ['शेयर', CY, 480, 130], ['सब्सक्राइब', OR, 630, 200]].forEach((q, i) => { const sc = 1 + .05 * Math.max(0, Math.sin(lt * 3 - i * .8)); C.save(); C.translate(q[2] + q[3] / 2, 1226); C.scale(sc, sc); C.fillStyle = q[1]; C.beginPath(); C.roundRect(-q[3] / 2, -24, q[3], 48, 24); C.fill(); C.restore(); txt(q[0], q[2] + q[3] / 2, 1238, 32, '#07090d', { al: 'center', shadow: false, k: 'p2' + i }); });
   }
   function endCard(t, lt) {
     board(t); const u = cl(lt / .5), cx = 540;

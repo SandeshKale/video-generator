@@ -62,6 +62,8 @@ fxp('tick_glass', wt('g6', 2), .5); fxp('tick_glass', wt('g6', 2) + .3, .45)
 fxp('timpani_hit', wt('g8', 3), .4); fxp('kick_deep', wt('g9', 9), .35)
 fxp('slice', wt('g10', 3), .5); fxp('kick_deep', wt('g10', 3), .5)
 fxp('coins', wt('g12', 0), .25); fxp('gong_hit', end0 + .1, .6)
+VEND = G[order[-1]]['end']                                      # after the last word the bed lifts to body level and the film ends on a hit, not a fade
+fxp('gong_hit', DUR - .45, .9); fxp('kick_deep', DUR - .45, .9); fxp('timpani_hit', DUR - .45, .6); fxp('tick_metal', DUR - .45, .5)
 # music hole before the two big answers, then the hit lands
 for h in (wt('g5', 6), wt('g10', 3)):
     i0, i1 = int((h - .35) * SR), int(h * SR); music[i0:i1] *= np.linspace(1, .15, i1 - i0)
@@ -69,8 +71,11 @@ for h in (wt('g5', 6), wt('g10', 3)):
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
 m_act = uniform_filter1d(act, int(.25 * SR)); bed = (music - .6 * band(music, 1200, 4500) * m_act) * (1 - .45 * m_act)
 duck_s = 1 - .85 * uniform_filter1d(act, int(.08 * SR)); sfxL *= duck_s; sfxR *= duck_s
-d = int(.018 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
-mixL = voice + .30 * (.7 * bed + .3 * bR) + .5 * sfxL; mixR = voice + .30 * (.3 * bed + .7 * bR) + .5 * sfxR
+lift = 1 + 1.6 * np.clip((np.arange(N) / SR - VEND) / .4, 0, 1); lift = np.where(np.arange(N) / SR > VEND, lift, 1.0).astype('float32'); bed = bed * lift
+sfxL = sfxL * np.where(np.arange(N) / SR > VEND, 1.0, 1.0)
+sfxL[int((DUR - .5) * SR):] = sfxL[int((DUR - .5) * SR):] / duck_s[int((DUR - .5) * SR):]; sfxR[int((DUR - .5) * SR):] = sfxR[int((DUR - .5) * SR):] / duck_s[int((DUR - .5) * SR):]
+d = int(.028 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
+mixL = voice + .30 * (.85 * bed + .15 * bR) + .5 * sfxL; mixR = voice + .30 * (.15 * bed + .85 * bR) + .5 * sfxR
 oth = (mixL + mixR) / 2 - voice; rat = []; vref = np.sqrt((voice ** 2).mean())
 for i in range(0, N - int(.25 * SR), int(.125 * SR)):
     j = i + int(.25 * SR); vr = np.sqrt((voice[i:j] ** 2).mean())
