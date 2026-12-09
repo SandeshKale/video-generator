@@ -21,7 +21,7 @@ for gi, (gid, ids) in enumerate(G):
     nz = np.where(np.abs(a) > .012)[0]; a0 = max(0, nz[0] - int(.05*SR)); a1 = min(len(a), nz[-1] + int(.12*SR)); a = a[a0:a1]; n = len(a); f = int(.02*SR)
     a[:f] *= np.sin(np.linspace(0, np.pi/2, f)); a[-f:] *= np.cos(np.linspace(0, np.pi/2, f))
     words = [(w[0], w[1] - a0/SR, w[2] - a0/SR) for w in qc[gid]['words']]
-    parts.append((cur, a)); tl_groups.append(dict(group=gid, start=round(cur/SR, 3), end=round((cur+n)/SR, 3), words=[(w[0], round(cur/SR + w[1], 3), round(cur/SR + w[2], 3)) for w in words]))
+    parts.append((cur, a)); tl_groups.append(dict(group=gid, start=round(cur/SR, 3), end=round((cur+n)/SR, 3), words=[(w[0], round(max(0.0, cur/SR + w[1]), 3), round(max(0.0, cur/SR + w[2]), 3)) for w in words]))
     last = S[ids[-1]]['B']; gap = PR.jitter(7 + gi, PR.gap_for([last])) if gi < len(G) - 1 else 0.0
     cur += n + int(gap * SR)
 speech_end = cur / SR
@@ -37,7 +37,7 @@ sf.write(A + '/voice_60s_raw.wav', wave, SR)
 src = A + '/voice_60s_raw.wav'; out = A + '/voice_60s.wav'
 p = subprocess.run(['ffmpeg', '-v', 'info', '-i', src, '-af', 'aresample=48000,pan=stereo|c0=c0|c1=c0,loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 js = json.loads(p[p.rfind('{'):]); 
-flt = (f"aresample=48000,pan=stereo|c0=c0|c1=c0,loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true,"
+flt = (f"aresample=48000,pan=stereo|c0=c0|c1=c0,loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true,aresample=48000,"
        f"apad=whole_dur={TOTAL},atrim=end_sample={int(TOTAL*48000)}")
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', src, '-af', flt, '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', out], check=True)
 y, sr = sf.read(out); print('delivered', out, sr, y.shape, round(len(y)/sr, 4), 's', flush=True)
