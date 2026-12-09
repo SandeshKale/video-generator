@@ -42,13 +42,17 @@ def sim(u, v): return float(torch.nn.functional.cosine_similarity(u, v, dim=0))
 m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32)
 wh = WhisperModel('medium', device='cpu', compute_type='int8', cpu_threads=4)
 _tok = wh.hf_tokenizer; SUP = [-1] + [i for i in range(_tok.get_vocab_size()) if re.search(r'[0-9०-९]', _tok.decode([i]))]
+LAT = [('RBI','आर बी आई'),('EMI','ई एम आई'),('FD','एफ डी'),('GTA','जी टी ए')]
+def norm_heard(t):
+    for k, v in LAT: t = re.sub(k, ' ' + v + ' ', t, flags=re.I)
+    return t
 def transcribe(a):
     a = librosa.resample(np.asarray(a, dtype='float32'), orig_sr=SR, target_sr=16000)
     segs, _ = wh.transcribe(a, language='hi', beam_size=5, word_timestamps=True, condition_on_previous_text=False, suppress_tokens=SUP); words = []
     for s in segs: words += [(w.word, w.start, w.end) for w in (s.words or [])]
     return words
 def analyse(gid, a, ref_f0=None, ref_t=None):
-    text = ' '.join(S[i]['B'] for i in dict(GROUPS)[gid]); words = transcribe(a); tx = ''.join(w[0] for w in words)
+    text = ' '.join(S[i]['B'] for i in dict(GROUPS)[gid]); words = transcribe(a); tx = norm_heard(''.join(w[0] for w in words))
     ratio = fuzz.ratio(skel(text), skel(tx)); cov = len(skel(tx)) / max(1, len(skel(text)))
     miss = [t for t in TERMS.get(gid, []) if fuzz.partial_ratio(skel(t), skel(tx)) < 80]
     mg = longest_silence(a); rate = len(words) / max(0.1, (words[-1][2] - words[0][1])) if words else 0; f0, vv = f0v(a)
