@@ -1,0 +1,98 @@
+{
+ "shot01.mp4": {
+  "frames": 145,
+  "flow": 1.28,
+  "obj": 1.28,
+  "maxdiff": 4.07,
+  "mindiff": 1.47,
+  "luma": 146.2
+ },
+ "shot02.mp4": {
+  "frames": 145,
+  "flow": 0.38,
+  "obj": 0.38,
+  "maxdiff": 1.52,
+  "mindiff": 0.59,
+  "luma": 124.7
+ },
+ "shot03.mp4": {
+  "frames": 145,
+  "flow": 0.39,
+  "obj": 0.39,
+  "maxdiff": 1.63,
+  "mindiff": 0.59,
+  "luma": 166.2
+ },
+ "shot05.mp4": {
+  "frames": 145,
+  "flow": 1.92,
+  "obj": 1.92,
+  "maxdiff": 11.85,
+  "mindiff": 2.92,
+  "luma": 138.8
+ },
+ "shot07.mp4": {
+  "frames": 145,
+  "flow": 3.92,
+  "obj": 2.51,
+  "maxdiff": 13.52,
+  "mindiff": 4.33,
+  "luma": 115.3
+ },
+ "shot09.mp4": {
+  "frames": 145,
+  "flow": 0.87,
+  "obj": 0.63,
+  "maxdiff": 3.91,
+  "mindiff": 1.37,
+  "luma": 80.5
+ },
+ "shot12.mp4": {
+  "frames": 145,
+  "flow": 3.24,
+  "obj": 2.68,
+  "maxdiff": 15.85,
+  "mindiff": 0.46,
+  "luma": 137.0
+ },
+ "shot14.mp4": {
+  "frames": 145,
+  "flow": 1.23,
+  "obj": 0.9,
+  "maxdiff": 6.94,
+  "mindiff": 1.8,
+  "luma": 148.6
+ },
+ "shot15.mp4": {
+  "frames": 145,
+  "flow": 2.66,
+  "obj": 1.81,
+  "maxdiff": 13.88,
+  "mindiff": 2.16,
+  "luma": 114.0
+ },
+ "shot17.mp4": {
+  "frames": 145,
+  "flow": 1.61,
+  "obj": 1.61,
+  "maxdiff": 4.35,
+  "mindiff": 2.05,
+  "luma": 39.9
+ },
+ "shot20.mp4": {
+  "frames": 145,
+  "flow": 1.48,
+  "obj": 1.4,
+  "maxdiff": 9.26,
+  "mindiff": 1.87,
+  "luma": 109.4
+ },
+ "shot22.mp4": {
+  "frames": 145,
+  "flow": 1.33,
+  "obj": 1.33,
+  "maxdiff": 4.37,
+  "mindiff": 1.04,
+  "luma": 147.6
+ }
+}
