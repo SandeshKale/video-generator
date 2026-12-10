@@ -3,6 +3,8 @@
 @font-face{font-family:'Rozha';font-weight:400;src:url(fonts/rozha-one-devanagari-400-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
 @font-face{font-family:'Rozha';font-weight:400;src:url(fonts/rozha-one-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212,U+00D7,U+00F7,U+2192,U+00B0;font-display:block}
 @font-face{font-family:'NotoD';font-weight:700;src:url(fonts/noto-sans-devanagari-devanagari-700-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:'NotoD';font-weight:700;src:url(fonts/inter-latin-700-normal.woff2) format('woff2');unicode-range:U+0020-007E,U+00B0;font-display:block}
+@font-face{font-family:'NotoD';font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');unicode-range:U+0020-007E,U+00B0;font-display:block}
 @font-face{font-family:'NotoD';font-weight:600;src:url(fonts/noto-sans-devanagari-devanagari-600-normal.woff2) format('woff2');font-display:block}
 @font-face{font-family:'InterL';font-weight:700;src:url(fonts/inter-latin-700-normal.woff2) format('woff2');font-display:block}
 @font-face{font-family:'InterL';font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');font-display:block}
@@ -132,16 +134,16 @@ shot(0, tS2, function (el) {
   D('', 'position:absolute;left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,rgba(59,21,17,.78) 0%,rgba(59,21,17,.15) 36%,rgba(59,21,17,.05) 58%,rgba(59,21,17,.7) 100%)', '', el).setAttribute('data-ov', '1');
   var eb = D('eb', 'color:' + C.tur, 'पंचांग · 2027', el); eb.style.setProperty('--x', 1);
   var hd = D('hd', 'top:310px;font-size:104px;color:' + C.cream + ';text-shadow:0 6px 0 rgba(59,21,17,.7)', 'मकर<br>संक्रांति', el);
-  var c14 = D('', 'position:absolute;left:150px;top:690px;width:330px;height:300px;background:var(--cream);border:6px solid var(--ink);box-shadow:12px 12px 0 var(--ind);text-align:center', '<div style="font:700 26px/1 SpaceM;color:' + C.ind + ';padding-top:16px">JAN</div><div style="font:400 190px/1 Rozha;color:' + C.ink + ';margin-top:-2px">14</div>', el);
-  var c15 = D('', 'position:absolute;left:588px;top:690px;width:330px;height:300px;background:var(--tur);border:6px solid var(--ink);box-shadow:12px 12px 0 var(--red);text-align:center', '<div style="font:700 26px/1 SpaceM;color:' + C.ink + ';padding-top:16px">JAN</div><div style="font:400 190px/1 Rozha;color:' + C.ink + ';margin-top:-2px">15</div>', el);
+  var c14 = D('', 'position:absolute;left:158px;top:690px;width:316px;height:300px;background:var(--cream);border:6px solid var(--ink);box-shadow:12px 12px 0 var(--ind);text-align:center', '<div style="font:700 26px/1 SpaceM;color:' + C.ind + ';padding-top:16px">JAN</div><div style="font:400 190px/1 Rozha;color:' + C.ink + ';margin-top:-2px">14</div>', el);
+  var c15 = D('', 'position:absolute;left:580px;top:690px;width:316px;height:300px;background:var(--tur);border:6px solid var(--ink);box-shadow:12px 12px 0 var(--red);text-align:center', '<div style="font:700 26px/1 SpaceM;color:' + C.ink + ';padding-top:16px">JAN</div><div style="font:400 190px/1 Rozha;color:' + C.ink + ';margin-top:-2px">15</div>', el);
   var sv = S('svg', { width: 1080, height: 1920 }, el);
-  var strike = roughPath(sv, 'line', [160, 700, 470, 980], { stroke: C.red, strokeWidth: 14, roughness: 1.6, seed: 7 }); var strike2 = roughPath(sv, 'line', [470, 700, 160, 980], { stroke: C.red, strokeWidth: 14, roughness: 1.6, seed: 9 });
-  var circ = roughPath(sv, 'circle', [753, 840, 410, 360], { stroke: C.red, strokeWidth: 12, roughness: 1.4, seed: 4 });
-  var sub = D('plate', 'left:150px;top:1090px;width:768px;padding:14px 24px', '<div style="font:400 50px/1.2 Rozha">कैलेंडर <span style="color:' + C.leaf + '">ग़लत नहीं</span>,<br>समय <span style="color:' + C.red + '">बदल गया</span></div>', el);
+  var strike = roughPath(sv, 'line', [166, 700, 466, 980], { stroke: C.red, strokeWidth: 14, roughness: 1.6, seed: 7 }); var strike2 = roughPath(sv, 'line', [466, 700, 166, 980], { stroke: C.red, strokeWidth: 14, roughness: 1.6, seed: 9 });
+  var circ = roughPath(sv, 'circle', [738, 840, 350, 340], { stroke: C.red, strokeWidth: 12, roughness: 1.4, seed: 4 });
+  var sub = D('plate', 'left:150px;top:1090px;width:768px;padding:14px 24px', '<div style="font:400 50px/1.38 Rozha">कैलेंडर <span style="color:' + C.leaf + '">ग़लत नहीं</span>,<br>समय <span style="color:' + C.red + '">बदल गया</span></div>', el);
   return function (t) {
     vseek(v, .0 + t * .95); op(eb, 1); op(hd, 1); hd.style.transform = 'none';
     var x14 = u(t, wk('g1', 'नहीं,'), .5), x15 = u(t, wk('g1', '15'), .55);
-    c14.style.transform = 'rotate(' + (-3 + 2 * eo(x14)) + 'deg)'; c14.style.opacity = 1 - .45 * eo(x14); c15.style.transform = 'rotate(2deg) scale(' + (1 + .08 * eo(x15) * (1 - x15 * .5)) + ')';
+    c14.style.transform = 'rotate(' + (-3 + 2 * eo(x14)) + 'deg)'; c14.style.opacity = 1 - .45 * eo(x14); c15.style.transform = 'rotate(2deg) scale(' + (1 + .06 * eo(x15) * (1 - x15 * .5)) + ')';
     rdraw(strike, u(t, wk('g1', 'नहीं,'), .25)); rdraw(strike2, u(t, wk('g1', 'नहीं,') + .18, .25)); rdraw(circ, x15);
     popS(sub, t, wk('g1', 'कैलेंडर') - .05, 0); if (t < wk('g1', 'कैलेंडर') - .1) { op(sub, 1); sub.style.transform = 'none'; sub.style.opacity = .0; }
   };
@@ -217,7 +219,7 @@ shot(function () { return gs('g5'); }, function () { return gs('g6'); }, functio
   var lab2 = S('text', { x: X0, y: 152, 'font-family': 'NotoD', 'font-weight': 700, 'font-size': 28, fill: C.ink }, sv); lab2.textContent = '15 जनवरी · 10h 31m';
   var b2 = S('rect', { x: X0, y: 168, width: 0, height: 52, fill: C.tur, stroke: C.ink, 'stroke-width': 3 }, sv);
   var gp = S('rect', { x: bx(619), y: 168, width: 0, height: 52, fill: C.red, stroke: C.ink, 'stroke-width': 3 }, sv);
-  var plus = S('text', { x: bx(631) - 8, y: 252, 'text-anchor': 'end', 'font-family': 'Rozha', 'font-size': 56, fill: C.red }, sv);
+  var plus = S('text', { x: bx(631) - 8, y: 262, 'text-anchor': 'end', 'font-family': 'Rozha', 'font-size': 48, fill: C.red }, sv);
   var note = S('text', { x: X0, y: 296, 'font-family': 'SpaceM', 'font-weight': 700, 'font-size': 21, fill: C.mute }, sv); note.textContent = 'पट्टी 10 घंटे से शुरू — अंतर साफ़ दिखाने के लिए';
   return function (t) { var a = gs('g5'); vseek(v, (t - a) * .7); pop(v.win, t, a + .05, 40); pop(card, t, a + .2);
     var x = eo(u(t, wk('g5', '10'), .7)), y = eo(u(t, wk('g5', '12'), .6)); var m2 = 619 * x + 0; set(b2, { width: Math.max(0, bx(Math.max(600, 600 + 19 * x)) - X0) }); set(gp, { width: Math.max(0, (bx(619 + 12 * y) - bx(619))) });
@@ -261,8 +263,8 @@ shot(function () { return gs('g7'); }, function () { return wk('g7', 'इसल�
   var mk = S('line', { x1: cx, y1: cy, x2: cx, y2: cy - (R2 + 40), stroke: C.ind, 'stroke-width': 6, 'stroke-linecap': 'round' }, sv), mk2 = S('line', { x1: cx, y1: cy, x2: cx, y2: cy - R1, stroke: C.red, 'stroke-width': 6, 'stroke-linecap': 'round' }, sv);
   var arcP = S('path', { d: '', fill: 'rgba(216,53,27,.22)', stroke: C.red, 'stroke-width': 3 }, sv);
   var lab = S('text', { x: cx, y: 760, 'text-anchor': 'middle', 'font-family': 'Rozha', 'font-size': 62, fill: C.red }, sv);
-  return function (t) { var a = gs('g7'), a2 = wk('g7', 'खिसक') - .5;
-    pop(pan, t, a + .05, 30); var x = eio(u(t, a2, 1.5)); var ang = 24 * x;
+  return function (t) { var a = gs('g7'), a2 = wk('g7', '24') - .35;
+    pop(pan, t, a + .05, 30); var x = eio(u(t, a2, 1.25)); var ang = 24 * x;
     set(ring, { transform: 'rotate(' + (-ang) + ' ' + cx + ' ' + cy + ')' });
     var r0 = (-90) * Math.PI / 180, r1 = (-90 - ang * 0 ) * Math.PI / 180; var A0 = -90, A1 = -90 + ang; function P(r, d) { var q = d * Math.PI / 180; return (cx + Math.cos(q) * r) + ' ' + (cy + Math.sin(q) * r); }
     set(arcP, { d: ang < .2 ? '' : 'M' + cx + ' ' + cy + ' L' + P(R2 + 40, A0) + ' A' + (R2 + 40) + ' ' + (R2 + 40) + ' 0 0 1 ' + P(R2 + 40, A1) + ' Z' }); set(mk2, { x2: cx + Math.cos(A1 * Math.PI / 180) * R1, y2: cy + Math.sin(A1 * Math.PI / 180) * R1 });
@@ -298,13 +300,14 @@ shot(tW, function () { return gs('g9'); }, function (el) {
 // caveat plate rides above the last two scenes (z over shots)
 var cv = D('plate', 'left:150px;top:1150px;width:768px;padding:16px 24px;z-index:5;display:none', '<div style="font:700 26px/1.1 SpaceM;color:' + C.red + ';margin-bottom:8px">ध्यान दें · CAVEAT</div><div style="font:700 29px/1.35 NotoD;color:' + C.ink + '">दिल्ली के आँकड़े; शहर बदलने पर समय बदलता है। मकर-प्रवेश ≈21:10 (स्रोत: 21:05–21:14)।</div>', document.getElementById('stage')); cv.setAttribute('data-ov', '0');
 document.getElementById('stage').insertBefore(cv, document.getElementById('cap'));
+var swp = D('', 'position:absolute;left:0;top:0;width:300px;height:1920px;z-index:6;pointer-events:none;mix-blend-mode:multiply;background:linear-gradient(90deg,rgba(240,165,0,0) 0%,rgba(240,165,0,.20) 50%,rgba(240,165,0,0) 100%)', '', document.getElementById('stage')); swp.setAttribute('data-ov', '1'); document.getElementById('stage').insertBefore(swp, document.getElementById('cap'));
 
 // ===== 11 the question, then send it =====
 var tQ = function () { return gs('g9'); }, tG10 = function () { return gs('g10'); };
 shot(tQ, tG10, function (el) {
   eyebrow(el, 'आपके घर में?'); head(el, 310, 'संक्रांति <b>14</b> को<br>या <i>15</i> को?', 84);
-  var v = vid(el, '20', 'top:620px;height:560px');
-  var b14 = D('chip', 'left:150px;top:1236px;font-size:54px;background:' + C.cream, '14 ?', el), b15 = D('chip', 'left:360px;top:1236px;font-size:54px;background:' + C.tur, '15 ?', el);
+  var v = vid(el, '20', 'top:620px;height:520px');
+  var b14 = D('chip', 'left:164px;top:1236px;font-size:54px;background:' + C.cream, '14 ?', el), b15 = D('chip', 'left:374px;top:1236px;font-size:54px;background:' + C.tur, '15 ?', el);
   var cm = D('', 'position:absolute;left:566px;top:1230px;display:flex;align-items:center;gap:12px;padding:10px 20px;border:4px solid ' + C.ink + ';background:' + C.cream + ';font:700 34px/1 NotoD;box-shadow:6px 6px 0 ' + C.red + ';color:' + C.ink, ico('chat', 44, C.red) + 'कमेंट', el);
   var sd = D('', 'position:absolute;left:640px;top:830px;width:150px;height:150px;border-radius:50%;background:' + C.red + ';border:6px solid ' + C.ink + ';box-shadow:8px 8px 0 ' + C.ind + ';display:flex;align-items:center;justify-content:center;color:' + C.cream, ico('send', 84), el); sd.setAttribute('data-ov', '1');
   return function (t) { var a = tQ(); vseek(v, ping((t - a) * .9, 5.8)); pop(v.win, t, a + .05, 40); popS(b14, t, wk('g9', '14') - .1, -3); popS(b15, t, wk('g9', '15') - .1, 3); popS(cm, t, wk('g9', 'कमेंट') - .1, 0);
@@ -319,12 +322,16 @@ shot(tG10, function () { return DUR + 1; }, function (el) {
   var bt = D('ctr', 'position:absolute;left:100px;width:880px;top:1060px;white-space:nowrap', '<span class="btn">' + ico('like', 40, C.red) + 'LIKE</span><span class="btn">' + ico('share', 40, C.ind) + 'SHARE</span><span class="btn" style="background:' + C.tur + '">' + ico('bell', 40, C.ink) + 'SUBSCRIBE</span>', el);
   var bts = bt.querySelectorAll('.btn');
   var st = D('stamp', 'left:300px;top:1190px;width:480px;color:' + C.red + ';background:rgba(255,246,224,.92);font-size:60px', '15 जनवरी', el); st.setAttribute('data-ov', '1');
-  D('', 'position:absolute;left:150px;top:1318px;width:768px;text-align:center;font:700 22px/1 SpaceM;color:'+C.mute, 'AI-GENERATED CLIPS · DATA: DELHI, PANCHANG SOURCES IN CAPTION', el).setAttribute('data-ov','1');
+  D('', 'position:absolute;left:150px;top:1300px;width:768px;text-align:center;font:700 22px/1 SpaceM;color:'+C.mute, 'AI-GENERATED CLIPS · SOURCES IN CAPTION', el).setAttribute('data-ov','1');
+  var rc = D('plate', 'left:150px;top:520px;width:768px;height:400px;padding:20px 26px;z-index:2', '', el), rcr = [];
+  D('', 'font:700 24px/1 SpaceM;color:' + C.red + ';letter-spacing:.06em;margin-bottom:12px', '◆ याद रखो · RECAP', rc);
+  [['सूरज मकर में: 14 जन., ≈21:10 — सूर्यास्त के बाद', C.ind], ['त्योहार 15 जन. · छुट्टी-सूची 14 जन.', C.red], ['दिल्ली: दिन 10h19m → 10h31m (+12 मिनट)', C.ink], ['राशिचक्र ≈24° खिसका ⇒ संक्रांति 24 दिन दूर', C.ink]].forEach(function (r, i) { rcr.push(D('', 'font:700 34px/1.3 NotoD;color:' + r[1] + ';padding:14px 0;border-top:3px dashed rgba(59,21,17,.35)', r[0], rc)); });
   var ky = D('', 'position:absolute;left:150px;top:690px;width:768px;text-align:center;font:400 50px/1.1 Rozha;color:' + C.cream + ';text-shadow:0 4px 0 rgba(59,21,17,.8);z-index:3', 'पंचांग वाली तारीख़', el);
   return function (t) { var a = tG10(); vseek(v, ping(t - a, 5.8) + .1); pop(v.win, t, a - .1, 30); popS(pf, t, a + .05, 0); pop(hn, t, a + .2);
     for (var i = 0; i < 3; i++) { var w0 = [wk('g10', 'लाइक'), wk('g10', 'शेयर'), wk('g10', 'सब्सक्राइब')][i], on = t >= w0 - .05; bts[i].style.transform = 'scale(' + (on ? 1 + .14 * Math.max(0, 1 - (t - w0) * 4) : 1) + ')'; op(bts[i], on ? 1 : .35); }
     var cyc = (t - a) % 2.2; var s = u(cyc, 0, .45); st.style.opacity = t < a + .5 ? 0 : 1; st.style.visibility = st.style.opacity > 0 ? 'visible' : 'hidden'; st.style.transform = 'rotate(-4deg) scale(' + (1.5 - .5 * eo(s)) + ')'; var lv = u(cyc, 0, .45); st.style.opacity = t < a + .5 ? 0 : (.35 + .65 * lv);
-    op(ky, 1); };
+    op(ky, 1); var tr0 = a + 3.1; var rv = t >= tr0 - .1; v.win.style.visibility = rv ? 'hidden' : 'visible'; ky.style.visibility = rv ? 'hidden' : 'visible'; rc.style.visibility = rv ? 'visible' : 'hidden'; if (!rv) rcr.forEach(function (r) { op(r, 0); }); if (rv) { pop(rc, t, tr0, 30); rcr.forEach(function (r, i) { op(r, u(t, tr0 + .3 + i * 1.5, .35)); }); }
+    ky.style.display = rv ? 'none' : 'block'; };
 }, { full: true });
 
 // ---------- captions ----------
@@ -353,6 +360,7 @@ window.__seek = function (t) {
   ribbonAt(t);
   var cs = wk('g8', 'तिल-गुड़', 1) - .1, ce = gs('g9') + 2.2; var cvis = t >= cs && t < ce; cv.style.display = cvis ? 'block' : 'none'; if (cvis) { var q = u(t, cs, .4); cv.style.opacity = q; cv.style.transform = 'translateY(' + (20 * (1 - eo(q))) + 'px)'; }
   document.getElementById('sun').style.opacity = .35 + .65 * (.5 + .5 * Math.sin(t * 3.6));
+  swp.style.transform = 'translateX(' + (-400 + (((t / 1.9) % 1) * 1560)) + 'px) skewX(-14deg)';
   capAt(t);
   return Promise.all(pend);
 };
