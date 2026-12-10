@@ -34,7 +34,7 @@ function chrome(t,n){
   if(n===NS) return;
   ctx.fillStyle=C.sun; ctx.beginPath(); ctx.arc(160,174,8,0,7); ctx.fill();
   T('COLD SUPERMOON · 24 दिसंबर 2026',182,174,{f:'Mukta',w:700,s:28,c:C.text,sh:1,mw:560});
-  if(CLIPS[n]) T('AI VIDEO · ILLUSTRATIVE',918,216,{f:'AZ',w:700,s:26,c:'rgba(238,241,255,.95)',a:'right',sh:1});
+  if(CLIPS[n]) T(n===9?'ILLUSTRATIVE · FILE CLOSE-UP':'AI VIDEO · ILLUSTRATIVE',918,216,{f:'AZ',w:700,s:26,c:'rgba(238,241,255,.95)',a:'right',sh:1});
   k.ribbon(t,k.RBM,k.CUR.hot);
 }
 function wipe(t){ // night-sky slab: a lavender band sweeps across the cut

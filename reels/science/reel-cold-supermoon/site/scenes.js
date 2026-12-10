@@ -34,6 +34,7 @@ SC[2]=function(t,l){
 };
 // 3 family (clip 03): the instant of the full Moon ----------------------------------------------------------------------------------
 SC[3]=function(t,l){
+  var nq=pop(t,S[2]+1.0,.3); X(300,630,nq.s,0,nq.a,function(){ T('यह तस्वीर रात की है,',150,606,{f:'Mukta',w:800,s:34,c:C.cream,sh:1,mw:520}); T('पर पल सुबह का है',150,650,{f:'Mukta',w:800,s:34,c:C.ice,sh:1,mw:520}); });
   var p=pop(t,S[2]+.1,.36); X(CX,430,p.s,0,p.a,function(){ T('24 दिसंबर · सुबह',150,370,{f:'Baloo',w:800,s:66,c:C.text,sh:1}); T('06:58',150,490,{f:'Baloo',w:800,s:150,c:C.ice,sh:1}); T('IST',560,462,{f:'Baloo',w:800,s:54,c:C.ice,sh:1}); T('= 01:28 UTC',560,522,{f:'Mukta',w:800,s:36,c:C.cream,sh:1}); });
   };
 // 4 MG: instant + distance ----------------------------------------------------------------------------------------------------
@@ -50,9 +51,9 @@ SC[4]=function(t,l){
   X(CX,800,1,0,u(t,T0+.6,.3),function(){ T('चाँद पूरा होने पर, ज़मीन से दूरी',150,832,{f:'Mukta',w:700,s:36,c:C.text,mw:768}); });
   var v=356740*eo(clamp((t-(T0+.9))/1.5)); k.odo(CX-30,960,Math.min(356740,v),6,100,140,{cell:C.cream,ink:C.ink,cc:C.ice});
   X(CX,960,1,0,u(t,T0+.9,.3),function(){ T('km',846,1050,{f:'AZ',w:700,s:34,c:C.ice,ov:1}); });
-  var n=pop(t,T0+2.2,.34); X(CX,1190,n.s,0,n.a,function(){ card(150,1120,768,150,{fill:C.night2,edge:C.sun}); ctx.fillStyle=C.sun; ctx.beginPath(); ctx.arc(205,1195,22,0,7); ctx.fill(); T('देखिए: 23 या 24 की शाम',250,1175,{f:'Mukta',w:800,s:42,c:C.text,mw:640}); T('पूरब में उगते ही · सुबह तक डूबने को',250,1225,{f:'Mukta',w:700,s:30,c:C.mist,mw:640}); });
+  var n=pop(t,T0+2.2,.34); X(CX,1190,n.s,0,n.a,function(){ card(150,1120,768,150,{fill:C.night2,edge:C.sun}); ctx.fillStyle=C.sun; ctx.beginPath(); ctx.arc(205,1195,22,0,7); ctx.fill(); T('देखिए: 23 या 24 की शाम',250,1175,{f:'Mukta',w:800,s:42,c:C.text,mw:640}); T('पूरब में उगता है, सुबह होते ही डूबने लगता है',250,1225,{f:'Mukta',w:700,s:30,c:C.mist,mw:640}); });
   ghost(150,1120,768,150,t,T0+2.2);
-  src('स्रोत: Espenak दूरी-तालिका (EarthSky) · हमारी गणना भी यही',t,T0+1);
+  src('स्रोत: Espenak दूरी-तालिका (Space.com) · हमारी गणना भी यही',t,T0+1);
 };
 // 5 coin (clip 05): the average distance --------------------------------------------------------------------------------------
 SC[5]=function(t,l){
