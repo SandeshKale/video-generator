@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Mix for RAPP-8: cloned voice (audio/voice.wav) + a synth "grid hum" score (pulsing bass + plucked arp that gains a voice per act)
-+ earshot SFX on picture moments, ducked under the voice (voice-activity duck + 1.2-4.5 kHz carve), 2-pass loudnorm -14 LUFS / -1.2 dBTP, stereo;
+"""Mix for Makar Sankranti: cloned voice (audio/voice.wav) + a synth festive score (tanpura drone, tabla-like pulse, sitar-like pluck arp, pad, kite sparkle)
++ synthesized SFX on picture moments, ducked under the voice (voice-activity duck + 1.2-4.5 kHz carve), 2-pass loudnorm -14 LUFS / -1.2 dBTP, stereo;
 then mux onto the page render at exactly 60.00 s, 30 fps, CRF 18, +faststart.
 usage: python3 tools/finish.py <page.mp4> [out.mp4]"""
 import os, sys, json, subprocess, re, numpy as np, soundfile as sf
@@ -29,69 +29,75 @@ def compress(x, thr_db=-26.0, ratio=3.5, att=.008, rel=.09):
     ref = np.abs(x).max(); lv = 20 * np.log10(e / ref); g = np.where(lv > thr_db, (thr_db - lv) * (1 - 1 / ratio), 0.0)
     return (x * 10 ** (g / 20)).astype('float32')
 voice = compress(voice); voice *= .89 / (np.abs(voice).max() + 1e-9)
-# ---- score: D minor-ish, 100 BPM; bass pulse from 0, arp from the name, pad from the maths, bell motif at the reveal ----
-BPM = 100; beat = 60 / BPM
-def pluck(f, d=.6, g=1.0):
-    n = int(d * SR); t = np.arange(n) / SR; y = (np.sin(2 * np.pi * f * t) + .4 * np.sin(4 * np.pi * f * t) + .15 * np.sin(6 * np.pi * f * t)) * np.exp(-t / .16)
+# ---- score: D major pentatonic (Bhoopali), 96 BPM. Tanpura drone from 0, pulse from the maths, pluck arp, pad at the kites, sparkle + final chord ----
+BPM = 96; beat = 60 / BPM
+def wk(g, sub, n=0):
+    ws = [w for w in G[g]['words'] if sub in w[0]]; return ws[min(n, len(ws) - 1)][1] if ws else G[g]['start']
+def pluck(f, d=.6, g=1.0, bright=1.0):
+    n = int(d * SR); t = np.arange(n) / SR; y = (np.sin(2 * np.pi * f * t) + .5 * bright * np.sin(4 * np.pi * f * t) + .3 * bright * np.sin(6 * np.pi * f * t) + .12 * bright * np.sin(8 * np.pi * f * t)) * np.exp(-t / .22)
     y[:96] *= np.linspace(0, 1, 96); return (y * g).astype('float32')
-def bass(f, d):
-    n = int(d * SR); t = np.arange(n) / SR; y = np.tanh(1.6 * (np.sin(2 * np.pi * f * t) + .25 * np.sin(4 * np.pi * f * t))) * np.minimum(1, t / .02) * np.exp(-t / .22); return y.astype('float32')
+def tanpura(f, d=3.0):
+    n = int(d * SR); t = np.arange(n) / SR; y = sum(np.sin(2 * np.pi * f * k * t + .3 * k) / k ** 1.2 for k in range(1, 7)) * np.exp(-t / 1.6) * np.minimum(1, t / .01); return y.astype('float32')
 def pad(f, d, g=.3):
-    n = int(d * SR); t = np.arange(n) / SR; y = sum(np.sin(2 * np.pi * f * k * (1 + .002 * k) * t + k) / k for k in (1, 2, 3, 4)); env = np.minimum(1, t / 1.0) * np.minimum(1, (d - t) / 1.0); return (y * env * g / 3).astype('float32')
+    n = int(d * SR); t = np.arange(n) / SR; y = sum(np.sin(2 * np.pi * f * k * (1 + .002 * k) * t + k) / k for k in (1, 2, 3, 4)); env = np.minimum(1, t / 1.0) * np.minimum(1, (d - t) / 1.0); return (y * env * g / 2).astype('float32')
+def dha(d=.4):
+    n = int(d * SR); t = np.arange(n) / SR; f = 70 + 60 * np.exp(-t / .05); return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / .14)).astype('float32')
+def tin(d=.25):
+    n = int(d * SR); t = np.arange(n) / SR; return ((np.sin(2 * np.pi * 520 * t) + .5 * np.sin(2 * np.pi * 780 * t)) * np.exp(-t / .05)).astype('float32')
 rng = np.random.default_rng(7)
-def hat():
-    n = int(.05 * SR); return (band(rng.standard_normal(n).astype('float32'), 6000, 12000) * np.exp(-np.arange(n) / SR / .012)).astype('float32')
-def kick():
-    n = int(.35 * SR); t = np.arange(n) / SR; f = 50 + 70 * np.exp(-t / .04); return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / .16)).astype('float32')
-CH = [[73.42, 146.83, 220.0, 293.66, 349.23], [58.27, 116.54, 174.61, 233.08, 293.66], [65.41, 130.81, 196.0, 261.63, 329.63], [55.0, 110.0, 164.81, 220.0, 277.18]]  # Dm Bb C A
-music = np.zeros(N, 'float32'); musL = np.zeros(N, 'float32'); musR = np.zeros(N, 'float32'); hk = hat(); kk = kick()
-t_arp = G['g2']['start']; t_pad = G['g6']['start']; t_drop = G['g8']['start']; t_end = G['g10']['start']
+def click(d=.04):
+    n = int(d * SR); return (band(rng.standard_normal(n).astype('float32'), 2500, 9000) * np.exp(-np.arange(n) / SR / .008)).astype('float32')
+def whoosh(d=.5):
+    n = int(d * SR); t = np.arange(n) / SR; x = rng.standard_normal(n).astype('float32'); y = band(x, 600, 5000) * np.sin(np.pi * t / d) ** 2; return y.astype('float32')
+def thud(d=.45):
+    n = int(d * SR); t = np.arange(n) / SR; f = 90 + 90 * np.exp(-t / .03); return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / .12) + .25 * band(rng.standard_normal(n).astype('float32'), 800, 3000) * np.exp(-t / .03)).astype('float32')
+def bell(f=1318.5, d=1.4):
+    n = int(d * SR); t = np.arange(n) / SR; return ((np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 2.76 * t) + .25 * np.sin(2 * np.pi * f * 5.4 * t)) * np.exp(-t / .5) * np.minimum(1, t / .003)).astype('float32')
+PENT = [293.66, 329.63, 370.0, 440.0, 493.88]  # D E F# A B
+music = np.zeros(N, 'float32'); musL = np.zeros(N, 'float32'); musR = np.zeros(N, 'float32'); kk = dha(); tn = tin()
+t_pulse = G['g4']['start']; t_arp = G['g5']['start']; t_pad = G['g7']['start']; t_end = G['g10']['start']
 k = 0; t = 0.0
+DR = [73.42, 110.0]
 while t < DUR - .1:
-    bar = int(t / (beat * 4)); ch = CH[bar % 4]
-    put(music, bass(ch[0], beat * .9), t, .30 if t < t_drop else .36); put(music, bass(ch[0] / 2, beat * .95), t, .16)
-    if k % 2 == 1: put(music, hk, t, .07)
+    if k % 4 == 0: put(musL, tanpura(DR[0], 3.2), t, .5); put(musR, tanpura(DR[1], 3.2), t + .02, .45)
+    if k % 4 == 2: put(musL, tanpura(DR[1], 3.0), t, .35); put(musR, tanpura(DR[0] * 2, 3.0), t + .02, .3)
+    if t >= t_pulse - .01:
+        if k % 2 == 0: put(music, kk, t, .22)
+        if k % 4 in (1, 3): put(music, tn, t + beat * .5, .10)
     if t >= t_arp - .01:
-        pat = [1, 3, 2, 4, 3, 2, 4, 3]
+        pat = [0, 2, 1, 3, 2, 4, 3, 1]
         for h in (0, .5):
-            bus = musL if (2 * k + int(h * 2)) % 2 == 0 else musR; put(bus, pluck(ch[pat[(2 * k + int(h * 2)) % 8]] * 2, .5, .13), t + h * beat); put(musR if bus is musL else musL, pluck(ch[pat[(2 * k + int(h * 2)) % 8]] * 2, .5, .015), t + h * beat + .019)
-    if t >= G['g4']['start'] and k % 4 == 0: put(music, kk, t, .32)
+            i = (2 * k + int(h * 2)) % 8; f = PENT[pat[i]] * (2 if (t >= t_pad and i % 4 == 3) else 1)
+            put(musL if i % 2 == 0 else musR, pluck(f, .5, .13, 1.2), t + h * beat); put(musR if i % 2 == 0 else musL, pluck(f * 1.003, .5, .06, 1.2), t + h * beat + .01)
     k += 1; t += beat
 for bar in range(int(DUR / (beat * 4)) + 1):
     t0 = bar * beat * 4
-    if t0 >= t_pad - beat * 4: ch = CH[bar % 4]; put(musL, pad(ch[2] * 1.003, beat * 4 + .8, .25), t0, .5); put(musR, pad(ch[2] * .997, beat * 4 + .8, .25), t0, .5); put(musL, pad(ch[3] * .997, beat * 4 + .8, .25), t0, .35); put(musR, pad(ch[3] * 1.003, beat * 4 + .8, .25), t0, .35)
-# 0.35 s hole before the answer, then the reveal motif
-hole = int(wt('g8', 4) * SR); music[hole - int(.35 * SR):hole] *= np.linspace(1, .15, int(.35 * SR))
-for i, f in enumerate((587.33, 698.46, 880.0)): put(musL if i % 2 == 0 else musR, pluck(f, 1.2, .3), wt('g8', 6) + i * .12)
+    if t0 >= t_pad - beat * 4 and t0 < t_end + 1:
+        for f, gg in ((146.83, .5), (220.0, .4), (293.66, .3)): put(musL, pad(f * 1.003, beat * 4 + .8, .25), t0, gg); put(musR, pad(f * .997, beat * 4 + .8, .25), t0, gg)
 music[:int(.05 * SR)] *= np.linspace(0, 1, int(.05 * SR))
 musL += music; musR += music
-musL[-int(.04 * SR):] *= np.linspace(1, 0, int(.04 * SR)); musR[-int(.04 * SR):] *= np.linspace(1, 0, int(.04 * SR))
-def subhit(d=1.4):
-    n = int(d * SR); t = np.arange(n) / SR; f = 44 + 40 * np.exp(-t / .05); return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / .5)).astype('float32')
-TH = DUR - .95
-for f in (146.83, 220.0, 293.66, 440.0, 587.33): put(musL, pluck(f, .9, .7), TH); put(musR, pluck(f * 1.004, .9, .7), TH + .008)
-put(music, subhit(), TH, 2.2); put(music, kk, TH, 1.0)
-fx = {f[:-4]: n1(load(f'{A}/sfx/{f}')) for f in os.listdir(A + '/sfx') if f.endswith('.wav')}
+TH = DUR - 1.0
+for f in (146.83, 220.0, 293.66, 440.0, 587.33): put(musL, pluck(f, 1.0, .6, 1.3), TH); put(musR, pluck(f * 1.004, 1.0, .6, 1.3), TH + .008)
+put(musL, bell(587.33, 1.6), TH, .35); put(musR, bell(587.33, 1.6), TH + .01, .35)
+fx = {'click': click(), 'whoosh': whoosh(), 'thud': thud(), 'bell': bell(), 'bellhi': bell(1760.0, 1.2), 'tin': tn}
+fx = {k_: n1(v_) for k_, v_ in fx.items()}
 sfx = np.zeros(N, 'float32')
-put(sfx, fx['switch_big'], 0.0, .45)                                         # frame 0: the big switch closes, the meter starts running
-put(sfx, fx['success'], 6.857, .35)                                          # the meter fills one home's year at 6.86 s
-put(sfx, fx['timpani'], wt('g1', 10) - .05, .45)                             # "7 सेकंड"
-put(sfx, fx['tick_metal'], wt('g2', 2), .4)                                  # map pin
-for lv in range(4): put(sfx, fx['blip'], wt('g2', 10) - .3 + lv * .55, .12)   # chain-reaction steps
-put(sfx, fx['pulse'], wt('g2', 14), .15)                                      # "testing continues" chip
-put(sfx, fx['toggle'], G['g3']['start'], .35); put(sfx, fx['toggle'], wt('g3', 11) - .1, .35)
-put(sfx, fx['boom'], wt('g4', 4) - .15, .35)                                 # "कितने घर?"
-for i in range(3): put(sfx, fx['drop'], wt('g5', 8 + i) - .1, .3)            # fuel / inspection / repair blocks
-put(sfx, fx['bell'], wt('g5', 13), .3)                                       # 80%
-for i in (0, 5, 8): put(sfx, fx['tick_metal'], wt('g6', i) - .15, .45)        # multiplication chips
-put(sfx, fx['timpani'], wt('g6', 13), .4)
-put(sfx, fx['switch_wall'], wt('g7', 6), .4)
-put(sfx, fx['boom'], wt('g8', 6) - .05, .28); put(sfx, fx['success'], wt('g8', 7) + .3, .15)
-put(sfx, fx['drop'], wt('g9', 4), .3); put(sfx, fx['blip'], wt('g9', 18), .35)
-for i in range(3): put(sfx, fx['tap'], wt('g10', i), .5)
+put(sfx, fx['thud'], wk('g1', 'नहीं'), .5)                                  # the 14 is struck
+put(sfx, fx['bell'], wk('g1', 'पंद्रह'), .35)                               # the 15 is circled
+put(sfx, fx['click'], wk('g2', 'नौ') , .5)                                   # sun marker reaches the evening bar
+put(sfx, fx['thud'], wk('g2', 'पंचांग'), .45); put(sfx, fx['thud'], wk('g2', 'सरकारी'), .45)   # the two stamps
+for w in ('लोहड़ी', 'संक्रांति', 'पोंगल'): put(sfx, fx['click'], wk('g3', w), .55)
+put(sfx, fx['click'], wk('g4', 'बाईस'), .55); put(sfx, fx['tin'], wk('g4', 'उन्नीस'), .35)
+put(sfx, fx['click'], wk('g5', 'इकतीस'), .55); put(sfx, fx['bell'], wk('g5', 'बारह'), .3)
+tc0 = wk('g6', 'आधा') - .2
+for i in range(24): put(sfx, fx['click'], tc0 + i * (2.9 / 24), .22)       # the 24 half-minute cells fill
+put(sfx, fx['whoosh'], wk('g7', 'खिसक') - .4, .3); put(sfx, fx['bell'], wk('g7', 'चौबीस', 1), .3)
+put(sfx, fx['bellhi'], wk('g8', 'पतंग'), .25); put(sfx, fx['click'], wk('g8', 'तिल-गुड़', 0), .5); put(sfx, fx['click'], wk('g8', 'तिल-गुड़', 1), .5); put(sfx, fx['bellhi'], wk('g8', 'सूरज'), .25)
+put(sfx, fx['click'], wk('g9', '14'), .55); put(sfx, fx['click'], wk('g9', '15'), .55); put(sfx, fx['click'], wk('g9', 'कमेंट'), .55); put(sfx, fx['whoosh'], wk('g9', 'भेजो') - .2, .35)
+for w in ('लाइक', 'शेयर', 'सब्सक्राइब'): put(sfx, fx['click'], wk('g10', w), .7)
 # a quiet tap + airy swish on every picture cut
 CUTS = json.load(open(A + '/cuts.json')) if os.path.exists(A + '/cuts.json') else []
-for c in CUTS: put(sfx, fx['tap'], c, .14); put(sfx, lp(fx['whoosh'], 3000), c - .18, .05)
+for c in CUTS: put(sfx, fx['click'], c, .3); put(sfx, lp(fx['whoosh'], 3000), c - .2, .12)
 # ---- ducking + stereo ----
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
 def _sh(x, n): return np.concatenate([x[n:], np.zeros(n, 'float32')]) if n > 0 else np.concatenate([np.zeros(-n, 'float32'), x[:n]])
