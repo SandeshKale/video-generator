@@ -88,7 +88,7 @@ shot(S2b, function (el, o) {
   o.c2 = E('div', '', 'position:absolute;left:600px;top:349px;width:220px;height:841px;background:linear-gradient(180deg,#ffd27a,#b8841f);border-radius:10px 10px 0 0;transform-origin:50% 100%', '', el);
   o.gap = E('div', '', 'position:absolute;left:592px;top:330px;width:236px;height:19px;background:#ff5b3a;border-radius:4px', '', el);
   o.l1 = E('div', 'y', 'position:absolute;left:190px;top:236px;font-size:58px', '₹1,28,300', el);
-  o.l2 = E('div', 'y', 'position:absolute;left:575px;top:390px;font-size:58px;color:#24140f;text-shadow:none', '₹1,25,500', el);
+  o.l2 = E('div', 'y', 'position:absolute;left:600px;top:392px;width:220px;text-align:center;font-size:40px;color:#24140f;text-shadow:none;white-space:nowrap', '₹1,25,500', el);
   o.g = E('div', 'y', 'position:absolute;left:560px;top:230px;font-size:64px;color:#ff5b3a', '−₹2,800', el);
   o.n = E('div', 'd', 'position:absolute;left:150px;top:1205px;font-size:30px;color:#ffe3a0', 'स्तंभ पैमाने पर बने हैं · ₹2,800 = पूरे भाव का 2.2%', el);
 }, function (t, lt, o) {
