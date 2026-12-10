@@ -1,0 +1,452 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<style>
+@font-face{font-family:'Yatra';font-weight:400;src:url(fonts/yatra-one-devanagari-400-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;font-display:block}
+@font-face{font-family:'Yatra';font-weight:400;src:url(fonts/yatra-one-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+00D7,U+00F7;font-display:block}
+@font-face{font-family:'Hind';font-weight:500;src:url(fonts/hind-devanagari-500-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;font-display:block}
+@font-face{font-family:'Hind';font-weight:500;src:url(fonts/hind-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+00D7,U+00F7;font-display:block}
+@font-face{font-family:'Hind';font-weight:600;src:url(fonts/hind-devanagari-600-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;font-display:block}
+@font-face{font-family:'Hind';font-weight:600;src:url(fonts/hind-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+00D7,U+00F7;font-display:block}
+@font-face{font-family:'Hind';font-weight:700;src:url(fonts/hind-devanagari-700-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;font-display:block}
+@font-face{font-family:'Hind';font-weight:700;src:url(fonts/hind-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+00D7,U+00F7;font-display:block}
+@font-face{font-family:'Azeret';font-weight:500;src:url(fonts/azeret-mono-latin-500-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Azeret';font-weight:700;src:url(fonts/azeret-mono-latin-700-normal.woff2) format('woff2');font-display:block}
+:root{--night:#0F0A22;--night2:#1B1238;--cream:#FFF1D2;--lav:#B9A8EA;--mari:#FFB32C;--mari2:#FF8A1F;--verm:#EE4B3F;--brass:#C79A3F}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--night);font-family:'Hind',sans-serif;color:var(--cream)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--night)}
+#clips canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0;transform-origin:50% 50%}
+#clips video{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
+#dim{position:absolute;left:0;top:0;width:1080px;height:1920px;background:var(--night);opacity:0}
+#grade{position:absolute;left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,rgba(15,10,34,.82) 0%,rgba(15,10,34,.12) 20%,rgba(15,10,34,0) 52%,rgba(15,10,34,.6) 70%,rgba(15,10,34,.94) 86%,rgba(15,10,34,.98) 100%)}
+canvas.fx,svg{position:absolute;left:0;top:0}
+#ov{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.x{position:absolute;opacity:0}
+.o{text-shadow:0 4px 16px rgba(10,6,24,.7),0 1px 3px rgba(10,6,24,.9)}
+.yh{font:400 84px/1.1 'Yatra';color:var(--cream);white-space:nowrap}
+.big{font:400 200px/1 'Yatra';white-space:nowrap}
+.mono{font:700 24px/1.2 'Azeret';letter-spacing:.14em;color:var(--lav);white-space:nowrap}
+.lab{font:700 38px/1.25 'Hind';color:var(--cream);white-space:nowrap}
+.sm{font:600 28px/1.25 'Hind';color:var(--lav);white-space:nowrap}
+.slip{background:var(--cream);color:#2A1A06;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.45);
+ -webkit-mask:radial-gradient(circle 15px at 0 50%,transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% 50%,transparent 97%,#000) right/51% 100% no-repeat;
+ mask:radial-gradient(circle 15px at 0 50%,transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% 50%,transparent 97%,#000) right/51% 100% no-repeat}
+.slip.m{background:linear-gradient(180deg,#FFC24D,#FF9A1F);color:#2A1303}
+.slip.v{background:linear-gradient(180deg,#FF6A58,#E23A30);color:#2A0804}
+.slip.n{background:linear-gradient(180deg,#2A1E55,#1B1238);color:var(--cream);box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 0 0 2px rgba(185,168,234,.5)}
+.perf{position:absolute;top:10px;bottom:10px;border-left:3px dashed rgba(42,26,6,.35)}
+.slip.n .perf{border-left-color:rgba(185,168,234,.5)}
+.chip{padding:8px 22px;border-radius:8px;font:700 28px/1.2 'Hind';white-space:nowrap;border:2px solid}
+.tag{font:700 22px/1 'Azeret';letter-spacing:.12em;padding:7px 12px;border-radius:5px;background:rgba(15,10,34,.78);border:1.5px solid rgba(185,168,234,.6);color:var(--lav);white-space:nowrap}
+.gm{background:linear-gradient(180deg,#FFF1D2 0%,#FFB32C 55%,#FF8A1F 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 6px 16px rgba(0,0,0,.6))}
+#cap{position:absolute;left:150px;width:768px;top:1338px;height:142px;display:flex;align-items:center;justify-content:center;text-align:center;font:700 54px/1.3 'Hind';color:var(--cream);z-index:6;background:rgba(15,10,34,.74);border-radius:14px;border:2px solid rgba(185,168,234,.28)}
+#cap span{display:inline-block;margin:0 .12em}
+#cap .on{color:var(--mari)}
+#cred{position:absolute;left:150px;width:768px;top:1288px;font:600 23px/1.2 'Hind';color:#D9CFF2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:6}
+#rule{position:absolute;left:150px;width:768px;top:1328px;height:0;border-top:2px dashed rgba(255,179,44,.5);z-index:6}
+</style></head><body><div id="stage">
+<div id="clips"></div>
+<div id="dim"></div>
+<div id="grade"></div>
+<canvas id="bg" class="fx" width="540" height="960" style="width:1080px;height:1920px"></canvas>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<canvas id="pt" class="fx" width="1080" height="1920"></canvas>
+<div id="ov"></div><div id="cred" class="o"></div><div id="rule"></div><div id="cap" class="o"></div>
+</div>
+<script src="timing.js"></script><script src="icons.js"></script>
+<script>
+(function () {
+var T = window.TIMING, G = T.groups, DUR = T.dur, NS = 'http://www.w3.org/2000/svg';
+window.__reelDurationSec = DUR; window.__ready = false;
+// ---------- the numbers: one source of truth, every label below is computed from these ----------
+var REG = 3300000, TOK = 159000, SSD_DAYS = 2, PLAN = 834000;
+var RATIO = REG / TOK;                     // 20.75
+var CHANCE = TOK / REG * 100;              // 4.82 %
+var NOT = 100 - CHANCE;                    // 95.2 %
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function u(t, t0, d) { return clamp((t - t0) / d, 0, 1); }
+function eo(x) { return 1 - Math.pow(1 - x, 3); }
+function eio(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function back(x) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+function hash(n) { var h = (n * 2654435761) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; h ^= h >>> 13; return (h & 0xffff) / 65535; }
+function inr(n) { n = Math.round(n); var s = String(n), last = s.slice(-3), rest = s.slice(0, -3); if (rest) last = ',' + last; return rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + last; }
+var Gm = {}; G.forEach(function (g) { Gm[g.id] = g; });
+function gs(id) { return Gm[id].start; } function ge(id) { return Gm[id].end; }
+function wf(id, frag, n) { var w = Gm[id].words, c = 0; for (var i = 0; i < w.length; i++) if (w[i][0].indexOf(frag) >= 0) { if (c === (n || 0)) return w[i][1]; c++; } console.warn('word not found', id, frag); return Gm[id].w0; }
+var sv = document.getElementById('sv'), ov = document.getElementById('ov'), cap = document.getElementById('cap'), cred = document.getElementById('cred');
+function S(tag, at, par) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); (par || sv).appendChild(e); return e; }
+function D(cls, css, html, par) { var e = document.createElement('div'); e.className = 'x ' + cls; e.style.cssText = css || ''; e.innerHTML = html || ''; (par || ov).appendChild(e); return e; }
+function show(e, a, dy, sc, dx, rot) { e.style.opacity = a; e.style.transform = 'translate(' + (dx || 0) + 'px,' + (dy || 0) + 'px)' + (sc != null ? ' scale(' + sc + ')' : '') + (rot ? ' rotate(' + rot + 'deg)' : ''); e.style.display = a > 0.002 ? '' : 'none'; }
+function hide(e) { e.style.opacity = 0; e.style.display = 'none'; }
+function sOp(e, a) { e.setAttribute('opacity', a); e.style.display = a > 0.002 ? '' : 'none'; }
+function pop(e, t, t0, dy, t1) { var k = u(t, t0, .38), o = eo(k); if (t1 != null) o *= 1 - u(t, t1 - .25, .25); show(e, o, (1 - eo(k)) * (dy == null ? 26 : dy)); return k; }
+var EV = [];   // picture events for the mix: [time, kind]
+
+// ---------- scenes: one per voice group ----------
+var SC = [['A', 'g1'], ['B', 'g2'], ['C', 'g3'], ['D', 'g4'], ['E', 'g5'], ['F', 'g6'], ['H', 'g7'], ['I', 'g8'], ['J', 'g9'], ['K', 'g10'], ['L', 'g11'], ['M', 'g12']];
+SC.forEach(function (s, i) { s.push(i ? gs(s[1]) - .24 : 0); }); SC.forEach(function (s, i) { s.push(i < SC.length - 1 ? SC[i + 1][2] : DUR + 1); });
+var SCm = {}; SC.forEach(function (s) { SCm[s[0]] = s; });
+var XF = .30;
+function vis(id, t) {   // sequential crossfade: out in the first half, in in the second (never double-exposed text)
+  var s = SCm[id], a = s[2], b = s[3];
+  if (t < a || t > b + XF / 2) return 0;
+  if (a > 0 && t < a + XF / 2) return eo(u(t, a, XF / 2));
+  if (t > b - XF / 2 && b < DUR) return 1 - u(t, b - XF / 2, XF / 2);
+  return 1;
+}
+SC.forEach(function (s, i) { if (i) EV.push([+s[2].toFixed(3), 'cut']); });
+
+// ---------- footage: 12 AI-animated clips (VP9), seeked per frame; the <video> stays hidden, each seeked frame is copied into a canvas ----------
+var CL = {}, need = [], CLEN = 6.0, CFPS = 24;
+function mkclip(id) {
+  var v = document.createElement('video'); v.muted = true; v.preload = 'auto'; v.playsInline = true; v.src = 'clips/shot' + id + '.webm';
+  var c = document.createElement('canvas'); c.width = 540; c.height = 960;   // half-res copy is plenty for a 2.25x upscaled source
+  c.style.cssText = 'width:1080px;height:1920px';
+  var host = document.getElementById('clips'); host.appendChild(c); host.appendChild(v); return CL[id] = { v: v, c: c, last: -1 };
+}
+['01', '02', '03', '05', '07', '09', '12', '14', '15', '17', '20', '22'].forEach(mkclip);
+function seekTo(cl, tt) {
+  return new Promise(function (res) {
+    var done = false;
+    function paint() { try { cl.c.getContext('2d').drawImage(cl.v, 0, 0, 540, 960); } catch (e) {} cl.last = tt; }
+    function fin() { if (done) return; done = true; cl.v.removeEventListener('seeked', fin); paint(); res(); }
+    if (Math.abs(cl.v.currentTime - tt) < 1e-4 && cl.v.readyState >= 2) { paint(); res(); return; }
+    cl.v.addEventListener('seeked', fin); cl.v.currentTime = tt; setTimeout(fin, 4000);
+  });
+}
+// clip(id, alpha, t, t0, offset, rate, zoom0, zoom1, x0, x1, y0, y1, bright, sat): shows clip time offset+(t-t0)*rate; the extra zoom/pan is a pure function of t
+function clip(id, a, t, t0, t1, off, rate, z0, z1, x0, x1, y0, y1, bright, sat) {
+  var cl = CL[id], k = u(t, t0, t1 - t0), ct = clamp(off + (t - t0) * rate, 0, CLEN);
+  var f = Math.min(Math.floor(ct * CFPS + 1e-6), Math.floor(CLEN * CFPS) - 1), tt = (f + .5) / CFPS;
+  cl.c.style.opacity = a; cl.c.style.display = a > .002 ? '' : 'none';
+  cl.c.style.transform = 'translate(' + (x0 + (x1 - x0) * k) + 'px,' + (y0 + (y1 - y0) * k) + 'px) scale(' + (z0 + (z1 - z0) * k) + ')';
+  cl.c.style.filter = 'brightness(' + (bright == null ? 1 : bright) + ') saturate(' + (sat == null ? 1 : sat) + ')';
+  if (a > .002) need.push(seekTo(cl, tt));
+}
+var CRED = {
+  r: 'AI-एनिमेटेड फ़ुटेज · मूल फ़ोटो: Wikimedia Commons (CC BY-SA / PD)',
+  a: 'AI-जनरेटेड फ़ुटेज · प्रतीकात्मक, असली नहीं'
+};
+
+// ---------- the through-line: 21 lamps, one lit (1 in 21 = 4.8 %) ----------
+var defs = S('defs', {});
+var rg = S('radialGradient', { id: 'glow', cx: '50%', cy: '50%', r: '50%' }, defs); S('stop', { offset: '0%', 'stop-color': '#FFB32C', 'stop-opacity': '.85' }, rg); S('stop', { offset: '100%', 'stop-color': '#FF8A1F', 'stop-opacity': '0' }, rg);
+var fg = S('linearGradient', { id: 'fl', x1: '0', y1: '1', x2: '0', y2: '0' }, defs); S('stop', { offset: '0%', 'stop-color': '#FF8A1F' }, fg); S('stop', { offset: '60%', 'stop-color': '#FFD36B' }, fg); S('stop', { offset: '100%', 'stop-color': '#FFF6D6' }, fg);
+var ROWY = 1204, PITCH = 768 / 21, LAMP = [];
+for (var li = 0; li < 21; li++) {
+  var g = S('g', {}); var cx = 150 + PITCH * (li + .5);
+  var halo = S('circle', { cx: 0, cy: -16, r: 40, fill: 'url(#glow)' }, g);
+  var flame = S('path', { d: 'M0,-6 C-8,-18 -3,-28 0,-40 C3,-28 8,-18 0,-6Z', fill: 'url(#fl)' }, g);
+  var bowl = S('path', { d: 'M-15,0 Q0,22 15,0 Z', fill: '#C79A3F' }, g); var rim = S('ellipse', { cx: 0, cy: 0, rx: 15, ry: 3.2, fill: '#E7C066' }, g);
+  var wick = S('path', { d: 'M0,-1 L0,-7', stroke: '#2A1A06', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, g);
+  LAMP.push({ g: g, cx: cx, halo: halo, flame: flame, bowl: bowl, rim: rim });
+}
+function lampRow(t, a, lit, dim) {          // lit[i] in 0..1; dim = how dark the unlit bowls are (0 bright .. 1 dark)
+  for (var i = 0; i < 21; i++) {
+    var L = LAMP[i], l = lit[i] || 0, fl = 1 + .13 * Math.sin(t * 13 + i * 1.7) + .07 * Math.sin(t * 23 + i * .9);
+    L.g.setAttribute('transform', 'translate(' + L.cx + ',' + ROWY + ')'); sOp(L.g, a);
+    L.flame.setAttribute('transform', 'scale(' + (.9 + .1 * fl) + ',' + (fl * l) + ')'); L.flame.setAttribute('opacity', l > .02 ? 1 : 0);
+    L.halo.setAttribute('opacity', l * (.85 + .15 * fl)); L.halo.setAttribute('r', 22 + 24 * l);
+    L.bowl.setAttribute('fill', l > .02 ? '#D9A84A' : (dim ? '#5B4A3A' : '#8B7048')); L.rim.setAttribute('fill', l > .02 ? '#F2D08A' : '#7A6446');
+  }
+}
+
+// ---------- background: kolam dot lattice + rising embers + a warm light band every 1.7 s ----------
+var bg = document.getElementById('bg').getContext('2d'), pc = document.getElementById('pt').getContext('2d');
+function drawBg(t, a) {
+  bg.clearRect(0, 0, 540, 960); if (a < .01) return;
+  bg.fillStyle = 'rgba(185,168,234,' + (.16 * a) + ')';
+  for (var y = 0; y < 18; y++) for (var x = 0; x < 10; x++) {                // a kolam-style dot lattice, offset every other row, with a slow shimmer wave
+    var xx = 27 + x * 54 + (y % 2) * 27, yy = 30 + y * 54, w = .5 + .5 * Math.sin(t * 1.6 + x * .6 + y * .8); bg.globalAlpha = .35 + .65 * w; bg.beginPath(); bg.arc(xx, yy, 2.3, 0, 7); bg.fill();
+  }
+  bg.globalAlpha = 1;
+}
+function drawFx(t, emb) {
+  for (var i = 0; i < 70; i++) {                                              // embers: each one rises on its own loop, flickers and drifts (all pure functions of t)
+    var sp = .05 + .05 * hash(i + 5), ph = (t * sp + hash(i)) % 1, x = 120 + 840 * hash(i + 31) + 40 * Math.sin(t * .9 + i), y = 1500 - ph * 1500;
+    var al = emb * Math.sin(ph * Math.PI) * (.45 + .55 * Math.abs(Math.sin(t * 7 + i * 2.1))), r = 1.5 + 3 * hash(i + 77);
+    pc.fillStyle = hash(i + 9) > .8 ? 'rgba(238,75,63,' + al + ')' : 'rgba(255,' + Math.round(150 + 80 * hash(i + 3)) + ',60,' + al + ')'; pc.beginPath(); pc.arc(x, y, r, 0, 7); pc.fill();
+  }
+  var ph2 = (t % 1.7) / 1.7; pc.save(); pc.translate(540, -300 + ph2 * 2500); pc.rotate(-.18);       // ambient: a warm light band crosses the whole stage every 1.7 s
+  var lg = pc.createLinearGradient(0, -210, 0, 210); lg.addColorStop(0, 'rgba(255,190,90,0)'); lg.addColorStop(.5, 'rgba(255,190,90,.13)'); lg.addColorStop(1, 'rgba(255,190,90,0)');
+  pc.fillStyle = lg; pc.fillRect(-1100, -210, 2200, 420); pc.restore();
+}
+
+// ---------- shared pieces ----------
+var eb = D('', 'left:150px;top:176px;width:768px;display:block', '<div style="display:flex;align-items:center;gap:14px"><i class="dot" style="display:block;width:16px;height:16px;border-radius:50%;background:#FFB32C;box-shadow:0 0 14px #FFB32C"></i><span class="mono" style="font:600 30px/1.2 Hind;letter-spacing:.04em;color:#D9CFF2"></span></div>');
+var ebT = eb.querySelector('span'), ebD = eb.querySelector('.dot');
+var EB = { A: 'तिरुपति · ई-डिप 2026', B: 'वैकुंठ द्वार · 20–29 दिसंबर', C: 'मुफ़्त टोकन की लॉटरी', D: 'नाम लिखवाने वाले', E: 'भाग का हिसाब', F: '100 में कितने?', H: 'टोकन के बाद क्या?', I: 'इस हिसाब की सीमा', J: 'पूरे दस दिन का इंतज़ाम', K: 'नाम नहीं आया तो', L: 'आपकी बारी', M: 'nerdlogic.co' };
+function stamp(css, txt, cls) { return D('slip ' + (cls || 'm'), css, '<div style="font:400 58px/1 Yatra;text-align:center;padding:16px 30px;white-space:nowrap">' + txt + '</div>'); }
+
+// ================= A: hook (frame 0 fully composed) =================
+var A = {};
+A.l1 = D('o', 'left:150px;top:250px;width:768px;text-align:center', '<div class="big gm" style="font-size:176px">33 लाख</div><div class="lab" style="font-size:50px;margin-top:2px">लोगों ने नाम लिखवाया</div>');
+A.l2 = D('o', 'left:150px;top:590px;width:768px;text-align:center', '<div class="big" style="font-size:176px;color:#FFB32C;text-shadow:0 0 40px rgba(255,150,40,.45),0 4px 16px rgba(10,6,24,.8)">1.59 लाख</div><div class="lab" style="font-size:50px;margin-top:2px">को मिला टोकन</div>');
+A.tag = D('', 'left:150px;top:1100px;width:768px;text-align:center', '<span class="tag">TTD e-DIP · वैकुंठ एकादशी 2026</span>');
+
+// ================= B: the ten days =================
+var B = {};
+B.chip1 = D('o', 'left:150px;top:300px;width:768px;text-align:center', '<div class="chip" style="display:inline-block;font-size:44px;padding:14px 34px;border-color:#FFB32C;color:#FFB32C;background:rgba(15,10,34,.78)">वैकुंठ एकादशी · 20 दिसंबर</div>');
+B.chip2 = D('o', 'left:150px;top:300px;width:768px;text-align:center', '<div class="chip" style="display:inline-block;font-size:44px;padding:14px 34px;border-color:#B9A8EA;color:#FFF1D2;background:rgba(15,10,34,.78)">10 दिन · 20–29 दिसंबर</div>');
+var DAYS = ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि', 'रवि', 'सोम', 'मंगल'];
+B.sl = []; for (var di = 0; di < 10; di++) {
+  var cx0 = 150 + (di % 5) * 157.5, cy0 = 470 + Math.floor(di / 5) * 200;
+  B.sl.push(D('slip n', 'left:' + cx0 + 'px;top:' + cy0 + 'px;width:138px;height:176px;text-align:center', '<div style="font:600 26px/1 Hind;margin-top:20px;color:#B9A8EA">' + DAYS[di] + '</div><div style="font:400 78px/1.05 Yatra;margin-top:12px;color:#FFF1D2">' + (20 + di) + '</div><div class="mono" style="font-size:18px;margin-top:6px;letter-spacing:.1em">DEC</div>'));
+}
+B.cap1 = D('o', 'left:150px;top:900px;width:768px;text-align:center', '<div class="lab" style="font-size:44px">वैकुंठ द्वार <span style="color:#FFB32C">दस दिन</span> खुला रहेगा</div>');
+
+// ================= C: e-DIP =================
+var C = {};
+C.chip = D('o', 'left:150px;top:300px;width:768px;text-align:center', '<div class="chip" style="display:inline-block;font-size:42px;padding:14px 32px;border-color:#FFB32C;color:#FFB32C;background:rgba(15,10,34,.8)">ई-डिप = इलेक्ट्रॉनिक लकी ड्रॉ</div>');
+C.ph = D('', 'left:445px;top:420px;width:190px;height:190px', icon('device-mobile', 190, '#FFB32C', 1.4));
+C.s1 = D('slip m', 'left:170px;top:440px;width:728px;height:210px', '<div class="perf" style="left:520px"></div><div style="position:absolute;left:36px;top:26px"><div class="mono" style="font-size:22px;color:#4A2A06">STEP 1 · नाम लिखवाना</div><div style="font:400 74px/1.1 Yatra;margin-top:14px">1 – 5 दिसंबर</div></div><div style="position:absolute;left:546px;top:44px;width:160px;text-align:center"><div style="font:600 26px/1.2 Hind">TTD ऐप<br>या वेबसाइट</div></div>');
+C.s2 = D('slip n', 'left:170px;top:700px;width:728px;height:210px', '<div class="perf" style="left:520px"></div><div style="position:absolute;left:36px;top:26px"><div class="mono" style="font-size:22px">STEP 2 · नतीजा</div><div style="font:400 74px/1.1 Yatra;margin-top:14px;color:#FFB32C">7 दिसंबर</div></div><div style="position:absolute;left:546px;top:52px;width:160px;text-align:center"><div style="font:700 44px/1.1 Hind">3 PM</div><div style="font:600 24px/1.2 Hind;color:#B9A8EA">IST</div></div>');
+C.s3 = D('o', 'left:150px;top:950px;width:768px;text-align:center', '<div class="lab" style="font-size:40px">सिर्फ़ <span style="color:#FFB32C">पहले दो दिन</span> के टोकन — <span style="color:#FFB32C">लॉटरी</span> से</div>');
+
+// ================= D: 33 lakh =================
+var Dd = {};
+Dd.n = D('o', 'left:150px;top:300px;width:768px;text-align:center', '<div class="big gm" style="font-size:150px">0</div><div class="lab" style="font-size:42px">भक्तों ने नाम लिखवाया</div>');
+Dd.num = Dd.n.querySelector('.big');
+Dd.ch = [['TTD ऐप', '21.35 लाख', '#FFB32C'], ['वेबसाइट', '11.66 लाख', '#B9A8EA'], ['WhatsApp', '2,701', '#FFF1D2']].map(function (r, i) {
+  return D('slip n', 'left:170px;top:' + (900 + i * 94) + 'px;width:728px;height:78px', '<div style="position:absolute;left:34px;top:12px;font:600 34px/1.3 Hind">' + r[0] + '</div><div style="position:absolute;right:40px;top:8px;font:400 44px/1.3 Yatra;color:' + r[2] + '">' + r[1] + '</div>');
+});
+Dd.sc = D('', 'left:150px;top:1190px;width:768px;text-align:center', '<span class="tag">1 बिंदु = 1,000 भक्त</span>');
+
+// ================= E: the division =================
+var E = {};
+E.a = D('slip n', 'left:210px;top:340px;width:648px;height:150px', '<div style="position:absolute;left:34px;top:14px"><div class="mono" style="font-size:20px">नाम लिखवाने वाले</div><div style="font:400 66px/1.1 Yatra;color:#FFF1D2;margin-top:6px">33,00,000</div></div>');
+E.op = D('o', 'left:150px;top:500px;width:768px;text-align:center;font:400 80px/1 Yatra;color:#B9A8EA', '÷');
+E.b = D('slip m', 'left:210px;top:590px;width:648px;height:150px', '<div style="position:absolute;left:34px;top:14px"><div class="mono" style="font-size:20px;color:#4A2A06">टोकन</div><div style="font:400 66px/1.1 Yatra;margin-top:6px">1,59,000</div></div>');
+E.eq = D('o', 'left:150px;top:750px;width:768px;text-align:center;font:400 80px/1 Yatra;color:#B9A8EA', '=');
+E.res = D('o', 'left:150px;top:850px;width:768px;text-align:center', '<div class="big gm" style="font-size:170px">20.75</div>');
+E.num = E.res.querySelector('.big');
+E.st = stamp('left:220px;top:1050px;width:628px', '≈ 21 में सिर्फ़ 1', 'v');
+
+// ================= F: 4.8 % =================
+var F = {};
+F.big = D('o', 'left:150px;top:260px;width:768px;text-align:center', '<div class="big gm" style="font-size:190px">4.8%</div>');
+F.grid = []; for (var gi = 0; gi < 100; gi++) F.grid.push(S('circle', { cx: 270 + (gi % 10) * 60, cy: 590 + Math.floor(gi / 10) * 52, r: 17, fill: '#3B2D70' }));
+F.k1 = D('o', 'left:150px;top:1135px;width:768px;text-align:center', '<span class="lab" style="font-size:40px"><span style="color:#FFB32C">5 को मिला</span> &nbsp;·&nbsp; <span style="color:#FF6A58">95 को नहीं</span></span>');
+F.tg = D('', 'left:150px;top:1255px;width:768px;text-align:center', '<span class="tag">4.8% ≈ 100 में 5 · औसत चांस</span>');
+
+// ================= H: calendar, token vs no token =================
+var H = {};
+H.sl = []; for (var hi = 0; hi < 10; hi++) {
+  var hx = 150 + (hi % 5) * 157.5, hy = 420 + Math.floor(hi / 5) * 200;
+  H.sl.push(D('slip ' + (hi < 2 ? 'm' : 'n'), 'left:' + hx + 'px;top:' + hy + 'px;width:138px;height:176px;text-align:center', '<div style="font:600 26px/1 Hind;margin-top:20px;color:' + (hi < 2 ? '#4A2A06' : '#B9A8EA') + '">' + DAYS[hi] + '</div><div style="font:400 78px/1.05 Yatra;margin-top:12px">' + (20 + hi) + '</div><div class="mono" style="font-size:18px;margin-top:6px;letter-spacing:.1em;color:' + (hi < 2 ? '#4A2A06' : '#B9A8EA') + '">' + (hi < 2 ? 'LOTTERY' : 'NO TOKEN') + '</div>'));
+}
+H.l1 = D('o', 'left:150px;top:830px;width:768px;text-align:center', '<div class="lab" style="font-size:40px"><span style="color:#FFB32C">20–21 दिसंबर</span> : ई-डिप टोकन</div>');
+H.l2 = D('o', 'left:150px;top:900px;width:768px;text-align:center', '<div class="lab" style="font-size:40px"><span style="color:#D9CFF2">22–29 दिसंबर</span> : सर्व दर्शन, बिना टोकन</div>');
+H.tg = D('', 'left:150px;top:990px;width:768px;text-align:center', '<span class="tag">रिपोर्टों के अनुसार · TTD की घोषणा से मिलाएँ</span>');
+
+// ================= I: the caveat =================
+var I = {};
+I.a = D('slip m', 'left:150px;top:330px;width:300px;height:230px;text-align:center', '<div style="font:400 60px/1.1 Yatra;margin-top:34px">21 में 1</div><div style="font:700 26px/1.3 Hind;margin-top:10px">मुफ़्त टोकन की<br>लॉटरी</div>');
+I.ne = D('o', 'left:450px;top:340px;width:168px;text-align:center;font:400 130px/1 Yatra;color:#FF6A58', '≠');
+I.b = D('slip n', 'left:618px;top:330px;width:300px;height:230px;text-align:center', '<div style="font:400 60px/1.1 Yatra;margin-top:34px;color:#FFF1D2">दर्शन</div><div style="font:700 26px/1.3 Hind;margin-top:10px;color:#B9A8EA">पूरे 10 दिन<br>का इंतज़ाम</div>');
+I.c = D('o', 'left:150px;top:640px;width:768px;text-align:center', '<div class="lab" style="font-size:44px">सिर्फ़ <span style="color:#FFB32C">20–21 दिसंबर</span> के<br>मुफ़्त टोकन का हिसाब</div>');
+
+// ================= J: 8.34 lakh =================
+var J = {};
+J.n = D('o', 'left:150px;top:300px;width:768px;text-align:center', '<div class="big gm" style="font-size:150px">0</div><div class="lab" style="font-size:42px">भक्तों के दर्शन की योजना</div>');
+J.num = J.n.querySelector('.big');
+J.bars = []; for (var ji = 0; ji < 10; ji++) J.bars.push(D('slip ' + (ji < 2 ? 'm' : 'n'), 'left:' + (150 + ji * 77) + 'px;top:760px;width:66px;height:200px', '<div style="position:absolute;left:0;right:0;bottom:12px;text-align:center;font:600 26px/1 Hind">' + (20 + ji) + '</div>'));
+J.cap = D('o', 'left:150px;top:990px;width:768px;text-align:center', '<div class="sm" style="font-size:32px">TTD की योजना (अनुमान), असली गिनती नहीं</div>');
+
+// ================= K: no token =================
+var K = {};
+K.s = D('slip n', 'left:170px;top:360px;width:728px;height:220px', '<div class="perf" style="left:520px"></div><div style="position:absolute;left:36px;top:24px"><div class="mono" style="font-size:22px">बिना टोकन</div><div style="font:400 70px/1.1 Yatra;margin-top:12px;color:#FFB32C">22–29 दिसंबर</div><div style="font:600 30px/1.2 Hind;margin-top:6px;color:#D9CFF2">सर्व दर्शन की कतार</div></div><div style="position:absolute;left:546px;top:50px;width:160px;display:flex;justify-content:center">' + icon('users', 110, '#FFF1D2', 1.4) + '</div>');
+K.p = D('o', 'left:150px;top:640px;width:768px;display:flex;justify-content:center', '<div style="display:flex;align-items:center;gap:18px;padding:18px 30px;border:2px solid #B9A8EA;border-radius:14px;background:rgba(15,10,34,.82)">' + icon('search', 54, '#FFB32C', 2) + '<span style="font:700 38px/1.25 Hind">तारीख़ें TTD की आधिकारिक साइट पर जाँचें</span></div>');
+K.tg = D('', 'left:150px;top:810px;width:768px;text-align:center', '<span class="tag">तारीख़ें बदल सकती हैं · publish-day check</span>');
+
+// ================= L: your turn =================
+var L = {};
+L.q = D('slip m', 'left:170px;top:330px;width:728px;height:280px;text-align:center', '<div style="font:400 58px/1.2 Yatra;padding:34px 40px">क्या आपने कभी तिरुपति का टोकन आज़माया?</div>');
+L.cm = D('o', 'left:170px;top:680px;width:340px;display:flex;align-items:center;gap:14px;justify-content:center;padding:16px 22px;border:2px solid #FFB32C;border-radius:12px;background:rgba(15,10,34,.82)', icon('message-circle', 58, '#FFB32C', 2) + '<span style="font:700 36px/1.2 Hind">कमेंट करें</span>');
+L.sd = D('o', 'left:558px;top:680px;width:340px;display:flex;align-items:center;gap:14px;justify-content:center;padding:16px 22px;border:2px solid #FFF1D2;border-radius:12px;background:rgba(15,10,34,.82)', icon('send', 58, '#FFF1D2', 2) + '<span style="font:700 36px/1.2 Hind">भेजें</span>');
+L.tx = D('o', 'left:150px;top:820px;width:768px;text-align:center', '<div class="lab" style="font-size:40px">उसे जो <span style="color:#FFB32C">तिरुपति</span> जाना चाहता है</div>');
+
+// ================= M: end card =================
+var M = {};
+M.pic = D('', 'left:390px;top:300px;width:300px;height:300px;border-radius:50%;overflow:hidden;border:6px solid #FFB32C;box-shadow:0 0 0 12px rgba(255,179,44,.2),0 18px 40px rgba(0,0,0,.55)', '<img src="img/nerd.jpg" style="width:100%;height:100%;object-fit:cover;position:static">');
+M.name = D('o', 'left:150px;top:650px;width:768px;text-align:center;font:400 84px/1 Yatra;color:#FFF1D2', 'nerdlogic.co');
+M.btns = D('o', 'left:150px;top:790px;width:768px', '<div style="display:flex;justify-content:center;gap:20px">' + [['thumb-up', 'LIKE'], ['share', 'SHARE'], ['bell-ringing', 'SUBSCRIBE']].map(function (b, i) { return '<div class="chip" style="display:flex;align-items:center;gap:12px;font:800 36px/1 Hind;padding:18px 24px;border-color:' + (i === 2 ? '#EE4B3F' : '#FFB32C') + ';color:' + (i === 2 ? '#fff' : '#FFB32C') + ';background:' + (i === 2 ? '#EE4B3F' : 'rgba(15,10,34,.82)') + '">' + icon(b[0], 34, i === 2 ? '#fff' : '#FFB32C', 2.2) + b[1] + '</div>'; }).join('') + '</div>');
+M.btn = M.btns.querySelectorAll('.chip');
+M.loop = stamp('left:200px;top:980px;width:668px', '33 लाख में 1.59 लाख', 'm');
+
+// ---------- captions ----------
+var CH = [];
+G.forEach(function (g) {
+  var ph = [], cur = [];
+  g.words.forEach(function (w, i) { cur.push(w); if (/[,।?!]$/.test(w[0]) || i === g.words.length - 1) { ph.push(cur); cur = []; } });
+  var len = function (a) { return a.map(function (w) { return w[0]; }).join(' ').length; };
+  var out = [];
+  ph.forEach(function (p) {
+    if (len(p) > 30) { var n = Math.ceil(len(p) / 28), per = Math.ceil(p.length / n); for (var k = 0; k < p.length; k += per) out.push(p.slice(k, k + per)); }
+    else if (out.length && len(out[out.length - 1]) + len(p) + 1 <= 30 && out[out.length - 1].g === g.id) out[out.length - 1] = out[out.length - 1].concat(p);
+    else out.push(p);
+    out[out.length - 1].g = g.id;
+  });
+  for (var k = out.length - 1; k > 0; k--) if (out[k].length <= 2 && len(out[k - 1]) + len(out[k]) <= 36) { var m = out[k - 1].concat(out[k]); out.splice(k - 1, 2, m); }
+  out.forEach(function (c) { CH.push({ g: g.id, w: c, t0: c[0][1] }); });
+});
+CH.forEach(function (c, i) { var n = CH[i + 1]; c.t1 = n ? Math.min(n.t0, c.w[c.w.length - 1][2] + .9) : DUR; if (n && n.t0 - c.t1 < .35) c.t1 = n.t0; });
+var capKey = '';
+function drawCap(t) {
+  var c = null; for (var i = 0; i < CH.length; i++) if (t >= CH[i].t0 - .06 && t < CH[i].t1) c = CH[i];
+  if (!c) { cap.innerHTML = ''; capKey = ''; cap.style.opacity = 0; return; }
+  cap.style.opacity = 1;
+  var txt = c.w.map(function (w) { return w[0]; }).join(' '), key = c.t0 + '|';
+  if (capKey !== key) { cap.innerHTML = c.w.map(function (w) { return '<span>' + w[0] + '</span>'; }).join(''); cap.style.fontSize = txt.length > 24 ? '48px' : '54px'; capKey = key; }
+  var sp = cap.children; for (var k = 0; k < sp.length; k++) sp[k].className = (t >= c.w[k][1] && t < c.w[k][2] + .05) ? 'on' : '';
+}
+
+// ---------- the frame ----------
+var OVX = [].slice.call(ov.querySelectorAll('.x')).filter(function (e) { return e !== eb; }), SVX = [].slice.call(sv.children).filter(function (e) { return e !== defs; });
+function hideAll() { OVX.forEach(hide); SVX.forEach(function (e) { sOp(e, 0); }); for (var k in CL) { CL[k].c.style.opacity = 0; CL[k].c.style.display = 'none'; } F.grid.forEach(function (c) { sOp(c, 0); }); }
+function sec(s) { return SCm[s]; }
+
+window.__seek = function (t) {
+  need = []; hideAll(); drawBg(t, 0); pc.clearRect(0, 0, 1080, 1920);
+  var credTxt = '', dimA = 0, bgA = 0, emb = .85, v, litv = [], lampA = 0, lampDim = 0, scn = SC.filter(function (s) { return t >= s[2]; }).pop()[0];
+  ebT.textContent = EB[scn]; show(eb, scn === 'M' ? 0 : 1);
+
+  // ---- A: hook. Frame 0 is composed: both numbers, the lamp row with one lit, the temple moving.
+  if ((v = vis('A', t)) > 0) {
+    var tD = wf('g1', 'डेढ़');
+    clip('01', v, t, 0, sec('A')[3], .6, 1, 1.0, 1.12, 0, 0, 20, -20, .62, .95); credTxt = CRED.r; dimA = .12;
+    show(A.l1, v * (t < .01 ? 1 : eo(u(t, 0, .3))), 0, 1 + .02 * Math.sin(t * 2.4));
+    show(A.l2, v * (t < .01 ? 1 : eo(u(t, 0, .3))), 0, 1 + (t > tD ? .05 * (1 - u(t, tD, .5)) : 0));
+    show(A.tag, v * eo(u(t, .5, .4)));
+    litv[10] = 1; lampA = v; lampDim = 1; bgA = .5;
+  }
+  // ---- B: ten days
+  if ((v = vis('B', t)) > 0) {
+    var b0 = sec('B')[2], b1 = sec('B')[3], span = b1 - b0, tDay = wf('g2', 'दस'), tCal = b0 + span * .56;
+    if (t < b0 + span * .30) { clip('02', v, t, b0, b0 + span * .30, 0, 1, 1.0, 1.08, 0, -10, 0, 0, .66, .95); credTxt = CRED.r; show(B.chip1, v * eo(u(t, b0 + .1, .35)), (1 - eo(u(t, b0 + .1, .35))) * 18); }
+    else if (t < tCal) { clip('03', v, t, b0 + span * .30, tCal, .2, 1, 1.0, 1.1, 0, 0, 0, -16, .7, .98); credTxt = CRED.r; show(B.chip2, v * eo(u(t, b0 + span * .30 + .05, .35)), (1 - eo(u(t, b0 + span * .30 + .05, .35))) * 18); }
+    if (t >= tCal - .1) {
+      var kc = eo(u(t, tCal - .1, .4)); dimA = .72 * kc; bgA = kc;
+      B.sl.forEach(function (s, i) { var tt = tCal + i * .09, k2 = u(t, tt, .38); show(s, v * eo(k2), (1 - eo(k2)) * 30, .94 + .06 * back(k2)); if (i === 0 || i === 1) {} });
+      show(B.cap1, v * eo(u(t, tCal + .9, .4)));
+    }
+    lampA = v; lampDim = 1; litv[10] = 1; if (t >= tCal) bgA = Math.max(bgA, v);
+  }
+  // ---- C: e-DIP
+  if ((v = vis('C', t)) > 0) {
+    var c0 = sec('C')[2], c1 = sec('C')[3], cm = c0 + (c1 - c0) * .38;
+    if (t < cm + .2) { clip('05', v * (1 - u(t, cm, .2)), t, c0, cm + .2, .3, 1, 1.0, 1.1, 0, 0, 0, 0, .78, 1); credTxt = CRED.a; show(C.chip, v * eo(u(t, c0 + .15, .35)), (1 - eo(u(t, c0 + .15, .35))) * 18); }
+    if (t >= cm - .05) {
+      var kc2 = eo(u(t, cm - .05, .4)); dimA = .72 * kc2; bgA = kc2;
+      show(C.s1, v * eo(u(t, cm, .4)), (1 - eo(u(t, cm, .4))) * 36, .96 + .04 * back(u(t, cm, .45)));
+      show(C.s2, v * eo(u(t, wf('g3', 'नतीजा') - .4, .4)), (1 - eo(u(t, wf('g3', 'नतीजा') - .4, .4))) * 36);
+      show(C.s3, v * eo(u(t, wf('g3', 'लॉटरी') - .1, .4)));
+    }
+    lampA = v; lampDim = 1; litv[10] = 1;
+  }
+  // ---- D: 33 lakh
+  if ((v = vis('D', t)) > 0) {
+    var d0 = sec('D')[2], kd = eo(u(t, d0 + .15, 1.5)); dimA = .8; bgA = 1;
+    Dd.num.textContent = inr(REG * kd); show(Dd.n, v * eo(u(t, d0, .3)), 0, 1 + .02 * Math.sin(t * 3));
+    Dd.ch.forEach(function (c, i) { var k = u(t, d0 + .5 + i * .3, .38); show(c, v * eo(k), (1 - eo(k)) * 24); });
+    show(Dd.sc, v * eo(u(t, d0 + 1.2, .4)));
+    // 3,300 dots, one per 1,000 devotees, fill in as the counter runs
+    pc.save(); pc.globalAlpha = v;
+    var nDots = Math.floor(3300 * kd);
+    for (var q = 0; q < 3300; q++) { var cxq = 150 + (q % 100) * 7.68 + 3.8, cyq = 700 + Math.floor(q / 100) * 5.9; pc.fillStyle = q < nDots ? 'rgba(255,241,210,.9)' : 'rgba(185,168,234,.14)'; pc.fillRect(cxq - 2.4, cyq - 2.2, 4.8, 4.4); }
+    pc.restore();
+    lampA = v; lampDim = 1; litv[10] = 1;
+  }
+  // ---- E: division, 1 in 21
+  if ((v = vis('E', t)) > 0) {
+    var e0 = sec('E')[2], tB = wf('g5', 'भाग'), tI = wf('g5', 'इक्कीस'), tO = wf('g5', 'एक');
+    clip('09', v, t, e0, sec('E')[3], 0, .95, 1.0, 1.1, 0, 0, 10, -10, .5, 1); credTxt = CRED.a; dimA = .3;
+    show(E.a, v * eo(u(t, e0 + .1, .4)), (1 - eo(u(t, e0 + .1, .4))) * 24);
+    show(E.op, v * eo(u(t, tB, .3))); show(E.b, v * eo(u(t, tB + .3, .4)), (1 - eo(u(t, tB + .3, .4))) * 24);
+    show(E.eq, v * eo(u(t, tB + .9, .3))); E.num.textContent = (RATIO * eo(u(t, tB + 1.0, .8))).toFixed(2);
+    show(E.res, v * eo(u(t, tB + 1.0, .3)));
+    show(E.st, v * eo(u(t, tO - .2, .4)), 0, 1 + .25 * (1 - back(u(t, tO - .2, .5))), 0, -4);
+    lampA = v; lampDim = 1; for (var z = 0; z < 21; z++) litv[z] = z === 10 ? 1 : 0; litv[10] = 1;
+    var kl = u(t, tI, .9); for (z = 0; z < 21; z++) if (z !== 10) litv[z] = 0;
+  }
+  // ---- F: 4.8 %
+  if ((v = vis('F', t)) > 0) {
+    var f0 = sec('F')[2], tC = wf('g6', 'पौने'); dimA = .86; bgA = 1;
+    show(F.big, v * eo(u(t, f0 + .05, .35)), 0, 1 + .03 * Math.sin(t * 3));
+    var nf = Math.round(100 * u(t, f0 + .4, .9));
+    F.grid.forEach(function (c, i) { var on = i < nf; sOp(c, v); c.setAttribute('fill', i < 5 && on ? '#FFB32C' : (on ? '#FF6A58' : '#3B2D70')); c.setAttribute('opacity', v * (on ? (i < 5 ? 1 : .55 + .1 * Math.sin(t * 2 + i)) : .55)); });
+    show(F.k1, v * eo(u(t, tC + .5, .4))); show(F.tg, v * eo(u(t, tC + .8, .4)));
+    lampA = v; lampDim = 1; litv[10] = 1;
+  }
+  // ---- H: token days vs no-token days
+  if ((v = vis('H', t)) > 0) {
+    var h0 = sec('H')[2], h1 = sec('H')[3], hm = h0 + (h1 - h0) * .5;
+    if (t < hm) { clip('12', v * (1 - u(t, hm - .2, .3)), t, h0, hm, .4, .8, 1.0, 1.06, 0, 0, 0, 0, .62, 1.05); credTxt = CRED.r; }
+    else { clip('14', v, t, hm - .1, h1, .3, .8, 1.0, 1.12, 0, 0, 0, -20, .5, 1); credTxt = CRED.r; }
+    dimA = .55;
+    H.sl.forEach(function (s, i) { var tt = h0 + .25 + i * .08, k2 = u(t, tt, .36); show(s, v * eo(k2), (1 - eo(k2)) * 26, .94 + .06 * back(k2)); });
+    show(H.l1, v * eo(u(t, wf('g7', 'बीस') - .1, .4))); show(H.l2, v * eo(u(t, wf('g7', 'सर्व') - .3, .4))); show(H.tg, v * eo(u(t, wf('g7', 'सर्व') + .4, .4)));
+    lampA = v; lampDim = 1; litv[10] = 1;
+  }
+  // ---- I: the caveat
+  if ((v = vis('I', t)) > 0) {
+    var i0 = sec('I')[2], tN = wf('g8', 'सिर्फ़');
+    clip('15', v, t, i0, sec('I')[3], 0, .9, 1.0, 1.1, 0, 0, 0, 0, .6, 1); credTxt = CRED.a; dimA = .38;
+    show(I.a, v * eo(u(t, i0 + .15, .4)), (1 - eo(u(t, i0 + .15, .4))) * 30, 1, 0, -2);
+    show(I.ne, v * eo(u(t, wf('g8', 'हिसाब') - .2, .3)), 0, 1 + .3 * (1 - back(u(t, wf('g8', 'हिसाब') - .2, .5))));
+    show(I.b, v * eo(u(t, wf('g8', 'दर्शन') - .3, .4)), (1 - eo(u(t, wf('g8', 'दर्शन') - .3, .4))) * 30, 1, 0, 2);
+    show(I.c, v * eo(u(t, tN + .2, .4)));
+    lampA = v; lampDim = 1; litv[10] = 1;
+  }
+  // ---- J: 8.34 lakh
+  if ((v = vis('J', t)) > 0) {
+    var j0 = sec('J')[2], kj = eo(u(t, wf('g9', 'आठ') - .1, 1.2));
+    clip('17', v, t, j0, sec('J')[3], 0, .9, 1.0, 1.1, 0, 0, 0, -10, .46, 1); credTxt = CRED.r; dimA = .45;
+    J.num.textContent = inr(PLAN * kj); show(J.n, v * eo(u(t, j0 + .1, .35)));
+    J.bars.forEach(function (b, i) { var k = u(t, j0 + .6 + i * .08, .4); show(b, v * eo(k), (1 - eo(k)) * 26); });
+    show(J.cap, v * eo(u(t, j0 + 1.6, .4)));
+    lampA = v; lampDim = 1; litv[10] = 1;
+  }
+  // ---- K: no token, check the site
+  if ((v = vis('K', t)) > 0) {
+    var k0 = sec('K')[2];
+    clip('07', v, t, k0, sec('K')[3], 0, .85, 1.0, 1.1, 0, 0, 0, -16, .5, 1); credTxt = CRED.r; dimA = .4;
+    show(K.s, v * eo(u(t, k0 + .15, .4)), (1 - eo(u(t, k0 + .15, .4))) * 30);
+    show(K.p, v * eo(u(t, wf('g10', 'तारीख़ें') - .2, .4)), (1 - eo(u(t, wf('g10', 'तारीख़ें') - .2, .4))) * 20);
+    show(K.tg, v * eo(u(t, wf('g10', 'जाँच') - .2, .4)));
+    lampA = v; lampDim = 1; litv[10] = 1;
+  }
+  // ---- L: your turn (the lamp lights spread from the one)
+  if ((v = vis('L', t)) > 0) {
+    var l0 = sec('L')[2], tSend = wf('g11', 'भेजिए');
+    clip('20', v, t, l0, sec('L')[3], 0, .95, 1.0, 1.1, 0, 0, 0, -10, .6, 1); credTxt = CRED.a; dimA = .34;
+    show(L.q, v * eo(u(t, l0 + .15, .4)), (1 - eo(u(t, l0 + .15, .4))) * 30);
+    show(L.cm, v * eo(u(t, wf('g11', 'कमेंट') - .1, .4)), (1 - eo(u(t, wf('g11', 'कमेंट') - .1, .4))) * 20);
+    show(L.sd, v * eo(u(t, tSend - .2, .4)), (1 - eo(u(t, tSend - .2, .4))) * 20);
+    show(L.tx, v * eo(u(t, wf('g11', 'जो') - .1, .4)));
+    lampA = v; lampDim = 0; for (var y2 = 0; y2 < 21; y2++) { var dist = Math.abs(y2 - 10); litv[y2] = y2 === 10 ? 1 : eo(u(t, tSend + dist * .09, .35)); }
+  }
+  // ---- M: end card
+  if ((v = vis('M', t)) > 0) {
+    var m0 = sec('M')[2], kt = u(t, DUR - 1.4, 1.2);
+    clip('22', v, t, m0, DUR, 0, .8, 1.0, 1.08, 0, 0, 0, 0, .34 + .26 * kt, 1); credTxt = CRED.r; dimA = .45 - .2 * kt;
+    show(M.pic, v * eo(u(t, m0 + .1, .35)), 0, .9 + .1 * back(u(t, m0 + .1, .45)));
+    show(M.name, v * eo(u(t, m0 + .3, .35))); show(M.btns, v * eo(u(t, m0 + .5, .35)));
+    var bi = Math.floor((t - m0) / .8) % 3; for (var b = 0; b < 3; b++) M.btn[b].style.transform = 'scale(' + (b === bi && t > m0 + .6 ? 1.1 : 1) + ')';
+    show(M.loop, v * eo(u(t, DUR - 1.8, .4)), 0, 1 + .03 * Math.sin(t * 6));
+    lampA = v; lampDim = 0; for (var y3 = 0; y3 < 21; y3++) litv[y3] = 1;
+  }
+  document.getElementById('dim').style.opacity = dimA;
+  drawBg(t, bgA); lampRow(t, lampA, litv, lampDim);
+  drawFx(t, emb);
+  cred.textContent = credTxt; cred.style.opacity = credTxt ? 1 : 0;
+  drawCap(t);
+  return Promise.all(need);
+};
+window.EV = EV;
+var faces = ['400 100px Yatra', '700 30px Hind', '600 30px Hind', '500 30px Hind', '700 24px Azeret', '500 24px Azeret'];
+Promise.all(faces.map(function (f) { return document.fonts.load(f, 'तिरुपति 0123 ABC'); })).then(function () { return document.fonts.ready; }).catch(function () {}).then(function () {
+  var vids = Object.keys(CL).map(function (k) { var v = CL[k].v; return new Promise(function (res) { if (v.readyState >= 2) return res(); v.addEventListener('loadeddata', function () { res(); }); v.addEventListener('error', function () { res(); }); setTimeout(res, 20000); }); });
+  return Promise.all(vids);
+}).then(function () { return window.__seek(0); }).then(function () { window.__ready = true; });
+})();
+</script></body></html>
