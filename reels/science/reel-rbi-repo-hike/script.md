@@ -66,3 +66,36 @@ CLIP = Grok Imagine 480p clip from a reference still, supplied by Muse (upscaled
 
 ## Voice plan
 OmniVoice clone from the creator's liked opening take, speed 1.0, 9 breath groups g1–g9 (1–2 sentences, 5–9 s), no tempo change; pauses by `pause_rules` (, 0.26 · sentence 0.55 · ? 0.90 · reveal 0.95, ±12%) over room tone matched to the take's noise floor; Whisper coverage 0.93–1.08 per take (rephrase + re-roll, never split); pronunciation listen on repo/EMI/₹1,595/₹43,391/₹44,986/floating/fixed. Status: **not started** — OmniVoice is not installed in this session and no reference take was supplied (see report).
+
+---
+## Build record (10 Dec 2026)
+
+### Style (Lemo-Opuscar record)
+- **Slug:** `caption-news` (runner-up `data-physical`, with `bauhaus-shapes` for the end-card geometry). Read `assets/lemo-styles/styles/caption-news/STYLE.md` in full.
+- **Why it fits:** a money-news explainer whose whole job is "one number, shown, sourced, dated". Footage ground + slammed headline with one keyword block + rolling numbers with source tags + ledger-card data panels + hard cuts is exactly that grammar.
+- **Invariants kept:** (1) real-footage-style ground on CLIP shots with a headline slam whose key word sits on a colour block; (2) every figure carries its source/date tag and rolls on its spoken word; (3) hard cuts on the beat (a slab wipe is the only transition).
+- **Adapted:** 9:16 layout with the caption band at y 1330–1480 (plain 54 px Hindi, no background); own palette (ledger-green ground, amber = RBI/key number, red = what you pay extra, green = saver/FD, cream = paper, brand lime only on the end card); fonts Khand 700 (new, vendored) + Hind 600 (new, vendored) + JetBrains Mono; component language = clip-corner ledger cards with hard offset shadow, flag-shaped chips, a scrolling rate ticker.
+- **Not copied:** no demo layouts or text.
+
+### Benchmark to beat (previous finance/number reel: `reel-ipl-swap-purse`, `reel-ai-reads-tokens`)
+What this reel does that they did not: (1) a hook where the real answer (₹1,595) is on screen and rolling at frame 0; (2) **every figure is dated and sourced on screen**, with the two assumptions printed as cards; (3) a **honest zoom-in** (bar chart with a labelled broken axis) instead of a misleading tiny gap; (4) **a live rate ticker (REPO / SDF / MSF / Bank Rate)** and a repo chip that flips 5.50% → 6.00% on the spoken word and stays as the through-line.
+
+### Asset families used (8; ≥5 required)
+1. AI video clips (Grok Imagine, 12 shots, graded/upscaled 480p → 1080p) — shots 1,2,3,5,7,8,9,12,15,18,20,22.
+2. Canvas data objects built per claim: rate gauge (4), flow pipes (6), odometer (1,10), bars + zoom (11), calendar (13), 240-tile tower (14), ladder (15), switch cards (16), fixed/floating lines (17), slow-vs-fast lines (19), comment buttons (21).
+3. Kinetic type: headline slam with keyword block, stamps with shake, rolling numbers.
+4. Icons drawn in code (bank, house, ₹ coin, heart, send arrow, bell, lock).
+5. Brand mark (nerdlogic profile) + end card.
+6. Ticker/marquee texture (rate strip).
+7. Audio: code-made score (4 sections), event SFX on picture moments, designed voice.
+8. Captions (plain Hindi, word highlight).
+Scene mix: no two neighbouring shots use the same primary family (clip ↔ data object alternate; the only same-type neighbours are 16→17 (cards→lines) and 13→14 (calendar→tiles), both different objects).
+
+### Clip gate decisions
+Muse flags handled: shot 7 uses its later window (4.2 s+, coins stacking, notes blurred; the first 2 s show a legible ₹2000 note with garbled text); shot 22 uses 0.0–2.5 s (paper text tiny); shot 15's tractor badge is covered by the ladder card for the whole shot; shot 9's edge numerals are blurred (box blur at x 0–170, y 1400–1630); shot 3's empty statement boxes are intended (numbers come from overlays). Clips are labelled "AI VIDEO · ILLUSTRATIVE" on screen.
+
+### Audio brief (per section)
+tense (0–7.5): kick every beat, riser; main (7.5–32.5): groove + marimba arps; calm (32.5–47.6): no drums, pad + marimba; build (47.6–57.5): drums return, riser into the end card; end (57.5–60): bright resolve chord + pings. SFX on moments: hook slam 0.05, EMI chip 3.05, "कैसे?" 6.4, gauge click 9.30 / swing 9.62 / stamp 9.80, flow nodes 13.0–13.4, pipe turns red 14.45, odometer ticks 21.3–23.3, bars 24.4, stamp 26.55, calendar 28.85–29.9, tiles 30.55–31.8, switch 38.4, send whoosh 48.4, stamp 55.05, like/share/subscribe pings on their words, end-card hit 57.55. No Openverse file was needed (all SFX are code-made, so there is nothing to credit).
+
+### Worker pool
+No cloud worker sessions were used or created for this reel (voice ran in this session; render is ~3.5 min).
