@@ -37,7 +37,7 @@ var S1 = 0, S1b = gs('g1') + 1.25;
 // ===== g1: hook =====
 shot(S1, function (el, o) {
   o.im = photo(el, 'bars'); E('div', 'grade', '', null, el);
-  o.dt = E('div', 'dtag', 'left:150px;top:176px', '4 दिसंबर 2026 · दिल्ली', el);
+  o.dt = E('div', 'dtag', 'left:150px;top:170px;font-size:40px', '4 Dec 2026 · दिल्ली का भाव', el);
   o.eb = E('div', 'y', 'position:absolute;left:150px;top:300px;font-size:88px;color:#ffe3a0', 'एक दिन में', el);
   o.big = E('div', 'y', 'position:absolute;left:140px;top:410px;font-size:212px;line-height:1;color:#ff5b3a;transform-origin:0 50%', '−₹2,800', el);
   o.sub = E('div', 'd', 'position:absolute;left:150px;top:660px;font-size:44px;color:#f6ead0;text-shadow:0 3px 10px rgba(0,0,0,.7)', '10 ग्राम सोना · 99.9% शुद्ध', el);
