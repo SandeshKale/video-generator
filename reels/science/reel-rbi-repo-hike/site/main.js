@@ -35,11 +35,11 @@ function chrome(t,n){
   if(n===24) return;
   var a=clamp(u(t,.0,.01));
   ctx.fillStyle=C.amber; ctx.beginPath(); ctx.arc(160,174,8,0,7); ctx.fill();
-  T('RBI · 4 दिसंबर 2026',182,174,{f:'Hind',w:600,s:28,c:C.text,sh:1,mw:420});
+  T('RBI · 4 दिसंबर 2026',182,174,{f:'Hind',w:600,s:32,c:C.text,sh:1,mw:420});
   var fl=u(t,9.62,.5); var v=t<9.62?'5.50%':'6.00%';
   ctx.save(); if(fl>0&&fl<1){ctx.globalAlpha=1;}
-  T('REPO '+v,918,174,{f:'JBM',w:700,s:28,c:t<9.62?C.muted:C.amber,a:'right',sh:1}); ctx.restore();
-  if(CLIPS[n]) T('AI VIDEO · ILLUSTRATIVE',918,1520,{f:'JBM',w:500,s:22,c:'rgba(244,238,220,.8)',a:'right',sh:1});
+  T('REPO '+v,918,174,{f:'JBM',w:700,s:32,c:t<9.62?C.muted:C.amber,a:'right',sh:1}); ctx.restore();
+  if(CLIPS[n]) T('AI VIDEO · ILLUSTRATIVE',918,216,{f:'JBM',w:700,s:32,c:'rgba(244,238,220,.95)',a:'right',sh:1});
 }
 function wipe(t){
   for(var i=1;i<S.length-1;i++){ var tb=S[i], p=u(t,tb-.11,.26); if(p>0&&p<1){ var x=-420+1920*p, w=300, sk=170;
