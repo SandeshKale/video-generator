@@ -1,0 +1,166 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<style>
+@font-face{font-family:'Yatra';font-weight:400;src:url(fonts/yatra-one-devanagari-400-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'Yatra';font-weight:400;src:url(fonts/yatra-one-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2192,U+20B9;font-display:block}
+@font-face{font-family:'Barlow';font-weight:800;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2192,U+20B9;font-display:block}
+@font-face{font-family:'JB';font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2022,U+2026,U+2192,U+20B9;font-display:block}
+@font-face{font-family:'Mukta';font-weight:800;src:url(fonts/mukta-devanagari-800-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'Mukta';font-weight:700;src:url(fonts/mukta-devanagari-700-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'Mukta';font-weight:800;src:url(fonts/mukta-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2192,U+20B9;font-display:block}
+@font-face{font-family:'Mukta';font-weight:700;src:url(fonts/mukta-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2192,U+20B9;font-display:block}
+:root{--ink:#0A0D12;--panel:#10151C;--line:#2B3441;--av:#2FD27A;--du:#F0A23B;--ivory:#F4F1E8;--red:#FF4D4D;--mist:#9AA7B4}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-family:'Mukta',sans-serif;color:var(--ivory)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+.clip{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;display:none}
+#shade{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(8,10,14,.62) 0%,rgba(8,10,14,.18) 34%,rgba(8,10,14,0) 52%,rgba(8,10,14,.34) 74%,rgba(8,10,14,.66) 100%)}
+#ov{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:3;pointer-events:none}
+#wipe{position:absolute;left:-300px;top:-200px;width:340px;height:2320px;z-index:5;pointer-events:none;transform-origin:50% 50%;display:none}
+.a{position:absolute}
+.disp{font-family:'Yatra','Mukta',serif;font-weight:400;line-height:1.12}
+.bar{font-family:'Barlow','Mukta',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.mono{font-family:'JB','Mukta',monospace;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
+.card{position:absolute;background:rgba(14,19,26,.94);border:3px solid var(--line);border-top:9px solid var(--acc,#F4F1E8);border-radius:6px;overflow:hidden}
+.tag{display:inline-block;padding:6px 14px;font:700 24px/1.1 'JB';letter-spacing:.1em;text-transform:uppercase;color:#0A0D12;background:var(--acc,#F4F1E8)}
+.key{display:inline-block;background:var(--av);color:#0A0D12;padding:14px 16px 2px;margin:0 4px;line-height:1.05}
+#cap{position:absolute;left:150px;width:768px;top:1342px;height:130px;text-align:center;font:800 44px/1.3 'Mukta';color:var(--ivory);z-index:6;-webkit-text-stroke:6px rgba(6,8,12,.92);paint-order:stroke fill;text-shadow:0 3px 8px rgba(0,0,0,.7)}
+#cap span{display:inline-block;margin:0 .14em}#cap .on{color:#FFD166}
+</style></head><body><div id="stage"><div id="shade"></div><div id="ov"></div><div id="wipe"></div><div id="cap"></div></div>
+<script src="timing.js"></script><script src="clips.js"></script>
+<script>
+(function () {
+var T = window.TIMING, G = T.groups, DUR = T.dur; window.__reelDurationSec = DUR; window.__ready = false;
+var AV = '#2FD27A', DU = '#F0A23B', IV = '#F4F1E8', INK = '#0A0D12', MIST = '#9AA7B4';
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function u(t, t0, d) { return clamp((t - t0) / d, 0, 1); }
+function eo(x) { return 1 - Math.pow(1 - x, 3); }
+function eio(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function back(x) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+var Gm = {}; G.forEach(function (g) { Gm[g.id] = g; });
+function gs(id) { return Gm[id].start; } function ge(id) { return Gm[id].end; }
+function WS(id, sub, k) { var w = Gm[id].words, n = 0; for (var i = 0; i < w.length; i++) if (w[i][0].indexOf(sub) >= 0) { if (n === (k || 0)) return w[i][1]; n++; } window.__ws = (window.__ws || []).concat([id + ':' + sub]); return Gm[id].start; }
+function WE(id, sub, k) { var w = Gm[id].words, n = 0; for (var i = 0; i < w.length; i++) if (w[i][0].indexOf(sub) >= 0) { if (n === (k || 0)) return w[i][2]; n++; } return Gm[id].end; }
+var stage = document.getElementById('stage'), ov = document.getElementById('ov'), cap = document.getElementById('cap'), wipe = document.getElementById('wipe');
+function D(cls, css, html, par) { var e = document.createElement('div'); e.className = cls; e.style.cssText = css || ''; e.innerHTML = html || ''; (par || ov).appendChild(e); e.__d = e.style.display; return e; }
+function show(e, v) { e.style.display = v ? (e.__d || '') : 'none'; }
+// show e on [t0,t1): pop-in (back ease) + fade-out; returns local progress (0 when hidden)
+function at(e, t, t0, t1, o) { o = o || {}; var on = t >= t0 && t < t1; show(e, on); if (!on) return 0; var p = u(t, t0, o.d || .42), q = back(p), fo = t1 - t < .22 ? (t1 - t) / .22 : 1; e.style.opacity = Math.min(1, p * 3) * fo; e.style.transform = 'translate(0px,' + ((1 - q) * (o.dy == null ? 28 : o.dy)) + 'px) scale(' + (1 - (1 - q) * (o.sc || 0)) + ') rotate(' + (o.rot || 0) + 'deg)'; if (o.dx) { var rv = (1 - eo(p)) * 100; e.style.clipPath = o.dx < 0 ? 'inset(0 ' + rv + '% 0 0)' : 'inset(0 0 0 ' + rv + '%)'; } return p; }
+// ---------------- clips ----------------
+var VID = {}; Object.keys(window.CLIPS).forEach(function (n) { var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = window.CLIPS[n]; v.className = 'clip'; stage.insertBefore(v, document.getElementById('shade')); VID[n] = v; });
+function whenReady(v) { return new Promise(function (res) { if (v.readyState >= 1) return res(); v.addEventListener('loadedmetadata', function () { res(); }, { once: true }); setTimeout(res, 8000); }); }
+function seekVid(v, tt) { return new Promise(function (res) { var done = false; function f() { if (done) return; done = true; v.removeEventListener('seeked', f); requestAnimationFrame(function () { requestAnimationFrame(res); }); } if (Math.abs(v.currentTime - tt) < 0.002 && v.readyState >= 2) return f(); v.addEventListener('seeked', f); v.currentTime = tt; setTimeout(f, 2500); }); }
+function SCHED() {
+  var b = function (id) { return gs(id) - .1; };
+  var mid4 = WS('g4', 'आधी') - .15, mid7 = WS('g7', 'इन्फिनिटी') - .15, mid9 = WS('g9', 'दोस्त') - .1;
+  var L = [['s01', 0, b('g2')], ['s02', b('g2'), b('g3')], ['s03', b('g3'), b('g4')], ['s05', b('g4'), mid4], ['s07', mid4, b('g5')], ['s09', b('g5'), b('g6')], ['s12', b('g6'), b('g7')], ['s14', b('g7'), mid7], ['s15', mid7, b('g8')], ['s17', b('g8'), b('g9')], ['s20', b('g9'), mid9], ['s22', mid9, DUR + 1]];
+  return L.map(function (e) { var span = e[2] - e[1]; return [e[0], e[1], e[2], Math.max(.6, Math.min(1, 5.95 / span))]; });
+}
+var SC_ = null;
+function clipFor(t) { if (!SC_) SC_ = SCHED(); for (var k = 0; k < SC_.length; k++) { var e = SC_[k]; if (t >= e[1] && t < e[2]) return { n: e[0], tt: Math.min(5.98, (t - e[1]) * e[3]), p: (t - e[1]) / (e[2] - e[1]), e: e }; } return null; }
+// ---------------- persistent package: brand plate, split rule, AI tag, strap ----------------
+var brand = D('a', 'left:150px;top:150px;width:262px;height:48px;transform:skewX(-12deg);background:#F4F1E8;display:flex;align-items:center;justify-content:center;gap:10px', '<span class="bar" style="font-size:34px;color:#0A0D12;letter-spacing:.06em;transform:skewX(12deg)">DUNESDAY</span>');
+var rule1 = D('a', 'left:150px;top:210px;height:8px;background:' + AV), rule2 = D('a', 'top:210px;height:8px;background:' + DU);
+var aiTag = D('a mono', 'right:162px;top:154px;font-size:22px;padding:9px 14px;color:#EEF2F6;background:rgba(10,13,18,.9);border:2px solid #9AA7B4;white-space:nowrap', 'AI VIDEO · फ़िल्म से नहीं');
+var strap = D('a', 'left:150px;top:1168px;width:768px;height:112px;transform-origin:50% 100%');
+var sTab = D('a mono', 'left:0;top:-30px;font-size:22px;padding:5px 14px;color:#0A0D12', '', strap), sBody = D('a', 'left:0;top:4px;width:768px;height:108px;background:rgba(10,13,18,.95);border-left:12px solid #F4F1E8;display:flex;align-items:center;padding:0 22px', '', strap);
+var sTxt = D('disp', 'font-size:50px;line-height:1.15;white-space:nowrap', '', sBody);
+var STRAP = { g1: ['BREAKING', 'आयरन मैन → डॉक्टर डूम', AV], g2: ['RDJ · वापसी', 'सात साल बाद, अब विलेन', AV], g3: ['पहली बार', 'तीनों टीमें एक साथ', AV], g4: ['INDIA · बुकिंग', 'एडवांस ₹155 Cr+ (gross)', AV], g5: ['18 DEC', 'ड्यून पार्ट थ्री', DU], g6: ['VS', 'साम्राज्य बनाम रेत', DU], g7: ['SCREENS', 'IMAX बनाम Infinity Vision', DU], g8: ['आपकी बारी', 'पहले कौन सी? A या D', IV], g9: ['COMMENT', 'A = Avengers · D = Dune', IV] };
+// ---------------- scene objects ----------------
+var h1 = D('a', 'left:150px;top:236px;width:768px;padding:20px 28px 22px;background:rgba(10,13,18,.9);border-left:14px solid ' + AV, '<div class="disp" style="font-size:112px">आयरन मैन</div><div class="disp" style="font-size:112px">अब <span class="key">विलेन</span> है?</div>');
+var h1b = D('a mono', 'left:150px;top:690px;font-size:28px;padding:10px 16px;color:#0A0D12;background:' + AV, 'Robert Downey Jr. → Doctor Doom');
+var tl = D('card', 'left:150px;top:250px;width:768px;height:380px;--acc:' + AV, '<div class="mono" style="position:absolute;left:24px;top:24px;font-size:26px;color:' + MIST + '">ENDGAME · 2019</div><div class="mono" style="position:absolute;right:24px;top:24px;font-size:26px;color:' + AV + '">DOOMSDAY · 2026</div><div id="tlline" class="a" style="left:40px;top:128px;height:10px;width:0;background:' + AV + '"></div><div class="a" style="left:40px;top:116px;width:34px;height:34px;border-radius:50%;background:#F4F1E8"></div><div id="tlend" class="a" style="left:694px;top:116px;width:34px;height:34px;border-radius:50%;background:' + AV + '"></div><div id="tlmid" class="bar" style="position:absolute;left:0;width:768px;top:168px;text-align:center;font-size:110px;color:#F4F1E8">7 साल</div><div class="disp" style="position:absolute;left:24px;bottom:18px;font-size:36px;color:#F4F1E8">आयरन मैन मरा · डूम लौटा</div>');
+var tiles = ['AVENGERS', 'FANTASTIC FOUR', 'X-MEN'].map(function (n, i) { return D('card', 'left:150px;top:' + (250 + i * 140) + 'px;width:768px;height:124px;--acc:' + AV + ';display:flex;align-items:center;padding:0 28px;gap:20px', '<span class="mono" style="font-size:24px;color:' + MIST + '">0' + (i + 1) + '</span><span class="bar" style="font-size:78px;color:#F4F1E8">' + n + '</span>'); });
+var firstStamp = D('a disp', 'left:190px;top:690px;width:688px;padding:12px 10px 8px;text-align:center;font-size:58px;color:#F4F1E8;border:5px solid #F4F1E8;background:rgba(10,13,18,.88);transform-origin:50% 50%', 'पहली बार · एक साथ');
+var adv = D('card', 'left:150px;top:250px;width:768px;height:330px;--acc:' + AV, '<div class="mono" style="position:absolute;left:24px;top:22px;font-size:26px;color:' + MIST + '">INDIA · ADVANCE BOOKING</div><div id="advn" class="bar" style="position:absolute;left:24px;top:62px;font-size:210px;color:#F4F1E8"></div><div class="mono" style="position:absolute;left:24px;bottom:20px;font-size:23px;color:' + AV + '">GROSS · SACNILK · 10 DEC · INCL. BLOCKED SEATS</div>');
+var day1 = D('card', 'left:150px;top:610px;width:768px;height:230px;--acc:' + AV, '<div class="mono" style="position:absolute;left:24px;top:20px;font-size:24px;color:' + MIST + '">17 DEC · पहला दिन</div><div class="bar" style="position:absolute;right:24px;top:14px;font-size:64px;color:#F4F1E8">₹65 Cr+</div><div class="a" style="left:24px;top:108px;width:720px;height:44px;background:#2B3441"></div><div id="d1fill" class="a" style="left:24px;top:108px;height:44px;width:0;background:' + AV + '"></div><div class="mono" style="position:absolute;left:24px;top:168px;font-size:22px;color:' + MIST + '">कुल एडवांस का लगभग 42%</div>');
+var mid = D('card', 'left:150px;top:250px;width:768px;height:330px;--acc:' + DU + ';display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px', '<div class="mono" style="font-size:26px;color:' + MIST + '">आधी रात के शो</div><div id="clock" class="bar" style="font-size:230px;color:#F4F1E8"></div><div class="mono" style="font-size:23px;color:' + DU + '">तेज़ी से बिक रहे · SACNILK</div>');
+var dtA = D('card', 'left:150px;top:250px;width:768px;height:250px;--acc:' + AV + ';display:flex;align-items:center;gap:26px;padding:0 28px', '<div style="text-align:center"><div class="mono" style="font-size:26px;color:' + MIST + '">THU</div><div id="dA" class="bar" style="font-size:150px;color:#F4F1E8;transform-origin:50% 0">17</div><div class="mono" style="font-size:26px;color:' + AV + '">DEC</div></div><div><div class="bar" style="font-size:78px;color:' + AV + '">AVENGERS</div><div class="bar" style="font-size:78px;color:#F4F1E8">DOOMSDAY</div></div>');
+var dtB = D('card', 'left:150px;top:560px;width:768px;height:250px;--acc:' + DU + ';display:flex;align-items:center;gap:26px;padding:0 28px', '<div style="text-align:center"><div class="mono" style="font-size:26px;color:' + MIST + '">FRI</div><div id="dB" class="bar" style="font-size:150px;color:#F4F1E8;transform-origin:50% 0">18</div><div class="mono" style="font-size:26px;color:' + DU + '">DEC</div></div><div><div class="bar" style="font-size:78px;color:' + DU + '">DUNE</div><div class="bar" style="font-size:78px;color:#F4F1E8">PART THREE</div></div>');
+var arrow = D('a bar', 'left:480px;top:503px;width:120px;height:54px;text-align:center;font-size:44px;color:#F4F1E8;background:rgba(10,13,18,.9);border-radius:6px;line-height:54px', '↓');
+var vsA = D('a disp', 'left:150px;top:250px;width:640px;padding:18px 24px 12px;font-size:70px;color:#0A0D12;background:' + AV + ';', 'डूम का साम्राज्य');
+var vsB = D('a disp', 'left:278px;top:454px;width:640px;padding:18px 24px 12px;font-size:70px;color:#0A0D12;background:' + DU + ';text-align:right', 'रेत का समुद्र');
+var vsBadge = D('a bar', 'left:480px;top:366px;width:120px;height:78px;display:flex;align-items:center;justify-content:center;font-size:56px;color:#F4F1E8;background:#0A0D12;border:4px solid #F4F1E8;z-index:2', 'VS');
+var worm = D('a mono', 'left:150px;top:670px;font-size:30px;padding:10px 18px;color:#0A0D12;background:' + DU, 'सैंडवर्म');
+var fmA = D('card', 'left:150px;top:250px;width:768px;height:270px;--acc:' + DU, '<div class="mono" style="position:absolute;left:24px;top:22px;font-size:24px;color:' + MIST + '">DUNE · PART THREE</div><div class="bar" style="position:absolute;left:24px;top:58px;font-size:130px;color:' + DU + '">IMAX</div><div class="disp" style="position:absolute;left:24px;bottom:16px;font-size:38px;color:#F4F1E8">भारत में IMAX पर सिर्फ़ ड्यून</div>');
+var fmB = D('card', 'left:150px;top:550px;width:768px;height:270px;--acc:' + AV, '<div class="mono" style="position:absolute;left:24px;top:22px;font-size:24px;color:' + MIST + '">AVENGERS · DOOMSDAY</div><div class="bar" style="position:absolute;left:24px;top:56px;font-size:94px;color:' + AV + '">INFINITY VISION</div><div class="disp" style="position:absolute;left:24px;bottom:16px;font-size:38px;color:#F4F1E8">भारत में IMAX नहीं · प्रीमियम स्क्रीन</div>');
+var twoDays = D('a', 'left:150px;top:850px;width:768px;display:flex;gap:16px', '<div class="bar" style="flex:1;text-align:center;padding:16px 0;font-size:60px;color:#0A0D12;background:' + AV + '">17 DEC</div><div class="bar" style="flex:1;text-align:center;padding:16px 0;font-size:60px;color:#0A0D12;background:' + DU + '">18 DEC</div>');
+var btnA = D('a bar', 'left:150px;top:330px;width:340px;height:340px;border-radius:50%;border:10px solid ' + AV + ';background:rgba(10,13,18,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transform-origin:50% 50%', '<div style="font-size:210px;color:' + AV + '">A</div><div class="mono" style="font-size:24px;color:#F4F1E8">AVENGERS</div>');
+var btnD = D('a bar', 'left:578px;top:330px;width:340px;height:340px;border-radius:50%;border:10px solid ' + DU + ';background:rgba(10,13,18,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transform-origin:50% 50%', '<div style="font-size:210px;color:' + DU + '">D</div><div class="mono" style="font-size:24px;color:#F4F1E8">DUNE</div>');
+var orL = D('a mono', 'left:470px;top:476px;width:140px;text-align:center;font-size:34px;color:#F4F1E8;background:#0A0D12;padding:8px 0', 'या');
+var cmt = D('card', 'left:150px;top:250px;width:768px;height:250px;--acc:' + IV, '<div class="a" style="left:24px;top:28px;width:64px;height:64px;border-radius:50%;background:#2B3441"></div><div class="mono" style="position:absolute;left:104px;top:30px;font-size:24px;color:' + MIST + '">आप · अभी</div><div id="cmtx" class="bar" style="position:absolute;left:104px;top:68px;font-size:120px;color:#F4F1E8"></div>');
+var send = D('a', 'left:150px;top:540px;width:768px;display:flex;flex-direction:column;align-items:flex-start;gap:14px', '<div class="bar" style="font-size:56px;color:#0A0D12;background:' + IV + ';padding:18px 26px">SEND → दोस्त को</div><div class="disp" style="font-size:40px;color:#F4F1E8;background:rgba(10,13,18,.9);padding:10px 16px">मार्वल / ड्यून का दीवाना</div>');
+var stampD = D('a bar', 'left:190px;top:300px;width:688px;text-align:center;font-size:150px;color:#F4F1E8;border:8px solid #F4F1E8;padding:20px 0 12px;background:rgba(10,13,18,.82);transform-origin:50% 50%', 'DUNESDAY');
+var PILL = 'font:800 32px Mukta;color:#0A0D12;border-radius:18px;padding:6px 16px';
+var endCard = D('a', 'left:150px;top:880px;width:768px;height:256px;border-radius:30px;background:#10151C;border:4px solid #2B3441;display:flex;align-items:center;gap:22px;padding:0 22px', '<img src="profile.jpg" style="width:214px;height:214px;border-radius:50%;border:7px solid #B4F000;flex:none"><div style="display:flex;flex-direction:column;gap:10px"><div class="bar" style="font-size:62px;color:#F4F1E8;text-transform:none">nerdlogic.co</div><div style="font:700 30px/1.2 Mukta;color:#B4F000">सब्सक्राइब करिए</div><div style="display:flex;gap:10px"><b class="pill" style="' + PILL + ';background:' + AV + '">LIKE</b><b class="pill" style="' + PILL + ';background:' + DU + '">SHARE</b><b class="pill" style="' + PILL + ';background:#F4F1E8">SUBSCRIBE</b></div></div>');
+var ALL = [h1, h1b, tl, firstStamp, adv, day1, mid, dtA, dtB, arrow, vsA, vsB, vsBadge, worm, fmA, fmB, twoDays, btnA, btnD, orL, cmt, send, stampD, endCard].concat(tiles);
+var PAGES = {}, capm = null;
+function pagesOf(id) {
+  if (PAGES[id]) return PAGES[id]; if (!capm) { capm = document.createElement('div'); capm.style.cssText = 'position:absolute;left:-2000px;top:0;width:768px;text-align:center;font:800 44px/1.3 Mukta;visibility:hidden'; document.body.appendChild(capm); }
+  var w = Gm[id].words, pages = [], a = 0, lineH = 44 * 1.3;
+  for (var i = 0; i < w.length; i++) { capm.innerHTML = w.slice(a, i + 1).map(function (x) { return '<span style="display:inline-block;margin:0 .14em">' + x[0] + '</span>'; }).join(' '); if (capm.getBoundingClientRect().height > lineH * 2 + 4 && i > a) { pages.push([a, i]); a = i; } if (i < w.length - 1 && /[।?!]$/.test(w[i][0]) && i + 1 > a) { pages.push([a, i + 1]); a = i + 1; } }
+  pages.push([a, w.length]); PAGES[id] = pages; return pages;
+}
+var lastG = null, flipT = -9;
+function render(t) {
+  var gId = 'g1'; for (var k = 0; k < G.length; k++) if (t >= G[k].start - .1) gId = G[k].id; var g = Gm[gId], lt = t - g.start;
+  ALL.forEach(function (e) { show(e, false); });
+  // split rule: green share = how much of the story is the Avengers side
+  var tgt = { g1: 1, g2: 1, g3: 1, g4: 1, g5: 0, g6: .5, g7: .5, g8: .5, g9: .5 }, prev = { g1: 1, g2: 1, g3: 1, g4: 1, g5: 1, g6: 0, g7: .5, g8: .5, g9: .5 };
+  var sh = prev[gId] + (tgt[gId] - prev[gId]) * eio(u(t, g.start - .1, .5)); rule1.style.width = (768 * sh) + 'px'; rule2.style.left = (150 + 768 * sh) + 'px'; rule2.style.width = (768 * (1 - sh)) + 'px';
+  // strap: flip on group change
+  var S = STRAP[gId]; if (lastG !== gId) { sTab.textContent = S[0]; sTab.style.background = S[2]; sTxt.innerHTML = S[1]; sBody.style.borderLeftColor = S[2]; lastG = gId; }
+  var fp = u(t, g.start - .1, .34); strap.style.transform = 'scaleY(' + (fp < .5 ? Math.max(.02, 1 - fp * 2) : (fp - .5) * 2 + .02) + ')'; if (fp >= .5) strap.style.transform = 'scaleY(' + clamp((fp - .5) * 2 + .02, 0, 1) + ')'; if (t < .3) strap.style.transform = 'none';
+  show(strap, gId !== 'g9' || t < WE('g9', 'लाइक', 0) - .3 || true);
+  // ---------- scenes ----------
+  if (gId === 'g1') {
+    at(h1, t, 0, ge('g1') + .3, { dy: t < .1 ? 0 : 30 }); if (t < .1) { h1.style.opacity = 1; h1.style.transform = 'none'; show(h1, true); }
+    at(h1b, t, WS('g1', 'डॉक्टर') - .1, ge('g1') + .3, { dx: -40, dy: 0 });
+  } else if (gId === 'g2') {
+    var p = at(tl, t, g.start + .05, ge('g2') + .3); document.getElementById('tlline').style.width = (654 * eo(u(t, g.start + .2, 2.2))) + 'px'; var lp = u(t, g.start + 2.4, .01); document.getElementById('tlend').style.transform = 'scale(' + (1 + .3 * Math.sin(t * 7) * lp) + ')'; document.getElementById('tlmid').style.opacity = u(t, WS('g2', 'सात') - .05, .3);
+    at(h1b, t, WS('g2', 'रॉबर्ट') - .1, ge('g2') + .3, { dx: -40, dy: 0 }); h1b.style.top = '660px';
+  } else if (gId === 'g3') {
+    tiles.forEach(function (e, i) { at(e, t, [WS('g3', 'अवेंजर्स'), WS('g3', 'फैंटास्टिक'), WS('g3', 'एक्स')][i] - .1, ge('g3') + .3, { dx: 90, dy: 0 }); });
+    var sp = at(firstStamp, t, WS('g3', 'पहली') - .05, ge('g3') + .3, { rot: -4, dy: 0, sc: .5, d: .3 });
+  } else if (gId === 'g4') {
+    var tm = WS('g4', 'आधी') - .12;
+    at(adv, t, g.start + .05, tm); var av0 = u(t, WS('g4', 'बुकिंग'), WE('g4', 'के', 0) + .6 - WS('g4', 'बुकिंग')); var val = Math.round(155 * eo(av0)); document.getElementById('advn').innerHTML = '₹' + val + (av0 >= 1 ? '<span style="font-size:110px"> Cr+</span>' : '<span style="font-size:110px"> Cr</span>');
+    at(day1, t, WS('g4', 'पहले') - .1, tm); document.getElementById('d1fill').style.width = (720 * .42 * eo(u(t, WS('g4', 'पहले'), .9))) + 'px';
+    var cp = at(mid, t, tm, ge('g4') + .35); var mm = Math.floor(clamp(u(t, tm, .9), 0, 1) * 2); document.getElementById('clock').innerHTML = '12' + ((Math.floor(t * 2) % 2) ? ':' : '<span style="opacity:.2">:</span>') + '01<span style="font-size:80px"> AM</span>';
+  } else if (gId === 'g5') {
+    var pA = at(dtA, t, g.start + .05, ge('g5') + .3, { dy: 40 }); document.getElementById('dA').style.transform = 'scaleY(' + clamp(Math.abs(Math.cos(Math.PI * u(t, g.start + .1, .5))) * -1 + 1 + (u(t, g.start + .1, .5) >= 1 ? 0 : 0), .05, 1) + ')'; if (u(t, g.start + .1, .5) >= 1) document.getElementById('dA').style.transform = 'none';
+    var tB = WS('g5', 'ड्यून') - .1; var pB = at(dtB, t, tB, ge('g5') + .3, { dy: 40 }); var fB = u(t, tB, .5); document.getElementById('dB').style.transform = fB >= 1 ? 'none' : 'scaleY(' + clamp(1 - Math.abs(Math.cos(Math.PI * fB)) * 0 - (1 - fB) * .9 , .05, 1) + ')'; at(arrow, t, tB - .15, ge('g5') + .3, { dy: -20 });
+  } else if (gId === 'g6') {
+    at(vsA, t, WS('g6', 'डूम') - .1, ge('g6') + .3, { dx: -140, dy: 0 }); at(vsB, t, WS('g6', 'रेत') - .1, ge('g6') + .3, { dx: 140, dy: 0 }); at(vsBadge, t, WS('g6', 'रेत') - .05, ge('g6') + .3, { sc: .6, dy: 0 }); at(worm, t, WS('g6', 'सैंडवर्म') - .1, ge('g6') + .3, { dx: -40, dy: 0 });
+  } else if (gId === 'g7') {
+    at(fmA, t, WS('g7', 'आईमैक्स') - .2, ge('g7') + .3, { dx: -120, dy: 0 }); at(fmB, t, WS('g7', 'इन्फिनिटी') - .2, ge('g7') + .3, { dx: 120, dy: 0 }); at(twoDays, t, WS('g7', 'दिन', 1) - .3, ge('g7') + .3, { dy: 30 });
+  } else if (gId === 'g8') {
+    var pb = at(btnA, t, g.start + .1, ge('g8') + .3, { sc: .7, dy: 0 }); var pd = at(btnD, t, g.start + .25, ge('g8') + .3, { sc: .7, dy: 0 }); at(orL, t, g.start + .3, ge('g8') + .3, { dy: 0 });
+    if (pb) { var ph = Math.sin(t * 5); btnA.style.transform += ' scale(' + (1 + .04 * ph) + ')'; btnD.style.transform += ' scale(' + (1 - .04 * ph) + ')'; }
+  } else {
+    var tc = WS('g9', 'कमेंट') - .1, tS = WS('g9', 'दोस्त') - .15, tE = WS('g9', 'लाइक') - .2;
+    at(cmt, t, tc, tS); var lw = u(t, WS('g9', 'ए') + .1, .2) > 0 ? 'A' : ''; var cm = ''; if (t >= WS('g9', 'ए') + .05) cm = 'A'; if (t >= WS('g9', 'डी') + .05) cm = 'A · D'; document.getElementById('cmtx').innerHTML = cm + (Math.floor(t * 2.5) % 2 ? '<span style="opacity:.5">|</span>' : '');
+    at(send, t, tS, tE, { dx: -80, dy: 0 });
+    var sP = at(stampD, t, tE - .6, tE + 1.4, { sc: .3, dy: 0, rot: -3 }); if (sP && sP < 1) stampD.style.transform += ' translateY(' + (-30 * (1 - sP)) + 'px)';
+    var ep = u(t, tE, .4); show(endCard, ep > 0); endCard.style.opacity = ep; endCard.style.transform = 'translateY(' + ((1 - eo(ep)) * 24) + 'px) scale(' + (1 + .012 * Math.sin(t * 5)) + ')';
+    var pills = endCard.querySelectorAll('.pill'), ph2 = (t * 1.5) % 3; pills.forEach(function (pl, k) { var d = Math.max(0, 1 - Math.abs(ph2 - (k + .5)) * 1.4); pl.style.transform = 'scale(' + (1 + .16 * d) + ')'; });
+  }
+  // captions
+  var cw = g.words, hi = -1; for (var j = 0; j < cw.length; j++) if (t >= cw[j][1] - .02) hi = j;
+  var show_ = t >= g.start - .05 && t <= g.end + .35; cap.style.opacity = show_ ? 1 : 0;
+  var pg = pagesOf(gId), pi = 0; for (var q2 = 0; q2 < pg.length; q2++) if (hi >= pg[q2][0]) pi = q2;
+  var key = gId + ':' + pi + ':' + hi; if (cap.__k !== key) { cap.__k = key; cap.innerHTML = cw.map(function (w, i) { return (i >= pg[pi][0] && i < pg[pi][1]) ? '<span class="' + (i === hi ? 'on' : '') + '">' + w[0] + '</span>' : ''; }).join(' '); }
+  return clipFor(t);
+}
+window.__seek = function (t) {
+  var cf = render(t); if (!SC_) SC_ = SCHED();
+  // sting wipe on every clip change: an accent parallelogram crosses the frame in 0.36 s, the cut happens under it
+  var wv = 0, wc = AV, wx = 0; SC_.forEach(function (e, i) { if (i === 0) return; var d = t - e[1]; if (d > -.18 && d < .18) { wv = 1; wx = (d + .18) / .36; wc = (e[0] === 's09' || e[0] === 's12' || e[0] === 's14' || e[0] === 's17' || e[0] === 's20') ? DU : AV; if (e[0] === 's20' || e[0] === 's22') wc = IV; } });
+  if (wv) { wipe.style.display = 'block'; wipe.style.background = wc; wipe.style.transform = 'translateX(' + (-300 + wx * 1700) + 'px) skewX(-14deg)'; } else wipe.style.display = 'none';
+  Object.keys(VID).forEach(function (n) { VID[n].style.display = (cf && cf.n === n) ? 'block' : 'none'; });
+  if (!cf) return Promise.resolve();
+  var v = VID[cf.n]; var s = 1 + .07 * eio(cf.p); v.style.transformOrigin = '50% 42%'; v.style.transform = 'scale(' + s + ')';
+  return whenReady(v).then(function () { return seekVid(v, Math.min(Math.max(0, cf.tt), (v.duration || 6) - .05)); });
+};
+Promise.all(['800 44px Mukta', '700 30px Mukta', '120px Yatra', '800 100px Barlow', '700 26px JB'].map(function (f) { return document.fonts.load(f, 'आयरन मैन DUNESDAY ₹155 Cr+ 0123 ABCD → ·'); })).then(function () { Promise.all(Object.keys(VID).map(function (n) { return whenReady(VID[n]); })).then(function () { window.__ready = true; window.__seek(0); }); }).catch(function () { window.__ready = true; render(0); });
+})();
+</script></body></html>
