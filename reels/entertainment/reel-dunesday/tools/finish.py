@@ -5,7 +5,7 @@ import os, sys, json, subprocess, re, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
 from scipy.ndimage import uniform_filter1d
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = R + '/audio'; SR = 48000; DUR = 60.0; N = int(DUR * SR)
-PAGE = sys.argv[1] if len(sys.argv) > 1 else '/tmp/art_hc/page.mp4'; OUT = sys.argv[2] if len(sys.argv) > 2 else R + '/reel.mp4'
+PAGE = sys.argv[1] if len(sys.argv) > 1 else '/tmp/art_dd/page.mp4'; OUT = sys.argv[2] if len(sys.argv) > 2 else R + '/reel.mp4'
 TM = json.loads(open(R + '/site/timing.js').read()[len('window.TIMING='):-1]); G = {g['id']: g for g in TM['groups']}
 def wt(g, i): w = G[g]['words']; return w[max(0, min(len(w) - 1, i))][1]
 def load(p):
@@ -39,11 +39,11 @@ def mar(f, d=1.0, g=1.0):
     y[:int(.004 * SR)] *= np.linspace(0, 1, int(.004 * SR)); return (y * g).astype('float32')
 def pad(f, d, g=.3):
     n = int(d * SR); tt = np.arange(n) / SR; y = sum(np.sin(2 * np.pi * f * k * tt + k) / k for k in (1, 2, 3)); env = np.minimum(1, tt / .8) * np.minimum(1, (d - tt) / .8); return (y * env * g / 3).astype('float32')
-SC = [0, 2, 4, 7, 9]
+SC = [0, 3, 5, 7, 10]
 def pent(k, root): return root * 2 ** (((k // 5) * 12 + SC[k % 5]) / 12)
-music = np.zeros(N, 'float32'); BPM = 92; beat = 60 / BPM
+music = np.zeros(N, 'float32'); BPM = 100; beat = 60 / BPM
 ORDER = sorted(G, key=lambda k: G[k]['start']); starts = [G[k]['start'] for k in ORDER] + [DUR]
-roots = [261.63, 261.63, 293.66, 293.66, 329.63, 329.63, 329.63, 349.23, 392.0, 261.63, 261.63, 261.63]
+roots = [220.0, 220.0, 196.0, 196.0, 174.61, 174.61, 220.0, 246.94, 233.08, 220.0, 220.0, 220.0]
 for si in range(len(ORDER)):
     s0, s1 = starts[si], starts[si + 1]; tt = s0; step = 0; root = roots[si % len(roots)]; pat = [0, 2, 4, 2, 7, 4, 2, 4]
     put(music, pad(root / 2, s1 - s0 + 1.6, .3), s0 - .8, .75); put(music, pad(root, s1 - s0 + 1.6, .3), s0 - .8, .35)
@@ -65,22 +65,41 @@ music[:int(.3 * SR)] *= np.linspace(0, 1, int(.3 * SR))
 tail = mar(261.63, 3.0, .6) + mar(329.63, 3.0, .45) + mar(392.0, 3.0, .4) + mar(130.81, 3.0, .7); put(music, tail, G[ORDER[-1]]['end'] + .3, 2.2)
 fx = {k: n1(load(f'{A}/sfx/{k}.wav')) for k in ('tick_glass', 'tick_metal', 'kick_deep', 'gong_hit', 'slice', 'coins', 'tap', 'whoosh_airy', 'timpani_hit')}
 sfx = np.zeros(N, 'float32')
-put(sfx, fx['gong_hit'], .05, .25)                                                  # opening sun
-for i, k in enumerate((0, 3, 6)): put(sfx, fx['tick_metal'], wt('g5', k) - .05, .5)  # unit chips drop on their words
-put(sfx, fx['tick_glass'], wt('g6', 0), .5); put(sfx, fx['tick_glass'], wt('g6', 7), .5); put(sfx, fx['kick_deep'], wt('g6b', 2), .55); put(sfx, fx['coins'], wt('g6b', 2), .3)
-put(sfx, fx['slice'], wt('g7', 3), .4); put(sfx, fx['slice'], wt('g7', 5), .4); put(sfx, fx['tick_metal'], wt('g7', 17), .6)
-put(sfx, fx['whoosh_airy'], wt('g8', 3) - .2, .3); put(sfx, fx['timpani_hit'], wt('g8', 7), .4)
-put(sfx, fx['kick_deep'], wt('g9', 10), .4)
-put(sfx, fx['tap'], G['g10']['start'] + .25, .3); put(sfx, fx['gong_hit'], G[ORDER[-1]]['end'] + .3, 1.0); put(sfx, fx['kick_deep'], G[ORDER[-1]]['end'] + .3, 1.0)   # end sting: the close lands, not fades
-VS_ = wt('g9', 12) - .15
-CUTS = [gs_ - .1 for gs_ in (2.0, G['g3']['start'], G['g5']['start'], G['g7']['start'], G['g8']['start'])] + [VS_, VS_ + 5.0]   # picture cuts: clip changes (+ the wide-to-close cut inside the village clip)
+def WSf(g, sub, k=0):
+    n = 0
+    for w in G[g]['words']:
+        if sub in w[0]:
+            if n == k: return w[1]
+            n += 1
+    return G[g]['start']
+def WEf(g, sub, k=0):
+    n = 0
+    for w in G[g]['words']:
+        if sub in w[0]:
+            if n == k: return w[2]
+            n += 1
+    return G[g]['end']
+gs_ = lambda g: G[g]['start']
+CUTS = [gs_(g) - .1 for g in ('g2', 'g3', 'g4')] + [WSf('g4', 'आधी') - .15] + [gs_(g) - .1 for g in ('g5', 'g6', 'g7')] + [WSf('g7', 'इन्फिनिटी') - .15] + [gs_(g) - .1 for g in ('g8', 'g9')] + [WSf('g9', 'दोस्त') - .1]
 for c in CUTS:
-    put(sfx, fx['tap'], c, .45)                     # a click exactly on the cut, a short swish finishing into it
-pass                              # overlay-only scene changes (g4, g6)
-pass                                                 # the dissolve back to the opening Sun                  # tap exactly on each scene start
+    put(sfx, fx['whoosh_airy'], c - .22, .35); put(sfx, fx['tap'], c, .5)        # the sting wipe crosses, the cut lands under it
+put(sfx, fx['kick_deep'], .05, .5)
+put(sfx, fx['tick_glass'], WSf('g1', 'डॉक्टर'), .45); put(sfx, fx['tick_metal'], WSf('g2', 'सात'), .5); put(sfx, fx['tick_glass'], WSf('g2', 'रॉबर्ट'), .45)
+for sub in ('अवेंजर्स', 'फैंटास्टिक', 'एक्स'): put(sfx, fx['tick_metal'], WSf('g3', sub) - .1, .5)
+put(sfx, fx['kick_deep'], WSf('g3', 'पहली') - .05, .6)
+a0, a1 = WSf('g4', 'बुकिंग'), WEf('g4', 'के', 0) + .6
+for i in range(7): put(sfx, fx['tick_glass'], a0 + (a1 - a0) * i / 6, .3)
+put(sfx, fx['coins'], a1, .35); put(sfx, fx['tick_metal'], WSf('g4', 'पहले') - .1, .5); put(sfx, fx['tick_glass'], WSf('g4', 'आधी') - .12, .5)
+put(sfx, fx['tick_metal'], gs_('g5') + .05, .5); put(sfx, fx['kick_deep'], WSf('g5', 'ड्यून') - .1, .55)
+put(sfx, fx['slice'], WSf('g6', 'डूम') - .1, .45); put(sfx, fx['slice'], WSf('g6', 'रेत') - .1, .45); put(sfx, fx['timpani_hit'], WSf('g6', 'सैंडवर्म') - .1, .45)
+put(sfx, fx['tick_metal'], WSf('g7', 'आईमैक्स') - .2, .5); put(sfx, fx['tick_metal'], WSf('g7', 'इन्फिनिटी') - .2, .5); put(sfx, fx['tick_glass'], WSf('g7', 'दिन') - .3, .5)
+put(sfx, fx['tick_metal'], gs_('g8') + .1, .5); put(sfx, fx['tick_metal'], gs_('g8') + .25, .5)
+put(sfx, fx['tick_glass'], WSf('g9', 'कमेंट') - .1, .45); put(sfx, fx['tick_metal'], WSf('g9', 'A') + .05, .4); put(sfx, fx['tick_metal'], WSf('g9', 'D') + .05, .4); put(sfx, fx['tick_glass'], WSf('g9', 'दोस्त') - .15, .45)
+put(sfx, fx['kick_deep'], WSf('g9', 'लाइक') - .8, .6); put(sfx, fx['tap'], WSf('g9', 'लाइक') - .2, .35)
+put(sfx, fx['gong_hit'], G[ORDER[-1]]['end'] + .3, 1.0); put(sfx, fx['kick_deep'], G[ORDER[-1]]['end'] + .3, 1.0)   # end sting
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
 m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .30 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
-sfx_d = sfx * (1 - .92 * uniform_filter1d(act, int(.08 * SR))); sfx_d[int((G['g10']['end'] + .2) * SR):] = sfx[int((G['g10']['end'] + .2) * SR):]
+sfx_d = sfx * (1 - .92 * uniform_filter1d(act, int(.08 * SR))); sfx_d[int((G['g9']['end'] + .2) * SR):] = sfx[int((G['g9']['end'] + .2) * SR):]
 d = int(.024 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
 mixL = voice + .30 * (.75 * bed + .25 * bR) + .40 * sfx_d; mixR = voice + .30 * (.25 * bed + .75 * bR) + .40 * sfx_d
 # voice-over-rest report on 250 ms windows inside spoken words
@@ -90,10 +109,10 @@ for i in range(0, N - int(.25 * SR), int(.125 * SR)):
     if vr < vmax * .6: continue                                                # voiced windows only (the timing words are spread by character share, not real word times)
     rat.append(20 * np.log10(vr / max(1e-9, np.sqrt((oo ** 2).mean()))))
 sf.write('/tmp/art_hc2/stem_voice.wav', voice, SR); sf.write('/tmp/art_hc2/stem_rest.wav', (mixL + mixR) / 2 - voice, SR)
-st = np.stack([mixL, mixR], 1); sf.write('/tmp/art_hc/mix-pre.wav', st / (np.abs(st).max() + 1e-9) * .9, SR)
-m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', '/tmp/art_hc/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+st = np.stack([mixL, mixR], 1); sf.write('/tmp/art_dd/mix-pre.wav', st / (np.abs(st).max() + 1e-9) * .9, SR)
+m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', '/tmp/art_dd/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 js = json.loads(m1[m1.rindex('{'):m1.rindex('}') + 1])
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/art_hc/mix-pre.wav', '-af', f"loudnorm=I=-14:TP=-1.2:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true", '-ar', '48000', '-ac', '2', A + '/final.wav'], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/art_dd/mix-pre.wav', '-af', f"loudnorm=I=-14:TP=-1.2:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true", '-ar', '48000', '-ac', '2', A + '/final.wav'], check=True)
 m2 = subprocess.run(['ffmpeg', '-hide_banner', '-i', A + '/final.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 lufs = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m2)[-1]); tp = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', m2)[-1])
 rep = dict(lufs=lufs, true_peak=tp, voice_over_rest_db=dict(median=round(float(np.median(rat)), 1), p10=round(float(np.percentile(rat, 10)), 1), min=round(float(np.min(rat)), 1), n=len(rat)), auditioned=False)

@@ -4,15 +4,15 @@ import { chromium } from 'playwright'; import { pathToFileURL } from 'node:url';
 const R = new URL('..', import.meta.url).pathname; const STEP = Number(process.argv[2] || 0.5);
 const br = await chromium.launch(); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
 await pg.goto(pathToFileURL(R + 'site/index.html').href); await pg.waitForFunction(() => window.__ready === true);
-fs.mkdirSync('/tmp/art_hc/px', { recursive: true }); const rows = [];
+fs.mkdirSync('/tmp/art_dd/px', { recursive: true }); const rows = [];
 for (let t = 0; t < 60; t += STEP) {
-  await pg.evaluate(async t => { document.getElementById('ov').style.visibility = 'visible'; document.getElementById('cap').style.visibility = 'visible'; document.getElementById('sv').style.visibility = 'visible'; await window.__seek(t); }, t);
-  await pg.screenshot({ path: '/tmp/art_hc/px/a.png' });
-  await pg.evaluate(() => { document.getElementById('ov').style.visibility = 'hidden'; document.getElementById('cap').style.visibility = 'hidden'; document.getElementById('sv').style.visibility = 'hidden'; });
-  await pg.screenshot({ path: '/tmp/art_hc/px/b.png' });
+  await pg.evaluate(async t => { document.getElementById('ov').style.visibility = 'visible'; document.getElementById('cap').style.visibility = 'visible'; await window.__seek(t); }, t);
+  await pg.screenshot({ path: '/tmp/art_dd/px/a.png' });
+  await pg.evaluate(() => { document.getElementById('ov').style.visibility = 'hidden'; document.getElementById('cap').style.visibility = 'hidden'; });
+  await pg.screenshot({ path: '/tmp/art_dd/px/b.png' });
   const o = spawnSync('python3', ['-c', `
 import sys; from PIL import Image, ImageChops
-a=Image.open('/tmp/art_hc/px/a.png').convert('RGB'); b=Image.open('/tmp/art_hc/px/b.png').convert('RGB')
+a=Image.open('/tmp/art_dd/px/a.png').convert('RGB'); b=Image.open('/tmp/art_dd/px/b.png').convert('RGB')
 d=ImageChops.difference(a,b).convert('L').point(lambda v:255 if v>48 else 0)
 bb=d.getbbox(); 
 # first row/col with >= 6 differing pixels (ignore single stray pixels)

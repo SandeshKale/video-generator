@@ -1,0 +1,9 @@
+  0.81  real or pro-produced     take_g1.wav: CLAP head score +1.4 (toward real)
+  0.77  real or pro-produced (file) take_g2.wav: 0 of 2 windows lean synthesized (p_real < 0.5); mean CLAP head score +1
+  0.77  uncertain                take_g3.wav: CLAP head score +1.1 (toward real)
+  0.77  real or pro-produced (file) take_g4.wav: 0 of 2 windows lean synthesized (p_real < 0.5); mean CLAP head score +1
+  0.70  uncertain (file)         take_g5.wav: 0 of 2 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.8
+  0.89  real or pro-produced     take_g6.wav: CLAP head score +1.9 (toward real)
+  0.84  real or pro-produced     take_g7.wav: CLAP head score +1.5 (toward real)
+  0.82  real or pro-produced     take_g8.wav: CLAP head score +1.4 (toward real)
+  0.79  real or pro-produced (file) take_g9.wav: 0 of 2 windows lean synthesized (p_real < 0.5); mean CLAP head score +1
