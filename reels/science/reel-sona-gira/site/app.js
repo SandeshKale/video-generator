@@ -90,7 +90,7 @@ shot(S2b, function (el, o) {
   o.l1 = E('div', 'y', 'position:absolute;left:190px;top:236px;font-size:58px', '₹1,28,300', el);
   o.l2 = E('div', 'y', 'position:absolute;left:575px;top:390px;font-size:58px;color:#24140f;text-shadow:none', '₹1,25,500', el);
   o.g = E('div', 'y', 'position:absolute;left:560px;top:230px;font-size:64px;color:#ff5b3a', '−₹2,800', el);
-  o.n = E('div', 'd', 'position:absolute;left:150px;top:1205px;font-size:30px;color:#ffe3a0', 'ऊँचाई पैमाने पर · ₹2,800 = पूरे भाव का 2.2%', el);
+  o.n = E('div', 'd', 'position:absolute;left:150px;top:1205px;font-size:30px;color:#ffe3a0', 'स्तंभ पैमाने पर बने हैं · ₹2,800 = पूरे भाव का 2.2%', el);
 }, function (t, lt, o) {
   kb(o.im, lt, 3, 1.3, 1.36, 0, 30, 0, 0);
   var x = eo(u(lt, 0, .5)); tf(o.c1, 'scaleY(' + x + ')'); tf(o.c2, 'scaleY(' + x + ')'); op(o.l1, x); op(o.l2, x);
@@ -266,7 +266,7 @@ shot(S10b, function (el, o) {
     E('div', 'd', 'position:absolute;left:0;width:100%;top:600px;text-align:center;font-size:50px;color:' + (i ? '#7a5a3a' : '#c0341f'), i ? 'भाव: अपने सुनार से पूछिए' : '₹1,25,500 / 10 ग्राम', c);
     o.pg[i] = c;
   }
-  o.sr = E('div', 'src', 'left:150px;top:1230px', 'भाव: 4 दिसंबर 2026 · PTI / ऑल इंडिया सर्राफा एसोसिएशन · दिल्ली 99.9%', el);
+  o.sr = E('div', 'src', 'left:150px;top:1230px', 'भाव: 4 दिसंबर 2026 · PTI / ऑल इंडिया सर्राफ़ा एसोसिएशन · दिल्ली 99.9%', el);
 }, function (t, lt, o) {
   rise(o.h, lt, 0, .3); op(o.sr, u(lt, .3, .3));
   for (var i = 0; i < 4; i++) { var x = eio(u(lt, .5 + i * .45, .35)); if (i === 3) x = 0; tf(o.pg[i], 'perspective(1200px) rotateX(' + (x * 100) + 'deg)'); op(o.pg[i], i === 3 || x < .98 ? 1 : 0); }
