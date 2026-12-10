@@ -1,0 +1,13 @@
+{
+ "lufs": -14.18,
+ "true_peak": -1.5,
+ "voice_over_rest_db": {
+  "median": 25.1,
+  "p10": 21.6,
+  "min": 15.9,
+  "n": 182
+ },
+ "sfx_events": 49,
+ "music": "synth night-sky score (pad, sub drone, glass-bell sparkles, building pulse in the speed scenes), CC0/earshot SFX from the page event list",
+ "auditioned": false
+}
