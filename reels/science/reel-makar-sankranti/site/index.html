@@ -50,7 +50,7 @@ svg{position:absolute;left:0;top:0;overflow:visible}
 <script>
 (function () {
 var T = window.TIMING, DUR = T.dur, NS = 'http://www.w3.org/2000/svg';
-window.__reelDurationSec = DUR; window.__ready = false;
+window.__reelDurationSec = DUR; window.__ready = false; window.__cuts = function () { return SH.map(function (q) { return typeof q.a === 'function' ? q.a() : q.a; }); };
 var C = { paper: '#F2E4C4', paper2: '#E8D3A4', ink: '#3B1511', red: '#D8351B', ind: '#1E2A63', tur: '#F0A500', leaf: '#2F6B3A', cream: '#FFF6E0', mute: '#7A5A44' };
 function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
 function u(t, t0, d) { return clamp((t - t0) / d, 0, 1); }
