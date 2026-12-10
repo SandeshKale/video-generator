@@ -1,0 +1,18 @@
+{
+ "lufs": -14.0,
+ "true_peak": -1.2,
+ "voice_over_rest_db": {
+  "median": 25.1,
+  "p10": 21.6,
+  "min": 15.0,
+  "n": 356
+ },
+ "auditioned": false,
+ "worst_windows_s": [
+  42.5,
+  22.5,
+  10.12,
+  37.5,
+  34.88
+ ]
+}
