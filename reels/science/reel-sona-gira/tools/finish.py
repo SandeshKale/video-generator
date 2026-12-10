@@ -52,15 +52,15 @@ for i, k in enumerate((7, 6, 5, 4, 5)): put(music, santoor(note(k), 2.4, .24), E
 put(music, santoor(note(5), 3.5, .55), G['g13']['w1'] + .1); put(music, santoor(note(0), 3.5, .6), G['g13']['w1'] + .1); put(music, santoor(note(7), 3.5, .4), G['g13']['w1'] + .1)
 music[:int(.05 * SR)] *= np.linspace(0, 1, int(.05 * SR)); music[-int(.4 * SR):] *= np.linspace(1, 0, int(.4 * SR))
 FX = {k: n1(load(f'{A}/sfx/{k}.wav')) for k in ('boom', 'whoosh', 'punch', 'glock', 'coins', 'thock', 'tick', 'flip')}
-GAIN = {'boom': .6, 'whoosh': .24, 'punch': .4, 'glock': .2, 'coins': .3, 'thock': .22, 'tick': .15, 'flip': .16, 'stamp': .5, 'cut': .07}
+GAIN = {'boom': .16, 'whoosh': .24, 'punch': .4, 'glock': .2, 'coins': .3, 'thock': .22, 'tick': .15, 'flip': .16, 'stamp': .5, 'cut': .07}
 sfx = np.zeros(N, 'float32')
 for e in EV:
     k = e['k']; t = e['t']
-    if k == 'stamp': put(sfx, FX['punch'], t, .3); put(sfx, FX['thock'], t, .22)
+    if k == 'stamp': put(sfx, FX['punch'], t, .2); put(sfx, FX['thock'], t, .15)
     elif k == 'cut': put(sfx, FX['whoosh'][int(.06 * SR):], t - .12, GAIN[k])
     else: put(sfx, FX[k], t, GAIN[k])
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
-m_act = uniform_filter1d(act, int(.25 * SR)); bed = (music - .6 * band(music, 1200, 4500) * m_act) * (1 - .45 * m_act)
+m_act = uniform_filter1d(act, int(.25 * SR)); bed = (music - .6 * band(music, 1200, 4500) * m_act) * (1 - .6 * m_act)
 sfx_d = sfx * (1 - .85 * uniform_filter1d(act, int(.08 * SR)))
 d = int(.022 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
 MG = float(os.environ.get('MG', '.24'))
