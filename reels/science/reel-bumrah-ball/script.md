@@ -21,8 +21,8 @@
 | g1 | आधा सेकंड! बुमराह की गेंद, बल्लेबाज़ तक बस इतने में पहुँच जाती है। | Trent Bridge 2018 photo, ball flies at 1×, clock 0.000→0.517, freeze, ring on batter; cut to the whole pitch as a card with release/bat labels | photo credit; "पूरी पिच, 140 km/h पर" |
 | g2 | तेरह दिसंबर से श्रीलंका के ख़िलाफ़ वनडे में, बुमराह फिर लौट रहे हैं। | PMO portrait (GODL-India) Ken Burns; fixture card 13/16/19 Dec | "BCCI स्क्वॉड · रिपोर्ट" |
 | g3 | हिसाब लगाइए। पिच है बाईस गज़, यानी बीस दशमलव एक दो मीटर। | real pitch photo with cyan ruler stump to stump; board: long narrow pitch, 20.12 m | "MCC Law 6" |
-| g4 | एक सौ चालीस किलोमीटर प्रति घंटा, मतलब हर सेकंड लगभग उनतालीस मीटर। | speed gun 140 over the bowler; board: 38.9 m laid along two pitch lengths | "उदाहरण की रफ़्तार", "140 ÷ 3.6" |
-| g5 | बीस मीटर को उनतालीस से भाग दीजिए। जवाब, शून्य दशमलव पाँच दो सेकंड। | equation builds on its words; stopwatch dial sweeps to 0.517 | "मान लिया: पूरी पिच · एक-सी रफ़्तार" |
+| g4 | एक सौ चालीस किलोमीटर प्रति घंटा, मतलब हर सेकंड लगभग अड़तीस दशमलव नौ मीटर। | speed gun 140 over the bowler; board: 38.9 m laid along two pitch lengths | "उदाहरण की रफ़्तार", "140 ÷ 3.6" |
+| g5 | बीस मीटर को अड़तीस दशमलव नौ से भाग दीजिए। जवाब, शून्य दशमलव पाँच दो सेकंड। | equation builds on its words; stopwatch dial sweeps to 0.517 | "मान लिया: पूरी पिच · एक-सी रफ़्तार" |
 | g6 | अब अपनी पलक झपकाइए। इसमें लगभग शून्य दशमलव तीन सेकंड लगते हैं। | drawn eye blinks with a 0.3 s timer; dial to 0.3 | "आम पलक 0.1–0.4 s" |
 | g7 | उतने में गेंद, आधी से ज़्यादा पिच पार कर चुकी होती है! | whole-pitch card: ball covers 58 % in 0.3 s, the rest in red; ruler 11.7 m / 8.4 m | "38.9 × 0.3 = 11.7 m" |
 | g8 | उनकी सबसे तेज़ गेंद, एक सौ तिरेपन की थी। तब बचते हैं, शून्य दशमलव चार सात सेकंड। | speed gun 153; bars 0.52 vs 0.47 s, −44 ms | "Adelaide 2018 · reported 153.26" |
@@ -40,3 +40,6 @@ Corrections to the brief: the squad is a BCCI announcement (not ICC); Bumrah had
 - Music: code-made score (a tight percussive pulse at 120 BPM, low bass, muted arp), ducked under every word; a short hole + hit on each freeze (g1 0.52 s, g5 answer, g10 13 ms).
 - SFX (earshot bank renders in `audio/sfx/`): whoosh on the 1× delivery and each orange wipe (tap), tick on the clock freeze, kick on the big numbers, glass ticks for the blink, slice on the red 13 ms.
 - Real recordings: none (Openverse API rate-limited from this sandbox).
+
+## Voice change log (11 Dec 2026)
+- The TTS says both "उनतालीस" (39) and "उनचास" (49) as 49 (large-v3 heard 49 in 8 of 8 test takes), so g4/g5 now say "अड़तीस दशमलव नौ" (38.9, matching the screen). g3, g4, g5, g13 were re-taken and judged by faster-whisper large-v3 (second ASR); the full narration reads back with every number correct (20.12, 38.9, 0.52, 0.3, 153, 0.47, 13).
