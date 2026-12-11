@@ -374,10 +374,10 @@ function build() {
   tag(1210, SRC_NASA + 'पर्सीड बौछार, अगस्त 2021 (जेमिनिड नहीं) · NASA', g('g12'), END);
   txt('lab', 'left:150px;width:768px;text-align:center;top:800px;font:800 60px/1 Num;color:#EAF3FF', 'nerdlogic.co', WT('g12', 'nerdlogic') - 1.2, EL, 'none');
   [['LIKE', 'लाइक', 160], ['SHARE', 'शेयर', 420], ['SUBSCRIBE', 'सब्स', 660]].forEach(function (b) { txt('chip', 'left:' + b[2] + 'px;top:920px;font-family:Num;border-color:#FFC23D;color:#FFC23D', b[0], WT('g12', b[1]), EL, 'slam'); });
-  hd(1080, 'हर <span class="k">24 सेकंड</span> में एक', WT('g12', 'nerdlogic') + .2, EL);
+  hd(1080, 'हर <span class="k">24 सेकंड</span> में एक', EL - .6, EL);
   hd(190, 'एक घंटे में', EL, END); txt('num', 'left:150px;top:300px;font-size:230px', '150', EL, END, 'none'); hd(560, 'टूटते तारे?', EL, END);
   var TK = ['IMO: ZHR 150 (आदर्श अँधेरा आसमान)', 'रफ़्तार 35 किमी/सेकंड', 'पैतृक पिंड: 3200 फ़ेथॉन', 'शिखर: 14 दिसं. 19:30 IST (IMO)', 'देखें: 13–14 दिसं., आधी रात के बाद'];
-  var tkBox = txt('tick', 'left:150px;top:1472px;width:768px;height:50px;overflow:hidden;white-space:nowrap;font:800 28px/50px Mukta;color:#C9D3EA;border-top:2px solid rgba(255,194,61,.55);border-bottom:2px solid rgba(255,194,61,.55);background:rgba(7,10,24,.55)', '<span style="display:inline-block">' + TK.concat(TK).map(function (x) { return x + ' &nbsp;◆&nbsp; '; }).join('') + '</span>', 0, END, 'none');
+  var tkBox = txt('tick', 'position:absolute;left:150px;top:1472px;width:768px;height:50px;overflow:hidden;white-space:nowrap;font:800 28px/50px Mukta;color:#C9D3EA;border-top:2px solid rgba(255,194,61,.55);border-bottom:2px solid rgba(255,194,61,.55);background:rgba(7,10,24,.55)', '<span style="display:inline-block">' + TK.concat(TK).map(function (x) { return x + ' &nbsp;◆&nbsp; '; }).join('') + '</span>', 0, END, 'none');
   tkBox.setAttribute('data-mq', '1'); var tkIn = tkBox.firstChild;
   POS.push(function (t) { var wdt = tkIn.getBoundingClientRect().width / 2 || 1; tkIn.style.transform = 'translateX(' + (-((t * 60) % wdt)) + 'px)'; });
   CUTS.push(g('g12'));

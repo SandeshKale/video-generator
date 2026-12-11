@@ -1,33 +1,53 @@
-# Independent 7-axis review (v2) — reel-geminids (11 Dec 2026)
+# Geminids reel - independent QA scorecard (reviewer, 11 Dec 2026)
+Reviewed: reel.mp4 (60.00 s, 1080x1920, 30 fps, H.264 + AAC), 60 frames at 1 s (360 px contact sheets) plus 4 spot frames (0.1 / 20 / 52 / 56 s), script.json, sources.md, gates.md, earshot-final, mix-report, qc3.json, voice_pause_report.
+I cannot listen. Voice is judged only from Whisper heard-text, pause stats and rate; mix from the numbers.
 
-Reviewer did not build the reel. Inputs: final `reel.mp4` (62 s), 62 frames at 1 fps (about 28 viewed individually or in 4-up sheets, plus the contact sheet), `freezedetect` (no frozen stretch of 1 s or more at 0.2 % tolerance) and scene-change detection (13 hard changes in 62 s, at 1.6, 5.7, 7.9, 10.3, 13.4, 17.4, 26.8, 29.2, 32.3, 39.7, 41.1, 48.8 and 52.2 s), script.md, gates.md, sources.md, qc3.json and mix-report.json. **The audio was not heard by a person.**
-
-| Axis | Score | Evidence |
-|---|---|---|
-| 1. Hook | 8 | Frame 0 is fully composed: "एक घंटे में / **150** / टूटते तारे?" in big gold type over a real night sky, a gold ring on a real streak, a source tag ("पर्सीड उल्का बौछार 2021"), and the caption. Voice starts at 0.0 s. The "इसी हफ़्ते, आपके आसमान में" stakes arrive at ~2 s (f003) and the radiant diagram at 5.7 s gives a visual change. The ringed streak is thin and the photo is dim, so at feed size the 150 does all the work. There's still no motion jolt in the first second. |
-| 2. Story | 8 | The chain is clear and in the right order: 150, "not stars", Phaethon dust, 35 km/s grain, 3,600 ÷ 150 = 24 s, "but that's a dark sky" (~15 in the city), the village wins, Hanle/Spiti/Kutch, 13 and 14 Dec after midnight with the moonset reason, 20 minutes, send to the friend, loop echo "हर 24 सेकंड में एक". The split calendar-then-timeline layout (f044–f047) fixes the v1 9 s hold and reads well. Weak points: the Phaethon radar beat (f009–f010) is jargon-heavy, and "after midnight" still has no on-screen line saying which direction to look. |
-| 3. Motion | 7 | Better than v1: no frozen stretch of 1 s or more, bar-then-dial and calendar-then-timeline are separate beats, and the dial sweep, orbit, rolling 19→35, 20' ring and radiant curve all move. But it is still flat 2D canvas, and a photo hold such as 25–29 s, 41–44 s and the 49–62 s end card is one layout with only a slow push. Several diagram scenes (the radiant diagram f005–f006, the calc bar f021–f023, the India map f035–f040) change slowly. Nowhere near the 3D-world floor in `docs/QUALITY-FLOOR.md`. |
-| 4. Voice (not heard) | 6 | From measurements only. Narration silence 31 %, a ≥ 0.4 s stop every 3.3 s, ~3.0–4.0 words/s (the top of that range is still above the 2.3–3.6 band). Per-take sim 0.94–0.98 and flow scores 93–96 for g1–g3, g6 and g10. Concerns in the Whisper text: g4 "कण" is heard in only 0.06 s (1.30–1.36 s), so the key image word may be swallowed; g4/g5 were force-picked (`forced`) rather than passing the gate, and are heard as "सेकंट", "गुसते", "देड़"; g12 scores 72 (ratio 43.5, terms 66.7) with the CTA read as "Like, Share, Subscribe NuddLogic .co", which is the brand pronunciation the repo already flags as needing a human listen. The first sentence of g12 is spoken fine. |
-| 5. Mix (measured) | 8 | −14.0 LUFS, true peak −1.7 dBTP on the delivered file (inside the −1.5 target). Voice over music+SFX median 21.8 dB, p10 18.1, min 15.3 (n = 341): this meets the standing targets (median ≥ 19, min ≥ 13), a clear improvement on v1's 18.6 / 10.1. The end-card lift is claimed in the notes. Not auditioned, and the measurement does not show that the music is audible (creator preference is a clearly audible bed), so I'm not scoring higher than 8. |
-| 6. Polish | 7 | Fixed: captions are now ~44 px, one line each (checked at f001, f009, f021, f027, f031, f044, f050, f055: no orphans, plain, no scrim), Devanagari renders cleanly with correct nuktas, x 150–918 and y > 140 hold, the end card is ~4 s with profile, nerdlogic.co, LIKE/SHARE/SUBSCRIBE and "हर 24 सेकंड में एक". Remaining: (a) the lower quarter (y ~1450–1920) is dead dark sky or empty panel in nearly every frame, so the frame reads top-heavy (f021, f031, f044); (b) the gold left rule of the calc/dial panel touches the headline: the "अ" of "अब हिसाब" (f021) and the "ह" of "हर 24 सेकंड" (f031) sit on the line; (c) the dial's source tag and the "0:50 / 1:00" counter are tiny at phone size; (d) in the city bar scene (f031-4up) "150" and "अँधेरा गाँव" labels are small and sit over the busy Delhi photo; (e) the ring's "3 मिनट" in f050 is cramped; (f) the end-card chips are small. |
-| 7. Realism / honesty | 8 | The v1 Perseid problem is fixed: every photo with a visible meteor now says "पर्सीड … 2021/2025" and the 25–29 s, 45–49 s and end-card tags add "(जेमिनिड नहीं)" (f050, f055, f060 checked; index.html lines 116–377 agree). Diagrams say आरेख / "पैमाने पर आरेख", the dial says "तेज़ किया · औसत, असली में अनियमित", the city figure is "हमारा अनुमान" and moon/radiant times are "हमारी गणना · PyEphem". The 13/14 vs 14/15 choice is explained in sources.md. Deductions: the opening photo still carries a Perseid tag under a "150 टूटते तारे?" Geminid hook (honest but a viewer may not read it); the ZHR 150 and Hanle facts remain tier B; the ISS daytime Kutch photo is a stand-in for "dark-sky places". |
-
-## v1 fixes
-| v1 complaint | Status |
+| Axis | Score |
 |---|---|
-| Perseid photo labels / drawn streaks on a real photo (end card) | **Fixed** — labelled "(जेमिनिड नहीं)" everywhere a meteor shows; the end-card streak is still drawn on a photo but the photo carries the Perseid credit and label |
-| Voice: g4/g12 mispronounced, rate too fast, too few pauses | **Partly** — silence 31 %, stop every 3.3 s (in band); g4 "कण" is now a 0.06 s word and g12 CTA still scores 72; speed is at the top of the band; no human has listened |
-| Mix below targets, peak −0.9 dBTP, end card lean | **Fixed on numbers** — median 21.8 / min 15.3 dB, −1.7 dBTP; not auditioned |
-| Captions too big, orphan words, 24 s marker on the tag, headline vs voice mismatch, "18'" | **Fixed** (captions one line at ~44 px; split dial layout; minutes read "मिनट") |
-| Long holds (9 s calc card, 9 s timeline, 11 s end card) | **Mostly fixed** — calc split into bar then dial, timeline into calendar then curve, end card ~4 s with loop; photo and map holds still 3–5 s of slow motion |
-| Content stops at y ~1400, lower quarter empty | **Not fixed** |
-| Flat 2D vs the 3D quality floor | **Not fixed** (structural) |
+| Hook | 8 |
+| Story | 8 |
+| Motion | 7 |
+| Voice | 6 (unheard, risk flags) |
+| Mix | 8 |
+| Polish | 7 |
+| Realism / honesty | 8 |
 
-## Top 5 remaining fixes (ranked)
-1. **Listen to the voice once** and re-take g4 ("रेत जितने कण", the swallowed "कण") and g12 (CTA brand pronunciation); neither can be judged from Whisper text alone.
-2. **Fill the lower quarter**: move hero visuals (dial, bar, calendar, radiant curve, map) down or scale them up by ~15 % so content reaches y ~1450 above the caption, or place the caption lower (down to y ~1500) and use the dead band for the source tag and a counter.
-3. **Fix the panel/headline collision**: pad the headline 20 px right of the gold rule on the "अब हिसाब" and "हर 24 सेकंड" panels (f021, f031) and enlarge the tiny tag and counter text (dial "0:50 / 1:00", city-bar labels) to ≥ 22 px at full scale.
-4. **Add real camera/3D motion in the diagram scenes**: a slow parallax on the radiant diagram, an orbit camera on the Phaethon/Earth crossing, and a travelling highlight on the India map instead of near-static holds; this is the main gap to the quality floor.
-5. **Give the hook a first-second jolt** (a streak crossing the ring at 0.2–0.5 s with a hit sound) and put the "पर्सीड" disclosure in a larger chip on frame 0; add one on-screen line for "which direction to look" in the timeline scene.
+## Evidence and fixes
+**Hook 8.** 0.1 s is already composed: giant "150", ring, caption, voice at 0.04 s. Payoff by 3 s ("ये तारे नहीं हैं" by ~6 s). The visual under it is a Perseid still (labelled "जेमिनिड नहीं"), so frame 0 is honest but not a Geminid. No fix required.
 
-Shippable on visuals: **no** (every axis ≥ 8? No: motion 7, voice 6, polish 7; hook, story, mix and realism are at 8). The voice was not heard by a person; the voice and mix scores come from Whisper text, rate, pause and level measurements only.
+**Story 8.** Chain is clear: 150/h -> not stars, Phaethon dust -> orbit -> 35 km/s grain -> 3600/150 = 24 s -> city ~15 vs dark sky -> Hanle/village roof -> when (13-14 Dec, Moon set) -> 20 min -> send to a friend. Ends with a loop to the hook. The ending is a generic CTA, but acceptable.
+
+**Motion 7 (fix).** Flat 2D, as known. Several holds are near-static: 0-7 s (photo + ring, streak barely changes), 8-14 s (radar tiles drift only), 33-38 s (India map almost unchanged except small labels), 46-52 s (calendar/curve, small moving elements). The 24 s dial (23-29 s) and the 20-minute ring are the live scenes.
+Fix: add one travelling element every ~2 s on the map scene (pulse on Hanle, slow zoom or pan), a slow push on the photo scenes, and a moving marker on the Moon-set curve.
+
+**Voice 6 (cannot be raised without a listen).** Silence 30 %, 14 stops >= 0.4 s (one per 4.3 s, below the ~3 s reference), no pause > 1.5 s, 11 pauses of 0.8-1.5 s. qc3 heard-text (partial read):
+- g2 heard "जेमिनेडूर का बौचार" for "जेमिनिड उल्का बौछार", ratio 89. This is the term the whole reel depends on; either a Whisper miss or a real mispronunciation.
+- g3: "शुद्रग्रह" (क्षुद्रग्रह), "दूल" (धूल), "धर्ती".
+- g4: "किलोमेटर", "गुसते" (घुसते); the g4 re-take has no score block, only "forced".
+- Script TTS text s9 uses the phonetic "गाओं" (caption is correct); fine, but a risk.
+A native listen of g2, g3, g4, g9 and g12 (the CTA brand) is required before posting. Until then I will not score above 6.
+
+**Mix 8.** Voice over bed median 22.0 dB, p10 18.6, min 15.2 dB (above the 13 dB bar), -14.0 LUFS, TP -1.6 to -1.7 dBTP. earshot: launch-grade 21/23; remaining items are minor (thin sub, realness 0.68, 3 silent visual events at 1.67 / 40.53 / 47.73 s). Not auditioned. Optional fix: a soft sub hit under the 24 s reveal and the 150 -> ~15 bar drop.
+
+**Polish 7 (fix).**
+1. **Ticker is at the very top edge (y ~ 15-45 px, every frame), inside the <140 px exclusion zone** and small. The fix pass said "ticker in lower area", but it is not. Move it into y 1460-1500 (above 1536, x 150-918), or remove it.
+2. The photo credit tag sits directly above the caption on every photo scene and, on the end card (52-59 s), the Perseid credit tag, "हर 24 सेकंड में एक" and LIKE/SHARE/SUBSCRIBE all crowd the CTA. Hide the credit tag (move it to the caption.md) or shrink it on the end card, and remove the leftover loop headline during the CTA hold (or hold it for under 1 s).
+3. Caption paging: ~46 s a page showing only "के बाद।" after "तेरह और चौदह दिसंबर की रातें, आधी रात" splits the phrase and leaves an orphan. Re-page "आधी रात के बाद" together.
+4. Content ends at y ~1250 and the area below the caption (y 1460-1920) is empty in most dark scenes. It is the Instagram UI zone, so acceptable, but the frame reads top-heavy; the ticker move above would help.
+5. LIKE/SHARE/SUBSCRIBE spacing is uneven (SHARE is far from LIKE); equalise.
+
+**Realism / honesty 8.** Good: Perseid photos tagged "(जेमिनिड नहीं)" with credits; "हमारा अनुमान" on ~15 (method in sources.md); dial "तेज़ किया / औसत, असली में अनियमित"; grain "बड़ा करके"; orbit "पैमाने पर आरेख"; ZHR labelled ideal sky; Arecibo radar image credited; NASA Black Marble credited. Sources.md tiers are B for most facts (IMO PDF itself not reached), so verify the IMO calendar before posting. The 13-14 Dec both-nights wording is accurate. Minor: the hook's "इसी हफ़्ते" is fine for a 12-13 Dec post. The "दिल्ली, अंतरिक्ष स्टेशन से" ISS image tag should be confirmed as a real Delhi photo.
+
+## Typos / Devanagari
+None found in captions (गिनने हैं, भेजिए, क्षुद्रग्रह, जेमिनिड all fine; "फ़ेथॉन" nukta consistent). The only oddity is the TTS-only "गाओं" in script.json s9.
+
+## Safe zone / overlaps / static
+- Ticker y < 140: FAIL (see Polish 1).
+- Content x 150-918 and y < 1536: pass (credit tags and captions at y ~1330-1450).
+- Overlaps: end card crowding (above); radar scene label strip over the tile at 8 s is touching the credit line (minor).
+- Static stretches: see Motion.
+
+## Verdict
+SHIPPABLE: NO.
+Axes below 8: Motion (7), Voice (6), Polish (7).
+Required before ship: move or remove the top ticker, clean the end card, fix the "के बाद" paging, add the map/photo/curve motion, and get one human listen of g2/g3/g4/g9/g12 (including the CTA brand).
