@@ -77,6 +77,7 @@ def longest_silence(a):                          # longest internal silence (s),
 m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32); wh = WhisperModel('medium', device='cpu', compute_type='int8', cpu_threads=4)
 def transcribe(a):
     a = librosa.resample(np.asarray(a, dtype='float32'), orig_sr=SR, target_sr=16000)
+    a = np.concatenate([a, np.random.default_rng(1).standard_normal(16000).astype('float32') * 0.002])   # 1 s of room tone: Whisper drops short tails that end at the file end
     segs, _ = wh.transcribe(a, language='hi', beam_size=5, word_timestamps=True, condition_on_previous_text=False); words = []
     for s in segs: words += [(w.word, w.start, w.end) for w in (s.words or [])]
     return words
@@ -93,6 +94,7 @@ qp = OUT + ('/qc3_' + ONLY[0] + '.json' if ONLY else '/qc3.json'); qc = json.loa
 if not ONLY:
     import glob as _g
     for f in sorted(_g.glob(OUT + '/qc3_*.json')): qc.update({k: v for k, v in json.load(open(f)).items() if k not in qc})
+R_ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RETRY = [x for x in os.environ.get('RETRY', '').split(',') if x]
 for x in RETRY: qc.pop(x, None)
 for gi, (gid, ids) in enumerate(GROUPS):
@@ -103,19 +105,20 @@ for gi, (gid, ids) in enumerate(GROUPS):
         qc[gid] = dict(score=100, f0=round(REF_F0), tdist=1.0, dur=round(len(ref)/SR, 2), words=[(x[0], round(x[1], 3), round(x[2], 3)) for x in w]); json.dump(qc, open(qp, 'w'), ensure_ascii=False, indent=1)
     if gid in qc and os.path.exists(wp): continue
     text = ' '.join(S[i]['B'] for i in ids); best = None
-    for tr in range(8 if gid in RETRY else 4):
-        t0 = time.time(); a = gen(text, 2000 + 41*gi + tr, S[ids[0]].get('speed', 1.0)); words = transcribe(a); tx = hnum.to_words(' '.join(w[0] for w in words))
+    for tr in range(int(os.environ.get('NTRY', '8')) if gid in RETRY else 4):
+        t0 = time.time(); a = gen(text, 2000 + 41*gi + tr + 1000*int(os.environ.get('SEEDOFF', '0')), S[ids[0]].get('speed', 1.0)); words = transcribe(a); tx = hnum.to_words(' '.join(w[0] for w in words))
         ratio = fuzz.ratio(skel(nn(text)), skel(nn(tx))); terms = [t for t in TERMS if skel(t) in skel(text)]
         hit = float(np.mean([fuzz.partial_ratio(skel(t), skel(tx)) for t in terms])) if terms else 100.0
         f0 = f0med(a); td = sim(timbre(a), REF_T)
         # flow check: no internal gap > 0.7 s (sentence boundaries get the model's own ~0.4-0.6 s), rate in band
         mg = longest_silence(a); rate = len(words) / max(0.1, (words[-1][2] - words[0][1])) if words else 0
-        cov = len(skel(nn(tx))) / max(1, len(skel(nn(text)))); ok_flow = mg <= 0.75 and (len(words) < 3 or 2.3 <= rate <= 6.2) and 0.93 <= cov <= 1.08
+        cov = len(skel(tx)) / max(1, len(skel(text))); ok_flow = mg <= 0.75 and (len(words) < 3 or 2.3 <= rate <= 6.2) and 0.93 <= cov <= 1.08
         pit = max(0.0, 100 - 3.0*abs(f0 - (REF_F0 + 8))); vv = f0var(a); en = min(15.0, 4.0*vv); tim = max(0.0, min(100.0, (td - 0.80) / 0.20 * 100))
         score = 0.30*ratio + 0.10*hit + 0.25*pit + 0.20*tim + en + (10 if ok_flow else 0) - (30 if cov < 0.9 else 0)
-        print(gid, tr, f'pitch-var {vv:.1f}st ratio {ratio:.0f} terms {hit:.0f} f0 {f0:.0f} sim {td:.3f} longest-silence {mg:.2f} rate {rate:.1f} cov {cov:.2f} dur {len(a)/SR:.2f}s score {score:.1f} ({time.time()-t0:.0f}s)', flush=True)
+        print(gid, tr, f'pitch-var {vv:.1f}st ratio {ratio:.0f} terms {hit:.0f} f0 {f0:.0f} sim {td:.3f} longest-silence {mg:.2f} rate {rate:.1f} cov {cov:.2f} dur {len(a)/SR:.2f}s score {score:.1f} ({time.time()-t0:.0f}s) | {tx}', flush=True)
+        os.makedirs(R_ + '/audio/cands', exist_ok=True); sf.write(f'{R_}/audio/cands/{gid}_{os.environ.get("SEEDOFF","0")}_{tr}.wav', a, SR)
         if best is None or score > best[0]: best = (score, a, words, ratio, hit, f0, td, mg)
-        if ratio >= 80 and hit >= 80 and abs(f0 - REF_F0) <= 22 and td >= 0.90 and ok_flow and cov >= 0.93: break
+        if ratio >= 80 and hit >= 80 and abs(f0 - REF_F0) <= 22 and td >= 0.90 and ok_flow and cov >= (0.97 if gid in RETRY else 0.93): break
     sf.write(wp, best[1], SR)
     qc[gid] = dict(score=round(best[0], 1), ratio=round(best[3], 1), terms=round(best[4], 1), f0=round(best[5]), sim=round(best[6], 3), longest_silence=round(best[7], 2), dur=round(len(best[1])/SR, 2), words=[(w[0], round(w[1], 3), round(w[2], 3)) for w in best[2]])
     json.dump(qc, open(qp, 'w'), ensure_ascii=False, indent=1)
