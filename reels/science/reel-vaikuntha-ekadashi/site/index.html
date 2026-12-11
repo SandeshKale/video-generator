@@ -41,7 +41,7 @@ canvas.fx,svg{position:absolute;left:0;top:0}
 #cap{position:absolute;left:150px;width:768px;top:1338px;height:142px;display:flex;align-items:center;justify-content:center;text-align:center;font:700 54px/1.3 'Hind';color:var(--cream);z-index:6;background:rgba(15,10,34,.74);border-radius:14px;border:2px solid rgba(185,168,234,.28)}
 #cap span{display:inline-block;margin:0 .12em}
 #cap .on{color:var(--mari)}
-#cred{position:absolute;left:150px;width:768px;top:1288px;font:600 23px/1.2 'Hind';color:#D9CFF2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:6}
+#cred{position:absolute;left:150px;width:768px;top:1288px;font:600 26px/1.2 'Hind';color:#D9CFF2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:6}
 #rule{position:absolute;left:150px;width:768px;top:1328px;height:0;border-top:2px dashed rgba(255,179,44,.5);z-index:6}
 </style></head><body><div id="stage">
 <div id="clips"></div>
@@ -186,7 +186,7 @@ A.tag = D('', 'left:150px;top:1100px;width:768px;text-align:center', '<span clas
 // ================= B: the ten days =================
 var B = {};
 B.chip1 = D('o', 'left:150px;top:300px;width:768px;text-align:center', '<div class="chip" style="display:inline-block;font-size:44px;padding:14px 34px;border-color:#FFB32C;color:#FFB32C;background:rgba(15,10,34,.78)">वैकुंठ एकादशी · 20 दिसंबर</div>');
-B.chip2 = D('o', 'left:150px;top:300px;width:768px;text-align:center', '<div class="chip" style="display:inline-block;font-size:44px;padding:14px 34px;border-color:#B9A8EA;color:#FFF1D2;background:rgba(15,10,34,.78)">10 दिन · 20–29 दिसंबर</div>');
+B.chip2 = D('o', 'left:150px;top:300px;width:768px;text-align:center', '<div class="chip" style="display:inline-block;font-size:44px;padding:14px 34px;border-color:#B9A8EA;color:#FFF1D2;background:rgba(15,10,34,.78)">10 दिन · 20–29 दिसंबर</div><div class="tag" style="display:inline-block;margin-top:14px;color:#FFF1D2;text-shadow:0 2px 8px #000">प्रतीकात्मक छवि · मंदिर का गोपुरम</div>');
 var DAYS = ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि', 'रवि', 'सोम', 'मंगल'];
 B.sl = []; for (var di = 0; di < 10; di++) {
   var cx0 = 150 + (di % 5) * 157.5, cy0 = 470 + Math.floor(di / 5) * 200;
@@ -209,6 +209,7 @@ Dd.num = Dd.n.querySelector('.big');
 Dd.ch = [['TTD ऐप', '21.35 लाख', '#FFB32C'], ['वेबसाइट', '11.66 लाख', '#B9A8EA'], ['WhatsApp', '2,701', '#FFF1D2']].map(function (r, i) {
   return D('slip n', 'left:170px;top:' + (900 + i * 94) + 'px;width:728px;height:78px', '<div style="position:absolute;left:34px;top:12px;font:600 34px/1.3 Hind">' + r[0] + '</div><div style="position:absolute;right:40px;top:8px;font:400 44px/1.3 Yatra;color:' + r[2] + '">' + r[1] + '</div>');
 });
+Dd.as = D('', 'left:150px;top:592px;width:768px;text-align:center', '<span class="tag" style="color:#FFF1D2">हर आवेदन = एक नाम माना (हमारी मान्यता)</span>');
 Dd.sc = D('', 'left:150px;top:640px;width:768px;text-align:center', '<span class="tag">1 बिंदु = 1,000 नाम · <span style="color:#FFB32C">● = 1,000 टोकन</span></span>');
 
 // ================= E: the division =================
@@ -256,7 +257,7 @@ J.cap = D('o', 'left:150px;top:990px;width:768px;text-align:center', '<div class
 var K = {};
 K.s = D('slip n', 'left:170px;top:360px;width:728px;height:220px', '<div class="perf" style="left:520px"></div><div style="position:absolute;left:36px;top:24px"><div class="mono" style="font-size:22px">बिना टोकन</div><div style="font:400 70px/1.1 Yatra;margin-top:12px;color:#FFB32C">22–29 दिसंबर</div><div style="font:600 30px/1.2 Hind;margin-top:6px;color:#D9CFF2">सर्व दर्शन की कतार</div></div><div style="position:absolute;left:546px;top:50px;width:160px;display:flex;justify-content:center">' + icon('users', 110, '#FFF1D2', 1.4) + '</div>');
 K.p = D('o', 'left:150px;top:640px;width:768px;display:flex;justify-content:center', '<div style="display:flex;align-items:center;gap:18px;padding:18px 30px;border:2px solid #B9A8EA;border-radius:14px;background:rgba(15,10,34,.82)">' + icon('search', 54, '#FFB32C', 2) + '<span style="font:700 38px/1.25 Hind">तारीख़ें TTD की आधिकारिक साइट पर जाँचें</span></div>');
-K.tg = D('', 'left:150px;top:810px;width:768px;text-align:center', '<span class="tag">तारीख़ें बदल सकती हैं · publish-day check</span>');
+K.tg = D('', 'left:150px;top:810px;width:768px;text-align:center', '<span class="tag">तारीख़ें बदल सकती हैं</span>');
 
 // ================= L: your turn =================
 var L = {};
@@ -312,7 +313,7 @@ window.__seek = function (t) {
 
   // ---- A: hook. Frame 0 is composed: both numbers, the lamp row with one lit, the temple moving.
   if ((v = vis('A', t)) > 0) {
-    var tD = wf('g1', 'डेढ़');
+    var tD = wf('g1', 'हज़ार');
     clip('01', v, t, 0, sec('A')[3], .6, 1, 1.0, 1.12, 0, 0, 20, -20, .62, .95); credTxt = CRED.r; dimA = .12;
     show(A.l1, v * (t < .01 ? 1 : eo(u(t, 0, .3))), 0, 1 + .02 * Math.sin(t * 2.4));
     show(A.l2, v * (t < .01 ? 1 : eo(u(t, 0, .3))), 0, 1 + (t > tD ? .05 * (1 - u(t, tD, .5)) : 0));
@@ -348,7 +349,7 @@ window.__seek = function (t) {
     var d0 = sec('D')[2], kd = eo(u(t, d0 + .15, 1.5)); dimA = .8; bgA = 1;
     Dd.num.textContent = inr(REG * kd); show(Dd.n, v * eo(u(t, d0, .3)), 0, 1 + .02 * Math.sin(t * 3));
     Dd.ch.forEach(function (c, i) { var k = u(t, d0 + .5 + i * .3, .38); show(c, v * eo(k), (1 - eo(k)) * 24); });
-    show(Dd.sc, v * eo(u(t, d0 + 1.2, .4)));
+    show(Dd.sc, v * eo(u(t, d0 + 1.2, .4))); show(Dd.as, v * eo(u(t, d0 + 1.0, .4)));
     // 3,300 dots, one per 1,000 devotees, fill in as the counter runs
     pc.save(); pc.globalAlpha = v;
     var nDots = Math.floor(3300 * kd);
