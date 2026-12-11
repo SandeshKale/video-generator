@@ -17,8 +17,9 @@ const probe = () => {
   const cap = document.getElementById('cap'), cred = document.getElementById('cred'); const out = []; const leaves = [];
   const roots = ['ov', 'sv', 'cap', 'cred'].map(i => document.getElementById(i));
   for (const r of roots) for (const e of r.querySelectorAll('*')) {
-    if (!vis(e)) continue; const rc = e.getBoundingClientRect(); if (rc.width < 3 || rc.height < 3) continue;
-    const own = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()); const isSlip = e.classList && (e.classList.contains('slip') || e.classList.contains('chip') || e.classList.contains('card'));
+    if (!vis(e)) continue; let rc = e.getBoundingClientRect(); if (rc.width < 3 || rc.height < 3) continue;
+    const own = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    if (own) { const rg = document.createRange(); const tn = [...e.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()); rg.setStartBefore(tn[0]); rg.setEndAfter(tn[tn.length - 1]); const r2 = rg.getBoundingClientRect(); if (r2.width > 2) rc = r2; }   // glyph extents, not the box const isSlip = e.classList && (e.classList.contains('slip') || e.classList.contains('chip') || e.classList.contains('card'));
     if (!own && !isSlip) continue;
     const inCap = !!e.closest('#cap'), inCred = !!e.closest('#cred'); const inSv = !!e.closest('#sv');
     leaves.push({ e, rc, own, inCap, inCred, inSv, name: (e.id ? '#' + e.id : '') + '.' + (e.className && e.className.baseVal === undefined ? String(e.className).split(' ')[0] : '') + ' "' + (e.textContent || '').trim().slice(0, 28) + '"' });

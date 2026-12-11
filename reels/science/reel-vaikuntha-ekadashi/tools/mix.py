@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Mix for reel-kohra-kaise-banta-hai: cloned voice + ONE continuous score (cold drone, soft low pulse, glassy plucks, soft lead only in voice gaps)
-+ stereo fog-air bed that thickens with the fog in the picture + earshot-bank SFX on picture moments. Music is voice-ducked (VAD envelope, -9 dB) with a 1.2-4.5 kHz carve.
+"""Mix for reel-vaikuntha-ekadashi: cloned voice + ONE continuous score (warm drone, soft low pulse, plucks in a major pentatonic lift, soft lead only in voice gaps)
++ a faint temple-air bed + earshot-bank SFX on picture moments. Music is voice-ducked (VAD envelope, -9 dB) with a 1.2-4.5 kHz carve.
 2-pass loudnorm to -14 LUFS / -1.5 dBTP, stereo 48 kHz. Writes audio/final.wav and audio/mix-report.json; muxes onto a page render if given.
 usage: python3 tools/mix.py [page.mp4 out.mp4]"""
 import os, sys, json, subprocess, re, numpy as np, soundfile as sf
@@ -46,7 +46,7 @@ while k0 < DUR - .2:
 def pluck(f, d=.9, g=1.0):
     n = int(d * SR); tt = np.arange(n) / SR; y = np.sin(2 * np.pi * f * tt) * np.exp(-tt / .35) + .5 * np.sin(2 * np.pi * 2 * f * tt) * np.exp(-tt / .2) + .25 * np.sin(2 * np.pi * 3.01 * f * tt) * np.exp(-tt / .1)
     y[:int(.02 * SR)] *= np.linspace(0, 1, int(.02 * SR)) ** 2; return (y * g).astype('float32')
-CH = [[0, 3, 7, 14], [-4, 0, 3, 7], [3, 7, 10, 14], [-2, 2, 5, 9]]   # Am(add9) - F - C - G (bars of 4 beats)
+CH = [[0, 4, 7, 14], [-3, 0, 4, 7], [5, 9, 12, 16], [-5, -1, 2, 7]]   # warm major: D - A/C# - G - ... (devotional lift) (bars of 4 beats)
 tt = 0.0; k = 0
 while tt < DUR - .1:
     bar = int(tt / (4 * beat)) % 4; c = CH[bar]; note = c[[0, 1, 2, 3, 2, 1, 2, 3][k % 8]]
@@ -58,7 +58,7 @@ def flute(f, d, g=.12):
     n = int(d * SR); tt = np.arange(n) / SR; vib = 1 + .006 * np.sin(2 * np.pi * 5.2 * tt) * np.minimum(1, tt / .25)
     y = np.sin(2 * np.pi * f * np.cumsum(vib) / SR) + .18 * np.sin(4 * np.pi * f * np.cumsum(vib) / SR); y += .05 * filt(rng.standard_normal(n).astype('float32'), 'band', [f * .8, f * 3])
     e = np.minimum(1, tt / .08) * np.minimum(1, (d - tt) / .25); return (y * e * g).astype('float32')
-SCALE = [D0 * 2 * 2 ** (s / 12) for s in (0, 2, 4, 7, 9, 12, 14)]
+SCALE = [D0 * 2 * 2 ** (s / 12) for s in (0, 2, 4, 7, 9, 12, 14)]   # major pentatonic
 gaps = []; on = False
 for i in range(0, N, int(.05 * SR)):
     q = vad[i] < .05
@@ -76,7 +76,7 @@ def wf(g, frag, n=0):
             if c == n: return x[1]
             c += 1
     return G[g]['start']
-FOG = {'g1': .35, 'g2': .5, 'g3': .55, 'g4': .6, 'g5': .3, 'g6': .5, 'g7': .15, 'g8': .15, 'g9': .15, 'g10': .15, 'g11': .5, 'g12': .8, 'g13': .5, 'g14': .6}
+FOG = {'g%d' % i: v for i, v in enumerate([.22, .2, .2, .25, .28, .25, .2, .2, .22, .2, .2, .3], 1)}
 amt = np.zeros(N, 'float32'); order = sorted(G, key=lambda k: G[k]['start'])
 for i, g in enumerate(order):
     a = 0 if i == 0 else G[g]['start'] - .2; b = DUR if i == len(order) - 1 else G[order[i + 1]]['start'] - .2; amt[int(a * SR):int(b * SR)] = FOG[g]
@@ -95,33 +95,22 @@ def ev(name, tt, g, pan=0.0, pitch=1.0):
     put(x, tt, g, pan); EV.append((round(tt, 3), name))
 S = lambda g: G[g]['start']; E_ = lambda g: G[g]['end']
 ev('logo_sting_soft_bloom', 0.0, .18); ev('pro_sub_drop_soft', 0.0, .40)                       # g1 hook: frame-0 hit
-ev('pro_pop_in_round', wf('g1', 'कोहरा') - .05, .28, .3)
-ev('whoosh_fast_crisp', S('g2') - WOFF, .15, -.3); ev('pro_tap_soft', S('g2') - TOFF, TAP)           # g2 cut to Agra
-t0 = wf('g2', 'दृश्यता'); t1 = wf('g2', 'शून्य')
-for k in range(1, 6): ev('hover_tick_mid', t0 + (t1 - t0) * k / 6, .09, .4)
-ev('pro_sub_drop_soft', t1, .42); ev('logo_sting_soft_bloom', t1, .16)
-ev('whoosh_fast_crisp', S('g3') - WOFF, .15, .3); ev('pro_tap_soft', S('g3') - TOFF, TAP)           # g3 ladder
-d0, d1 = wf('g3', 'पचास'), E_('g3')
-for k in range(1, 5): ev('hover_tick_mid', d0 + (d1 - d0) * k / 5 - .02, .09, -.3)
-ev('cut_hit_rumble', wf('g3', 'घना') - .05, .16)
-ev('reverse_swell_short', wf('g4', 'कितना') - .55, .26); ev('pro_sub_drop_soft', wf('g4', 'कितना'), .30)   # g4 question
-ev('whoosh_fast_crisp', S('g5') - WOFF, .15, -.3); ev('pro_tap_soft', S('g5') - TOFF, TAP); ev('cut_hit_rumble', wf('g5', 'गर्मी') - .05, .14)
-ev('whoosh_fast_crisp', S('g6') - WOFF, .14, .3); ev('pro_tap_soft', S('g6') - TOFF, TAP); ev('pro_tap_soft', wf('g6', 'ओस'), .25); ev('pro_shimmer_m2', wf('g6', 'बूँदें'), .22)
-ev('whoosh_fast_crisp', S('g7') - WOFF, .14); ev('pro_tap_soft', S('g7') - TOFF, TAP)
-for k, wd in enumerate(('हेक्टेयर', 'सौ', 'सौ', 'ऊँचा')): ev('mallet_marimba', wf('g7', wd, 1 if k == 2 else 0) + .18, .12, -.3 + .2 * k, [1.0, 1.12, 1.26, 1.5][k])
-ev('pro_pop_in_round', S('g8'), .22, -.3); ev('pro_tap_soft', S('g8') - TOFF, TAP)
-o0, o1 = S('g8') + .1, wf('g8', 'लाख') + .2; tt = o0
-while tt < o1: ev('hover_tick_mid', tt, .05, .2); tt += .22
-ev('pro_sub_drop_soft', wf('g8', 'बीसवाँ'), .38); ev('pro_tap_soft', wf('g8', 'हर'), .25, .3)
-ev('whoosh_fast_crisp', S('g9') - WOFF, .14, -.2); ev('pro_tap_soft', S('g9') - TOFF, TAP)
-j0, j1 = S('g9') + .2, wf('g9', 'पचास') + .3; tt = j0
-while tt < j1: ev('hover_tick_mid', tt, .05, -.2); tt += .2
-ev('pro_sub_drop_soft', wf('g9', 'पचास') + .15, .42); ev('pro_shimmer_m2', wf('g9', 'तीन'), .20, .3); ev('fit_bell_small_bell', wf('g9', 'कम'), .22)
-ev('pro_tap_soft', S('g10') - TOFF, TAP); ev('fit_bell_small_bell', wf('g10', 'बूँद', 0), .17, -.2); ev('pro_pop_in_round', wf('g10', 'बस'), .14, .3)
-ev('pro_tap_soft', S('g11') - TOFF, TAP); ev('pro_pop_in_round', wf('g11', 'बारीक') - .1, .1, -.3); ev('pro_shimmer_m2', wf('g11', 'करोड़'), .2, .3)
-ev('whoosh_fast_crisp', S('g12') - WOFF, .14); ev('pro_tap_soft', S('g12') - TOFF, TAP); ev('pro_shimmer_m2', wf('g12', 'बिखरती'), .18, -.3)
-ev('whoosh_fast_crisp', S('g13') - WOFF, .14); ev('pro_tap_soft', S('g13') - TOFF, TAP); ev('pro_pop_in_round', wf('g13', 'भेजो'), .14)
-ev('whoosh_fast_crisp', S('g10') - WOFF, .14, .2); ev('whoosh_fast_crisp', S('g11') - WOFF, .14, -.2); ev('pro_pop_in_round', 43.80, .18); ev('logo_sting_soft_bloom', S('g14') - .1, .26); ev('pro_tap_soft', S('g14') - TOFF, TAP)
+ev('pro_pop_in_round', wf('g1', 'डेढ़') - .05, .26, .3)
+def cut(g, pan=0.0): ev('whoosh_fast_crisp', S(g) - WOFF, .15, pan); ev('pro_tap_soft', S(g) - TOFF, TAP)
+def ticks(a, b, n, g=.08, pan=0.3):
+    for k in range(n): ev('hover_tick_mid', a + (b - a) * k / max(1, n - 1), g, pan * (1 if k % 2 else -1))
+cut('g2', -.3); ticks(wf('g2', 'बीस'), wf('g2', 'उनतीस'), 8, .07); ev('pro_sub_drop_soft', wf('g2', 'द्वार'), .30)       # g2 ten-day calendar fills
+cut('g3', .3); ev('pro_pop_in_round', wf('g3', 'एक') + .05, .22, -.3); ev('pro_pop_in_round', wf('g3', 'सात') + .05, .22, .3)   # g3 slips land on their dates
+cut('g4', -.3); ticks(S('g4') + .15, wf('g4', 'लाख') + .35, 10, .08); ev('pro_sub_drop_soft', wf('g4', 'लाख') + .3, .38); ev('pro_shimmer_m2', wf('g4', 'हज़ार'), .22, .3)   # g4 odometer + dot field
+cut('g5', .3); ev('reverse_swell_short', S('g5') - .55, .20); ev('pro_sub_drop_soft', wf('g5', 'इक्कीस'), .34); ev('cut_hit_rumble', wf('g5', 'सिर्फ़') - .05, .16); ev('pro_pop_in_round', wf('g5', 'एक', 1), .22, -.3)   # g5 division, stamp
+cut('g6', -.3); ev('pro_pop_in_round', wf('g6', 'पौने') + .02, .25, .3); ev('pro_sub_drop_soft', wf('g6', 'प्रतिशत'), .36); ticks(wf('g6', 'सौ'), wf('g6', 'पंचानवे') + .2, 9, .06, .2)   # g6 4.8 % + 100-person grid
+cut('g7', .3); ev('pro_pop_in_round', wf('g7', 'बीस') + .02, .2, -.3); ev('pro_pop_in_round', wf('g7', 'बाईस') + .02, .2, .3); ev('fit_bell_small_bell', wf('g7', 'बिना'), .16, -.2)   # g7 two calendar blocks
+cut('g8', -.2); ev('cut_hit_rumble', S('g8') + .05, .12); ev('pro_sub_drop_soft', wf('g8', 'दर्शन'), .36); ev('pro_tap_soft', wf('g8', 'दर्शन') + .05, .28, .3)   # g8 caveat stamp
+cut('g9', .2); ticks(S('g9') + .25, wf('g9', 'चौंतीस') + .3, 9, .07, -.2); ev('pro_shimmer_m2', wf('g9', 'हज़ार'), .2, .3); ev('fit_bell_small_bell', wf('g9', 'दर्शन'), .18)   # g9 plan odometer
+cut('g10', -.2); ev('pro_pop_in_round', wf('g10', 'बाईस') + .02, .2, .3); ev('pro_pop_in_round', wf('g10', 'जाँच') - .1, .16, -.3)
+cut('g11', .2); ev('pro_pop_in_round', wf('g11', 'कमेंट'), .16, -.3); ev('pro_shimmer_m2', wf('g11', 'भेजिए'), .2, .3)
+cut('g12', 0.0); ev('fit_bell_small_bell', S('g12') + .05, .20); ev('pro_shimmer_m2', wf('g12', 'सब्सक्राइब'), .24, .3); ev('logo_sting_soft_bloom', E_('g12') + .15, .22)
+ev('pro_pop_in_round', 57.9, .14, -.3); ev('pro_pop_in_round', 59.2, .12, .3)       # end-card pulses (the stamp and the lamp ripple keep changing)
 # ---------- duck + carve music under the voice ----------
 duck = 1 - float(os.environ.get('DUCK', '.84')) * vad   # ~ -13 dB
 for m in (mL, mR):
