@@ -57,7 +57,7 @@ def fxp(k, t, g, pan=0.0): put(sfxL, fx[k], t, g * (1 - max(0, pan))); put(sfxR,
 fxp('whoosh_airy', 0.0, .45, .5)                                # the delivery at 1x, right to left
 fxp('tick_metal', .517, .7); fxp('kick_deep', .517, .7)         # freeze on the bat
 for s in SHOTS[1:]: fxp('tap', s, .45, -.3 if int(s * 10) % 2 else .3)
-fxp('kick_deep', wt('g5', 6), .55); fxp('tick_metal', wt('g5', 6), .4)
+fxp('kick_deep', wt('g5', 8), .55); fxp('tick_metal', wt('g5', 8), .4)
 fxp('tick_glass', wt('g6', 2), .5); fxp('tick_glass', wt('g6', 2) + .3, .45)
 fxp('timpani_hit', wt('g8', 3), .4); fxp('kick_deep', wt('g9', 9), .35)
 fxp('slice', wt('g10', 3), .5); fxp('kick_deep', wt('g10', 3), .5)
@@ -65,7 +65,7 @@ fxp('coins', wt('g12', 0), .25); fxp('gong_hit', end0 + .1, .6)
 VEND = G[order[-1]]['end']                                      # after the last word the bed lifts to body level and the film ends on a hit, not a fade
 fxp('gong_hit', DUR - .45, .9); fxp('kick_deep', DUR - .45, .9); fxp('timpani_hit', DUR - .45, .6); fxp('tick_metal', DUR - .45, .5)
 # music hole before the two big answers, then the hit lands
-for h in (wt('g5', 6), wt('g10', 3)):
+for h in (wt('g5', 8), wt('g10', 3)):
     i0, i1 = int((h - .35) * SR), int(h * SR); music[i0:i1] *= np.linspace(1, .15, i1 - i0)
 # ---- duck + carve + stereo ----
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
