@@ -60,7 +60,7 @@ for e in EV:
     elif k == 'cut': put(sfx, FX['whoosh'][int(.06 * SR):], t - .12, GAIN[k])
     else: put(sfx, FX[k], t, GAIN[k])
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
-m_act = uniform_filter1d(act, int(.25 * SR)); bed = (music - .6 * band(music, 1200, 4500) * m_act) * (1 - .6 * m_act)
+m_act = uniform_filter1d(act, int(.25 * SR)); bed = (music - .8 * band(music, 1200, 4500) * m_act) * (1 - .82 * m_act)
 sfx_d = sfx * (1 - .85 * uniform_filter1d(act, int(.08 * SR)))
 d = int(.022 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
 MG = float(os.environ.get('MG', '.24'))

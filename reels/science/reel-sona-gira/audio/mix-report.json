@@ -1,9 +1,9 @@
 {
  "measured_on": "delivered mp4 (aac)",
  "lufs": -14.2,
- "true_peak": -2.1,
+ "true_peak": -2.2,
  "voice_over_rest_db": {
-  "median": 20.4,
+  "median": 20.5,
   "p10": 15.8,
   "min": 9.5,
   "n": 315
