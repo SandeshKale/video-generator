@@ -186,7 +186,7 @@ shot(S6b, function (el, o) {
   kb(o.im, lt, 3, 1.3, 1.36, 0, 0, 0, -30); rise(o.p, lt, 0, .35, 60); pop(o.r3, lt, .25, .4, .5); slam(o.st, t, WT('g6', 'काग़ज़')); op(o.fn, u(lt, .6, .3));
 }, 'bangles3');
 // ===== g7: same percent for a gram and a kilo =====
-var S7 = gs('g7') - .15, S7b = WT('g7', 'चाहे') - .15;
+var S7 = gs('g7') - .15, S7b = WT('g7', '2.2') - .7;
 shot(S7, function (el, o) {
   o.h = E('div', 'y', 'position:absolute;left:150px;top:200px;font-size:84px', 'गिरावट सबके लिए', el);
   o.p = E('div', 'y', 'position:absolute;left:150px;top:330px;font-size:230px;line-height:1;color:#ff5b3a', '−2.2%', el);
@@ -247,7 +247,7 @@ shot(S9, function (el, o) {
   var x = eio(u(t, WT('g9', '6%') - .2, .8)); o.v.textContent = lerp(5.5, 6, x).toFixed(2) + '%'; o.fill.style.width = lerp(500, 744, x) + 'px'; o.d.textContent = x > .05 ? '+0.50' : ''; op(o.n, u(lt, 1, .3));
 }, 'rbi');
 // ===== g10: paper loss, price moves daily =====
-var S10 = gs('g10') - .15, S10b = WT('g10', 'भाव') - .15;
+var S10 = gs('g10') - .15, S10b = ge('g10') - .1;
 shot(S10, function (el, o) {
   o.p = E('div', 'paper', 'left:150px;top:260px;width:768px;height:760px', '', el);
   E('div', 'd', 'position:absolute;left:100px;top:56px;font-size:58px;color:#24140f', 'बेचा नहीं', o.p);
