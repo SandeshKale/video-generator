@@ -57,3 +57,8 @@ Sources: Drik Panchang, Hindutone, Prokerala, DoPT holiday list 2027, own PyEphe
 
 ## Alt text (video, 604 characters, limit 1000)
 A Hindi explainer in a printed-almanac style on cream paper. A date ribbon at the top runs from 22 December to 16 January with a small sun. First 14 January is struck out and 15 January circled over a kite-festival clip, then evening-bar and calendar scenes show the Sun entering Makara at about 21:10 after sunset. Bars compare Delhi day length (10 h 19 m on 22 Dec, 10 h 31 m on 15 Jan), a zodiac wheel turns 24 degrees, and a 24-day grid links 24 degrees to 24 days. Clips of kites, sesame laddoos and lanterns follow, then an end card with the nerdlogic.co roundel and LIKE, SHARE, SUBSCRIBE buttons.
+
+## Pre-publish checklist (13 Jan 2027, not part of the posted caption)
+- Re-check the Sun's Makara entry time (Drik Panchang) and that it is still after Delhi sunset (~17:45).
+- Re-check the 2027 DoPT list (O.M. dated 16 Jul 2026): confirm how Makar Sankranti (14 Jan) and Pongal (15 Jan) are listed — gazetted or restricted/optional. The voice-over says "सरकारी छुट्टी 14" (brief wording) and the screen says "छुट्टी-सूची 14"; if the entry is only a restricted holiday, soften the caption line to "सरकारी छुट्टी-सूची में 14" before posting. This could not be verified from the build sandbox (the DoPT host and mirrors were blocked).
+- The voice-over cannot be changed without regenerating takes g3/g5; any wording change should go in the caption, not the audio.
