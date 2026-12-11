@@ -95,7 +95,7 @@
   }
   // ---------- packaging ----------
   function bug(t, mode, mcol) {                      // corner bug, top-left inside the safe zone, every frame
-    C.save(); C.fillStyle = 'rgba(8,11,16,.88)'; C.beginPath(); C.roundRect(150, 150, 330, 82, 8); C.fill(); C.fillStyle = OR; C.fillRect(150, 150, 330, 8);
+    C.save(); C.fillStyle = 'rgba(8,11,16,.88)'; C.beginPath(); C.roundRect(150, 150, 410, 82, 8); C.fill(); C.fillStyle = OR; C.fillRect(150, 150, 410, 8);
     C.restore(); txt('खेल का विज्ञान', 172, 205, 40, CH, { shadow: false, k: 'bug' });
     C.save(); C.fillStyle = mcol; C.beginPath(); C.arc(395, 190, 7, 0, 7); C.globalAlpha = .55 + .45 * Math.abs(Math.sin(t * 3)); C.fill(); C.restore();
     C.save(); C.font = `500 20px ${MONO}`; C.fillStyle = mcol; C.fillText(mode, 408, 197); C.restore();
@@ -310,7 +310,7 @@
     // S12 — the send prompt: the batter frozen, the challenge in one line
     shot(gs('g12') - .05, (t, lt) => {
       const m = photo(IM.trent, camAt({ x: 860, y: 760, z: 1.9 }, { x: 850, y: 770, z: 2.05 }, ss(lt / 3)), { filter: 'saturate(.62)' }); grade(.9, .15);
-      ring(m.X(TB.batFeet[0]), m.Y(TB.batFeet[1]), 150, cl(lt / .5), CY, t);
+      ring(m.X(TB.batFeet[0]), m.Y(TB.batFeet[1]), 100, cl(lt / .5), CY, t);
       txt('0.47 सेकंड में', 540, 470, 90, '#FFB070', { al: 'center', alpha: cl(lt / .4), k: 'q1' }); txt('खेल लोगे?', 540, 590, 90, CH, { al: 'center', alpha: cl((lt - .25) / .4), k: 'q2' });
       label(540, 1010, 'उस दोस्त को भेजो', 'SEND TO THAT FRIEND', CY, cl((t - wt('g12', 0)) / .5), { al: 'center', size: 50 }); bug(t, 'CHALLENGE', CY);
     });
