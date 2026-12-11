@@ -98,7 +98,7 @@ var PAGES = {}, capm = null;
 function pagesOf(id) {
   if (PAGES[id]) return PAGES[id]; if (!capm) { capm = document.createElement('div'); capm.style.cssText = 'position:absolute;left:-2000px;top:0;width:768px;text-align:center;font:800 44px/1.3 Mukta;visibility:hidden'; document.body.appendChild(capm); }
   var w = Gm[id].words, pages = [], a = 0, lineH = 44 * 1.3;
-  for (var i = 0; i < w.length; i++) { capm.innerHTML = w.slice(a, i + 1).map(function (x) { return '<span style="display:inline-block;margin:0 .14em">' + x[0] + '</span>'; }).join(' '); if (capm.getBoundingClientRect().height > lineH * 2 + 4 && i > a) { var cut = (/[।?!]$/.test(w[i][0]) && i - 1 > a) ? i - 1 : i; pages.push([a, cut]); a = cut; } if (i < w.length - 1 && /[।?!]$/.test(w[i][0]) && i + 1 > a) { pages.push([a, i + 1]); a = i + 1; } }
+  for (var i = 0; i < w.length; i++) { capm.innerHTML = w.slice(a, i + 1).map(function (x) { return '<span style="display:inline-block;margin:0 .14em">' + x[0] + '</span>'; }).join(' '); if (capm.getBoundingClientRect().height > lineH * 2 + 4 && i > a) { var cut = i, ei = i; while (ei < w.length - 1 && !/[।?!]$/.test(w[ei][0])) ei++; if (ei - i <= 2) { for (var cj = i - 1; cj > a; cj--) if (/[,।?!]$/.test(w[cj - 1][0])) { cut = cj; break; } } if (cut === i && /[।?!]$/.test(w[i][0]) && i - 1 > a) cut = i - 1; pages.push([a, cut]); a = cut; } if (i < w.length - 1 && /[।?!]$/.test(w[i][0]) && i + 1 > a) { pages.push([a, i + 1]); a = i + 1; } }
   pages.push([a, w.length]); PAGES[id] = pages; return pages;
 }
 var lastG = null, flipT = -9;
@@ -126,12 +126,12 @@ function render(t) {
     var sp = at(firstStamp, t, WS('g3', 'पहली') - .05, ge('g3') + .3, { rot: -4, dy: 0, sc: .5, d: .3 });
   } else if (gId === 'g4') {
     var tm = WS('g4', 'आधी') - .12;
-    at(adv, t, g.start + .05, tm); var av0 = u(t, WS('g4', 'बुकिंग'), WE('g4', 'के', 0) + .6 - WS('g4', 'बुकिंग')); var val = Math.round(155 * eo(av0)); document.getElementById('advn').innerHTML = '₹' + val + (av0 >= 1 ? '<span style="font-size:110px"> Cr+</span>' : '<span style="font-size:110px"> Cr</span>');
+    at(adv, t, g.start + .05, tm); var av0 = u(t, WS('g4', 'बुकिंग'), Math.max(.6, WE('g4', 'पचास') - WS('g4', 'बुकिंग'))); var val = Math.round(155 * eo(av0)); document.getElementById('advn').innerHTML = '₹' + val + (av0 >= 1 ? '<span style="font-size:110px"> Cr+</span>' : '<span style="font-size:110px"> Cr</span>');
     at(day1, t, WS('g4', 'पहले') - .1, tm); document.getElementById('d1fill').style.width = (720 * .42 * eo(u(t, WS('g4', 'पहले'), .9))) + 'px';
     var cp = at(mid, t, tm, ge('g4') + .35); var mm = Math.floor(clamp(u(t, tm, .9), 0, 1) * 2); document.getElementById('clock').innerHTML = '12' + ((Math.floor(t * 2) % 2) ? ':' : '<span style="opacity:.2">:</span>') + '01<span style="font-size:80px"> AM</span>';
   } else if (gId === 'g5') {
-    var pA = at(dtA, t, g.start + .05, ge('g5') + .3, { dy: 40 }); document.getElementById('dA').style.transform = 'scaleY(' + clamp(Math.abs(Math.cos(Math.PI * u(t, g.start + .1, .5))) * -1 + 1 + (u(t, g.start + .1, .5) >= 1 ? 0 : 0), .05, 1) + ')'; if (u(t, g.start + .1, .5) >= 1) document.getElementById('dA').style.transform = 'none';
-    var tB = WS('g5', 'ड्यून') - .1; var pB = at(dtB, t, tB, ge('g5') + .3, { dy: 40 }); var fB = u(t, tB, .5); document.getElementById('dB').style.transform = fB >= 1 ? 'none' : 'scaleY(' + clamp(1 - Math.abs(Math.cos(Math.PI * fB)) * 0 - (1 - fB) * .9 , .05, 1) + ')'; at(arrow, t, tB - .15, ge('g5') + .3, { dy: -20 });
+    var pA = at(dtA, t, g.start + .05, Gm.g6.start + .05, { dy: 40 }); document.getElementById('dA').style.transform = 'scaleY(' + clamp(Math.abs(Math.cos(Math.PI * u(t, g.start + .1, .5))) * -1 + 1 + (u(t, g.start + .1, .5) >= 1 ? 0 : 0), .05, 1) + ')'; if (u(t, g.start + .1, .5) >= 1) document.getElementById('dA').style.transform = 'none';
+    var tB = WS('g5', 'ड्यून') - .1; var pB = at(dtB, t, tB, Gm.g6.start + .05, { dy: 40 }); var fB = u(t, tB, .5); document.getElementById('dB').style.transform = fB >= 1 ? 'none' : 'scaleY(' + clamp(1 - Math.abs(Math.cos(Math.PI * fB)) * 0 - (1 - fB) * .9 , .05, 1) + ')'; at(arrow, t, tB - .15, Gm.g6.start + .05, { dy: -20 });
   } else if (gId === 'g6') {
     at(vsA, t, WS('g6', 'डूम') - .1, ge('g6') + .3, { dx: -140, dy: 0 }); at(vsB, t, WS('g6', 'रेत') - .1, ge('g6') + .3, { dx: 140, dy: 0 }); at(vsBadge, t, WS('g6', 'रेत') - .05, ge('g6') + .3, { sc: .6, dy: 0 }); at(worm, t, WS('g6', 'सैंडवर्म') - .1, ge('g6') + .3, { dx: -40, dy: 0 });
   } else if (gId === 'g7') {
@@ -143,7 +143,7 @@ function render(t) {
     var tc = WS('g9', 'कमेंट') - .1, tS = WS('g9', 'दोस्त') - .15, tE = WS('g9', 'लाइक') - .2;
     at(cmt, t, tc, tS); var lw = u(t, WS('g9', 'A') + .1, .2) > 0 ? 'A' : ''; var cm = ''; if (t >= WS('g9', 'A') + .05) cm = 'A'; if (t >= WS('g9', 'D') + .05) cm = 'A · D'; document.getElementById('cmtx').innerHTML = cm + (Math.floor(t * 2.5) % 2 ? '<span style="opacity:.5">|</span>' : '');
     at(send, t, tS, tE, { dx: -80, dy: 0 });
-    var sP = at(stampD, t, tE - .6, tE + 1.4, { sc: .3, dy: 0, rot: -3 }); if (sP && sP < 1) stampD.style.transform += ' translateY(' + (-30 * (1 - sP)) + 'px)';
+    var sP = at(stampD, t, tE - .6, tE - .02, { sc: .3, dy: 0, rot: -3 }); if (sP && sP < 1) stampD.style.transform += ' translateY(' + (-30 * (1 - sP)) + 'px)';
     var ep = u(t, tE, .4); show(endCard, ep > 0); endCard.style.opacity = ep; endCard.style.transform = 'translateY(' + ((1 - eo(ep)) * 24) + 'px) scale(' + (1 + .006 * Math.sin(t * 5)) + ')';
     var pills = endCard.querySelectorAll('.pill'), ph2 = (t * 1.5) % 3; pills.forEach(function (pl, k) { var d = Math.max(0, 1 - Math.abs(ph2 - (k + .5)) * 1.4); pl.style.transform = 'scale(' + (1 + .12 * d) + ')'; });
   }

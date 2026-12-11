@@ -1,3 +1,25 @@
+earshot critique: reel.mp4 (60.0 s) vs 7 reference films (bundled launch films)
+VERDICT: launch-grade - 20 of 23 scored metrics in range (weighted 92%), 0 critical and 0 major issues.
+FIX FIRST (most important first):
+  1. [minor] realness is uncertain (p_real 0.70; real or pro-produced sound scores >= 0.77); lowest-scoring 4 s windows: 0:28.00-0:32.00 (0.47), 0:32.00-0:36.00 (0.59), 0:56.00-1:00.00 (0.41): if the film should sound recorded or produced, find and replace the layer that sounds synthetic; judge each stem with `earshot realness stem.wav` (a finished mix is harder to judge than its sources)
+  2. [minor] nearly mono (side -19.5 dB vs mid; refs -14.5 dB .. -5.0 dB): use stereo music and ambience, pan SFX with the motion
+  3. [minor] thin bottom: add a sub layer (sub drop or kick) under reveals, or pick music with real low end (-18.9 dB share, refs -16.2 dB .. -4.1 dB)
+  tip: voice detected in 92% of windows: duck music 3-6 dB under the voice and keep SFX out of 1-4 kHz while it speaks
+SCORECARD                                      value   ok range                        ref median  status
+  loudness integrated loudness             -14.0 LUFS   -16.0 LUFS .. -9.0 LUFS (web)   -14.8 LUFS  ok
+  loudness true peak                        -1.2 dBTP   <= 0.0 dBTP (decoded lossy)       0.6 dBTP  ok
+  realness realness (p_real)                     0.70   >= 0.77 (realness model)                    low (minor)
+  music    music presence                         75%   >= 62%                                100%  ok
+  sync     onset on visual events +-100ms        100%   >= 45%                                 81%  ok
+  loudness loudness range                      2.6 LU   0.7 LU .. 13.2 LU                   5.5 LU  ok
+  loudness loudest 3 s above integrated        1.1 LU   0.6 LU .. 4.0 LU                    2.3 LU  ok
+  arc      time to first sound                 0.04 s   <= 0.58 s                           0.13 s  ok
+  ending   dead air at the end                 0.01 s   <= 2.15 s                           0.04 s  ok
+  arc      longest silent gap inside           0.00 s   <= 1.91 s                           0.02 s  ok
+  ending   final moment vs integrated          4.2 LU   -3.7 LU .. 7.1 LU                   0.2 LU  ok
+  density  onset density                      5.38 /s   2.16 /s .. 8.52 /s                 5.66 /s  ok
+  density  salient hit density                1.52 /s   0.05 /s .. 1.86 /s                 1.25 /s  ok
+  arc      opening level (first 10%)          -1.2 LU   -19.0 LU .. 3.7 LU                 -1.1 LU  ok
   arc      closing level (last 10%)           -0.6 LU   -15.8 LU .. 1.2 LU                 -3.0 LU  ok
   ending   final fade / ring-out length        0.10 s   <= 3.04 s                           0.27 s  ok
   spectrum sub 20-60 Hz share                -18.9 dB   -17.7 dB .. -2.6 dB                -6.6 dB  low (minor)
