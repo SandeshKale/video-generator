@@ -1,12 +1,12 @@
 {
  "delivered_file": "reel.mp4",
  "lufs": -14.0,
- "true_peak": -1.0,
+ "true_peak": -0.9,
  "voice_over_rest_db": {
-  "median": 20.3,
-  "p10": 13.1,
-  "min": 7.9,
-  "n": 352
+  "median": 22.0,
+  "p10": 15.4,
+  "min": 14.7,
+  "n": 364
  },
  "auditioned": false
 }
