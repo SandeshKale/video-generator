@@ -27,11 +27,11 @@ function pop(e, t, t0, d, from) { var x = u(t, t0, d || .35); op(e, Math.min(1, 
 function rise(e, t, t0, d, dy) { var x = eo(u(t, t0, d || .4)); op(e, x); tf(e, 'translateY(' + ((1 - x) * (dy == null ? 40 : dy)) + 'px)'); return x; }
 function slam(e, t, t0) { var x = u(t, t0, .28); op(e, x > 0 ? 1 : 0); tf(e, 'scale(' + lerp(2.1, 1, eo(x)) + ') rotate(' + lerp(-14, -6, eo(x)) + 'deg)'); return x; }
 // ---------- photo with Ken Burns (pure function of local time) ----------
-function photo(par, name, css) { var im = E('img', 'ph', css || '', null, par); im.src = 'img/' + name + '.jpg'; im.__n = name; return im; }
+function photo(par, name, css) { var im = E('div', '', 'display:none', null, par); im.__n = name; return im; }   // no photos: the gold world (bg3d.js) is the picture
 function kb(im, lt, d, s0, s1, x0, x1, y0, y1) { var x = eio(clamp(lt / d, 0, 1)); tf(im, 'translate(' + lerp(x0, x1, x) + 'px,' + lerp(y0, y1, x) + 'px) scale(' + lerp(s0, s1, x) + ')'); }
 // ---------- shots ----------
 var SH = [];
-function shot(a, build, upd, ph) { var el = E('div', 'shot'); var o = { a: a, el: el, upd: upd, ph: ph }; build(el, o); SH.push(o); return o; }
+function shot(a, build, upd, ph) { var el = E('div', 'shot'); var o = { a: a, el: el, upd: upd, ph: null }; build(el, o); SH.push(o); return o; }
 // shot start times (absolute) are resolved from the voice timing
 var S1 = 0, S1b = gs('g1') + 1.25;
 // ===== g1: hook =====
@@ -139,8 +139,8 @@ shot(S4b, function (el, o) {
   o.ln = E('div', '', 'position:absolute;left:96px;top:330px;width:560px;height:8px;background:#24140f;transform-origin:0 50%', '', o.p);
   o.r3 = E('div', 'y', 'position:absolute;left:100px;top:380px;font-size:150px;color:#c0341f;text-shadow:none', '₹280', o.p);
   o.r4 = E('div', 'd', 'position:absolute;left:104px;top:580px;font-size:56px;color:#5a3a2a', 'हर एक ग्राम पर', o.p);
-  o.gr = E('div', '', 'position:absolute;left:520px;top:620px;width:150px;height:240px;border-radius:14px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.4)', '<img src="img/chipcrop.jpg" style="width:100%;height:100%;object-fit:cover">', o.p);
-  o.gl = E('div', 'src', 'left:500px;top:880px;color:#5a3a2a', 'असली 1 ग्राम की छड़', o.p);
+  o.gr = E('div', '', 'position:absolute;left:520px;top:620px;width:150px;height:240px;border-radius:14px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.4)', '<div style="width:100%;height:100%;background:linear-gradient(135deg,#f6dc7a,#c8921c 55%,#f3d46a);display:flex;align-items:center;justify-content:center;font:400 54px Anton,Inter;color:#5a3a08">1 g</div>', o.p);
+  o.gl = E('div', 'src', 'left:500px;top:880px;color:#5a3a2a', '1 ग्राम की छड़ (drawn)', o.p);
 }, function (t, lt, o) {
   rise(o.p, lt, 0, .35, 60); op(o.r1, 1); rise(o.r2, lt, .15, .3); tf(o.ln, 'scaleX(' + eo(u(lt, .45, .35)) + ')');
   pop(o.r3, t, WT('g4', '₹280') - .1, .4, .5); op(o.r4, u(t, WT('g4', '₹280'), .3)); pop(o.gr, lt, .9, .4); op(o.gl, u(lt, 1, .3));
@@ -350,6 +350,7 @@ function capAt(t) {
 var XF = .22;
 window.__dbg = function () { return { SH: SH.map(function (s) { return [s.ph, s.a, s.end]; }), P: PAGES.slice(0, 3).map(function (p) { return [p.a, p.b, p.w.length]; }) }; };
 window.__seek = function (t) {
+  if (window.__bgSeek) window.__bgSeek(t);
   weave.style.transform = 'translate(' + (-(t * 6) % 14) + 'px,' + (-(t * 9) % 14) + 'px)';
   var phName = null, fl = 0;
   for (var i = 0; i < SH.length; i++) {
