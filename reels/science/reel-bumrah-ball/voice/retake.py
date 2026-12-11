@@ -26,12 +26,13 @@ for spec in sys.argv[2:]:
     gid, n = spec.split(':'); n = int(n); gi = [g for g, _ in GROUPS].index(gid); ids = dict(GROUPS)[gid]
     base = ' '.join(S[i]['B'] for i in ids); texts = [base] + VAR.get(gid, []); best = None
     for tr in range(n):
-        text = texts[tr % len(texts)]; seed = 7000 + 53 * gi + tr; t0 = time.time()
+        text = texts[tr % len(texts)]; seed = int(os.environ.get('SEEDBASE', 7000)) + 53 * gi + tr; t0 = time.time()
         a = gen(text, seed, S[ids[0]].get('speed', 1.0)); heard = hear(a); words = transcribe(a)
         ok_req = all(any(alt in heard for alt in alts) for alts in REQ.get(gid, []))
         f0 = f0med(a); td = sim(timbre(a), REF_T); mg = longest_silence(a); rate = len(words) / max(.1, words[-1][2] - words[0][1]) if words else 0
         ok_flow = mg <= .75 and 2.3 <= rate <= 6.2 and td >= .93 and abs(f0 - REF_F0) <= 25
-        sc = (50 if ok_req else 0) + (20 if ok_flow else 0) + 20 * td - .1 * abs(f0 - (REF_F0 + 8)) + 10 * min(1, f0var(a) / 3)
+        from rapidfuzz import fuzz as _fz
+        mt = _fz.ratio(skel(nn(text)), skel(nn(heard))); sc = .15 * mt + (50 if ok_req else 0) + (20 if ok_flow else 0) + 20 * td - .1 * abs(f0 - (REF_F0 + 8)) + 10 * min(1, f0var(a) / 3)
         print(gid, tr, 'req', ok_req, 'flow', ok_flow, f'sim {td:.3f} f0 {f0:.0f} sil {mg:.2f} rate {rate:.1f} dur {len(a)/SR:.2f} score {sc:.1f} ({time.time()-t0:.0f}s)\n    text: {text}\n    HEARD: {heard}', flush=True)
         if best is None or sc > best[0]: best = (sc, a, words, heard, text, ok_req, ok_flow, seed)
         if ok_req and ok_flow and tr >= 1: break      # at least two candidates compared
