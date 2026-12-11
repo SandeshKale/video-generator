@@ -109,7 +109,7 @@ cut('g8', -.2); ev('cut_hit_rumble', S('g8') + .05, .12); ev('pro_sub_drop_soft'
 cut('g9', .2); ticks(S('g9') + .25, wf('g9', 'चौंतीस') + .3, 9, .07, -.2); ev('pro_shimmer_m2', wf('g9', 'हज़ार'), .2, .3); ev('fit_bell_small_bell', wf('g9', 'दर्शन'), .18)   # g9 plan odometer
 cut('g10', -.2); ev('pro_pop_in_round', wf('g10', 'बाईस') + .02, .2, .3); ev('pro_pop_in_round', wf('g10', 'जाँच') - .1, .16, -.3)
 cut('g11', .2); ev('pro_pop_in_round', wf('g11', 'कमेंट'), .16, -.3); ev('pro_shimmer_m2', wf('g11', 'भेजिए'), .2, .3)
-cut('g12', 0.0); ev('fit_bell_small_bell', S('g12') + .05, .20); ev('pro_shimmer_m2', wf('g12', 'सब्सक्राइब'), .24, .3); ev('logo_sting_soft_bloom', E_('g12') + .15, .22)
+ev('whoosh_fast_crisp', S('g12') - WOFF - .1, .10); ev('pro_tap_soft', S('g12') - TOFF - .1, TAP*.6); ev('fit_bell_small_bell', S('g12') - .35, .16); ev('pro_shimmer_m2', wf('g12', 'सब्सक्राइब'), .24, .3); ev('logo_sting_soft_bloom', E_('g12') + .15, .22)
 ev('pro_pop_in_round', 57.9, .14, -.3); ev('pro_pop_in_round', 59.2, .12, .3)       # end-card pulses (the stamp and the lamp ripple keep changing)
 # ---------- duck + carve music under the voice ----------
 duck = 1 - float(os.environ.get('DUCK', '.84')) * vad   # ~ -13 dB
