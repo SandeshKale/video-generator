@@ -10,7 +10,7 @@ var CLIPS={1:1,2:1,3:1,5:1,7:1,9:1,11:1,13:1,15:1,17:1,19:1,20:1};
 var RBM={ice:A('g2b')+1.1,avg:A('g3a')+.9,gap:A('g3b')+.7,apo:S[11]+1.0};
 k.RBM=RBM;
 function eyebrow(txt,t,t0,y){var a=clamp(u(t,t0,.25));X(150,y,1,0,a,function(){ctx.fillStyle=C.sun;ctx.beginPath();ctx.arc(160,y,8,0,7);ctx.fill();T(txt,182,y,{f:'AZ',w:700,s:30,c:C.sun,mw:700});});}
-function src(txt,t,t0){var a=clamp(u(t,t0,.3));X(150,1512,1,0,a*.85,function(){T(txt,150,1512,{f:'Mukta',w:700,s:32,c:C.mist,mw:700});});}
+function src(txt,t,t0){var a=clamp(u(t,t0,.3));X(150,1516,1,0,a*.95,function(){T(txt,150,1516,{f:'Mukta',w:800,s:35,c:'rgba(226,231,255,.95)',mw:768,sh:1});});}
 function ghost(x,y,w,h,t,t1){ if(t>t1+.5){ var al=Math.min(1,(t-t1-.5)/.4)*.2; sweep(x,y,w,h,t,2.5,al,'#ffffff'); } } // card shine: a slow highlight crossing a settled card (no placeholder boxes)
 function stamp(txt,cx,cy,t,t0,rot,col,sz,fill){
   var p=ob(u(t,t0,.22)); if(p<=0) return; var shake=(1-u(t,t0,.4))*6*Math.sin(t*80);
@@ -54,7 +54,7 @@ SC[4]=function(t,l){
   X(CX,960,1,0,u(t,T0+.9,.3),function(){ T('km',846,1050,{f:'AZ',w:700,s:34,c:C.ice,ov:1}); });
   var n=pop(t,T0+1.4,.34); X(CX,1190,n.s,0,n.a,function(){ card(150,1120,768,150,{fill:C.night2,edge:C.sun}); ctx.fillStyle=C.sun; ctx.beginPath(); ctx.arc(205,1195,22,0,7); ctx.fill(); T('देखिए: 23 या 24 की शाम',250,1175,{f:'Mukta',w:800,s:42,c:C.text,mw:640}); T('पूरब में उगता है, सुबह होते ही डूबने लगता है',250,1225,{f:'Mukta',w:700,s:30,c:C.mist,mw:640}); });
   ghost(150,1120,768,150,t,T0+1.4);
-  src('स्रोत: Espenak दूरी-तालिका (Space.com) · हमारी गणना भी यही',t,T0+1);
+  src('स्रोत: Space.com / Espenak · गणना हमारी',t,T0+1);
 };
 // 5 coin (clip 05): the average distance --------------------------------------------------------------------------------------
 SC[5]=function(t,l){
@@ -96,7 +96,7 @@ SC[8]=function(t,l){
 // 9 close-up (clip 09) ---------------------------------------------------------------------------------------------------------
 SC[9]=function(t,l){
   var T0=S[8]; var p=pop(t,T0+.2,.34); X(CX,420,p.s,0,p.a,function(){ chip('7.8% बड़ा',150,340,{s:112,fill:C.ice,shade:C.iceS,pw:36,h:170}); });
-  var q=pop(t,T0+.8,.3); X(CX,570,q.s,0,q.a,function(){ T('औसत चाँद की तुलना में',150,570,{f:'Mukta',w:700,s:38,c:C.text,sh:1}); });
+  var q=pop(t,T0+.8,.3); X(CX,570,q.s,0,q.a,function(){ ctx.save(); ctx.fillStyle='rgba(8,11,34,.74)'; rrect(150,538,520,64,22); ctx.fill(); ctx.restore(); T('औसत चाँद की तुलना में',172,571,{f:'Mukta',w:800,s:36,c:C.text,mw:480}); });
 };
 // 10 MG: brightness = size squared ---------------------------------------------------------------------------------------------
 SC[10]=function(t,l){
@@ -107,7 +107,7 @@ SC[10]=function(t,l){
   X(CX,960,1,0,u(t,T0+.9,.3),function(){ T('1.078 × 1.078 = 1.16',CX,960,{f:'Baloo',w:800,s:62,c:C.text,a:'center',mw:768}); });
   var m=pop(t,T0+1.5,.34); X(CX,1140,m.s,0,m.a,function(){ card(150,1050,768,200,{fill:C.night2,edge:C.sun}); T('≈ 16% ज़्यादा उजाला',186,1120,{f:'Baloo',w:800,s:68,c:C.sun,mw:700}); T('औसत चाँद की तुलना में',186,1200,{f:'Mukta',w:700,s:36,c:C.text,mw:700}); });
   ghost(150,1050,768,200,t,T0+1.5);
-  src('गणना: चौड़ाई का अनुपात × चौड़ाई का अनुपात',t,T0+1);
+  src('गणना: चौड़ाई × चौड़ाई',t,T0+1);
 };
 // 11 cold moon (clip 12) -------------------------------------------------------------------------------------------------------
 SC[11]=function(t,l){
@@ -128,9 +128,9 @@ SC[12]=function(t,l){
   if(t>T0+1.4){ var ph=((t-T0-1.4)*.9)%1; ctx.save(); ctx.globalAlpha=(1-ph)*.7; ctx.strokeStyle=C.ice; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(ox-ea,oy,16+ph*46,0,7); ctx.stroke(); ctx.restore(); }
   if(t>T0+2.4){ var ph2=((t-T0-2.4)*.7)%1; ctx.save(); ctx.globalAlpha=(1-ph2)*.5; ctx.strokeStyle=C.mint; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(earth[0],earth[1],46+ph2*70,0,7); ctx.stroke(); ctx.restore(); }
   var ap=pop(t,T0+2.2,.34); X(CX,oy,ap.s,0,ap.a,function(){ ctx.beginPath(); ctx.arc(ox+ea,oy,14,0,7); ctx.fillStyle=C.ember; ctx.fill(); T('अपोजी',ox+ea-20,oy+64,{f:'Baloo',w:800,s:44,c:C.ember,a:'right'}); T('सबसे दूर',ox+ea-20,oy+108,{f:'Mukta',w:700,s:30,c:C.mist,a:'right',ov:0}); });
-  X(CX,1140,1,0,u(t,T0+1.2,.3),function(){ card(150,1090,768,170,{fill:C.night2,edge:C.ice}); T('पेरिजी: ~356,740 km',186,1145,{f:'Baloo',w:800,s:52,c:C.ice,mw:700}); T('अपोजी: ~406,000 km (सबसे छोटा पूर्ण चाँद)',186,1210,{f:'Mukta',w:700,s:32,c:C.ember,mw:700}); });
+  X(CX,1140,1,0,u(t,T0+1.2,.3),function(){ card(150,1090,768,170,{fill:C.night2,edge:C.ice}); T('पेरिजी: ~356,650 km',186,1145,{f:'Baloo',w:800,s:52,c:C.ice,mw:700}); T('अपोजी: ~406,000 km (सबसे छोटा पूर्ण चाँद)',186,1210,{f:'Mukta',w:700,s:32,c:C.ember,mw:700}); });
   ghost(150,1090,768,170,t,T0+1.2);
-  src('सांकेतिक चित्र · कक्षा का आकार बढ़ा-चढ़ाकर',t,T0+1);
+  src('सांकेतिक चित्र · कक्षा बढ़ा-चढ़ाकर',t,T0+1);
   k.CUR.hot=t<T0+2.2?'ice':'apo';
 };
 // 13 sea (clip 14): the other baseline ------------------------------------------------------------------------------------------
@@ -165,7 +165,7 @@ SC[16]=function(t,l){
   var a=pop(t,T0+1.7,.34); X(CX,500,a.s,0,a.a,function(){ T('2026: 356,738 km',150,410,{f:'Baloo',w:800,s:52,c:C.ice}); });
   var b=pop(t,A('g8b')+.6,.34); X(CX,500,b.s,0,b.a,function(){ T('अगली बार: 10 फ़रवरी 2028',150,500,{f:'Baloo',w:800,s:52,c:C.sun,mw:768}); });
   if(t>T0+1.6){ var bx=x0+8*(bw+gap); var hh8=(1-(356738-lo)/(hi-lo))*hmax*.82+60; ctx.save(); ctx.globalAlpha=.45+.4*Math.sin((t-T0)*5); ctx.strokeStyle=C.cream; ctx.lineWidth=5; rrect(bx-6,yb-hh8-6,bw+12,hh8+6,12); ctx.stroke(); ctx.restore(); }
-  src('हमारी गणना (PyEphem) · हर साल की सबसे नज़दीक पूर्णिमा',t,T0+1);
+  src('गणना: PyEphem · हर साल की सबसे पास पूर्णिमा',t,T0+1);
 };
 // 17 thali (clip 15): when to look -----------------------------------------------------------------------------------------------
 SC[17]=function(t,l){
@@ -203,7 +203,7 @@ SC[21]=function(t,l){
   X(CX,820,1,0,clamp(u(t,T0+.25,.2)),function(){ T(s.slice(0,n)+(n<s.length||t<59.5?cur:''),CX,820,{f:'Baloo',w:800,s:130,c:C.text,a:'center',mw:700}); });
   var wl=SEN['g9d'].toks, tl=[A('g9d'), A('g9d')+(SEN['g9d'].b-A('g9d'))*.22, A('g9d')+(SEN['g9d'].b-A('g9d'))*.42];
   var lab=[['LIKE',T0+.5],['SHARE',T0+.85],['SUBSCRIBE',T0+1.2]];
-  lab.forEach(function(b,i){var p2=pop(t,b[1],.3),pl=1+.04*Math.sin((t-b[1])*8+i*1.7); var x=150+i*262,w=i===2?256:230; X(x+w/2,990,p2.s*pl,0,p2.a,function(){ ctx.save(); rrect(x,930,w-6,120,18); ctx.fillStyle=C.lime; ctx.fill(); ctx.restore(); T(b[0],x+(w-6)/2,990,{f:'Baloo',w:800,s:52,c:C.ink,a:'center',mw:w-40});});});
+  lab.forEach(function(b,i){var p2=pop(t,b[1],.3),pl=1+.04*Math.sin((t-b[1])*8+i*1.7); var x=[150,392,634][i],w=[236,236,284][i]; X(x+w/2,990,p2.s*pl,0,p2.a,function(){ ctx.save(); rrect(x,930,w-6,120,18); ctx.fillStyle=C.lime; ctx.fill(); ctx.restore(); T(b[0],x+(w-6)/2,990,{f:'Baloo',w:800,s:52,c:C.ink,a:'center',mw:w-40});});});
   var r=pop(t,T0+1.2,.34); X(CX,1190,r.s,0,r.a,function(){ card(150,1100,768,200,{fill:C.night2,edge:C.ice}); T('याद रखिए: 356,740 km',186,1150,{f:'Baloo',w:800,s:46,c:C.ice,mw:700,ov:1}); T('औसत से +7.8% बड़ा · +16% उजाला',186,1205,{f:'Mukta',w:800,s:34,c:C.text,mw:700,ov:1}); T('देखिए: 23 या 24 की शाम',186,1254,{f:'Mukta',w:700,s:30,c:C.sun,mw:700,ov:1}); });
   ghost(150,1100,768,200,t,T0+1.2);
 };

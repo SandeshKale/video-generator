@@ -5,7 +5,7 @@ var PAGES=[];
 var SZ=46, MAXW=760, CAPF='Mukta', CAPW=700;
 function buildPages(){
   TL.sentences.forEach(function(s){
-    var toks=s.toks, i=0;
+    var toks=s.toks.map(function(x){ return x[0]==='पेरिजी,'?['पेरिजी',x[1],x[2]]:x; }), i=0;
     while(i<toks.length){
       var lines=[[]],w=0,j=i;
       for(;j<toks.length;j++){
@@ -34,7 +34,7 @@ function chrome(t,n){
   if(n===NS) return;
   ctx.fillStyle=C.sun; ctx.beginPath(); ctx.arc(160,174,8,0,7); ctx.fill();
   T('COLD SUPERMOON · 24 दिसंबर 2026',182,174,{f:'Mukta',w:700,s:30,c:C.text,sh:1,mw:560});
-  if(CLIPS[n]) T(n===9?'NASA LRO MOON MAP · ILLUSTRATIVE':(n<=2?'AI VIDEO · ILLUSTRATIVE · NOT TO SCALE':'AI VIDEO · ILLUSTRATIVE'),918,216,{f:'AZ',w:700,s:26,mw:740,c:'rgba(238,241,255,.95)',a:'right',sh:1});
+  if(CLIPS[n]) T(n===9?'NASA LRO MOON MAP · ILLUSTRATIVE · NOT TO SCALE':(n<=2?'AI VIDEO · ILLUSTRATIVE · NOT TO SCALE':'AI VIDEO · ILLUSTRATIVE'),918,216,{f:'AZ',w:700,s:26,mw:740,c:'rgba(238,241,255,.95)',a:'right',sh:1});
   k.ribbon(t,k.RBM,k.CUR.hot);
 }
 function wipe(t){ // night-sky slab: a lavender band sweeps across the cut
