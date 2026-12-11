@@ -181,7 +181,7 @@ shot(S6b, function (el, o) {
   o.r1 = E('div', 'y', 'position:absolute;left:100px;top:60px;font-size:80px;color:#24140f;text-shadow:none', '₹280 × 50', o.p);
   o.r3 = E('div', 'y', 'position:absolute;left:100px;top:200px;font-size:150px;color:#c0341f;text-shadow:none', '₹14,000', o.p);
   o.st = E('div', 'stamp', 'left:520px;top:700px;background:rgba(30,5,7,.6)', 'काग़ज़ पर', el);
-  o.fn = E('div', 'dsrc', 'left:150px;top:880px;font-size:30px;line-height:1.35;width:768px;white-space:normal', '99.9% शुद्ध सोने के भाव से हिसाब।<br>22 कैरेट गहनों पर घाटा थोड़ा कम: लगभग ₹12,800.', el);
+  o.fn = E('div', 'dsrc', 'left:150px;top:860px;font-size:34px;line-height:1.35;width:700px;white-space:normal;padding:16px 22px;border-radius:14px;background:rgba(24,5,7,.82);color:#f6ead0', '99.9% शुद्ध सोने के भाव से हिसाब।<br>22 कैरेट गहनों पर घाटा थोड़ा कम: लगभग ₹12,800.', el);
 }, function (t, lt, o) {
   kb(o.im, lt, 3, 1.3, 1.36, 0, 0, 0, -30); rise(o.p, lt, 0, .35, 60); pop(o.r3, lt, .25, .4, .5); slam(o.st, t, WT('g6', 'काग़ज़')); op(o.fn, u(lt, .6, .3));
 }, 'bangles3');

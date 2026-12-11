@@ -95,7 +95,7 @@ var lastSet = -1;
 window.__bgSeek = function (t) {
   var sg = segs[segs.length - 1]; for (var i = 0; i < segs.length; i++) if (t < segs[i].b) { sg = segs[i]; break; }
   var c = CAMS[sg.id] || CAMS.g1, x = eio(clamp((t - sg.a) / Math.max(.01, sg.b - sg.a), 0, 1)), o = c[0] * OFFS;
-  var p = V(c[1], c[2], x), tg = V(c[3], c[4], x); p[2] += 3.5; p[1] += .6; tg[1] += 1.6;
+  var p = V(c[1], c[2], x), tg = V(c[3], c[4], x); p[2] += 3.0; p[1] += (c[0] === 1 ? 2.2 : .9); tg[1] += (c[0] === 1 ? .3 : .5);
   cam.position.set(p[0] + o, p[1], p[2]); cam.lookAt(tg[0] + o, tg[1], tg[2]); cam.fov = lerp(c[5], c[6], x); cam.updateProjectionMatrix();
   // gentle motion in each set
   bars0.forEach(function (m, k) { m.position.y += 0; });
