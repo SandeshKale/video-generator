@@ -27,7 +27,7 @@ See `script.json` (A = on-screen Devanagari, B = spoken). Breath groups g1–g9;
 | 6 | MG | subtraction | two to-scale bars, gap 27,660 km |
 | 7 | CLIP 07 | division | 384,400 ÷ 356,740 |
 | 8 | MG | result | odometer 1.078; two discs 1.0775 : 1; 7.8 % wider |
-| 9 | CLIP 09 | size | close-up Moon; "7.8 % बड़ा" |
+| 9 | NASA LROC Moon map render (replaces clip 09) | size | close-up Moon; "7.8 % बड़ा" |
 | 10 | MG | brightness | two squares 1 vs 1.0775²; 16 % |
 | 11 | CLIP 12 | name | winter Moon; "कोल्ड मून" |
 | 12 | MG | perigee | orbit ellipse, Moon moving to perigee; ribbon gains ~406,000 km |

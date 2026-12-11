@@ -28,13 +28,13 @@ function captions(t){
   pg.lines.forEach(function(ln,li){
     var tw=0; ln.forEach(function(ti,q){tw+=k.measure(pg.toks[ti][0],CAPF,CAPW,SZ)+(q?sp:0)}); var x=CX-tw/2;
     ln.forEach(function(ti){var tk=pg.toks[ti],w=k.measure(tk[0],CAPF,CAPW,SZ); var cur=t>=tk[1]&&t<tk[2]; var past=t>=tk[2];
-      T(tk[0],x,y0+li*60,{f:CAPF,w:CAPW,s:SZ,c:cur?C.sun:(past?C.text:'rgba(238,241,255,.6)'),sh:1,cap:1}); x+=w+sp;}); });
+      T(tk[0],x,y0+li*60,{f:CAPF,w:CAPW,s:SZ,c:cur?C.sun:(past?C.text:'rgba(238,241,255,.86)'),sh:1,cap:1}); x+=w+sp;}); });
 }
 function chrome(t,n){
   if(n===NS) return;
   ctx.fillStyle=C.sun; ctx.beginPath(); ctx.arc(160,174,8,0,7); ctx.fill();
-  T('COLD SUPERMOON · 24 दिसंबर 2026',182,174,{f:'Mukta',w:700,s:28,c:C.text,sh:1,mw:560});
-  if(CLIPS[n]) T(n===9?'ILLUSTRATIVE · FILE CLOSE-UP':'AI VIDEO · ILLUSTRATIVE',918,216,{f:'AZ',w:700,s:26,c:'rgba(238,241,255,.95)',a:'right',sh:1});
+  T('COLD SUPERMOON · 24 दिसंबर 2026',182,174,{f:'Mukta',w:700,s:30,c:C.text,sh:1,mw:560});
+  if(CLIPS[n]) T(n===9?'NASA LRO MOON MAP · ILLUSTRATIVE':(n<=2?'AI VIDEO · ILLUSTRATIVE · NOT TO SCALE':'AI VIDEO · ILLUSTRATIVE'),918,216,{f:'AZ',w:700,s:26,mw:740,c:'rgba(238,241,255,.95)',a:'right',sh:1});
   k.ribbon(t,k.RBM,k.CUR.hot);
 }
 function wipe(t){ // night-sky slab: a lavender band sweeps across the cut

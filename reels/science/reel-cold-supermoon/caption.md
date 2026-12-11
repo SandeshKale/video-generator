@@ -13,7 +13,7 @@ Baseline used everywhere: the **average** Moon (384,400 km). The "14% bigger / 3
 
 आप किस दिन देखेंगे? कमेंट में बताइए। 👇 जिसे चाँद पसंद है, उसे भेजिए।
 
-🎞 Illustrative visuals: AI-generated clips + one file Moon close-up (2015, not this month) · 🔊 AI voice. Script, research, calculations: ours. Sources: Space.com / Espenak, timeanddate, Sky at Night; ratios = our calculation.
+🎞 Illustrative visuals: AI-generated clips + one NASA Moon-map close-up · 🔊 AI voice. Script, research, calculations: ours. Sources: Space.com / Espenak, timeanddate, Sky at Night; ratios = our calculation. Moon map: NASA/GSFC/SVS.
 
 #ColdSupermoon #SuperMoon #FullMoon #Astronomy #nerdlogic
 
@@ -51,12 +51,12 @@ Vertical Hindi explainer about December 2026's cold supermoon. AI-generated illu
 - **Description:** 24 दिसंबर 2026 की पूर्णिमा साल का सबसे बड़ा चाँद है। पूरा चाँद सुबह 6:58 IST पर, ज़मीन से 3,56,740 km दूर: औसत से करीब 27,660 km नज़दीक। 384,400 ÷ 356,740 = 1.078, यानी ≈ 7.8% बड़ा और ≈ 16% ज़्यादा उजला (औसत चाँद के मुक़ाबले; हमारी गणना)।
   "14% बड़ा, 30% उजला" सबसे छोटे पूरे चाँद के मुक़ाबले का आँकड़ा है, यह दूसरा आधार है। जनवरी 2018 के बाद सबसे नज़दीक पूर्णिमा; अगली इससे नज़दीक 10 फ़रवरी 2028।
   देखने का समय: 23 या 24 दिसंबर की शाम। आप किस दिन देखेंगे? कमेंट में बताइए। लाइक, शेयर और सब्सक्राइब करें।
-  Sources (read Dec 2026): Space.com / Espenak; Sky at Night; Farmers' Almanac; our PyEphem calculation. Video clips are AI-generated (illustrative) except the Moon close-up at ~26 s, a file image from 2015, not this month; voice is AI-generated.
+  Sources (read Dec 2026): Space.com / Espenak; Sky at Night; Farmers' Almanac; our PyEphem calculation. Video clips are AI-generated (illustrative) except the Moon close-up at ~26 s, which is rendered from NASA's LROC colour map (NASA/GSFC/Scientific Visualization Studio, public domain); voice is AI-generated.
   #ColdSupermoon #SuperMoon #Astronomy
 - **Tags (≤ 500 chars):** cold supermoon, कोल्ड सुपरमून, supermoon December 2026, 24 December full moon, पूर्णिमा, चाँद, perigee, full moon 2026, closest full moon since 2018, astronomy India, nerdlogic
 - **Visibility & schedule:** Public; 22 Dec 2026, evening 7–9 pm IST (same slot as Instagram).
 - **Audience:** No, it's not made for kids.
-- **Altered or synthetic content:** **Yes**: most video clips are AI-generated realistic scenes (the ~26 s close-up is a 2015 file image, labelled on screen) and the voice is AI-generated. **Confirm the close-up's source and rights before posting.**
+- **Altered or synthetic content:** **Yes**: most video clips are AI-generated realistic scenes (the ~26 s close-up is a render of NASA's LROC Moon map, labelled on screen) and the voice is AI-generated.
 - **Category:** Education (Science & Technology); **Language:** Hindi.
 - **Comments:** On (hold potentially spam). **Pinned comment:** "आप किस दिन देखेंगे: 23 या 24 की शाम? स्रोत: Space.com/Espenak, Sky at Night; 7.8% = हमारी गणना (औसत चाँद के मुक़ाबले)।"
 - **Playlist:** Shastra ya Science. **Thumbnail:** Shorts frame picker: the hook frame (0.5–1.2 s) with the Moon and "?% बड़ा".
@@ -65,4 +65,4 @@ Vertical Hindi explainer about December 2026's cold supermoon. AI-generated illu
 - **Do not forget:** comment question (which day?), not a keyword DM. Re-check the numbers on 22 Dec and keep "सुबह 6:58 (24 दिसंबर)" wherever the full instant is mentioned.
 
 ## 7. Credits and rights
-Voice: AI-generated (OmniVoice; weights are CC-BY-NC, creator's standing decision to keep using it). Video clips: Grok Imagine (AI-generated); shot 9 (Moon close-up) is noted in the clip handover as a 2015 "Super Full Moon" photo used as a generic close-up with no date shown: confirm its source/rights with the creator before posting. Music and SFX: code-made for this reel. Fonts: Baloo 2, Mukta (SIL OFL), Azeret Mono. No third-party footage, posters or logos.
+Voice: AI-generated (OmniVoice; weights are CC-BY-NC, creator's standing decision to keep using it). Video clips: Grok Imagine (AI-generated). The shot-9 Moon close-up from the clip handover (a 2015 "Super Full Moon" photo, source and rights unconfirmed) was **replaced** with a render of the NASA SVS 4720 "CGI Moon Kit" LROC colour map (public domain; credit NASA/GSFC/Scientific Visualization Studio; no NASA logo, no endorsement implied; `tools/moon_closeup.py`). Hook shows the 7.8% / 16% answer from frame 0, with a NOT TO SCALE tag on the drawn Moon.

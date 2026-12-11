@@ -71,7 +71,7 @@ function ribbon(t,m,hot){ // m: {ice:t0, avg:t0, apo:t0, gap:t0}; hot: which mar
   if(m.gap!=null&&u(t,m.gap,.4)>0){ var g=eo(u(t,m.gap,.5)); ctx.fillStyle=C.sun; ctx.globalAlpha=.9; rrect(kx(356740),y-8,(kx(384400)-kx(356740))*g,16,8); ctx.fill(); ctx.globalAlpha=1; }
   items.forEach(function(it){ var t0=m[it[0]]; if(t0==null) return; var p=pop(t,t0,.34); if(p.p<=0) return; var x=kx(it[1]); var pulse=hot===it[0]?(1+.18*Math.sin(t*7)):1;
     X(x,y,p.s*pulse,0,p.a,function(){ ctx.beginPath(); ctx.arc(x,y,13,0,7); ctx.fillStyle=it[2]; ctx.fill(); ctx.beginPath(); ctx.arc(x,y,13,0,7); ctx.lineWidth=5; ctx.strokeStyle=C.night; ctx.stroke(); });
-    X(x,y,1,0,p.a,function(){ var lw=it[3].length*13.6+18, lx=it[0]==='apo'?x-8-lw+9:x-lw/2; ctx.fillStyle='rgba(8,11,34,.74)'; rrect(lx,y+17,lw,32,10); ctx.fill(); T(it[3],it[0]==='apo'?x-8:x,y+34,{f:'AZ',w:500,s:22,c:it[2],a:it[0]==='apo'?'right':'center',ov:0}); }); });
+    X(x,y,1,0,p.a,function(){ var lw=it[3].length*14.4+20, lx=it[0]==='apo'?x-8-lw+9:x-lw/2; ctx.fillStyle='rgba(8,11,34,.74)'; rrect(lx,y+17,lw,36,10); ctx.fill(); T(it[3],it[0]==='apo'?x-8:x,y+36,{f:'AZ',w:500,s:24,c:it[2],a:it[0]==='apo'?'right':'center',ov:0}); }); });
   ctx.restore();
 }
 // ---- odometer (flat cells) ----
@@ -116,6 +116,9 @@ function ground(t,tone){
   ctx.globalAlpha=1;
   // slow scan arc: a thin ring that expands from the glow centre every 3.4 s (ambient, flat)
   [0,.5].forEach(function(o){ var ph=(t/2.6+o)%1; ctx.strokeStyle=C.ice; ctx.globalAlpha=.3*(1-ph); ctx.lineWidth=7; ctx.beginPath(); ctx.arc(gx,gy,260+ph*900,0,7); ctx.stroke(); }); ctx.globalAlpha=1;
+  // ambient light band crossing the whole frame every 2.4 s (behind all content; keeps every settled hold alive)
+  [0,.5].forEach(function(o){ var bp=(t/3.0+o)%1, bxx=-520+bp*(W+1040); ctx.save(); var bg2=ctx.createLinearGradient(bxx-260,0,bxx+260,0); bg2.addColorStop(0,'rgba(159,220,255,0)'); bg2.addColorStop(.5,'rgba(159,220,255,.10)'); bg2.addColorStop(1,'rgba(159,220,255,0)');
+    ctx.fillStyle=bg2; ctx.beginPath(); ctx.moveTo(bxx-260+220,0); ctx.lineTo(bxx+260+220,0); ctx.lineTo(bxx+260-220,H); ctx.lineTo(bxx-260-220,H); ctx.closePath(); ctx.fill(); ctx.restore(); });
 }
 function scrim(){
   var g=ctx.createLinearGradient(0,0,0,640); g.addColorStop(0,'rgba(8,10,34,.82)'); g.addColorStop(1,'rgba(8,10,34,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,640);

@@ -104,9 +104,16 @@ vad = np.abs(voice); env = np.sqrt(np.maximum(0, uniform_filter1d(voice.astype('
 speaking = (env > .006).astype('float32'); speaking = maximum_filter1d(speaking, sec(.2)); duck = uniform_filter1d(np.roll(speaking, -sec(.06)), sec(.08))
 carve = sosfiltfilt(butter(2, [1200/(SR/2), 4500/(SR/2)], btype='band', output='sos'), music).astype('float32')
 mus = music - carve*.5*duck
-MUS_GAIN = .6; DUCK = .88
+MUS_GAIN = .74; DUCK = .56   # raised bed (was .6 / .88: voice over bed median 29.5 dB, too quiet); a limiter below keeps it >= BED_MIN dB under the voice
 mus = mus*MUS_GAIN*(1-DUCK*duck)
-sfx_g = .55*(1-.9*duck)
+sfx_g = .55*(1-.8*duck)
+BED_MIN = 15.5
+def rms_env(x, w=.25): return np.sqrt(np.maximum(0, uniform_filter1d(x.astype('float64')**2, sec(w)))).astype('float32')
+rv_ = rms_env(voice); rb_ = rms_env(mus + sfx*sfx_g)
+ratio_db = 20*np.log10((rv_+1e-9)/(rb_+1e-9))
+lim = np.clip(10**((ratio_db - BED_MIN)/20), 0, 1)
+lim = np.where(rv_ > .006, lim, 1.0).astype('float32'); lim = uniform_filter1d(np.minimum(lim, np.roll(lim, sec(.05))), sec(.12)).astype('float32')
+mus = mus*lim; sfx_g = sfx_g*lim
 mix_pre = voice + mus + sfx*sfx_g
 # report: voice over (music+sfx) on VOICED samples only (voice envelope > .006), 250 ms windows inside words, voiced share >= 60 %
 rep = []; bad = []; bed = mus + sfx*sfx_g; vm = env > .006
