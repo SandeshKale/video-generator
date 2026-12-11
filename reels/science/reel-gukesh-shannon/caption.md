@@ -22,7 +22,8 @@ Gukesh lost the title: Sindarov won the 2026 World Championship 7.5–5.5 after 
 Paste line: `#Gukesh #शतरंज #ShannonNumber #ScienceExplained #nerdlogic`
 
 ## Facebook caption (< 250 characters)
-FB_CAPTION_PLACEHOLDER
+गुकेश का ताज गया: सिंदारोव ने जिनेवा में 7.5–5.5 से विश्व चैंपियनशिप जीती। पर शैनन की गिनती: शतरंज के संभव खेल ≈10¹²⁰, ब्रह्मांड के परमाणु ≈10⁸⁰। कंप्यूटर शतरंज सॉल्व नहीं कर पाया। कमेंट में बताओ! (AI-एनिमेटेड फुटेज) nerdlogic.co
+*(229 characters)*
 
 ## First comment (sources and credits)
 Sources (read 11 Dec 2026): World Chess Championship 2026 — Wikipedia and Chess.com (Sindarov 7.5–5.5, 13 games, Geneva; 19th undisputed champion); Shannon number — Wikipedia (≈10³ per move pair, ≈40 pairs, 10¹²⁰ lower bound); C. Shannon, "Programming a Computer for Playing Chess", Philosophical Magazine, March 1950; observable universe ≈10⁸⁰ atoms (standard order-of-magnitude estimate); "Solving chess" — Wikipedia (chess not solved). Arithmetic: 30×30 = 900 ≈ 10³; (10³)⁴⁰ = 10¹²⁰; 10¹²⁰ / 10⁸⁰ = 10⁴⁰; 3⁸⁰ ≈ 1.5×10³⁸ (illustrative).
@@ -30,7 +31,8 @@ Footage: AI-animated clips (image-to-video) made from openly licensed photos (Fl
 **Photo author credits: OPEN ITEM — see "Open items" below before posting.**
 
 ## Alt text (≤ 1000 characters)
-ALT_PLACEHOLDER
+A 60-second vertical Hindi explainer. It opens on a black chess king silhouette with a bar comparison of possible chess games (10 to the 120) against atoms in the universe (10 to the 80), then shows AI-animated portraits of Sindarov and Gukesh with a 7.5–5.5 score chip for the 2026 world championship in Geneva. Next come a ticking chess clock and 1950 Claude Shannon title, a fan of 30 moves, a 30 by 30 grid of dots, a bar of about 40 move pairs, and a grid of 121 boxes holding a 1 and 120 zeros, 81 of them turning cyan for the atoms' 80 zeros. A bowl of spilled rice illustrates one grain per atom and 10 to the 40 universes of rice. A laptop with chess lines and a 10 to the 38 card show that possible games are not played games. It ends on a chai-stall chat, the nerdlogic logo and Like, Share, Subscribe buttons. All footage is AI-animated, labelled on screen.
+*(869 characters)*
 
 ## YouTube Shorts sheet
 - **Title:** गुकेश का ताज गया! पर शतरंज में 10¹²⁰ खेल?
