@@ -30,7 +30,7 @@ def compress(x, thr_db=-26.0, ratio=3.5, att=.008, rel=.09):
     return (x * 10 ** (g / 20)).astype('float32')
 voice = compress(voice); voice *= .89 / (np.abs(voice).max() + 1e-9)
 # ---- score: D major pentatonic (Bhoopali), 96 BPM. Tanpura drone from 0, pulse from the maths, pluck arp, pad at the kites, sparkle + final chord ----
-BPM = 96; beat = 60 / BPM
+BPM = 96; beat = 60 / BPM; SUBG = float(os.environ.get('SUBG', '.3'))
 def wk(g, sub, n=0):
     ws = [w for w in G[g]['words'] if sub in w[0]]; return ws[min(n, len(ws) - 1)][1] if ws else G[g]['start']
 def pluck(f, d=.6, g=1.0, bright=1.0):
@@ -40,6 +40,8 @@ def tanpura(f, d=3.0):
     n = int(d * SR); t = np.arange(n) / SR; y = sum(np.sin(2 * np.pi * f * k * t + .3 * k) / k ** 1.2 for k in range(1, 7)) * np.exp(-t / 1.6) * np.minimum(1, t / .01); return y.astype('float32')
 def pad(f, d, g=.3):
     n = int(d * SR); t = np.arange(n) / SR; y = sum(np.sin(2 * np.pi * f * k * (1 + .002 * k) * t + k) / k for k in (1, 2, 3, 4)); env = np.minimum(1, t / 1.0) * np.minimum(1, (d - t) / 1.0); return (y * env * g / 2).astype('float32')
+def subd(f, d):
+    n = int(d * SR); t = np.arange(n) / SR; return (np.sin(2 * np.pi * f * t) * np.minimum(1, t / .05) * np.minimum(1, (d - t) / .2)).astype('float32')
 def dha(d=.4):
     n = int(d * SR); t = np.arange(n) / SR; f = 70 + 60 * np.exp(-t / .05); return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / .14)).astype('float32')
 def tin(d=.25):
@@ -55,12 +57,13 @@ def bell(f=1318.5, d=1.4):
     n = int(d * SR); t = np.arange(n) / SR; return ((np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 2.76 * t) + .25 * np.sin(2 * np.pi * f * 5.4 * t)) * np.exp(-t / .5) * np.minimum(1, t / .003)).astype('float32')
 PENT = [293.66, 329.63, 370.0, 440.0, 493.88]  # D E F# A B
 music = np.zeros(N, 'float32'); musL = np.zeros(N, 'float32'); musR = np.zeros(N, 'float32'); kk = dha(); tn = tin()
-t_pulse = G['g4']['start']; t_arp = G['g5']['start']; t_pad = G['g7']['start']; t_end = G['g10']['start']
+t_pulse = 0.0; t_arp = G['g2']['start']; t_pad = G['g3']['start']; t_end = G['g10']['start']
 k = 0; t = 0.0
 DR = [73.42, 110.0]
 while t < DUR - .1:
     if k % 4 == 0: put(musL, tanpura(DR[0], 3.2), t, .5); put(musR, tanpura(DR[1], 3.2), t + .02, .45)
     if k % 4 == 2: put(musL, tanpura(DR[1], 3.0), t, .35); put(musR, tanpura(DR[0] * 2, 3.0), t + .02, .3)
+    if k % 4 == 0: put(musL, subd(36.71, beat * 4), t, SUBG); put(musR, subd(36.71, beat * 4), t, SUBG)
     if t >= t_pulse - .01:
         if k % 2 == 0: put(music, kk, t, .22)
         if k % 4 in (1, 3): put(music, tn, t + beat * .5, .10)
@@ -90,11 +93,12 @@ for w in ('लोहड़ी', 'संक्रांति', 'पोंगल'
 put(sfx, fx['click'], wk('g4', 'बाईस'), .55); put(sfx, fx['tin'], wk('g4', 'उन्नीस'), .35)
 put(sfx, fx['click'], wk('g5', 'इकतीस'), .55); put(sfx, fx['bell'], wk('g5', 'बारह'), .3)
 tc0 = wk('g6', 'आधा') - .2
-for i in range(24): put(sfx, fx['click'], tc0 + i * (2.9 / 24), .22)       # the 24 half-minute cells fill
+for i in range(0, 24, 3): put(sfx, fx['click'], tc0 + i * (2.9 / 24), .22)       # the 24 half-minute cells fill
 put(sfx, fx['whoosh'], wk('g7', 'खिसक') - .4, .3); put(sfx, fx['bell'], wk('g7', 'चौबीस', 1), .3)
 put(sfx, fx['bellhi'], wk('g8', 'पतंग'), .25); put(sfx, fx['click'], wk('g8', 'तिल-गुड़', 0), .5); put(sfx, fx['click'], wk('g8', 'तिल-गुड़', 1), .5); put(sfx, fx['bellhi'], wk('g8', 'सूरज'), .25)
 put(sfx, fx['click'], wk('g9', '14'), .55); put(sfx, fx['click'], wk('g9', '15'), .55); put(sfx, fx['click'], wk('g9', 'कमेंट'), .55); put(sfx, fx['whoosh'], wk('g9', 'भेजो') - .2, .35)
 for w in ('लाइक', 'शेयर', 'सब्सक्राइब'): put(sfx, fx['click'], wk('g10', w), .7)
+put(sfx, fx['thud'], G['g10']['start'] + 3.1, .3)                           # recap card replaces the clip
 # a quiet tap + airy swish on every picture cut
 CUTS = json.load(open(A + '/cuts.json')) if os.path.exists(A + '/cuts.json') else []
 for c in CUTS: put(sfx, fx['click'], c, .3); put(sfx, lp(fx['whoosh'], 3000), c - .2, .12)
@@ -102,12 +106,12 @@ for c in CUTS: put(sfx, fx['click'], c, .3); put(sfx, lp(fx['whoosh'], 3000), c 
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
 def _sh(x, n): return np.concatenate([x[n:], np.zeros(n, 'float32')]) if n > 0 else np.concatenate([np.zeros(-n, 'float32'), x[:n]])
 act_d = np.maximum.reduce([act, _sh(act, int(.12 * SR)), _sh(act, int(.25 * SR)), _sh(act, -int(.12 * SR))])   # duck starts 0.25 s before a word and holds 0.12 s after
-m_act = uniform_filter1d(act_d, int(.14 * SR)); duck = 1 - float(os.environ.get("DUCK", ".62")) * m_act; dk = np.where(np.arange(N) / SR > DUR - 1.0, 1.0, duck).astype('float32'); bedL = (musL - .7 * band(musL, 1200, 4500) * m_act) * dk; bedR = (musR - .7 * band(musR, 1200, 4500) * m_act) * dk; bed = (bedL + bedR) / 2
+m_act = uniform_filter1d(act_d, int(.14 * SR)); duck = 1 - float(os.environ.get("DUCK", ".8")) * m_act; dk = np.where(np.arange(N) / SR > DUR - 1.0, 1.0, duck).astype('float32'); bedL = (musL - .7 * band(musL, 1200, 4500) * m_act) * dk; bedR = (musR - .7 * band(musR, 1200, 4500) * m_act) * dk; bed = (bedL + bedR) / 2
 # stereo width (earshot: nearly mono): a decorrelated, high-passed 17 ms copy of the bed goes +side on L, -side on R
 _side = np.concatenate([np.zeros(int(.017 * SR), 'float32'), bed[:-int(.017 * SR)]]); _side = _side - lp(_side, 400); bedL = bedL + .55 * _side; bedR = bedR - .55 * _side
 sfx_d = sfx * (1 - .97 * uniform_filter1d(act_d, int(.06 * SR)))   # SFX also duck 0.25 s ahead of a word (cut whooshes must not touch a first syllable)
 
-G_BED = float(os.environ.get('BED', '.36')); G_FX = float(os.environ.get('FX', '.40'))
+G_BED = float(os.environ.get('BED', '.18')); G_FX = float(os.environ.get('FX', '.15'))
 mixL = voice + G_BED * bedL + G_FX * sfx_d; mixR = voice + G_BED * bedR + G_FX * sfx_d
 oth = (mixL + mixR) / 2 - voice; rat = []; RT = []; vmax = np.sqrt((voice ** 2).mean())
 for i in range(0, N - int(.25 * SR), int(.125 * SR)):
