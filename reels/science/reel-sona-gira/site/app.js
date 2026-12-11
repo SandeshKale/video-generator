@@ -119,9 +119,9 @@ function notes(par, x, y) {      // ₹2,800 as 5 × ₹500 + 3 × ₹100 (drawn
   return a;
 }
 shot(S4, function (el, o) {
-  o.im = photo(el, 'chipbar'); E('div', 'grade', 'background:rgba(30,5,7,.55)', null, el);
-  o.bar = E('div', 'card', 'left:150px;top:330px;width:340px;height:420px', '<img src="img/chipbar.jpg" style="width:100%;height:100%;object-fit:cover">', el);
-  o.bl = E('div', 'tag', 'left:150px;top:770px', '10 ग्राम · तस्वीर सांकेतिक', el); o.bl.style.fontFamily = 'Deva';
+  o.im = photo(el, 'sovereigns'); E('div', 'grade', 'background:rgba(30,5,7,.55)', null, el);
+  o.bar = E('div', 'card', 'left:150px;top:330px;width:340px;height:420px;background:linear-gradient(135deg,#f6dc7a,#c8921c 55%,#f3d46a);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#5a3a08;font-family:Anton,Inter;text-shadow:none', '<div style="font-size:120px;line-height:1">10 g</div><div style="font-size:46px;letter-spacing:6px">999.0</div>', el);
+  o.bl = E('div', 'tag', 'left:150px;top:770px', '10 ग्राम सोना · चित्र (drawn)', el); o.bl.style.fontFamily = 'Deva';
   o.eq = E('div', 'y', 'position:absolute;left:510px;top:450px;font-size:110px', '=', el);
   o.ns = notes(el, 565, 640);
   o.nl = E('div', 'y', 'position:absolute;left:600px;top:250px;font-size:78px;color:#ff5b3a', '₹2,800', el);
@@ -131,7 +131,7 @@ shot(S4, function (el, o) {
   rise(o.bar, lt, 0, .4); op(o.bl, u(lt, .2, .3)); pop(o.eq, lt, .35, .3);
   for (var i = 0; i < o.ns.length; i++) { var x = eo(u(lt, .45 + i * .09, .28)); op(o.ns[i], x); tf(o.ns[i], 'translateY(' + (1 - x) * -160 + 'px) rotate(' + ((hash(i + 7) - .5) * 8) + 'deg)'); }
   pop(o.nl, lt, 1.2, .35); op(o.sym, u(lt, 1.3, .3));
-}, 'chipbar');
+}, 'sovereigns');
 shot(S4b, function (el, o) {
   o.p = E('div', 'paper', 'left:150px;top:250px;width:768px;height:900px', '', el);
   o.r1 = E('div', 'y', 'position:absolute;left:100px;top:60px;font-size:86px;color:#24140f;text-shadow:none', '₹2,800', o.p);
@@ -139,12 +139,12 @@ shot(S4b, function (el, o) {
   o.ln = E('div', '', 'position:absolute;left:96px;top:330px;width:560px;height:8px;background:#24140f;transform-origin:0 50%', '', o.p);
   o.r3 = E('div', 'y', 'position:absolute;left:100px;top:380px;font-size:150px;color:#c0341f;text-shadow:none', '₹280', o.p);
   o.r4 = E('div', 'd', 'position:absolute;left:104px;top:580px;font-size:56px;color:#5a3a2a', 'हर एक ग्राम पर', o.p);
-  o.gr = E('div', '', 'position:absolute;left:520px;top:640px;width:150px;height:150px;border-radius:14px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.4)', '<img src="img/chipbar.jpg" style="width:300%;height:300%;object-fit:cover;transform:translate(-33%,-33%)">', o.p);
-  o.gl = E('div', 'src', 'left:520px;top:800px;color:#5a3a2a', '1 g', o.p);
+  o.gr = E('div', '', 'position:absolute;left:520px;top:620px;width:150px;height:240px;border-radius:14px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.4)', '<img src="img/chipcrop.jpg" style="width:100%;height:100%;object-fit:cover">', o.p);
+  o.gl = E('div', 'src', 'left:500px;top:880px;color:#5a3a2a', 'असली 1 ग्राम की छड़', o.p);
 }, function (t, lt, o) {
   rise(o.p, lt, 0, .35, 60); op(o.r1, 1); rise(o.r2, lt, .15, .3); tf(o.ln, 'scaleX(' + eo(u(lt, .45, .35)) + ')');
   pop(o.r3, t, WT('g4', '₹280') - .1, .4, .5); op(o.r4, u(t, WT('g4', '₹280'), .3)); pop(o.gr, lt, .9, .4); op(o.gl, u(lt, 1, .3));
-}, null);
+}, 'chipcrop');
 // ===== g5: tola =====
 var S5 = gs('g5') - .15, S5b = WT('g5', 'उस') - .15;
 shot(S5, function (el, o) {
