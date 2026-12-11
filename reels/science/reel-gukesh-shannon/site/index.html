@@ -105,10 +105,10 @@ function seekVid(v, tt) { return new Promise(function (res) { if (!v.duration) {
 function updPlacements(t) {
   var jobs = [];
   PL.forEach(function (p) {
-    var o = p.o, act = t >= o.a - FADE && t <= o.b + FADE;
+    var o = p.o, FD = o.fd == null ? FADE : o.fd, act = t >= o.a - FD && t <= o.b + FD;
     if (!act) { p.d.style.display = 'none'; return; }
     p.d.style.display = 'block';
-    var fi = eo(u(t, o.a - FADE, o.a)), fo = o.last ? 0 : eo(u(t, o.b, o.b + FADE)); p.d.style.opacity = (fi * (1 - fo)).toFixed(3);
+    var fi = eo(u(t, o.a - FD, o.a)), fo = o.last ? 0 : eo(u(t, o.b, o.b + FD)); p.d.style.opacity = (fi * (1 - fo)).toFixed(3);
     var k = (o.sc || 1) * (1 + .035 * (1 - fi) + .0 * fo) * (1 + (o.drift || 0) * u(t, o.a, o.b));
     p.v.style.transform = 'translate(' + (o.ox || 0) + 'px,' + (o.oy || 0) + 'px) scale(' + (o.flip ? -k : k) + ',' + k + ')';
     var x = (o.off || 0) + (t - o.a); x = Math.min(x, 6.0); var tt = Math.floor(x * 30 + 1e-6) / 30 + 1 / 60;
@@ -133,16 +133,16 @@ var E1 = S.g2, E2 = S.g3, E3 = S.g4, E4 = S.g5, E5 = S.g6, E6 = S.g7, E7 = S.g8,
 var G8B = WS('g8', 19) - .35, G9E = WS('g9', 18) - .25;
 
 // footage
-place({ f: 's01', a: 0, b: E1, off: 0, tint: '#8590b0', sc: 1.06, drift: .04 });
-place({ f: 's02', a: E1, b: WS('g2', 4) - .05, off: 0, tint: '#e9dcc4', sc: 1.0 });
-place({ f: 's03', a: WS('g2', 4) - .05, b: WS('g2', 9) - .05, off: 0, tint: '#f2ead8', sc: 1.12 });
-place({ f: 's15', a: WS('g2', 9) - .05, b: E2, off: 0, tint: '#cfc3a4', sc: 1.02 });
+place({ f: 's01', a: 0, b: E1, off: 0, tint: '#8590b0', sc: 1.06, drift: .04, fd: .1 });
+place({ f: 's02', a: E1, b: WS('g2', 4) - .05, off: 0, tint: '#e9dcc4', sc: 1.0, fd: .08 });
+place({ f: 's03', a: WS('g2', 4) - .05, b: WS('g2', 9) - .05, off: 0, tint: '#f2ead8', sc: 1.12, fd: .08 });
+place({ f: 's15', a: WS('g2', 9) - .05, b: E2, off: 0, tint: '#cfc3a4', sc: 1.02, fd: .1 });
 place({ f: 's07', a: E2, b: E3, off: 0, tint: '#d6c6a4', sc: 1.04 });
 place({ f: 's22', a: E3, b: E4, off: 0, tint: '#4e6b73', sc: 1.04, drift: .03 });
 place({ f: 's01', a: E4, b: E5, off: 0, tint: '#5b3a40', sc: 1.14, flip: true, drift: .03 });
 place({ f: 's09', a: E5, b: E5 + 5.4, off: 0, tint: '#7783b4', sc: 1.0 });
 place({ f: 's09', a: E5 + 5.4, b: E6, off: 0.2, tint: '#8a7fb4', sc: 1.1, flip: true });
-place({ f: 's12', a: E6, b: E7, off: 0, tint: '#ead9bd', sc: 1.04 });
+place({ f: 's12', a: E6, b: E7, off: 0, tint: '#ead9bd', sc: 1.04, fd: .15 });
 place({ f: 's14', a: E7, b: G8B, off: 0, tint: '#d9d2c2', sc: 1.04 });
 place({ f: 's07', a: G8B, b: E8, off: 1.9, tint: '#6d7787', sc: 1.1, flip: true });
 place({ f: 's01', a: E8, b: G9E, off: 0, tint: '#59627c', sc: 1.08, flip: true });
@@ -151,14 +151,14 @@ place({ f: 's01', a: G9E + 5.6, b: DUR, off: 0.4, tint: '#5a7a1c', sc: 1.1, last
 
 /* ---- S1 hook ---- */
 (function () {
-  var t0 = 0, t1 = E1 + .1;
+  var t0 = 0, t1 = E1;
   var head = slip('', '<div class="big" style="font-size:90px;line-height:1.1;width:660px">शतरंज में <span class="hl">ब्रह्मांड</span> से ज़्यादा खेल?</div>', 'left:150px;top:206px', true);
   ovEl(t0, t1, head, function (t, e) { pop(e, t, -.4, .3, 18); exitF(e, t, t1); });
   var bars = H('div', null, '', 'left:150px;top:660px;width:768px;height:330px');
   var rows = [['शतरंज के संभव खेल', 120, '#FF4D5E', 3.4, 700], ['ब्रह्मांड के परमाणु', 80, '#5EE0FF', 2.4, 160]];
   rows.forEach(function (r, i) {
     var y = i * 160; var lab = H('div', 'big', r[0], 'position:absolute;left:0;top:' + y + 'px;font-size:38px;font-weight:700;color:var(--bone)', bars);
-    r.n = H('div', 'num', '', 'position:absolute;right:0;top:' + (y - 10) + 'px;font-size:96px;color:' + r[2] + ';text-align:right;white-space:nowrap', bars);
+    r.n = H('div', 'num', '', 'position:absolute;right:0;top:' + (y - 26) + 'px;font-size:96px;color:' + r[2] + ';text-align:right;white-space:nowrap', bars);
     H('div', null, null, 'position:absolute;left:0;top:' + (y + 78) + 'px;width:768px;height:26px;border-radius:4px;background:rgba(238,233,221,.14)', bars);
     r.b = H('div', null, null, 'position:absolute;left:0;top:' + (y + 78) + 'px;height:26px;border-radius:4px;background:' + r[2] + ';box-shadow:0 0 22px ' + r[2], bars);
   });
@@ -252,7 +252,7 @@ place({ f: 's01', a: G9E + 5.6, b: DUR, off: 0.4, tint: '#5a7a1c', sc: 1.1, last
   var brace = H('div', 'mono', '', 'position:absolute;left:0;top:' + (W + 18) + 'px;width:' + W + 'px;font-size:30px;text-align:center;letter-spacing:.04em;white-space:nowrap', wl);
   ovEl(t0, t1, wl, function (t, e) {
     var tOne = WS('g5', 7) - .05, tz0 = WS('g5', 10), tz1 = WE('g5', 13), t80 = WS('g6', 8), t40 = WS('g6', 14);
-    var fade = 1 - eo(u(t, E6 - .05, E6 + .25)); e.style.opacity = fade * eo(u(t, t0 + .1, t0 + .5));
+    var fade = 1 - eo(u(t, E6 - .2, E6 + .05)); e.style.opacity = fade * eo(u(t, t0 + .1, t0 + .5));
     var cnt = t < tOne ? 0 : t < tz0 ? 1 : 1 + 120 * eo(u(t, tz0, tz1));
     var cyan = u(t, t80, t80 + 1.1) * 81, cora = t >= t80;
     cells.forEach(function (c, i) {
