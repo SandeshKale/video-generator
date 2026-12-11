@@ -20,7 +20,7 @@
   // camera: source point (x,y) at screen centre, zoom z relative to "cover" scale. returns mapper source->screen
   function photo(img, cam, opt = {}) {
     const iw = img.naturalWidth, ih = img.naturalHeight, base = Math.max(W / iw, H / ih), s = base * cam.z;
-    const ox = (opt.cx || 540) - cam.x * s, oy = (opt.cy || 960) - cam.y * s;
+    let ox = (opt.cx || 540) - cam.x * s, oy = (opt.cy || 960) - cam.y * s; if (!opt.free) { ox = Math.min(0, Math.max(W - iw * s, ox)); oy = Math.min(0, Math.max(H - ih * s, oy)); }   // the picture always covers the frame (no black bands)
     C.save(); if (opt.filter) C.filter = opt.filter; C.drawImage(img, ox, oy, iw * s, ih * s); C.restore();
     return { s, X: x => ox + x * s, Y: y => oy + y * s };
   }
@@ -160,7 +160,7 @@
       flash(t, D);
       bigNum('0.52', 470, 560, 210, OR, 1, {}); txt('सेकंड', 690, 560, 86, CH, { k: 'hook-sec' });
       txt('पूरी पिच, 140 km/h पर', 540, 650, 44, CH, { al: 'center', k: 'hook-sub' });
-      clockHUD(Math.min(t, D).toFixed(3) + ' s', 1, OR, fr ? '❚❚ FREEZE' : '▶ 1×');
+      if (!loop) clockHUD(Math.min(t, D).toFixed(3) + ' s', 1, OR, fr ? '❚❚ FREEZE' : '▶ 1×');
       if (fr && !loop) label(160, 1020, 'बल्लेबाज़', 'BATTER · DECIDES IN 0.5 s', CY, cl((t - D - .45) / .5));
       if (!loop) tag(918, 1180, 'फ़ोटो: IND v ENG, ट्रेंट ब्रिज 2018 · CC BY 2.0', 'rgba(244,241,232,.75)', 1, 'right');
       bug(t, loop ? 'END' : fr ? 'ANALYSIS' : 'LIVE', loop ? LIME : fr ? OR : RD);
@@ -298,7 +298,7 @@
     // S11 — read the hand: ball-in-hand photo, ring on the grip
     shot(gs('g11') - .05, (t, lt) => {
       const m = photo(IM.ball, camAt({ x: 900, y: 1830, z: 1.05 }, { x: 960, y: 1760, z: 1.18 }, ss(lt / 3)), { filter: 'saturate(.95)' }); grade(.9, .05);
-      circleMark(m.X(1000), m.Y(1760), 260, cl(lt / .6), OR, t); label(170, 470, 'हाथ पढ़ो', 'GRIP · WRIST · SHOULDER', OR, cl((lt - .3) / .5), { size: 52 });
+      circleMark(m.X(1000), m.Y(1760), 260, cl(lt / .6), OR, t); label(170, 470, 'हाथ पढ़ो', 'GRIP · WRIST · SHOULDER', OR, cl((lt - .05) / .3), { size: 52 });
       credit('फ़ोटो: Wikimedia Commons · CC BY-SA 4.0', cl(lt / .4)); bug(t, 'ANALYSIS', OR);
     });
     shot(wt('g11', 6) - .1, (t, lt) => {
@@ -340,7 +340,7 @@
     const bt = ((lt - 1) % 1.4) / 1.4; if (lt > 1) { const by = lerp(y0 + 60, y1 - 60, cl(bt / .52 * .7)); ballDot(540, by, 12); }
   }
   function speedGun(t, lt, kmh) {                  // speed-gun readout that rolls up to the value
-    const u = eo(cl((lt - .15) / .7)), v = Math.round(kmh * u);
+    const u = eo(cl((lt - .15) / .7)), v = Math.round(60 + (kmh - 60) * u);
     C.save(); C.fillStyle = 'rgba(8,11,16,.92)'; C.beginPath(); C.roundRect(170, 380, 740, 260, 12); C.fill(); C.strokeStyle = kmh > 150 ? RD : OR; C.lineWidth = 4; C.stroke(); C.restore(); reg('gun', 170, 380, 740, 260, 'card');
     C.save(); C.font = `500 22px ${MONO}`; C.fillStyle = MUTE; C.fillText('SPEED · km/h', 200, 425); C.restore();
     bigNum(String(v), 700, 590, 190, kmh > 150 ? RD : OR, 1, { al: 'right' }); txt('km/h', 720, 590, 56, CH, { f: NUM, w: 800, k: 'kmh-u' });

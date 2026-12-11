@@ -75,6 +75,14 @@ lift = 1 + 1.6 * np.clip((np.arange(N) / SR - VEND) / .4, 0, 1); lift = np.where
 sfxL = sfxL * np.where(np.arange(N) / SR > VEND, 1.0, 1.0)
 sfxL[int((DUR - .5) * SR):] = sfxL[int((DUR - .5) * SR):] / duck_s[int((DUR - .5) * SR):]; sfxR[int((DUR - .5) * SR):] = sfxR[int((DUR - .5) * SR):] / duck_s[int((DUR - .5) * SR):]
 d = int(.028 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
+# gain riding: wherever the voice is speaking, music+SFX are held >= ~17 dB under it over the same 250 ms windows the report measures (soft word tails included)
+from scipy.ndimage import minimum_filter1d
+W = int(.25 * SR); vrms = np.sqrt(uniform_filter1d(voice ** 2, W)); vref0 = np.sqrt((voice ** 2).mean())
+o0 = .30 * (.85 * bed + .15 * bR) + .5 * sfxL; o1 = .30 * (.15 * bed + .85 * bR) + .5 * sfxR
+orms = np.sqrt(uniform_filter1d(((o0 + o1) / 2) ** 2, W)) + 1e-9
+gr = np.where(vrms > .15 * vref0, np.clip(vrms * 10 ** (-17 / 20) / orms, 0, 1), 1.0).astype('float32')
+gr = uniform_filter1d(minimum_filter1d(gr, int(.30 * SR)), int(.12 * SR)).astype('float32')
+bed = bed * gr; bR = bR * gr; sfxL = sfxL * gr; sfxR = sfxR * gr
 mixL = voice + .30 * (.85 * bed + .15 * bR) + .5 * sfxL; mixR = voice + .30 * (.15 * bed + .85 * bR) + .5 * sfxR
 oth = (mixL + mixR) / 2 - voice; rat = []; vref = np.sqrt((voice ** 2).mean())
 for i in range(0, N - int(.25 * SR), int(.125 * SR)):
