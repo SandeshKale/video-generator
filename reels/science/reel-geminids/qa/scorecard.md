@@ -51,3 +51,6 @@ None found in captions (गिनने हैं, भेजिए, क्षु
 SHIPPABLE: NO.
 Axes below 8: Motion (7), Voice (6), Polish (7).
 Required before ship: move or remove the top ticker, clean the end card, fix the "के बाद" paging, add the map/photo/curve motion, and get one human listen of g2/g3/g4/g9/g12 (including the CTA brand).
+
+## Post-review polish (same day)
+After this review: ticker now positioned at y 1472 (was at the page top), loop headline "हर 24 सेकंड में एक" starts 0.6 s before the crossfade, tag max-width 738. Re-rendered, 60.000 s, 1800 frames, clean decode, -14.0 LUFS, delivered TP -1.6, voice-over-bed median 22.0 / min 15.2, overlay-lint 0, earshot launch-grade. Not re-scored by the independent reviewer; Motion 7, Voice 6, Polish 7 are the reviewer's scores and stand until re-reviewed. Voice not heard by a person.
