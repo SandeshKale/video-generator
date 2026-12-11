@@ -119,6 +119,7 @@ ev('whoosh_fast_crisp', G['g9']['start'] - .45, K(.16), -.2); ev('pro_pop_in_rou
 tE = wt('g9', 18) - .25; ev('whoosh_fast_crisp', tE - .3, K(.2)); ev('logo_sting_soft_bloom', tE, K(.30)); ev('fit_bell_small_bell', tE + .5, K(.20), .2)
 tp = tE + 1.5
 while tp < DUR - .3: ev('pro_tap_soft', tp, K(.18), 0.0); tp += 1.5
+ev('fit_bell_small_bell', 58.6, K(.34), -.1); ev('logo_sting_soft_bloom', 58.6, K(.22)); ev('pro_sub_drop_soft', 58.6, K(.30))
 # ---------- duck + carve music under the voice ----------
 duck = 1 - .65 * vad   # ~ -9 dB
 for m in (mL, mR):
@@ -163,7 +164,7 @@ ride = uniform_filter1d(minimum_filter1d(ride, int(.1 * SR)), int(.08 * SR)); mL
 for gid in ('g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9'): ev('pro_tap_soft', G[gid]['start'] - .5, .5 * AMBG)
 L += mL + voice * VG; Rr += mR + voice * VG
 # end: let it ring, short fade in the last 0.4 s
-fo = int(.4 * SR); L[-fo:] *= np.linspace(1, .55, fo); Rr[-fo:] *= np.linspace(1, .55, fo)
+# no end fade: the ring-out of the final bell + pulse carries the close
 mix = np.stack([L, Rr], 1); mix /= np.abs(mix).max() * 1.05
 tmp = A + '/mix-pre.wav'; sf.write(tmp, mix, SR)
 # 2-pass loudnorm

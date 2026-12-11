@@ -1,5 +1,5 @@
 {
- "lufs": -14.17,
+ "lufs": -14.13,
  "true_peak": -1.5,
  "voice_over_rest_db": {
   "median": 19.3,
@@ -7,7 +7,7 @@
   "min": 13.7,
   "n": 173
  },
- "sfx_events": 104,
+ "sfx_events": 107,
  "music": "one continuous synth score (clock-tick pulse, ice arp that densifies with the numbers, sub pad, kick from the zero wall on, gap-only bells)",
  "auditioned": false
 }
