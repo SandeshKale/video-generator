@@ -13,7 +13,7 @@ Audience: Hindi. On-screen text is Hindi/English as in the video. The comment ke
 
 आपके घर में संक्रांति 14 को मनेगी या 15 को? कमेंट में बताओ, और उसे भेजो जो पतंग उड़ाता है। लाइक, शेयर और सब्सक्राइब करिए, nerdlogic.co को।
 
-वीडियो में दिखे क्लिप AI से बनाए गए हैं (असली फुटेज नहीं)। आँकड़े दिल्ली के हैं; मकर-प्रवेश का समय पंचांग स्रोतों में 21:05–21:14 है, वीडियो में ≈21:10 लिया है।
+वीडियो में दिखे क्लिप AI से बनाए गए हैं (असली फुटेज नहीं)। आँकड़े दिल्ली के हैं; मकर-प्रवेश का समय पंचांग स्रोतों में 21:06–21:14 है, वीडियो में ≈21:10 लिया है।
 
 #MakarSankranti #Uttarayan #Panchang #Pongal #nerdlogic
 
@@ -22,7 +22,7 @@ Makar Sankranti 2027 is on 15 Jan, not 14 Jan — the calendar isn't wrong, the 
 The Sun enters Makara around 21:10 IST on 14 Jan, after Delhi sunset (~17:45), so panchangs observe the festival on 15 Jan while the government holiday list marks 14 Jan (Pongal 15 Jan). Lohri is the evening of 14 Jan.
 The maths (Delhi): shortest day 22 Dec = 10 h 19 m, 15 Jan = 10 h 31 m — about 12 minutes longer in 24 days, ~30 s a day. The zodiac drift (precession, ~1° per 72 years) is now about 24°, so Sankranti sits about 24 days after the shortest day.
 Which date does your home celebrate — 14 or 15? Comment and send it to the one who flies kites.
-Clips are AI-generated, not real footage. Source spread for the entry time: 21:05–21:14.
+Clips are AI-generated, not real footage. Source spread for the entry time: 21:06–21:14.
 
 ## Hashtags (exactly 5)
 | tag | role | why |

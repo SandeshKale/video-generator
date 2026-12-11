@@ -165,7 +165,7 @@ shot(tS2, tS3, function (el) {
   var mk = S('g', {}, sv); S('circle', { cx: 0, cy: 0, r: 17, fill: C.tur, stroke: C.ink, 'stroke-width': 4 }, mk);
   var gap = S('text', { x: (tx(17.75) + tx(21.17)) / 2, y: 128, 'text-anchor': 'middle', 'font-family': 'SpaceM', 'font-weight': 700, 'font-size': 24, fill: C.cream }, sv); gap.textContent = '≈ 3 घंटे 25 मिनट बाद';
   var src = D('lbl', 'left:150px;top:1328px;width:768px;color:' + C.mute + ';font-size:24px', '', el);
-  src.innerHTML = 'स्रोत: पंचांग साइटें 21:05–21:14 बताती हैं · हम ≈21:10 लेते हैं';
+  src.innerHTML = 'स्रोत: पंचांग साइटें 21:06–21:14 बताती हैं · हम ≈21:10 लेते हैं';
   return function (t) { var a = tS2();
     vseek(v, (t - a) * .9); pop(v.win, t, a + .05, 40); pop(tl, t, a + .2); pop(src, t, a + .5);
     var mt = wk('g2', '9:10'), x = eo(u(t, a + .3, Math.max(.6, mt + .1 - a - .3)));
@@ -177,7 +177,7 @@ shot(tS2, tS3, function (el) {
 shot(tS3, function () { return gs('g3'); }, function (el) {
   eyebrow(el, 'दो कैलेंडर, दो तारीख़'); head(el, 310, 'पंचांग: <b>15</b><br>छुट्टी-सूची: <i>14</i>', 84);
   var v = vid(el, '03', 'top:640px;height:640px');
-  var s1 = D('stamp', 'left:196px;top:850px;color:' + C.red + ';background:rgba(255,246,224,.9);width:300px', 'पंचांग के हिसाब से<br><span style="font-size:110px;line-height:1">15</span>', el), s2 = D('stamp', 'left:576px;top:850px;color:' + C.ind + ';background:rgba(255,246,224,.9);width:300px', 'सरकारी छुट्टी<br><span style="font-size:110px;line-height:1">14</span>', el);
+  var s1 = D('stamp', 'left:196px;top:850px;color:' + C.red + ';background:rgba(255,246,224,.9);width:300px', 'पंचांग के हिसाब से<br><span style="font-size:110px;line-height:1">15</span>', el), s2 = D('stamp', 'left:576px;top:850px;color:' + C.ind + ';background:rgba(255,246,224,.9);width:300px', 'छुट्टी-सूची में<br><span style="font-size:110px;line-height:1">14</span>', el);
   s1.setAttribute('data-ov', '1'); s2.setAttribute('data-ov', '1'); s1.style.fontSize = '36px'; s2.style.fontSize = '36px';
   return function (t) { var a = tS3(); vseek(v, (t - a) * .8 + .5); pop(v.win, t, a + .05, 40);
     popS(s1, t, wk('g2', 'पंचांग') - .1, -5); popS(s2, t, wk('g2', 'सरकारी') - .1, 4); };
@@ -194,7 +194,7 @@ shot(function () { return gs('g3'); }, function () { return gs('g4'); }, functio
 
 // ===== 5 22 December: the shortest day, 10h 19m =====
 shot(function () { return gs('g4'); }, function () { return gs('g5'); }, function (el) {
-  eyebrow(el, '22 दिसंबर · दिल्ली'); head(el, 310, 'साल का सबसे<br><b>छोटा</b> दिन', 78);
+  eyebrow(el, '22 दिसंबर · गणना: दिल्ली'); head(el, 310, 'साल का सबसे<br><b>छोटा</b> दिन', 78);
   var v = vid(el, '07', 'top:590px;height:520px');
   var card = D('plate', 'left:150px;top:1148px;width:768px;height:196px;padding:0', '', el);
   var sv = S('svg', { width: 768, height: 196 }, card); var W0 = 30, W1 = 738, hx = function (h) { return W0 + (W1 - W0) * h / 24; };
@@ -205,7 +205,7 @@ shot(function () { return gs('g4'); }, function () { return gs('g5'); }, functio
   var sr = S('text', { x: hx(7 + 9 / 60), y: 108, 'text-anchor': 'middle', 'font-family': 'SpaceM', 'font-weight': 700, 'font-size': 20, fill: C.ink }, sv); sr.textContent = '07:09 ↑';
   var ss = S('text', { x: hx(17.5), y: 108, 'text-anchor': 'start', 'font-family': 'SpaceM', 'font-weight': 700, 'font-size': 20, fill: C.ink }, sv); ss.textContent = '↓ 17:29';
   return function (t) { var a = gs('g4'); vseek(v, (t - a) * .85 + .2); pop(v.win, t, a + .05, 40); pop(card, t, a + .25);
-    var m = (10 + 19 / 60) * eo(u(t, a + .35, wk('g4', '10') + .9 - a - .35)); var H = Math.floor(m + 1e-6), M = Math.round((m - H) * 60); if (M === 60) { H++; M = 0; } big.textContent = (m < .05 ? 0 : H) + ' घंटे ' + M + ' मिनट'; set(bar, { width: Math.max(0, hx(m) - W0) }); };
+    var m = (10 + 19 / 60) * eo(u(t, a + .35, wk('g4', '10') + .9 - a - .35)); var H = Math.floor(m + 1e-6), M = Math.round((m - H) * 60); if (M === 60) { H++; M = 0; } big.textContent = (m < .05 ? 0 : H) + (H === 1 ? ' घंटा ' : ' घंटे ') + M + ' मिनट'; set(bar, { width: Math.max(0, hx(m) - W0) }); };
 });
 
 // ===== 6 15 January: +12 minutes (bars drawn from 10 h so the difference is visible) =====
@@ -282,9 +282,9 @@ shot(function () { return wk('g7', 'इसलिए') - .05; }, function () { re
   var gw = D('', 'margin-top:22px;display:grid;grid-template-columns:repeat(8,1fr);gap:8px', '', pl), cs = [];
   for (var i = 0; i < 24; i++) cs.push(D('', 'height:78px;border:3px solid ' + C.ink + ';background:#E8D3A4;font:700 28px/72px SpaceM;text-align:center;color:' + C.ink, '', gw));
   var eq = D('', 'margin-top:22px;font:400 62px/1.15 Rozha;color:' + C.ink + ';text-align:center', '1° ≈ 1 दिन<br><span style="color:' + C.red + '">24° ≈ 24 दिन</span>', pl);
-  var nt = D('plate', 'left:150px;top:1226px;width:768px;padding:12px 22px;font:700 26px/1.3 NotoD;color:' + C.ink, 'संक्रांति का क्षण हर साल ≈20 मिनट आगे खिसकता है, लीप-वर्ष में पीछे लौटता है — इसलिए तारीख़ 14/15 के बीच झूलती है; ≈70 साल में 1 दिन आगे।', el);
+  var nt = D('plate', 'left:150px;top:1226px;width:768px;padding:12px 22px;font:700 34px/1.3 NotoD;color:' + C.ink, 'संक्रांति का क्षण हर साल ≈20 मिनट आगे खिसकता है → ≈70 साल में 1 दिन', el);
   return function (t) { var a = wk('g7', 'इसलिए') - .05; pop(pl, t, a + .05, 30); var n = Math.floor(24 * eio(u(t, wk('g7', '24', 1) - 1.4, 1.5))); cs.forEach(function (c, i) { c.style.background = i < n ? C.tur : '#E8D3A4'; c.textContent = i < n ? (i + 1) : ''; c.style.background = i === 23 && n >= 24 ? C.red : c.style.background; c.style.color = i === 23 && n >= 24 ? C.cream : C.ink; });
-    op(eq, u(t, wk('g7', '24', 1) - .2, .4)); pop(nt, t, wk('g7', '24', 1) + .3, 20); };
+    op(eq, u(t, wk('g7', '24', 1) - .2, .4)); pop(nt, t, a + 1.0, 20); };
 });
 
 // ===== 10 kites in the sky ... til-gud ... welcome the Sun (+ honest caveat) =====
@@ -302,7 +302,7 @@ shot(tW, function () { return gs('g9'); }, function (el) {
   return function (t) { var s0 = tW(); vseek(v, (t - s0) * .8); pop(v.win, t, s0 + .05, 40); };
 });
 // caveat plate rides above the last two scenes (z over shots)
-var cv = D('plate', 'left:150px;top:1180px;width:768px;padding:16px 24px;z-index:5;display:none', '<div style="font:700 26px/1.1 SpaceM;color:' + C.red + ';margin-bottom:8px">ध्यान दें · CAVEAT</div><div style="font:700 29px/1.35 NotoD;color:' + C.ink + '">दिल्ली के आँकड़े; शहर बदलने पर समय बदलता है। मकर-प्रवेश ≈21:10 (स्रोत: 21:05–21:14)।</div>', document.getElementById('stage')); cv.setAttribute('data-ov', '0');
+var cv = D('plate', 'left:150px;top:1180px;width:768px;padding:16px 24px;z-index:5;display:none', '<div style="font:700 26px/1.1 SpaceM;color:' + C.red + ';margin-bottom:8px">ध्यान दें · CAVEAT</div><div style="font:700 29px/1.35 NotoD;color:' + C.ink + '">दिल्ली के आँकड़े; शहर बदलने पर समय बदलता है। मकर-प्रवेश ≈21:10 (स्रोत: 21:06–21:14)।</div>', document.getElementById('stage')); cv.setAttribute('data-ov', '0');
 document.getElementById('stage').insertBefore(cv, document.getElementById('cap'));
 var swp = D('', 'position:absolute;left:0;top:0;width:300px;height:1920px;z-index:6;pointer-events:none;mix-blend-mode:multiply;background:linear-gradient(90deg,rgba(240,165,0,0) 0%,rgba(240,165,0,.11) 50%,rgba(240,165,0,0) 100%)', '', document.getElementById('stage')); swp.setAttribute('data-ov', '1'); document.getElementById('stage').insertBefore(swp, document.getElementById('cap'));
 
@@ -313,7 +313,7 @@ shot(tQ, tG10, function (el) {
   var v = vid(el, '20', 'top:620px;height:520px');
   var b14 = D('chip', 'left:164px;top:1236px;font-size:54px;background:' + C.cream, '14 ?', el), b15 = D('chip', 'left:374px;top:1236px;font-size:54px;background:' + C.tur, '15 ?', el);
   var cm = D('', 'position:absolute;left:566px;top:1230px;display:flex;align-items:center;gap:12px;padding:10px 20px;border:4px solid ' + C.ink + ';background:' + C.cream + ';font:700 34px/1 NotoD;box-shadow:6px 6px 0 ' + C.red + ';color:' + C.ink, ico('chat', 44, C.red) + 'कमेंट', el);
-  var sd = D('', 'position:absolute;left:640px;top:830px;width:150px;height:150px;border-radius:50%;background:' + C.red + ';border:6px solid ' + C.ink + ';box-shadow:8px 8px 0 ' + C.ind + ';display:flex;align-items:center;justify-content:center;color:' + C.cream, ico('send', 84), el); sd.setAttribute('data-ov', '1');
+  var sd = D('', 'position:absolute;left:745px;top:968px;width:150px;height:150px;border-radius:50%;background:' + C.red + ';border:6px solid ' + C.ink + ';box-shadow:8px 8px 0 ' + C.ind + ';display:flex;align-items:center;justify-content:center;color:' + C.cream, ico('send', 84), el); sd.setAttribute('data-ov', '1');
   return function (t) { var a = tQ(); vseek(v, ping((t - a) * .9, 5.8)); pop(v.win, t, a + .05, 40); popS(b14, t, wk('g9', '14') - .1, -3); popS(b15, t, wk('g9', '15') - .1, 3); popS(cm, t, wk('g9', 'कमेंट') - .1, 0);
     var s = u(t, wk('g9', 'भेजो') - .2, .5); sd.style.opacity = s > 0 ? 1 : 0; sd.style.visibility = s > 0 ? 'visible' : 'hidden'; sd.style.transform = 'translate(' + ((1 - eo(s)) * 160 - (t > wk('g9', 'भेजो') + .6 ? 0 : 0)) + 'px,' + ((1 - eo(s)) * 160) + 'px) scale(' + (.7 + .3 * back(s)) + ') rotate(' + (-12 * (1 - s) + Math.sin(t * 6) * 3) + 'deg)'; };
 });
@@ -326,7 +326,7 @@ shot(tG10, function () { return DUR + 1; }, function (el) {
   var bt = D('ctr', 'position:absolute;left:100px;width:880px;top:1060px;white-space:nowrap', '<span class="btn">' + ico('like', 40, C.red) + 'LIKE</span><span class="btn">' + ico('share', 40, C.ind) + 'SHARE</span><span class="btn" style="background:' + C.tur + '">' + ico('bell', 40, C.ink) + 'SUBSCRIBE</span>', el);
   var bts = bt.querySelectorAll('.btn');
   var st = D('stamp', 'left:300px;top:1190px;width:480px;color:' + C.red + ';background:rgba(255,246,224,.92);font-size:60px', '15 जनवरी', el); st.setAttribute('data-ov', '1');
-  D('', 'position:absolute;left:150px;top:1300px;width:768px;text-align:center;font:700 22px/1 SpaceM;color:'+C.mute, 'AI-GENERATED CLIPS · SOURCES IN CAPTION', el).setAttribute('data-ov','1');
+  D('', 'position:absolute;left:150px;top:1300px;width:768px;text-align:center;font:700 28px/1 SpaceM;color:'+C.ink, 'AI-GENERATED CLIPS · SOURCES IN CAPTION', el).setAttribute('data-ov','1');
   var rc = D('plate', 'left:150px;top:520px;width:768px;height:400px;padding:20px 26px;z-index:2', '', el), rcr = [];
   D('', 'font:700 24px/1 SpaceM;color:' + C.red + ';letter-spacing:.06em;margin-bottom:12px', '◆ याद रखो · RECAP', rc);
   [['सूरज मकर में: 14 जन., ≈21:10 — सूर्यास्त के बाद', C.ind], ['त्योहार 15 जन. · छुट्टी-सूची 14 जन.', C.red], ['दिल्ली: दिन 10h19m → 10h31m (+12 मिनट)', C.ink], ['राशिचक्र ≈24° खिसका ⇒ संक्रांति 24 दिन दूर', C.ink]].forEach(function (r, i) { rcr.push(D('', 'font:700 34px/1.3 NotoD;color:' + r[1] + ';padding:14px 0;border-top:3px dashed rgba(59,21,17,.35)', r[0], rc)); });
