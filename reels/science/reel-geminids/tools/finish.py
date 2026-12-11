@@ -96,6 +96,16 @@ ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03)
 m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - float(os.environ.get('DUCK', '.52')) * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
 dk = (1 - .94 * uniform_filter1d(act, int(.08 * SR))); sfx_d = sfx * dk; sfxR_d = sfxR * dk
 d = int(.024 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
+# voice priority: wherever voice over (music+SFX) in a 250 ms window would fall under TARGET dB, pull the rest down just enough (smoothed, so no pumping)
+TARGET = float(os.environ.get('VOICE_OVER_DB', '16.0')); hop = int(.0625 * SR); win = int(.25 * SR); gy = np.ones(N, 'float32')
+rest_m = .30 * (bed + bR) / 2 + .40 * (sfx_d + sfxR_d) / 2; vmx = np.sqrt((voice ** 2).mean())
+for i in range(0, N - win, hop):
+    vr = np.sqrt((voice[i:i + win] ** 2).mean())
+    if vr < vmx * .45: continue
+    rr = np.sqrt((rest_m[i:i + win] ** 2).mean()) + 1e-9; ratio = 20 * np.log10(vr / rr)
+    if ratio < TARGET: gy[i:i + win] = np.minimum(gy[i:i + win], 10 ** ((ratio - TARGET) / 20))
+gy = uniform_filter1d(gy, int(.12 * SR)).astype('float32')
+bed = bed * gy; bR = bR * gy; sfx_d = sfx_d * gy; sfxR_d = sfxR_d * gy
 mixL = voice + .30 * (.92 * bed + .08 * bR) + .40 * sfx_d; mixR = voice + .30 * (.08 * bed + .92 * bR) + .40 * sfxR_d
 # voice-over-rest report on 250 ms windows inside spoken words
 oth = (mixL + mixR) / 2 - voice; rat = []; vmax = np.sqrt((voice ** 2).mean())

@@ -241,7 +241,7 @@ function build() {
       LBL.sec = Math.floor(sec);
     }
   });
-  var t5a = WT('g5', 'घंटा'), t5b = WT('g5', 'छत्तीस'), t5c = WT('g5', 'भाग'), t6a = GS('g6'), t6b = WT('g6', 'मिनट');
+  var t5a = WT('g5', 'घंटा'), t5b = WT('g5', 'तीन'), t5c = WT('g5', 'भाग'), t6a = GS('g6'), t6b = WT('g6', 'मिनट');
   hd(200, 'अब <span class="k">हिसाब</span>', GS('g5'), t6a);
   txt('lab', 'left:200px;top:360px;font:800 64px/1 Mukta', '1 घंटा', t5a, t6a, 'slam');
   txt('lab', 'left:470px;top:360px;font:800 64px/1 Num;color:#FFC23D', '= 3,600 सेकंड', t5b, t6a, 'slam');
@@ -279,7 +279,7 @@ function build() {
   CUTS.push(g('g7'), c7);
   // g8-g9 INDIA AT NIGHT: lights = cities, dark = villages; dark-sky places pinned
   var ID = { lon0: 66, lon1: 98, lat0: 6, lat1: 37.5 };
-  var PL = [['हानले', 78.96, 32.78, 'g9', 'हानले'], ['स्पीति', 78.0, 32.25, 'g9', 'स्पीति'], ['कच्छ', 69.8, 23.75, 'g9', 'कच्छ'], ['जैसलमेर', 70.9, 26.9, 'g9', 'जैसल']];
+  var PL = [['हानले', 78.96, 32.78, 'g9', 'हानले'], ['स्पीति', 78.0, 32.25, 'g9', 'स्पीति'], ['कच्छ', 69.8, 23.75, 'g9', 'कच्छ']];
   var MAP = { x: 110, y: 380, w: 860, h: 846 };
   function mp(lon, lat) { return [MAP.x + (lon - ID.lon0) / (ID.lon1 - ID.lon0) * MAP.w, MAP.y + (ID.lat1 - lat) / (ID.lat1 - ID.lat0) * MAP.h]; }
   var c9 = WT('g9', 'स्पीति');
@@ -306,7 +306,7 @@ function build() {
     else { cover(IMG['KSC-20191031-PH-GEB01_0004'], 600, 800, 1.05 + .08 * eo((lt - t9b) / (d - t9b)), 1); grade(.85, .7); }
   });
   var t9b = WT('g9', 'गाँव');
-  hd(190, 'स्पीति · कच्छ · जैसलमेर', c9, t9b); tag(1210, SRC_NASA + 'कच्छ का रण, अंतरिक्ष स्टेशन से · NASA', c9, t9b);
+  hd(190, 'स्पीति · कच्छ', c9, t9b); tag(1210, SRC_NASA + 'कच्छ का रण, अंतरिक्ष स्टेशन से · NASA', c9, t9b);
   hd(190, 'या आपके <span class="k">गाँव की छत</span>', t9b, GS('g10')); tag(1210, SRC_NASA + 'अँधेरा आसमान · NASA/Glenn Benson', t9b, GS('g10'));
   CUTS.push(c9, t9b);
   // g10 WHEN: night timeline 18:00 -> 06:00 with moonset and the radiant's climb
