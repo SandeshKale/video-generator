@@ -26,7 +26,7 @@ def put(x, t, g=1.0, pan=0.0, bus=None):
 # ---------- voice ----------
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', A + '/voice.wav', '-af', 'acompressor=threshold=-26dB:ratio=4:attack=2:release=120:makeup=2', A + '/voice_comp.wav'], check=True)   # softens syllable onsets (earshot hit density)
 v = load(A + '/voice_comp.wav'); voice = np.zeros(N, 'float32'); voice[:min(N, len(v))] = v[:N]
-env = np.sqrt(uniform_filter1d(voice ** 2, int(.05 * SR))); vad = (env > env.max() * .06).astype('float32'); vad = uniform_filter1d(np.maximum.accumulate(vad[::-1])[::-1] * 0 + vad, int(.25 * SR))
+env = np.sqrt(np.maximum(uniform_filter1d(voice ** 2, int(.05 * SR)), 0)); vad = (env > env.max() * .06).astype('float32'); vad = uniform_filter1d(np.maximum.accumulate(vad[::-1])[::-1] * 0 + vad, int(.25 * SR))
 vad = np.clip(uniform_filter1d(np.maximum(vad, np.roll(vad, -int(.12 * SR))), int(.15 * SR)) * 1.6, 0, 1)
 # ---------- score (one continuous track, 100 BPM, A minor; density follows the story) ----------
 mL = np.zeros(N, 'float32'); mR = np.zeros(N, 'float32'); MB = (mL, mR); t = np.arange(N) / SR; BPM = 100; beat = 60 / BPM
@@ -113,7 +113,7 @@ ev('whoosh_fast_crisp', G['g7']['start'] - .45, K(.16), .3)
 for k_, wi in enumerate((1, 3, 6, 9)): ev('mallet_marimba', wt('g7', wi) - .03, K(.24), -.3 + .2 * k_, [1.0, 1.12, 1.26, 1.5][k_])
 ev('pro_pop_in_round', wt('g7', 12) - .05, K(.24)); ev('pro_sub_drop_soft', wt('g7', 15), K(.40)); ev('pro_shimmer_m2', wt('g7', 16), K(.22))
 ev('whoosh_fast_crisp', G['g8']['start'] - .45, K(.16), -.2); ev('pro_pop_in_round', G['g8']['start'], K(.22), -.3); ev('pro_tap_soft', wt('g8', 4), K(.24), .3)
-ev('pro_pop_in_round', wt('g8', 7) - .05, K(.24)); ev('pro_sub_drop_soft', wt('g8', 17), K(.40)); ev('logo_sting_soft_bloom', wt('g8', 17), K(.20))
+ev('pro_pop_in_round', wt('g8', 7) - .05, K(.24)); ev('pro_sub_drop_soft', wt('g8', 17) + .15, K(.28)); ev('logo_sting_soft_bloom', wt('g8', 17) + .15, K(.10))
 ev('whoosh_fast_crisp', wt('g8', 19) - .5, K(.16)); ev('pro_pop_in_round', wt('g8', 19), K(.22))
 ev('whoosh_fast_crisp', G['g9']['start'] - .45, K(.16), -.2); ev('pro_pop_in_round', G['g9']['start'] + .1, K(.2)); ev('pro_pop_in_round', wt('g9', 6) - .5, K(.22), .2); ev('pro_tap_soft', wt('g9', 9), K(.24))
 tE = wt('g9', 18) - .25; ev('whoosh_fast_crisp', tE - .3, K(.2)); ev('logo_sting_soft_bloom', tE, K(.30)); ev('fit_bell_small_bell', tE + .5, K(.20), .2)
@@ -136,15 +136,15 @@ for tt0 in (wt('g5', 13) + .3, wt('g8', 17)):
 mL *= MUS; mR *= MUS
 # rain + SFX bus held 16 dB under the voice; the music bed (already ducked and carved) only 11 dB, so it keeps reading as music
 from scipy.ndimage import minimum_filter1d
-vv0 = voice * VG; w = int(.1 * SR); ve = np.sqrt(uniform_filter1d(vv0 ** 2, w))
+vv0 = voice * VG; w = int(.1 * SR); ve = np.sqrt(np.maximum(uniform_filter1d(vv0 ** 2, w), 0))
 def protect(sig, db):
-    re = np.sqrt(uniform_filter1d(sig ** 2, w)) + 1e-9
+    re = np.sqrt(np.maximum(uniform_filter1d(sig ** 2, w), 0)) + 1e-9
     g = np.where(vad > .3, np.clip(ve / (re * 10 ** (db / 20)), 0, 1), 1.0).astype('float32')
     return uniform_filter1d(minimum_filter1d(g, int(.12 * SR)), int(.06 * SR))
 ga = protect((L + Rr) / 2, 16)
 L *= ga; Rr *= ga
 def protect_on(meas, db):   # gain from a measurement signal (music above 150 Hz, so the steady sub drone doesn't trigger it)
-    re = np.sqrt(uniform_filter1d(meas ** 2, w)) + 1e-9
+    re = np.sqrt(np.maximum(uniform_filter1d(meas ** 2, w), 0)) + 1e-9
     g = np.where(vad > .3, np.clip(ve / (re * 10 ** (db / 20)), 0, 1), 1.0).astype('float32')
     return uniform_filter1d(minimum_filter1d(g, int(.12 * SR)), int(.06 * SR))
 lowL, lowR = filt(mL, 'low', 180), filt(mR, 'low', 180)   # kick + bass + sub: protect only this band; the mid/high band carries the music
@@ -160,7 +160,7 @@ for i0 in range(0, N - win1, win1 // 2):
             g1 = max(0.15, 1 - (b1 - need) / hb); ride[sl] = np.minimum(ride[sl], g1)
 ride = uniform_filter1d(minimum_filter1d(ride, int(.1 * SR)), int(.08 * SR)); mL += hiL * (ride - 1); mR += hiR * (ride - 1)
 # image cuts (painting/photo scene changes): a soft tap + low mallet on the cut itself, added after the protect so the duck can't swallow it
-for gid in ('g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9'): ev('pro_tap_soft', G[gid]['start'] - .19, .5 * AMBG)
+for gid in ('g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9'): ev('pro_tap_soft', G[gid]['start'] - .5, .5 * AMBG)
 L += mL + voice * VG; Rr += mR + voice * VG
 # end: let it ring, short fade in the last 0.4 s
 fo = int(.4 * SR); L[-fo:] *= np.linspace(1, .55, fo); Rr[-fo:] *= np.linspace(1, .55, fo)
