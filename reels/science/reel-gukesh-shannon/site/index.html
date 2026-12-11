@@ -168,7 +168,7 @@ place({ f: 's01', a: G9E + 5.6, b: DUR, off: 0.4, tint: '#5a7a1c', sc: 1.1, last
     rows.forEach(function (r) { var q = eo(u(t, -.7, r[3])); var n = Math.round(r[1] * q); r.n.innerHTML = '10<sup style="font-size:.5em">' + n + '</sup>'; r.b.style.width = (768 * (r[1] / 130) * q) + 'px'; });
     exitF(e, t, t1);
   });
-  var st = slip('', '<div class="big" style="font-size:54px;color:var(--ink)">सच या कहानी?</div>', 'left:150px;top:1080px;', false);
+  var st = slip('', '<div class="big" style="font-size:54px;color:var(--ink)">सच या कहानी?</div>', 'left:160px;top:1080px;', false);
   ovEl(WS('g1', 11) - .05, t1, st, function (t, e) { var x = pop(e, t, WS('g1', 11) - .05, .4, 30); e.style.transform += ' rotate(' + (-3 * eb(x)) + 'deg)'; exitF(e, t, t1); });
   st.firstChild.style.background = '#FFC247';
 })();
@@ -237,7 +237,7 @@ place({ f: 's01', a: G9E + 5.6, b: DUR, off: 0.4, tint: '#5a7a1c', sc: 1.1, last
   });
   var nine = slip('', '<div class="mono" style="font-size:44px">900 ≈ <span style="color:#b97a00">1,000</span></div>', 'left:150px;top:960px');
   ovEl(WS('g4', 7), t1, nine, function (t, e) { pop(e, t, WS('g4', 7), .35, 22); exitF(e, t, t1); });
-  var fo = slip('', '<div class="big" style="font-size:44px;font-weight:700;margin-bottom:10px">एक खेल में ~40 जोड़ी</div><div id="tk40" style="display:flex;gap:4px;width:500px"></div>', 'left:150px;top:1080px;width:768px', false);
+  var fo = slip('', '<div class="big" style="font-size:44px;font-weight:700;margin-bottom:10px">एक खेल में ~40 जोड़ी</div><div id="tk40" style="display:flex;gap:4px;width:500px"></div>', 'left:164px;top:1080px;width:740px', false);
   var tk = fo.querySelector('#tk40'); for (var i = 0; i < 40; i++) H('i', null, null, 'display:block;flex:1;height:34px;background:#14171c;border-radius:2px', tk);
   ovEl(WS('g4', 10) - .1, t1, fo, function (t, e) {
     pop(e, t, WS('g4', 10) - .1, .35, 22); var q = u(t, WS('g4', 14), WE('g4', 16)) * 40; for (var i = 0; i < 40; i++) tk.children[i].style.background = i < q ? '#FF4D5E' : '#c9c3b4'; exitF(e, t, t1);
@@ -269,12 +269,12 @@ place({ f: 's01', a: G9E + 5.6, b: DUR, off: 0.4, tint: '#5a7a1c', sc: 1.1, last
   // g5 chips
   var s5 = slip('', '<div class="big" style="font-size:44px;font-weight:700">1,000 को 40 बार गुणा</div>', 'left:150px;top:1120px');
   ovEl(t0, WS('g5', 7), s5, function (t, e) { pop(e, t, t0 + .1, .3, 18); exitF(e, t, WS('g5', 7)); });
-  var s5b = slip('', '<div class="num" style="font-size:96px;color:#d02a3e">10<sup style="font-size:.55em">120</sup></div><div class="big" style="font-size:34px;font-weight:700">इतने संभव खेल</div>', 'left:150px;top:1112px');
+  var s5b = slip('', '<div class="num" style="font-size:96px;color:#d02a3e">10<sup style="font-size:.55em">120</sup></div><div class="big" style="font-size:34px;font-weight:700">इतने संभव खेल</div>', 'left:160px;top:1098px');
   ovEl(WS('g5', 14), E5 + .05, s5b, function (t, e) { pop(e, t, WS('g5', 14), .4, 24); exitF(e, t, E5 + .05); });
   // g6 chips
-  var s6a = slip('', '<div class="num" style="font-size:96px;color:#0a6e86">10<sup style="font-size:.55em">80</sup></div><div class="big" style="font-size:34px;font-weight:700">ब्रह्मांड के परमाणु</div>', 'left:150px;top:1112px');
+  var s6a = slip('', '<div class="num" style="font-size:96px;color:#0a6e86">10<sup style="font-size:.55em">80</sup></div><div class="big" style="font-size:34px;font-weight:700">ब्रह्मांड के परमाणु</div>', 'left:160px;top:1098px');
   ovEl(WS('g6', 3), WS('g6', 10), s6a, function (t, e) { pop(e, t, WS('g6', 3), .4, 24); exitF(e, t, WS('g6', 10)); });
-  var s6b = slip('', '<div class="big" style="font-size:44px;font-weight:700">हर परमाणु पर <span style="color:#d02a3e">10<sup>40</sup></span> खेल</div>', 'left:150px;top:1112px');
+  var s6b = slip('', '<div class="big" style="font-size:44px;font-weight:700">हर परमाणु पर <span style="color:#d02a3e">10<sup>40</sup></span> खेल</div>', 'left:160px;top:1098px');
   ovEl(WS('g6', 10), E6 + .05, s6b, function (t, e) { pop(e, t, WS('g6', 10), .4, 24); exitF(e, t, E6 + .05); });
   var s6e = ebrow('#5EE0FF', 'परमाणुओं से 10⁴⁰ गुना'); s6e.style.top = '206px';
   s6e.innerHTML = ''; s6e = null;
@@ -317,10 +317,10 @@ place({ f: 's01', a: G9E + 5.6, b: DUR, off: 0.4, tint: '#5a7a1c', sc: 1.1, last
 (function () {
   var t0 = E8;
   var bgx = H('div', null, null, 'left:0;top:0;width:1080px;height:1500px;background:#0A0B0D;opacity:0'); ov.insertBefore(bgx, ov.firstChild); ACT.push({ el: bgx, t0: t0, t1: G9E + .2, upd: function (t, e) { e.style.opacity = .45 * eo(u(t, t0 - .05, t0 + .25)) * (1 - eo(u(t, G9E - .1, G9E + .25))); } });
-  var q = slip('', '<div class="big" style="font-size:66px;line-height:1.1">क्या कंप्यूटर कभी शतरंज <span style="color:#d02a3e">सॉल्व</span> कर पाएगा?</div>', 'left:150px;top:206px;width:768px');
+  var q = slip('', '<div class="big" style="font-size:66px;line-height:1.1">क्या कंप्यूटर कभी शतरंज <span style="color:#d02a3e">सॉल्व</span> कर पाएगा?</div>', 'left:164px;top:206px;width:740px');
   ovEl(t0, G9E + .1, q, function (t, e) { pop(e, t, t0 + .05, .4, 22); exitF(e, t, G9E + .1); });
-  var card = H('div', null, null, 'left:150px;top:560px;width:768px;height:499px;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.65),0 0 0 3px rgba(238,233,221,.35)');
-  var cv = H('video', null, null, 'position:absolute;left:0;top:0;width:768px;height:499px;object-fit:cover', card); cv.muted = true; cv.playsInline = true; cv.preload = 'auto'; cv.src = 'v/s20.webm'; window.__cv = cv;
+  var card = H('div', null, null, 'left:164px;top:560px;width:740px;height:481px;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.65),0 0 0 3px rgba(238,233,221,.35)');
+  var cv = H('video', null, null, 'position:absolute;left:0;top:0;width:740px;height:481px;object-fit:cover', card); cv.muted = true; cv.playsInline = true; cv.preload = 'auto'; cv.src = 'v/s20.webm'; window.__cv = cv;
   var tg = H('div', 'mono', 'AI IMAGE · ANIMATED', 'position:absolute;left:14px;bottom:12px;font-size:17px;color:#FFC247;background:rgba(10,11,13,.7);padding:4px 8px;border-radius:5px', card);
   var cT0 = WS('g9', 6) - .6;
   ovEl(cT0, G9E + .1, card, function (t, e) { var x = pop(e, t, cT0, .45, 40); exitF(e, t, G9E + .1); });
@@ -334,7 +334,7 @@ place({ f: 's01', a: G9E + 5.6, b: DUR, off: 0.4, tint: '#5a7a1c', sc: 1.1, last
   var ring = H('div', null, null, 'left:352px;top:290px;width:376px;height:376px;border-radius:50%;background:#0A0B0D;border:10px solid #A6FF00;overflow:hidden');
   H('img', null, null, 'width:100%;height:100%;object-fit:cover;display:block', ring).src = 'profile.jpg';
   ovEl(tE, DUR + 1, ring, function (t, e) { var x = pop(e, t, tE, .5, 40); var pu = Math.max(0, 1 - ((t - tE) % 1.5) / .6); e.style.boxShadow = '0 0 ' + (24 + 40 * pu) + 'px rgba(166,255,0,' + (.35 + .4 * pu).toFixed(2) + ')'; });
-  var nm = H('div', 'mono', 'nerdlogic.co', 'left:150px;top:710px;width:768px;text-align:center;font-size:62px;color:#A6FF00;text-shadow:0 4px 16px rgba(0,0,0,.7)');
+  var nm = H('div', 'mono', 'nerdlogic.co', 'left:164px;top:710px;width:740px;text-align:center;font-size:62px;color:#A6FF00;text-shadow:0 4px 16px rgba(0,0,0,.7)');
   ovEl(tE + .15, DUR + 1, nm, function (t, e) { pop(e, t, tE + .15, .4, 26); });
   var sub = H('div', 'big', 'विज्ञान और टेक, आसान भाषा में', 'left:150px;top:810px;width:768px;text-align:center;font-size:44px;font-weight:700;color:#EEE9DD;text-shadow:0 3px 12px rgba(0,0,0,.7)');
   ovEl(tE + .3, DUR + 1, sub, function (t, e) { pop(e, t, tE + .3, .4, 20); });
