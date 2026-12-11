@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>Gukesh x Shannon number</title>
+<style>
+@font-face{font-family:BD;font-weight:800;src:url(fonts/baloo-2-devanagari-800-normal.woff2);font-display:block}
+@font-face{font-family:BD;font-weight:700;src:url(fonts/baloo-2-devanagari-700-normal.woff2);font-display:block}
+@font-face{font-family:BL;font-weight:800;src:url(fonts/baloo-2-latin-800-normal.woff2);font-display:block}
+@font-face{font-family:BL;font-weight:700;src:url(fonts/baloo-2-latin-800-normal.woff2);font-display:block}
+@font-face{font-family:ND;font-weight:700;src:url(fonts/noto-sans-devanagari-devanagari-700-normal.woff2);font-display:block}
+@font-face{font-family:JM;font-weight:500;src:url(fonts/jetbrains-mono-latin-500-normal.woff2);font-display:block}
+@font-face{font-family:JM;font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2);font-display:block}
+@font-face{font-family:IS;font-style:normal;src:url(fonts/instrument-serif-latin-400-normal.woff2);font-display:block}
+@font-face{font-family:IS;font-style:italic;src:url(fonts/instrument-serif-latin-400-italic.woff2);font-display:block}
+:root{--ink:#0A0B0D;--bone:#EEE9DD;--coral:#FF4D5E;--ice:#5EE0FF;--gold:#FFC247;--lime:#A6FF00}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:#0A0B0D;overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#0A0B0D;font-family:BD,BL,ND,sans-serif;color:var(--bone)}
+.abs{position:absolute}
+#bg{inset:0}
+#foot{inset:0}
+.pl{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;display:none}
+.pl video{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 0}
+.pl .tint{position:absolute;inset:0;mix-blend-mode:multiply}
+.pl .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(10,11,13,0) 38%,rgba(10,11,13,.62) 100%)}
+#sc{inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,11,13,.58) 0%,rgba(10,11,13,.12) 18%,rgba(10,11,13,0) 40%,rgba(10,11,13,.18) 62%,rgba(10,11,13,.8) 74%,rgba(10,11,13,.985) 78.5%,#0A0B0D 100%)}
+#scan{left:0;width:1080px;height:260px;background:linear-gradient(180deg,rgba(238,233,221,0),rgba(238,233,221,.085),rgba(238,233,221,0));mix-blend-mode:screen;pointer-events:none}
+#grain{inset:-40px;opacity:.07;mix-blend-mode:screen;pointer-events:none}
+#ov{inset:0;pointer-events:none}
+#ov>*{position:absolute}
+.slipw{filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
+.slip{background:var(--bone);color:var(--ink);padding:14px 26px;clip-path:polygon(0 14px,14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px))}
+.slip.dk{background:#14171c;color:var(--bone);box-shadow:inset 0 0 0 2px rgba(238,233,221,.25)}
+.eb{font-family:JM,monospace;font-weight:700;font-size:25px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;line-height:1}
+.eb i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:14px;vertical-align:-1px}
+.big{font-family:BD,BL,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.12}
+.num{font-family:IS,serif;font-style:italic;font-weight:400;line-height:1}
+.mono{font-family:JM,monospace;font-weight:700}
+sup{font-size:.55em;vertical-align:.62em;line-height:0}
+.hl{color:var(--coral)}.hi{color:var(--ice)}.hg{color:var(--gold)}
+#cap{left:150px;width:768px;top:1344px;height:132px;display:flex;align-items:center;justify-content:center}
+#cap .pill{background:rgba(10,11,13,.86);border:2px solid rgba(238,233,221,.22);border-radius:22px;padding:12px 26px;text-align:center;font-family:ND,BD,sans-serif;font-weight:700;font-size:48px;line-height:1.28;color:var(--bone);text-shadow:0 2px 6px rgba(0,0,0,.6)}
+#cap .pill b{font-weight:700;color:var(--bone)}
+#cap .pill b.on{color:var(--coral)}
+#cap .pill b.done{color:#cfcabd}
+#cap .acc{height:5px;background:var(--coral);border-radius:3px;margin-top:10px}
+#tick{left:150px;top:158px;width:390px;height:34px;overflow:hidden;white-space:nowrap}
+#tick span{display:inline-block;font-family:JM,monospace;font-weight:500;font-size:21px;color:rgba(238,233,221,.5);letter-spacing:.06em}
+#ai{left:560px;top:156px;width:358px}
+#ai span{display:block;font-family:JM,monospace;font-weight:700;font-size:17px;white-space:nowrap;letter-spacing:.08em;color:var(--gold);text-align:right;border:2px solid rgba(255,194,71,.55);border-radius:6px;padding:4px 10px;background:rgba(10,11,13,.6)}
+</style></head>
+<body>
+<div id="st">
+ <div id="bg" class="abs"><canvas id="bgc" width="540" height="960" style="width:1080px;height:1920px"></canvas></div>
+ <div id="foot" class="abs"></div>
+ <div id="sc" class="abs"></div>
+ <div id="scan" class="abs"></div>
+ <div id="ov" class="abs"></div>
+ <div id="tick" class="abs"><span id="tk"></span></div>
+ <div id="ai" class="abs"><span>AI-ANIMATED · ILLUSTRATIVE</span></div>
+ <div id="cap" class="abs"></div>
+ <canvas id="grain" class="abs" width="270" height="480" style="width:1190px;height:2000px"></canvas>
+</div>
+<script src="timing.js"></script>
+<script>
+var DUR = window.TIMING.dur; window.__reelDurationSec = DUR; window.__ready = false;
+var G = window.TIMING.groups, GI = {}; G.forEach(function (g, i) { GI[g.id] = i; });
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function u(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+function eo(x) { return 1 - Math.pow(1 - x, 3); }
+function eb(x) { var c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+function lerp(a, b, x) { return a + (b - a) * x; }
+function $(id) { return document.getElementById(id); }
+function H(tag, cls, html, st, par) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (st) e.style.cssText = st; if (par) par.appendChild(e); return e; }
+function hash(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+// word cue helpers (caption tokens of each group)
+function WS(g, i) { var w = G[GI[g]].words; return w[Math.min(i, w.length - 1)][1]; }
+function WE(g, i) { var w = G[GI[g]].words; return w[Math.min(i, w.length - 1)][2]; }
+function GS(g) { return G[GI[g]].start; }
+function GN(g) { var i = GI[g] + 1; return i < G.length ? G[i].start : DUR; }
+var ov = $('ov'), foot = $('foot');
+
+/* ---------- ambient background: scoresheet rules + drifting checker + notation ---------- */
+var bgc = $('bgc'), bx = bgc.getContext('2d');
+function drawBg(t) {
+  bx.fillStyle = '#0A0B0D'; bx.fillRect(0, 0, 540, 960);
+  var sq = 30, off = (t * 9) % (sq * 2);
+  for (var r = -2; r < 34; r++) for (var c = -2; c < 20; c++) { if (((r + c) & 1) === 0) continue; bx.fillStyle = 'rgba(238,233,221,.035)'; bx.fillRect(c * sq + off - 10, r * sq - off * .5 + 6, sq, sq); }
+  bx.strokeStyle = 'rgba(238,233,221,.06)'; bx.lineWidth = 1;
+  for (var y = 0; y < 960; y += 40) { bx.beginPath(); bx.moveTo(0, y + .5); bx.lineTo(540, y + .5); bx.stroke(); }
+  var gl = bx.createRadialGradient(270, 380, 20, 270, 380, 460); gl.addColorStop(0, 'rgba(94,224,255,.10)'); gl.addColorStop(1, 'rgba(94,224,255,0)'); bx.fillStyle = gl; bx.fillRect(0, 0, 540, 960);
+}
+var NOT = '1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3 Nb8 10.d4 Nbd7 11.Nbd2 Bb7 12.Bc2 Re8 13.Nf1 Bf8 14.Ng3 g6 15.a4 Bg7 16.Bg5 h6 ';
+$('tk').textContent = NOT + NOT;
+var gcx = $('grain').getContext('2d'), gimg = gcx.createImageData(270, 480);
+function drawGrain(t) { var f = Math.floor(t * 24), d = gimg.data; for (var i = 0; i < 270 * 480; i++) { var v = hash(i * .37 + f * 91.7) * 255; d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v; d[i * 4 + 3] = 255; } gcx.putImageData(gimg, 0, 0); }
+
+/* ---------- footage placements: one <video> per placement, seeked as a pure function of t ---------- */
+var PL = [];
+function place(o) { // o: {f,a,b,off,tint,flip,sc,ox,oy,clipH}
+  var d = H('div', 'pl', null, null, foot), v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = 'v/' + o.f + '.webm'; d.appendChild(v);
+  H('div', 'tint', null, 'background:' + (o.tint || '#fff'), d); H('div', 'vig', null, null, d);
+  var p = { d: d, v: v, o: o }; PL.push(p); return p;
+}
+var FADE = .3;
+function seekVid(v, tt) { return new Promise(function (res) { if (!v.duration) { res(); return; } tt = Math.min(Math.max(tt, 0), v.duration - .06); if (Math.abs(v.currentTime - tt) < 1e-3) { res(); return; } var f = function () { v.removeEventListener('seeked', f); res(); }; v.addEventListener('seeked', f); v.currentTime = tt; }); }
+function updPlacements(t) {
+  var jobs = [];
+  PL.forEach(function (p) {
+    var o = p.o, act = t >= o.a - FADE && t <= o.b + FADE;
+    if (!act) { p.d.style.display = 'none'; return; }
+    p.d.style.display = 'block';
+    var fi = eo(u(t, o.a - FADE, o.a)), fo = o.last ? 0 : eo(u(t, o.b, o.b + FADE)); p.d.style.opacity = (fi * (1 - fo)).toFixed(3);
+    var k = (o.sc || 1) * (1 + .035 * (1 - fi) + .0 * fo) * (1 + (o.drift || 0) * u(t, o.a, o.b));
+    p.v.style.transform = 'translate(' + (o.ox || 0) + 'px,' + (o.oy || 0) + 'px) scale(' + (o.flip ? -k : k) + ',' + k + ')';
+    var x = (o.off || 0) + (t - o.a); x = Math.min(x, 6.0); var tt = Math.floor(x * 30 + 1e-6) / 30 + 1 / 60;
+    jobs.push(seekVid(p.v, tt));
+  });
+  return Promise.all(jobs);
+}
+
+/* ---------- overlay helpers ---------- */
+var ACT = []; // each: {el, t0, t1, upd(t,el)}
+function ovEl(t0, t1, el, upd) { ov.appendChild(el); ACT.push({ el: el, t0: t0, t1: t1, upd: upd }); return el; }
+function slip(cls, html, st, dark) { var w = H('div', 'slipw', null, st); H('div', 'slip' + (dark ? ' dk' : '') + ' ' + (cls || ''), html, null, w); return w; }
+function pop(el, t, a, d, dy) { var x = u(t, a, a + (d || .35)); var e = eb(x); el.style.opacity = clamp(x * 3, 0, 1); el.style.transform = 'translateY(' + ((1 - e) * (dy == null ? 26 : dy)) + 'px) scale(' + (.93 + .07 * e) + ')'; return x; }
+function exitF(el, t, t1) { var o = 1 - u(t, t1 - .2, t1); if (o < 1) el.style.opacity = Math.min(+el.style.opacity || 0, o); }
+function ebrow(color, txt) { return slip('', '<div class="eb"><i style="background:' + color + '"></i>' + txt + '</div>', 'left:150px;top:206px;white-space:nowrap', true); }
+function lbl(txt) { return txt; }
+
+/* ====================== SCENES ====================== */
+var S = {};
+S.g1 = GS('g1'); S.g2 = GS('g2'); S.g3 = GS('g3'); S.g4 = GS('g4'); S.g5 = GS('g5'); S.g6 = GS('g6'); S.g7 = GS('g7'); S.g8 = GS('g8'); S.g9 = GS('g9');
+var E1 = S.g2, E2 = S.g3, E3 = S.g4, E4 = S.g5, E5 = S.g6, E6 = S.g7, E7 = S.g8, E8 = S.g9;
+var G8B = WS('g8', 19) - .35, G9E = WS('g9', 18) - .25;
+
+// footage
+place({ f: 's01', a: 0, b: E1, off: 0, tint: '#8590b0', sc: 1.06, drift: .04 });
+place({ f: 's02', a: E1, b: WS('g2', 4) - .05, off: 0, tint: '#e9dcc4', sc: 1.0 });
+place({ f: 's03', a: WS('g2', 4) - .05, b: WS('g2', 9) - .05, off: 0, tint: '#f2ead8', sc: 1.12 });
+place({ f: 's15', a: WS('g2', 9) - .05, b: E2, off: 0, tint: '#cfc3a4', sc: 1.02 });
+place({ f: 's07', a: E2, b: E3, off: 0, tint: '#d6c6a4', sc: 1.04 });
+place({ f: 's22', a: E3, b: E4, off: 0, tint: '#4e6b73', sc: 1.04, drift: .03 });
+place({ f: 's01', a: E4, b: E5, off: 0, tint: '#5b3a40', sc: 1.14, flip: true, drift: .03 });
+place({ f: 's09', a: E5, b: E6, off: 0, tint: '#7783b4', sc: 1.0 });
+place({ f: 's12', a: E6, b: E7, off: 0, tint: '#ead9bd', sc: 1.04 });
+place({ f: 's14', a: E7, b: G8B, off: 0, tint: '#d9d2c2', sc: 1.04 });
+place({ f: 's07', a: G8B, b: E8, off: 2.6, tint: '#6d7787', sc: 1.1, flip: true });
+place({ f: 's22', a: G9E, b: DUR, off: 0, tint: '#4a6a1c', sc: 1.1, flip: true, last: true });
+
+/* ---- S1 hook ---- */
+(function () {
+  var t0 = 0, t1 = E1 + .1;
+  var head = slip('', '<div class="big" style="font-size:90px;line-height:1.1;width:660px">शतरंज में <span class="hl">ब्रह्मांड</span> से ज़्यादा खेल?</div>', 'left:150px;top:206px', true);
+  ovEl(t0, t1, head, function (t, e) { pop(e, t, -.4, .3, 18); exitF(e, t, t1); });
+  var bars = H('div', null, '', 'left:150px;top:660px;width:768px;height:330px');
+  var rows = [['शतरंज के संभव खेल', 120, '#FF4D5E', 3.4, 700], ['ब्रह्मांड के परमाणु', 80, '#5EE0FF', 2.4, 160]];
+  rows.forEach(function (r, i) {
+    var y = i * 160; var lab = H('div', 'big', r[0], 'position:absolute;left:0;top:' + y + 'px;font-size:38px;font-weight:700;color:var(--bone)', bars);
+    r.n = H('div', 'num', '', 'position:absolute;right:0;top:' + (y - 10) + 'px;font-size:96px;color:' + r[2] + ';text-align:right;white-space:nowrap', bars);
+    H('div', null, null, 'position:absolute;left:0;top:' + (y + 78) + 'px;width:768px;height:26px;border-radius:4px;background:rgba(238,233,221,.14)', bars);
+    r.b = H('div', null, null, 'position:absolute;left:0;top:' + (y + 78) + 'px;height:26px;border-radius:4px;background:' + r[2] + ';box-shadow:0 0 22px ' + r[2], bars);
+  });
+  var tkw = H('div', 'mono', '', 'position:absolute;left:0;top:322px;font-size:22px;color:rgba(238,233,221,.6);letter-spacing:.06em', bars); tkw.textContent = 'लॉग पैमाना · हर कदम = 10 गुना ज़्यादा';
+  ovEl(t0, t1, bars, function (t, e) {
+    pop(e, t, -.2, .3, 12);
+    rows.forEach(function (r) { var q = eo(u(t, -.7, r[3])); var n = Math.round(r[1] * q); r.n.innerHTML = '10<sup style="font-size:.5em">' + n + '</sup>'; r.b.style.width = (768 * (r[1] / 130) * q) + 'px'; });
+    exitF(e, t, t1);
+  });
+  var st = slip('', '<div class="big" style="font-size:54px;color:var(--ink)">सच या कहानी?</div>', 'left:150px;top:1080px;', false);
+  ovEl(WS('g1', 11) - .05, t1, st, function (t, e) { var x = pop(e, t, WS('g1', 11) - .05, .4, 30); e.style.transform += ' rotate(' + (-3 * eb(x)) + 'deg)'; exitF(e, t, t1); });
+  st.firstChild.style.background = '#FFC247';
+})();
+
+/* ---- S2 result: Sindarov, Gukesh, then the big question ---- */
+(function () {
+  var t0 = E1, t1 = E2 + .1;
+  var eb1 = ebrow('#FF4D5E', 'जिनेवा · विश्व चैंपियनशिप 2026');
+  ovEl(t0, t1, eb1, function (t, e) { pop(e, t, t0, .3, 14); exitF(e, t, t1); });
+  var sc = slip('', '<div class="num" style="font-size:128px;color:var(--ink);padding-top:6px">7.5–5.5</div><div class="big" style="font-size:34px;font-weight:700;margin-top:2px">13 बाज़ियों के बाद</div>', 'left:150px;top:1000px');
+  ovEl(t0 + .3, WS('g2', 9) - .05, sc, function (t, e) { pop(e, t, t0 + .3, .4, 30); exitF(e, t, WS('g2', 9) - .05); });
+  var n1 = slip('', '<div class="big" style="font-size:66px">सिंदारोव</div><div class="big" style="font-size:34px;font-weight:700;color:#0a6e86">नए विश्व चैंपियन</div>', 'left:150px;top:830px');
+  ovEl(WS('g2', 2) - .05, WS('g2', 4) - .05, n1, function (t, e) { pop(e, t, WS('g2', 2) - .05, .35, 26); exitF(e, t, WS('g2', 4) - .05); });
+  var n2 = slip('', '<div class="big" style="font-size:66px">गुकेश</div><div class="big" style="font-size:34px;font-weight:700;color:#c8283a">ताज गया</div>', 'left:150px;top:830px');
+  ovEl(WS('g2', 4) - .05, WS('g2', 9) - .05, n2, function (t, e) { pop(e, t, WS('g2', 4) - .05, .35, 26); exitF(e, t, WS('g2', 9) - .05); });
+  var q = slip('', '<div class="big" style="font-size:80px;line-height:1.1">एक <span style="color:#c8283a">बड़ा</span> सवाल</div>', 'left:150px;top:830px');
+  ovEl(WS('g2', 9) - .05, t1, q, function (t, e) { pop(e, t, WS('g2', 9) - .05, .35, 26); exitF(e, t, t1); });
+  var big = H('div', 'num', '?', 'left:660px;top:330px;font-size:560px;color:rgba(255,194,71,.9);text-shadow:0 8px 40px rgba(0,0,0,.6)');
+  ovEl(WS('g2', 11) - .1, t1, big, function (t, e) { pop(e, t, WS('g2', 11) - .1, .5, 40); exitF(e, t, t1); });
+})();
+
+/* ---- calculation rail (from g3) ---- */
+(function () {
+  var t0 = E2, t1 = DUR;
+  var rail = H('div', null, null, 'left:150px;top:196px;width:768px;height:64px');
+  var nodes = [['30', 'चालें', '#FFC247', WS('g3', 15)], ['≈1,000', 'जोड़ी', '#EEE9DD', WS('g4', 9)], ['10<sup>120</sup>', 'खेल', '#FF4D5E', WS('g5', 13)], ['10<sup>80</sup>', 'परमाणु', '#5EE0FF', WS('g6', 8)]];
+  var els = nodes.map(function (n, i) { var w = 168, x = i * (768 - w) / 3; var d = H('div', 'mono', '<span style="font-size:27px">' + n[0] + '</span><span style="font-size:17px;opacity:.75;margin-left:6px">' + n[1] + '</span>', 'position:absolute;left:' + x + 'px;top:0;width:' + w + 'px;height:56px;border:2px solid rgba(238,233,221,.28);border-radius:8px;background:rgba(10,11,13,.82);display:flex;align-items:center;justify-content:center;white-space:nowrap;color:' + n[2], rail); return d; });
+  var line = H('div', null, null, 'position:absolute;left:0;top:62px;height:3px;width:0;background:#EEE9DD;opacity:.8', rail);
+  ovEl(t0, t1, rail, function (t, e) {
+    e.style.opacity = eo(u(t, t0, t0 + .4)); var ex = 0;
+    nodes.forEach(function (n, i) { var on = t >= n[3]; var el = els[i]; var k = u(t, n[3], n[3] + .35), pu = on ? Math.max(0, 1 - ((t - n[3]) % 1.6) / .5) : 0; el.style.borderColor = on ? n[2] : 'rgba(238,233,221,.28)'; el.style.boxShadow = on ? '0 0 ' + (10 + 18 * pu) + 'px ' + n[2] : 'none'; el.style.opacity = on ? 1 : .55; el.style.transform = 'scale(' + (1 + .06 * eb(k) * (on ? 1 : 0) + .03 * pu) + ')'; if (on) ex = Math.max(ex, (i + 1) * 768 / 4); });
+    line.style.width = Math.min(768, ex) + 'px'; line.style.background = (t >= nodes[3][3] ? '#5EE0FF' : t >= nodes[2][3] ? '#FF4D5E' : '#EEE9DD');
+  });
+})();
+
+/* ---- S3 Shannon 1950 + fan of ~30 moves ---- */
+(function () {
+  var t0 = E2, t1 = E3 + .1;
+  var eb3 = ebrow('#FFC247', '1950 · पहली गिनती');
+  eb3.style.top = '290px';
+  ovEl(t0, t1, eb3, function (t, e) { pop(e, t, t0 + .1, .3, 14); exitF(e, t, t1); });
+  var nm = slip('', '<div class="big" style="font-size:72px">क्लॉड शैनन</div>', 'left:150px;top:370px');
+  ovEl(WS('g3', 4) - .1, t1, nm, function (t, e) { pop(e, t, WS('g3', 4) - .1, .4, 26); exitF(e, t, t1); });
+  var svgw = H('div', null, null, 'left:150px;top:830px;width:768px;height:430px');
+  var svg = '<svg width="768" height="430" viewBox="0 0 768 430">'; var N = 30, cx = 384, cy = 400;
+  for (var i = 0; i < N; i++) { var a = (-80 + 160 * i / (N - 1)) * Math.PI / 180, L = 330; var x = cx + Math.sin(a) * L, y = cy - Math.cos(a) * L; svg += '<line id="fl' + i + '" x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#FFC247" stroke-width="3" stroke-linecap="round" opacity="0"/><circle id="fd' + i + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="7" fill="#FFC247" opacity="0"/>'; }
+  svg += '<circle cx="' + cx + '" cy="' + cy + '" r="14" fill="#EEE9DD"/></svg>'; svgw.innerHTML = svg;
+  var cn = H('div', 'num', '', 'position:absolute;left:0;top:0;font-size:150px;color:#FFC247;text-shadow:0 6px 30px rgba(0,0,0,.7)', svgw);
+  ovEl(WS('g3', 11) - .1, t1, svgw, function (t, e) {
+    var ta = WS('g3', 11) - .1, tb = WE('g3', 16); e.style.opacity = eo(u(t, ta, ta + .3)); var q = eo(u(t, ta + .2, tb - .1));
+    for (var i = 0; i < N; i++) { var k = u(q * 1.15, i / N * .9, i / N * .9 + .12); document.getElementById('fl' + i).setAttribute('opacity', (.85 * k).toFixed(2)); document.getElementById('fd' + i).setAttribute('opacity', k.toFixed(2)); }
+    cn.innerHTML = '≈' + Math.round(30 * q); exitF(e, t, t1);
+  });
+})();
+
+/* ---- S4 30x30 dot matrix, 40 pairs ---- */
+(function () {
+  var t0 = E3, t1 = E4 + .1;
+  var e4 = ebrow('#EEE9DD', 'चाल की जोड़ी · 30 × 30'); e4.style.top = '290px';
+  ovEl(t0, t1, e4, function (t, e) { pop(e, t, t0 + .1, .3, 14); exitF(e, t, t1); });
+  var mw = H('div', null, null, 'left:249px;top:370px;width:570px;height:570px;'); var cvs = H('canvas', null, null, 'position:absolute;left:0;top:0;width:570px;height:570px', mw); cvs.width = 570; cvs.height = 570; var cx = cvs.getContext('2d');
+  ovEl(t0, t1, mw, function (t, e) {
+    var a = WS('g4', 3) - .15, b = WE('g4', 6); e.style.opacity = eo(u(t, t0 + .05, t0 + .4)); cx.clearRect(0, 0, 570, 570); var q = u(t, a, b);
+    for (var r = 0; r < 30; r++) for (var c = 0; c < 30; c++) { var idx = r * 30 + c, on = idx < q * 900; var pulse = .5 + .5 * Math.sin(t * 3 + (r + c) * .4); cx.fillStyle = on ? 'rgba(255,194,71,' + (.7 + .3 * pulse).toFixed(2) + ')' : 'rgba(238,233,221,.2)'; cx.beginPath(); cx.arc(c * 19 + 9.5, r * 19 + 9.5, on ? 6.2 : 4.4, 0, 6.2832); cx.fill(); }
+    exitF(e, t, t1);
+  });
+  var nine = slip('', '<div class="mono" style="font-size:44px">900 ≈ <span style="color:#b97a00">1,000</span></div>', 'left:150px;top:960px');
+  ovEl(WS('g4', 7), t1, nine, function (t, e) { pop(e, t, WS('g4', 7), .35, 22); exitF(e, t, t1); });
+  var fo = slip('', '<div class="big" style="font-size:44px;font-weight:700;margin-bottom:10px">एक खेल में ~40 जोड़ी</div><div id="tk40" style="display:flex;gap:4px;width:500px"></div>', 'left:150px;top:1080px;width:768px', false);
+  var tk = fo.querySelector('#tk40'); for (var i = 0; i < 40; i++) H('i', null, null, 'display:block;flex:1;height:34px;background:#14171c;border-radius:2px', tk);
+  ovEl(WS('g4', 10) - .1, t1, fo, function (t, e) {
+    pop(e, t, WS('g4', 10) - .1, .35, 22); var q = u(t, WS('g4', 14), WE('g4', 16)) * 40; for (var i = 0; i < 40; i++) tk.children[i].style.background = i < q ? '#FF4D5E' : '#c9c3b4'; exitF(e, t, t1);
+  });
+})();
+
+/* ---- S5/S6 the zero wall (persists across g5..g6) ---- */
+(function () {
+  var t0 = E4, t1 = E6 + .05; var CS = 64, W = 11 * CS, X = 188, Y = 330;
+  var wl = H('div', null, null, 'left:' + X + 'px;top:' + Y + 'px;width:' + W + 'px;height:' + W + 'px;');
+  var cells = []; for (var i = 0; i < 121; i++) { var r = Math.floor(i / 11), c = i % 11; cells.push(H('div', 'mono', i === 0 ? '1' : '0', 'position:absolute;left:' + c * CS + 'px;top:' + r * CS + 'px;width:' + (CS - 6) + 'px;height:' + (CS - 6) + 'px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:34px;opacity:0', wl)); }
+  var brace = H('div', 'mono', '', 'position:absolute;left:0;top:' + (W + 18) + 'px;width:' + W + 'px;font-size:30px;text-align:center;letter-spacing:.04em;white-space:nowrap', wl);
+  ovEl(t0, t1, wl, function (t, e) {
+    var tOne = WS('g5', 7) - .05, tz0 = WS('g5', 10), tz1 = WE('g5', 13), t80 = WS('g6', 8), t40 = WS('g6', 14);
+    var fade = 1 - eo(u(t, E6 - .05, E6 + .25)); e.style.opacity = fade * eo(u(t, t0 + .1, t0 + .5));
+    var cnt = t < tOne ? 0 : t < tz0 ? 1 : 1 + 120 * eo(u(t, tz0, tz1));
+    var cyan = u(t, t80, t80 + 1.1) * 81, cora = t >= t80;
+    cells.forEach(function (c, i) {
+      var shown = i < cnt, k = clamp(cnt - i, 0, 1); var isc = i < cyan; var pul = (t >= t40 && i >= 81) ? .5 + .5 * Math.sin((t - t40) * 5) : 0;
+      var col = isc ? '#5EE0FF' : '#FF4D5E', bg = isc ? 'rgba(94,224,255,.20)' : 'rgba(255,77,94,.20)';
+      c.style.opacity = shown ? k : (t >= t0 ? .12 : 0); c.style.color = col; c.style.background = bg; c.style.boxShadow = 'inset 0 0 0 2px ' + col + (pul ? ',0 0 ' + (8 + 14 * pul) + 'px ' + col : ''); c.style.transform = 'scale(' + (1 + .08 * pul + (shown && k < 1 ? .15 * (1 - k) : 0)) + ')';
+      if (i === 0) { c.style.color = '#FFC247'; c.style.background = 'rgba(255,194,71,.22)'; c.style.boxShadow = 'inset 0 0 0 2px #FFC247'; }
+    });
+    if (t < tz1 + .05) { brace.innerHTML = '<span style="color:#FF4D5E">' + Math.round(clamp(cnt - 1, 0, 120)) + ' शून्य</span>'; }
+    else if (t < t80) { brace.innerHTML = '<span style="color:#FF4D5E">1 + 120 शून्य = 10<sup>120</sup></span>'; }
+    else { brace.innerHTML = '<span style="color:#5EE0FF">81 खाने = 10<sup>80</sup></span> <span style="color:#FF4D5E">· बचे 40 शून्य</span>'; }
+    exitF(e, t, t1);
+  });
+  // g5 chips
+  var s5 = slip('', '<div class="big" style="font-size:44px;font-weight:700">1,000 को 40 बार गुणा</div>', 'left:150px;top:1110px');
+  ovEl(t0, WS('g5', 7), s5, function (t, e) { pop(e, t, t0 + .1, .3, 18); exitF(e, t, WS('g5', 7)); });
+  var s5b = slip('', '<div class="num" style="font-size:96px;color:#d02a3e">10<sup style="font-size:.55em">120</sup></div><div class="big" style="font-size:34px;font-weight:700">इतने संभव खेल</div>', 'left:150px;top:1060px');
+  ovEl(WS('g5', 14), E5 + .05, s5b, function (t, e) { pop(e, t, WS('g5', 14), .4, 24); exitF(e, t, E5 + .05); });
+  // g6 chips
+  var s6a = slip('', '<div class="num" style="font-size:96px;color:#0a6e86">10<sup style="font-size:.55em">80</sup></div><div class="big" style="font-size:34px;font-weight:700">ब्रह्मांड के परमाणु</div>', 'left:150px;top:1060px');
+  ovEl(WS('g6', 3), WS('g6', 10), s6a, function (t, e) { pop(e, t, WS('g6', 3), .4, 24); exitF(e, t, WS('g6', 10)); });
+  var s6b = slip('', '<div class="big" style="font-size:44px;font-weight:700">हर परमाणु पर <span style="color:#d02a3e">10<sup>40</sup></span> खेल</div>', 'left:150px;top:1060px');
+  ovEl(WS('g6', 10), E6 + .05, s6b, function (t, e) { pop(e, t, WS('g6', 10), .4, 24); exitF(e, t, E6 + .05); });
+  var s6e = ebrow('#5EE0FF', 'परमाणुओं से 10⁴⁰ गुना'); s6e.style.top = '206px';
+  s6e.innerHTML = ''; s6e = null;
+})();
+(function () { // eyebrow for g5/g6
+  var e5 = ebrow('#FF4D5E', '10¹²⁰ बनाम 10⁸⁰'); e5.style.top = '280px'; e5.querySelector('.eb').innerHTML = '<i style="background:#FF4D5E"></i>10<sup>120</sup> बनाम 10<sup>80</sup>';
+  ovEl(E4, E6 + .05, e5, function (t, e) { pop(e, t, E4 + .1, .3, 14); exitF(e, t, E6 + .05); });
+})();
+
+/* ---- S7 rice scale ---- */
+(function () {
+  var t0 = E6, t1 = E7 + .1;
+  var eb7 = ebrow('#FFC247', 'चावल का पैमाना'); eb7.style.top = '290px';
+  ovEl(t0, t1, eb7, function (t, e) { pop(e, t, t0 + .1, .3, 14); exitF(e, t, t1); });
+  var a = slip('', '<div class="big" style="font-size:52px">1 परमाणु = 1 चावल का दाना</div>', 'left:150px;top:370px');
+  ovEl(t0 + .2, WS('g7', 8), a, function (t, e) { pop(e, t, t0 + .2, .4, 22); exitF(e, t, WS('g7', 8)); });
+  var b = slip('', '<div class="big" style="font-size:50px"><span style="color:#0a6e86">10<sup>80</sup></span> दाने = 1 ब्रह्मांड</div>', 'left:150px;top:370px');
+  ovEl(WS('g7', 8) - .05, t1, b, function (t, e) { pop(e, t, WS('g7', 8) - .05, .4, 22); exitF(e, t, t1); });
+  var c = slip('', '<div class="num" style="font-size:150px;color:#d02a3e"></div><div class="big" style="font-size:40px;font-weight:700">ब्रह्मांड भरकर चावल चाहिए</div>', 'left:150px;top:980px');
+  var cn = c.querySelector('.num');
+  ovEl(WS('g7', 12) - .05, t1, c, function (t, e) { pop(e, t, WS('g7', 12) - .05, .4, 28); var q = eo(u(t, WS('g7', 14), WE('g7', 16))); cn.innerHTML = '× 10<sup style="font-size:.5em">' + Math.round(40 * q) + '</sup>'; exitF(e, t, t1); });
+})();
+
+/* ---- S8 possible != played; 3 sensible moves; unsolved ---- */
+(function () {
+  var t0 = E7, t1 = E8 + .1;
+  var e8 = ebrow('#FFC247', 'संभव ≠ खेले गए'); e8.style.top = '290px';
+  ovEl(t0, G8B, e8, function (t, e) { pop(e, t, t0 + .1, .3, 14); exitF(e, t, G8B); });
+  var s1 = slip('', '<div class="big" style="font-size:56px">संभव खेल ≠ खेले गए खेल</div>', 'left:150px;top:370px');
+  ovEl(WS('g8', 0), WS('g8', 7) - .05, s1, function (t, e) { pop(e, t, WS('g8', 0), .4, 22); exitF(e, t, WS('g8', 7) - .05); });
+  var s2 = slip('', '<div class="mono" style="font-size:36px;margin-bottom:6px">3 समझदार चालें × 80 चाल</div><div class="num" style="font-size:120px;color:#d02a3e">≈ 10<sup style="font-size:.5em">38</sup></div><div class="mono" style="font-size:22px;font-weight:500;margin-top:4px">उदाहरण की मान्यता · illustrative</div>', 'left:150px;top:370px');
+  ovEl(WS('g8', 7) - .05, G8B, s2, function (t, e) { pop(e, t, WS('g8', 7) - .05, .4, 26); exitF(e, t, G8B); });
+  var s3 = slip('', '<div class="big" style="font-size:62px;line-height:1.1">शतरंज अब तक <span style="color:#d02a3e">सॉल्व नहीं</span></div>', 'left:150px;top:370px;width:700px');
+  ovEl(G8B + .05, t1, s3, function (t, e) { pop(e, t, G8B + .05, .4, 26); exitF(e, t, t1); });
+  var s3e = ebrow('#FF4D5E', 'अनसुलझा सवाल'); s3e.style.top = '290px';
+  ovEl(G8B, t1, s3e, function (t, e) { pop(e, t, G8B + .05, .3, 14); exitF(e, t, t1); });
+})();
+
+/* ---- S9 CTA: question, send to a friend, end card ---- */
+(function () {
+  var t0 = E8;
+  var bgx = H('div', null, null, 'left:0;top:0;width:1080px;height:1500px;background:#0A0B0D;opacity:0'); ov.insertBefore(bgx, ov.firstChild); ACT.push({ el: bgx, t0: t0, t1: G9E + .2, upd: function (t, e) { e.style.opacity = eo(u(t, t0 - .05, t0 + .25)) * (1 - eo(u(t, G9E - .1, G9E + .25))); } });
+  var q = slip('', '<div class="big" style="font-size:66px;line-height:1.1">क्या कंप्यूटर कभी शतरंज <span style="color:#d02a3e">सॉल्व</span> कर पाएगा?</div>', 'left:150px;top:206px;width:768px');
+  ovEl(t0, G9E + .1, q, function (t, e) { pop(e, t, t0 + .05, .4, 22); exitF(e, t, G9E + .1); });
+  var card = H('div', null, null, 'left:150px;top:560px;width:768px;height:499px;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.65),0 0 0 3px rgba(238,233,221,.35)');
+  var cv = H('video', null, null, 'position:absolute;left:0;top:0;width:768px;height:499px;object-fit:cover', card); cv.muted = true; cv.playsInline = true; cv.preload = 'auto'; cv.src = 'v/s20.webm'; window.__cv = cv;
+  var tg = H('div', 'mono', 'AI IMAGE · ANIMATED', 'position:absolute;left:14px;bottom:12px;font-size:17px;color:#FFC247;background:rgba(10,11,13,.7);padding:4px 8px;border-radius:5px', card);
+  var cT0 = WS('g9', 6) - .6;
+  ovEl(cT0, G9E + .1, card, function (t, e) { var x = pop(e, t, cT0, .45, 40); exitF(e, t, G9E + .1); });
+  card.__cv = cv; card.__a = cT0;
+  var cm = slip('', '<div class="big" style="font-size:44px;font-weight:700"><span style="color:#d02a3e">कमेंट</span> में बताओ</div>', 'left:150px;top:1100px');
+  ovEl(WS('g9', 6), WS('g9', 9) - .05, cm, function (t, e) { pop(e, t, WS('g9', 6), .35, 20); exitF(e, t, WS('g9', 9) - .05); });
+  var sn = slip('', '<div class="big" style="font-size:44px;font-weight:700">दोस्त को भेजो ➜</div>', 'left:150px;top:1100px');
+  ovEl(WS('g9', 9) - .05, G9E + .1, sn, function (t, e) { var x = pop(e, t, WS('g9', 9) - .05, .35, 20); exitF(e, t, G9E + .1); });
+  // end card
+  var tE = G9E;
+  var ring = H('div', null, null, 'left:352px;top:290px;width:376px;height:376px;border-radius:50%;background:#0A0B0D;border:10px solid #A6FF00;overflow:hidden');
+  H('img', null, null, 'width:100%;height:100%;object-fit:cover;display:block', ring).src = 'profile.jpg';
+  ovEl(tE, DUR + 1, ring, function (t, e) { var x = pop(e, t, tE, .5, 40); var pu = Math.max(0, 1 - ((t - tE) % 1.5) / .6); e.style.boxShadow = '0 0 ' + (24 + 40 * pu) + 'px rgba(166,255,0,' + (.35 + .4 * pu).toFixed(2) + ')'; });
+  var nm = H('div', 'mono', 'nerdlogic.co', 'left:150px;top:710px;width:768px;text-align:center;font-size:62px;color:#A6FF00;text-shadow:0 4px 16px rgba(0,0,0,.7)');
+  ovEl(tE + .15, DUR + 1, nm, function (t, e) { pop(e, t, tE + .15, .4, 26); });
+  var sub = H('div', 'big', 'विज्ञान और टेक, आसान भाषा में', 'left:150px;top:810px;width:768px;text-align:center;font-size:44px;font-weight:700;color:#EEE9DD;text-shadow:0 3px 12px rgba(0,0,0,.7)');
+  ovEl(tE + .3, DUR + 1, sub, function (t, e) { pop(e, t, tE + .3, .4, 20); });
+  var br = H('div', null, null, 'left:150px;top:930px;width:768px;height:110px;display:flex;gap:28px');
+  var BT = ['लाइक', 'शेयर', 'सब्सक्राइब']; var bw = [196, 196, 296];
+  BT.forEach(function (b, i) { H('div', 'big', b, 'width:' + bw[i] + 'px;height:110px;border-radius:55px;background:#A6FF00;color:#0A0B0D;font-size:40px;font-weight:800;display:flex;align-items:center;justify-content:center;white-space:nowrap', br); });
+  ovEl(tE + .5, DUR + 1, br, function (t, e) { pop(e, t, tE + .5, .4, 30); for (var i = 0; i < 3; i++) { var ph = ((t - tE - .5 - i * .5) % 1.5 + 1.5) % 1.5; var k = ph < .45 ? Math.sin(ph / .45 * Math.PI) : 0; e.children[i].style.transform = 'scale(' + (1 + .09 * k) + ')'; e.children[i].style.boxShadow = '0 0 ' + (30 * k) + 'px rgba(166,255,0,.9)'; } });
+})();
+
+/* ---------- captions ---------- */
+var PAGES = [];
+G.forEach(function (g, gi) { var cur = [], len = 0; g.words.forEach(function (w, i) { var l = w[0].length + 1; if (len + l > 30 && cur.length) { PAGES.push({ g: gi, ws: cur }); cur = []; len = 0; } cur.push(w); len += l; }); if (cur.length) PAGES.push({ g: gi, ws: cur }); });
+var capEl = $('cap'), capKey = -1;
+function updCaps(t) {
+  var pg = null, pi = -1;
+  for (var i = 0; i < PAGES.length; i++) { var p = PAGES[i], a = p.ws[0][1], b = p.ws[p.ws.length - 1][2]; var nxt = PAGES[i + 1]; var hold = nxt && nxt.g === p.g ? nxt.ws[0][1] : b + .35; if (t >= a - .05 && t < hold) { pg = p; pi = i; break; } }
+  if (!pg) { capEl.innerHTML = ''; capKey = -1; return; }
+  if (capKey !== pi) { capKey = pi; capEl.innerHTML = '<div class="pill"><div id="cw"></div><div class="acc" id="cacc"></div></div>'; var cw = $('cw'); pg.ws.forEach(function (w) { var b = H('b', null, w[0] + ' ', null, cw); }); }
+  var cw2 = $('cw'), prog = 0;
+  pg.ws.forEach(function (w, i) { var b = cw2.children[i]; b.className = t >= w[2] ? 'done' : t >= w[1] ? 'on' : ''; });
+  var a = pg.ws[0][1], bb = pg.ws[pg.ws.length - 1][2]; $('cacc').style.width = (100 * clamp((t - a) / (bb - a), 0, 1)) + '%';
+}
+
+window.__seek = function (t) {
+  t = Math.max(0, Math.min(DUR, t));
+  drawBg(t); drawGrain(t);
+  $('scan').style.top = (-260 + ((t % 1.8) / 1.8) * 2300) + 'px';
+  $('tk').style.transform = 'translateX(' + (-(t * 70) % 1800) + 'px)';
+  ACT.forEach(function (a) { var on = t >= a.t0 - .02 && t <= a.t1; a.el.style.display = on ? 'block' : 'none'; if (on) a.upd(t, a.el); });
+  updCaps(t);
+  var cv = window.__cv; var jobs = [updPlacements(t)];
+  if (cv) { var cT0 = WS('g9', 6) - .6; jobs.push(seekVid(cv, Math.floor(Math.max(0, t - cT0) * 30 + 1e-6) / 30 + 1 / 60)); }
+  return Promise.all(jobs);
+};
+var faces = ['800 40px BD', '700 40px BD', '800 40px BL', '700 40px ND', '500 20px JM', '700 20px JM', 'italic 400 40px IS', '400 40px IS'];
+var txt = 'शतरंज ब्रह्मांड सिंदारोव गुकेश क्लॉड शैनन 0123456789 ≈≠×₹.,–?!';
+Promise.all(faces.map(function (f) { return document.fonts.load(f, txt); })).catch(function () { }).then(function () { return document.fonts.ready; })
+  .then(function () { return Promise.all(PL.map(function (p) { return new Promise(function (r) { if (p.v.readyState >= 1) r(); else p.v.addEventListener('loadedmetadata', r, { once: true }); setTimeout(r, 15000); }); }).concat([new Promise(function (r) { var c = window.__cv; if (c.readyState >= 1) r(); else c.addEventListener('loadedmetadata', r, { once: true }); setTimeout(r, 15000); })])); })
+  .then(function () { return window.__seek(0); }).then(function () { window.__ready = true; });
+</script></body></html>
