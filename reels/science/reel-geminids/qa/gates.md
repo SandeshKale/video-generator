@@ -19,3 +19,11 @@ Every on-screen string and caption page was listed and read. Spelling matches ac
 
 ## Safe zone / overlay lint
 `bun scripts/overlay-lint.mjs reels/science/reel-geminids/site 0.25` → 0 findings over 240 samples. Content sits in x 150–918 and y > 140. Captions sit at y 1318–1450, plain 54/48 px.
+
+## v2 re-run (11 Dec 2026)
+- Source/page lint: `overlay-lint` 0 findings (248 samples, 62.0 s, step 0.25); page console clean (`errors: []`, no `WT miss` after removing the Jaisalmer cue).
+- MP4 check: 62.000 s, 1080x1920, 30 fps, 1860 frames, H.264 + stereo AAC, clean decode, -14.0 LUFS, delivered true peak -1.5 dBTP (earshot).
+- Voice: silence 31 %, a stop >= 0.4 s every 3.3 s (voice_pause_report); heard text in audio/qc3.json. Not heard by a person.
+- Mix: voice over music+SFX median 21.8 dB, p10 18.1, min 15.3 dB (250 ms windows inside words). earshot final: launch-grade, 21/23 in range.
+- Eyes-on: 62 frames of the final MP4 (1 per second) plus spot frames at full size, incl. calendar, bar/dial split, end card and the loop frame.
+- The named `reel-render-guardrails` pipeline is not in this repo, so the equivalent checks above were run instead.
