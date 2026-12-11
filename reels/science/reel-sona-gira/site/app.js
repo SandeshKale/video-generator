@@ -39,7 +39,7 @@ shot(S1, function (el, o) {
   o.im = photo(el, 'bars'); E('div', 'grade', '', null, el);
   o.dt = E('div', 'dtag', 'left:150px;top:170px;font-size:40px', '4 Dec 2026 · दिल्ली का भाव', el);
   o.eb = E('div', 'y', 'position:absolute;left:150px;top:300px;font-size:88px;color:#ffe3a0', 'एक दिन में', el);
-  o.big = E('div', 'y', 'position:absolute;left:140px;top:425px;font-size:166px;line-height:1;color:#ff5b3a;transform-origin:0 50%', '−₹2,800', el);
+  o.big = E('div', 'y', 'position:absolute;left:150px;top:425px;font-size:166px;line-height:1;color:#ff5b3a;transform-origin:0 50%', '−₹2,800', el);
   o.sub = E('div', 'd', 'position:absolute;left:150px;top:660px;font-size:44px;color:#f6ead0;text-shadow:0 3px 10px rgba(0,0,0,.7)', '10 ग्राम सोना · 99.9% शुद्ध', el);
   o.arr = E('div', 'y', 'position:absolute;left:650px;top:250px;font-size:120px;line-height:1;color:#ff5b3a', '↓', el);
 }, function (t, lt, o) {
@@ -364,7 +364,7 @@ window.__seek = function (t) {
     if (i > 0) fl = Math.max(fl, .16 * (1 - u(t, s.a, .18)) * (t >= s.a ? 1 : 0));
   }
   flash.style.opacity = fl;
-  var c = phName && CR[phName]; credit.textContent = c ? ('Photo: ' + c.author + ' · ' + c.license + ' · Wikimedia Commons') : '';
+  credit.textContent = '3D illustration · सांकेतिक';
   capAt(t);
 };
 Promise.all(['400 80px Yatra', '700 50px Deva', '600 30px Ui'].map(function (f) { return document.fonts.load(f, 'अ₹1'); })).then(function () {

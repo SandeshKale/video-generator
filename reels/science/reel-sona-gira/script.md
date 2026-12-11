@@ -40,3 +40,9 @@ That reel's blockers were a static end card, hard cuts, empty plate areas and AI
 ## Audio brief
 - Bed: santoor-like plucks over a low drone (a sarafa-bazaar morning, not the marimba of the last reel), a soft bass pulse; a hole before "₹280"; ring-out over the end card.
 - SFX (earshot bank renders): coin clink on the note stack and "₹280"; stamp thud on "सोना"/"काग़ज़ पर"/second stamp; whoosh into the crash line; tick on each reason card; soft click on the calendar flips; a tap on every shot change.
+
+
+## Revision 11 Dec 2026 (replaces earlier visual/asset plan where they differ)
+- **No photographs.** The Wikimedia route was dropped (rate-limited / robot-policy refusals). The picture is a three.js 3D animation (`site/bg3d.js`): gold bars, bangles, coins, balance, dust; one authored camera move per voice group; DOM cards, charts and captions on top. Every 3D shot is a pure function of t. Persistent tag: "3D illustration · सांकेतिक".
+- **Spoken text now:** g5 "एक तोला, यानी लगभग साढ़े ग्यारह ग्राम। उस पर, तीन हजार दो सौ से ऊपर का फर्क।" (exact 11.66 g / ₹3,265 on screen); g6 "अगर घर में पचास ग्राम गहने हों, तो कागज पर, चौदह हजार कम; बाईस कैरेट में, करीब बारह हजार आठ सौ।" (the 22-carat qualifier is spoken and on screen); g7 ends at "करीब दो दशमलव दो परसेंट"; g10 ends at "...सिर्फ कागज पर है।"; g12 "लाइक, शेअर और सब्सक्राइब करें, नर्डलॉजिक डॉट सी ओ।" (heard terms 100).
+- Dated explainer: hook frame carries '4 Dec 2026'; prices are NOT updated.
