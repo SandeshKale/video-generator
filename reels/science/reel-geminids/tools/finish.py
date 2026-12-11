@@ -4,9 +4,10 @@ ducked under the voice, 2-pass loudnorm -14 LUFS / -1.2 dBTP, stereo; then mux o
 import os, sys, json, subprocess, re, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
 from scipy.ndimage import uniform_filter1d
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = R + '/audio'; SR = 48000; DUR = 60.0; N = int(DUR * SR)
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = R + '/audio'; SR = 48000
 PAGE = sys.argv[1] if len(sys.argv) > 1 else '/tmp/claude-0/s/362996985938/scratchpad/page.mp4'; OUT = sys.argv[2] if len(sys.argv) > 2 else R + '/reel.mp4'
 TM = json.loads(open(R + '/site/timing.js').read()[len('window.TIMING='):-1]); G = {g['id']: g for g in TM['groups']}
+DUR = float(TM['dur']); N = int(DUR * SR)
 def wt(g, i): w = G[g]['words']; return w[max(0, min(len(w) - 1, i))][1]
 def load(p):
     x, sr = sf.read(p); x = x if x.ndim == 1 else x.mean(1)
@@ -64,6 +65,13 @@ music[:int(.3 * SR)] *= np.linspace(0, 1, int(.3 * SR))
 # end: let the last chord ring out over the end card, no hard stop
 tail = mar(220.0, 3.0, .6) + mar(277.18, 3.0, .45) + mar(329.63, 3.0, .4) + mar(110.0, 3.0, .7); put(music, tail, G[ORDER[-1]]['end'] + .3, 2.2)
 te = G[ORDER[-1]]['end'] + .3; put(music, pad(110.0, DUR - te + .2, .3), te, .9); put(music, pad(220.0, DUR - te + .2, .3), te, .5)   # hold the chord under the end card (no fade-out)
+te2 = G[ORDER[-1]]['end'] + .1
+lift = np.zeros(N, 'float32')
+for k_, f_ in enumerate([220.0, 261.63, 329.63, 392.0, 440.0, 523.25, 659.25, 783.99]):
+    put(lift, mar(f_, 1.6, .5), te2 + .15 * k_, 1.0)                      # ascending A-minor run: the lift
+put(lift, pad(220.0, 2.4, .5), te2, 1.0); put(lift, pad(329.63, 2.4, .4), te2 + .3, 1.0)
+swell = np.clip((np.arange(N) / SR - te2) / 1.5, 0, 1) ** 1.5             # music bed swells +3.5 dB after the last word
+music = music * (1 + .5 * swell) + .55 * lift
 EVS = json.load(open(R + '/audio/events.json'))
 FX = ['whoosh_fast_crisp', 'pro_tap_glass', 'pro_shimmer_m2', 'mallet_celesta', 'pro_sub_drop_soft', 'pro_impact_short', 'logo_sting_soft_bloom', 'riser_air', 'pro_pop_in_round', 'swish_soft']
 fx = {k: n1(load(f'{A}/sfx/{k}.wav')) for k in FX}
@@ -85,8 +93,8 @@ put(sfx, fx['logo_sting_soft_bloom'], G['g12']['start'], .5); put(sfxR, fx['logo
 put(sfx, fx['pro_sub_drop_soft'], G[ORDER[-1]]['end'] + .3, .6); put(sfxR, fx['pro_sub_drop_soft'], G[ORDER[-1]]['end'] + .3, .6)
 for ch in (sfx, sfxR): put(ch, fx['pro_impact_short'], DUR - .9, .8); put(ch, fx['pro_sub_drop_soft'], DUR - .9, .7); put(ch, fx['mallet_celesta'], DUR - .9, .5)   # final sting on the last beat
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
-m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .30 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
-dk = (1 - .85 * uniform_filter1d(act, int(.08 * SR))); sfx_d = sfx * dk; sfxR_d = sfxR * dk
+m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - float(os.environ.get('DUCK', '.52')) * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
+dk = (1 - .94 * uniform_filter1d(act, int(.08 * SR))); sfx_d = sfx * dk; sfxR_d = sfxR * dk
 d = int(.024 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
 mixL = voice + .30 * (.92 * bed + .08 * bR) + .40 * sfx_d; mixR = voice + .30 * (.08 * bed + .92 * bR) + .40 * sfxR_d
 # voice-over-rest report on 250 ms windows inside spoken words
@@ -97,11 +105,11 @@ for i in range(0, N - int(.25 * SR), int(.125 * SR)):
     rat.append(20 * np.log10(vr / max(1e-9, np.sqrt((oo ** 2).mean()))))
 sf.write('/tmp/claude-0/s/362996985938/scratchpad/stem_voice.wav', voice, SR); sf.write('/tmp/claude-0/s/362996985938/scratchpad/stem_rest.wav', (mixL + mixR) / 2 - voice, SR)
 st = np.stack([mixL, mixR], 1); sf.write('/tmp/claude-0/s/362996985938/scratchpad/mix-pre.wav', st / (np.abs(st).max() + 1e-9) * .9, SR)
-m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', '/tmp/claude-0/s/362996985938/scratchpad/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', '/tmp/claude-0/s/362996985938/scratchpad/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-1.7:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 js = json.loads(m1[m1.rindex('{'):m1.rindex('}') + 1])
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/claude-0/s/362996985938/scratchpad/mix-pre.wav', '-af', f"loudnorm=I=-14:TP=-1.2:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true", '-ar', '48000', '-ac', '2', A + '/final.wav'], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/claude-0/s/362996985938/scratchpad/mix-pre.wav', '-af', f"loudnorm=I=-14:TP=-1.7:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true", '-ar', '48000', '-ac', '2', A + '/final.wav'], check=True)
 m2 = subprocess.run(['ffmpeg', '-hide_banner', '-i', A + '/final.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 lufs = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m2)[-1]); tp = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', m2)[-1])
 rep = dict(lufs=lufs, true_peak=tp, voice_over_rest_db=dict(median=round(float(np.median(rat)), 1), p10=round(float(np.percentile(rat, 10)), 1), min=round(float(np.min(rat)), 1), n=len(rat)), auditioned=False)
 json.dump(rep, open(A + '/mix-report.json', 'w'), indent=1); print('mix', rep)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', PAGE, '-i', A + '/final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-t', '60', '-movflags', '+faststart', OUT], check=True); print('done', OUT)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', PAGE, '-i', A + '/final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-t', f'{DUR:.3f}', '-movflags', '+faststart', OUT], check=True); print('done', OUT)
