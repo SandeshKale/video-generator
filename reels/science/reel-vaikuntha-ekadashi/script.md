@@ -38,7 +38,7 @@ This sandbox cannot open TTD or news pages (all hosts blocked; WebFetch DNS erro
 | F9 | TTD plan ≈ 8.34 lakh devotees over the 10 days (92% of darshan time for common devotees) | g9, J | C | Deccan Chronicle 18 Nov; shown on screen as "TTD की योजना (अनुमान)" |
 | F10 | **CONFLICT** per-day tokens: 91,000 + 68,000 (Moneycontrol early report) vs 77,000 + 82,000 (ttdseva.org counts) | **not used** | — | only the sum 1.59 lakh used |
 
-Spoken-number notes: hook says "डेढ़ लाख" (approx. of 1.59 lakh); g4 says the exact "एक लाख उनसठ हज़ार". 33 lakh = "तैंतीस लाख"; 95 = 100 − 4.8 rounded (95.2).
+Spoken-number notes: hook says "डेढ़ लाख" (approx. of 1.59 lakh); g4 says the rounded "करीब एक लाख साठ हज़ार" (the TTS + Whisper could not reliably render/verify "उनसठ" vs "उनहत्तर"; the exact 1,59,000 stays on screen). 33 lakh = "तैंतीस लाख"; 95 = 100 − 4.8 rounded (95.2).
 
 ## Caveats kept in the reel
 - C1 (g8): the 1-in-21 is only for the **free tokens of the first two days**, not darshan overall.
@@ -52,7 +52,7 @@ Spoken-number notes: hook says "डेढ़ लाख" (approx. of 1.59 lakh); 
 | g1 | तैंतीस लाख नाम, सिर्फ़ डेढ़ लाख टोकन! | A: clip01 gopuram push-in; 33,00,000 vs 1,59,000 headline slips; 21 lamps | footage + kinetic type + SVG diyas |
 | g2 | वैकुंठ एकादशी, बीस दिसंबर। तिरुमला में वैकुंठ द्वार दस दिन खुलता है, उनतीस तक। | B: clip02→03, 20–29 Dec calendar | footage + calendar object |
 | g3 | पहले दो दिन के टोकन सिर्फ़ लॉटरी से, टी टी डी की ई-डिप। नाम एक से पाँच दिसंबर, नतीजा सात दिसंबर। | C: clip05 phone → three slips | footage + slips + icons |
-| g4 | तैंतीस लाख लोग, टोकन एक लाख उनसठ हज़ार। | D: odometer to 33,00,000, 3,300-dot field, channel slips | canvas dots + odometer + slips |
+| g4 | तैंतीस लाख लोग, टोकन करीब एक लाख साठ हज़ार। | D: odometer to 33,00,000, 3,300-dot field, channel slips | canvas dots + odometer + slips |
 | g5 | भाग दो, तो करीब इक्कीस आता है। यानी इक्कीस में सिर्फ़ एक को टोकन। | E: clip09 lamps, 33,00,000 ÷ 1,59,000 = 20.75, stamp ≈ 21 में 1 | footage + division card + diya row |
 | g6 | चांस? सिर्फ़ पौने पाँच प्रतिशत। सौ में लगभग पंचानवे को टोकन नहीं मिला। | F: 4.8% + 100-person grid (5/95) | dot grid + big number |
 | g7 | ये टोकन सिर्फ़ बीस, इक्कीस दिसंबर के हैं। बाईस से उनतीस, सर्व दर्शन, बिना टोकन। | H: clip12→14, LOTTERY vs NO TOKEN calendar | footage + calendar |

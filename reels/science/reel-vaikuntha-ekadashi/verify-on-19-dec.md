@@ -8,7 +8,7 @@ Nothing in this reel was read from a TTD page: the build sandbox could not open 
 | ☐ | Vaikunta Dwara darshan **20–29 Dec** (10 days) | g2 "दस दिन… उनतीस तक", g9 | B, J day bars |
 | ☐ | e-DIP window 1–5 Dec; results 7 Dec 3 PM IST | g3 | scene C slips |
 | ☐ | Registrations ≈ **33,00,000+** (app 21.35 lakh, website 11.66 lakh, WhatsApp 2,701 ≈ 33.04 lakh) | g1, g4 | D odometer, dots, channel slips |
-| ☐ | Free SED tokens total ≈ **1,59,000** for 20–21 Dec | g1 ("डेढ़ लाख"), g4 | D, E division card |
+| ☐ | Free SED tokens total ≈ **1,59,000** for 20–21 Dec | g1 ("डेढ़ लाख"), g4 (spoken as the rounded "करीब एक लाख साठ हज़ार"; exact 1,59,000 on screen) | D, E division card |
 | ☐ | **Per-day split — sources conflict (91,000 + 68,000 vs 77,000 + 82,000). Not used.** Do **not** add it unless TTD's own page settles it | — | — |
 | ☐ | Tokens valid 20–21 Dec only; Rs 300 / VIP break cancelled those days | g3, g7 | H calendar |
 | ☐ | Sarva Darshan resumes **22–29 Dec without tokens** (reported, not read from TTD) | g7, g10 | H, K |
