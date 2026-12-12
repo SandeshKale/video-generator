@@ -40,3 +40,6 @@ Rounds 3–4 blockers, all fixed and confirmed on frames in round 5: radiant-alt
 - Instagram insights were not refreshed (no access here).
 - All 12 sky/asteroid/clock/airliner/rooftop clips are AI-generated and labelled; the asteroid is not a photo of 2003 EH₁; the clock in shot 5 (reads ≈10:08) is hidden behind a drawn dial; the clip in shot 7 shows 6 stars, so the Big Dipper is a drawn schematic.
 - Script changes from the brief: the plane time is "सवा घंटा" (77 min at the stated 900 km/h), not "about two hours"; the moonrise time and IMO moonlight line were left off screen.
+
+## Update 12 Dec 2026 — end card picture
+The end card showed the creator's personal photo; it now shows the nerdlogic profile picture (green atom in code brackets, `site/profile.jpg`). Only the page's end-card image changed; the audio track is bit-identical (decoded MD5 equal to the previous file) and frames at 10, 30 and 50 s are bit-identical. Re-rendered exactly 60.000 s / 1800 frames, −14.0 LUFS, −1.4 dBFS, decodes clean; end frames checked by eye on the delivered MP4 at 54.5, 56, 57.5 and 59.9 s. Voice and Mix caps (7) are unchanged and wait on a human listen. The cover (`cover.png`) still uses the creator chip photo; it was not part of this fix.

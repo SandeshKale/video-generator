@@ -223,7 +223,7 @@ function B(id){for(var i=0;i<BND.length;i++)if(BND[i][0]===id)return i+1<BND.len
   var tsd=chip(P1,'↗ दोस्त को टैग/भेजें',C.ice,150,790,28);
   var eb2=eyebrow(P2,'// अगली भोर तक साथ',252);var st=chip(P2,'80 / घंटा · 4 जनवरी',C.ember,150,300,27);
   var pw=E(P2,'a','left:150px;top:420px;width:768px;height:700px;background:rgba(5,9,20,.78);border:2px solid rgba(127,216,255,.4);clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px)');
-  var ph=E(P2,'a','left:424px;top:450px;width:220px;height:220px;border-radius:50%;overflow:hidden;border:6px solid '+C.ember+';box-shadow:0 0 36px rgba(255,138,61,.5)');var im=E(ph,null,'width:100%;height:100%;object-fit:cover',null,'img');im.src='profile_creator.jpg';
+  var ph=E(P2,'a','left:424px;top:450px;width:220px;height:220px;border-radius:50%;overflow:hidden;border:6px solid '+C.ember+';box-shadow:0 0 36px rgba(255,138,61,.5)');var im=E(ph,null,'width:100%;height:100%;object-fit:cover;transform:scale(1.5)',null,'img');im.src='profile.jpg';
   var hd=E(P2,'rz nw','left:150px;top:690px;width:768px;text-align:center;font-size:64px;color:'+C.frost,'@sandesh_explains');fitW(hd,730,30);
   var h2=E(P2,'mono nw ice','left:150px;top:782px;width:768px;text-align:center;font-size:36px','nerdlogic.co');var h3=E(P2,'a','left:150px;top:840px;width:768px;text-align:center;font-size:30px;color:#cfdbee','विज्ञान, हिसाब के साथ');
   var BT=[['LIKE','लाइक',C.ember],['SHARE','शेयर',C.ice],['SUBSCRIBE','सब्सक्राइब',C.lemon]],bt=[];
