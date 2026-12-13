@@ -1,0 +1,219 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<style>
+@font-face{font-family:'Outfit';font-weight:800;src:url(fonts/outfit-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2192,U+2260,U+00D7,U+00F7;font-display:block}
+@font-face{font-family:'Outfit';font-weight:700;src:url(fonts/outfit-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2192,U+00D7,U+00F7;font-display:block}
+@font-face{font-family:'JB';font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2022,U+2026,U+2192,U+00D7,U+00F7;font-display:block}
+@font-face{font-family:'Mukta';font-weight:800;src:url(fonts/mukta-devanagari-800-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'Mukta';font-weight:700;src:url(fonts/mukta-devanagari-700-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'Mukta';font-weight:800;src:url(fonts/mukta-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2192,U+20B9,U+2260,U+00D7,U+00F7;font-display:block}
+@font-face{font-family:'Mukta';font-weight:700;src:url(fonts/mukta-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2192,U+20B9,U+2260,U+00D7,U+00F7;font-display:block}
+:root{--paper:#F4EDE0;--ink:#1A1633;--ls:#0FA38B;--gt:#F2842B;--vi:#5B3FE8;--gh:#E8336E;--ne:#CFC8B8}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0b1e;font-family:'Mukta',sans-serif;color:var(--ink)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#0d0b1e}
+.clip{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;display:none}
+#shade{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;z-index:3;background:linear-gradient(180deg,rgba(13,11,30,.40) 0%,rgba(13,11,30,0) 30%,rgba(13,11,30,0) 56%,rgba(13,11,30,.30) 76%,rgba(13,11,30,.62) 100%)}
+#ov{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:5;pointer-events:none}
+#ring{position:absolute;border-radius:50%;border:12px solid var(--paper);z-index:4;display:none;pointer-events:none}
+.a{position:absolute}
+.o{font-family:'Outfit','Mukta',sans-serif;font-weight:800;line-height:1}
+.m{font-family:'JB','Mukta',monospace;font-weight:700;letter-spacing:.06em;line-height:1.2;text-transform:uppercase}
+.h{font-family:'Mukta',sans-serif;font-weight:800;line-height:1.15}
+.sheet{position:absolute;left:150px;width:768px;background:rgba(244,237,224,.97);overflow:hidden}
+.sq{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center}
+#cap{position:absolute;left:150px;width:768px;top:1342px;height:130px;text-align:center;font:800 44px/1.3 'Mukta';color:#F4EDE0;z-index:6;-webkit-text-stroke:6px rgba(13,11,30,.92);paint-order:stroke fill;text-shadow:0 3px 8px rgba(0,0,0,.7)}
+#cap span{display:inline-block;margin:0 .14em}#cap .on{color:#FFD166}
+</style></head><body><div id="stage"><div id="shade"></div><div id="ring"></div><div id="ov"></div><div id="cap"></div></div>
+<script src="timing.js"></script><script src="clips.js"></script><script src="fill.js"></script>
+<script>
+(function () {
+var T = window.TIMING, G = T.groups, DUR = T.dur; window.__reelDurationSec = DUR; window.__ready = false;
+var P = '#F4EDE0', INK = '#1A1633', LS = '#0FA38B', GT = '#F2842B', VI = '#5B3FE8', GH = '#E8336E', NE = '#CFC8B8', LIME = '#B4F000', FILL = window.FILL;
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function u(t, t0, d) { return clamp((t - t0) / d, 0, 1); }
+function eo(x) { return 1 - Math.pow(1 - x, 3); }
+function eio(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function back(x) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+var Gm = {}; G.forEach(function (g) { Gm[g.id] = g; });
+function gs(id) { return Gm[id].start; } function ge(id) { return Gm[id].end; }
+// spoken-word cue: first spoken word containing any of the alternatives ("a|b"), k-th match; falls back to a fraction of the group
+function SW(id, subs, k, frac) { var g = Gm[id], w = g.sw || [], n = 0, al = subs.split('|'); for (var i = 0; i < w.length; i++) { for (var j = 0; j < al.length; j++) if (w[i][0].indexOf(al[j]) >= 0) { if (n === (k || 0)) return w[i][1]; n++; break; } } window.__ws = (window.__ws || []).concat([id + ':' + subs]); return g.start + (frac == null ? .2 : frac) * (g.end - g.start); }
+function SWE(id, subs, k, frac) { var g = Gm[id], w = g.sw || [], n = 0, al = subs.split('|'); for (var i = 0; i < w.length; i++) { for (var j = 0; j < al.length; j++) if (w[i][0].indexOf(al[j]) >= 0) { if (n === (k || 0)) return w[i][2]; n++; break; } } return g.start + (frac == null ? .5 : frac) * (g.end - g.start); }
+var stage = document.getElementById('stage'), ov = document.getElementById('ov'), cap = document.getElementById('cap'), ring = document.getElementById('ring');
+function D(cls, css, html, par) { var e = document.createElement('div'); e.className = cls; e.style.cssText = css || ''; e.innerHTML = html || ''; (par || ov).appendChild(e); e.__d = e.style.display; return e; }
+function show(e, v) { e.style.display = v ? (e.__d || '') : 'none'; }
+// pop-in with back ease from t0 (visible for t >= t0); returns progress 0..1
+function pop(e, t, t0, o) { o = o || {}; var p = u(t, t0, o.d || .4); show(e, p > 0); if (p <= 0) return 0; var q = back(p); e.style.opacity = Math.min(1, p * 3); e.style.transform = 'translate(0px,' + ((1 - q) * (o.dy == null ? 0 : o.dy)) + 'px) scale(' + (1 - (1 - q) * (o.sc == null ? .4 : o.sc)) + ')'; return p; }
+function rollN(v, dec) { return dec ? v.toFixed(dec) : String(Math.round(v)); }
+// ---------------- clips + compass-circle reveal ----------------
+var VID = {}; Object.keys(window.CLIPS).forEach(function (n) { var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = window.CLIPS[n]; v.className = 'clip'; stage.insertBefore(v, document.getElementById('shade')); VID[n] = v; });
+function whenReady(v) { return new Promise(function (res) { if (v.readyState >= 1) return res(); v.addEventListener('loadedmetadata', function () { res(); }, { once: true }); setTimeout(res, 8000); }); }
+function seekVid(v, tt) { return new Promise(function (res) { var done = false; function f() { if (done) return; done = true; v.removeEventListener('seeked', f); requestAnimationFrame(function () { requestAnimationFrame(res); }); } if (Math.abs(v.currentTime - tt) < 0.002 && v.readyState >= 2) return f(); v.addEventListener('seeked', f); v.currentTime = tt; setTimeout(f, 2500); }); }
+function SCHED() {
+  var b = function (id) { return gs(id) - .1; };
+  var m2 = SW('g2', 'बोली', 0, .45) - .15, m8 = SW('g8', 'सही', 0, .6) - .15, m9 = SW('g9', 'लाइक', 0, .55) - .15;
+  var L = [['s01', 0, b('g2')], ['s03', b('g2'), m2], ['s02', m2, b('g3')], ['s05', b('g3'), b('g4')], ['s07', b('g4'), b('g5')], ['s09', b('g5'), b('g6')], ['s12', b('g6'), b('g7')], ['s14', b('g7'), b('g8')], ['s15', b('g8'), m8], ['s17', m8, b('g9')], ['s20', b('g9'), m9], ['s22', m9, DUR + 1]];
+  return L.map(function (e) { var span = e[2] - e[1]; return [e[0], e[1], e[2], Math.max(.6, Math.min(1, 5.95 / span))]; });
+}
+var SC_ = null, TRW = .36;
+function clipAt(t) { for (var k = 0; k < SC_.length; k++) { var e = SC_[k]; if (t >= e[1] && t < e[2]) return { n: e[0], tt: Math.min(5.98, (t - e[1]) * e[3]), p: (t - e[1]) / (e[2] - e[1]), i: k, e: e }; } return null; }
+// ---------------- persistent package ----------------
+var plate = D('a', 'left:150px;top:150px;width:360px;height:48px;background:' + P + ';display:flex;align-items:center;gap:12px;padding:0 14px', '<div id="dot" class="a" style="left:12px;top:12px;width:24px;height:24px;border-radius:50%;background:' + VI + '"></div><div class="a" style="left:46px;top:12px;width:24px;height:24px;background:' + LS + '"></div><div class="a" style="left:80px;top:12px;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:24px solid ' + GT + '"></div><span class="m" style="margin-left:118px;font-size:28px;color:' + INK + '">IPL 2027</span>');
+var aiTag = D('a m', 'right:162px;top:154px;font-size:28px;padding:8px 14px;color:' + P + ';background:rgba(26,22,51,.92);border:2px solid ' + P + ';white-space:nowrap', 'PHOTO + AI MOTION');
+var gl = []; for (var gi = 0; gi < 6; gi++) gl.push(D('a', 'background:' + INK + ';opacity:.55;z-index:2', ''));
+function SHEET(top, h) { var s = D('sheet', 'top:' + top + 'px;height:' + h + 'px;transform-origin:50% 0', ''); return s; }
+function A(par, cls, css, html) { return D(cls + ' a', css, html, par); }
+function SQ(par, x, y, w, h, col, txt, fs, tc) { return A(par, 'sq o', 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;background:' + col + ';font-size:' + (fs || 40) + 'px;color:' + (tc || INK), txt || ''); }
+var K = 55.16, k3 = 27;   // K px per sqrt(Rs crore) on the Lucknow/Gujarat scenes, k3 on the ten-team scene
+function ghN(v) { return FILL.placeholder || v == null ? null : v; }
+// ---- g1: two per-slot squares to scale
+var s1 = SHEET(250, 560), g1a = SQ(s1, 77, 140, 340, 340, LS, '6.78', 130), g1b = SQ(s1, 467, 256, 224, 224, GT, '2.92', 92);
+A(s1, 'm', 'left:24px;top:18px;font-size:28px;color:' + INK, 'हर जगह · ₹ करोड़ · क्षेत्रफल = रकम');
+var g1al = A(s1, 'h', 'left:77px;top:490px;width:340px;text-align:center;font-size:42px', 'लखनऊ'), g1bl = A(s1, 'h', 'left:467px;top:490px;width:224px;text-align:center;font-size:42px', 'गुजरात');
+var g1q = A(s1, 'a o', 'left:604px;top:60px;width:110px;height:110px;border-radius:50%;background:' + VI + ';color:' + P + ';font-size:78px;display:flex;align-items:center;justify-content:center', '?');
+// ---- g2: Goa chip, then the top-bid card (placeholder until the auction)
+var goaChip = D('a', 'left:150px;top:884px;background:' + P + ';padding:8px 18px 4px;display:flex;gap:14px;align-items:baseline', '<span class="o" style="font-size:54px;color:' + INK + '">Goa, 16 Dec</span>');
+var s2 = SHEET(250, 470); var ph = FILL.placeholder, pcol = ph ? GH : INK;
+var bidBox = A(s2, 'a', 'left:24px;top:76px;width:720px;height:330px;border:6px ' + (ph ? 'dashed ' + GH : 'solid ' + INK) + ';background:' + P, '');
+A(s2, 'm', 'left:24px;top:18px;font-size:28px;color:' + INK, 'सबसे बड़ी बोली · TOP BID');
+var phTag = A(s2, 'm', 'right:24px;top:14px;font-size:28px;padding:6px 12px;color:' + P + ';background:' + GH + ';display:' + (ph ? 'block' : 'none'), 'PLACEHOLDER');
+A(bidBox, 'o', 'left:28px;top:24px;font-size:84px;color:' + pcol + ';white-space:nowrap', FILL.player);
+A(bidBox, 'o', 'left:28px;top:132px;font-size:58px;color:' + INK + ';white-space:nowrap', FILL.team);
+var bidAmt = A(bidBox, 'o', 'left:28px;top:210px;font-size:96px;color:' + (ph ? GH : VI) + ';white-space:nowrap', '₹' + (FILL.top == null ? '[TOP_BID]' : FILL.top) + ' Cr');
+// ---- g3: ten team purses as squares to scale (area = rupees)
+var TEAMS = [['LSG', 47.45, LS], ['KKR', 41.65, NE], ['SRH', 40.15, NE], ['DC', 39.5, NE], ['MI', 30.25, NE], ['CSK', 28.05, NE], ['RR', 27.05, NE], ['PBKS', 18.6, NE], ['RCB', 14.15, NE], ['GT', 8.75, GT]];
+var s3 = SHEET(250, 560), tsq = [], tp = [[24, 64], [222, 64], [408, 64], [591, 64], [24, 262], [185, 262], [340, 262], [492, 262], [24, 423], [138, 423]];
+A(s3, 'm', 'left:24px;top:16px;font-size:28px;color:' + INK, '10 टीमें · बचा पर्स · ₹ करोड़');
+TEAMS.forEach(function (tm, i) { var sd = Math.round(k3 * Math.sqrt(tm[1])); var e = SQ(s3, tp[i][0], tp[i][1], sd, sd, tm[2], '', 26); e.innerHTML = '<span class="m" style="font-size:28px">' + tm[0] + '</span>'; e.style.transformOrigin = '50% 100%'; tsq.push(e); });
+var s3tot = A(s3, 'o', 'left:250px;top:440px;font-size:84px;color:' + VI + ';white-space:nowrap', 'Σ ₹0 Cr');
+var s3ne = A(s3, 'a o', 'left:650px;top:6px;width:96px;height:96px;border-radius:50%;background:' + VI + ';color:' + P + ';font-size:70px;display:flex;align-items:center;justify-content:center;z-index:2', '≠');
+var s3val = A(s3, 'm', 'left:230px;top:526px;font-size:28px;color:' + INK + ';white-space:nowrap', 'SRC: IPL.com · ET · revised table');
+// ---- g4: Lucknow square, 7 slot strips, the per-slot square
+var s4 = SHEET(250, 540), BIG = 380, SL = BIG / 7, slot4 = Math.round(K * Math.sqrt(47.45 / 7));
+var g4sq = SQ(s4, 40, 70, BIG, BIG, LS, '', 40), g4st = [];
+for (var si = 0; si < 7; si++) { var st = A(s4, 'a m', 'left:40px;top:' + (70 + si * SL) + 'px;width:' + BIG + 'px;height:' + SL + 'px;border-top:3px solid ' + INK + ';padding:10px 14px;font-size:28px;color:' + INK + ';opacity:0', (si + 1) + ' · ₹6.78'); g4st.push(st); }
+A(s4, 'm', 'left:40px;top:18px;font-size:28px;color:' + INK, 'लखनऊ · बचा पर्स');
+var g4tot = A(s4, 'o', 'left:450px;top:70px;font-size:70px;color:' + INK + ';white-space:nowrap', '₹47.45 Cr'), g4div = A(s4, 'h', 'left:450px;top:156px;font-size:52px;color:' + VI, '÷ 7 जगह');
+var g4slot = SQ(s4, 450, 250, slot4, slot4, LS, '6.78', 56); A(s4, 'm', 'left:450px;top:' + (250 + slot4 + 12) + 'px;font-size:28px;color:' + INK, 'हर जगह · ₹ करोड़');
+// ---- g5: Gujarat square inside Lucknow's ghost outline, 3 strips, per-slot square
+var s5 = SHEET(250, 540), gtS = Math.round(K * Math.sqrt(8.75)), slot5 = Math.round(K * Math.sqrt(FILL.gt / 3));
+var g5ghost = A(s5, 'a', 'left:40px;top:70px;width:' + BIG + 'px;height:' + BIG + 'px;border:4px dashed ' + INK + ';opacity:.6', '');
+var g5sq = SQ(s5, 40, 70 + BIG - gtS, gtS, gtS, GT, '', 40), g5st = [];
+for (var sj = 0; sj < 3; sj++) { var h3 = gtS / 3; var st2 = A(s5, 'a m', 'left:40px;top:' + (70 + BIG - gtS + sj * h3) + 'px;width:' + gtS + 'px;height:' + h3 + 'px;border-top:3px solid ' + INK + ';padding:8px 10px;font-size:28px;color:' + INK + ';opacity:0', (sj + 1)); g5st.push(st2); }
+A(s5, 'm', 'left:40px;top:18px;font-size:28px;color:' + INK, 'गुजरात · बचा पर्स');
+var g5tot = A(s5, 'o', 'left:450px;top:70px;font-size:70px;color:' + INK + ';white-space:nowrap', '₹' + FILL.gt.toFixed(2) + ' Cr'), g5div = A(s5, 'h', 'left:450px;top:156px;font-size:52px;color:' + VI, '÷ 3 जगह');
+var g5gh = A(s5, 'a', 'left:450px;top:250px;width:' + slot4 + 'px;height:' + slot4 + 'px;border:4px dashed ' + INK + ';opacity:.6', '');
+var g5slot = SQ(s5, 450, 250 + slot4 - slot5, slot5, slot5, GT, (FILL.gt / 3).toFixed(2), 38); A(s5, 'm', 'left:450px;top:' + (250 + slot4 + 12) + 'px;font-size:28px;color:' + INK, 'हर जगह · ₹ करोड़');
+// ---- g6: one Lucknow slot = 2.3 Gujarat slots (same area)
+var k6 = 88, a6 = Math.round(k6 * Math.sqrt(47.45 / 7)), b6 = Math.round(k6 * Math.sqrt(FILL.gt / 3)), rat = (47.45 / 7) / (FILL.gt / 3);
+var s6 = SHEET(250, 520); A(s6, 'm', 'left:24px;top:18px;font-size:28px;color:' + INK, 'एक जगह · क्षेत्रफल बराबर');
+var g6a = SQ(s6, 40, 420 - a6, a6, a6, LS, '6.78', 66), g6eq = A(s6, 'o', 'left:' + (40 + a6 + 18) + 'px;top:' + (420 - Math.max(a6, b6) / 2 - 40) + 'px;font-size:72px;color:' + INK, '=');
+var bx = 40 + a6 + 100, g6b = [SQ(s6, bx, 420 - b6, b6, b6, GT, (FILL.gt / 3).toFixed(2), 46), SQ(s6, bx + b6 + 6, 420 - b6, b6, b6, GT, (FILL.gt / 3).toFixed(2), 46), SQ(s6, bx + 2 * b6 + 12, 420 - b6, Math.round(b6 * (rat - 2)), b6, GT, '', 30)];
+var g6x = A(s6, 'o', 'left:40px;top:432px;width:688px;text-align:center;font-size:84px;color:' + VI, rat.toFixed(1) + '×');
+// ---- g7: average is not a cap
+var s7 = SHEET(250, 540); A(s7, 'm', 'left:24px;top:18px;font-size:28px;color:' + INK, 'औसत ₹6.78 · सीमा नहीं');
+var g7b = [], BW = 70, BG = 18, BX0 = 40, BASE = 400; for (var bi = 0; bi < 7; bi++) g7b.push(A(s7, 'a', 'left:' + (BX0 + bi * (BW + BG)) + 'px;width:' + BW + 'px;background:' + (bi === 3 ? VI : NE), ''));
+var g7avg = A(s7, 'a', 'left:24px;top:0;width:720px;height:0;border-top:4px dashed ' + INK, ''), g7al = A(s7, 'm', 'left:560px;top:0;font-size:28px;color:' + INK + ';background:' + P + ';padding:0 6px', 'AVG 6.78');
+var g7s = A(s7, 'h', 'left:24px;top:446px;width:720px;text-align:center;font-size:54px;color:' + VI, 'एक सितारा, बाकी कम');
+// ---- g8: top bid as a share of Gujarat's purse (placeholder until the auction)
+var s8 = SHEET(250, 520); A(s8, 'm', 'left:24px;top:18px;font-size:28px;color:' + INK, 'सबसे बड़ी बोली ÷ गुजरात का पर्स');
+var k8 = 70, gS = Math.round(k8 * Math.sqrt(FILL.gt)), topS = FILL.top == null ? 150 : Math.min(300, Math.round(k8 * Math.sqrt(FILL.top)));
+var g8g = SQ(s8, 40, 440 - gS, gS, gS, GT, '₹' + FILL.gt.toFixed(2), 34), g8t = A(s8, 'sq o', 'left:' + (40 + gS + 40) + 'px;top:' + (440 - topS) + 'px;width:' + topS + 'px;height:' + topS + 'px;border:6px ' + (ph ? 'dashed ' + GH : 'solid ' + INK) + ';color:' + (ph ? GH : INK) + ';font-size:40px;' + (ph ? '' : 'background:' + VI + ';color:' + P), FILL.top == null ? '[TOP_BID]' : '₹' + FILL.top);
+var xv = FILL.x != null ? FILL.x : (FILL.top != null ? Math.round(FILL.top / FILL.gt * 100) : null), g8x = A(s8, 'o', 'left:' + (40 + gS + 40 + topS + 30) + 'px;top:150px;font-size:100px;color:' + (ph ? GH : VI) + ';white-space:nowrap', (xv == null ? '[X]' : xv) + '%');
+var g8ph = A(s8, 'm', 'right:24px;top:14px;font-size:28px;padding:6px 12px;color:' + P + ';background:' + GH + ';display:' + (ph ? 'block' : 'none'), 'PLACEHOLDER');
+var g8q = A(s8, 'h', 'left:24px;top:452px;width:720px;text-align:center;font-size:54px;color:' + VI, 'सही दाम, या ज़्यादा?');
+// ---- g9: comment prompt, send, end card
+var s9 = SHEET(250, 380); var c9 = A(s9, 'a', 'left:24px;top:24px;width:720px;height:200px;border:4px solid ' + INK + ';background:#fff', '<div class="a" style="left:22px;top:20px;width:54px;height:54px;border-radius:50%;background:' + VI + '"></div><div class="m" style="position:absolute;left:92px;top:24px;font-size:28px;color:' + INK + '">आप · अभी</div>'); var c9t = A(c9, 'h', 'left:22px;top:98px;font-size:72px;color:' + INK + ';white-space:nowrap', '');
+var c9s = A(s9, 'o', 'left:24px;top:250px;font-size:56px;color:' + P + ';background:' + VI + ';padding:20px 26px 14px;white-space:nowrap', 'SEND → क्रिकेट वाले दोस्त को');
+var PILL = 'font:800 32px Mukta;color:' + INK + ';border-radius:18px;padding:6px 16px';
+var endCard = D('a', 'left:162px;top:880px;width:744px;height:256px;border-radius:30px;background:#10151C;border:4px solid #2B3441;display:flex;align-items:center;gap:22px;padding:0 22px', '<img src="profile.jpg" style="width:214px;height:214px;border-radius:50%;border:7px solid ' + LIME + ';flex:none"><div style="display:flex;flex-direction:column;gap:10px"><div class="o" style="font-size:62px;color:#F4EDE0">nerdlogic.co</div><div style="font:700 30px/1.2 Mukta;color:' + LIME + '">सब्सक्राइब करें</div><div style="display:flex;gap:10px"><b class="pill" style="' + PILL + ';background:' + LS + '">LIKE</b><b class="pill" style="' + PILL + ';background:' + GT + '">SHARE</b><b class="pill" style="' + PILL + ';background:' + P + '">SUBSCRIBE</b></div></div>');
+var SHEETS = [s1, s2, s3, s4, s5, s6, s7, s8, s9];
+var ALL = SHEETS.concat([goaChip, endCard]);
+// ---------------- captions ----------------
+var PAGES = {}, capm = null;
+function pagesOf(id) {
+  if (PAGES[id]) return PAGES[id]; if (!capm) { capm = document.createElement('div'); capm.style.cssText = 'position:absolute;left:-2000px;top:0;width:768px;text-align:center;font:800 44px/1.3 Mukta;visibility:hidden'; document.body.appendChild(capm); }
+  var w = Gm[id].words, pages = [], a = 0, lineH = 44 * 1.3;
+  for (var i = 0; i < w.length; i++) { capm.innerHTML = w.slice(a, i + 1).map(function (x) { return '<span style="display:inline-block;margin:0 .14em">' + x[0] + '</span>'; }).join(' '); if (capm.getBoundingClientRect().height > lineH * 2 + 4 && i > a) { var cut = i, ei = i; while (ei < w.length - 1 && !/[।?!]$/.test(w[ei][0])) ei++; if (ei - i <= 2) { for (var cj = i - 1; cj > a; cj--) if (/[,।?!]$/.test(w[cj - 1][0])) { cut = cj; break; } } if (cut === i && /[।?!]$/.test(w[i][0]) && i - 1 > a) cut = i - 1; pages.push([a, cut]); a = cut; } if (i < w.length - 1 && /[।?!]$/.test(w[i][0]) && i + 1 > a) { pages.push([a, i + 1]); a = i + 1; } }
+  pages.push([a, w.length]); PAGES[id] = pages; return pages;
+}
+var lastG = null;
+function render(t) {
+  var gId = 'g1'; for (var k = 0; k < G.length; k++) if (t >= G[k].start - .1) gId = G[k].id; var g = Gm[gId], lt = t - g.start, gi_ = +gId.slice(1);
+  ALL.forEach(function (e) { show(e, false); });
+  var f0 = t < .12;   // frame 0 is fully composed
+  // construction grid: hairlines draw then retract at the start of each scene
+  var gp = u(t, g.start, .5), gr = u(t, g.start + .5, .5), shT = 250, shH = 540;
+  gl.forEach(function (e, i) { var on = gp > 0 && gr < 1 && !f0; show(e, on); if (!on) return; var v = i < 3; var pos = (i % 3 + 1) * (v ? 768 : shH) / 4; var len = (v ? shH : 768) * eo(gp); if (v) { e.style.left = (150 + pos) + 'px'; e.style.top = (shT + (gr > 0 ? (shH - (shH * (1 - gr))) : 0)) + 'px'; e.style.width = '2px'; e.style.height = (len * (1 - gr)) + 'px'; } else { e.style.left = '150px'; e.style.top = (shT + pos) + 'px'; e.style.height = '2px'; e.style.width = (len * (1 - gr)) + 'px'; } });
+  // persistent compass dot circles inside the plate
+  var dot = document.getElementById('dot'); if (dot) dot.style.transform = 'translate(' + (Math.cos(t * 2.2) * 5) + 'px,' + (Math.sin(t * 2.2) * 5) + 'px)';
+  var sh = SHEETS[gi_ - 1];
+  if (gId === 'g1') {
+    show(s1, true); var p1 = f0 ? 1 : eo(u(t, 0, .5)); s1.style.opacity = 1; var pa = 1 + .04 * Math.sin(Math.PI * u(t, SW('g1', 'लखनऊ', 0, .03), .35)), pb = 1 + .05 * Math.sin(Math.PI * u(t, SW('g1', 'गुजरात', 0, .45), .35));
+    g1a.style.transform = 'scale(' + pa + ')'; g1b.style.transform = 'scale(' + pb + ')'; g1a.style.transformOrigin = '50% 100%'; g1b.style.transformOrigin = '50% 100%';
+    var qp = pop(g1q, t, SW('g1', 'नीलामी', 0, .66)); if (!qp) show(g1q, false); else g1q.style.transform += ' rotate(' + (Math.sin(t * 4) * 6) + 'deg)';
+  } else if (gId === 'g2') {
+    var tB = SW('g2', 'बोली', 0, .45) - .1;
+    if (t < tB) { pop(goaChip, t, gs('g2') + .05, { dy: 30 }); } else { show(s2, true); pop(s2, t, tB, { d: .45, sc: .06, dy: 40 }); var bp = 1 + .015 * Math.sin(t * 5); bidAmt.style.transform = 'scale(' + bp + ')'; bidAmt.style.transformOrigin = '0 50%'; }
+    if (t >= tB) pop(goaChip, t, tB - 10, { dy: 0 });
+    if (t < tB) { /* sheet-free first beat: Goa chip only, big */ }
+  } else if (gId === 'g3') {
+    show(s3, true); pop(s3, t, gs('g3') - .05, { d: .3, sc: .04, dy: 24 }); var ts0 = gs('g3') + .15;
+    tsq.forEach(function (e, i) { var p = u(t, ts0 + i * .17, .45); show(e, p > 0); if (p > 0) { var q = back(p); e.style.opacity = Math.min(1, p * 3); e.style.transform = 'translateY(' + ((1 - q) * -90) + 'px) scale(' + (1 + (1 - q) * .1) + ')'; } });
+    var ta = SW('g3', 'कुल', 0, .3), tb = SWE('g3', 'छह|6', 0, .66), cv = 295.6 * eo(u(t, ta, Math.max(.8, tb - ta)));
+    s3tot.textContent = 'Σ ₹' + cv.toFixed(1) + ' Cr' + (cv >= 295.55 ? '' : ''); s3val.style.opacity = u(t, ts0 + 1.9, .3);
+    pop(s3ne, t, SW('g3', 'बराबर', 0, .8) - .05, { d: .35, sc: .3 }); if (s3ne.style.display !== 'none') s3ne.style.transform += ' rotate(' + (Math.sin(t * 5) * 5) + 'deg)';
+  } else if (gId === 'g4') {
+    show(s4, true); pop(s4, t, gs('g4') - .05, { d: .3, sc: .04, dy: 24 }); var t7 = SW('g4', 'सात|7', 0, .45) - .05, tYa = SW('g4', 'यानी', 0, .62), tH = SW('g4', 'हर', 0, .66);
+    g4tot.style.opacity = u(t, gs('g4') + .1, .3); g4div.style.opacity = u(t, t7, .3);
+    g4st.forEach(function (e, i) { var p = u(t, t7 + i * .13, .25); e.style.opacity = p; e.style.background = (t >= tYa && t < tYa + .25 + i * .0) ? 'rgba(244,237,224,.28)' : 'transparent'; });
+    var slp = pop(g4slot, t, tYa + .1, { d: .4, sc: .4 }); if (slp) g4slot.style.transformOrigin = '0 100%';
+  } else if (gId === 'g5') {
+    show(s5, true); pop(s5, t, gs('g5') - .05, { d: .3, sc: .04, dy: 24 }); var t3 = SW('g5', 'तीन|3', 0, .45) - .05, tYa5 = SW('g5', 'यानी', 0, .62);
+    g5tot.style.opacity = u(t, gs('g5') + .1, .3); g5div.style.opacity = u(t, t3, .3); g5ghost.style.opacity = .6 * u(t, gs('g5'), .3);
+    g5st.forEach(function (e, i) { e.style.opacity = u(t, t3 + i * .15, .25); });
+    pop(g5gh, t, tYa5 - .1, { d: .2, sc: 0 }); g5gh.style.opacity = .6 * u(t, tYa5 - .1, .2); var sp5 = pop(g5slot, t, tYa5 + .05, { d: .4, sc: .4 }); if (sp5) g5slot.style.transformOrigin = '0 100%';
+  } else if (gId === 'g6') {
+    show(s6, true); pop(s6, t, gs('g6') - .05, { d: .3, sc: .04, dy: 24 }); pop(g6a, t, gs('g6') + .05, { d: .4, sc: .4 }); g6a.style.transformOrigin = '0 100%';
+    var tg = SW('g6', 'गुजरात', 0, .3), t23 = SW('g6', 'तीन|3', 0, .55), tgu = SW('g6', 'गुना', 0, .66);
+    show(g6eq, t >= tg); g6eq.style.opacity = u(t, tg, .25);
+    pop(g6b[0], t, tg + .05, { d: .35, sc: .3 }); pop(g6b[1], t, t23 - .45, { d: .35, sc: .3 }); pop(g6b[2], t, t23 - .1, { d: .35, sc: .3 }); g6b.forEach(function (e) { e.style.transformOrigin = '0 100%'; });
+    var xp = pop(g6x, t, tgu - .1, { d: .45, sc: .5 }); if (xp) g6x.style.transform += ' rotate(' + (-3 + Math.sin(t * 4) * 1.2) + 'deg)';
+  } else if (gId === 'g7') {
+    show(s7, true); pop(s7, t, gs('g7') - .05, { d: .3, sc: .04, dy: 24 }); var tStar = SW('g7', 'सितारे|सितार', 0, .5), mv = eio(u(t, tStar, 1.4)), sc7 = 16, avgH = 6.78 * sc7;
+    var other = 6.78 - mv * 2.58, star = 6.78 + mv * 6 * 2.58;
+    g7b.forEach(function (e, i) { var v = i === 3 ? star : (i < 3 || i > 3 ? other : 0); var h = v * sc7; var gp7 = u(t, gs('g7') + .05 + i * .06, .35); h *= gp7; e.style.top = (BASE - h) + 'px'; e.style.height = h + 'px'; });
+    var ay = BASE - avgH; g7avg.style.top = ay + 'px'; g7al.style.top = (ay - 36) + 'px'; g7s.style.opacity = u(t, tStar + .3, .4);
+  } else if (gId === 'g8') {
+    show(s8, true); pop(s8, t, gs('g8') - .05, { d: .3, sc: .04, dy: 24 }); pop(g8g, t, gs('g8') + .05, { d: .4, sc: .4 }); g8g.style.transformOrigin = '0 100%'; var ttp = SW('g8', 'गुजरात', 0, .2);
+    pop(g8t, t, gs('g8') + .5, { d: .4, sc: .4 }); g8t.style.transformOrigin = '0 100%'; pop(g8x, t, SW('g8', 'प्रतिशत', 0, .4) - .1, { d: .4, sc: .4 }); g8x.style.transformOrigin = '0 50%'; show(g8q, t >= SW('g8', 'सही', 0, .62) - .1); g8q.style.opacity = u(t, SW('g8', 'सही', 0, .62) - .1, .3);
+  } else if (gId === 'g9') {
+    var tE = SW('g9', 'लाइक', 0, .55) - .05;
+    if (t < tE + .2) { show(s9, true); pop(s9, t, gs('g9') - .05, { d: .3, sc: .04, dy: 24 }); var ty = u(t, gs('g9') + .3, 1.6), txt = 'सही दाम'; var n = Math.floor(ty * 7); var alt = Math.floor((t - gs('g9')) / 1.1) % 2; c9t.textContent = (alt ? 'ज़्यादा' : 'सही दाम').slice(0, Math.max(1, Math.floor((((t - gs('g9')) % 1.1) / 0.9) * 8))) + ((Math.floor(t * 2.4) % 2) ? '|' : ''); c9s.style.opacity = u(t, SW('g9', 'दोस्त', 0, .3) - .1, .3); c9s.style.transform = 'translateX(' + ((1 - eo(u(t, SW('g9', 'दोस्त', 0, .3) - .1, .4))) * -40) + 'px)'; }
+    var ep = u(t, tE, .4); show(endCard, ep > 0); endCard.style.opacity = ep; endCard.style.transform = 'translateY(' + ((1 - eo(ep)) * 24) + 'px) scale(' + (1 + .006 * Math.sin(t * 5)) + ')';
+    var pills = endCard.querySelectorAll('.pill'), ph2 = (t * 1.5) % 3; pills.forEach(function (pl, kk) { var d = Math.max(0, 1 - Math.abs(ph2 - (kk + .5)) * 1.4); pl.style.transform = 'scale(' + (1 + .12 * d) + ')'; });
+  }
+  // captions
+  var cw = g.words, hi = -1; for (var j = 0; j < cw.length; j++) if (t >= cw[j][1] - .02) hi = j;
+  cap.style.opacity = (t >= g.start - .05 && t <= g.end + .35) ? 1 : 0;
+  var pg = pagesOf(gId), pi = 0; for (var q2 = 0; q2 < pg.length; q2++) if (hi >= pg[q2][0]) pi = q2;
+  var key = gId + ':' + pi + ':' + hi; if (cap.__k !== key) { cap.__k = key; cap.innerHTML = cw.map(function (w, i) { return (i >= pg[pi][0] && i < pg[pi][1]) ? '<span class="' + (i === hi ? 'on' : '') + '">' + String(w[0]) + '</span>' : ''; }).join(' '); }
+}
+window.__seek = function (t) {
+  if (!SC_) SC_ = SCHED(); render(t);
+  var cur = clipAt(t), nxt = clipAt(t + TRW), seeks = [];
+  Object.keys(VID).forEach(function (n) { VID[n].style.display = 'none'; });
+  ring.style.display = 'none';
+  if (cur) { var v = VID[cur.n]; v.style.display = 'block'; v.style.zIndex = 1; v.style.clipPath = 'none'; v.style.transformOrigin = '50% 42%'; v.style.transform = 'scale(' + (1 + .06 * eio(cur.p)) + ')'; seeks.push(whenReady(v).then(function () { return seekVid(v, Math.min(Math.max(0, cur.tt), (v.duration || 6) - .05)); })); }
+  if (cur && nxt && nxt.n !== cur.n) {
+    // incoming clip is revealed inside a growing compass circle, outlined by a paper-coloured ring
+    var pr = eio(u(t, nxt.e[1] - TRW, TRW)), r = 1500 * pr, cx = [540, 360, 720, 540, 300, 760, 540, 420, 660, 540, 540][nxt.i % 11], cy = [820, 700, 940, 760, 880, 700, 820, 760, 900, 820, 820][nxt.i % 11];
+    var w = VID[nxt.n]; w.style.display = 'block'; w.style.zIndex = 2; w.style.clipPath = 'circle(' + r + 'px at ' + cx + 'px ' + cy + 'px)'; w.style.transformOrigin = '50% 42%'; w.style.transform = 'scale(1)';
+    ring.style.display = pr > 0 && pr < 1 ? 'block' : 'none'; ring.style.left = (cx - r) + 'px'; ring.style.top = (cy - r) + 'px'; ring.style.width = (2 * r) + 'px'; ring.style.height = (2 * r) + 'px';
+    seeks.push(whenReady(w).then(function () { return seekVid(w, 0.02); }));
+  }
+  return Promise.all(seeks).then(function () { });
+};
+Promise.all(['800 44px Mukta', '700 30px Mukta', '800 100px Outfit', '700 28px JB'].map(function (f) { return document.fonts.load(f, 'लखनऊ गुजरात ₹6.78 Σ ≠ ÷ ABCD IPL 2027 nerdlogic.co'); })).then(function () { SC_ = SCHED(); Promise.all(Object.keys(VID).map(function (n) { return whenReady(VID[n]); })).then(function () { window.__ready = true; window.__seek(0); }); }).catch(function () { window.__ready = true; SC_ = SCHED(); render(0); });
+})();
+</script></body></html>
