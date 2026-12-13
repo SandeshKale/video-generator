@@ -1,0 +1,65 @@
+# Eetha / Vithabai — "ईथा: किसकी कहानी?" (60 s, Hindi, Tamasha Handbill)
+
+Build only, **not posted**. Branch `claude/reel-eetha-vithabai`. Publish target Wed 16 Dec 2026 (re-voice g4 on Tue 15 Dec).
+
+## Why this reel
+Brief supplied by the creator (film released 4 Dec 2026, still in theatres, family dispute in the news). Entertainment-first, zero maths, scene change every 2–3 s, small on-screen text, both sides of the dispute, no verdict.
+
+## Benchmark to beat
+Previous reel in this repo: `reel-gukesh-shannon` ("Chess Clock", 7/7/7/7/8/8/8 — NOT SHIPPABLE). Its weaknesses: a static-feeling hook, no bridge between the news and the idea, voice pace above the target, double-dissolves. This reel:
+1. **Visible attribution on every claim** (a haldi "फ़िल्म में दिखाया गया है" chip or a teal "कहा जाता है" chip, rani-pink = the family's side, indigo = the makers' side) — the sensitivity rule is a design element, not a footnote.
+2. **New technique: film-strip wipe cuts.** A sprocketed ink bar sweeps across and reveals the next shot through a clip-path; the other cuts are hard cuts with a 4 % camera punch. No dissolves, no double exposure.
+3. **A projector film-strip chapter ribbon** (the through-line) with 7 frames; the current chapter is lit.
+4. **Pure-footage scenes:** every scene is full-bleed moving video (12 Grok clips, 20+ placements with varied offsets, flips and scales) under handbill components.
+5. Voice: same cloned voice, speed 1.0, 11 breath-group takes, ~2.9 words/s average including pauses; no tempo change after generation.
+
+## Facts ledger (tiers: A = court record or the makers' own statement via a major outlet; B = multiple outlets; C = single outlet / reported account)
+| claim (as voiced / shown) | wording on screen | tier | source |
+|---|---|---|---|
+| Film *Eetha*, released 4 Dec 2026, Maddock Films, dir. Laxman Utekar | "फ़िल्म · 4 दिसंबर 2026" | A/B | Wikipedia "Eetha", NDTV Profit, News18 |
+| Raj Kapoor offered her a film; she is said to have declined | chip "कहा जाता है" | C | Shantanu Ghule remark via Indian Express / ET |
+| Declined because the troupe supported dozens of families | chip "फ़िल्म में दिखाया गया है"; "दर्जनों" (no exact number) | C | same |
+| Lead role played by Shraddha Kapoor as the character Vithabai | cast chips say "फ़िल्म में"; images captioned "सामान्य कलाकार · असली व्यक्ति नहीं" | A | cast listings, day-8 reports |
+| "Tamasha Samradnyi" of Pandharpur | "कहा जाता है" | B | Indian Express, ET |
+| Box office: India net ₹60.25 cr after day 8 (Sacnilk) — **re-voice 15 Dec** | "भारत नेट कलेक्शन · 8 दिन · स्रोत Sacnilk (ET / NDTV Profit), 12 दिसंबर" | B | Sacnilk via ET, NDTV Profit, TOI, News18, 12 Dec |
+| 1962 war: performed for soldiers on the frontier | chip "कहा जाता है"; "योजनात्मक रास्ता · नक्शा नहीं" (no map outline) | C | ET Now, NDTV Profit, Jagran Josh |
+| Family says some things were shown wrongly | pink "परिवार का कहना है" | A (their public statement, via ET) | ET 12 Dec |
+| Makers: film inspired by the book | indigo "निर्माताओं का कहना है" | A | ET / Indian Express 12 Dec |
+| Court did not stop the release; final decision on the allegations pending (the Centre decides the complaint) | "रिलीज़ नहीं रुकी", "आरोपों पर अंतिम फ़ैसला बाक़ी" | A | Bombay High Court order via The Legal Alpha, India.com, ET |
+| Not used: stage-childbirth story, Maatrubhumi (any angle or totals), any named actor beyond the lead, anyone not in the film | — | — | — |
+
+## Script (11 breath groups; ≈178 words spoken, speed 1.0)
+| id | time (real, from `audio/timeline.json`) | Hindi (as spoken and captioned) | picture (family) |
+|---|---|---|---|
+| g1 | 0–3 s | राज कपूर का ऑफ़र ठुकराया, ऐसा कहा जाता है। पर क्यों? | lavani dancers (AI-animated photo) → close dancer; handbill headline, teal chip, "क्यों?" stamp |
+| g2 | | फ़िल्म ईथा में दिखाया गया है, तमाशा कलाकार की कहानी, जिसने सिनेमा छोड़कर, मंच चुना। | studio gate + vintage camera (AI still) → village stage; "ईथा" title card, सिनेमा→मंच chips |
+| g3 | | फ़िल्म में श्रद्धा कपूर, विठाबाई बनी हैं, जिन्हें पंढरपुर की तमाशा सम्राज्ञी कहा जाता है। | lavani dancers → Pandharpur temple gateway (blur band over the lettering) ; cast chips |
+| g4 | | ईथा आठ दिन में, साठ करोड़ के पार पहुँची। **(RE-VOICE 15 Dec)** | yatra crowd; box-office ticket with odometer + bars |
+| g5 | | कहानियों में कहा जाता है, वो बचपन से घुमंतू मंडली संग, गाँव गाँव घूमीं। ढोलकी बजी, घुँघरू बजे, भीड़ रुक गई। | bullock cart → dholki → ghungroo feet → crowd; dotted route, word chips |
+| g6 | | फ़िल्म में दिखाया गया है, उन्होंने बड़े ऑफ़र ठुकराए, क्योंकि दर्जनों परिवारों की रोज़ी, उसी मंच से चलती थी। | studio gate / village stage; stamp, 12-house row that lights up |
+| g7 | | कहा जाता है, बासठ की जंग में, उन्होंने बर्फ़ीली सरहद पर, जवानों के लिए प्रस्तुति दी। | Himalaya mood (never a 1962 location) + snow particles; "1962" stamp, dotted route |
+| g8 | | पर परिवार का कहना है, कुछ बातें ग़लत दिखाई गईं। निर्माता कहते हैं, फ़िल्म किताब की घटनाओं से प्रेरित है। | feet (family side) → studio camera (makers' side); two-sided ticket, no verdict |
+| g9 | | कोर्ट ने रिलीज़ नहीं रोकी, पर आरोपों पर अंतिम फ़ैसला बाक़ी है। लोक कलाकार की कहानी, कौन कहेगा, और कैसे? | empty director's chair; court card with pulsing dots → question handbill, "?" |
+| g10 | | परिवार की इजाज़त बिना, ऐसी फ़िल्म बननी चाहिए? कमेंट में बताओ। ये उस दोस्त को भेजो, जो लोक संगीत सुनता है। | village stage → chai stall (two friends, phone); comment / send slips |
+| g11 | | लाइक, शेयर और सब्सक्राइब करिए, नर्डलॉजिक डॉट सी ओ को। | loop-echo dancers (dim) → end card: nerdlogic logo, nerdlogic.co, LIKE · SHARE · SUBSCRIBE pulsing |
+
+**Words:** the draft was ~159; the build is ~178 (slightly over the ~165 budget) because each life claim needs its attribution phrase. Pace stays natural (never sped up).
+
+## Asset families used (≥ 5–6) and mix audit
+| scene | primary family | also |
+|---|---|---|
+| 1 hook | Grok AI-animated footage of openly licensed photo | handbill DOM + kinetic caption |
+| 2 | AI-image-to-video (studio gate, village stage) | typographic title card, GSAP-style pops |
+| 3 | footage (Pandharpur, with blur mask) | tabler icons, ticket chips |
+| 4 | footage (yatra) | bespoke odometer + bar object |
+| 5 | footage ×4 (cart, dholki, ghungroo, crowd) | bespoke dotted-route SVG |
+| 6 | footage + stamp | 12-house row (tabler) |
+| 7 | Himalaya footage + canvas snow particles | bespoke 1962 route SVG with moving dot |
+| 8 | footage | two-sided perforated ticket (no verdict) |
+| 9 | footage | court card, pulsing dots, giant "?" |
+| 10 | footage (chai friends) | comment / send slips |
+| 11 | footage (dim) + real-footage dust/grain overlays | end card: logo ring, buttons |
+Families (≥ 7): (1) Grok image-to-video footage; (2) DOM handbill / ticket components; (3) kinetic type + word-highlight captions; (4) tabler icons; (5) real-footage overlays (dust webm) + procedural film grain, flicker, gate weave; (6) bespoke SVG/canvas objects (odometer, route, houses, snow); (7) synth score (tanpura drone, dholki, ghungroo, pentatonic pluck) + earshot SFX + cloned voice. No cartoon humans, no 3D (not needed for this story). No scene uses more than two footage clips from the same source back to back.
+
+## Physics / realism notes
+Footage is AI-animated; each clip was checked for ground contact (cart on the track, feet on boards with contact shadow, tripod on the ground), perspective and light direction by contact sheets. The Himalaya clip is mood only. Every scene shows the "AI-ANIMATED · ILLUSTRATIVE" tag.
