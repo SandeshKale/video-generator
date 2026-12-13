@@ -70,5 +70,5 @@ A 60-second vertical Hindi film explainer about the film Eetha, with Hindi voice
 
 ## Open items
 1. **Box-office line** (scene g4) is voiced with the day-8 figure (₹60.25 cr, Sacnilk, 12 Dec): re-voice and update `BOX` on Tue 15 Dec morning.
-2. **shot02 re-roll** (garbled lettering over the arch): see `qa/scorecard.md` for what was built; swap by replacing `site/v/s02.webm` (re-run `tools/prep_clips.sh`).
+2. **shot02 re-roll** (garbled lettering over the arch): not received. The delivered cut crops the lettering out of frame with a tight reframe on the seated devotees (about 1 s on screen). When the re-roll arrives: replace `site/v/s02.webm` (re-run `tools/prep_clips.sh`), set that sequence entry back to sc 1.0, org null, oy 0, and re-render 10–14 s.
 3. Voice and mix were measured but **not auditioned by ear**.
