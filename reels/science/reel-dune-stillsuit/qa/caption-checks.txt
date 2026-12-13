@@ -1,0 +1,4 @@
+facebook chars: 168 (<250)
+alt chars: 643 (<=900)
+instagram caption chars incl. hashtags: 789
+hashtags: 5 ['#Stillsuit', '#DunePartThree', '#ScienceExplained', '#HindiScience', '#nerdlogic']

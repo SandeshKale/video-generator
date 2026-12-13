@@ -1,0 +1,15 @@
+build/seg/
+build/slices/
+build/base.mp4
+build/*.log
+build/pa
+build/pb
+clips/work/
+audio/voice_60s_raw.wav
+audio/open_cands/
+audio/takes_raw/
+audio/qc3_raw.json
+audio/mix_pre.wav
+voice/*.log
+voice/pid
+qa/frames/
