@@ -112,7 +112,7 @@ function updPlacements(t) {
     var la = t - o.a, pu = o.wipe ? 0 : u(la, 0, .28);                       // small camera punch on a hard cut
     var k = (o.sc || 1) * (1 + .045 * (1 - eo(pu))) * (1 + (o.drift == null ? .035 : o.drift) * u(t, o.a, o.b));
     var wx = Math.sin(t * 6.1) * 1.6, wy = Math.sin(t * 4.7 + 1) * 1.6;
-    p.v.style.transform = 'translate(' + ((o.ox || 0) + wx) + 'px,' + ((o.oy || 0) + wy) + 'px) scale(' + (o.flip ? -k : k) + ',' + k + ')';
+    p.v.style.transformOrigin = o.org || '50% 38%'; p.v.style.transform = 'translate(' + ((o.ox || 0) + wx) + 'px,' + ((o.oy || 0) + wy) + 'px) scale(' + (o.flip ? -k : k) + ',' + k + ')';
     var x2 = (o.off || 0) + la; x2 = Math.min(x2, 6.0); var tt = Math.floor(x2 * 30 + 1e-6) / 30 + 1 / 60;
     jobs.push(seekVid(p.v, tt));
   });
@@ -121,7 +121,7 @@ function updPlacements(t) {
 }
 function seq(list) {   // [{f,at,off,flip,sc,ox,oy,tint,wipe,drift}], ends given by next .at; last has .end
   list.forEach(function (o, i) {
-    var q = { f: o.f, a: o.at, b: i + 1 < list.length ? list[i + 1].at : o.end, off: o.off, flip: o.flip, sc: o.sc, ox: o.ox, oy: o.oy, tint: o.tint, wipe: o.wipe, drift: o.drift };
+    var q = { org: o.org, f: o.f, a: o.at, b: i + 1 < list.length ? list[i + 1].at : o.end, off: o.off, flip: o.flip, sc: o.sc, ox: o.ox, oy: o.oy, tint: o.tint, wipe: o.wipe, drift: o.drift };
     if (i + 1 < list.length && list[i + 1].wipe) q.tail = WIPE_T + .02;
     var p = place(q); EV.push([o.at, o.wipe ? 'wipe' : 'cut']);
   });
@@ -172,24 +172,31 @@ seq([
   { f: 's01', at: 0, off: 0, sc: 1.08, tint: '#f4d7a8' },
   { f: 's07', at: WS('g1', 9), off: .15, sc: 1.05, tint: '#f6d9b0' },
   { f: 's14', at: A.g2, off: 0, sc: 1.04, tint: '#f6dcb4', wipe: true },
-  { f: 's17', at: WS('g2', 12), off: 0, sc: 1.04, tint: '#f1cfa0' },
+  { f: 's01', at: WS('g2', 6), off: 3.4, flip: true, sc: 1.22, ox: 30, oy: 20, tint: '#f1d0a6' },
+  { f: 's17', at: WS('g2', 13), off: 0, sc: 1.04, tint: '#f1cfa0' },
   { f: 's01', at: A.g3, off: 3.3, flip: true, sc: 1.32, ox: -60, oy: 40, tint: '#f1d0a6' },
-  { f: 's02', at: WS('g3', 8), off: 0, sc: 1.0, tint: '#f1dab6' },
+  { f: 's02', at: WS('g3', 8), off: 0, sc: 1.7, org: '82% 90%', oy: -580, tint: '#f1dab6' },   /* shot 02 has garbled pseudo-Devanagari on the arch and left wall: framed tight on the devotees so the lettering stays out of frame. When the re-roll arrives, replace site/v/s02.webm and set sc back to 1.0, org null and oy 0. */
   { f: 's12', at: A.g4, off: 0, sc: 1.04, tint: '#f6d4a0' },
   { f: 's03', at: A.g5, off: 0, sc: 1.03, tint: '#f3d9ac', wipe: true },
-  { f: 's05', at: WS('g5', 14), off: .1, sc: 1.05, tint: '#f6dcb8' },
-  { f: 's09', at: WS('g5', 16), off: .3, sc: 1.05, tint: '#f1c8a0' },
-  { f: 's12', at: WS('g5', 18), off: 3.5, flip: true, sc: 1.08, tint: '#f6d4a0' },
+  { f: 's17', at: WS('g5', 8), off: 3.4, sc: 1.25, ox: -40, tint: '#f1cfa0' },
+  { f: 's05', at: WS('g5', 14) - .45, off: .1, sc: 1.05, tint: '#f6dcb8' },
+  { f: 's09', at: WS('g5', 16) - .25, off: .3, sc: 1.05, tint: '#f1c8a0' },
+  { f: 's12', at: WS('g5', 18) - .2, off: 3.5, flip: true, sc: 1.08, tint: '#f6d4a0' },
   { f: 's14', at: A.g6, off: 3.0, flip: true, sc: 1.06, tint: '#f6dcb4' },
   { f: 's17', at: WS('g6', 10), off: 3.3, sc: 1.06, tint: '#f1cfa0' },
+  { f: 's01', at: WS('g6', 14), off: 3.4, sc: 1.3, ox: -50, oy: 30, tint: '#f1d0a6' },
   { f: 's15', at: A.g7, off: 0, sc: 1.02, tint: '#d9e4f0', wipe: true, drift: .05 },
   { f: 's15', at: WS('g7', 8), off: 3.0, sc: 1.12, ox: 30, tint: '#d9e4f0', drift: .05 },
+  { f: 's15', at: WS('g7', 12), off: 1.2, flip: true, sc: 1.2, ox: -30, tint: '#d9e4f0', drift: .05 },
   { f: 's09', at: A.g8, off: 3.1, flip: true, sc: 1.06, tint: '#d8b4c6', wipe: true },
   { f: 's14', at: WS('g8', 10), off: 3.4, sc: 1.06, tint: '#b8b6e6' },
+  { f: 's14', at: WS('g8', 15), off: 1.0, flip: true, sc: 1.28, ox: 40, tint: '#b8b6e6' },
   { f: 's14', at: A.g9, off: 4.1, flip: true, sc: 1.08, tint: '#d4dcdc', wipe: true },
   { f: 's01', at: WS('g9', 12), off: 1.7, sc: 1.22, ox: 40, oy: 30, tint: '#e6d2c0' },
+  { f: 's12', at: WS('g9', 16), off: 3.3, flip: true, sc: 1.1, tint: '#e6d2c0' },
   { f: 's17', at: A.g10, off: 1.6, flip: true, sc: 1.04, tint: '#e9cfae', wipe: true },
   { f: 's20', at: WS('g10', 8), off: 0, sc: 1.02, tint: '#f6dcb0' },
+  { f: 's20', at: WS('g10', 14), off: 3.2, flip: true, sc: 1.3, ox: -70, oy: 20, tint: '#f6dcb0' },
   { f: 's22', at: tE, off: 0, flip: true, sc: 1.1, tint: '#b79bb0', wipe: true, end: tE + 5.6 },
   { f: 's09', at: tE + 5.6, off: 3.6, sc: 1.1, tint: '#a98aa4', end: DUR },
 ]);
@@ -230,11 +237,8 @@ PL[PL.length - 2].o.b = tE + 5.6;
   ovEl(WS('g3', 0) + .2, WS('g3', 8), ai, function (t, e) { pop(e, t, WS('g3', 0) + .2, .3, 14); exitF(e, t, WS('g3', 8)); }, 'tick');
   var pin = hb(IC('map-pin', 'width:40px;height:40px;margin-right:8px;color:#D8452B') + '<span class="mk" style="font-size:44px">पंढरपुर</span>', 'left:150px;top:312px;width:340px', false);
   ovEl(WS('g3', 8), t1, pin, function (t, e) { pop(e, t, WS('g3', 8), .3, 20); exitF(e, t, t1); });
-  var sam = hb('<div class="rz" style="font-size:56px;color:#1A0E1F">तमाशा <span class="hlp">सम्राज्ञी</span></div>', 'left:150px;top:1010px;width:640px', false);
+  var sam = hb('<div class="mk" style="font-size:58px;color:#1A0E1F">तमाशा <span class="hlp">सम्राज्ञी</span></div>', 'left:150px;top:1010px;width:640px', false);
   ovEl(WS('g3', 10), t1, sam, function (t, e) { pop(e, t, WS('g3', 10), .35, 24); e.style.transform += ' rotate(-1.4deg)'; exitF(e, t, t1); });
-  // shot-02 lettering mask: soft blur band over the arch while the swap-able clip plays
-  var bl = H('div', null, null, 'left:150px;top:560px;width:560px;height:150px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:20px;background:rgba(26,14,31,.12)');
-  ovEl(WS('g3', 8), t1, bl, function (t, e) { var x = u(t, WS('g3', 8), t1); e.style.opacity = 1; e.style.top = (548 - 70 * x) + 'px'; e.style.height = '150px'; }, false);
 })();
 
 /* ---------- S4 (g4): box office ---------- */
@@ -269,7 +273,7 @@ PL[PL.length - 2].o.b = tE + 5.6;
 (function () {
   var t0 = A.g6, t1 = A.g7;
   setTag('#F2A81D', 'फ़िल्म में दिखाया गया है', t0, t1);
-  var st = stamp('बड़े ऑफ़र ठुकराए', '#D8452B', 'left:150px;top:330px;width:620px', 58);
+  var st = stamp('बड़े ऑफ़र ठुकराए', '#FF8A6B', 'left:150px;top:330px;width:620px;background:rgba(26,14,31,.82)', 58);
   ovEl(WS('g6', 6), WS('g6', 10), st, function (t, e) { popR(e, t, WS('g6', 6), .3, -3); exitF(e, t, WS('g6', 10)); }, 'stamp');
   var pn = hb('<div class="mk" style="font-size:36px;margin-bottom:10px">दर्जनों परिवार, एक मंच</div><div id="hs" style="display:flex;flex-wrap:wrap;gap:10px 14px;width:620px"></div>', 'left:150px;top:312px;width:700px', false);
   var hs = pn.querySelector('#hs'); hs.removeAttribute('id'); var hh = [];
@@ -338,6 +342,8 @@ PL[PL.length - 2].o.b = tE + 5.6;
 
 /* ---------- S11: end card ---------- */
 (function () {
+  var dim = H('div', null, null, 'left:0;top:0;width:1080px;height:1920px;background:rgba(26,14,31,.5)');
+  ovEl(tE, DUR + 1, dim, function (t, e) { e.style.opacity = u(t, tE, tE + .5); }, false);
   var ring = H('div', null, null, 'left:352px;top:300px;width:376px;height:376px;border-radius:50%;background:#1A0E1F;border:10px solid #F2A81D;overflow:hidden');
   H('img', null, null, 'width:100%;height:100%;object-fit:cover;display:block', ring).src = 'profile.jpg';
   ovEl(tE, DUR + 1, ring, function (t, e) { pop(e, t, tE, .5, 40); var pu = Math.max(0, 1 - ((t - tE) % 1.5) / .6); e.style.boxShadow = '0 0 ' + (24 + 40 * pu) + 'px rgba(242,168,29,' + (.35 + .45 * pu).toFixed(2) + ')'; });

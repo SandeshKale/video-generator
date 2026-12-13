@@ -98,7 +98,7 @@ def ev(name, tt, g, pan=0.0, pitch=1.0):
     x = fx[name]
     if pitch != 1.0: x = resample_poly(x, 100, int(100 * pitch)).astype('float32')
     put(x, tt, g, pan); EV.append((round(tt, 3), name))
-AMBG = float(os.environ.get('AMB', '.35')); K = lambda g: g * AMBG / .35
+AMBG = float(os.environ.get('AMB', '.30')); K = lambda g: g * AMBG / .35
 PE = json.load(open(A + '/page-events.json'))   # [time, kind] published by the page itself (cuts, wipes, pops, stamps, ticks)
 last = {}
 def once(kind, tt, gap): 
@@ -131,7 +131,7 @@ for m in (mL, mR):
 rain_duck = 1 - .6 * vad; L *= rain_duck; Rr *= rain_duck     # SFX bus ducks a little too
 dl = int(.013 * SR); mR[:] = np.r_[np.zeros(dl, 'float32'), mR[:-dl]] * .9 + mR * .1
 VG = float(os.environ.get('VG', '1.35'))
-MUS = float(os.environ.get('MUS', '.25')); L *= float(os.environ.get('AMB', '.35')); Rr *= float(os.environ.get('AMB', '.35'))
+MUS = float(os.environ.get('MUS', '.16')); L *= float(os.environ.get('AMB', '.30')); Rr *= float(os.environ.get('AMB', '.30'))
 # sub weight under the reveals (thin sub band in the last review): a short 49 Hz swell on the question, the tonnage, the tower count, the payoff
 def subhit(g=1.0, d=1.2):
     n = int(d * SR); tt = np.arange(n) / SR; y = np.sin(2 * np.pi * 49 * tt) * np.minimum(1, tt / .03) * np.exp(-tt / .45); return (y * g).astype('float32')
@@ -184,7 +184,7 @@ for i in range(0, N - win, win):
         a = np.sqrt((vv[i:i + win] ** 2).mean()); b = np.sqrt((rest[i:i + win] ** 2).mean()) + 1e-9; vals.append(20 * np.log10(a / b + 1e-9)); WT.append(i / SR)
 p2 = subprocess.run(['ffmpeg', '-hide_banner', '-i', A + '/final.wav', '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; j2 = json.loads(p2[p2.rfind('{'):p2.rfind('}') + 1])
 worst = sorted(zip(vals, WT))[:6]; print('worst windows', [(round(a, 1), round(b, 2)) for a, b in worst])
-rep = dict(lufs=float(j2['input_i']), true_peak=float(j2['input_tp']), voice_over_rest_db=dict(median=round(float(np.median(vals)), 1), p10=round(float(np.percentile(vals, 10)), 1), min=round(float(np.min(vals)), 1), n=len(vals)), sfx_events=len(EV), music='one continuous synth score (clock-tick pulse, ice arp that densifies with the numbers, sub pad, kick from the zero wall on, gap-only bells)', auditioned=False)
+rep = dict(lufs=float(j2['input_i']), true_peak=float(j2['input_tp']), voice_over_rest_db=dict(median=round(float(np.median(vals)), 1), p10=round(float(np.percentile(vals, 10)), 1), min=round(float(np.min(vals)), 1), n=len(vals)), sfx_events=len(EV), music='one continuous synth score (tanpura drone, dholki and ghungroo, pentatonic pluck; sparse for 1962, slow pulse for the dispute)', auditioned=False)
 json.dump(rep, open(A + '/mix-report.json', 'w'), indent=1); json.dump(EV, open(A + '/events.json', 'w')); print(json.dumps(rep, ensure_ascii=False))
 if len(sys.argv) > 2:
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', sys.argv[1], '-i', A + '/final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-t', str(DUR), '-movflags', '+faststart', sys.argv[2]], check=True); print('muxed', sys.argv[2])
