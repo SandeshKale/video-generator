@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>Golmaal 5 · nerdlogic.co</title>
+<style>
+/* Identity: "Masala Marquee" — deep plum night, hot magenta, sunflower, teal, cream ticket stock.
+   Components: cinema ticket stubs (notched + perforated), comic starburst chips, marquee bulb chase, film-strip sprocket band. */
+@font-face{font-family:YD;src:url(fonts/yatra-one-devanagari-400-normal.woff2);font-display:block}
+@font-face{font-family:YL;src:url(fonts/yatra-one-latin-400-normal.woff2);font-display:block}
+@font-face{font-family:KD;font-weight:700;src:url(fonts/khand-devanagari-700-normal.woff2);font-display:block}
+@font-face{font-family:KD;font-weight:600;src:url(fonts/khand-devanagari-600-normal.woff2);font-display:block}
+@font-face{font-family:KL;font-weight:700;src:url(fonts/khand-latin-700-normal.woff2);font-display:block}
+@font-face{font-family:KL;font-weight:600;src:url(fonts/khand-latin-600-normal.woff2);font-display:block}
+@font-face{font-family:ND;font-weight:700;src:url(fonts/noto-sans-devanagari-devanagari-700-normal.woff2);font-display:block}
+@font-face{font-family:BG;src:url(fonts/bungee-latin-400-normal.woff2);font-display:block}
+:root{--plum:#1B0F1F;--mag:#FF2E88;--sun:#FFD23F;--teal:#00C2A8;--cream:#FFF4E0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:#1B0F1F;overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#1B0F1F;font-family:KD,KL,ND,sans-serif;color:var(--cream)}
+.abs{position:absolute}
+#foot{inset:0}
+.pl{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;display:none}
+.pl video{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 40%}
+.pl .tint{position:absolute;inset:0;mix-blend-mode:multiply}
+.pl .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(27,15,31,0) 42%,rgba(27,15,31,.6) 100%)}
+#sc{inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(27,15,31,.62) 0%,rgba(27,15,31,.10) 17%,rgba(27,15,31,0) 40%,rgba(27,15,31,.12) 60%,rgba(27,15,31,.78) 73%,rgba(27,15,31,.97) 78%,#1B0F1F 100%)}
+#glow{inset:0;pointer-events:none;mix-blend-mode:screen}
+#grain{inset:-40px;opacity:.06;mix-blend-mode:screen;pointer-events:none}
+#strip{left:0;top:96px;width:1080px;height:44px;overflow:hidden;opacity:.55}
+#strip i{position:absolute;top:10px;width:30px;height:24px;border-radius:5px;background:rgba(255,244,224,.0);box-shadow:inset 0 0 0 3px rgba(255,244,224,.55)}
+#ov{inset:0;pointer-events:none}
+#ov>*{position:absolute}
+/* ticket stub */
+.tw{filter:drop-shadow(0 12px 20px rgba(0,0,0,.55))}
+.tkt{display:flex;align-items:stretch;background:var(--cream);color:var(--plum);
+ -webkit-mask:radial-gradient(circle at 0 50%,#0000 17px,#000 18px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 17px,#000 18px) right/51% 100% no-repeat}
+.tkt .bd{padding:16px 30px 14px 38px}
+.tkt .stub{border-left:4px dashed rgba(27,15,31,.35);padding:12px 30px 12px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--sun)}
+.tkt.mg{background:var(--mag);color:var(--cream)}
+.tkt.mg .stub{background:var(--plum);color:var(--sun);border-left-color:rgba(255,244,224,.5)}
+.tkt.dk{background:var(--plum);color:var(--cream);box-shadow:inset 0 0 0 3px rgba(255,210,63,.7)}
+.yd{font-family:YD,YL,sans-serif;font-weight:400;line-height:1.18}
+.kd{font-family:KD,KL,sans-serif;font-weight:700;line-height:1.1}
+.bg{font-family:BG,sans-serif;line-height:1;letter-spacing:.02em}
+.lab{font-family:KD,KL,sans-serif;font-weight:600;font-size:26px;letter-spacing:.06em;line-height:1}
+/* starburst chip */
+.bw{filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
+.burst{background:var(--sun);color:var(--plum);display:flex;align-items:center;justify-content:center;text-align:center;
+ clip-path:polygon(50% 0%,58% 9%,69% 3%,73% 14%,85% 12%,84% 24%,96% 27%,90% 38%,100% 46%,91% 54%,98% 65%,86% 69%,88% 81%,76% 81%,72% 93%,61% 88%,50% 98%,39% 88%,28% 93%,24% 81%,12% 81%,14% 69%,2% 65%,9% 54%,0% 46%,10% 38%,4% 27%,16% 24%,15% 12%,27% 14%,31% 3%,42% 9%)}
+.burst.mg{background:var(--mag);color:var(--cream)}
+.burst.tl{background:var(--teal);color:var(--plum)}
+.bulbs{position:absolute;left:0;right:0;height:16px;display:flex;justify-content:space-between;padding:0 26px}
+.bulbs b{display:block;width:14px;height:14px;border-radius:50%;background:#fff6c8}
+#cap{left:150px;width:768px;top:1344px;height:132px;display:flex;align-items:center;justify-content:center}
+#cap .pill{background:rgba(27,15,31,.9);border:2px solid rgba(255,210,63,.35);border-radius:22px;padding:12px 26px 10px;text-align:center;font-family:ND,KL,sans-serif;font-weight:700;font-size:46px;line-height:1.3;color:var(--cream)}
+#cap .pill b{font-weight:700}
+#cap .pill b.on{color:var(--sun)}
+#cap .pill b.done{color:#e6d9c4}
+#cap .acc{height:5px;background:var(--mag);border-radius:3px;margin-top:8px}
+#ai{left:150px;top:156px}
+#ai span{display:block;font-family:KD,sans-serif;font-weight:600;font-size:24px;white-space:nowrap;letter-spacing:.04em;color:var(--teal);border:2px solid rgba(0,194,168,.7);border-radius:8px;padding:3px 12px 1px;background:rgba(27,15,31,.62)}
+</style></head>
+<body>
+<div id="st">
+ <div id="foot" class="abs"></div>
+ <div id="sc" class="abs"></div>
+ <canvas id="glow" class="abs" width="270" height="480" style="width:1080px;height:1920px"></canvas>
+ <div id="strip" class="abs"></div>
+ <div id="ov" class="abs"></div>
+ <div id="ai" class="abs"><span>AI दृश्य · असली कलाकार नहीं</span></div>
+ <div id="cap" class="abs"></div>
+ <canvas id="grain" class="abs" width="270" height="480" style="width:1160px;height:2000px"></canvas>
+</div>
+<script src="timing.js"></script>
+<script>
+/* ============ SHOT LIST (24 x 2.5 s) ============
+   Each slot: clip (site/v/<f>.webm), offset into the clip, grade tint, scale, flip.
+   Shot 09 (s09) is a GENERIC villain PLACEHOLDER, never Akshay Kumar's real look. Slots 1, 10, 11 use it.
+   To swap after the 18 Dec trailer: replace clips/golmaal-shot09.mp4, delete site/v/s09.webm, run tools/prep_clips.sh, re-render.
+   s01 and s22 only use 0.0-2.5 s of the clip (later frames show gibberish shop-sign glyphs). */
+var SLOT = 2.5;
+var SHOTS = [
+ { f: 's01', off: 0.0, tint: '#fff0e2', sc: 1.04, drift: .05, fd: .1 },            // 0  hook: gang on one bike
+ { f: 's09', off: 3.4, tint: '#5a4a78', sc: 1.12, drift: .04, dark: .55 },          // 1  villain teaser, darkened silhouette
+ { f: 's02', off: 0.3, tint: '#ffe0d0', sc: 1.04, drift: .05 },                     // 2  old cinema, projector beam
+ { f: 's20', off: 0.3, tint: '#fff0dc', sc: 1.04, drift: .04 },                     // 3  audience laughing
+ { f: 's05', off: 0.2, tint: '#ffeedd', sc: 1.06, drift: .03 },                     // 4  car chaos
+ { f: 's03', off: 0.3, tint: '#fff2e4', sc: 1.04, drift: .04 },                     // 5  mansion slapstick
+ { f: 's07', off: 0.0, tint: '#fff0e0', sc: 1.04, drift: .04 },                     // 6  homecoming hug
+ { f: 's15', off: 0.2, tint: '#f6f0e6', sc: 1.05, drift: .04 },                     // 7  jeep road trip
+ { f: 's14', off: 0.2, tint: '#ffe8cf', sc: 1.04, drift: .05 },                     // 8  bungalow, no people
+ { f: 's07', off: 3.0, tint: '#ffe6d6', sc: 1.16, flip: true, drift: .03 },         // 9  hug, mirrored punch-in
+ { f: 's09', off: 0.3, tint: '#ece0ff', sc: 1.04, drift: .04 },                     // 10 villain placeholder walks in
+ { f: 's09', off: 2.9, tint: '#ffd6ea', sc: 1.32, flip: true, oy: 60, drift: .04 }, // 11 villain placeholder punch-in
+ { f: 's05', off: 3.2, tint: '#ffe9d2', sc: 1.08, flip: true, drift: .03 },         // 12 car lands, dust
+ { f: 's12', off: 0.2, tint: '#fff0e2', sc: 1.04, drift: .04 },                     // 13 three lookalikes pointing
+ { f: 's17', off: 0.2, tint: '#fff0de', sc: 1.04, drift: .04 },                     // 14 dinner chaos
+ { f: 's03', off: 3.0, tint: '#ffe4ea', sc: 1.14, flip: true, drift: .03 },         // 15 slapstick, mirrored
+ { f: 's20', off: 3.0, tint: '#ffe6d8', sc: 1.12, flip: true, drift: .03 },         // 16 audience, mirrored
+ { f: 's14', off: 3.0, tint: '#ffdcc8', sc: 1.12, drift: .03 },                     // 17 bungalow push-in
+ { f: 's12', off: 3.0, tint: '#ffe8f0', sc: 1.14, flip: true, drift: .03 },         // 18 lookalikes, mirrored
+ { f: 's17', off: 3.0, tint: '#ffeedc', sc: 1.12, flip: true, drift: .03 },         // 19 dinner, mirrored
+ { f: 's15', off: 3.2, tint: '#f0f2e8', sc: 1.12, flip: true, drift: .03 },         // 20 jeep, mirrored
+ { f: 's22', off: 0.0, tint: '#fff0e2', sc: 1.06, drift: .05, fd: .1 },            // 21 loop echo: gang on bike again
+ { f: 's02', off: 3.0, tint: '#ffd9cc', sc: 1.14, flip: true, drift: .03 },         // 22 cinema, mirrored
+ { f: 's01', off: 0.2, tint: '#d9b8d8', sc: 1.1, blur: 16, dark: .5, last: true }   // 23 end card backdrop, blurred
+];
+
+var DUR = window.TIMING.dur; window.__reelDurationSec = DUR; window.__ready = false;
+var G = window.TIMING.groups, GI = {}; G.forEach(function (g, i) { GI[g.id] = i; });
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function u(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+function eo(x) { return 1 - Math.pow(1 - x, 3); }
+function eb(x) { var c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+function $(id) { return document.getElementById(id); }
+function H(tag, cls, html, st, par) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (st) e.style.cssText = st; if (par) par.appendChild(e); return e; }
+function hash(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function WS(g, i) { var w = G[GI[g]].words; return w[Math.min(i, w.length - 1)][1]; }
+var ov = $('ov'), foot = $('foot');
+
+/* ---------- footage: one <video> per slot, seeked as a pure function of t ---------- */
+var PL = [];
+SHOTS.forEach(function (o, i) {
+  o.a = i * SLOT; o.b = o.last ? DUR : (i + 1) * SLOT;
+  var d = H('div', 'pl', null, null, foot), v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = 'v/' + o.f + '.webm'; d.appendChild(v);
+  if (o.blur) v.style.filter = 'blur(' + o.blur + 'px)';
+  H('div', 'tint', null, 'background:' + (o.tint || '#fff'), d); H('div', 'vig', null, null, d);
+  if (o.dark) H('div', null, null, 'position:absolute;inset:0;background:#1B0F1F;opacity:' + o.dark, d);
+  PL.push({ d: d, v: v, o: o });
+});
+var FADE = .14;
+function seekVid(v, tt) { return new Promise(function (res) { if (!v.duration) { res(); return; } tt = Math.min(Math.max(tt, 0), v.duration - .06); if (Math.abs(v.currentTime - tt) < 1e-3) { res(); return; } var f = function () { v.removeEventListener('seeked', f); res(); }; v.addEventListener('seeked', f); v.currentTime = tt; }); }
+function updPlacements(t) {
+  var jobs = [];
+  PL.forEach(function (p, i) {
+    var o = p.o, FD = o.fd == null ? FADE : o.fd, act = t >= o.a - (i ? FD : 0) && t <= o.b + FD;
+    if (!act) { p.d.style.display = 'none'; return; }
+    p.d.style.display = 'block';
+    var fi = i ? eo(u(t, o.a - FD, o.a)) : 1, fo = o.last ? 0 : eo(u(t, o.b, o.b + FD)); p.d.style.opacity = (fi * (1 - fo)).toFixed(3);
+    p.d.style.zIndex = i;
+    var k = (o.sc || 1) * (1 + .03 * (1 - fi)) * (1 + (o.drift || 0) * u(t, o.a, o.b));
+    p.v.style.transform = 'translate(' + (o.ox || 0) + 'px,' + (o.oy || 0) + 'px) scale(' + (o.flip ? -k : k) + ',' + k + ')';
+    var x = (o.off || 0) + Math.max(0, t - o.a); x = Math.min(x, 5.95); var tt = Math.floor(x * 30 + 1e-6) / 30 + 1 / 60;
+    jobs.push(seekVid(p.v, tt));
+  });
+  return Promise.all(jobs);
+}
+
+/* ---------- ambient: sprocket band, marquee glow, grain ---------- */
+var strip = $('strip'), SP = [];
+for (var i = 0; i < 26; i++) SP.push(H('i', null, null, 'left:0', strip));
+var gl = $('glow').getContext('2d');
+function drawGlow(t) {
+  gl.clearRect(0, 0, 270, 480);
+  var x = 135 + 60 * Math.sin(t * .6), y = 120 + 30 * Math.cos(t * .45);
+  var g1 = gl.createRadialGradient(x, y, 4, x, y, 170); g1.addColorStop(0, 'rgba(255,46,136,.16)'); g1.addColorStop(1, 'rgba(255,46,136,0)'); gl.fillStyle = g1; gl.fillRect(0, 0, 270, 480);
+  var x2 = 135 - 70 * Math.sin(t * .5 + 1), y2 = 300 + 25 * Math.sin(t * .7);
+  var g2 = gl.createRadialGradient(x2, y2, 4, x2, y2, 150); g2.addColorStop(0, 'rgba(255,210,63,.10)'); g2.addColorStop(1, 'rgba(255,210,63,0)'); gl.fillStyle = g2; gl.fillRect(0, 0, 270, 480);
+}
+var gcx = $('grain').getContext('2d'), gimg = gcx.createImageData(270, 480);
+function drawGrain(t) { var f = Math.floor(t * 24), d = gimg.data; for (var i = 0; i < 270 * 480; i++) { var v = hash(i * .37 + f * 91.7) * 255; d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v; d[i * 4 + 3] = 255; } gcx.putImageData(gimg, 0, 0); }
+
+/* ---------- overlay helpers ---------- */
+var ACT = [];
+function ovEl(t0, t1, el, upd) { ov.appendChild(el); ACT.push({ el: el, t0: t0, t1: t1, upd: upd }); return el; }
+function tkt(cls, body, stub, st) { var w = H('div', 'tw', null, st); var k = H('div', 'tkt ' + (cls || ''), null, null, w); H('div', 'bd', body, null, k); if (stub) H('div', 'stub', stub, null, k); return w; }
+function burst(cls, html, w, h, st) { var o = H('div', 'bw', null, st + ';width:' + w + 'px;height:' + h + 'px'); H('div', 'burst ' + (cls || ''), html, 'width:100%;height:100%', o); return o; }
+function pop(el, t, a, d, dy) { var x = u(t, a, a + (d || .35)); var e = eb(x); el.style.opacity = clamp(x * 3, 0, 1); el.style.transform = 'translateY(' + ((1 - e) * (dy == null ? 28 : dy)) + 'px) scale(' + (.92 + .08 * e) + ')'; return x; }
+function spin(el, t, a, rot) { var x = u(t, a, a + .4), e = eb(x); el.style.opacity = clamp(x * 3, 0, 1); el.style.transform = 'scale(' + (.4 + .6 * e) + ') rotate(' + ((rot || -8) + 3 * Math.sin(t * 2.2)) + 'deg)'; return x; }
+function exitF(el, t, t1) { var o = 1 - u(t, t1 - .18, t1); if (o < 1) el.style.opacity = Math.min(+el.style.opacity || 0, o); }
+function sa(i) { return i * SLOT; } function sb(i) { return (i + 1) * SLOT; }
+// cue inside slot i: the spoken word if it falls in the slot, else early in the slot
+function cue(i, w) { return clamp(w == null ? sa(i) + .2 : w - .1, sa(i) + .05, sb(i) - .9); }
+function bulbs(par, top, n) { var r = H('div', 'bulbs', null, 'top:' + top + 'px', par); var bs = []; for (var k = 0; k < n; k++) bs.push(H('b', null, null, null, r)); return bs; }
+function chase(bs, t) { bs.forEach(function (b, k) { var on = (Math.floor(t * 8) + k) % 3 === 0; b.style.background = on ? '#fff6c8' : 'rgba(255,246,200,.28)'; b.style.boxShadow = on ? '0 0 10px 3px rgba(255,210,63,.9)' : 'none'; }); }
+function ticketIn(el, t, a, t1) { pop(el, t, a); exitF(el, t, t1); }
+
+/* ====================== SLOTS ====================== */
+// 0: hook headline with marquee bulbs
+(function () {
+  var a = .1, t1 = sb(0) + .05;
+  var w = tkt('', '<div class="kd" style="font-size:44px;color:#b3135d">20 साल बाद,</div><div class="yd" style="font-size:96px">वही गैंग!</div>', '<div class="bg" style="font-size:22px">ADMIT</div><div class="bg" style="font-size:48px;margin-top:6px">05</div>', 'left:150px;top:300px');
+  var b1 = bulbs(w, -26, 14), b2 = bulbs(w, null, 14); b2[0].parentNode.style.bottom = '-26px';
+  ovEl(0, t1, w, function (t, e) { pop(e, t, a, .4, 40); chase(b1, t); chase(b2, t + .25); exitF(e, t, t1); });
+})();
+// 1: villain teaser
+(function () {
+  var a = cue(1, WS('g1', 12)), t1 = sb(1) + .05;
+  var b = burst('mg', '<div class="yd" style="font-size:62px;line-height:1.1">नया<br>विलेन?</div>', 380, 380, 'left:360px;top:420px');
+  ovEl(sa(1), t1, b, function (t, e) { spin(e, t, a, -7); exitF(e, t, t1); });
+})();
+// 2: title ticket + date chip
+(function () {
+  var t1 = sb(2) + .05;
+  var w = tkt('mg', '<div class="lab" style="color:#ffd23f">अब सिनेमाघरों की ओर</div><div class="yd" style="font-size:92px">गोलमाल 5</div>', '<div class="bg" style="font-size:22px">JAN</div><div class="bg" style="font-size:58px;margin-top:4px">08</div>', 'left:150px;top:300px');
+  ovEl(sa(2), t1, w, function (t, e) { ticketIn(e, t, sa(2) + .1, t1); });
+  var c = tkt('', '<div class="kd" style="font-size:46px">8 जनवरी को रिलीज़</div>', null, 'left:180px;top:560px');
+  ovEl(sa(2), t1, c, function (t, e) { ticketIn(e, t, cue(2, WS('g2', 2)), t1); });
+})();
+// 3: Rohit Shetty since 2006
+(function () {
+  var t1 = sb(3) + .05;
+  var w = tkt('dk', '<div class="lab" style="color:#00C2A8">डायरेक्टर</div><div class="yd" style="font-size:72px">रोहित शेट्टी</div>', '<div class="lab" style="color:#1B0F1F">से</div><div class="bg" style="font-size:44px;margin-top:6px;color:#1B0F1F">2006</div>', 'left:150px;top:300px');
+  ovEl(sa(3), t1, w, function (t, e) { ticketIn(e, t, cue(3, WS('g2', 7)), t1); });
+})();
+// 4-5: cast list card (names light up as spoken), then "poori gang" chip
+(function () {
+  var t0 = sa(4), t1 = sb(5) + .05;
+  var N = ['अजय', 'अरशद', 'तुषार', 'श्रेयस', 'कुणाल'];
+  var body = '<div class="lab" style="color:#b3135d;margin-bottom:8px">वापस आ रही गैंग</div><div style="display:flex;flex-wrap:wrap;gap:6px 26px;width:560px">' + N.map(function (n, i) { return '<span class="yd" id="cn' + i + '" style="font-size:58px">' + n + '</span>'; }).join('') + '</div>';
+  var w = tkt('', body, null, 'left:150px;top:290px');
+  ovEl(t0, t1, w, function (t, e) {
+    pop(e, t, clamp(WS('g3', 0) - .35, t0 + .05, t0 + 1.2), .35);
+    N.forEach(function (n, i) { var on = t >= WS('g3', i) - .05; var el = document.getElementById('cn' + i); el.style.color = on ? '#1B0F1F' : 'rgba(27,15,31,.22)'; el.style.transform = 'scale(' + (1 + .08 * Math.max(0, 1 - Math.abs(t - WS('g3', i)) / .3)) + ')'; });
+    exitF(e, t, t1);
+  });
+  var c = burst('', '<div class="kd" style="font-size:44px;line-height:1.05">पूरी गैंग<br>फिर साथ!</div>', 330, 330, 'left:590px;top:640px');
+  ovEl(sa(5), t1, c, function (t, e) { spin(e, t, cue(5, WS('g3', 6)), 6); exitF(e, t, t1); });
+})();
+// 6: big news: Sharman wapas
+(function () {
+  var t1 = sb(6) + .05;
+  var b = burst('', '<div class="kd" style="font-size:40px;line-height:1">बड़ी<br>खबर!</div>', 250, 250, 'left:668px;top:250px');
+  ovEl(sa(6), t1, b, function (t, e) { spin(e, t, sa(6) + .05, 8); exitF(e, t, t1); });
+  var w = tkt('mg', '<div class="yd" style="font-size:78px">शरमन जोशी</div><div class="kd" style="font-size:46px;color:#FFD23F">वापस!</div>', null, 'left:150px;top:470px');
+  ovEl(sa(6), t1, w, function (t, e) { ticketIn(e, t, cue(6, WS('g3', 15)), t1); });
+})();
+// 7: Laxman in the first film
+(function () {
+  var t1 = sb(7) + .05;
+  var w = tkt('', '<div class="lab" style="color:#b3135d">पहली गोलमाल</div><div class="yd" style="font-size:80px">लक्ष्मण</div>', '<div class="bg" style="font-size:44px">2006</div>', 'left:150px;top:300px');
+  ovEl(sa(7), t1, w, function (t, e) { ticketIn(e, t, cue(7, WS('g4', 0)), t1); });
+})();
+// 8: timeline 2006 -> 2027, three films without him
+(function () {
+  var t0 = sa(8), t1 = sb(8) + .05;
+  var Y = [['2006', 1], ['2008', 0], ['2010', 0], ['2017', 0], ['2027', 1]];
+  var box = H('div', null, null, 'left:150px;top:300px;width:780px;height:300px');
+  var line = H('div', null, null, 'position:absolute;left:40px;top:96px;height:6px;width:0;background:#FFF4E0;border-radius:3px', box);
+  var dots = Y.map(function (y, i) {
+    var x = 40 + i * 175;
+    var d = H('div', null, null, 'position:absolute;left:' + (x - 26) + 'px;top:73px;width:52px;height:52px;border-radius:50%;background:' + (y[1] ? '#FFD23F' : '#1B0F1F') + ';box-shadow:0 0 0 5px ' + (y[1] ? '#FFF4E0' : 'rgba(255,244,224,.5)') + ';display:flex;align-items:center;justify-content:center;font-family:BG;font-size:26px;color:#FF2E88', box);
+    if (!y[1]) d.textContent = '×';
+    var l = H('div', 'bg', y[0], 'position:absolute;left:' + (x - 60) + 'px;top:0;width:120px;text-align:center;font-size:34px;color:' + (y[1] ? '#FFD23F' : '#FFF4E0') + ';text-shadow:0 3px 10px rgba(0,0,0,.7)', box);
+    return [d, l];
+  });
+  var tag = tkt('mg', '<div class="kd" style="font-size:44px">तीन फ़िल्मों तक गायब</div>', null, 'position:absolute;left:120px;top:170px');
+  box.appendChild(tag);
+  ovEl(t0, t1, box, function (t, e) {
+    e.style.opacity = eo(u(t, t0, t0 + .25)); var q = eo(u(t, t0 + .05, t0 + 1.3));
+    line.style.width = (700 * q) + 'px';
+    dots.forEach(function (d, i) { var k = u(q, i / 5, i / 5 + .2); d[0].style.opacity = k; d[1].style.opacity = k; d[0].style.transform = 'scale(' + (.5 + .5 * eb(k)) + ')'; });
+    pop(tag, t, cue(8, WS('g4', 6)), .35); exitF(e, t, t1);
+  });
+})();
+// 9: back in the gang after 20 years
+(function () {
+  var t1 = sb(9) + .05;
+  var w = tkt('', '<div class="kd" style="font-size:44px;color:#b3135d">20 साल बाद</div><div class="yd" style="font-size:70px">फिर गैंग में</div>', '<div class="bg" style="font-size:40px">2027</div>', 'left:150px;top:300px');
+  ovEl(sa(9), t1, w, function (t, e) { ticketIn(e, t, cue(9, WS('g4', 11)), t1); });
+})();
+// 10: Akshay Kumar name card, with the placeholder disclaimer
+(function () {
+  var t1 = sb(10) + .05;
+  var w = tkt('dk', '<div class="lab" style="color:#FF2E88">गैंग के सामने</div><div class="yd" style="font-size:80px">अक्षय कुमार</div>', null, 'left:150px;top:300px');
+  ovEl(sa(10), t1, w, function (t, e) { ticketIn(e, t, cue(10, WS('g5', 6)), t1); });
+  var d = H('div', 'kd', 'प्रतीकात्मक AI दृश्य · असली लुक नहीं', 'left:150px;top:560px;font-size:28px;font-weight:600;color:#FFF4E0;background:rgba(27,15,31,.78);padding:6px 14px 2px;border-radius:8px;border:2px solid rgba(255,46,136,.7);white-space:nowrap');
+  ovEl(sa(10), t1, d, function (t, e) { ticketIn(e, t, cue(10, WS('g5', 6)) + .15, t1); });
+})();
+// 11: reportedly a comic villain
+(function () {
+  var t1 = sb(11) + .05;
+  var b = burst('', '<div class="kd" style="font-size:34px;line-height:1.05">रिपोर्ट्स के<br>मुताबिक</div>', 270, 270, 'left:648px;top:250px');
+  ovEl(sa(11), t1, b, function (t, e) { spin(e, t, cue(11, WS('g5', 8)), -6); exitF(e, t, t1); });
+  var w = tkt('mg', '<div class="yd" style="font-size:80px">कॉमिक विलेन?</div>', null, 'left:150px;top:540px');
+  ovEl(sa(11), t1, w, function (t, e) { ticketIn(e, t, cue(11, WS('g5', 12)), t1); });
+  var d = H('div', 'kd', 'प्रतीकात्मक AI दृश्य · असली लुक नहीं', 'left:150px;top:760px;font-size:28px;font-weight:600;color:#FFF4E0;background:rgba(27,15,31,.78);padding:6px 14px 2px;border-radius:8px;border:2px solid rgba(255,46,136,.7);white-space:nowrap');
+  ovEl(sa(11), t1, d, function (t, e) { e.style.opacity = eo(u(t, sa(11), sa(11) + .2)); exitF(e, t, t1); });
+})();
+// 12: gang vs villain
+(function () {
+  var t1 = sb(12) + .05;
+  var w = tkt('', '<div class="yd" style="font-size:78px">गैंग <span style="color:#FF2E88">बनाम</span> विलेन</div>', null, 'left:150px;top:300px');
+  ovEl(sa(12), t1, w, function (t, e) { ticketIn(e, t, sa(12) + .15, t1); });
+})();
+// 13: three Laxmans together
+(function () {
+  var t1 = sb(13) + .05;
+  var w = tkt('', '<div class="lab" style="color:#b3135d">गोलमाल के तीनों</div><div class="yd" style="font-size:80px">लक्ष्मण</div>', '<div class="bg" style="font-size:72px">×3</div>', 'left:150px;top:300px');
+  ovEl(sa(13), t1, w, function (t, e) { ticketIn(e, t, cue(13, WS('g6', 0)), t1); });
+  var b = burst('tl', '<div class="kd" style="font-size:40px;line-height:1.05">पहली बार<br>साथ</div>', 280, 280, 'left:640px;top:600px');
+  ovEl(sa(13), t1, b, function (t, e) { spin(e, t, cue(13, WS('g6', 4)), 7); exitF(e, t, t1); });
+})();
+// 14: Rohit Shetty madness
+(function () {
+  var t1 = sb(14) + .05;
+  var b = burst('mg', '<div class="kd" style="font-size:36px;line-height:1.05">रोहित शेट्टी<br>का पागलपन</div>', 360, 360, 'left:360px;top:300px');
+  ovEl(sa(14), t1, b, function (t, e) { spin(e, t, cue(14, WS('g6', 10)), -5); exitF(e, t, t1); });
+})();
+// 15: story hidden, chaos certain
+(function () {
+  var t1 = sb(15) + .05;
+  var a1 = tkt('dk', '<div class="kd" style="font-size:46px">कहानी: <span style="color:#00C2A8">छुपी</span></div>', null, 'left:150px;top:300px');
+  var a2 = tkt('mg', '<div class="kd" style="font-size:46px">हंगामा: <span style="color:#FFD23F">पक्का</span></div>', null, 'left:330px;top:440px');
+  ovEl(sa(15), t1, a1, function (t, e) { ticketIn(e, t, cue(15, WS('g6', 15)), t1); });
+  ovEl(sa(15), t1, a2, function (t, e) { ticketIn(e, t, Math.max(cue(15, WS('g6', 15)) + .5, cue(15, WS('g6', 20))), t1); });
+})();
+// 16: tomorrow in cinemas
+(function () {
+  var t1 = sb(16) + .05;
+  var w = tkt('mg', '<div class="lab" style="color:#FFD23F">कल से</div><div class="yd" style="font-size:72px">सिनेमाघरों में</div>', '<div class="bg" style="font-size:22px">JAN</div><div class="bg" style="font-size:56px;margin-top:4px">08</div>', 'left:150px;top:300px');
+  ovEl(sa(16), t1, w, function (t, e) { ticketIn(e, t, cue(16, WS('g7', 0)), t1); });
+})();
+// 17: friend, foe or the biggest golmaal
+(function () {
+  var t1 = sb(17) + .05;
+  var O = [['दोस्त?', '', 6, 150, 300], ['दुश्मन?', 'mg', 8, 420, 420], ['या गोलमाल?', 'dk', 13, 220, 560]];
+  O.forEach(function (o) {
+    var w = tkt(o[1], '<div class="yd" style="font-size:60px">' + o[0] + '</div>', null, 'left:' + o[3] + 'px;top:' + o[4] + 'px');
+    ovEl(sa(17), t1, w, function (t, e) { ticketIn(e, t, cue(17, WS('g7', o[2])), t1); });
+  });
+})();
+// 18: the question
+(function () {
+  var t1 = sb(18) + .05;
+  var w = tkt('', '<div class="yd" style="font-size:66px;width:600px;line-height:1.15">अक्षय गैंग को <span style="color:#d0145f">हरा पाएँगे?</span></div>', '<div class="bg" style="font-size:80px">?</div>', 'left:150px;top:300px');
+  ovEl(sa(18), t1, w, function (t, e) { ticketIn(e, t, cue(18, WS('g8', 0)), t1); });
+})();
+// 19: comment
+(function () {
+  var t1 = sb(19) + .05;
+  var b = burst('', '<div class="kd" style="font-size:44px;line-height:1.05">कमेंट में<br>बताओ</div>', 340, 340, 'left:370px;top:330px');
+  ovEl(sa(19), t1, b, function (t, e) { spin(e, t, cue(19, WS('g8', 9)), -6); exitF(e, t, t1); });
+})();
+// 20: send to a friend
+(function () {
+  var t1 = sb(20) + .05;
+  var w = tkt('mg', '<div class="yd" style="font-size:66px">दोस्त को भेजो</div><div class="kd" style="font-size:38px;color:#FFD23F">जो गोलमाल का फ़ैन है</div>', '<div class="bg" style="font-size:60px">&gt;</div>', 'left:150px;top:300px');
+  ovEl(sa(20), t1, w, function (t, e) { ticketIn(e, t, cue(20, WS('g8', 12)), t1); });
+})();
+// 21: loop echo, release date stamp
+(function () {
+  var t1 = sb(21) + .05;
+  var s = H('div', null, '<div class="yd" style="font-size:90px;color:#FF2E88;line-height:1">8 जनवरी</div><div class="bg" style="font-size:30px;color:#FF2E88;margin-top:6px;letter-spacing:.12em">GOLMAAL 5</div>', 'left:270px;top:330px;padding:22px 40px 18px;border:8px solid #FF2E88;border-radius:18px;text-align:center;background:rgba(255,244,224,.9)');
+  ovEl(sa(21), t1, s, function (t, e) { var x = u(t, sa(21) + .15, sa(21) + .45); var k = eb(x); e.style.opacity = clamp(x * 3, 0, 1); e.style.transform = 'rotate(' + (-8 + 2 * Math.sin(t * 1.7)) + 'deg) scale(' + (1.8 - .8 * k) + ')'; exitF(e, t, t1); });
+})();
+// 22: like / share / subscribe
+(function () {
+  var t1 = sb(22) + .1;
+  var row = H('div', null, null, 'left:150px;top:330px;width:780px;display:flex;gap:22px'); row.dataset.d = 'flex';
+  var B = [['लाइक', 22, 200], ['शेयर', 23, 200], ['सब्सक्राइब', 25, 310]];
+  var els = B.map(function (b) { return H('div', 'kd', b[0], 'width:' + b[2] + 'px;height:104px;border-radius:52px;background:#FFF4E0;color:#1B0F1F;font-size:44px;display:flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:0 10px 20px rgba(0,0,0,.5)', row); });
+  ovEl(sa(22), t1, row, function (t, e) {
+    e.style.opacity = eo(u(t, sa(22), sa(22) + .2));
+    B.forEach(function (b, i) { var c = cue(22, WS('g8', b[1])) + i * .05, k = u(t, c, c + .3), on = t >= c; els[i].style.transform = 'scale(' + (.85 + .15 * eb(k)) + ')'; els[i].style.background = on ? (i === 2 ? '#FF2E88' : '#FFD23F') : 'rgba(255,244,224,.85)'; els[i].style.color = on && i === 2 ? '#FFF4E0' : '#1B0F1F'; });
+    exitF(e, t, t1);
+  });
+})();
+// 23: end card (nerdlogic profile logo, never a personal photo)
+(function () {
+  var t0 = sa(23), t1 = DUR + .1;
+  var card = H('div', null, null, 'left:0;top:0;width:1080px;height:1500px');
+  var ring = H('div', null, null, 'position:absolute;left:358px;top:330px;width:364px;height:364px;border-radius:50%;background:#1B0F1F;border:10px solid #FFD23F;overflow:hidden;box-shadow:0 0 40px rgba(255,210,63,.45)', card);
+  H('img', null, null, 'width:100%;height:100%;object-fit:cover;display:block', ring).src = 'nerdlogic-logo.jpg';
+  var bl = bulbs(card, 300, 1); // placeholder for structure
+  bl[0].parentNode.remove();
+  var bulbRing = [];
+  for (var k = 0; k < 24; k++) { var ang = k / 24 * Math.PI * 2; bulbRing.push(H('b', null, null, 'position:absolute;display:block;width:16px;height:16px;border-radius:50%;left:' + (540 - 8 + Math.cos(ang) * 214).toFixed(1) + 'px;top:' + (512 - 8 + Math.sin(ang) * 214).toFixed(1) + 'px', card)); }
+  H('div', 'bg', 'nerdlogic.co', 'position:absolute;left:150px;top:770px;width:780px;text-align:center;font-size:66px;color:#FFD23F;text-shadow:0 4px 16px rgba(0,0,0,.7)', card);
+  H('div', 'kd', 'फ़िल्म, विज्ञान और टेक की कहानियाँ', 'position:absolute;left:150px;top:870px;width:780px;text-align:center;font-size:44px;font-weight:600;color:#FFF4E0;text-shadow:0 3px 12px rgba(0,0,0,.7)', card);
+  var row = H('div', null, null, 'position:absolute;left:150px;top:980px;width:780px;height:100px;display:flex;justify-content:center;gap:24px', card);
+  [['लाइक', 190], ['शेयर', 190], ['सब्सक्राइब', 300]].forEach(function (b, i) { H('div', 'kd', b[0], 'width:' + b[1] + 'px;height:100px;border-radius:50px;background:' + (i === 2 ? '#FF2E88' : '#FFD23F') + ';color:' + (i === 2 ? '#FFF4E0' : '#1B0F1F') + ';font-size:42px;display:flex;align-items:center;justify-content:center', row); });
+  ovEl(t0, t1, card, function (t, e) { var x = eo(u(t, t0, t0 + .4)); e.style.opacity = x; ring.style.transform = 'scale(' + (.85 + .15 * eb(u(t, t0, t0 + .45)) + .012 * Math.sin(t * 3)) + ')'; chase(bulbRing, t); });
+})();
+
+/* ---------- captions ---------- */
+var PAGES = [];
+G.forEach(function (g, gi) { var cur = [], len = 0; g.words.forEach(function (w) { var l = w[0].length + 1; if (len + l > 28 && cur.length) { PAGES.push({ g: gi, ws: cur }); cur = []; len = 0; } cur.push(w); len += l; }); if (cur.length) PAGES.push({ g: gi, ws: cur }); });
+var capEl = $('cap'), capKey = -1, CAP_END = sa(23) - .05;
+function updCaps(t) {
+  var pg = null, pi = -1;
+  if (t < CAP_END) for (var i = 0; i < PAGES.length; i++) { var p = PAGES[i], a = p.ws[0][1], b = p.ws[p.ws.length - 1][2]; var nxt = PAGES[i + 1]; var hold = nxt && nxt.g === p.g ? nxt.ws[0][1] : b + .35; if (t >= a - .05 && t < hold) { pg = p; pi = i; break; } }
+  if (!pg) { capEl.innerHTML = ''; capKey = -1; return; }
+  if (capKey !== pi) { capKey = pi; capEl.innerHTML = '<div class="pill"><div id="cw"></div><div class="acc" id="cacc"></div></div>'; var cw = $('cw'); pg.ws.forEach(function (w) { H('b', null, w[0] + ' ', null, cw); }); }
+  var cw2 = $('cw');
+  pg.ws.forEach(function (w, i) { cw2.children[i].className = t >= w[2] ? 'done' : t >= w[1] ? 'on' : ''; });
+  var a = pg.ws[0][1], bb = pg.ws[pg.ws.length - 1][2]; $('cacc').style.width = (100 * clamp((t - a) / (bb - a), 0, 1)) + '%';
+}
+
+window.__seek = function (t) {
+  t = Math.max(0, Math.min(DUR, t));
+  drawGlow(t); drawGrain(t);
+  SP.forEach(function (s, i) { s.style.left = (((i * 44 - t * 60) % 1144) + 1144) % 1144 - 44 + 'px'; });
+  ACT.forEach(function (a) { var on = t >= a.t0 - .02 && t <= a.t1; a.el.style.display = on ? (a.el.dataset.d || 'block') : 'none'; if (on) a.upd(t, a.el); });
+  updCaps(t);
+  return updPlacements(t);
+};
+var faces = ['400 40px YD', '400 40px YL', '700 40px KD', '600 40px KD', '700 40px KL', '700 40px ND', '400 40px BG'];
+var txt = 'गोलमाल शरमन अक्षय लक्ष्मण विलेन सिनेमाघरों पाएँगे फ़िल्मों 0123456789 ADMIT JAN nerdlogic.co ×?!:';
+Promise.all(faces.map(function (f) { return document.fonts.load(f, txt); })).catch(function () { }).then(function () { return document.fonts.ready; })
+  .then(function () { return Promise.all(PL.map(function (p) { return new Promise(function (r) { if (p.v.readyState >= 1) r(); else p.v.addEventListener('loadedmetadata', r, { once: true }); setTimeout(r, 15000); }); }).concat([new Promise(function (r) { var im = document.querySelector('img'); if (!im || im.complete) r(); else { im.onload = r; im.onerror = r; } })])); })
+  .then(function () { return window.__seek(0); }).then(function () { window.__ready = true; });
+</script></body></html>
