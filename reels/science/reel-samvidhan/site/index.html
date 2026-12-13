@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>Samvidhan haath se likha · nerdlogic.co</title>
+<style>
+/* Identity: "Khushnavis Desk" — an illuminated manuscript on a calligrapher's desk.
+   Palette: parchment #F2E6C9, iron-gall ink #1B1F2B, vermilion seal #C2412D, gold leaf #C99A3B, indigo #2E4A7D.
+   Components: deckle-edged parchment slips with a red ledger margin line, round vermilion "muhar" seals that stamp in,
+   nib-stroke underlines that write on, ink-drop bullets, a Santiniketan-style geometric border band scrolling at the top,
+   laid-paper lines over the footage, captions on a parchment ribbon whose words fill with ink as they are spoken. */
+@font-face{font-family:TD;src:url(fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2);font-display:block}
+@font-face{font-family:TL;src:url(fonts/tiro-devanagari-hindi-latin-400-normal.woff2);font-display:block}
+@font-face{font-family:KA;font-weight:700;src:url(fonts/kalam-devanagari-700-normal.woff2);font-display:block}
+@font-face{font-family:KA;font-weight:400;src:url(fonts/kalam-devanagari-400-normal.woff2);font-display:block}
+@font-face{font-family:KAL;font-weight:700;src:url(fonts/kalam-latin-700-normal.woff2);font-display:block}
+@font-face{font-family:ND;font-weight:700;src:url(fonts/noto-sans-devanagari-devanagari-700-normal.woff2);font-display:block}
+@font-face{font-family:NL;font-weight:700;src:url(fonts/noto-sans-latin-700-normal.woff2);font-display:block}
+@font-face{font-family:IS;src:url(fonts/instrument-serif-latin-400-normal.woff2);font-display:block}
+@font-face{font-family:IS;font-style:italic;src:url(fonts/instrument-serif-latin-400-italic.woff2);font-display:block}
+:root{--parch:#F2E6C9;--ink:#1B1F2B;--verm:#C2412D;--gold:#C99A3B;--indigo:#2E4A7D}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:#1B1F2B;overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#1B1F2B;font-family:TL,TD,serif;color:var(--ink)}
+.abs{position:absolute}
+#foot{inset:0}
+.pl{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;display:none}
+.pl video{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 40%}
+.pl .tint{position:absolute;inset:0;mix-blend-mode:multiply}
+.pl .wash{position:absolute;inset:0;background:#F2E6C9;mix-blend-mode:soft-light}
+.pl .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(27,31,43,0) 44%,rgba(27,31,43,.62) 100%)}
+#sc{inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(27,31,43,.6) 0%,rgba(27,31,43,.08) 16%,rgba(27,31,43,0) 40%,rgba(27,31,43,.1) 60%,rgba(27,31,43,.78) 73%,rgba(27,31,43,.97) 78%,#1B1F2B 100%)}
+#laid{inset:0;pointer-events:none;opacity:.07;mix-blend-mode:screen;background:repeating-linear-gradient(0deg,rgba(242,230,201,.9) 0 1px,rgba(242,230,201,0) 1px 9px),repeating-linear-gradient(90deg,rgba(242,230,201,.6) 0 1px,rgba(242,230,201,0) 1px 120px)}
+#glow{inset:0;pointer-events:none;mix-blend-mode:screen}
+#grain{inset:-40px;opacity:.055;mix-blend-mode:screen;pointer-events:none}
+#band{left:0;top:92px;width:1080px;height:50px;overflow:hidden;opacity:.8}
+#band .row{position:absolute;top:0;left:0;width:2400px;height:50px}
+#ov{inset:0;pointer-events:none}
+#ov>*{position:absolute}
+/* parchment slip */
+.sw{filter:drop-shadow(0 12px 18px rgba(0,0,0,.55))}
+.slip{position:relative;background:linear-gradient(170deg,#F7EDD3 0%,#F2E6C9 55%,#E8D8B2 100%);color:var(--ink);padding:18px 34px 14px 50px}
+.slip:before{content:'';position:absolute;left:24px;top:0;bottom:0;width:3px;background:rgba(194,65,45,.62);box-shadow:6px 0 0 rgba(194,65,45,.28)}
+.slip:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(46,74,125,.08) 0 1px,rgba(0,0,0,0) 1px 34px);mix-blend-mode:multiply}
+.slip.ink{background:linear-gradient(170deg,#262B3A 0%,#1B1F2B 100%);color:var(--parch)}
+.slip.ink:after{background:repeating-linear-gradient(0deg,rgba(201,154,59,.10) 0 1px,rgba(0,0,0,0) 1px 34px)}
+.slip.ink:before{background:rgba(201,154,59,.75);box-shadow:6px 0 0 rgba(201,154,59,.3)}
+.td{font-family:TL,TD,serif;font-weight:400;line-height:1.22}
+.ka{font-family:KAL,KA,cursive;font-weight:700;line-height:1.25}
+.kar{font-family:KAL,KA,cursive;font-weight:400;line-height:1.25}
+.is{font-family:IS,serif;line-height:1}
+.lab{font-family:KAL,KA,cursive;font-weight:700;font-size:30px;line-height:1.1;color:var(--verm)}
+.nw{white-space:nowrap}
+/* vermilion seal */
+.seal{border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;color:#F7EDD3;
+ background:radial-gradient(circle at 42% 38%,#D4563F 0%,#C2412D 52%,#9E2F20 100%);
+ box-shadow:0 0 0 7px rgba(194,65,45,.0),inset 0 0 0 9px rgba(247,237,211,.0),inset 0 0 0 12px rgba(247,237,211,.85),inset 0 0 0 17px rgba(194,65,45,1),inset 0 0 0 19px rgba(247,237,211,.55),0 12px 22px rgba(0,0,0,.5)}
+.seal.gold{background:radial-gradient(circle at 42% 38%,#DDB25A 0%,#C99A3B 55%,#9C7426 100%);color:var(--ink)}
+.drop{display:inline-block;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--ink);margin-right:16px;vertical-align:middle;position:relative;top:-4px}
+.drop.v{background:var(--verm)}
+.key{display:inline-flex;align-items:center;justify-content:center;height:96px;padding:0 26px;border-radius:14px;background:#F7EDD3;color:var(--ink);box-shadow:inset 0 -8px 0 rgba(27,31,43,.18),0 10px 18px rgba(0,0,0,.5);font-family:NL,sans-serif;font-weight:700;font-size:44px}
+#cap{left:150px;width:768px;top:1344px;height:132px;display:flex;align-items:center;justify-content:center}
+#cap .rib{position:relative;background:linear-gradient(175deg,#F7EDD3,#EADBB6);border-radius:6px;padding:12px 30px 10px;text-align:center;font-family:ND,NL,sans-serif;font-weight:700;font-size:44px;line-height:1.32;color:rgba(27,31,43,.34);box-shadow:0 10px 22px rgba(0,0,0,.5)}
+#cap .rib:before,#cap .rib:after{content:'';position:absolute;top:14px;bottom:14px;width:18px;background:#C2412D}
+#cap .rib:before{left:-12px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,55% 50%)}
+#cap .rib:after{right:-12px;clip-path:polygon(0 0,100% 0,45% 50%,100% 100%,0 100%)}
+#cap .rib b{font-weight:700}
+#cap .rib b.on{color:#C2412D}
+#cap .rib b.done{color:#1B1F2B}
+#cap .nib{height:4px;background:#1B1F2B;border-radius:2px;margin-top:6px;opacity:.75}
+#ai{left:150px;top:158px;display:none}
+#ai span{display:block;font-family:KAL,KA,cursive;font-weight:700;font-size:25px;white-space:nowrap;color:#F2E6C9;border:2px solid rgba(201,154,59,.85);border-radius:6px;padding:4px 12px 0;background:rgba(27,31,43,.66)}
+</style></head>
+<body>
+<div id="st">
+ <div id="foot" class="abs"></div>
+ <div id="sc" class="abs"></div>
+ <div id="laid" class="abs"></div>
+ <canvas id="glow" class="abs" width="270" height="480" style="width:1080px;height:1920px"></canvas>
+ <div id="band" class="abs"></div>
+ <div id="ov" class="abs"></div>
+ <div id="ai" class="abs"><span id="ait"></span></div>
+ <div id="cap" class="abs"></div>
+ <canvas id="grain" class="abs" width="270" height="480" style="width:1160px;height:2000px"></canvas>
+</div>
+<script src="timing.js"></script>
+<script>
+/* ============ SHOT LIST (24 x 2.5 s) ============
+   Each slot: clip (site/v/<f>.webm), offset into the clip (off), playback rate (rate, default 1), grade tint, scale (sc),
+   transform origin (org), flip, soft (px blur + parchment wash, used where AI-garbled page text must stay unreadable).
+   Clip windows avoid the flaws found in qa/clip-gate.md:
+   - s01 and s22: the AI misspells the Preamble words from the first frame ("Indin", "amang"), and later frames grow fake
+     handwriting, so only 0.0-2.0 s is used (0.8x) and the page is blurred 11 px (tested: 5 px still left "Indin" readable).
+   - s07: never before 1.6 s (the glass inkwell morphs into an ink blob in 0.0-1.0 s).
+   - s03: from 0.6 s (part of a face at the top edge at 0.0 s), never past ~4.4 s (odd grip, motion blur).
+   - s20: scaled 1.42 from the top so the cup's leaking bottom and the matchbox (bottom-left) stay out of frame.
+   - s14: never past ~5.0 s. s02: scaled from the top-left so the tiny yellow sign (bottom-right) is cropped.
+   - s15 (INDIA inscription), s17 (flag), s01/s22 (page text) are never flipped.
+   Slot 14 uses s09, a KNOWN RE-ROLL (pixelated zebu artwork, garbled glyph row). If the re-roll is not ready, set
+   USE_ALT_14 = true to use the s22 border crop instead. To swap in the re-roll: replace clips/samvidhan-shot09.mp4,
+   delete site/v/s09.webm, run tools/prep_clips.sh, re-render. */
+var USE_ALT_14 = false;
+var SLOT = 2.5;
+var SHOTS = [
+ { f: 's01', off: 0.0, rate: .8, tint: '#fff2dc', sc: 1.04, drift: .05, soft: 11, fd: .1, tag: 'b' },            // 0  hook: the illuminated page (softened)
+ { f: 's03', off: 0.6, tint: '#f6efe2', sc: 1.04, drift: .04, tag: 'h' },                               // 1  a hand writing (symbolic, never Raizada)
+ { f: 's02', off: 0.3, tint: '#fff0dc', sc: 1.12, org: '0% 0%', drift: .04 },                          // 2  old Parliament House, Republic Day tomorrow
+ { f: 's14', off: 0.3, tint: '#ffe9cc', sc: 1.04, drift: .05, tag: 'b' },                               // 3  bound manuscript (generic AI still)
+ { f: 's05', off: 0.0, tint: '#fff1df', sc: 1.06, drift: .03 },                                         // 4  dip pens and nibs: name card
+ { f: 's07', off: 3.4, tint: '#ffeedd', sc: 1.14, flip: true, drift: .03 },                             // 5  quill and ink: the fee question
+ { f: 's03', off: 1.9, tint: '#f3ece0', sc: 1.16, flip: true, drift: .03, tag: 'h' },                   // 6  hand, mirrored: one paisa nahin
+ { f: 's12', off: 3.0, tint: '#fff0de', sc: 1.1, flip: true, drift: .03 },                              // 7  paper stack: his name on every page
+ { f: 's05', off: 3.0, tint: '#ffeedb', sc: 1.12, flip: true, drift: .03 },                             // 8  nibs, mirrored: last page, grandfather
+ { f: 's07', off: 1.6, tint: '#fff0e0', sc: 1.06, drift: .04 },                                         // 9  ink: word counter
+ { f: 's15', off: 0.0, tint: '#ffe6d2', sc: 1.05, drift: .04 },                                         // 10 India Gate: six months
+ { f: 's14', off: 2.4, tint: '#ffe4c6', sc: 1.14, flip: true, drift: .03, tag: 'b' },                   // 11 manuscript, mirrored: our arithmetic
+ { f: 's12', off: 1.5, tint: '#fff2e4', sc: 1.25, drift: .03 },                                         // 12 paper stack push-in: copy-paste, ~250 pages
+ { f: 's05', off: 1.6, tint: '#fff0df', sc: 1.35, drift: .03 },                                         // 13 nibs close: 395 articles, 8 schedules
+ { f: 's09', off: 0.5, tint: '#ffeedd', sc: 1.06, drift: .03, tag: 'b', alt: { f: 's22', off: 0.2, rate: .8, sc: 1.5, org: '50% 0%', soft: 11, tint: '#ffe8cc' } }, // 14 artwork page (RE-ROLL)
+ { f: 's02', off: 3.0, tint: '#ffeedd', sc: 1.16, org: '0% 0%', drift: .03 },                          // 15 Parliament push-in: the library
+ { f: 's14', off: 1.4, tint: '#ffe2c4', sc: 1.1, drift: .04, tag: 'c' },                                // 16 glass case (generic, never the real case)
+ { f: 's15', off: 1.2, tint: '#ffe8d6', sc: 1.1, drift: .03 },                                          // 17 India Gate: think about it
+ { f: 's17', off: 2.0, tint: '#fff4e6', sc: 1.05, drift: .04 },                                         // 18 the flag: could you do it?
+ { f: 's15', off: 3.0, tint: '#ffe4d0', sc: 1.16, drift: .03 },                                         // 19 India Gate push-in: comment
+ { f: 's20', off: 0.6, tint: '#fff0dc', sc: 1.42, org: '50% 0%', drift: .02 },                         // 20 chai stall (cropped): send to a friend
+ { f: 's22', off: 0.0, rate: .8, tint: '#fff2dc', sc: 1.06, drift: .05, soft: 11, fd: .1, tag: 'b' },             // 21 loop echo of the page (softened)
+ { f: 's17', off: 3.4, tint: '#fff2e4', sc: 1.15, drift: .03 },                                        // 22 the flag again: closing stamp
+ { f: 's01', off: 0.3, rate: .8, tint: '#e9d6b8', sc: 1.1, blur: 18, dark: .55, last: true }           // 23 end card backdrop, blurred
+];
+if (USE_ALT_14) { var A = SHOTS[14].alt; for (var k in A) SHOTS[14][k] = A[k]; }
+var TAGS = { h: 'प्रतीकात्मक AI दृश्य', b: 'AI दृश्य · असली किताब नहीं', c: 'AI दृश्य · असली केस नहीं' };
+
+var DUR = window.TIMING.dur; window.__reelDurationSec = DUR; window.__ready = false;
+var G = window.TIMING.groups, GI = {}; G.forEach(function (g, i) { GI[g.id] = i; });
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function u(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+function eo(x) { return 1 - Math.pow(1 - x, 3); }
+function eio(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function eb(x) { var c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+function $(id) { return document.getElementById(id); }
+function H(tag, cls, html, st, par) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (st) e.style.cssText = st; if (par) par.appendChild(e); return e; }
+function hash(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function WS(g, i) { var w = G[GI[g]].words; return w[Math.min(i, w.length - 1)][1]; }
+function inr(n) { n = Math.round(n); var s = String(n); if (s.length <= 3) return s; var last = s.slice(-3), rest = s.slice(0, -3); return rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last; }
+var ov = $('ov'), foot = $('foot');
+var SVGNS = 'http://www.w3.org/2000/svg';
+
+/* ---------- footage: one <video> per slot, seeked as a pure function of t ---------- */
+var PL = [];
+SHOTS.forEach(function (o, i) {
+  o.a = i * SLOT; o.b = o.last ? DUR : (i + 1) * SLOT;
+  var d = H('div', 'pl', null, null, foot), v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = 'v/' + o.f + '.webm'; d.appendChild(v);
+  if (o.org) v.style.transformOrigin = o.org;
+  var bl = o.blur || o.soft; if (bl) v.style.filter = 'blur(' + bl + 'px)';
+  H('div', 'tint', null, 'background:' + (o.tint || '#fff'), d);
+  if (o.soft) H('div', 'wash', null, 'opacity:.55', d);
+  H('div', 'vig', null, null, d);
+  if (o.dark) H('div', null, null, 'position:absolute;inset:0;background:#1B1F2B;opacity:' + o.dark, d);
+  PL.push({ d: d, v: v, o: o });
+});
+var FADE = .14;
+function seekVid(v, tt) { return new Promise(function (res) { if (!v.duration) { res(); return; } tt = Math.min(Math.max(tt, 0), v.duration - .06); if (Math.abs(v.currentTime - tt) < 1e-3) { res(); return; } var f = function () { v.removeEventListener('seeked', f); res(); }; v.addEventListener('seeked', f); v.currentTime = tt; }); }
+function updPlacements(t) {
+  var jobs = [];
+  PL.forEach(function (p, i) {
+    var o = p.o, FD = o.fd == null ? FADE : o.fd, act = t >= o.a - (i ? FD : 0) && t <= o.b + FD;
+    if (!act) { p.d.style.display = 'none'; return; }
+    p.d.style.display = 'block';
+    var fi = i ? eo(u(t, o.a - FD, o.a)) : 1, fo = o.last ? 0 : eo(u(t, o.b, o.b + FD)); p.d.style.opacity = (fi * (1 - fo)).toFixed(3);
+    p.d.style.zIndex = i;
+    var k = (o.sc || 1) * (1 + .03 * (1 - fi)) * (1 + (o.drift || 0) * u(t, o.a, o.b));
+    p.v.style.transform = 'translate(' + (o.ox || 0) + 'px,' + (o.oy || 0) + 'px) scale(' + (o.flip ? -k : k) + ',' + k + ')';
+    var x = (o.off || 0) + Math.max(0, t - o.a) * (o.rate || 1); x = Math.min(x, 5.95); var tt = Math.floor(x * 30 + 1e-6) / 30 + 1 / 60;
+    jobs.push(seekVid(p.v, tt));
+  });
+  return Promise.all(jobs);
+}
+
+/* ---------- ambient: Santiniketan-style border band, lamp glow, grain ---------- */
+var band = $('band'), BROW = H('div', 'row', null, null, band);
+(function () {
+  var s = '<svg xmlns="' + SVGNS + '" width="2400" height="50" viewBox="0 0 2400 50">';
+  s += '<rect x="0" y="3" width="2400" height="3" fill="#C99A3B"/><rect x="0" y="44" width="2400" height="3" fill="#C99A3B"/>';
+  for (var x = 0; x < 2400; x += 60) {
+    s += '<path d="M' + (x + 30) + ' 10 L' + (x + 44) + ' 25 L' + (x + 30) + ' 40 L' + (x + 16) + ' 25 Z" fill="none" stroke="#C99A3B" stroke-width="2.5"/>';
+    s += '<circle cx="' + (x + 30) + '" cy="25" r="4.5" fill="#C2412D"/>';
+    s += '<path d="M' + x + ' 25 q 8 -9 16 0 q -8 9 -16 0" fill="#C99A3B" opacity=".8"/>';
+  }
+  s += '</svg>'; BROW.innerHTML = s;
+})();
+var gl = $('glow').getContext('2d');
+function drawGlow(t) {
+  gl.clearRect(0, 0, 270, 480);
+  var x = 135 + 55 * Math.sin(t * .5), y = 130 + 28 * Math.cos(t * .4);
+  var g1 = gl.createRadialGradient(x, y, 4, x, y, 175); g1.addColorStop(0, 'rgba(201,154,59,.15)'); g1.addColorStop(1, 'rgba(201,154,59,0)'); gl.fillStyle = g1; gl.fillRect(0, 0, 270, 480);
+  var x2 = 135 - 65 * Math.sin(t * .42 + 1), y2 = 300 + 22 * Math.sin(t * .6);
+  var g2 = gl.createRadialGradient(x2, y2, 4, x2, y2, 150); g2.addColorStop(0, 'rgba(194,65,45,.08)'); g2.addColorStop(1, 'rgba(194,65,45,0)'); gl.fillStyle = g2; gl.fillRect(0, 0, 270, 480);
+}
+var gcx = $('grain').getContext('2d'), gimg = gcx.createImageData(270, 480);
+function drawGrain(t) { var f = Math.floor(t * 24), d = gimg.data; for (var i = 0; i < 270 * 480; i++) { var v = hash(i * .37 + f * 91.7) * 255; d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v; d[i * 4 + 3] = 255; } gcx.putImageData(gimg, 0, 0); }
+
+/* ---------- overlay helpers ---------- */
+var ACT = [], SEED = 1;
+function ovEl(t0, t1, el, upd) { ov.appendChild(el); ACT.push({ el: el, t0: t0, t1: t1, upd: upd }); return el; }
+function deckle(seed) { // torn-paper edge as a clip-path polygon, fixed per element
+  var p = [], n = 14, j = function (k) { return (hash(seed * 13.7 + k) * 1.4).toFixed(2); };
+  for (var i = 0; i <= n; i++) p.push((i / n * 100).toFixed(2) + '% ' + j(i) + '%');
+  for (i = 1; i <= 6; i++) p.push((100 - +j(40 + i)).toFixed(2) + '% ' + (i / 6 * 100).toFixed(2) + '%');
+  for (i = n - 1; i >= 0; i--) p.push((i / n * 100).toFixed(2) + '% ' + (100 - +j(80 + i)).toFixed(2) + '%');
+  for (i = 5; i >= 1; i--) p.push(j(120 + i) + '% ' + (i / 6 * 100).toFixed(2) + '%');
+  return 'polygon(' + p.join(',') + ')';
+}
+function slip(cls, html, st) { var w = H('div', 'sw', null, st); var s = H('div', 'slip ' + (cls || ''), html, null, w); s.style.clipPath = deckle(SEED++); return w; }
+function seal(cls, html, d, st) { return H('div', 'seal ' + (cls || ''), html, 'width:' + d + 'px;height:' + d + 'px;' + st); }
+// nib underline: an SVG brush stroke that writes on from left to right
+function nib(par, w, st, col) {
+  var s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('width', w + 20); s.setAttribute('height', 30); s.setAttribute('viewBox', '0 0 ' + (w + 20) + ' 30'); s.style.cssText = 'position:absolute;overflow:visible;' + (st || '');
+  var p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', 'M6 18 C ' + (w * .25) + ' 8, ' + (w * .55) + ' 26, ' + (w + 10) + ' 12');
+  p.setAttribute('fill', 'none'); p.setAttribute('stroke', col || '#C2412D'); p.setAttribute('stroke-width', '7'); p.setAttribute('stroke-linecap', 'round');
+  s.appendChild(p); par.appendChild(s); var L = w * 1.15 + 20; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; s._p = p; s._L = L; return s;
+}
+function nibDraw(s, x) { s._p.style.strokeDashoffset = (s._L * (1 - eio(clamp(x, 0, 1)))).toFixed(1); }
+// ink strike-through cross drawn over an element
+function strike(par, w, h, st) {
+  var s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('width', w); s.setAttribute('height', h); s.style.cssText = 'position:absolute;overflow:visible;' + (st || '');
+  var ps = [['M10 10 L' + (w - 10) + ' ' + (h - 10)], ['M' + (w - 10) + ' 10 L10 ' + (h - 10)]].map(function (d) { var p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', d[0]); p.setAttribute('stroke', '#C2412D'); p.setAttribute('stroke-width', '12'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('fill', 'none'); var L = Math.hypot(w - 20, h - 20); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p._L = L; s.appendChild(p); return p; });
+  par.appendChild(s); s._ps = ps; return s;
+}
+function strikeDraw(s, x) { s._ps.forEach(function (p, i) { var k = eo(u(x, i * .5, i * .5 + .5)); p.style.strokeDashoffset = (p._L * (1 - k)).toFixed(1); }); }
+function pop(el, t, a, d, dy) { var x = u(t, a, a + (d || .35)); var e = eb(x); el.style.opacity = clamp(x * 3, 0, 1); el.style.transform = 'translateY(' + ((1 - e) * (dy == null ? 26 : dy)) + 'px) scale(' + (.94 + .06 * e) + ')'; return x; }
+// unroll: a slip slides in while its clip opens left to right, like paper being pulled from under a hand
+function unroll(el, t, a, d) { var x = eo(u(t, a, a + (d || .45))); el.style.opacity = clamp(x * 4, 0, 1); el.style.transform = 'translateX(' + ((1 - x) * -40) + 'px) rotate(' + ((1 - x) * -1.5) + 'deg)'; el.style.clipPath = 'inset(-40px ' + ((1 - x) * 100).toFixed(1) + '% -40px -40px)'; return x; }
+// stamp: a seal lands from above, overshoots, settles with a slight tilt and a breathing wobble
+function stamp(el, t, a, rot) { var x = u(t, a, a + .32), e = eb(x); el.style.opacity = clamp(x * 3, 0, 1); el.style.transform = 'scale(' + (1.7 - .7 * e) + ') rotate(' + ((rot || -9) + 1.5 * Math.sin(t * 1.8)) + 'deg)'; return x; }
+function exitF(el, t, t1) { var o = 1 - u(t, t1 - .18, t1); if (o < 1) el.style.opacity = Math.min(+el.style.opacity || 0, o); }
+function sa(i) { return i * SLOT; } function sb(i) { return (i + 1) * SLOT; }
+// cue inside slot i: the spoken word if it falls in the slot, else early or late in the slot
+function cue(i, w) { return clamp(w == null ? sa(i) + .2 : w - .1, sa(i) + .05, sb(i) - .9); }
+// a little life for elements that sit still: gentle float
+function float(el, t, ph, amp) { return 'translateY(' + ((amp || 4) * Math.sin(t * 1.6 + (ph || 0))).toFixed(2) + 'px)'; }
+
+/* ====================== SLOTS ====================== */
+// 0: hook, "our original constitution was not printed!"
+(function () {
+  var a = .1, t1 = sb(0) + .05;
+  var w = slip('', '<div class="lab">हमारा असली संविधान</div><div class="td nw" style="font-size:104px;margin-top:6px">छपा नहीं था!</div>', 'left:150px;top:300px');
+  var n = nib(w, 520, 'left:60px;top:220px');
+  ovEl(0, t1, w, function (t, e) { unroll(e, t, a, .5); nibDraw(n, u(t, WS('g1', 3) - .05, WS('g1', 5) + .2)); exitF(e, t, t1); });
+})();
+// 1: "one man wrote it entirely by hand" -> seal
+(function () {
+  var t1 = sb(1) + .05;
+  var w = slip('ink', '<div class="ka nw" style="font-size:52px">एक आदमी ने, पूरा</div>', 'left:150px;top:300px');
+  ovEl(sa(1), t1, w, function (t, e) { unroll(e, t, cue(1, WS('g1', 6))); exitF(e, t, t1); });
+  var s = seal('', '<div><div class="td" style="font-size:62px;line-height:1.05">हाथ से</div><div class="td" style="font-size:62px;line-height:1.05">लिखा</div></div>', 330, 'left:520px;top:440px');
+  ovEl(sa(1), t1, s, function (t, e) { stamp(e, t, cue(1, WS('g1', 11)), -9); exitF(e, t, t1); });
+})();
+// 2: tomorrow, 26 January, Republic Day
+(function () {
+  var t1 = sb(2) + .05;
+  var s = seal('gold', '<div><div class="is" style="font-size:150px;line-height:.9">26</div><div class="ka" style="font-size:44px">जनवरी</div></div>', 300, 'left:150px;top:290px');
+  ovEl(sa(2), t1, s, function (t, e) { stamp(e, t, cue(2, WS('g2', 0)), 7); exitF(e, t, t1); });
+  var w = slip('', '<div class="lab">कल</div><div class="td nw" style="font-size:72px">गणतंत्र दिवस</div>', 'left:400px;top:560px');
+  ovEl(sa(2), t1, w, function (t, e) { unroll(e, t, cue(2, WS('g2', 1))); exitF(e, t, t1); });
+})();
+// 3: its most special thing: the handwriting
+(function () {
+  var t1 = sb(3) + .05;
+  var q = slip('ink', '<div class="ka nw" style="font-size:50px">सबसे खास बात?</div>', 'left:150px;top:300px');
+  ovEl(sa(3), t1, q, function (t, e) { unroll(e, t, cue(3, WS('g2', 8))); exitF(e, t, t1); });
+  var w = slip('', '<div class="td nw" style="font-size:100px">इसकी लिखावट</div>', 'left:150px;top:470px');
+  var n = nib(w, 560, 'left:56px;top:150px');
+  ovEl(sa(3), t1, w, function (t, e) { var a = cue(3, WS('g2', 12)); unroll(e, t, a, .4); nibDraw(n, u(t, a + .3, a + .9)); exitF(e, t, t1); });
+})();
+// 4: name card: Prem Behari Narain Raizada, a Delhi calligrapher (over nibs, never over the generic hand)
+(function () {
+  var t1 = sb(4) + .05;
+  var w = slip('', '<div class="lab">संविधान के खुशनवीस</div><div class="td nw" style="font-size:70px;margin-top:4px">प्रेम बिहारी</div><div class="td nw" style="font-size:70px">नारायण रायज़ादा</div>', 'left:150px;top:290px');
+  ovEl(sa(4), t1, w, function (t, e) { unroll(e, t, cue(4, WS('g3', 0)), .45); exitF(e, t, t1); });
+  var c = slip('ink', '<div class="ka nw" style="font-size:40px">दिल्ली · खुशनवीस यानी सुलेखक</div>', 'left:150px;top:640px');
+  ovEl(sa(4), t1, c, function (t, e) { unroll(e, t, cue(4, WS('g3', 4))); exitF(e, t, t1); });
+})();
+// 5: Nehru asked about the fee
+(function () {
+  var t1 = sb(5) + .05;
+  var w = slip('', '<div class="lab">नेहरू जी ने पूछा</div><div class="td nw" style="font-size:96px">फ़ीस कितनी?</div>', 'left:150px;top:300px');
+  ovEl(sa(5), t1, w, function (t, e) { unroll(e, t, cue(5, WS('g3', 7))); exitF(e, t, t1); });
+})();
+// 6: not one paisa (₹0 seal), then "just one condition"
+(function () {
+  var t1 = sb(6) + .05;
+  var s = seal('', '<div><div class="td" style="font-size:120px;line-height:.95">₹0</div><div class="ka" style="font-size:40px;line-height:1.1">एक पैसा नहीं</div></div>', 340, 'left:150px;top:290px');
+  ovEl(sa(6), t1, s, function (t, e) { stamp(e, t, cue(6, WS('g3', 14)), -8); exitF(e, t, t1); });
+  var w = slip('ink', '<div class="ka nw" style="font-size:54px">बस एक शर्त...</div>', 'left:440px;top:680px');
+  ovEl(sa(6), t1, w, function (t, e) { unroll(e, t, cue(6, WS('g4', 0))); exitF(e, t, t1); });
+})();
+// 7: his name on every page: three pages get signed in turn
+(function () {
+  var t0 = sa(7), t1 = sb(7) + .05;
+  var box = H('div', null, null, 'left:150px;top:290px;width:780px;height:560px');
+  var head = slip('', '<div class="td nw" style="font-size:64px">हर पन्ने पर उनका नाम</div>', 'position:absolute;left:0;top:0');
+  box.appendChild(head);
+  var pages = [0, 1, 2].map(function (k) {
+    var p = H('div', null, null, 'position:absolute;left:' + (40 + k * 230) + 'px;top:170px;width:210px;height:290px;background:linear-gradient(170deg,#F7EDD3,#E6D5AE);box-shadow:0 10px 18px rgba(0,0,0,.5);transform:rotate(' + (k - 1) * 4 + 'deg)', box);
+    for (var l = 0; l < 7; l++) H('div', null, null, 'position:absolute;left:22px;right:22px;top:' + (28 + l * 26) + 'px;height:5px;border-radius:3px;background:rgba(27,31,43,' + (l === 0 ? .55 : .22) + ');width:' + (120 + hash(k * 9 + l) * 46) + 'px', p);
+    var sg = H('div', 'ka nw', 'रायज़ादा', 'position:absolute;right:16px;bottom:16px;font-size:38px;color:#2E4A7D', p);
+    return [p, sg];
+  });
+  ovEl(t0, t1, box, function (t, e) {
+    var a = cue(7, WS('g4', 3)); e.style.opacity = eo(u(t, t0, t0 + .2));
+    unroll(head, t, a - .25);
+    pages.forEach(function (p, k) { var pa = a + .1 + k * .28, x = eb(u(t, pa, pa + .3)); p[0].style.opacity = clamp(x * 3, 0, 1); p[0].style.transform = 'translateY(' + (1 - x) * 40 + 'px) rotate(' + (k - 1) * 4 + 'deg)'; var sx = u(t, pa + .35, pa + .75); p[1].style.clipPath = 'inset(0 ' + ((1 - sx) * 100).toFixed(1) + '% 0 0)'; });
+    exitF(e, t, t1);
+  });
+})();
+// 8: the last page: his name and his grandfather's; then "now the maths"
+(function () {
+  var t1 = sb(8) + .05, t1b = sb(8) - .8;
+  var w = slip('', '<div class="lab">आख़िरी पन्ना</div><div class="ka nw" style="font-size:56px;color:#2E4A7D">रायज़ादा</div><div class="ka nw" id="gf" style="font-size:46px">+ दादा जी का नाम भी</div>', 'left:150px;top:290px');
+  ovEl(sa(8), t1b, w, function (t, e) { unroll(e, t, cue(8, WS('g4', 9))); var g = $('gf'); var x = u(t, cue(8, WS('g4', 12)), cue(8, WS('g4', 12)) + .4); g.style.clipPath = 'inset(0 ' + ((1 - eo(x)) * 100).toFixed(1) + '% 0 0)'; exitF(e, t, t1b); });
+  var h = slip('ink', '<div class="ka nw" style="font-size:58px">अब हिसाब सुनो</div>', 'left:150px;top:300px');
+  ovEl(t1b - .1, t1, h, function (t, e) { unroll(e, t, t1b - .05, .35); exitF(e, t, t1); });
+})();
+// 9: counter 0 -> 1,45,000 words
+(function () {
+  var t1 = sb(9) + .05;
+  var w = slip('', '<div class="lab">करीब</div><div class="is nw" id="wc" style="font-size:150px;line-height:1">0</div><div class="td nw" style="font-size:60px">शब्द</div><div class="dr" style="position:relative;width:620px;height:24px;margin:6px 0 4px"></div>', 'left:150px;top:290px');
+  var drops = w.querySelector('.dr');
+  var D = []; for (var k = 0; k < 14; k++) D.push(H('i', null, null, 'position:absolute;left:' + (k * 44) + 'px;top:0;width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#1B1F2B', drops));
+  ovEl(sa(9), t1, w, function (t, e) {
+    var a = cue(9, WS('g5', 3)); unroll(e, t, a - .2);
+    var x = eio(u(t, a, a + 1.2)); $('wc').textContent = inr(145000 * x);
+    D.forEach(function (d, k) { d.style.opacity = u(x, k / 14, k / 14 + .07); });
+    exitF(e, t, t1);
+  });
+})();
+// 10: in only 6 months: six month tiles fill with ink
+(function () {
+  var t1 = sb(10) + .05;
+  var box = H('div', null, null, 'left:150px;top:290px;width:780px;height:600px');
+  var head = slip('', '<div class="lab">सिर्फ़</div><div class="td nw" style="font-size:84px"><span class="is" style="font-size:96px">6</span> महीने</div>', 'position:absolute;left:0;top:0');
+  box.appendChild(head);
+  var T = [0, 1, 2, 3, 4, 5].map(function (k) {
+    var c = H('div', null, null, 'position:absolute;left:' + (30 + (k % 3) * 240) + 'px;top:' + (230 + Math.floor(k / 3) * 170) + 'px;width:210px;height:140px;background:rgba(242,230,201,.92);box-shadow:0 8px 14px rgba(0,0,0,.45);overflow:hidden', box);
+    var f = H('div', null, null, 'position:absolute;left:0;bottom:0;width:100%;height:0;background:repeating-linear-gradient(135deg,rgba(27,31,43,.85) 0 6px,rgba(27,31,43,.55) 6px 12px)', c);
+    H('div', 'is nw', 'M' + (k + 1), 'position:absolute;left:14px;top:8px;font-size:38px;color:#C2412D', c);
+    return [c, f];
+  });
+  ovEl(sa(10), t1, box, function (t, e) {
+    var a = cue(10, WS('g5', 7)); e.style.opacity = eo(u(t, sa(10), sa(10) + .2)); unroll(head, t, a - .2);
+    T.forEach(function (c, k) { var ca = a + .15 + k * .17, x = eb(u(t, ca, ca + .25)); c[0].style.opacity = clamp(x * 3, 0, 1); c[0].style.transform = 'scale(' + (.85 + .15 * x) + ')'; c[1].style.height = (100 * eo(u(t, ca + .1, ca + .5))) + '%'; });
+    exitF(e, t, t1);
+  });
+})();
+// 11: our arithmetic: 1,45,000 / 182 days = about 800 words a day (an average)
+(function () {
+  var t1 = sb(11) + .05;
+  var w = slip('', '<div class="is nw" style="font-size:84px">1,45,000 ÷ 182 <span class="td" style="font-size:60px">दिन</span></div>', 'left:150px;top:290px');
+  ovEl(sa(11), t1, w, function (t, e) { unroll(e, t, sa(11) + .05); exitF(e, t, t1); });
+  var r = slip('ink', '<div class="lab" style="color:#C99A3B">औसतन, रोज़</div><div class="td nw" style="font-size:66px">करीब <span class="is" style="font-size:110px;color:#F2E6C9">800</span> शब्द</div>', 'left:150px;top:480px');
+  ovEl(sa(11), t1, r, function (t, e) { unroll(e, t, Math.max(sa(11) + .5, cue(11, WS('g6', 3)))); exitF(e, t, t1); });
+  var n = H('div', 'ka nw', 'हमारा हिसाब · औसत, रोज़ का लॉग नहीं', 'left:150px;top:760px;font-size:30px;color:#F2E6C9;background:rgba(27,31,43,.72);padding:6px 14px 0;border-radius:6px;border:2px solid rgba(194,65,45,.75)');
+  ovEl(sa(11), t1, n, function (t, e) { pop(e, t, Math.max(sa(11) + .8, cue(11, WS('g6', 4)) + .2)); exitF(e, t, t1); });
+})();
+// 12: no copy-paste back then (keys struck through), then "about two hundred and fifty pages"
+(function () {
+  var t1a = sa(12) + 1.15, t1 = sb(12) + .05;
+  var k = H('div', null, null, 'left:150px;top:320px;width:780px;height:200px');
+  H('div', 'key', 'Ctrl + C', 'position:absolute;left:40px;top:30px', k); H('div', 'key', 'Ctrl + V', 'position:absolute;left:390px;top:30px', k);
+  var x = strike(k, 700, 170, 'left:20px;top:0');
+  ovEl(sa(12), t1a, k, function (t, e) { pop(e, t, sa(12) + .05, .25); strikeDraw(x, u(t, sa(12) + .3, sa(12) + .8)); exitF(e, t, t1a); });
+  var w = slip('', '<div class="lab">करीब</div><div class="td nw" style="font-size:96px">ढाई सौ पन्ने</div>', 'left:150px;top:300px');
+  ovEl(t1a - .1, t1, w, function (t, e) { unroll(e, t, Math.max(t1a - .05, cue(12, WS('g7', 0)))); exitF(e, t, t1); });
+})();
+// 13: 395 articles, 8 schedules (the 8 is on screen only)
+(function () {
+  var t1 = sb(13) + .05;
+  var w = slip('', '<div class="is nw" id="ac" style="font-size:150px;line-height:1">0</div><div class="td nw" style="font-size:62px">अनुच्छेद</div>', 'left:150px;top:290px');
+  ovEl(sa(13), t1, w, function (t, e) { var a = cue(13, WS('g7', 4)); unroll(e, t, a - .15); $('ac').textContent = Math.round(395 * eio(u(t, a, a + .8))); exitF(e, t, t1); });
+  var s = seal('gold', '<div><div class="is" style="font-size:110px;line-height:.9">8</div><div class="ka" style="font-size:36px">अनुसूचियाँ</div></div>', 250, 'left:640px;top:560px');
+  ovEl(sa(13), t1, s, function (t, e) { stamp(e, t, cue(13, WS('g7', 4)) + .7, 8); exitF(e, t, t1); });
+})();
+// 14: Hindi copy by Vasant Krishan Vaidya; art by Nandalal Bose and the Santiniketan artists (footage: s09 RE-ROLL)
+(function () {
+  var t1 = sb(14) + .05;
+  var w = slip('', '<div class="lab">हिंदी कॉपी</div><div class="td nw" style="font-size:66px">वसंत कृष्ण वैद्य</div>', 'left:150px;top:290px');
+  ovEl(sa(14), t1, w, function (t, e) { unroll(e, t, sa(14) + .05); exitF(e, t, t1); });
+  var a2 = slip('ink', '<div class="lab" style="color:#C99A3B">सजावट</div><div class="td nw" style="font-size:52px">नंदलाल बोस और</div><div class="td nw" style="font-size:52px">शांतिनिकेतन के कलाकार</div>', 'left:150px;top:520px');
+  ovEl(sa(14), t1, a2, function (t, e) { unroll(e, t, Math.max(sa(14) + .45, cue(14, WS('g7', 13)))); exitF(e, t, t1); });
+})();
+// 15: where is the original today? Parliament's library
+(function () {
+  var t1 = sb(15) + .05;
+  var q = slip('ink', '<div class="ka nw" style="font-size:50px">असली कॉपी आज कहाँ?</div>', 'left:150px;top:300px');
+  ovEl(sa(15), t1, q, function (t, e) { unroll(e, t, sa(15) + .05); exitF(e, t, t1); });
+  var w = slip('', '<div class="td nw" style="font-size:88px">संसद की लाइब्रेरी</div>', 'left:150px;top:470px');
+  var n = nib(w, 600, 'left:56px;top:128px', '#2E4A7D');
+  ovEl(sa(15), t1, w, function (t, e) { var a = Math.max(sa(15) + .55, cue(15, WS('g8', 3))); unroll(e, t, a); nibDraw(n, u(t, a + .3, a + .8)); exitF(e, t, t1); });
+})();
+// 16: in a sealed glass case, safe (generic case, never captioned as the real one)
+(function () {
+  var t1 = sb(16) + .05;
+  var w = slip('', '<div class="td nw" style="font-size:72px">बंद शीशे के केस में</div>', 'left:150px;top:300px');
+  ovEl(sa(16), t1, w, function (t, e) { unroll(e, t, cue(16, WS('g8', 7))); exitF(e, t, t1); });
+  var s = seal('', '<div class="td" style="font-size:58px">सुरक्षित</div>', 290, 'left:560px;top:500px');
+  ovEl(sa(16), t1, s, function (t, e) { stamp(e, t, cue(16, WS('g8', 12)), -7); exitF(e, t, t1); });
+})();
+// 17-18: the challenge builds: 6 months / 800 words a day / by hand / could you?
+(function () {
+  var t0 = sa(17), t1 = sb(18) + .05;
+  var box = H('div', null, null, 'left:150px;top:290px;width:780px;height:700px');
+  var head = slip('ink', '<div class="ka nw" style="font-size:56px">सोचो...</div>', 'position:absolute;left:0;top:0'); box.appendChild(head);
+  var L = [['<span class="is" style="font-size:72px">6</span> महीने', 1], ['रोज़ <span class="is" style="font-size:72px">800</span> शब्द', 3], ['हाथ से', 6]].map(function (r, k) {
+    var e = slip('', '<div class="td nw" style="font-size:58px"><span class="drop v"></span>' + r[0] + '</div>', 'position:absolute;left:' + (k * 40) + 'px;top:' + (130 + k * 120) + 'px'); box.appendChild(e); return [e, r[1]];
+  });
+  var big = seal('', '<div class="td" style="font-size:56px;line-height:1.1">कर<br>पाओगे?</div>', 300, 'position:absolute;left:470px;top:420px'); box.appendChild(big);
+  ovEl(t0, t1, box, function (t, e) {
+    e.style.opacity = 1; unroll(head, t, clamp(WS('g9', 0) - .15, t0 + .1, t0 + 1.5));
+    L.forEach(function (l) { unroll(l[0], t, clamp(WS('g9', l[1]) - .1, t0 + .3, sb(18) - 1.2)); });
+    stamp(big, t, clamp(WS('g9', 8) - .1, t0 + 1, sb(18) - .9), -8);
+    exitF(e, t, t1);
+  });
+})();
+// 19: tell us in the comments
+(function () {
+  var t1 = sb(19) + .05;
+  var w = slip('', '<div class="td nw" style="font-size:84px">कमेंट में बताओ</div>', 'left:150px;top:320px');
+  var n = nib(w, 560, 'left:56px;top:118px');
+  ovEl(sa(19), t1, w, function (t, e) { var a = cue(19, WS('g9', 10)); unroll(e, t, a); nibDraw(n, u(t, a + .3, a + .8)); exitF(e, t, t1); });
+  var b = H('div', null, null, 'left:620px;top:520px;width:200px;height:170px');
+  b.innerHTML = '<svg width="200" height="170" viewBox="0 0 200 170"><path d="M20 20 H180 Q190 20 190 30 V110 Q190 120 180 120 H80 L40 160 L50 120 H20 Q10 120 10 110 V30 Q10 20 20 20 Z" fill="#F2E6C9" stroke="#1B1F2B" stroke-width="6"/><circle cx="60" cy="70" r="11" fill="#C2412D"/><circle cx="100" cy="70" r="11" fill="#C2412D"/><circle cx="140" cy="70" r="11" fill="#C2412D"/></svg>';
+  ovEl(sa(19), t1, b, function (t, e) { pop(e, t, cue(19, WS('g9', 10)) + .35); e.style.transform += ' ' + float(e, t, 0, 5); exitF(e, t, t1); });
+})();
+// 20: send it to the friend with the most beautiful handwriting
+(function () {
+  var t1 = sb(20) + .05;
+  var w = slip('ink', '<div class="td nw" style="font-size:64px">ये उस दोस्त को भेजो</div>', 'left:150px;top:300px');
+  ovEl(sa(20), t1, w, function (t, e) { unroll(e, t, sa(20) + .05); exitF(e, t, t1); });
+  var w2 = slip('', '<div class="ka nw" style="font-size:52px">जिसकी लिखावट सबसे सुंदर है</div>', 'left:150px;top:470px');
+  ovEl(sa(20), t1, w2, function (t, e) { unroll(e, t, Math.max(sa(20) + .4, cue(20, WS('g9', 19)))); exitF(e, t, t1); });
+  var pl = H('div', null, null, 'left:700px;top:650px;width:180px;height:140px');
+  pl.innerHTML = '<svg width="180" height="140" viewBox="0 0 180 140"><path d="M10 70 L170 10 L120 130 L85 85 Z" fill="#F2E6C9" stroke="#1B1F2B" stroke-width="5" stroke-linejoin="round"/><path d="M85 85 L170 10" stroke="#1B1F2B" stroke-width="5"/><path d="M85 85 L95 125 L120 130" fill="#C2412D" stroke="#1B1F2B" stroke-width="4" stroke-linejoin="round"/></svg>';
+  ovEl(sa(20), t1, pl, function (t, e) { var a = Math.max(sa(20) + .6, cue(20, WS('g9', 19)) + .3), x = eo(u(t, a, a + .6)); e.style.opacity = clamp(x * 3, 0, 1); e.style.transform = 'translate(' + ((1 - x) * -220 + 30 * u(t, a + .6, t1)) + 'px,' + ((1 - x) * 120 - 24 * u(t, a + .6, t1)) + 'px) rotate(' + ((1 - x) * -20) + 'deg)'; exitF(e, t, t1); });
+})();
+// 21: like / share / subscribe, then nerdlogic.co
+(function () {
+  var t1 = sb(21) + .1;
+  var row = H('div', null, null, 'left:150px;top:330px;width:780px;display:flex;gap:22px'); row.dataset.d = 'flex';
+  var B = [['लाइक', 24, 200], ['शेयर', 25, 200], ['सब्सक्राइब', 27, 320]];
+  var els = B.map(function (b) { return H('div', 'td', b[0], 'width:' + b[2] + 'px;height:104px;border-radius:52px;background:rgba(242,230,201,.88);color:#1B1F2B;font-size:46px;display:flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:0 10px 20px rgba(0,0,0,.5)', row); });
+  ovEl(sa(21), t1, row, function (t, e) {
+    e.style.opacity = eo(u(t, sa(21), sa(21) + .2));
+    B.forEach(function (b, i) { var c = cue(21, WS('g9', b[1])) + i * .05, k = u(t, c, c + .3), on = t >= c; els[i].style.transform = 'scale(' + (.86 + .14 * eb(k)) + ')'; els[i].style.background = on ? (i === 2 ? '#C2412D' : '#C99A3B') : 'rgba(242,230,201,.88)'; els[i].style.color = on && i === 2 ? '#F7EDD3' : '#1B1F2B'; });
+    exitF(e, t, t1);
+  });
+  var nl = slip('ink', '<div class="is nw" style="font-size:74px;color:#C99A3B">nerdlogic.co</div>', 'left:150px;top:490px');
+  ovEl(sa(21), t1, nl, function (t, e) { unroll(e, t, cue(21, WS('g9', 29))); exitF(e, t, t1); });
+})();
+// 22: closing stamp on the page
+(function () {
+  var t1 = sb(22) + .05;
+  var s = seal('', '<div><div class="ka" style="font-size:34px;line-height:1.15">हाथ से लिखा</div><div class="td" style="font-size:66px;line-height:1.05">संविधान</div></div>', 360, 'left:360px;top:300px');
+  ovEl(sa(22), t1, s, function (t, e) { stamp(e, t, sa(22) + .1, -10); exitF(e, t, t1); });
+  var w = slip('', '<div class="td nw" style="font-size:56px">गणतंत्र दिवस की शुभकामनाएँ</div>', 'left:150px;top:720px');
+  ovEl(sa(22), t1, w, function (t, e) { unroll(e, t, sa(22) + .55); exitF(e, t, t1); });
+})();
+// 23: end card (nerdlogic profile logo, never a personal photo)
+(function () {
+  var t0 = sa(23), t1 = DUR + .1;
+  var card = H('div', null, null, 'left:0;top:0;width:1080px;height:1500px');
+  var ring = H('div', null, null, 'position:absolute;left:358px;top:330px;width:364px;height:364px;border-radius:50%;background:#1B1F2B;border:10px solid #C99A3B;overflow:hidden;box-shadow:0 0 0 6px #1B1F2B,0 0 0 10px #C2412D,0 0 40px rgba(201,154,59,.45)', card);
+  H('img', null, null, 'width:100%;height:100%;object-fit:cover;display:block', ring).src = 'nerdlogic-logo.jpg';
+  var beads = [];
+  for (var k = 0; k < 28; k++) { var ang = k / 28 * Math.PI * 2; beads.push(H('i', null, null, 'position:absolute;display:block;width:16px;height:16px;transform:rotate(45deg);left:' + (540 - 8 + Math.cos(ang) * 224).toFixed(1) + 'px;top:' + (512 - 8 + Math.sin(ang) * 224).toFixed(1) + 'px;background:' + (k % 2 ? '#C2412D' : '#C99A3B'), card)); }
+  H('div', 'is', 'nerdlogic.co', 'position:absolute;left:150px;top:770px;width:780px;text-align:center;font-size:84px;color:#C99A3B;text-shadow:0 4px 16px rgba(0,0,0,.7)', card);
+  H('div', 'td', 'इतिहास, हिसाब के साथ', 'position:absolute;left:150px;top:880px;width:780px;text-align:center;font-size:46px;color:#F2E6C9;text-shadow:0 3px 12px rgba(0,0,0,.7)', card);
+  var row = H('div', null, null, 'position:absolute;left:150px;top:990px;width:780px;height:100px;display:flex;justify-content:center;gap:24px', card);
+  [['लाइक', 190], ['शेयर', 190], ['सब्सक्राइब', 310]].forEach(function (b, i) { H('div', 'td', b[0], 'width:' + b[1] + 'px;height:100px;border-radius:50px;background:' + (i === 2 ? '#C2412D' : '#C99A3B') + ';color:' + (i === 2 ? '#F7EDD3' : '#1B1F2B') + ';font-size:44px;display:flex;align-items:center;justify-content:center', row); });
+  ovEl(t0, t1, card, function (t, e) {
+    var x = eo(u(t, t0, t0 + .4)); e.style.opacity = x; ring.style.transform = 'scale(' + (.85 + .15 * eb(u(t, t0, t0 + .45)) + .012 * Math.sin(t * 3)) + ')';
+    beads.forEach(function (b, k) { var on = (Math.floor(t * 6) + k) % 4 === 0; b.style.opacity = on ? 1 : .45; });
+  });
+})();
+
+/* ---------- AI / symbolic-visual tag (top-left, only on generic AI visuals) ---------- */
+var aiEl = $('ai'), aiT = $('ait');
+function updTag(t) {
+  var i = Math.min(SHOTS.length - 1, Math.floor(t / SLOT)), o = SHOTS[i];
+  if (!o.tag) { aiEl.style.display = 'none'; return; }
+  aiEl.style.display = 'block'; aiT.textContent = TAGS[o.tag]; aiEl.style.opacity = eo(u(t, o.a, o.a + .25)) * (1 - u(t, o.b - .15, o.b));
+}
+
+/* ---------- captions: parchment ribbon, words fill with ink as spoken ---------- */
+var PAGES = [];
+G.forEach(function (g, gi) { var cur = [], len = 0; g.words.forEach(function (w) { var l = w[0].length + 1; if (len + l > 28 && cur.length) { PAGES.push({ g: gi, ws: cur }); cur = []; len = 0; } cur.push(w); len += l; }); if (cur.length) PAGES.push({ g: gi, ws: cur }); });
+var capEl = $('cap'), capKey = -1, CAP_END = sa(23) - .05;
+function updCaps(t) {
+  var pg = null, pi = -1;
+  if (t < CAP_END) for (var i = 0; i < PAGES.length; i++) { var p = PAGES[i], a = p.ws[0][1], b = p.ws[p.ws.length - 1][2]; var nxt = PAGES[i + 1]; var hold = nxt && nxt.g === p.g ? nxt.ws[0][1] : b + .35; if (t >= a - .05 && t < hold) { pg = p; pi = i; break; } }
+  if (!pg) { capEl.innerHTML = ''; capKey = -1; return; }
+  if (capKey !== pi) { capKey = pi; capEl.innerHTML = '<div class="rib"><div id="cw"></div><div class="nib" id="cnib"></div></div>'; var cw = $('cw'); pg.ws.forEach(function (w) { H('b', null, w[0] + ' ', null, cw); }); }
+  var cw2 = $('cw');
+  pg.ws.forEach(function (w, i) { cw2.children[i].className = t >= w[2] ? 'done' : t >= w[1] ? 'on' : ''; });
+  var a = pg.ws[0][1], bb = pg.ws[pg.ws.length - 1][2]; $('cnib').style.width = (100 * clamp((t - a) / (bb - a), 0, 1)) + '%';
+}
+
+window.__seek = function (t) {
+  t = Math.max(0, Math.min(DUR, t));
+  drawGlow(t); drawGrain(t);
+  BROW.style.transform = 'translateX(' + (-((t * 40) % 60) - 60) + 'px)';
+  ACT.forEach(function (a) { var on = t >= a.t0 - .02 && t <= a.t1; a.el.style.display = on ? (a.el.dataset.d || 'block') : 'none'; if (on) a.upd(t, a.el); });
+  updTag(t); updCaps(t);
+  return updPlacements(t);
+};
+var faces = ['400 40px TD', '400 40px TL', '700 40px KA', '400 40px KA', '700 40px KAL', '700 40px ND', '700 40px NL', '400 40px IS'];
+var txt = 'संविधान रायज़ादा खुशनवीस अनुसूचियाँ शांतिनिकेतन लिखावट पाओगे शुभकामनाएँ ₹0123456789 Ctrl+CV nerdlogic.co ÷?!:·,';
+Promise.all(faces.map(function (f) { return document.fonts.load(f, txt); })).catch(function () { }).then(function () { return document.fonts.ready; })
+  .then(function () { return Promise.all(PL.map(function (p) { return new Promise(function (r) { if (p.v.readyState >= 1) r(); else p.v.addEventListener('loadedmetadata', r, { once: true }); setTimeout(r, 15000); }); }).concat([new Promise(function (r) { var im = document.querySelector('img'); if (!im || im.complete) r(); else { im.onload = r; im.onerror = r; } })])); })
+  .then(function () { return window.__seek(0); }).then(function () { window.__ready = true; });
+</script></body></html>
