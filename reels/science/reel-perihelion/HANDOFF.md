@@ -1,4 +1,4 @@
-# HANDOFF — Perihelion reel (staged 13 Dec 2026, not rendered)
+# HANDOFF — Perihelion reel (staged in Claude Duet 13 Dec 2026, not rendered)
 
 Target: Shastra ya Science, publish **Sat 2 Jan 2027**. Nothing has been posted, scheduled or uploaded anywhere.
 
@@ -9,11 +9,24 @@ Target: Shastra ya Science, publish **Sat 2 Jan 2027**. Nothing has been posted,
 - `caption.md`: cover text, Hindi and English captions, exactly 5 hashtags, Facebook caption (197 characters), publish-day re-checks.
 - `sources.md`: fact sources, still credits and licences, on-screen truth tags, alt text.
 
-## Blocked in the staging session (needs a session with model downloads and a browser)
-1. **Voice.** Hugging Face downloads were refused, so OmniVoice, Whisper and WavLM could not load. Next: copy `voice/` and `tools/` from `reels/science/reel-quadrantids`, clone from the liked opening take (`audio/takes/ref.wav` there), speed 1.0, one take per breath group, room-tone pauses from `script.json` `pause_after`, Whisper coverage 0.93–1.08, pronunciation check on every proper noun and number (तीन जनवरी, आठ बजकर तीन मिनट, चौदह करोड़ इकहत्तर लाख, पंद्रह करोड़ इक्कीस लाख, पचास लाख, एक सौ पच्चीस, सत्रह, साढ़े तेईस, ऑस्ट्रेलिया, नर्डलॉजिक).
-2. **Render.** No Chromium (Playwright download blocked). Next: build `site/` with its own look (not Quadrantids' palette), `bun scripts/render.mjs`, then mix to −14 LUFS stereo and finish to 1080x1920, 30 fps, exactly 60.00 s, faststart.
-3. **Cover render** (`cover-build.mjs`) and **end-card eye check** on a frame pulled from the delivered MP4: nerdlogic logo `site/profile.jpg` style, never the creator photo.
-4. **Scorecard** (`qa/scorecard.md`, 7 axes): can only be written after the render. No scores have been given.
+## What remains (for the finishing Claude Code session)
+Finishing session: Sandesh's El Niño Claude Code session, after the 15 Dec 07:30 IST quota reset. Build only: post, schedule or upload nothing.
+
+1. **Voice.** OmniVoice clone, speed 1.0, one voice from the liked opening take, one take per breath group (10 groups in `script.json`), room-tone pauses from each sentence's `pause_after`, Whisper coverage gate 0.93–1.08, pronunciation check on every proper noun and number (तीन जनवरी, आठ बजकर तीन मिनट, चौदह करोड़ इकहत्तर लाख, पंद्रह करोड़ इक्कीस लाख, पचास लाख, एक सौ पच्चीस, सत्रह, साढ़े तेईस, ऑस्ट्रेलिया, नर्डलॉजिक). ~165-word budget; never speed narration up.
+2. **Render.** Build `site/` (index.html, scenes.js, timing.js) with its own palette and components, not Quadrantids'. Motion on every frame; numbers as animated visuals that read on mute; Devanagari proofread on frames; safe zones. `bun scripts/render.mjs`, mix to stereo −14 LUFS, finish to 1080x1920, 30 fps, exactly 60.00 s, faststart → `reel.mp4`. Use the reel-render-guardrails skill (source lint, live-page audit, mp4 check, eyes-on frame review).
+3. **Cover.** Render `cover.png` with `cover-build.mjs`; text "सूरज पास, फिर सर्दी?" (in `caption.md`).
+4. **End card.** nerdlogic logo (`site/profile.jpg`), never `profile_creator.jpg`; check by eye on a frame pulled from the delivered `reel.mp4`.
+5. **Scorecard.** `qa/scorecard.md`, independent 7 axes (Hook, Story, Motion, Voice, Mix, Polish, Realism), in the Quadrantids format. Not started; no scores given yet.
+
+## Files the finishing session needs that are not in this folder
+All are in the repo, on branch `claude/reel-quadrantids` (not on main). Copy them with `git checkout origin/claude/reel-quadrantids -- <path>` and move them into this folder:
+- Voice reference take: `reels/science/reel-quadrantids/audio/takes/ref.wav` (the liked opening take; REF_TEXT is in that folder's `voice/build_voice.py`, line 86).
+- Voice scripts: `reels/science/reel-quadrantids/voice/` (build_voice.py, asr_check.py, coverage_gate.py, hnum.py, pause_rules.py).
+- Pipeline tools: `reels/science/reel-quadrantids/tools/` (pause_inject.py, mix.py, finish.py, make_timing.py, events.mjs, shots.mjs, overlay-lint.mjs, pixel-safe.mjs, text-audit.mjs, prov_timing.py, pause_rules.py) and `cover-build.mjs`.
+- End-card logo: `reels/science/reel-quadrantids/site/profile.jpg` (nerdlogic logo). Do not use `profile_creator.jpg`.
+- Fonts: `reels/science/reel-quadrantids/site/fonts/` (Devanagari fonts; pick a different display face for this reel's own look).
+
+Inputs now in this folder: `docs/brief-draft.md` and `docs/clip-verification.md` (Sandesh's brief and clip check, copied 13 Dec). Clip originals are also in Google Drive folder "grok clips / Perihelion - Suraj sabse paas"; all 12 are already in `source/clips/`. Model weights (OmniVoice, faster-whisper medium, WavLM) download from Hugging Face on first run.
 
 ## Rules to keep
 - On-screen tilt **23.5°** (footnote 23.44°) to match the spoken "साढ़े तेईस".
