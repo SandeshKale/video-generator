@@ -40,7 +40,7 @@ Previous reel in this repo: `reel-gukesh-shannon` ("Chess Clock", 7/7/7/7/8/8/8 
 | g7 | 28.3–32.5 s | कहा जाता है, बासठ की जंग में, उन्होंने बर्फ़ीली सरहद पर, जवानों के लिए प्रस्तुति दी। | Himalaya mood (never a 1962 location) + snow particles; "1962" stamp, dotted route |
 | g8 | 33.5–39.1 s | पर परिवार का कहना है, कुछ बातें ग़लत दिखाई गईं। निर्माता कहते हैं, फ़िल्म किताब की घटनाओं से प्रेरित है। | feet (family side) → studio camera (makers' side); two-sided ticket, no verdict |
 | g9 | 40.1–45.4 s | कोर्ट ने रिलीज़ नहीं रोकी, पर आरोपों पर अंतिम फ़ैसला बाक़ी है। लोक कलाकार की कहानी, कौन कहेगा, और कैसे? | empty director's chair; court card with pulsing dots → question handbill, "?" |
-| g10 | 46.5–52.0 s | परिवार की इजाज़त बिना, ऐसी फ़िल्म बननी चाहिए? कमेंट में बताओ। ये उस दोस्त को भेजो, जो लोक संगीत सुनता है। | village stage → chai stall (two friends, phone); comment / send slips |
+| g10 | 46.5–52.0 s | अगर परिवार राज़ी न हो, तो क्या ऐसी फ़िल्म बननी चाहिए? कमेंट में बताओ। ये उस दोस्त को भेजो, जो लोक संगीत सुनता है। | village stage → chai stall (two friends, phone); comment / send slips |
 | g11 | 53.1–56.2 s | लाइक, शेयर और सब्सक्राइब करिए, नर्डलॉजिक डॉट सी ओ को। | loop-echo dancers (dim) → end card: nerdlogic logo, nerdlogic.co, LIKE · SHARE · SUBSCRIBE pulsing |
 
 **Words:** the draft was ~159; the build is ~178 (slightly over the ~165 budget) because each life claim needs its attribution phrase. Pace stays natural (never sped up).

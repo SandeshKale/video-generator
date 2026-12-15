@@ -190,13 +190,13 @@ seq([
   { f: 's15', at: WS('g7', 12), off: 1.2, flip: true, sc: 1.2, ox: -30, tint: '#d9e4f0', drift: .05 },
   { f: 's09', at: A.g8, off: 3.1, flip: true, sc: 1.06, tint: '#d8b4c6', wipe: true },
   { f: 's14', at: WS('g8', 10), off: 3.4, sc: 1.06, tint: '#b8b6e6' },
-  { f: 's14', at: WS('g8', 15), off: 1.0, flip: true, sc: 1.28, ox: 40, tint: '#b8b6e6' },
-  { f: 's14', at: A.g9, off: 4.1, flip: true, sc: 1.08, tint: '#d4dcdc', wipe: true },
+  { f: 's02', at: WS('g8', 15), off: 2.0, sc: 1.7, org: '82% 90%', oy: -580, tint: '#b8b6e6' },   /* same tight reframe as scene 3: the arch and wall lettering stay out of frame */
+  { f: 's12', at: A.g9, off: 0.3, flip: true, sc: 1.08, tint: '#d4dcdc', wipe: true },
   { f: 's01', at: WS('g9', 12), off: 1.7, sc: 1.22, ox: 40, oy: 30, tint: '#e6d2c0' },
-  { f: 's12', at: WS('g9', 16), off: 3.3, flip: true, sc: 1.1, tint: '#e6d2c0' },
+  { f: 's09', at: WS('g9', 16), off: 3.0, flip: true, sc: 1.1, tint: '#e6d2c0' },
   { f: 's17', at: A.g10, off: 1.6, flip: true, sc: 1.04, tint: '#e9cfae', wipe: true },
-  { f: 's20', at: WS('g10', 8), off: 0, sc: 1.02, tint: '#f6dcb0' },
-  { f: 's20', at: WS('g10', 14), off: 3.2, flip: true, sc: 1.3, ox: -70, oy: 20, tint: '#f6dcb0' },
+  { f: 's20', at: WS('g10', 11), off: 0, sc: 1.02, tint: '#f6dcb0' },
+  { f: 's20', at: WS('g10', 17), off: 3.2, flip: true, sc: 1.3, ox: -70, oy: 20, tint: '#f6dcb0' },
   { f: 's22', at: tE, off: 0, flip: true, sc: 1.1, tint: '#b79bb0', wipe: true, end: tE + 5.6 },
   { f: 's09', at: tE + 5.6, off: 3.6, sc: 1.1, tint: '#a98aa4', end: DUR },
 ]);
@@ -235,7 +235,7 @@ PL[PL.length - 2].o.b = tE + 5.6;
   ovEl(WS('g3', 4) - .05, WS('g3', 8), c2, function (t, e) { pop(e, t, WS('g3', 4) - .05, .35, 22); exitF(e, t, WS('g3', 8)); });
   var pin = hb(IC('map-pin', 'width:40px;height:40px;margin-right:8px;color:#D8452B') + '<span class="mk" style="font-size:44px">पंढरपुर</span>', 'left:150px;top:312px;width:340px', false);
   ovEl(WS('g3', 8), t1, pin, function (t, e) { pop(e, t, WS('g3', 8), .3, 20); exitF(e, t, t1); });
-  var sam = hb('<div class="mk" style="font-size:58px;color:#1A0E1F">तमाशा <span class="hlp">सम्राज्ञी</span></div>', 'left:150px;top:1010px;width:640px', false);
+  var sam = hb('<div class="mk" style="font-size:58px;color:#1A0E1F">तमाशा <span class="hlp">सम्राज्ञी</span></div>', 'left:150px;top:412px;width:640px', false);
   ovEl(WS('g3', 10), t1, sam, function (t, e) { pop(e, t, WS('g3', 10), .35, 24); e.style.transform += ' rotate(-1.4deg)'; exitF(e, t, t1); });
 })();
 
@@ -246,7 +246,7 @@ PL[PL.length - 2].o.b = tE + 5.6;
   var n = H('div', 'rz', '', 'font-size:112px;line-height:1.05;color:#1A0E1F;white-space:nowrap');
   var card = hb('<div class="dm" style="font-size:21px;color:#6a3b46">भारत नेट कलेक्शन · ' + BOX.days + ' दिन</div>', 'left:150px;top:330px;width:660px', false);
   var inner = card.firstChild; inner.appendChild(n); H('div', 'mk', 'ईथा · 4 दिसंबर रिलीज़', 'font-size:30px;margin-top:2px', inner); H('div', 'dm', BOX.src, 'font-size:18px;margin-top:8px;color:#6a3b46;letter-spacing:.02em', inner);
-  ovEl(t0, t1, card, function (t, e) { pop(e, t, t0, .35, 26); e.style.transform += ' rotate(-1deg)'; var q = eo(u(t, WS('g4', 4), WS('g4', 5) + .3)); n.innerHTML = '₹' + (BOX.fig * q).toFixed(2) + ' <span class="mk" style="font-size:44px">करोड़</span>'; exitF(e, t, t1); });
+  ovEl(t0, t1, card, function (t, e) { pop(e, t, t0, .35, 26); e.style.transform += ' rotate(-1deg)'; var q = eo(u(t, WS('g4', 3) + .1, WS('g4', 5))); n.innerHTML = '₹' + (BOX.fig * q).toFixed(2) + ' <span class="mk" style="font-size:44px">करोड़</span>'; exitF(e, t, t1); });
   var bars = H('div', null, null, 'left:150px;top:900px;width:660px;height:110px;display:flex;gap:8px;align-items:flex-end'); bars.dataset.d = 'flex';
   for (var i = 0; i < 11; i++) H('div', null, null, 'flex:1;height:56px;border-radius:4px;border:3px solid #F6E7C8;background:rgba(246,231,200,.12)', bars);
   var dl = H('div', 'mk', 'दिन 1 – 11', 'position:absolute;left:150px;top:1016px;font-size:24px;color:#F6E7C8;letter-spacing:.04em;text-shadow:0 2px 8px rgba(0,0,0,.7)');
@@ -332,12 +332,12 @@ PL[PL.length - 2].o.b = tE + 5.6;
 (function () {
   var t0 = A.g10, t1 = tE + .1;
   setTag('#F6E7C8', 'आपकी राय', t0, t1);
-  var q = hb('<div class="rz" style="font-size:56px;line-height:1.15">परिवार की इजाज़त बिना, ऐसी फ़िल्म <span class="hlp">बननी चाहिए?</span></div>', 'left:150px;top:312px;width:740px', false);
-  ovEl(t0, WS('g10', 8) + .6, q, function (t, e) { pop(e, t, t0 + .05, .4, 24); e.style.transform += ' rotate(-1deg)'; exitF(e, t, WS('g10', 8) + .6); });
+  var q = hb('<div class="rz" style="font-size:56px;line-height:1.15">अगर परिवार राज़ी न हो, तो क्या ऐसी फ़िल्म <span class="hlp">बननी चाहिए?</span></div>', 'left:150px;top:312px;width:740px', false);
+  ovEl(t0, WS('g10', 11) + .6, q, function (t, e) { pop(e, t, t0 + .05, .4, 24); e.style.transform += ' rotate(-1deg)'; exitF(e, t, WS('g10', 11) + .6); });
   var cm = hb(IC('quote' in window.ICON ? 'quote' : 'send-2', 'width:0') + '<span class="mk" style="font-size:44px"><span class="hlp">कमेंट</span> में बताओ</span>', 'left:150px;top:1110px;width:520px', false);
-  ovEl(WS('g10', 8), WS('g10', 11) + .15, cm, function (t, e) { pop(e, t, WS('g10', 8), .35, 20); exitF(e, t, WS('g10', 11) + .15); });
+  ovEl(WS('g10', 11), WS('g10', 14) + .15, cm, function (t, e) { pop(e, t, WS('g10', 11), .35, 20); exitF(e, t, WS('g10', 14) + .15); });
   var sn = hb('<span class="mk" style="font-size:44px">दोस्त को भेजो</span> ' + IC('send-2', 'width:44px;height:44px;margin-left:8px;color:#D8452B'), 'left:150px;top:1110px;width:600px', false);
-  ovEl(WS('g10', 11) + .1, t1, sn, function (t, e) { pop(e, t, WS('g10', 11) + .1, .35, 20); exitF(e, t, t1); });
+  ovEl(WS('g10', 14) + .1, t1, sn, function (t, e) { pop(e, t, WS('g10', 14) + .1, .35, 20); exitF(e, t, t1); });
 })();
 
 /* ---------- S11: end card ---------- */

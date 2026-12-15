@@ -6,7 +6,7 @@
 ईथा: फ़िल्म में दिखाई गई तमाशा कलाकार की कहानी, और एक बड़ा सवाल 🎬
 कहा जाता है कि उन्होंने राज कपूर का ऑफ़र ठुकराया, क्योंकि दर्जनों परिवारों की रोज़ी उनके मंच से चलती थी। यह भी कहा जाता है कि वे बासठ की जंग में सरहद पर जवानों के लिए प्रस्तुति देने गईं। ईथा ग्यारह दिन में इक्यानवे करोड़ (भारत नेट, Sacnilk) के पार गई।
 पर परिवार का कहना है कि कुछ बातें ग़लत दिखाई गईं; निर्माता कहते हैं कि फ़िल्म किताब की घटनाओं से प्रेरित है। कोर्ट ने रिलीज़ नहीं रोकी, और आरोपों पर अंतिम फ़ैसला बाक़ी है। यहाँ हम किसी का पक्ष नहीं ले रहे।
-👉 कमेंट में बताओ: परिवार की इजाज़त बिना ऐसी फ़िल्म बननी चाहिए? ये उस दोस्त को भेजो जो लोक संगीत सुनता है।
+👉 कमेंट में बताओ: अगर परिवार राज़ी न हो, तो क्या ऐसी फ़िल्म बननी चाहिए? ये उस दोस्त को भेजो जो लोक संगीत सुनता है।
 
 Eetha (released 4 Dec 2026) is a film about a Tamasha folk performer. Everything about her life in this reel is what the film shows or what is "said to be" (reported accounts), not a verified biography. The family objected; the makers say it is inspired by events in a book; the Bombay High Court did not stop the release, and the complaint is still to be decided. Both sides are given, with no verdict.
 🎞️ Every clip is AI-animated from openly licensed photos or AI images, illustrative only. No performer shown is the film's cast or the real person. Credits in the first comment. 🤖 Voice is an AI clone of the creator's voice; script, research and edit are mine; I use Claude to help build these.
@@ -48,7 +48,7 @@ Footage (all AI-animated, illustrative, from these openly licensed photos or AI-
 Derived clips are shared under the same CC BY / BY-SA terms where applicable. Not film footage, no film stills, no real photo of the person the film is about.
 
 ## Alt text (≤ 1000 characters)
-A 60-second vertical Hindi film explainer about the film Eetha, with Hindi voice-over and English-script captions on cream ticket labels. It opens on AI-animated lavani dancers on a stage under the headline "Raj Kapoor's offer declined?", marked "it is said". Scenes follow: a film studio gate with a vintage camera, a village stage at night, a bullock cart, a dholki, dancing feet with ghungroo bells, and a snowy Himalayan peak with a "1962" stamp and a dotted route. A box-office ticket counts up to ₹91.50 crore India net after eleven days (Sacnilk, 15 December), with eleven day-blocks lighting up. Two side-by-side cards give the family's view and the makers' view with no verdict, then a card says the court did not stop the release but the final decision on the allegations is pending. The last scenes ask whether such a film should be made without the family's permission, then show the nerdlogic logo, "nerdlogic.co" and Like, Share, Subscribe buttons. All footage is AI-animated and illustrative.
+A 60-second vertical Hindi film explainer about the film Eetha, with Hindi voice-over and English-script captions on cream ticket labels. It opens on AI-animated lavani dancers on a stage under the headline "Raj Kapoor's offer declined?", marked "it is said". Scenes follow: a film studio gate with a vintage camera, a village stage at night, a bullock cart, a dholki, dancing feet with ghungroo bells, and a snowy Himalayan peak with a "1962" stamp and a dotted route. A box-office ticket counts up to ₹91.50 crore India net after eleven days (Sacnilk, 15 December), with eleven day-blocks lighting up. Two side-by-side cards give the family's view and the makers' view with no verdict, then a card says the court did not stop the release but the final decision on the allegations is pending. The last scenes ask, as a general question, whether such a film should be made if the family does not agree, then show the nerdlogic logo, "nerdlogic.co" and Like, Share, Subscribe buttons. All footage is AI-animated and illustrative.
 *(930 characters)*
 
 ## YouTube Shorts sheet
@@ -62,7 +62,7 @@ A 60-second vertical Hindi film explainer about the film Eetha, with Hindi voice
 - **Audience:** No, not made for kids
 - **Altered or synthetic content:** **Yes** (AI-animated realistic scenes made from photos and AI images, AI-cloned voice)
 - **Category:** Entertainment; **Language:** Hindi (English-script captions burned in)
-- **Comments:** On, hold potentially-spam for review; pinned: "परिवार की इजाज़त बिना ऐसी फ़िल्म बननी चाहिए? आपकी राय? स्रोत और फ़ोटो क्रेडिट: ऊपर की डिस्क्रिप्शन।" (add the credits list above)
+- **Comments:** On, hold potentially-spam for review; pinned: "अगर परिवार राज़ी न हो, तो क्या ऐसी फ़िल्म बननी चाहिए? आपकी राय? स्रोत और फ़ोटो क्रेडिट: ऊपर की डिस्क्रिप्शन।" (add the credits list above)
 - **Playlist:** nerdlogic — Film Reels; **Thumbnail:** pick the frame at ~0.4 s (headline + dancers)
 - **Remixing/licence:** remixing off, Standard licence; **Paid promotion:** No; Content ID risk low (no film clips, no poster art)
 - **Length/format:** 9:16, 60.00 s, H.264/AAC
