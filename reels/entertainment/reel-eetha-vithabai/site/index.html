@@ -112,7 +112,7 @@ function updPlacements(t) {
     var la = t - o.a, pu = o.wipe ? 0 : u(la, 0, .28);                       // small camera punch on a hard cut
     var k = (o.sc || 1) * (1 + .045 * (1 - eo(pu))) * (1 + (o.drift == null ? .035 : o.drift) * u(t, o.a, o.b));
     var wx = Math.sin(t * 6.1) * 1.6, wy = Math.sin(t * 4.7 + 1) * 1.6;
-    p.v.style.transformOrigin = o.org || '50% 38%'; p.v.style.transform = 'translate(' + ((o.ox || 0) + wx) + 'px,' + ((o.oy || 0) + wy) + 'px) scale(' + (o.flip ? -k : k) + ',' + k + ')';
+    p.v.style.filter = o.filt || 'none'; p.v.style.transformOrigin = o.org || '50% 38%'; p.v.style.transform = 'translate(' + ((o.ox || 0) + wx) + 'px,' + ((o.oy || 0) + wy) + 'px) scale(' + (o.flip ? -k : k) + ',' + k + ')';
     var x2 = (o.off || 0) + la; x2 = Math.min(x2, 6.0); var tt = Math.floor(x2 * 30 + 1e-6) / 30 + 1 / 60;
     jobs.push(seekVid(p.v, tt));
   });
@@ -121,7 +121,7 @@ function updPlacements(t) {
 }
 function seq(list) {   // [{f,at,off,flip,sc,ox,oy,tint,wipe,drift}], ends given by next .at; last has .end
   list.forEach(function (o, i) {
-    var q = { org: o.org, f: o.f, a: o.at, b: i + 1 < list.length ? list[i + 1].at : o.end, off: o.off, flip: o.flip, sc: o.sc, ox: o.ox, oy: o.oy, tint: o.tint, wipe: o.wipe, drift: o.drift };
+    var q = { org: o.org, f: o.f, a: o.at, b: i + 1 < list.length ? list[i + 1].at : o.end, off: o.off, flip: o.flip, sc: o.sc, ox: o.ox, oy: o.oy, tint: o.tint, wipe: o.wipe, drift: o.drift, filt: o.filt };
     if (i + 1 < list.length && list[i + 1].wipe) q.tail = WIPE_T + .02;
     var p = place(q); EV.push([o.at, o.wipe ? 'wipe' : 'cut']);
   });
@@ -133,7 +133,7 @@ function ovEl(t0, t1, el, upd, kind) { ov.appendChild(el); ACT.push({ el: el, t0
 function pop(el, t, a, d, dy) { var x = u(t, a, a + (d || .35)); var e = eb(x); el.style.opacity = clamp(x * 3, 0, 1); el.style.transform = 'translateY(' + ((1 - e) * (dy == null ? 26 : dy)) + 'px) scale(' + (.94 + .06 * e) + ')'; return x; }
 function popR(el, t, a, d, rot) { var x = u(t, a, a + (d || .3)); var e = eb(x); el.style.opacity = clamp(x * 4, 0, 1); el.style.transform = 'rotate(' + (rot + (1 - e) * (rot < 0 ? -9 : 9)) + 'deg) scale(' + (1.5 - .5 * e) + ')'; return x; }
 function exitF(el, t, t1) { var o = 1 - u(t, t1 - .2, t1); if (o < 1) el.style.opacity = Math.min(+el.style.opacity || 0, o); }
-function hb(html, st, dark, rot) { var w = H('div', 'tkw', null, st + (rot ? ';transform-origin:0 0' : '')); H('div', 'hb' + (dark ? ' dk' : ''), html, null, w); return w; }
+function hb(html, st, dark, rot) { var w = H('div', 'tkw', null, st + (rot ? (rot > 0 ? ';transform-origin:0 100%' : ';transform-origin:0 0') : '')); H('div', 'hb' + (dark ? ' dk' : ''), html, null, w); return w; }
 function tagStub(color, txt, tx) { var w = H('div', 'tkw', null, 'left:150px;top:238px'); H('div', 'tag tk', '<i style="background:' + color + '"></i>' + txt, null, w); return w; }
 function setTag(color, txt, t0, t1) { var e = tagStub(color, txt); ovEl(t0, t1, e, function (t, el) { pop(el, t, t0, .3, 14); exitF(el, t, t1); }, 'tick'); return e; }
 function stamp(txt, color, st, fs) { return H('div', 'stamp', txt, st + ';color:' + color + ';font-size:' + (fs || 54) + 'px'); }
@@ -176,9 +176,9 @@ seq([
   { f: 's17', at: WS('g2', 13), off: 0, sc: 1.04, tint: '#f1cfa0' },
   { f: 's14', at: A.g3, off: 0.6, flip: true, sc: 1.3, ox: -50, oy: 10, tint: '#f1d0a6' },   /* cast beat: no performer on screen, so no generic dancer is ever captioned as Shraddha Kapoor or Vithabai */
   { f: 's12', at: A.g4, off: 0, sc: 1.04, tint: '#f6d4a0' },
-  { f: 's03', at: A.g5, off: 0, sc: 1.03, tint: '#f3d9ac', wipe: true },
+  { f: 's03', at: A.g5, off: 0, sc: 1.03, tint: '#f3d9ac', wipe: true, filt: 'saturate(.42) contrast(1.04)' },   /* the clip's blue-teal horns/cart are muted */
   { f: 's17', at: WS('g5', 8), off: 1.2, sc: 1.06, tint: '#f1cfa0' },
-  { f: 's05', at: WS('g5', 14) - .45, off: .1, sc: 1.05, tint: '#f6dcb8' },
+  { f: 's05', at: WS('g5', 14) - .45, off: .1, sc: 1.08, oy: -370, tint: '#f6dcb8' },   /* lifted so the dholki drum and the hands on it sit above the caption band (the bottom edge stays under the solid scrim) */
   { f: 's09', at: WS('g5', 16) - .25, off: .3, sc: 1.05, tint: '#f1c8a0' },
   { f: 's12', at: WS('g5', 18) - .2, off: 3.5, flip: true, sc: 1.08, tint: '#f6d4a0' },
   { f: 's14', at: A.g6, off: 3.0, flip: true, sc: 1.06, tint: '#f6dcb4' },
@@ -286,7 +286,7 @@ PL[PL.length - 2].o.b = tE + 5.6;
 (function () {
   var t0 = A.g7, t1 = A.g8;
   setTag('#16A3A6', 'कहा जाता है', t0, t1);
-  var yr = stamp('1962', '#F6E7C8', 'left:150px;top:312px;width:340px', 108);
+  var yr = stamp('1962', '#F6E7C8', 'left:150px;top:312px;width:340px;transform-origin:0 50%', 108);
   ovEl(WS('g7', 3) - .05, t1, yr, function (t, e) { popR(e, t, WS('g7', 3) - .05, .35, -4); exitF(e, t, t1); }, 'stamp');
   var rt = H('div', null, null, 'left:150px;top:760px;width:700px;height:300px');
   var sv = H('div', null, '<svg width="700" height="300" viewBox="0 0 700 300"><path id="rtp" d="M60 250 C 220 250, 300 200, 380 150 S 560 60, 640 50" fill="none" stroke="rgba(246,231,200,.9)" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/></svg>', 'position:absolute;left:0;top:0', rt);
