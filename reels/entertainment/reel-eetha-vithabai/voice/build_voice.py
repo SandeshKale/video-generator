@@ -112,6 +112,7 @@ for gi, (gid, ids) in enumerate(GROUPS):
         cov = len(skel(nn(tx))) / max(1, len(skel(nn(text)))); ok_flow = mg <= 0.75 and (len(words) < 3 or 2.3 <= rate <= 6.2) and 0.93 <= cov <= 1.08
         pit = max(0.0, 100 - 3.0*abs(f0 - (REF_F0 + 8))); vv = f0var(a); en = min(15.0, 4.0*vv); tim = max(0.0, min(100.0, (td - 0.80) / 0.20 * 100))
         score = 0.30*ratio + 0.10*hit + 0.25*pit + 0.20*tim + en + (10 if ok_flow else 0) - (30 if cov < 0.9 else 0)
+        os.makedirs(OUT + '/takes_alt', exist_ok=True); sf.write(f'{OUT}/takes_alt/{gid}_{tr}.wav', a, SR); json.dump([(w[0], round(w[1], 3), round(w[2], 3)) for w in words], open(f'{OUT}/takes_alt/{gid}_{tr}.json', 'w'), ensure_ascii=False)
         print(gid, tr, f'pitch-var {vv:.1f}st ratio {ratio:.0f} terms {hit:.0f} f0 {f0:.0f} sim {td:.3f} longest-silence {mg:.2f} rate {rate:.1f} cov {cov:.2f} dur {len(a)/SR:.2f}s score {score:.1f} ({time.time()-t0:.0f}s)', flush=True)
         if best is None or score > best[0]: best = (score, a, words, ratio, hit, f0, td, mg)
         if ratio >= 80 and hit >= 80 and abs(f0 - REF_F0) <= 22 and td >= 0.90 and ok_flow and cov >= 0.93: break

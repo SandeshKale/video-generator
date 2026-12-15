@@ -1,10 +1,10 @@
 # Caption, hashtags, Facebook caption, sources, alt text, YouTube Shorts sheet — ईथा: किसकी कहानी?
 
-> **BEFORE POSTING (Tue 15 Dec, morning):** (1) re-voice scene g4 ("ईथा आठ दिन में, साठ करोड़ के पार पहुँची।") and update `BOX` in `site/index.html` with the fresh Sacnilk figure and day count; (2) re-check the family-dispute status since 12 Dec; (3) credits in the first comment are filled; (4) give the MP4 one listen (voice and mix were measured, not auditioned).
+> **STATUS (Tue 15 Dec 2026):** box-office line re-voiced and on-screen chip updated to the Sacnilk 15 Dec figures (day 11, Mon 14 Dec: India net ₹5.25 cr, total India net ₹91.50 cr). Still for the director before posting: (1) re-check the family-dispute status today; (2) credits in the first comment are filled; (3) give the MP4 one listen (voice and mix were measured, not auditioned; ghungroo word flagged in Open items).
 
 ## Instagram caption (हिंदी + English)
 ईथा: फ़िल्म में दिखाई गई तमाशा कलाकार की कहानी, और एक बड़ा सवाल 🎬
-कहा जाता है कि उन्होंने राज कपूर का ऑफ़र ठुकराया, क्योंकि दर्जनों परिवारों की रोज़ी उनके मंच से चलती थी। फ़िल्म में दिखाया गया है कि वे बासठ की जंग में सरहद पर जवानों के लिए प्रस्तुति देने गईं।
+कहा जाता है कि उन्होंने राज कपूर का ऑफ़र ठुकराया, क्योंकि दर्जनों परिवारों की रोज़ी उनके मंच से चलती थी। यह भी कहा जाता है कि वे बासठ की जंग में सरहद पर जवानों के लिए प्रस्तुति देने गईं। ईथा ग्यारह दिन में इक्यानवे करोड़ (भारत नेट, Sacnilk) के पार गई।
 पर परिवार का कहना है कि कुछ बातें ग़लत दिखाई गईं; निर्माता कहते हैं कि फ़िल्म किताब की घटनाओं से प्रेरित है। कोर्ट ने रिलीज़ नहीं रोकी, और आरोपों पर अंतिम फ़ैसला बाक़ी है। यहाँ हम किसी का पक्ष नहीं ले रहे।
 👉 कमेंट में बताओ: परिवार की इजाज़त बिना ऐसी फ़िल्म बननी चाहिए? ये उस दोस्त को भेजो जो लोक संगीत सुनता है।
 
@@ -32,7 +32,7 @@ Paste line: `#Eetha #तमाशा #हिंदीसिनेमा #FilmExp
 ## First comment (sources and credits)
 Sources (read 12–13 Dec 2026):
 - Film facts (release 4 Dec 2026, Maddock Films, director Laxman Utekar; inspired by the Marathi book *Tamasha: Vithabaichya Ayushyacha*): Wikipedia "Eetha"; NDTV Profit and News18 day-8 reports.
-- Box office (India net ₹60.25 cr after day 8, Sacnilk): Economic Times, NDTV Profit, Times of India, News18, 12 Dec. **Updated before posting.**
+- Box office (Sacnilk, 15 Dec 2026): day 11 (Mon 14 Dec) India net ₹5.25 cr; total India net ₹91.50 cr; India gross ₹108.89 cr; worldwide ₹121.39 cr. The reel uses the India net total only ("91 crore पार, 11 दिन"). Earlier day-8 reports (₹60.25 cr, 12 Dec): Economic Times, NDTV Profit, Times of India, News18.
 - Dispute and court: Economic Times (12 Dec), The Legal Alpha, India.com, Hushread. The High Court refused a stay on the release and told the I&B Ministry to decide the family's complaint within six weeks. A refusal of a stay is not a finding on the allegations. The makers' reply (inspired by the book; "not a complete biography") from Economic Times / Indian Express, 12 Dec.
 - Life accounts (offers declined, troupe, 1962 performance for soldiers): Indian Express, Economic Times, ET Now, NDTV Profit, Jagran Josh. These are reported accounts ("कहा जाता है"), not verified here.
 
@@ -48,7 +48,7 @@ Footage (all AI-animated, illustrative, from these openly licensed photos or AI-
 Derived clips are shared under the same CC BY / BY-SA terms where applicable. Not film footage, no film stills, no real photo of the person the film is about.
 
 ## Alt text (≤ 1000 characters)
-A 60-second vertical Hindi film explainer about the film Eetha, with Hindi voice-over and English-script captions on cream ticket labels. It opens on AI-animated lavani dancers on a stage under the headline "Raj Kapoor's offer declined?", marked "it is said". Scenes follow: a film studio gate with a vintage camera, a village stage at night, a bullock cart, a dholki, dancing feet with ghungroo bells, and a snowy Himalayan peak with a "1962" stamp and a dotted route. A box-office ticket shows ₹60.25 crore after eight days. Two side-by-side cards give the family's view and the makers' view with no verdict, then a card says the court did not stop the release but the final decision on the allegations is pending. The last scenes ask whether such a film should be made without the family's permission, then show the nerdlogic logo, "nerdlogic.co" and Like, Share, Subscribe buttons. All footage is AI-animated and illustrative.
+A 60-second vertical Hindi film explainer about the film Eetha, with Hindi voice-over and English-script captions on cream ticket labels. It opens on AI-animated lavani dancers on a stage under the headline "Raj Kapoor's offer declined?", marked "it is said". Scenes follow: a film studio gate with a vintage camera, a village stage at night, a bullock cart, a dholki, dancing feet with ghungroo bells, and a snowy Himalayan peak with a "1962" stamp and a dotted route. A box-office ticket counts up to ₹91.50 crore India net after eleven days (Sacnilk, 15 December), with eleven day-blocks lighting up. Two side-by-side cards give the family's view and the makers' view with no verdict, then a card says the court did not stop the release but the final decision on the allegations is pending. The last scenes ask whether such a film should be made without the family's permission, then show the nerdlogic logo, "nerdlogic.co" and Like, Share, Subscribe buttons. All footage is AI-animated and illustrative.
 *(930 characters)*
 
 ## YouTube Shorts sheet
@@ -58,7 +58,7 @@ A 60-second vertical Hindi film explainer about the film Eetha, with Hindi voice
   स्रोत (12–13 दिसंबर 2026): Economic Times, NDTV Profit, Times of India, News18, Indian Express, Wikipedia "Eetha"। सारे दृश्य AI-एनिमेटेड हैं (लाइसेंस वाली फ़ोटो और AI इमेज); क्रेडिट पिन्ड कमेंट में। 🤖 आवाज़ मेरी AI क्लोन है; स्क्रिप्ट, रिसर्च और एडिट मेरे हैं।
   लाइक, शेयर और सब्सक्राइब करें — nerdlogic.co  #Eetha #तमाशा #FilmExplained
 - **Tags:** Eetha, ईथा, Eetha film, Tamasha, तमाशा, Laxman Utekar, Maddock Films, Lavani, लावणी, Bollywood, हिंदी सिनेमा, film explained, nerdlogic
-- **Visibility & schedule:** Scheduled, Wed 16 Dec 2026, 7:30 pm IST (same evening as Instagram)
+- **Visibility & schedule:** the director posts (Tue 15 Dec 2026, same day as Instagram); this file schedules nothing
 - **Audience:** No, not made for kids
 - **Altered or synthetic content:** **Yes** (AI-animated realistic scenes made from photos and AI images, AI-cloned voice)
 - **Category:** Entertainment; **Language:** Hindi (English-script captions burned in)
@@ -69,6 +69,6 @@ A 60-second vertical Hindi film explainer about the film Eetha, with Hindi voice
 - **Before upload:** remove the Instagram "कमेंट/भेजो" wording if desired, re-check the box-office figure and dispute status the same day.
 
 ## Open items
-1. **Box-office line** (scene g4) is voiced with the day-8 figure (₹60.25 cr, Sacnilk, 12 Dec): re-voice and update `BOX` on Tue 15 Dec morning.
+1. **Box-office line** (scene g4) was re-voiced on 15 Dec with the Sacnilk day-11 figure (₹91.50 cr India net) and the chip matches. If the figure changes again before posting, edit `BOX` in `site/index.html`, re-roll the g4 take with `RETRY=g4 python3 voice/build_voice.py 1.0` and re-render 12–18 s.
 2. **shot02 re-roll** (garbled lettering over the arch): not received. The delivered cut crops the lettering out of frame with a tight reframe on the seated devotees (about 1 s on screen). When the re-roll arrives: replace `site/v/s02.webm` (re-run `tools/prep_clips.sh`), set that sequence entry back to sc 1.0, org null, oy 0, and re-render 10–14 s.
 3. Voice and mix were measured but **not auditioned by ear**.
