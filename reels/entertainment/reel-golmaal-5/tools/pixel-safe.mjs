@@ -2,13 +2,13 @@
 // report where overlay pixels actually are (bounding box of pixels that differ). Flags: top < 140, right > 918, left < 146, bottom > 1536.
 import { chromium } from 'playwright'; import { pathToFileURL } from 'node:url'; import { spawnSync } from 'node:child_process'; import fs from 'node:fs';
 const R = new URL('..', import.meta.url).pathname; const STEP = Number(process.argv[2] || 0.5);
-const br = await chromium.launch(); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
+const br = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] }); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
 await pg.goto(pathToFileURL(R + 'site/index.html').href); await pg.waitForFunction(() => window.__ready === true);
 fs.mkdirSync('/tmp/art_hc/px', { recursive: true }); const rows = [];
 for (let t = 0; t < 60; t += STEP) {
-  await pg.evaluate(async t => { document.getElementById('ov').style.visibility = 'visible'; document.getElementById('cap').style.visibility = 'visible'; document.getElementById('sv').style.visibility = 'visible'; await window.__seek(t); }, t);
+  await pg.evaluate(async t => { document.getElementById('ov').style.visibility = 'visible'; document.getElementById('cap').style.visibility = 'visible'; await window.__seek(t); }, t);
   await pg.screenshot({ path: '/tmp/art_hc/px/a.png' });
-  await pg.evaluate(() => { document.getElementById('ov').style.visibility = 'hidden'; document.getElementById('cap').style.visibility = 'hidden'; document.getElementById('sv').style.visibility = 'hidden'; });
+  await pg.evaluate(() => { document.getElementById('ov').style.visibility = 'hidden'; document.getElementById('cap').style.visibility = 'hidden'; });
   await pg.screenshot({ path: '/tmp/art_hc/px/b.png' });
   const o = spawnSync('python3', ['-c', `
 import sys; from PIL import Image, ImageChops

@@ -54,7 +54,7 @@ for i in range(1, 24): put(sfx, fx['pro_tap_soft'], i * SLOT - .01, .5); put(sfx
 put(sfx, fx['cut_hit_rumble'], .05, .35)                                             # hook ticket lands
 put(sfx, fx['reverse_swell_short'], 2.5 - .45, .3); put(sfx, fx['pro_sub_drop_soft'], 2.6, .45)      # villain teaser
 for i in (2, 6, 10, 16): put(sfx, fx['pro_pop_in_round'], i * SLOT + .15, .35)      # title / big news / name / release tickets
-for i in range(5): put(sfx, fx['hover_tick_mid'], wt('g3', i) - .03, .35)          # cast names light up
+for i in (0, 1, 2, 3, 5): put(sfx, fx['hover_tick_mid'], wt('g3', i) - .03, .35)          # cast names light up
 put(sfx, fx['fit_bell_small_bell'], wt('g3', 15), .4)                              # "Sharman Joshi wapas"
 put(sfx, fx['pro_shimmer_m2'], wt('g6', 0), .3)
 put(sfx, fx['mallet_marimba'], 21 * SLOT + .2, .5)                                   # 8 Jan stamp
