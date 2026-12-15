@@ -176,7 +176,7 @@ function ticketIn(el, t, a, t1) { pop(el, t, a); exitF(el, t, t1); }
 /* ====================== SLOTS ====================== */
 // 0: hook headline with marquee bulbs
 (function () {
-  var a = .1, t1 = sb(0) + .05;
+  var a = -.4, t1 = sb(0) + .05;   // frame 0 is already fully composed
   var w = tkt('', '<div class="kd" style="font-size:44px;color:#b3135d">20 साल बाद,</div><div class="yd" style="font-size:96px">वही गैंग!</div>', '<div class="bg" style="font-size:22px">ADMIT</div><div class="bg" style="font-size:48px;margin-top:6px">05</div>', 'left:150px;top:300px');
   var b1 = bulbs(w, -26, 14), b2 = bulbs(w, null, 14); b2[0].parentNode.style.bottom = '-26px';
   ovEl(0, t1, w, function (t, e) { pop(e, t, a, .4, 40); chase(b1, t); chase(b2, t + .25); exitF(e, t, t1); });

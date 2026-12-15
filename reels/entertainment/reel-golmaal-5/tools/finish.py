@@ -5,7 +5,7 @@ import os, sys, json, subprocess, re, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
 from scipy.ndimage import uniform_filter1d
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = R + '/audio'; SR = 48000; DUR = 60.0; N = int(DUR * SR)
-PAGE = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/gm5/page.mp4'; OUT = sys.argv[2] if len(sys.argv) > 2 else R + '/reel.mp4'
+PAGE = sys.argv[1] if len(sys.argv) > 1 else '/tmp/gm5/page.mp4'; OUT = sys.argv[2] if len(sys.argv) > 2 else R + '/reel.mp4'
 TM = json.loads(open(R + '/site/timing.js').read()[len('window.TIMING='):-1]); G = {g['id']: g for g in TM['groups']}
 def wt(g, i): w = G[g]['words']; return w[max(0, min(len(w) - 1, i))][1]
 def load(p):
@@ -60,26 +60,26 @@ put(sfx, fx['pro_shimmer_m2'], wt('g6', 0), .3)
 put(sfx, fx['mallet_marimba'], 21 * SLOT + .2, .5)                                   # 8 Jan stamp
 put(sfx, fx['logo_sting_soft_bloom'], 23 * SLOT + .05, .55)                          # end card
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
-m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .55 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
+m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .68 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
 sfx_d = sfx * (1 - .92 * uniform_filter1d(act, int(.08 * SR))); sfx_d[int((G['g8']['end'] + .2) * SR):] = sfx[int((G['g8']['end'] + .2) * SR):]
 d = int(.012 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
-mixL = voice + .22 * (.6 * bed + .4 * bR) + .55 * sfx_d; mixR = voice + .22 * (.4 * bed + .6 * bR) + .55 * sfx_d
+mixL = voice + .17 * (.6 * bed + .4 * bR) + .42 * sfx_d; mixR = voice + .17 * (.4 * bed + .6 * bR) + .42 * sfx_d
 # voice-over-rest report on 250 ms windows inside spoken words
-oth = (mixL + mixR) / 2 - voice; rat = []
+oth = (mixL + mixR) / 2 - voice; rat = []; VRMS = float(np.sqrt((voice[np.abs(voice) > .02 * np.abs(voice).max()] ** 2).mean()))
 for k in G:
     for w in G[k]['words']:
         a, b = int(w[1] * SR), int(w[2] * SR)
         for i in range(a, max(a + 1, b - int(.25 * SR)) + 1, int(.125 * SR)):
             j = min(b, i + int(.25 * SR)); vv = voice[i:j]; oo = oth[i:j]
-            if len(vv) < SR // 20: continue
+            if len(vv) < SR // 20 or np.sqrt((vv ** 2).mean()) < .35 * VRMS: continue   # voiced windows only (word spans include silence)
             rat.append(20 * np.log10(max(1e-9, np.sqrt((vv ** 2).mean())) / max(1e-9, np.sqrt((oo ** 2).mean()))))
-st = np.stack([mixL, mixR], 1); sf.write('/home/claude/gm5/mix-pre.wav', st / (np.abs(st).max() + 1e-9) * .9, SR)
-m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', '/home/claude/gm5/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+st = np.stack([mixL, mixR], 1); sf.write('/tmp/gm5/mix-pre.wav', st / (np.abs(st).max() + 1e-9) * .9, SR)
+m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', '/tmp/gm5/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 js = json.loads(m1[m1.rindex('{'):m1.rindex('}') + 1])
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/home/claude/gm5/mix-pre.wav', '-af', f"loudnorm=I=-14:TP=-1.2:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true", '-ar', '48000', '-ac', '2', A + '/final.wav'], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/gm5/mix-pre.wav', '-af', f"loudnorm=I=-14:TP=-1.2:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true", '-ar', '48000', '-ac', '2', A + '/final.wav'], check=True)
 m2 = subprocess.run(['ffmpeg', '-hide_banner', '-i', A + '/final.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 lufs = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m2)[-1]); tp = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', m2)[-1])
 rep = dict(lufs=lufs, true_peak=tp, has_voice=bool(voice.any()), voice_over_rest_db=(dict(median=round(float(np.median(rat)), 1), p10=round(float(np.percentile(rat, 10)), 1), min=round(float(np.min(rat)), 1), n=len(rat)) if voice.any() else None), auditioned=False)
 json.dump(rep, open(A + '/mix-report.json', 'w'), indent=1); print('mix', rep)
 if not os.path.exists(PAGE): print('no page render yet, mux skipped'); sys.exit(0)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', PAGE, '-i', A + '/final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-t', '60', '-movflags', '+faststart', OUT], check=True); print('done', OUT)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', PAGE, '-i', A + '/final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '23', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-t', '60', '-movflags', '+faststart', OUT], check=True); print('done', OUT)
