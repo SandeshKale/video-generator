@@ -11,7 +11,7 @@
 | g7 | 0 | 1.00 PASS | 3.7 | 0.09 PASS | 0.960 | 101.1 |
 | g8 | 0 | 1.00 PASS | 3.5 | 0.25 PASS | 0.970 | 95.1 |
 | g9 | 0 | 0.98 PASS | 3.7 | 0.11 PASS | 0.969 | 101.5 |
-| g10 | 0 | 1.00 PASS | 3.7 | 0.43 PASS | 0.975 | 104.4 |
+| g10 (re-roll 15 Dec, closing question made hypothetical) | 0 | 1.02 PASS | 3.8 | 0.29 PASS | 0.961 | 101.0 |
 | g11 | 2 | 1.00 PASS | 2.5 | 0.17 PASS | 0.979 | 86.8 |
 
 ## Pronunciation gate (Whisper forced to English letters; every proper noun and number)
@@ -25,7 +25,7 @@
 - g7: It is said that in the war of 1962, he gave an offer to the youth at the Barfeeli border.
 - g8: But the family says that some things were shown wrong. The producer says that he is inspired by the events of the film book.
 - g9: The court did not stop the release, but the final decision is yet to be made on the allegations. Who will tell the story of the artist and how?
-- g10: Pariwaar ki Ijazat bina aisi film bandi chahiye? Comment mein batao ye usdost ko bhejo jo log sangeet sunta hai
+- g10: If the family doesn't agree, should we make such a film? Tell us in the comments. Send this to the friend who listens to music.
 - g11: Like, share and subscribe to nerdlogic.co
 
 Heard correctly: Raj Kapoor, Shraddha Kapoor, Vithabai, Pandharpur, Ghumantu, dholki, Barfeeli (बर्फ़ीली), "91 crore", "11 days", 1962, nerdlogic.co.
