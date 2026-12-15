@@ -37,10 +37,10 @@ Previous reel in this repo: `reel-gukesh-shannon` ("Chess Clock", 7/7/7/7/8/8/8 
 | g4 | 13.3–15.4 s | फ़िल्म ग्यारह दिन में इक्यानवे करोड़ पार कर गई। **(re-voiced 15 Dec: seed 3 of 4, coverage 1.04, passed)** | yatra crowd; box-office ticket, counter lands on ₹91.50 at "करोड़", 11 day-blocks light one by one |
 | g5 | 16.2–21.5 s | कहानियों में कहा जाता है, वो बचपन से घुमंतू मंडली संग, गाँव गाँव घूमीं। ढोलकी बजी, घुँघरू बजे, भीड़ रुक गई। | bullock cart → dholki → ghungroo feet → crowd; dotted route, word chips |
 | g6 | 22.3–27.5 s | फ़िल्म में दिखाया गया है, उन्होंने बड़े ऑफ़र ठुकराए, क्योंकि दर्जनों परिवारों की रोज़ी, उसी मंच से चलती थी। | studio gate / village stage; stamp, 12-house row that lights up |
-| g7 | 28.3–32.5 s | कहा जाता है, बासठ की जंग में, उन्होंने बर्फ़ीली सरहद पर, जवानों के लिए प्रस्तुति दी। | Himalaya mood (never a 1962 location) + snow particles; "1962" stamp, dotted route |
+| g7 | 28.3–32.5 s | कहा जाता है, बासठ की जंग में, बर्फ़ीली सरहद पर, जवानों के लिए प्रस्तुति दी। | Himalaya mood (never a 1962 location) + snow particles; "1962" stamp, dotted route |
 | g8 | 33.5–39.1 s | पर परिवार का कहना है, कुछ बातें ग़लत दिखाई गईं। निर्माता कहते हैं, फ़िल्म किताब की घटनाओं से प्रेरित है। | seated-women street shot (family side) → makers' side shot; two-sided ticket, no verdict |
 | g9 | 40.1–45.4 s | कोर्ट ने रिलीज़ नहीं रोकी, पर आरोपों पर अंतिम फ़ैसला बाक़ी है। लोक कलाकार की कहानी, कौन कहेगा, और कैसे? | Pandharpur crowd + shot02 crop; court card with pulsing dots → ghungroo-skirt shot with question handbill, "?" |
-| g10 | 46.5–52.0 s | अगर परिवार राज़ी न हो, तो क्या ऐसी फ़िल्म बननी चाहिए? कमेंट में बताओ। ये उस दोस्त को भेजो, जो लोक संगीत सुनता है। | village stage → chai stall (two friends, phone); comment / send slips |
+| g10 | 46.5–52.0 s | अगर परिवार राज़ी न हो, तो क्या ऐसी फ़िल्म बननी चाहिए? कमेंट में बताओ। ये लोक संगीत वाले दोस्त को भेजो। | village stage → chai stall (two friends, phone); comment / send slips |
 | g11 | 53.1–56.2 s | लाइक, शेयर और सब्सक्राइब करिए, नर्डलॉजिक डॉट सी ओ को। | loop-echo dancers (dim) → end card: nerdlogic logo, nerdlogic.co, LIKE · SHARE · SUBSCRIBE pulsing |
 
 **Words:** the draft was ~159; the build is ~178 (slightly over the ~165 budget) because each life claim needs its attribution phrase. Pace stays natural (never sped up).

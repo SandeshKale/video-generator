@@ -6,7 +6,7 @@
 ईथा: फ़िल्म में दिखाई गई तमाशा कलाकार की कहानी, और एक बड़ा सवाल 🎬
 कहा जाता है कि उन्होंने राज कपूर का ऑफ़र ठुकराया, क्योंकि दर्जनों परिवारों की रोज़ी उनके मंच से चलती थी। यह भी कहा जाता है कि वे बासठ की जंग में सरहद पर जवानों के लिए प्रस्तुति देने गईं। ईथा ग्यारह दिन में इक्यानवे करोड़ (भारत नेट, Sacnilk) के पार गई।
 पर परिवार का कहना है कि कुछ बातें ग़लत दिखाई गईं; निर्माता कहते हैं कि फ़िल्म किताब की घटनाओं से प्रेरित है। कोर्ट ने रिलीज़ नहीं रोकी, और आरोपों पर अंतिम फ़ैसला बाक़ी है। यहाँ हम किसी का पक्ष नहीं ले रहे।
-👉 कमेंट में बताओ: अगर परिवार राज़ी न हो, तो क्या ऐसी फ़िल्म बननी चाहिए? ये उस दोस्त को भेजो जो लोक संगीत सुनता है।
+👉 कमेंट में बताओ: अगर परिवार राज़ी न हो, तो क्या ऐसी फ़िल्म बननी चाहिए? ये लोक संगीत वाले दोस्त को भेजो।
 
 Eetha (released 4 Dec 2026) is a film about a Tamasha folk performer. Everything about her life in this reel is what the film shows or what is "said to be" (reported accounts), not a verified biography. The family objected; the makers say it is inspired by events in a book; the Bombay High Court did not stop the release, and the complaint is still to be decided. Both sides are given, with no verdict.
 🎞️ Every clip is AI-animated from openly licensed photos or AI images, illustrative only. No performer shown is the film's cast or the real person. Credits in the first comment. 🤖 Voice is an AI clone of the creator's voice; script, research and edit are mine; I use Claude to help build these.
