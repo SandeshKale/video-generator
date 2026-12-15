@@ -88,7 +88,7 @@ function IC(n, st) { return '<span class="ic" style="' + (st || '') + '">' + (wi
 var ov = $('ov'), foot = $('foot'), EV = window.EV = [];
 
 /* ---------- editable facts (one place: re-voice / update these before posting) ---------- */
-var BOX = { fig: 60.25, days: 8, src: 'स्रोत: Sacnilk (ET / NDTV Profit), 12 दिसंबर' };   // UPDATE with the publish-day figure (Tue 15 Dec) and re-voice scene g4
+var BOX = { fig: 91.50, days: 11, src: 'स्रोत: Sacnilk, 15 दिसंबर · दिन 11 = 14 दिसंबर' };   // Sacnilk, 15 Dec 2026: day 11 India net ₹5.25 cr, total India net ₹91.50 cr; g4 voiced to match
 var S02_SWAP = 'v/s02.webm';                                                                     // swap when the shot-02 re-roll arrives (same name -> just replace site/v/s02.webm)
 
 /* ---------- footage placements: one <video> per placement, seeked as a pure function of t ---------- */
@@ -247,9 +247,11 @@ PL[PL.length - 2].o.b = tE + 5.6;
   var card = hb('<div class="dm" style="font-size:21px;color:#6a3b46">भारत नेट कलेक्शन · ' + BOX.days + ' दिन</div>', 'left:150px;top:330px;width:660px', false);
   var inner = card.firstChild; inner.appendChild(n); H('div', 'mk', 'ईथा · 4 दिसंबर रिलीज़', 'font-size:30px;margin-top:2px', inner); H('div', 'dm', BOX.src, 'font-size:18px;margin-top:8px;color:#6a3b46;letter-spacing:.02em', inner);
   ovEl(t0, t1, card, function (t, e) { pop(e, t, t0, .35, 26); e.style.transform += ' rotate(-1deg)'; var q = eo(u(t, WS('g4', 4), WS('g4', 5) + .3)); n.innerHTML = '₹' + (BOX.fig * q).toFixed(2) + ' <span class="mk" style="font-size:44px">करोड़</span>'; exitF(e, t, t1); });
-  var bars = H('div', null, null, 'left:150px;top:900px;width:660px;height:150px;display:flex;gap:10px;align-items:flex-end'); bars.dataset.d = 'flex';
-  for (var i = 0; i < 8; i++) H('div', null, null, 'flex:1;background:linear-gradient(180deg,#F2A81D,#D8452B);border-radius:4px 4px 0 0;height:10px', bars);
-  ovEl(WS('g4', 3), t1, bars, function (t, e) { e.style.opacity = u(t, WS('g4', 3), WS('g4', 3) + .3); for (var j = 0; j < 8; j++) { var f = [.2, .3, .34, .32, .4, .55, .75, 1][j] * 150; e.children[j].style.height = Math.max(8, f * eo(u(t, WS('g4', 3) + j * .1, WS('g4', 3) + j * .1 + .5))) + 'px'; } exitF(e, t, t1); }, 'tick');
+  var bars = H('div', null, null, 'left:150px;top:900px;width:660px;height:110px;display:flex;gap:8px;align-items:flex-end'); bars.dataset.d = 'flex';
+  for (var i = 0; i < 11; i++) H('div', null, null, 'flex:1;height:56px;border-radius:4px;border:3px solid #F6E7C8;background:rgba(246,231,200,.12)', bars);
+  var dl = H('div', 'mk', 'दिन 1 – 11', 'position:absolute;left:150px;top:1016px;font-size:24px;color:#F6E7C8;letter-spacing:.04em;text-shadow:0 2px 8px rgba(0,0,0,.7)');
+  ovEl(WS('g4', 1) - .1, t1, bars, function (t, e) { e.style.opacity = u(t, WS('g4', 1) - .1, WS('g4', 1) + .2); for (var j = 0; j < 11; j++) { var q = eo(u(t, WS('g4', 1) + j * .075, WS('g4', 1) + j * .075 + .25)); e.children[j].style.background = 'rgba(242,168,29,' + (.12 + .88 * q).toFixed(3) + ')'; e.children[j].style.borderColor = q > .5 ? '#F2A81D' : '#F6E7C8'; e.children[j].style.transform = 'translateY(' + (-14 * q * (1 - q) * 4).toFixed(1) + 'px)'; } exitF(e, t, t1); }, 'tick');
+  ovEl(WS('g4', 1), t1, dl, function (t, e) { pop(e, t, WS('g4', 1), .3, 14); exitF(e, t, t1); });
 })();
 
 /* ---------- S5 (g5): the travelling troupe, word by word ---------- */
