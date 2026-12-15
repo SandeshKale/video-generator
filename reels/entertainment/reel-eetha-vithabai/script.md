@@ -19,7 +19,7 @@ Previous reel in this repo: `reel-gukesh-shannon` ("Chess Clock", 7/7/7/7/8/8/8 
 | Film *Eetha*, released 4 Dec 2026, Maddock Films, dir. Laxman Utekar | "फ़िल्म · 4 दिसंबर 2026" | A/B | Wikipedia "Eetha", NDTV Profit, News18 |
 | Raj Kapoor offered her a film; she is said to have declined | chip "कहा जाता है" | C | Shantanu Ghule remark via Indian Express / ET |
 | Declined because the troupe supported dozens of families | chip "फ़िल्म में दिखाया गया है"; "दर्जनों" (no exact number) | C | same |
-| Lead role played by Shraddha Kapoor as the character Vithabai | cast chips say "फ़िल्म में"; images captioned "सामान्य कलाकार · असली व्यक्ति नहीं" | A | cast listings, day-8 reports |
+| Lead role played by Shraddha Kapoor as the character Vithabai | cast chips say "फ़िल्म में"; cast chips sit over a studio-camera shot with no performer; every clip carries the "AI-ANIMATED · ILLUSTRATIVE" tag (no performer is captioned as the cast or the character) | A | cast listings, day-8 reports |
 | "Tamasha Samradnyi" of Pandharpur | "कहा जाता है" | B | Indian Express, ET |
 | Box office: India net total ₹91.50 cr after day 11 (Mon 14 Dec; day-11 net ₹5.25 cr; India gross ₹108.89 cr; worldwide ₹121.39 cr, not used on screen) | "भारत नेट कलेक्शन · 11 दिन · स्रोत: Sacnilk, 15 दिसंबर · दिन 11 = 14 दिसंबर"; 11 equal day-blocks, no invented daily values | B | Sacnilk, 15 Dec (director-supplied) |
 | 1962 war: performed for soldiers on the frontier | chip "कहा जाता है"; "सांकेतिक रास्ता, माहौल की तस्वीर · असली नक्शा नहीं" (no map outline) | C | ET Now, NDTV Profit, Jagran Josh |
