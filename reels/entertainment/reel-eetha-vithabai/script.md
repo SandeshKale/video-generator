@@ -1,6 +1,6 @@
 # Eetha / Vithabai — "ईथा: किसकी कहानी?" (60 s, Hindi, Tamasha Handbill)
 
-Build only, **not posted**. Branch `claude/reel-eetha-vithabai`. Publish target Wed 16 Dec 2026 (re-voice g4 on Tue 15 Dec).
+Build only, **not posted**. Branch `claude/reel-eetha-vithabai`. Publish target Tue 15 Dec 2026 (the director posts). Box-office line re-voiced 15 Dec with Sacnilk day-11 figures.
 
 ## Why this reel
 Brief supplied by the creator (film released 4 Dec 2026, still in theatres, family dispute in the news). Entertainment-first, zero maths, scene change every 2–3 s, small on-screen text, both sides of the dispute, no verdict.
@@ -21,7 +21,7 @@ Previous reel in this repo: `reel-gukesh-shannon` ("Chess Clock", 7/7/7/7/8/8/8 
 | Declined because the troupe supported dozens of families | chip "फ़िल्म में दिखाया गया है"; "दर्जनों" (no exact number) | C | same |
 | Lead role played by Shraddha Kapoor as the character Vithabai | cast chips say "फ़िल्म में"; images captioned "सामान्य कलाकार · असली व्यक्ति नहीं" | A | cast listings, day-8 reports |
 | "Tamasha Samradnyi" of Pandharpur | "कहा जाता है" | B | Indian Express, ET |
-| Box office: India net ₹60.25 cr after day 8 (Sacnilk) — **re-voice 15 Dec** | "भारत नेट कलेक्शन · 8 दिन · स्रोत Sacnilk (ET / NDTV Profit), 12 दिसंबर" | B | Sacnilk via ET, NDTV Profit, TOI, News18, 12 Dec |
+| Box office: India net total ₹91.50 cr after day 11 (Mon 14 Dec; day-11 net ₹5.25 cr; India gross ₹108.89 cr; worldwide ₹121.39 cr, not used on screen) | "भारत नेट कलेक्शन · 11 दिन · स्रोत: Sacnilk, 15 दिसंबर · दिन 11 = 14 दिसंबर"; 11 equal day-blocks, no invented daily values | B | Sacnilk, 15 Dec (director-supplied) |
 | 1962 war: performed for soldiers on the frontier | chip "कहा जाता है"; "सांकेतिक रास्ता, माहौल की तस्वीर · असली नक्शा नहीं" (no map outline) | C | ET Now, NDTV Profit, Jagran Josh |
 | Family says some things were shown wrongly | pink "परिवार का कहना है" | A (their public statement, via ET) | ET 12 Dec |
 | Makers: film inspired by the book | indigo "निर्माताओं का कहना है" | A | ET / Indian Express 12 Dec |
@@ -33,13 +33,13 @@ Previous reel in this repo: `reel-gukesh-shannon` ("Chess Clock", 7/7/7/7/8/8/8 
 |---|---|---|---|
 | g1 | 0.0–2.7 s | राज कपूर का ऑफ़र ठुकराया, ऐसा कहा जाता है। पर क्यों? | lavani dancers (AI-animated photo) → close dancer; handbill headline, teal chip, "क्यों?" stamp |
 | g2 | 3.3–7.5 s | फ़िल्म ईथा में दिखाया गया है, तमाशा कलाकार की कहानी, जिसने सिनेमा छोड़कर, मंच चुना। | studio gate + vintage camera (AI still) → village stage; "ईथा" title card, सिनेमा→मंच chips |
-| g3 | 8.2–12.7 s | फ़िल्म में श्रद्धा कपूर, विठाबाई बनी हैं, जिन्हें पंढरपुर की तमाशा सम्राज्ञी कहा जाता है। | lavani dancers → Pandharpur temple gateway (blur band over the lettering) ; cast chips |
-| g4 | 13.3–15.4 s | ईथा आठ दिन में, साठ करोड़ के पार पहुँची। **(RE-VOICE 15 Dec)** | yatra crowd; box-office ticket with odometer + bars |
+| g3 | 8.2–12.7 s | फ़िल्म में श्रद्धा कपूर, विठाबाई बनी हैं, जिन्हें पंढरपुर की तमाशा सम्राज्ञी कहा जाता है। | studio-camera shot → Pandharpur street/temple (shot02 punch-cropped to gate + devotees, no lettering legible); cast chips sit over the camera, never over a performer |
+| g4 | 13.3–15.4 s | फ़िल्म ग्यारह दिन में इक्यानवे करोड़ पार कर गई। **(re-voiced 15 Dec: seed 3 of 4, coverage 1.04, passed)** | yatra crowd; box-office ticket, counter lands on ₹91.50 at "करोड़", 11 day-blocks light one by one |
 | g5 | 16.2–21.5 s | कहानियों में कहा जाता है, वो बचपन से घुमंतू मंडली संग, गाँव गाँव घूमीं। ढोलकी बजी, घुँघरू बजे, भीड़ रुक गई। | bullock cart → dholki → ghungroo feet → crowd; dotted route, word chips |
 | g6 | 22.3–27.5 s | फ़िल्म में दिखाया गया है, उन्होंने बड़े ऑफ़र ठुकराए, क्योंकि दर्जनों परिवारों की रोज़ी, उसी मंच से चलती थी। | studio gate / village stage; stamp, 12-house row that lights up |
 | g7 | 28.3–32.5 s | कहा जाता है, बासठ की जंग में, उन्होंने बर्फ़ीली सरहद पर, जवानों के लिए प्रस्तुति दी। | Himalaya mood (never a 1962 location) + snow particles; "1962" stamp, dotted route |
-| g8 | 33.5–39.1 s | पर परिवार का कहना है, कुछ बातें ग़लत दिखाई गईं। निर्माता कहते हैं, फ़िल्म किताब की घटनाओं से प्रेरित है। | feet (family side) → studio camera (makers' side); two-sided ticket, no verdict |
-| g9 | 40.1–45.4 s | कोर्ट ने रिलीज़ नहीं रोकी, पर आरोपों पर अंतिम फ़ैसला बाक़ी है। लोक कलाकार की कहानी, कौन कहेगा, और कैसे? | empty director's chair; court card with pulsing dots → question handbill, "?" |
+| g8 | 33.5–39.1 s | पर परिवार का कहना है, कुछ बातें ग़लत दिखाई गईं। निर्माता कहते हैं, फ़िल्म किताब की घटनाओं से प्रेरित है। | seated-women street shot (family side) → makers' side shot; two-sided ticket, no verdict |
+| g9 | 40.1–45.4 s | कोर्ट ने रिलीज़ नहीं रोकी, पर आरोपों पर अंतिम फ़ैसला बाक़ी है। लोक कलाकार की कहानी, कौन कहेगा, और कैसे? | Pandharpur crowd + shot02 crop; court card with pulsing dots → ghungroo-skirt shot with question handbill, "?" |
 | g10 | 46.5–52.0 s | अगर परिवार राज़ी न हो, तो क्या ऐसी फ़िल्म बननी चाहिए? कमेंट में बताओ। ये उस दोस्त को भेजो, जो लोक संगीत सुनता है। | village stage → chai stall (two friends, phone); comment / send slips |
 | g11 | 53.1–56.2 s | लाइक, शेयर और सब्सक्राइब करिए, नर्डलॉजिक डॉट सी ओ को। | loop-echo dancers (dim) → end card: nerdlogic logo, nerdlogic.co, LIKE · SHARE · SUBSCRIBE pulsing |
 
