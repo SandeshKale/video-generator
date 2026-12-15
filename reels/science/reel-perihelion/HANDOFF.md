@@ -1,4 +1,7 @@
-# HANDOFF — Perihelion reel (staged in Claude Duet 13 Dec 2026, not rendered)
+# HANDOFF — Perihelion reel (staged 13 Dec 2026; built and rendered 15 Dec 2026)
+
+**Update 15 Dec:** `reel.mp4`, `cover.png`, `caption.md`, `qa/scorecard.md` are done. Not shippable yet (voice/mix unheard; Hook/Polish/Realism scored 7). **The hook word "कल" is correct only for a 2 Jan post: if publishing slips to 3 Jan, re-take voice group g1 with "आज" (and the caption's first line), then re-time and re-render.** The reel-render-guardrails skill named below does not exist in this environment.
+
 
 Target: Shastra ya Science, publish **Sat 2 Jan 2027**. Nothing has been posted, scheduled or uploaded anywhere.
 

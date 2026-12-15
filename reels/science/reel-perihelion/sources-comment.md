@@ -33,7 +33,7 @@ Corrections against the brief and `sources.md`: the owner names on three pages d
 | element | where it comes from | licence / terms | status |
 |---|---|---|---|
 | Animated number cards (orbit ellipse, subtraction counter, 125-lap counter, light-time bars, tilt diagram) | To be made in this repo by the finishing session (`site/`), from the brief's own arithmetic | Own work | **Not made yet** (no render on this branch) |
-| Fonts | To be copied from `claude/reel-quadrantids` `site/fonts/`: Noto Sans Devanagari 700, Inter 700, IBM Plex Mono 600, Rozha One | Noto Sans Devanagari, Inter, IBM Plex Mono: SIL OFL 1.1 per `assets/ATTRIBUTION.md` and `assets/fonts/LICENSE-OFL.txt` on main. Rozha One: **not recorded in the repo** | Partly unknown |
+| Fonts | To be copied from `claude/reel-quadrantids` `site/fonts/`: (superseded: the page uses Eczar 800, Hind 700/600 and Space Mono 700, all SIL OFL, vendored in `site/fonts/` and `assets/fonts/`) | Noto Sans Devanagari, Inter, IBM Plex Mono: SIL OFL 1.1 per `assets/ATTRIBUTION.md` and `assets/fonts/LICENSE-OFL.txt` on main. Rozha One: **not recorded in the repo** | Partly unknown |
 | End-card logo | `claude/reel-quadrantids` `site/profile.jpg`, the nerdlogic atom logo (never `profile_creator.jpg`) | nerdlogic's own mark; who made the artwork is **not recorded** | Brand asset |
 | Voice | Planned: OmniVoice clone of Sandesh's own voice from `reels/science/reel-quadrantids/audio/takes/ref.wav` | AI voice clone; needs disclosure | **Not recorded yet** |
 | Music and SFX | Not chosen yet on this branch. Quadrantids used a synth score made in code plus SFX from the earshot bank | Synth score: own work. Earshot bank licence: **not recorded in the repo** | **Unknown until the build** |
