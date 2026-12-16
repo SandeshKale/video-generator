@@ -42,10 +42,10 @@ Like · Share · Subscribe — nerdlogic.co
 ## Sources — paste as the FIRST COMMENT
 Numbers were read as web-search snippets of the reports below (the TTD site and news sites could not be opened from the build environment), so treat them as **tier B/C and re-check on 19 Dec**.
 1. TTD (Tirumala Tirupati Devasthanams) e-DIP announcements and the ttdevasthanams.ap.gov.in / ttdseva.org notices: Vaikuntha Ekadashi 20 Dec 2026, Vaikunta Dwara darshan 20-29 Dec, e-DIP registration 1-5 Dec, results 7 Dec 3 PM IST.
-2. News reports (Moneycontrol and others) on the e-DIP result: 33 lakh+ registrations (about 21.35 lakh app, 11.66 lakh website, 2,701 WhatsApp), about 1.59 lakh free Sarva Darshan tokens (SSD), tokens for 20-21 Dec only, Rs 300 / VIP break darshan cancelled on those days, Sarva Darshan without tokens for 22-29 Dec.
+2. News reports (Hans India, Hindutone and others) on the e-DIP result: 33 lakh+ registrations (about 21.35 lakh app, 11.66 lakh website, 2,701 WhatsApp), about 1.59 lakh free darshan tokens, tokens for 20-21 Dec only, Rs 300 / VIP break darshan cancelled on those days, Sarva Darshan without tokens for 22-29 Dec.
 3. **Our maths:** 33,00,000 / 1,59,000 = 20.75 (about 1 in 21); 1 / 20.75 = 4.8%. **Our assumption:** each registration is one person; this is the average odds of a token, not of darshan.
-4. **Not used on purpose:** the per-day token split (reports disagree: 91,000 + 68,000 against 77,000 + 82,000). The reel shows only the total.
-5. The TTD plan of about 8.34 lakh devotees over the ten days is a reported figure (tier C), shown as "TTD की योजना".
+4. **Not used on purpose:** a day-by-day token split (sources disagree). The reel shows only the total.
+5. The TTD plan of about 8.34 lakh devotees over the ten days (Deccan Chronicle, 18 Nov) is a reported figure (tier C), shown as "TTD की योजना".
 The gopuram clips are **not** the Vaikunta Dwara (no openly licensed photo of the Dwara was found); the Dwara is named only in the voice-over.
 
 ## Image and footage credits
@@ -59,13 +59,13 @@ A 60-second Hindi explainer in aubergine and marigold. Opening: AI-animated foot
 33 लाख नाम, करीब 1.59 लाख मुफ़्त टोकन: तिरुपति की वैकुंठ एकादशी लॉटरी में औसत चांस ≈ 21 में 1 (4.8%)। यह सिर्फ़ टोकन का हिसाब है, दर्शन का नहीं। तारीख़ें TTD साइट पर जाँचें। फ़ुटेज AI है। 🪔
 
 ## YouTube Shorts sheet
-**Title (≤ 100 chars):** तिरुपति टोकन लॉटरी: 33 लाख में 1.59 लाख, यानी 21 में 1! #Shorts
+**Title (≤ 100 chars):** तिरुपति टोकन लॉटरी: 33 लाख में 1.59 लाख, यानी 21 में 1!
 **Description:**
 33 लाख लोगों ने नाम लिखवाया, मुफ़्त टोकन करीब 1.59 लाख। तिरुपति की वैकुंठ एकादशी (20 दिसंबर) लॉटरी में टोकन मिलने का औसत चांस लगभग 21 में 1, यानी करीब 4.8%।
 
 हिसाब: 33,00,000 ÷ 1,59,000 = 20.75। मान्यता: हर आवेदन एक नाम; टोकन सिर्फ़ 20-21 दिसंबर के हैं। यह टोकन का हिसाब है, दर्शन का नहीं; 22-29 दिसंबर को बिना टोकन सर्व दर्शन बताया गया है।
 
-स्रोत (19 दिसंबर को दोबारा जाँचें): TTD की ई-डिप घोषणाएँ; Moneycontrol व अन्य समाचार रिपोर्ट। फ़ुटेज AI-एनिमेटेड/जनरेटेड है, असली नहीं।
+स्रोत (19 दिसंबर को दोबारा जाँचें): TTD की ई-डिप घोषणाएँ; Hans India, Hindutone व अन्य समाचार रिपोर्ट। फ़ुटेज AI-एनिमेटेड/जनरेटेड है, असली नहीं।
 
 👍 लाइक, 🔁 शेयर और 🔔 सब्सक्राइब करें — nerdlogic.co
 **Tags:** वैकुंठ एकादशी, तिरुपति टोकन, TTD e-DIP, Vaikuntha Ekadashi 2026, Tirupati lottery odds, तिरुमला, Vaikunta Dwara darshan, science explained hindi, nerdlogic
