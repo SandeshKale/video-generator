@@ -52,7 +52,8 @@ html,body{width:1080px;height:1920px;background:var(--ink);overflow:hidden}
 /* telegram strip */
 .tg{background:var(--ivory);color:#2a1410;padding:16px 34px 18px;
  clip-path:polygon(0 4%,3% 0,7% 3%,12% 0,18% 4%,24% 1%,31% 3%,38% 0,45% 4%,52% 1%,60% 3%,67% 0,74% 4%,81% 1%,88% 3%,94% 0,100% 3%,100% 97%,96% 100%,90% 97%,83% 100%,76% 96%,69% 99%,62% 97%,55% 100%,48% 96%,41% 99%,34% 97%,27% 100%,20% 96%,13% 99%,7% 97%,0 100%)}
-.tg .hd{font-family:SE,MD,ML,monospace;font-size:24px;letter-spacing:.2em;color:#7a2a20;border-bottom:1.5px dashed rgba(42,20,16,.45);padding-bottom:8px;margin-bottom:10px}
+.tg .hd.dv{letter-spacing:.02em;font-family:MD,ML,serif;font-weight:600;font-size:28px}
+.tg .hd{font-family:SE,MD,ML,monospace;font-size:24px;letter-spacing:.2em;white-space:nowrap;color:#7a2a20;border-bottom:1.5px dashed rgba(42,20,16,.45);padding-bottom:8px;margin-bottom:10px}
 /* gold outline chip with diamond bullet */
 .chip{display:inline-flex;align-items:center;gap:16px;border:2px solid var(--gold);background:rgba(20,5,8,.72);padding:10px 26px 8px 22px;border-radius:6px;white-space:nowrap}
 .chip i{display:block;width:13px;height:13px;background:var(--gold);transform:rotate(45deg);flex:none}
@@ -89,9 +90,25 @@ html,body{width:1080px;height:1920px;background:var(--ink);overflow:hidden}
      s09 0.0-2.6 s only (a helmet clip pops in at ~2.8 s)
      s12 0.0-2.6 s only (smoke appears from nowhere above the performer at ~2.8 s)
    >>> SHOT 14 IS A KNOWN RE-ROLL (propeller planes, US-style roundels when the planes get close). <<<
-   It is used in ONE slot only (slot 9), slowed to rate .6 so it shows only 0-1.7 s where the planes are tiny.
-   To swap: replace clips/loveandwar-shot14.mp4, delete site/v/s14.webm, run tools/prep_clips.sh,
-   then set slot 9 back to { f: 's14', off: 0.2, rate: 1 } (or keep rate .6 if the new take is also fast) and re-render. */
+   It is used in ONE slot only (slot 9, 22.5-25.0 s). See the SHOT14 block below: one constant, SHOT14_MODE, switches it.
+   To swap in a re-rolled clip: replace clips/loveandwar-shot14.mp4, delete site/v/s14.webm, run tools/prep_clips.sh,
+   then edit SHOT14 below (off / rate / mirror) and re-render. */
+
+/* ================= SHOT 14 (swap slot 9, 22.5-25.0 s) =================
+   SHOT14_MODE = 'orig'     -> clips/loveandwar-shot14.mp4 (known re-roll: propeller planes with US star roundels).
+   SHOT14_MODE = 'fallback' -> a clean, already-approved clip (s05 Bombay tram street, zoomed crop, no aircraft) so a "without shot 14" render
+                               can be made by changing this ONE constant. Fallback footage repeats slot 4 (same clip, different crop), so a
+                               re-rolled shot 14 is still the better fix.
+   ORIGINAL clip window actually shown: in-point 0.00 s (clip time), out-point 1.58 s (rate .6 x (2.5 s slot + .14 s fade tail)). Only the first
+   1.6 s are used because the planes are tiny there and the roundels are not legible; from ~2.0 s on the roundels become readable (qa/clip-gate.md).
+   A replacement clip needs to be clean for 0.0-2.7 s at rate 1 (set rate: 1). Nothing else depends on this clip: the slot-9 overlay is the shared
+   reunion plate (slots 7-9, no per-slot cues), and the only audio cue at the cut (tools/finish.py, 'pro_whoosh_big_windy' at 22.45 s) is a generic wind whoosh. */
+var SHOT14_MODE = 'orig';   // 'orig' | 'fallback'   (preview override without editing: index.html?shot14=fallback)
+try { var _m = /[?&]shot14=(orig|fallback)/.exec(location.search); if (_m) SHOT14_MODE = _m[1]; } catch (e) { }
+var SHOT14 = {
+  orig:     { f: 's14', off: 0.0, rate: .6, tint: '#e2e8ee', sc: 1.06, drift: .04 },                       // clip 0.00-1.58 s, planes tiny
+  fallback: { f: 's05', off: 1.2, tint: '#e6ecf0', sc: 1.4, ox: -110, drift: .03 }                           // tram street, centred on the lit street (clean 0.2-5.9)
+}[SHOT14_MODE];
 var SLOT = 2.5;
 var SHOTS = [
  { f: 's01', off: 0.0, tint: '#fff0e0', sc: 1.04, drift: .05, fd: .1 },               // 0  hook: two pilots + performer, cabaret
@@ -103,12 +120,12 @@ var SHOTS = [
  { f: 's20', off: 3.2, tint: '#ffe8cc', sc: 1.28, oy: 220, drift: .03 },               // 6  cinema marquee punch-in (cast names)
  { f: 's05', off: 3.3, tint: '#efe4d6', sc: 1.12, flip: true, drift: .03 },            // 7  tram street, mirrored (reunion card)
  { f: 's07', off: 0.15, tint: '#dfe8f0', sc: 1.14, flip: true, drift: .03 },           // 8  jet, mirrored (clean 0.15-2.79)
- { f: 's14', off: 0.0, rate: .6, tint: '#e2e8ee', sc: 1.06, drift: .04 },              // 9  SWAP SLOT: aerial combat, slowed
+ SHOT14,                                                                              // 9  SWAP SLOT (see SHOT14 block above)
  { f: 's15', off: 3.2, tint: '#ffeedd', sc: 1.12, flip: true, drift: .03 },            // 10 convertible, mirrored (trailer card)
  { f: 's09', off: 0.0, tint: '#e4ecf2', sc: 1.05, drift: .05 },                        // 11 pilot helmet (clean 0-2.64)
  { f: 's03', off: 3.2, tint: '#f4e6dc', sc: 1.12, flip: true, drift: .03 },            // 12 pilot friends, mirrored
- { f: 's01', off: 3.2, tint: '#f8e2d2', sc: 1.1, oy: 140, drift: .03, dark: .18 },      // 13 cabaret close-up (budget card above)
- { f: 's22', off: 3.2, tint: '#f6dcd0', sc: 1.1, oy: 140, flip: true, drift: .03, dark: .18 }, // 14 cabaret, mirrored (budget card)
+ { f: 's01', off: 3.2, tint: '#f8e2d2', sc: 1.2, oy: 140, drift: .03, dark: .18 },      // 13 cabaret close-up (budget card above; sc 1.2 so oy 140 never uncovers the top edge: top cover = .42*1920*(sc-1) must stay > oy)
+ { f: 's22', off: 3.2, tint: '#f6dcd0', sc: 1.2, oy: 140, flip: true, drift: .03, dark: .18 }, // 14 cabaret, mirrored (budget card)
  { f: 's15', off: 0.2, tint: '#fff0de', sc: 1.04, drift: .04 },                        // 15 convertible drive
  { f: 's02', off: 3.2, tint: '#ffdcc4', sc: 1.14, flip: true, drift: .03 },            // 16 stage, mirrored (date journey)
  { f: 's17', off: 0.2, tint: '#ece6e2', sc: 1.04, drift: .04 },                        // 17 injured pilot
@@ -116,7 +133,7 @@ var SHOTS = [
  { f: 's17', off: 3.3, tint: '#e6dedc', sc: 1.12, flip: true, drift: .03 },            // 19 injured pilot, mirrored
  { f: 's20', off: 0.3, tint: '#ffeedd', sc: 1.04, drift: .04 },                        // 20 cinema crowd
  { f: 's22', off: 0.0, tint: '#fff0e0', sc: 1.06, drift: .05, fd: .1 },               // 21 loop echo of the hook
- { f: 's12', off: 0.0, tint: '#ffdccc', sc: 1.14, flip: true, drift: .03 },            // 22 dance, mirrored (clean 0-2.64)
+ { f: 's12', off: 0.0, tint: '#ffdccc', sc: 1.2, oy: 100, flip: true, drift: .03 },            // 22 dance, mirrored (clean 0-2.64)
  { f: 's01', off: 0.2, tint: '#d8b4ae', sc: 1.1, blur: 16, dark: .5, last: true }      // 23 end card backdrop, blurred
 ];
 
@@ -129,7 +146,15 @@ function eb(x) { var c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) +
 function $(id) { return document.getElementById(id); }
 function H(tag, cls, html, st, par) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (st) e.style.cssText = st; if (par) par.appendChild(e); return e; }
 function hash(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
-function WS(g, i) { var w = G[GI[g]].words; return w[Math.min(i, w.length - 1)][1]; }
+window.__wsWarn = [];
+/* WS(group, wordIndex) = start time of a display word. Robust: an unknown group, or an index outside the group's words (e.g. after words were trimmed
+   from script.json), falls back to the group's first word instead of throwing; every fallback is logged in window.__wsWarn and console.warn. */
+function WS(g, i) {
+  var gi = GI[g], w = gi == null ? null : G[gi].words;
+  if (!w || !w.length) { window.__wsWarn.push(g + '[' + i + '] group missing'); if (window.console) console.warn('WS fallback: group', g, 'missing'); return 0; }
+  if (!(i >= 0 && i < w.length)) { window.__wsWarn.push(g + '[' + i + '] out of range (' + w.length + ' words)'); if (window.console) console.warn('WS fallback:', g, i, 'of', w.length); return w[0][1]; }
+  return w[i][1];
+}
 var ov = $('ov'), foot = $('foot');
 
 /* ---------- footage: one <video> per slot, seeked as a pure function of t ---------- */
@@ -181,7 +206,7 @@ function weave(t) { var f = Math.floor(t * 24); foot.style.transform = 'translat
 var ACT = [];
 function ovEl(t0, t1, el, upd) { ov.appendChild(el); ACT.push({ el: el, t0: t0, t1: t1, upd: upd }); return el; }
 function plate(kick, body, st) { var w = H('div', 'pw', null, st); var p = H('div', 'plate', null, null, w); var r = H('div', 'rule', null, null, H('div', 'in', null, null, p)); if (kick) H('div', 'kick', '<s></s><span class="' + (/[\u0900-\u097F]/.test(kick) ? 'ms' : 'se') + '" style="font-size:' + (/[\u0900-\u097F]/.test(kick) ? 28 : 22) + 'px">' + kick + '</span><s></s>', null, r); H('div', null, body, null, r); return w; }
-function tape(hd, body, st) { var w = H('div', 'pw', null, st); var k = H('div', 'tg', null, null, w); H('div', 'hd', hd, null, k); H('div', null, body, null, k); return w; }
+function tape(hd, body, st) { var w = H('div', 'pw', null, st); var k = H('div', 'tg', null, null, w); H('div', 'hd' + (/[\u0900-\u097F]/.test(hd) ? ' dv' : ''), hd, null, k); H('div', null, body, null, k); return w; }
 function chip(html, cls, st) { var w = H('div', 'pw', null, st); H('div', 'chip ' + (cls || ''), '<i></i>' + html, null, w); return w; }
 function sa(i) { return i * SLOT; } function sb(i) { return (i + 1) * SLOT; }
 function cue(i, w) { return clamp(w == null ? sa(i) + .2 : w - .1, sa(i) + .05, sb(i) - .9); }
@@ -244,7 +269,7 @@ function line(n, k) { return H('div', null, null, 'height:1.5px;width:' + n + 'p
 // 7-9: Bhansali reunion card, rows revealed on the spoken words; floats over tram, jet and sky (no visible faces)
 (function () {
   var t0 = sa(7), t1 = sb(9) + .05;
-  var R = [['रणबीर', 'सांवरिया के बाद फिर', 8], ['आलिया', 'गंगूबाई के बाद', 16], ['विक्की', 'पहली भंसाली फ़िल्म', 20]];
+  var R = [['रणबीर', 'सांवरिया के बाद फिर', 8], ['आलिया', 'गंगूबाई के बाद', 16], ['विक्की', 'पहली भंसाली फ़िल्म', 21]];
   var body = '<div class="rz" style="font-size:54px;margin-bottom:6px">भंसाली के साथ</div>' + R.map(function (r, i) { return '<div id="rr' + i + '" style="display:flex;align-items:center;gap:18px;justify-content:flex-start;padding:10px 0 6px;border-top:1px solid rgba(212,162,76,.4)"><i style="display:block;width:12px;height:12px;background:#D4A24C;transform:rotate(45deg)"></i><span class="mt" style="font-size:40px;width:170px;text-align:left">' + r[0] + '</span><span class="ms" style="font-size:36px;color:#D4A24C">' + r[1] + '</span></div>'; }).join('');
   var w = plate('THE REUNION', body, 'left:150px;top:290px;width:780px');
   ovEl(t0, t1, w, function (t, e) {
@@ -273,7 +298,7 @@ function line(n, k) { return H('div', null, null, 'height:1.5px;width:' + n + 'p
 (function () {
   var t0 = WS('g6', 0) - .1, t1 = sb(14) + .05;
   var body = '<div class="mt" style="font-size:36px;color:#7FA3B8">रिपोर्ट्स के मुताबिक</div><div id="bn" class="rz" style="font-size:72px;margin-top:4px">₹350–425 करोड़</div><div class="ms" style="font-size:32px;color:#D4A24C">बजट</div><div id="bo" class="ms" style="font-size:32px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(212,162,76,.4)">मेकर्स: ऑफ़िशियल आँकड़ा नहीं</div>';
-  var w = plate('BUDGET', body, 'left:150px;top:270px;width:780px');
+  var w = plate('BUDGET', body, 'left:150px;top:215px;width:780px');
   ovEl(t0, t1, w, function (t, e) {
     unfold(e, t, t0);
     var a = WS('g6', 4) - .12, k = eo(u(t, a, a + .5)); $('bn').style.opacity = k.toFixed(2); $('bn').style.transform = 'scale(' + (.9 + .1 * k) + ')';
@@ -317,7 +342,7 @@ function line(n, k) { return H('div', null, null, 'height:1.5px;width:' + n + 'p
     [['ka', 4], ['kb', 6]].forEach(function (p) { var s = WS('g9', p[1]) - .05, k = Math.max(0, 1 - Math.abs(t - s - .15) / .35); $(p[0]).style.color = t >= s ? '#F3E6CC' : 'rgba(243,230,204,.3)'; $(p[0]).style.transform = 'scale(' + (1 + .1 * k) + ')'; });
     exitF(e, t, t2);
   });
-  var c = chip('<span class="mt" style="font-size:38px">कमेंट में बताओ</span>', 'st', 'left:150px;top:560px');
+  var c = chip('<span class="mt" style="font-size:38px">कमेंट में बताओ</span>', 'st', 'left:600px;top:590px');
   ovEl(sa(19), t2, c, function (t, e) { slideX(e, t, cue(19, WS('g9', 7))); exitF(e, t, t2); });
 })();
 // 20: send it to a friend
@@ -341,21 +366,37 @@ function line(n, k) { return H('div', null, null, 'height:1.5px;width:' + n + 'p
 // 22: release stamp + nerdlogic.co
 (function () {
   var t1 = sb(22) + .05;
-  var w = plate('सिनेमाघरों में', '<div class="rz" style="font-size:72px">21 जनवरी</div><div class="bd" style="font-size:28px;color:#D4A24C;margin-top:6px">LOVE &amp; WAR</div>', 'left:250px;top:300px;width:580px');
+  var w = plate('सिनेमाघरों में', '<div class="rz" style="font-size:72px">21 जनवरी</div><div class="bd" style="font-size:28px;color:#D4A24C;margin-top:6px">LOVE &amp; WAR</div>', 'left:250px;top:235px;width:580px');
   ovEl(sa(22), t1, w, function (t, e) { var x = u(t, sa(22) + .05, sa(22) + .4), k = eb(x); e.style.opacity = clamp(x * 3, 0, 1); e.style.transform = 'scale(' + (1.4 - .4 * k) + ') rotate(' + (-3 + Math.sin(t * 1.4)) + 'deg)'; exitF(e, t, t1); });
 })();
-// 23: end card (nerdlogic profile logo, never a personal photo) in a deco sunburst frame
+// 23: end card (nerdlogic profile logo, never a personal photo) in a deco sunburst frame.
+// Everything here moves: counter-rotating ray rings, logo ring pop + breathing glow, URL and tagline rise, buttons pop one by one, SUBSCRIBE pulses.
 (function () {
   var t0 = sa(23), t1 = DUR + .1;
-  var card = H('div', null, null, 'left:0;top:0;width:1080px;height:1500px');
+  var card = H('div', null, null, 'left:0;top:70px;width:1080px;height:1500px');
   var rays = H('div', null, null, 'position:absolute;left:240px;top:212px;width:600px;height:600px;border-radius:50%;background:repeating-conic-gradient(rgba(212,162,76,.34) 0deg 4deg,rgba(212,162,76,0) 4deg 15deg);-webkit-mask:radial-gradient(circle,#0000 180px,#000 190px,#000 270px,#0000 300px)', card);
+  var rays2 = H('div', null, null, 'position:absolute;left:290px;top:262px;width:500px;height:500px;border-radius:50%;background:repeating-conic-gradient(rgba(243,230,204,.16) 0deg 2deg,rgba(243,230,204,0) 2deg 9deg);-webkit-mask:radial-gradient(circle,#0000 190px,#000 200px,#000 236px,#0000 250px)', card);
   var ring = H('div', null, null, 'position:absolute;left:363px;top:335px;width:354px;height:354px;border-radius:50%;background:#140508;border:8px solid #D4A24C;box-shadow:0 0 0 6px #140508,0 0 0 8px rgba(212,162,76,.7),0 0 40px rgba(212,162,76,.4);overflow:hidden', card);
   H('img', null, null, 'width:100%;height:100%;object-fit:cover;display:block', ring).src = 'nerdlogic-logo.jpg';
-  H('div', 'bd', 'nerdlogic.co', 'position:absolute;left:150px;top:850px;width:780px;text-align:center;font-size:64px;letter-spacing:.04em;color:#D4A24C;text-shadow:0 4px 16px rgba(0,0,0,.7)', card);
-  H('div', 'ms', 'फ़िल्म, विज्ञान और टेक की कहानियाँ', 'position:absolute;left:150px;top:945px;width:780px;text-align:center;font-size:38px;color:#F3E6CC;text-shadow:0 3px 12px rgba(0,0,0,.7)', card);
+  var url = H('div', 'bd', 'nerdlogic.co', 'position:absolute;left:150px;top:850px;width:780px;text-align:center;font-size:64px;letter-spacing:.04em;color:#D4A24C;text-shadow:0 4px 16px rgba(0,0,0,.7)', card);
+  var tag = H('div', 'ms', 'फ़िल्म, विज्ञान और टेक की कहानियाँ', 'position:absolute;left:150px;top:945px;width:780px;text-align:center;font-size:38px;color:#F3E6CC;text-shadow:0 3px 12px rgba(0,0,0,.7)', card);
   var row = H('div', null, null, 'position:absolute;left:150px;top:1050px;width:780px;height:88px;display:flex;justify-content:center;gap:20px', card);
-  [['लाइक', 180], ['शेयर', 180], ['सब्सक्राइब', 290]].forEach(function (b, i) { H('div', 'mt', b[0], 'width:' + b[1] + 'px;height:88px;border:2px solid #D4A24C;border-radius:6px;padding-top:6px;background:' + (i === 2 ? '#D4A24C' : 'rgba(58,10,18,.9)') + ';color:' + (i === 2 ? '#140508' : '#F3E6CC') + ';font-size:38px;display:flex;align-items:center;justify-content:center', row); });
-  ovEl(t0, t1, card, function (t, e) { e.style.opacity = eo(u(t, t0, t0 + .4)); rays.style.transform = 'rotate(' + (t * 9).toFixed(2) + 'deg)'; ring.style.transform = 'scale(' + (.86 + .14 * eb(u(t, t0, t0 + .45)) + .01 * Math.sin(t * 3)) + ')'; });
+  var BT = [['लाइक', 180], ['शेयर', 180], ['सब्सक्राइब', 290]].map(function (b, i) { return H('div', 'mt', b[0], 'width:' + b[1] + 'px;height:88px;border:2px solid #D4A24C;border-radius:6px;padding-top:6px;background:' + (i === 2 ? '#D4A24C' : 'rgba(58,10,18,.9)') + ';color:' + (i === 2 ? '#140508' : '#F3E6CC') + ';font-size:38px;display:flex;align-items:center;justify-content:center', row); });
+  ovEl(t0, t1, card, function (t, e) {
+    e.style.opacity = eo(u(t, t0, t0 + .4));
+    rays.style.transform = 'rotate(' + (t * 9).toFixed(2) + 'deg)';
+    rays2.style.transform = 'rotate(' + (-t * 14).toFixed(2) + 'deg)';
+    var pulse = .5 + .5 * Math.sin(t * 3.2);
+    ring.style.transform = 'scale(' + (.86 + .14 * eb(u(t, t0, t0 + .45)) + .012 * Math.sin(t * 3)) + ')';
+    ring.style.boxShadow = '0 0 0 6px #140508,0 0 0 8px rgba(212,162,76,.7),0 0 ' + (30 + 40 * pulse).toFixed(0) + 'px rgba(212,162,76,' + (.3 + .35 * pulse).toFixed(2) + ')';
+    var kx = u(t, t0 + .35, t0 + .8); url.style.opacity = clamp(kx * 2.5, 0, 1); url.style.transform = 'translateY(' + ((1 - eo(kx)) * 30) + 'px)';
+    var ky = u(t, t0 + .5, t0 + .95); tag.style.opacity = clamp(ky * 2.5, 0, 1); tag.style.transform = 'translateY(' + ((1 - eo(ky)) * 24) + 'px)';
+    BT.forEach(function (b, i) {
+      var a = t0 + .75 + i * .22, k = u(t, a, a + .4), pu = i === 2 ? 1 + .045 * Math.max(0, Math.sin((t - a - .5) * 4.4)) : 1;
+      b.style.opacity = clamp(k * 3, 0, 1); b.style.transform = 'scale(' + ((.7 + .3 * eb(k)) * pu) + ')';
+      if (i === 2) b.style.boxShadow = '0 0 ' + (14 * Math.max(0, Math.sin((t - a - .5) * 4.4))).toFixed(1) + 'px rgba(212,162,76,.9)';
+    });
+  });
 })();
 
 /* ---------- captions ---------- */
