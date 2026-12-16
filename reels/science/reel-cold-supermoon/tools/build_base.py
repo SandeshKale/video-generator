@@ -5,7 +5,10 @@ import subprocess, json, os
 R='reels/science/reel-cold-supermoon/'
 S=json.load(open(R+'build/S.json'))['S']; NS=len(S)-1
 # shot number -> (clip file, in-point seconds)
-CL={1:('01',0.0),2:('02',1.0),3:('03',1.0),5:('05',0.8),7:('07',1.0),9:('MOON',0.0),11:('12',1.0),13:('14',1.0),15:('17',1.0),17:('15',1.0),19:('20',1.0),20:('22',0.0)}
+# clips 02, 03, 14, 15, 17, 20 FAILED the realism/physics audit (qa/clip-audit.md): their shots reuse the six passing clips at other in-points and crops
+CL={1:('01',0.0),2:('07',2.4),3:('12',3.2),5:('05',0.8),7:('07',1.0),9:('MOON',0.0),11:('12',1.0),13:('09',2.0),15:('22',0.5),17:('05',2.6),19:('01',3.4),20:('22',0.0)}
+ZOOM={2:1.3,3:1.35,13:1.25,15:1.3,17:1.3,19:1.3}  # extra crop so a reused clip does not repeat its first framing
+XOFF={2:.62,3:.38,13:.5,15:.4,17:.6,19:.35}
 os.makedirs(R+'build/seg',exist_ok=True)
 GRADE="scale=1080:1922:flags=lanczos,crop=1080:1920,unsharp=5:5:0.45:3:3:0.0,eq=contrast=1.05:saturation=0.93:gamma=0.98,fps=30"
 FR=lambda t:round(t*30)
@@ -16,6 +19,8 @@ for i in range(NS):
     out=R+f'build/seg/s{n:02d}.mp4'; segs.append(out)
     if n in CL:
         f,ss=CL[n]; vf=GRADE if f!='MOON' else 'fps=30'
+        if n in ZOOM and f!='MOON':
+            z=ZOOM[n]; W=round(1080*z/2)*2; H=round(1922*z/2)*2; vf=f"scale={W}:{H}:flags=lanczos,crop=1080:1920:(iw-1080)*{XOFF[n]}:(ih-1920)*0.5,"+GRADE.split(',',2)[2]
         cmd=['ffmpeg','-v','error','-y','-ss',str(ss),'-i',R+(f'clips/src/shot{f}.mp4' if f!='MOON' else 'clips/work/moon9.mp4'),'-an','-vf',vf,'-frames:v',str(N),'-r','30','-c:v','libx264','-crf','12','-preset','fast','-pix_fmt','yuv420p',out]
     else:
         cmd=['ffmpeg','-v','error','-y','-f','lavfi','-i','color=c=0x0d1230:s=1080x1920:r=30','-frames:v',str(N),'-c:v','libx264','-crf','12','-preset','fast','-pix_fmt','yuv420p',out]

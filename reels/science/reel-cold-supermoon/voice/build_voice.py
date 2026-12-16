@@ -2,7 +2,7 @@
 """RBI repo hike — OmniVoice Hindi voice-over (one voice, breath-group takes).
 Stage 1  `python3 voice/build_voice.py open [N]`  : voice-DESIGN candidates for the opening group g1 (no reference take exists for this reel); picks the best, saves audio/open_cands/*.wav + audio/takes/g1.wav + audio/qc3.json
 Stage 2  `python3 voice/build_voice.py rest`      : every other group CLONED from the accepted g1 take (create_voice_clone_prompt)   env RETRY=g4,g7 re-rolls
-Gates per take: Whisper (digits suppressed) coverage 0.93-1.08, no internal gap > 0.75 s, 2.3-6.2 words/s, key terms present, f0 near the opening take, WavLM similarity to it. Speed 1.0, no tempo change, no cutting.
+Gates per take: Whisper (digits suppressed) coverage 0.93-1.08, no internal gap > 0.75 s, 2.3-3.6 words/s, key terms present, f0 near the opening take, WavLM similarity to it. Speed 1.0, no tempo change, no cutting.
 """
 import os, sys, re, json, time, numpy as np, soundfile as sf, torch, librosa
 from rapidfuzz import fuzz
@@ -22,7 +22,7 @@ def skel(t):
     t = re.sub(r'[़्ँंःा-ौ॑-॔।,.?!\'"’‘ \-—]', '', t); return ''.join(MERGE.get(c, c) for c in t)
 # key words that must be heard (spoken forms): repo, EMI, the three amounts, floating, fixed, RBI, FD, subscribe, brand
 TERMS = {'g1': ['चौबीस दिसंबर', 'पूर्णिमा', 'कितना उजाला'], 'g2': ['अट्ठावन', 'तीन लाख छप्पन हज़ार सात सौ चालीस', 'किलोमीटर'], 'g3': ['तीन लाख चौरासी हज़ार चार सौ', 'सत्ताईस हज़ार छह सौ साठ'],
-         'g4': ['एक दशमलव शून्य सात आठ', 'भाग'], 'g5': ['सात दशमलव आठ प्रतिशत', 'सोलह प्रतिशत'], 'g6': ['कोल्ड मून', 'सुपरमून', 'पेरिजी'], 'g7': ['चौदह प्रतिशत', 'तीस प्रतिशत', 'औसत'],
+         'g4': ['एक दशमलव शून्य सात आठ', 'भाग'], 'g5': ['सात दशमलव आठ प्रतिशत', 'सोलह प्रतिशत'], 'g6': ['कोल्ड मून', 'सुपरमून', 'पेरिजी'], 'g7': ['औसत', 'पूर्णिमा'],
          'g8': ['दो हज़ार अठारह', 'दो हज़ार अट्ठाईस', 'फ़रवरी'], 'g9': ['तेईस', 'चौबीस', 'कमेंट', 'लाइक', 'सब्सक्राइब', 'नर्ड लॉजिक डॉट सी ओ']}
 def f0v(a):
     y = librosa.resample(a, orig_sr=SR, target_sr=16000); f0, _, _ = librosa.pyin(y, fmin=70, fmax=400, sr=16000, frame_length=1024, hop_length=160); f = f0[~np.isnan(f0)]
@@ -57,7 +57,7 @@ def analyse(gid, a, ref_f0=None, ref_t=None):
     miss = [t for t in TERMS.get(gid, []) if fuzz.partial_ratio(skel(t), skel(tx)) < 80]
     mg = longest_silence(a); rate = len(words) / max(0.1, (words[-1][2] - words[0][1])) if words else 0; f0, vv = f0v(a)
     td = sim(timbre(a), ref_t) if ref_t is not None else 1.0
-    ok = 0.93 <= cov <= 1.08 and mg <= 0.75 and 2.3 <= rate <= 6.2 and not miss
+    ok = 0.93 <= cov <= 1.08 and mg <= 0.75 and 2.3 <= rate <= 3.6 and not miss
     score = 0.4*ratio + (25 if ok else 0) + min(15, 4*vv) + (20*max(0, min(1, (td-0.8)/0.2)) if ref_t is not None else 10) - 5*len(miss) - (30 if cov < 0.9 else 0)
     if ref_f0: score -= 1.5*max(0, abs(f0 - ref_f0) - 12)
     return dict(score=round(score, 1), ratio=round(ratio, 1), cov=round(cov, 3), miss=miss, f0=round(f0), pitchvar=round(vv, 1), sim=round(td, 3), longest_silence=round(mg, 2), rate=round(rate, 2),

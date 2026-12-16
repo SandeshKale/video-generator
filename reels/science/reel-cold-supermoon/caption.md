@@ -1,7 +1,7 @@
 # Caption sheet — "Cold Supermoon: साल का सबसे बड़ा चाँद, कितना बड़ा?" (nerdlogic.co)
 
 Publish target **22 Dec 2026**. Re-check every number on publish morning (`research/moon_check.py`, Space.com / timeanddate / NASA SVS).
-Baseline used everywhere: the **average** Moon (384,400 km). The "14% bigger / 30% brighter" figures online compare with the year's smallest full Moon and are NOT used for the headline numbers.
+Baseline used everywhere: the **average** full Moon (384,400 km). No other baseline figure is used anywhere in the voice, graphics, cover or caption.
 
 ## 1. Instagram caption (Hindi, ≤700 characters)
 
@@ -18,7 +18,7 @@ Baseline used everywhere: the **average** Moon (384,400 km). The "14% bigger / 3
 #ColdSupermoon #SuperMoon #FullMoon #Astronomy #nerdlogic
 
 ### English version
-December's full Moon peaks on 24 Dec 2026 at 01:28 UTC (06:58 IST), at 356,740 km, about 27,660 km closer than the average 384,400 km. That makes it ~7.8% wider and ~16% brighter than an average full Moon (our calculation, average-Moon baseline). It is the closest full Moon since January 2018 and the next closer one is 10 Feb 2028. The "14% bigger, 30% brighter" line you see online compares with the year's smallest full Moon, which is a different baseline. Best viewing: the evenings of 23 and 24 Dec, because the exact full instant is in the morning of 24 Dec. Visuals are AI-generated and illustrative; the voice is AI-generated.
+December's full Moon peaks on 24 Dec 2026 at 01:28 UTC (06:58 IST), at 356,740 km, about 27,660 km closer than the average 384,400 km. That makes it ~7.8% wider and ~16% brighter than an average full Moon (our calculation, average-Moon baseline). It is the closest full Moon since January 2018 and the next closer one is 10 Feb 2028. Best viewing: the evenings of 23 and 24 Dec, because the exact full instant is in the morning of 24 Dec. Visuals are AI-generated and illustrative; the voice is AI-generated.
 
 ## 2. Hashtags (exactly 5, one per role)
 
@@ -35,11 +35,11 @@ One line to paste: `#ColdSupermoon #SuperMoon #FullMoon #Astronomy #nerdlogic`
 ## 3. First comment (sources and how to read it)
 
 Sources read: Space.com (Espenak data) for the 24 Dec 2026 full Moon at 01:28 UTC and the 356,740 km distance; Sky at Night magazine for perigee at ~08:30 UTC (356,650 km); Farmers' Almanac for "closest full Moon since January 2018"; Starwalk for the viewing window. Our own PyEphem check: distance at the full-Moon instant 356,738 km; 384,400 − 356,740 = 27,660 km; 384,400 ÷ 356,740 = 1.0775 (7.8%); 1.0775² = 1.161 (≈16% more light); full Moons 2018–2028 compared by distance (closest since 2 Jan 2018; next closer 10 Feb 2028).
-How to read it: 7.8% / 16% compare with an average full Moon. Against the year's smallest full Moon (apogee ≈ 406,000 km) the same Moon is ≈14% wider / ≈30% brighter: that is the figure in many headlines, a different baseline. "Brightness" is the surface-brightness-times-area estimate (distance²); atmosphere and phase also matter. The Moon is full at 06:58 IST on 24 Dec, so look on the evenings of 23 and 24 Dec. The close-up shots are AI-generated illustrations.
+How to read it: 7.8% / 16% compare with an average full Moon (384,400 km); that is the only baseline used. "Brightness" is the surface-brightness-times-area estimate (distance²); atmosphere and phase also matter. The Moon is full at 06:58 IST on 24 Dec, so look on the evenings of 23 and 24 Dec. The close-up shots are AI-generated illustrations.
 
 ## 4. Alt text (≤ 900 characters)
 
-Vertical Hindi explainer about December 2026's cold supermoon. AI-generated illustrative clips show a huge golden Moon rising behind apartment blocks, a family on a rooftop looking up, a hand holding a coin in front of the Moon, a Moon over a mountain ridge, a bright close-up Moon, a light path on water, a steel ring framing the Moon, and two friends pointing at the sky. Graphics add a distance ribbon from 350,000 to 410,000 km, a clock showing 06:58 IST, distance odometers (356,740 km vs 384,400 km), a 27,660 km gap, a ratio of 1.078, two discs 7.8% apart, squares showing 16% more light, an orbit with perigee and apogee, a baseline card comparing the smallest Moon, a bar chart of the closest full Moons from 2018 to 2028, and a comment card for 23 or 24 December. It ends with the nerdlogic.co profile picture and Like, Share, Subscribe buttons.
+Vertical Hindi explainer about December 2026's cold supermoon. AI-generated illustrative clips show a huge golden Moon rising behind apartment blocks, a family on a rooftop looking up, a hand holding a coin in front of the Moon, a Moon over a mountain ridge, a bright close-up Moon, a light path on water, a steel ring framing the Moon, and two friends pointing at the sky. Graphics add a distance ribbon from 350,000 to 410,000 km, a clock showing 06:58 IST, distance odometers (356,740 km vs 384,400 km), a 27,660 km gap, a ratio of 1.078, two discs 7.8% apart, squares showing 16% more light, an orbit with perigee and apogee, a baseline card (this Moon vs the average Moon), a bar chart of the closest full Moons from 2018 to 2028, and a comment card for 23 or 24 December. It ends with the nerdlogic.co profile picture and Like, Share, Subscribe buttons.
 
 ## 5. Facebook caption (< 250 characters)
 
@@ -49,10 +49,10 @@ Vertical Hindi explainer about December 2026's cold supermoon. AI-generated illu
 
 - **Title:** 24 दिसंबर का कोल्ड सुपरमून: कितना बड़ा? (7.8% का सच) — nerdlogic.co
 - **Description:** 24 दिसंबर 2026 की पूर्णिमा साल का सबसे बड़ा चाँद है। पूरा चाँद सुबह 6:58 IST पर, ज़मीन से 3,56,740 km दूर: औसत से करीब 27,660 km नज़दीक। 384,400 ÷ 356,740 = 1.078, यानी ≈ 7.8% बड़ा और ≈ 16% ज़्यादा उजला (औसत चाँद के मुक़ाबले; हमारी गणना)।
-  "14% बड़ा, 30% उजला" सबसे छोटे पूरे चाँद के मुक़ाबले का आँकड़ा है, यह दूसरा आधार है। जनवरी 2018 के बाद सबसे नज़दीक पूर्णिमा; अगली इससे नज़दीक 10 फ़रवरी 2028।
+  जनवरी 2018 के बाद सबसे नज़दीक पूर्णिमा; अगली इससे नज़दीक 10 फ़रवरी 2028।
   देखने का समय: 23 या 24 दिसंबर की शाम। आप किस दिन देखेंगे? कमेंट में बताइए। लाइक, शेयर और सब्सक्राइब करें।
   Sources (read Dec 2026): Space.com / Espenak; Sky at Night; Farmers' Almanac; our PyEphem calculation. Video clips are AI-generated (illustrative) except the Moon close-up at ~26 s, which is rendered from NASA's LROC colour map (NASA/GSFC/Scientific Visualization Studio, public domain); voice is AI-generated.
-  #ColdSupermoon #SuperMoon #Astronomy
+  #ColdSupermoon #SuperMoon #FullMoon #Astronomy #nerdlogic
 - **Tags (≤ 500 chars):** cold supermoon, कोल्ड सुपरमून, supermoon December 2026, 24 December full moon, पूर्णिमा, चाँद, perigee, full moon 2026, closest full moon since 2018, astronomy India, nerdlogic
 - **Visibility & schedule:** Public; 22 Dec 2026, evening 7–9 pm IST (same slot as Instagram).
 - **Audience:** No, it's not made for kids.
