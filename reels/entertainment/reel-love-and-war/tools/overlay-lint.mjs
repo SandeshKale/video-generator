@@ -6,7 +6,7 @@ import { chromium } from 'playwright'; import http from 'node:http'; import fs f
 const dir = path.resolve(process.argv[2] || '.'), STEP = Number(process.argv[3] || .25);
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.webm': 'video/webm', '.json': 'application/json' };
 const srv = http.createServer((q, r) => { const f = path.join(dir, q.url === '/' ? 'index.html' : decodeURIComponent(q.url.split('?')[0])); try { const d = fs.readFileSync(f); r.writeHead(200, { 'content-type': mime[path.extname(f)] || 'application/octet-stream' }); r.end(d); } catch { r.writeHead(404); r.end(); } }).listen(0);
-const port = srv.address().port, b = await chromium.launch({ args: ['--no-sandbox', '--force-color-profile=srgb'] }), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+const port = srv.address().port, b = await chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium', args: ['--no-sandbox', '--force-color-profile=srgb'] }), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 p.on('pageerror', e => console.log('PAGEERR', e.message));
 await p.goto(`http://127.0.0.1:${port}/`); await p.waitForFunction('window.__ready===true', null, { timeout: 90000 }); await p.evaluate(() => { window.__skipRender = true; });
 const DUR = await p.evaluate(() => window.__reelDurationSec), seen = new Map(); let n = 0;

@@ -1,7 +1,7 @@
 // Devanagari gate + safe-zone audit: at 0.1 s steps collect every visible overlay/caption text with its box; writes qa/onscreen-text.txt and prints safe-zone breaches.
 import { createRequire } from 'module'; import { pathToFileURL } from 'url'; import path from 'path'; import fs from 'fs';
 const { chromium } = createRequire(import.meta.url)(process.env.PW || 'playwright');
-const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+const b = await chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium', args: ['--no-sandbox'] }); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 await p.goto(pathToFileURL(path.resolve('site/index.html')).href); await p.waitForFunction(() => window.__ready === true);
 const seen = new Map(); const bad = []; const dur = await p.evaluate(() => window.__reelDurationSec);
 for (let t = 0; t < dur; t += 0.1) {
