@@ -88,7 +88,7 @@ sfx = np.zeros(N, 'float32')
 put(sfx, fx['thud'], wk('g1', 'नहीं'), .5)                                  # the 14 is struck
 put(sfx, fx['bell'], wk('g1', 'पंद्रह'), .35)                               # the 15 is circled
 put(sfx, fx['click'], wk('g2', 'नौ') , .5)                                   # sun marker reaches the evening bar
-put(sfx, fx['thud'], wk('g2', 'पंचांग'), .45); put(sfx, fx['thud'], wk('g2', 'सरकारी'), .45)   # the two stamps
+put(sfx, fx['thud'], wk('g2', 'पंचांग'), .45); put(sfx, fx['thud'], wk('g2', 'त्योहार'), .45)   # the two stamps
 for w in ('लोहड़ी', 'संक्रांति', 'पोंगल'): put(sfx, fx['click'], wk('g3', w), .55)
 put(sfx, fx['click'], wk('g4', 'बाईस'), .55); put(sfx, fx['tin'], wk('g4', 'उन्नीस'), .35)
 put(sfx, fx['click'], wk('g5', 'इकतीस'), .55); put(sfx, fx['bell'], wk('g5', 'बारह'), .3)
