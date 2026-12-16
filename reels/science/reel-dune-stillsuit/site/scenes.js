@@ -93,7 +93,7 @@ SC[7]=function(t,l){
 // 8 clip 07: the thimble -----------------------------------------------------------------------------------------------------------------------
 SC[8]=function(t,l){
   var T0=S[7]; k.head([[{t:'1 अंगुश्ताना'}],[{t:'≈ 5 mL',k:1}]],t,T0+.05,{y:420,s:112});
-  var p=pop(t,T0+.45,.4); X(CX,760,p.s,0,p.a,function(){ k.thimble(210,760,170); T('हमारी मान्यता',330,730,{f:'Mukta',w:800,s:36,c:C.text,sh:1}); T('(असल में 1–10 mL तक)',330,782,{f:'Mukta',w:800,s:36,c:'rgba(251,243,223,.92)',sh:1,mw:560}); });
+  var p=pop(t,T0+.45,.4); X(CX,760,p.s,0,p.a,function(){ k.thimble(210,760,170); T('हमारी मान्यता',330,690,{f:'Mukta',w:800,s:36,c:C.text,sh:1}); T('(असल में 1–10 mL तक)',330,740,{f:'Mukta',w:800,s:36,c:'rgba(251,243,223,.92)',sh:1,mw:560}); });
 };
 // 9 MG: 5 / 6600 -> 99.92% -----------------------------------------------------------------------------------------------------------------------
 SC[9]=function(t,l){
@@ -152,7 +152,7 @@ SC[15]=function(t,l){
   var T0=S[14]; eyebrow('// किताब में',t,T0,350);
   var p=pop(t,T0+.1,.4); X(300,640,p.s,0,p.a,function(){ ctx.fillStyle=C.orangeS; rrect(170,470,260,330,16); ctx.fill(); ctx.fillStyle=C.orange; rrect(170,470,260,318,16); ctx.fill(); ctx.fillStyle=C.gold; ctx.fillRect(170,470,28,330); ctx.fillStyle=C.gold; ctx.beginPath(); ctx.arc(318,610,56,Math.PI,0); ctx.fill(); T('DUNE',300,710,{f:'Teko',w:700,s:66,c:C.cream,a:'center',mw:210}); T('उपन्यास',300,760,{f:'Mukta',w:800,s:30,c:C.cream,a:'center',mw:210}); });
   var q=pop(t,T0+.6,.34); X(CX,600,q.s,0,q.a,function(){ T('हीट-एक्सचेंज',470,540,{f:'Yatra',w:400,s:60,c:C.ink,mw:450}); T('का ज़िक्र,',470,610,{f:'Yatra',w:400,s:60,c:C.ink,mw:450}); T('लिखा गया था',470,680,{f:'Mukta',w:800,s:44,c:C.green,mw:450}); });
-  var c=pop(t,T0+1.0,.34); X(CX,1030,c.s,0,c.a,function(){ card(150,880,768,290,{fill:C.cream,edge:C.ink}); T('“…you won\'t lose more than',186,935,{f:'Yatra',w:400,s:42,c:C.ink,mw:700}); T('a thimbleful of moisture a day.”',186,990,{f:'Yatra',w:400,s:42,c:C.ink,mw:700}); T('— Liet-Kynes, Dune (उपन्यास)',186,1052,{f:'Mukta',w:800,s:32,c:C.orangeS,mw:700}); T('हर्बर्ट ने गर्मी का हिसाब भी लिखा था',186,1114,{f:'Mukta',w:800,s:34,c:C.green,mw:700}); });
+  var c=pop(t,T0+1.0,.34); X(CX,1030,c.s,0,c.a,function(){ card(150,880,768,290,{fill:C.cream,edge:C.ink}); T('“…you won\'t lose more than',186,935,{f:'Yatra',w:400,s:42,c:C.ink,mw:700}); T('a thimbleful of moisture a day.”',186,990,{f:'Yatra',w:400,s:42,c:C.ink,mw:700}); T('— Liet-Kynes, Dune (उपन्यास)',186,1052,{f:'Mukta',w:800,s:32,c:C.orangeS,mw:700}); T('हर्बर्ट ने हीट-एक्सचेंज भी लिखा था',186,1114,{f:'Mukta',w:800,s:34,c:C.green,mw:700}); });
   shine(150,880,768,290,t,T0+1.0);
 };
 // 16 clip 15: where does the heat go -----------------------------------------------------------------------------------------------------------
