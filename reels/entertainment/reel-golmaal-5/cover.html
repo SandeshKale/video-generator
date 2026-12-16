@@ -1,28 +1,29 @@
 <!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><title>cover</title><style>
 /* Cover: standalone design (not a frame). 1080x1920, key content inside the 1080x1440 grid crop (y 240-1680) and x 90-990; nothing bottom-left or top-right. 5 tokens: "20 साल बाद गैंग!" + "5". */
+@font-face{font-family:YL;src:url(site/fonts/yatra-one-latin-400-normal.woff2)}
 @font-face{font-family:YD;src:url(site/fonts/yatra-one-devanagari-400-normal.woff2)}
 @font-face{font-family:KD;font-weight:700;src:url(site/fonts/khand-devanagari-700-normal.woff2)}
 @font-face{font-family:BG;src:url(site/fonts/bungee-latin-400-normal.woff2)}
 *{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#1B0F1F}
 #c{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#4a1840 0,#1B0F1F 70%)}
-#ph{position:absolute;inset:0;background:url(cover-bg.jpg) center/cover;opacity:.55;filter:saturate(1.15)}
-#sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,15,31,.2) 0,rgba(27,15,31,.1) 40%,rgba(27,15,31,.85) 72%,#1B0F1F 100%)}
+#ph{position:absolute;inset:0;background:url(cover-bg.jpg) center/cover;opacity:.8;filter:saturate(1.15)}
+#sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,15,31,.2) 0,rgba(27,15,31,.05) 45%,rgba(27,15,31,.8) 80%,#1B0F1F 100%)}
 .tk{position:absolute;left:90px;width:900px;background:#FFF4E0;color:#1B0F1F;display:flex;
  -webkit-mask:radial-gradient(circle at 0 50%,#0000 26px,#000 27px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 26px,#000 27px) right/51% 100% no-repeat}
 .tk .bd{flex:1;padding:26px 30px 18px 56px}
 .tk .st{width:200px;border-left:6px dashed rgba(27,15,31,.35);background:#FFD23F;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:BG}
-.t1{top:880px;height:300px}
-.t1 .bd{font-family:YD;font-size:190px;line-height:1.05}
-.t2{top:1210px;height:250px;background:#FF2E88;color:#FFF4E0}
-.t2 .bd{font-family:YD;font-size:200px;line-height:1.0;padding-top:20px}
+.t1{top:1050px;height:250px}
+.t1 .bd{font-family:YL,YD;font-size:132px;line-height:1.05;white-space:nowrap;padding:38px 20px 0 44px}
+.t2{top:1330px;height:250px;background:#FF2E88;color:#FFF4E0}
+.t2 .bd{font-family:YL,YD;font-size:190px;line-height:1.0;padding:30px 20px 0 44px;white-space:nowrap}
 .t2 .st{background:#1B0F1F;color:#FFD23F}
 .bulbs{position:absolute;left:110px;width:860px;display:flex;justify-content:space-between}
 .bulbs b{width:22px;height:22px;border-radius:50%;background:#fff6c8;box-shadow:0 0 16px 5px rgba(255,210,63,.85)}
 .burst{position:absolute;left:640px;top:560px;width:330px;height:330px;background:#FFD23F;color:#1B0F1F;font-family:BG;font-size:84px;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg);
  clip-path:polygon(50% 0%,58% 9%,69% 3%,73% 14%,85% 12%,84% 24%,96% 27%,90% 38%,100% 46%,91% 54%,98% 65%,86% 69%,88% 81%,76% 81%,72% 93%,61% 88%,50% 98%,39% 88%,28% 93%,24% 81%,12% 81%,14% 69%,2% 65%,9% 54%,0% 46%,10% 38%,4% 27%,16% 24%,15% 12%,27% 14%,31% 3%,42% 9%)}
 </style></head><body><div id="c"><div id="ph"></div><div id="sh"></div>
-<div class="bulbs" style="top:840px"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+<div class="bulbs" style="top:1010px"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
 <div class="tk t1"><div class="bd">20 साल बाद</div><div class="st"><span style="font-size:72px">★</span></div></div>
 <div class="tk t2"><div class="bd">गैंग!</div><div class="st"><span style="font-size:110px">5</span></div></div>
-<div class="bulbs" style="top:1478px"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+<div class="bulbs" style="top:1600px"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
 </div></body></html>
