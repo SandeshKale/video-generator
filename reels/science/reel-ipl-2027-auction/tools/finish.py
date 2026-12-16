@@ -81,27 +81,27 @@ def SWEf(g, subs, k=0, frac=.6):
     return G[g]['start'] + frac * (G[g]['end'] - G[g]['start'])
 gs_ = lambda g: G[g]['start']
 # clip cuts (same rule as the page's SCHED): a compass circle grows from c-0.36 to c, the new clip starts at c
-CUTS = [gs_('g2') - .1, SWf('g2', 'बोली', 0, .45) - .15, gs_('g3') - .1, gs_('g4') - .1, gs_('g5') - .1, gs_('g6') - .1, gs_('g7') - .1, gs_('g8') - .1, SWf('g8', 'सही', 0, .6) - .15, gs_('g9') - .1, SWf('g9', 'लाइक', 0, .55) - .15]
+CUTS = [gs_('g2') - .1, gs_('g3') - .1, gs_('g4') - .1, gs_('g5') - .1, gs_('g6') - .1, gs_('g7') - .1, gs_('g8') - .1, SWf('g8', 'जेब', 0, .5) - .15, gs_('g9') - .1, SWf('g9', 'लाइक', 0, .55) - .15]
 for c in CUTS:
     put(sfx, fx['whoosh_airy'], c - .30, .30); put(sfx, fx['tap'], c, .4)        # the compass circle grows, the new clip starts as it closes
 put(sfx, fx['kick_deep'], .05, .5)
-put(sfx, fx['tick_metal'], SWf('g1', 'लक्न|लखन', 0, .03) + .02, .5); put(sfx, fx['tick_glass'], SWf('g1', 'गुजरात', 0, .45), .5); put(sfx, fx['tap'], SWf('g1', 'नीलामी', 0, .66), .45)
-put(sfx, fx['tick_glass'], SWf('g2', 'बोली', 0, .45) - .05, .5); put(sfx, fx['gong_hit'], SWf('g2', 'बोली', 0, .45) - .05, .25)
-ts0 = gs_('g3') + .15
-for i in range(0, 10, 2): put(sfx, fx['tick_glass'], ts0 + i * .17, .22)
-ta, tb = SWf('g3', 'कुल', 0, .3), SWEf('g3', 'च्यह|छह', 0, .66)
-for i in range(5): put(sfx, fx['tick_metal'], ta + (tb - ta) * i / 4, .22)
-put(sfx, fx['tap'], SWf('g3', 'बराबर', 0, .8) - .05, .5)
-t7 = SWf('g4', 'साथ|सात', 0, .45) - .05
-for i in range(7): put(sfx, fx['tick_glass'], t7 + i * .13, .22 if i % 2 else .3)
-put(sfx, fx['coins'], SWf('g4', 'यानि|यानी', 0, .62) + .1, .35)
-t3 = SWf('g5', 'तीन', 0, .45) - .05
-for i in range(3): put(sfx, fx['tick_glass'], t3 + i * .15, .3)
-put(sfx, fx['tick_metal'], SWf('g5', 'यानि|यानी', 0, .62) + .05, .45)
-put(sfx, fx['tick_glass'], SWf('g6', 'गुजरा', 0, .3), .4); put(sfx, fx['tick_glass'], SWf('g6', 'तीन', 0, .55) - .1, .4); put(sfx, fx['timpani_hit'], SWf('g6', 'गुना', 0, .66) - .1, .5)
-put(sfx, fx['slice'], SWf('g7', 'सितारे|सितार', 0, .5), .45)
-put(sfx, fx['tick_metal'], gs_('g8') + .05, .45); put(sfx, fx['tick_glass'], gs_('g8') + .5, .4); put(sfx, fx['tick_metal'], SWf('g8', 'प्रति', 0, .4) - .1, .5); put(sfx, fx['tick_glass'], SWf('g8', 'सही', 0, .62) - .1, .4)
-put(sfx, fx['tick_glass'], SWf('g9', 'कमेंट', 0, .05) + .3, .4); put(sfx, fx['tick_metal'], SWf('g9', 'दोस्त', 0, .3) - .1, .45)
+put(sfx, fx['tick_metal'], SWf('g1', 'अट्ठा|28|अठ्ठा', 0, .02) + .02, .5); put(sfx, fx['tick_glass'], SWf('g1', 'अठार|18|अठा', 0, .17), .5); put(sfx, fx['tick_metal'], SWf('g1', 'उन्नीस|19', 0, .4), .45); put(sfx, fx['tap'], SWf('g1', 'सबसे', 0, .8), .4)
+c2 = SWf('g2', 'अठार|18', 0, .8)
+put(sfx, fx['tick_glass'], gs_('g2') + .08, .4); put(sfx, fx['tick_metal'], gs_('g2') + .3, .3); put(sfx, fx['tick_glass'], c2 - .1, .5); put(sfx, fx['tick_metal'], c2 - .05, .3); put(sfx, fx['tap'], c2 + .45, .45)
+put(sfx, fx['tick_glass'], SWf('g3', 'दस', 0, .15), .45); put(sfx, fx['tick_metal'], SWf('g3', 'सोनी|बेकर', 0, .5) - .05, .45); put(sfx, fx['tick_glass'], SWf('g3', 'चौबीस|24', 0, .65), .4)
+tb = SWf('g4', 'बोली', 0, .5); put(sfx, fx['tick_metal'], SWf('g4', 'बेस', 0, .3), .4)
+for i in range(5): put(sfx, fx['tick_glass'], tb + .2 + i * .24, .2 + .05 * i)
+put(sfx, fx['timpani_hit'], tb + 1.4, .45); put(sfx, fx['coins'], tb + .9, .3)
+for i in range(3): put(sfx, fx['tick_glass'], gs_('g5') + .1 + i * .18, .25); put(sfx, fx['tick_metal'], gs_('g5') + .45 + i * .18, .3)
+put(sfx, fx['gong_hit'], gs_('g5') + 1.5, .3)
+tL = SWf('g6', 'लखनऊ|लक्न', 0, .25)
+for i in range(8): put(sfx, fx['tick_glass'], tL + i * .09, .2 if i % 2 else .28)
+put(sfx, fx['tick_metal'], SWf('g6', 'छह|च्यह|6', 0, .4) - .1, .45); tG = SWf('g6', 'गुजरा|गुजरात', 0, .55) - .1
+for i in range(3): put(sfx, fx['tick_glass'], tG + .1 + i * .15, .3)
+put(sfx, fx['tick_metal'], SWf('g6', 'दो|2', 0, .8) - .05, .45)
+put(sfx, fx['tick_glass'], SWf('g7', 'दो|2', 0, .2) - .15, .4); put(sfx, fx['timpani_hit'], SWf('g7', 'गुना', 0, .45) - .05, .5)
+put(sfx, fx['tick_metal'], gs_('g8') + .1, .45); put(sfx, fx['tick_glass'], gs_('g8') + .3, .4)
+put(sfx, fx['tick_glass'], SWf('g9', 'दोस्त', 0, .1) - .1, .45)
 put(sfx, fx['kick_deep'], SWf('g9', 'लाइक', 0, .55) - .8, .6); put(sfx, fx['tap'], SWf('g9', 'लाइक', 0, .55) - .2, .35)
 put(sfx, fx['gong_hit'], G[ORDER[-1]]['end'] + .3, 1.0); put(sfx, fx['kick_deep'], G[ORDER[-1]]['end'] + .3, 1.0)   # end sting
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))

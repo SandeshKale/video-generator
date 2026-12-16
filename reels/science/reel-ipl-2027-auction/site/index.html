@@ -24,11 +24,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0b1e;font-fam
 #cap{position:absolute;left:150px;width:768px;top:1342px;height:130px;text-align:center;font:800 44px/1.3 'Mukta';color:#F4EDE0;z-index:6;-webkit-text-stroke:6px rgba(13,11,30,.92);paint-order:stroke fill;text-shadow:0 3px 8px rgba(0,0,0,.7)}
 #cap span{display:inline-block;margin:0 .14em}#cap .on{color:#FFD166}
 </style></head><body><div id="stage"><div id="shade"></div><div id="ring"></div><div id="ov"></div><div id="cap"></div></div>
-<script src="timing.js"></script><script src="clips.js"></script><script src="fill.js"></script>
+<script src="timing.js"></script><script src="clips.js"></script>
 <script>
 (function () {
 var T = window.TIMING, G = T.groups, DUR = T.dur; window.__reelDurationSec = DUR; window.__ready = false;
-var P = '#F4EDE0', INK = '#1A1633', LS = '#0FA38B', GT = '#F2842B', VI = '#5B3FE8', GH = '#E8336E', NE = '#CFC8B8', LIME = '#B4F000', FILL = window.FILL;
+var P = '#F4EDE0', INK = '#1A1633', LS = '#0FA38B', GT = '#F2842B', VI = '#5B3FE8', GH = '#E8336E', NE = '#CFC8B8', LIME = '#B4F000';
 function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
 function u(t, t0, d) { return clamp((t - t0) / d, 0, 1); }
 function eo(x) { return 1 - Math.pow(1 - x, 3); }
@@ -51,8 +51,8 @@ function whenReady(v) { return new Promise(function (res) { if (v.readyState >= 
 function seekVid(v, tt) { return new Promise(function (res) { var done = false; function f() { if (done) return; done = true; v.removeEventListener('seeked', f); requestAnimationFrame(function () { requestAnimationFrame(res); }); } if (Math.abs(v.currentTime - tt) < 0.002 && v.readyState >= 2) return f(); v.addEventListener('seeked', f); v.currentTime = tt; setTimeout(f, 2500); }); }
 function SCHED() {
   var b = function (id) { return gs(id) - .1; };
-  var m2 = SW('g2', 'बोली', 0, .45) - .15, m8 = SW('g8', 'सही', 0, .6) - .15, m9 = SW('g9', 'लाइक', 0, .55) - .15;
-  var L = [['s01', 0, b('g2')], ['s03', b('g2'), m2], ['s02', m2, b('g3')], ['s05', b('g3'), b('g4')], ['s07', b('g4'), b('g5')], ['s09', b('g5'), b('g6')], ['s12', b('g6'), b('g7')], ['s14', b('g7'), b('g8')], ['s15', b('g8'), m8], ['s17', m8, b('g9')], ['s20', b('g9'), m9], ['s22', m9, DUR + 1]];
+  var m8 = SW('g8', 'जेब', 0, .5) - .15, m9 = SW('g9', 'लाइक', 0, .55) - .15;
+  var L = [['s01', 0, b('g2')], ['s05', b('g2'), b('g3')], ['s07', b('g3'), b('g4')], ['s09', b('g4'), b('g5')], ['s15', b('g5'), b('g6')], ['s12', b('g6'), b('g7')], ['s14', b('g7'), b('g8')], ['s02', b('g8'), m8], ['s17', m8, b('g9')], ['s20', b('g9'), m9], ['s22', m9, DUR + 1]];
   return L.map(function (e) { var span = e[2] - e[1]; return [e[0], e[1], e[2], Math.max(.6, Math.min(1, 5.95 / span))]; });
 }
 var SC_ = null, TRW = .36;
@@ -65,70 +65,71 @@ function SHEET(top, h) { var s = D('sheet', 'top:' + top + 'px;height:' + h + 'p
 function A(par, cls, css, html) { return D(cls + ' a', css, html, par); }
 function SQ(par, x, y, w, h, col, txt, fs, tc) { return A(par, 'sq o', 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;background:' + col + ';font-size:' + (fs || 40) + 'px;color:' + (tc || INK), txt || ''); }
 var K = 55.16, k3 = 27;   // K px per sqrt(Rs crore) on the Lucknow/Gujarat scenes, k3 on the ten-team scene
-function ghN(v) { return FILL.placeholder || v == null ? null : v; }
-// ---- g1: two per-slot squares to scale
-var s1 = SHEET(250, 560), g1a = SQ(s1, 77, 140, 340, 340, LS, '6.78', 130), g1b = SQ(s1, 467, 256, 224, 224, GT, '2.92', 92);
-A(s1, 'm', 'left:24px;top:18px;font-size:28px;color:' + INK, 'हर जगह · ₹ करोड़ · क्षेत्रफल = रकम');
-var g1al = A(s1, 'h', 'left:77px;top:490px;width:340px;text-align:center;font-size:42px', 'लखनऊ'), g1bl = A(s1, 'h', 'left:467px;top:490px;width:224px;text-align:center;font-size:42px', 'गुजरात');
-var g1q = A(s1, 'a o', 'left:604px;top:60px;width:110px;height:110px;border-radius:50%;background:' + VI + ';color:' + P + ';font-size:78px;display:flex;align-items:center;justify-content:center', '?');
-// ---- g2: Goa chip, then the top-bid card (placeholder until the auction)
-var goaChip = D('a', 'left:150px;top:884px;background:' + P + ';padding:8px 18px 4px;display:flex;gap:14px;align-items:baseline', '<span class="o" style="font-size:54px;color:' + INK + '">Goa, 16 Dec</span>');
-var s2 = SHEET(250, 470); var ph = FILL.placeholder, pcol = ph ? GH : INK;
-var bidBox = A(s2, 'a', 'left:24px;top:76px;width:720px;height:330px;border:6px ' + (ph ? 'dashed ' + GH : 'solid ' + INK) + ';background:' + P, '');
-A(s2, 'm', 'left:24px;top:18px;font-size:28px;color:' + INK, 'सबसे बड़ी बोली · TOP BID');
-var phTag = A(s2, 'm', 'right:24px;top:14px;font-size:28px;padding:6px 12px;color:' + P + ';background:' + GH + ';display:' + (ph ? 'block' : 'none'), 'PLACEHOLDER');
-A(bidBox, 'o', 'left:28px;top:24px;font-size:84px;color:' + pcol + ';white-space:nowrap', FILL.player);
-A(bidBox, 'o', 'left:28px;top:132px;font-size:58px;color:' + INK + ';white-space:nowrap', FILL.team);
-var bidAmt = A(bidBox, 'o', 'left:28px;top:210px;font-size:96px;color:' + (ph ? GH : VI) + ';white-space:nowrap', '₹' + (FILL.top == null ? '[TOP_BID]' : FILL.top) + ' Cr');
-// ---- g3: ten team purses as squares to scale (area = rupees)
-var TEAMS = [['LSG', 47.45, LS], ['KKR', 41.65, NE], ['SRH', 40.15, NE], ['DC', 39.5, NE], ['MI', 30.25, NE], ['CSK', 28.05, NE], ['RR', 27.05, NE], ['PBKS', 18.6, NE], ['RCB', 14.15, NE], ['GT', 8.75, GT]];
-var s3 = SHEET(250, 560), tsq = [], tp = [[24, 64], [222, 64], [408, 64], [591, 64], [24, 262], [185, 262], [340, 262], [492, 262], [24, 423], [138, 423]];
-A(s3, 'm', 'left:24px;top:16px;font-size:28px;color:' + INK, '10 टीमें · बचा पर्स · ₹ करोड़');
-TEAMS.forEach(function (tm, i) { var sd = Math.round(k3 * Math.sqrt(tm[1])); var e = SQ(s3, tp[i][0], tp[i][1], sd, sd, tm[2], '', 26); e.innerHTML = '<span class="m" style="font-size:28px">' + tm[0] + '</span>'; e.style.transformOrigin = '50% 100%'; tsq.push(e); });
-var s3tot = A(s3, 'o', 'left:250px;top:440px;font-size:84px;color:' + VI + ';white-space:nowrap', 'Σ ₹0 Cr');
-var s3ne = A(s3, 'a o', 'left:650px;top:6px;width:96px;height:96px;border-radius:50%;background:' + VI + ';color:' + P + ';font-size:70px;display:flex;align-items:center;justify-content:center;z-index:2', '≠');
-var s3val = A(s3, 'm', 'left:230px;top:526px;font-size:28px;color:' + INK + ';white-space:nowrap', 'SRC: IPL.COM · ET');
-// ---- g4: Lucknow square, 7 slot strips, the per-slot square
-var s4 = SHEET(250, 540), BIG = 380, SL = BIG / 7, slot4 = Math.round(K * Math.sqrt(47.45 / 7));
-var g4sq = SQ(s4, 40, 70, BIG, BIG, LS, '', 40), g4st = [];
-for (var si = 0; si < 7; si++) { var st = A(s4, 'a m', 'left:40px;top:' + (70 + si * SL) + 'px;width:' + BIG + 'px;height:' + SL + 'px;border-top:3px solid ' + INK + ';padding:10px 14px;font-size:28px;color:' + INK + ';opacity:0', (si + 1) + ' · ₹6.78'); g4st.push(st); }
-A(s4, 'm', 'left:40px;top:18px;font-size:28px;color:' + INK, 'लखनऊ · बचा पर्स');
-var g4tot = A(s4, 'o', 'left:450px;top:70px;font-size:70px;color:' + INK + ';white-space:nowrap', '₹47.45 Cr'), g4div = A(s4, 'h', 'left:450px;top:156px;font-size:52px;color:' + VI, '÷ 7 जगह');
-var g4slot = SQ(s4, 450, 250, slot4, slot4, LS, '6.78', 56); A(s4, 'm', 'left:450px;top:' + (250 + slot4 + 12) + 'px;font-size:28px;color:' + INK, 'हर जगह · ₹ करोड़');
-// ---- g5: Gujarat square inside Lucknow's ghost outline, 3 strips, per-slot square
-var s5 = SHEET(250, 540), gtS = Math.round(K * Math.sqrt(8.75)), slot5 = Math.round(K * Math.sqrt(FILL.gt / 3));
-var g5ghost = A(s5, 'a', 'left:40px;top:70px;width:' + BIG + 'px;height:' + BIG + 'px;border:4px dashed ' + INK + ';opacity:.6', '');
-var g5sq = SQ(s5, 40, 70 + BIG - gtS, gtS, gtS, GT, '', 40), g5st = [];
-for (var sj = 0; sj < 3; sj++) { var h3 = gtS / 3; var st2 = A(s5, 'a m', 'left:40px;top:' + (70 + BIG - gtS + sj * h3) + 'px;width:' + gtS + 'px;height:' + h3 + 'px;border-top:3px solid ' + INK + ';padding:8px 10px;font-size:28px;color:' + INK + ';opacity:0', (sj + 1)); g5st.push(st2); }
-A(s5, 'm', 'left:40px;top:18px;font-size:28px;color:' + INK, 'गुजरात · बचा पर्स');
-var g5tot = A(s5, 'o', 'left:450px;top:70px;font-size:70px;color:' + INK + ';white-space:nowrap', '₹' + FILL.gt.toFixed(2) + ' Cr'), g5div = A(s5, 'h', 'left:450px;top:156px;font-size:52px;color:' + VI, '÷ 3 जगह');
-var g5gh = A(s5, 'a', 'left:450px;top:250px;width:' + slot4 + 'px;height:' + slot4 + 'px;border:4px dashed ' + INK + ';opacity:.6', '');
-var g5slot = SQ(s5, 450, 250 + slot4 - slot5, slot5, slot5, GT, (FILL.gt / 3).toFixed(2), 38); A(s5, 'm', 'left:450px;top:' + (250 + slot4 + 12) + 'px;font-size:28px;color:' + INK, 'हर जगह · ₹ करोड़');
-// ---- g6: one Lucknow slot = 2.3 Gujarat slots (same area)
-var k6 = 88, a6 = Math.round(k6 * Math.sqrt(47.45 / 7)), b6 = Math.round(k6 * Math.sqrt(FILL.gt / 3)), rat = (47.45 / 7) / (FILL.gt / 3);
-var s6 = SHEET(250, 560); A(s6, 'm', 'left:24px;top:18px;font-size:28px;color:' + INK, 'एक जगह · क्षेत्रफल बराबर');
-var g6a = SQ(s6, 40, 420 - a6, a6, a6, LS, '6.78', 66), g6eq = A(s6, 'o', 'left:' + (40 + a6 + 18) + 'px;top:' + (420 - Math.max(a6, b6) / 2 - 40) + 'px;font-size:72px;color:' + INK, '=');
-var bx = 40 + a6 + 100, g6b = [SQ(s6, bx, 420 - b6, b6, b6, GT, (FILL.gt / 3).toFixed(2), 46), SQ(s6, bx + b6 + 6, 420 - b6, b6, b6, GT, (FILL.gt / 3).toFixed(2), 46), SQ(s6, bx + 2 * b6 + 12, 420 - b6, Math.round(b6 * (rat - 2)), b6, GT, '', 30)];
-var g6x = A(s6, 'o', 'left:40px;top:452px;width:688px;text-align:center;font-size:84px;color:' + VI, rat.toFixed(1) + '×');
-// ---- g7: average is not a cap
-var s7 = SHEET(250, 540); A(s7, 'm', 'left:24px;top:18px;font-size:28px;color:' + INK, 'औसत ₹6.78 · सीमा नहीं');
-var g7b = [], BW = 70, BG = 18, BX0 = 40, BASE = 400; for (var bi = 0; bi < 7; bi++) g7b.push(A(s7, 'a', 'left:' + (BX0 + bi * (BW + BG)) + 'px;width:' + BW + 'px;background:' + (bi === 3 ? VI : NE), ''));
-var g7avg = A(s7, 'a', 'left:24px;top:0;width:720px;height:0;border-top:4px dashed ' + INK, ''), g7al = A(s7, 'm', 'left:560px;top:0;font-size:28px;color:' + INK + ';background:' + P + ';padding:0 6px', 'AVG 6.78');
-var g7s = A(s7, 'h', 'left:24px;top:446px;width:720px;text-align:center;font-size:54px;color:' + VI, 'एक सितारा, बाकी कम');
-// ---- g8: top bid as a share of Gujarat's purse (placeholder until the auction)
-var s8 = SHEET(250, 520); A(s8, 'm', 'left:24px;top:18px;font-size:28px;color:' + INK, 'सबसे बड़ी बोली ÷ गुजरात का पर्स');
-var k8 = 70, gS = Math.round(k8 * Math.sqrt(FILL.gt)), topS = FILL.top == null ? 190 : Math.min(300, Math.round(k8 * Math.sqrt(FILL.top)));
-var g8g = SQ(s8, 40, 440 - gS, gS, gS, GT, '₹' + FILL.gt.toFixed(2), 34), g8t = A(s8, 'sq o', 'left:' + (40 + gS + 40) + 'px;top:' + (440 - topS) + 'px;width:' + topS + 'px;height:' + topS + 'px;border:6px ' + (ph ? 'dashed ' + GH : 'solid ' + INK) + ';color:' + (ph ? GH : INK) + ';font-size:30px;' + (ph ? '' : 'background:' + VI + ';color:' + P), FILL.top == null ? '[TOP_BID]' : '₹' + FILL.top);
-var xv = FILL.x != null ? FILL.x : (FILL.top != null ? Math.round(FILL.top / FILL.gt * 100) : null), g8x = A(s8, 'o', 'left:' + (40 + gS + 40 + topS + 30) + 'px;top:150px;font-size:100px;color:' + (ph ? GH : VI) + ';white-space:nowrap', (xv == null ? '[X]' : xv) + '%');
-var g8ph = A(s8, 'm', 'right:24px;top:14px;font-size:28px;padding:6px 12px;color:' + P + ';background:' + GH + ';display:' + (ph ? 'block' : 'none'), 'PLACEHOLDER');
-var g8q = A(s8, 'h', 'left:24px;top:452px;width:720px;text-align:center;font-size:54px;color:' + VI, 'सही दाम, या ज़्यादा?');
+// ---- shape quantities: a square's area is the rupee amount (side = k * sqrt(crore))
+var K2 = 48, VL = '#BDB2F5';
+function sd(v, k) { return Math.round((k || K2) * Math.sqrt(v)); }
+function ROW(par, x, y, col, lab, val, vcol) { var r = []; r.push(A(par, 'a', 'left:' + x + 'px;top:' + (y + 4) + 'px;width:34px;height:34px;background:' + col, '')); r.push(A(par, 'h', 'left:' + (x + 46) + 'px;top:' + y + 'px;font-size:30px;color:' + INK + ';white-space:nowrap', lab)); r.push(A(par, 'o', 'left:' + x + 'px;top:' + (y + 46) + 'px;font-size:72px;color:' + (vcol || INK) + ';white-space:nowrap', val)); return r; }
+// ---- g1: the hook, bid vs what reaches the pocket
+var s1 = SHEET(250, 560), P28 = sd(28), P18 = sd(18), P19 = sd(19.75), X1 = 30, Y1 = 470;
+A(s1, 'm', 'left:24px;top:16px;font-size:28px;color:' + INK, 'बोली बनाम हाथ में · ₹ करोड़');
+var g1bid = SQ(s1, X1, Y1 - P28, P28, P28, VL, '', 40), g1rec = SQ(s1, X1, Y1 - P18, P18, P18, LS, '18', 70), g1b = SQ(s1, X1 + P28 + 40, Y1 - P19, P19, P19, LS, '19.75', 60);
+var g1sur = A(s1, 'o', 'left:' + (X1 + P18 + 6) + 'px;top:' + (Y1 - P28 + 14) + 'px;font-size:36px;color:' + INK, '10');
+var g1l1 = A(s1, 'o', 'left:' + X1 + 'px;top:' + (Y1 - P28 - 70) + 'px;font-size:56px;color:' + INK + ';white-space:nowrap', '28 → 18'), g1l2 = A(s1, 'o', 'left:' + (X1 + P28 + 40) + 'px;top:' + (Y1 - P19 - 70) + 'px;font-size:56px;color:' + INK + ';white-space:nowrap', '19.75 → 19.75');
+A(s1, 'm', 'left:' + X1 + 'px;top:' + (Y1 + 12) + 'px;font-size:28px;color:' + INK, 'PATHIRANA'); A(s1, 'm', 'left:' + (X1 + P28 + 40) + 'px;top:' + (Y1 + 12) + 'px;font-size:28px;color:' + INK + ';white-space:nowrap', 'SIDDHARTH JOON');
+A(s1, 'a', 'left:552px;top:300px;width:24px;height:24px;background:' + LS, ''); A(s1, 'h', 'left:586px;top:292px;font-size:28px;color:' + INK + ';white-space:nowrap', 'हाथ में');
+A(s1, 'a', 'left:552px;top:352px;width:24px;height:24px;background:' + VL, ''); A(s1, 'h', 'left:586px;top:344px;font-size:28px;color:' + INK + ';white-space:nowrap', 'ऊपर की रकम');
+// ---- g2: Pathirana, bid 28, the overseas limit 18, the rest 10
+var s2 = SHEET(250, 540), K60 = 60, Q28 = sd(28, K60), Q18 = sd(18, K60), X2 = 30, Y2 = 480;
+A(s2, 'm', 'left:24px;top:16px;font-size:28px;color:' + INK, 'PATHIRANA · MI · OVERSEAS');
+var g2bid = SQ(s2, X2, Y2 - Q28, Q28, Q28, VL, '', 40), g2rec = SQ(s2, X2, Y2 - Q18, Q18, Q18, LS, '', 40), g2cap = A(s2, 'm', 'left:' + (X2 + 10) + 'px;top:' + (Y2 - Q28 + 8) + 'px;font-size:28px;color:' + INK + ';white-space:nowrap', 'सीमा ₹18 Cr');
+var g2r1 = ROW(s2, 400, 70, VL, 'बोली', '₹28 Cr'), g2r2 = ROW(s2, 400, 210, LS, 'हाथ में', '₹18 Cr'), g2r3 = ROW(s2, 400, 350, VL, 'BCCI कल्याण कोष', '₹10 Cr', VI);
+// ---- g3: Pathirana and Baker, same limit
+var s3 = SHEET(250, 540), P24 = sd(24), X3a = 30, X3b = 30 + P28 + 44, Y3 = 450;
+A(s3, 'm', 'left:24px;top:16px;font-size:28px;color:' + INK, 'बोली → हाथ में · ₹ करोड़');
+var g3a = [SQ(s3, X3a, Y3 - P28, P28, P28, VL, '', 40), SQ(s3, X3a, Y3 - P18, P18, P18, LS, '18', 64)], g3b = [SQ(s3, X3b, Y3 - P24, P24, P24, VL, '', 40), SQ(s3, X3b, Y3 - P18, P18, P18, LS, '18', 64)];
+var g3la = A(s3, 'o', 'left:' + X3a + 'px;top:' + (Y3 - P28 - 66) + 'px;font-size:52px;color:' + INK + ';white-space:nowrap', '28 → 18'), g3lb = A(s3, 'o', 'left:' + X3b + 'px;top:' + (Y3 - P24 - 66) + 'px;font-size:52px;color:' + INK + ';white-space:nowrap', '24 → 18');
+var g3na = A(s3, 'm', 'left:' + X3a + 'px;top:' + (Y3 + 12) + 'px;font-size:28px;color:' + INK, 'PATHIRANA'), g3nb = A(s3, 'm', 'left:' + X3b + 'px;top:' + (Y3 + 12) + 'px;font-size:28px;color:' + INK, 'SONNY BAKER');
+var g3sa = A(s3, 'o', 'left:' + X3a + 'px;top:' + (Y3 + 46) + 'px;font-size:44px;color:' + VI + ';white-space:nowrap', '−₹10 Cr'), g3sb = A(s3, 'o', 'left:' + X3b + 'px;top:' + (Y3 + 46) + 'px;font-size:44px;color:' + VI + ';white-space:nowrap', '−₹6 Cr');
+// ---- g4: Siddharth Joon, Rs 30 lakh base to Rs 19.75 cr, paid in full
+var s4 = SHEET(250, 560), X4 = 30, Y4 = 480, BASE4 = sd(0.30);
+A(s4, 'm', 'left:24px;top:16px;font-size:28px;color:' + INK, 'SIDDHARTH JOON · UNCAPPED');
+var g4cap = A(s4, 'a', 'left:' + X4 + 'px;top:' + (Y4 - P18) + 'px;width:' + P18 + 'px;height:' + P18 + 'px;border:4px dashed ' + INK, ''), g4capl = A(s4, 'h', 'left:' + X4 + 'px;top:' + (Y4 - P19 - 50) + 'px;font-size:28px;color:' + INK + ';white-space:nowrap', 'विदेशी सीमा ₹18 Cr');
+var g4sq = A(s4, 'sq o', 'left:' + X4 + 'px;top:' + (Y4 - BASE4) + 'px;width:' + BASE4 + 'px;height:' + BASE4 + 'px;background:' + LS + ';font-size:60px;color:' + INK, '19.75');
+var g4bl = A(s4, 'm', 'left:' + (X4 + BASE4 + 14) + 'px;top:' + (Y4 - BASE4 - 4) + 'px;font-size:28px;color:' + INK + ';white-space:nowrap', 'बेस ₹30 लाख');
+var g4t1 = A(s4, 'o', 'left:300px;top:90px;font-size:46px;color:' + INK + ';white-space:nowrap', '₹0.30 Cr → ₹19.75 Cr'), g4t2 = A(s4, 'o', 'left:300px;top:190px;font-size:68px;color:' + VI + ';white-space:nowrap', 'पूरे ₹19.75 Cr');
+// ---- g5: bid vs hand-in-pocket for all three, to scale
+var s5 = SHEET(250, 560), BS = 11, BW = 78, BG = 8, GGAP = 52, Y5 = 470, G5 = [['PATHIRANA', 28, 18], ['BAKER', 24, 18], ['JOON', 19.75, 19.75]], g5b = [], g5r = [], g5n = [];
+A(s5, 'm', 'left:24px;top:16px;font-size:28px;color:' + INK, 'बोली (हल्का) · हाथ में (गाढ़ा)');
+G5.forEach(function (p, i) { var x = 30 + i * (2 * BW + BG + GGAP); g5b.push(A(s5, 'a', 'left:' + x + 'px;width:' + BW + 'px;background:' + (i === 2 ? LS : VL), '')); g5r.push(A(s5, 'a', 'left:' + (x + BW + BG) + 'px;width:' + BW + 'px;background:' + LS, '')); g5n.push(A(s5, 'm', 'left:' + x + 'px;top:' + (Y5 + 12) + 'px;font-size:28px;color:' + INK + ';white-space:nowrap', p[0])); });
+var g5v = G5.map(function (p, i) { var x = 30 + i * (2 * BW + BG + GGAP); return [A(s5, 'o', 'left:' + x + 'px;font-size:36px;color:' + INK + ';white-space:nowrap', String(p[1])), A(s5, 'o', 'left:' + (x + BW + BG) + 'px;font-size:36px;color:' + INK + ';white-space:nowrap', String(p[2]))]; });
+var g5star = A(s5, 'a o', 'left:' + (30 + 2 * (2 * BW + BG + GGAP) + BW + BG + 8) + 'px;top:' + (Y5 - 19.75 * BS - 96) + 'px;width:64px;height:64px;border-radius:50%;background:' + VI + ';color:' + P + ';font-size:44px;display:flex;align-items:center;justify-content:center', '★');
+var g5t = A(s5, 'h', 'left:24px;top:' + (Y5 + 52) + 'px;width:720px;font-size:40px;color:' + VI, 'सबसे ज़्यादा हाथ में: ₹19.75 Cr');
+// ---- g6: purse per slot (Lucknow 50.85 / 8 = 6.36, Gujarat 8.75 / 3 = 2.92), shapes to scale
+var K = 50, LSQ = Math.round(K * Math.sqrt(50.85)), SLL = Math.round(K * Math.sqrt(50.85 / 8)), GSQ = Math.round(K * Math.sqrt(8.75)), SLG = Math.round(K * Math.sqrt(8.75 / 3));
+var s6 = SHEET(250, 540), SLR = LSQ / 8, g6l = [], g6g = [];
+A(s6, 'm', 'left:40px;top:16px;font-size:28px;color:' + INK, 'पर्स ÷ बची जगहें = हर जगह');
+var g6sqL = SQ(s6, 40, 70, LSQ, LSQ, LS, '', 40); for (var si = 0; si < 8; si++) g6l.push(A(s6, 'a m', 'left:40px;top:' + (70 + si * SLR) + 'px;width:' + LSQ + 'px;height:' + SLR + 'px;border-top:3px solid ' + INK + ';padding:8px 14px;font-size:28px;color:' + INK + ';opacity:0', (si + 1)));
+var g6tL = A(s6, 'o', 'left:440px;top:70px;font-size:62px;color:' + INK + ';white-space:nowrap', '₹50.85 Cr'), g6dL = A(s6, 'h', 'left:440px;top:146px;font-size:46px;color:' + VI, '÷ 8 जगह'), g6sL = SQ(s6, 440, 230, SLL, SLL, LS, '6.36', 48); var g6nL = A(s6, 'm', 'left:440px;top:' + (230 + SLL + 12) + 'px;font-size:28px;color:' + INK, 'लखनऊ · हर जगह');
+var g6gh = A(s6, 'a', 'left:40px;top:70px;width:' + LSQ + 'px;height:' + LSQ + 'px;border:4px dashed ' + INK + ';opacity:.6', ''), g6sqG = SQ(s6, 40, 70 + LSQ - GSQ, GSQ, GSQ, GT, '', 40); for (var sj = 0; sj < 3; sj++) g6g.push(A(s6, 'a m', 'left:40px;top:' + (70 + LSQ - GSQ + sj * GSQ / 3) + 'px;width:' + GSQ + 'px;height:' + (GSQ / 3) + 'px;border-top:3px solid ' + INK + ';padding:6px 10px;font-size:28px;color:' + INK + ';opacity:0', (sj + 1)));
+var g6tG = A(s6, 'o', 'left:440px;top:70px;font-size:62px;color:' + INK + ';white-space:nowrap', '₹8.75 Cr'), g6dG = A(s6, 'h', 'left:440px;top:146px;font-size:46px;color:' + VI, '÷ 3 जगह'), g6ghs = A(s6, 'a', 'left:440px;top:230px;width:' + SLL + 'px;height:' + SLL + 'px;border:4px dashed ' + INK + ';opacity:.6', ''), g6sG = SQ(s6, 440, 230 + SLL - SLG, SLG, SLG, GT, '2.92', 36); var g6nG = A(s6, 'm', 'left:440px;top:' + (230 + SLL + 12) + 'px;font-size:28px;color:' + INK, 'गुजरात · हर जगह');
+// ---- g7: one Lucknow slot = 2.2 Gujarat slots (same area); an average, not a cap
+var k7 = 88, a7 = Math.round(k7 * Math.sqrt(50.85 / 8)), b7 = Math.round(k7 * Math.sqrt(8.75 / 3)), rat = (50.85 / 8) / (8.75 / 3);
+var s7 = SHEET(250, 560); A(s7, 'm', 'left:24px;top:18px;font-size:28px;color:' + INK, 'एक जगह · क्षेत्रफल बराबर · औसत, सीमा नहीं');
+var g7a = SQ(s7, 40, 420 - a7, a7, a7, LS, '6.36', 66), g7eq = A(s7, 'o', 'left:' + (40 + a7 + 18) + 'px;top:' + (420 - Math.max(a7, b7) / 2 - 40) + 'px;font-size:72px;color:' + INK, '=');
+var bx = 40 + a7 + 100, g7b = [SQ(s7, bx, 420 - b7, b7, b7, GT, '2.92', 46), SQ(s7, bx + b7 + 6, 420 - b7, b7, b7, GT, '2.92', 46), SQ(s7, bx + 2 * b7 + 12, 420 - b7, Math.round(b7 * (rat - 2)), b7, GT, '', 30)];
+var g7x = A(s7, 'o', 'left:40px;top:452px;width:688px;text-align:center;font-size:84px;color:' + VI, rat.toFixed(1) + '×');
+// ---- g8: the question, two circles
+var s8 = SHEET(250, 520); A(s8, 'm', 'left:24px;top:18px;font-size:28px;color:' + INK, 'आपका वोट');
+var g8a = A(s8, 'a o', 'left:50px;top:90px;width:316px;height:316px;border-radius:50%;background:' + VL + ';color:' + INK + ';display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transform-origin:50% 50%', '<div style="font-size:120px">28</div><div class="h" style="font-size:44px">बड़ी बोली</div>');
+var g8b = A(s8, 'a o', 'left:402px;top:90px;width:316px;height:316px;border-radius:50%;background:' + LS + ';color:' + INK + ';display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transform-origin:50% 50%', '<div style="font-size:112px">19.75</div><div class="h" style="font-size:44px">जेब में पैसा</div>');
+var g8or = A(s8, 'a h', 'left:344px;top:216px;width:80px;text-align:center;font-size:40px;color:' + INK + ';background:' + P + ';padding:6px 0', 'या');
 // ---- g9: comment prompt, send, end card
 var s9 = SHEET(250, 380); var c9 = A(s9, 'a', 'left:24px;top:24px;width:720px;height:200px;border:4px solid ' + INK + ';background:#fff', '<div class="a" style="left:22px;top:20px;width:54px;height:54px;border-radius:50%;background:' + VI + '"></div><div class="m" style="position:absolute;left:92px;top:24px;font-size:28px;color:' + INK + '">आप · अभी</div>'); var c9t = A(c9, 'h', 'left:22px;top:98px;font-size:72px;color:' + INK + ';white-space:nowrap', '');
 var c9s = A(s9, 'o', 'left:24px;top:250px;font-size:56px;color:' + P + ';background:' + VI + ';padding:20px 26px 14px;white-space:nowrap', 'SEND → क्रिकेट वाले दोस्त को');
 var PILL = 'font:800 32px Mukta;color:' + INK + ';border-radius:18px;padding:6px 16px';
 var endCard = D('a', 'left:162px;top:880px;width:744px;height:256px;border-radius:30px;background:#10151C;border:4px solid #2B3441;display:flex;align-items:center;gap:22px;padding:0 22px', '<img src="profile.jpg" style="width:214px;height:214px;border-radius:50%;border:7px solid ' + LIME + ';flex:none"><div style="display:flex;flex-direction:column;gap:10px"><div class="o" style="font-size:62px;color:#F4EDE0">nerdlogic.co</div><div style="font:700 30px/1.2 Mukta;color:' + LIME + '">सब्सक्राइब करें</div><div style="display:flex;gap:10px"><b class="pill" style="' + PILL + ';background:' + LS + '">LIKE</b><b class="pill" style="' + PILL + ';background:' + GT + '">SHARE</b><b class="pill" style="' + PILL + ';background:' + P + '">SUBSCRIBE</b></div></div>');
 var SHEETS = [s1, s2, s3, s4, s5, s6, s7, s8, s9];
-var ALL = SHEETS.concat([goaChip, endCard]);
+var ALL = SHEETS.concat([endCard]);
 // ---------------- captions ----------------
 var PAGES = {}, capm = null;
 function pagesOf(id) {
@@ -148,48 +149,44 @@ function render(t) {
   // persistent compass dot circles inside the plate
   var dot = document.getElementById('dot'); if (dot) dot.style.transform = 'translate(' + (Math.cos(t * 2.2) * 5) + 'px,' + (Math.sin(t * 2.2) * 5) + 'px)';
   var sh = SHEETS[gi_ - 1];
+  function vis(arr, v) { arr.forEach(function (e) { show(e, v); }); }
+  function popA(arr, t, t0, o) { var p = 0; arr.forEach(function (e) { p = pop(e, t, t0, o) || p; }); return p; }
   if (gId === 'g1') {
-    show(s1, true); var p1 = f0 ? 1 : eo(u(t, 0, .5)); s1.style.opacity = 1; var pa = 1 + .04 * Math.sin(Math.PI * u(t, SW('g1', 'लक्न|लखन', 0, .03), .35)), pb = 1 + .05 * Math.sin(Math.PI * u(t, SW('g1', 'गुजरात', 0, .45), .35));
-    g1a.style.transform = 'scale(' + pa + ')'; g1b.style.transform = 'scale(' + pb + ')'; g1a.style.transformOrigin = '50% 100%'; g1b.style.transformOrigin = '50% 100%';
-    var qp = pop(g1q, t, SW('g1', 'नीलामी', 0, .66)); if (!qp) show(g1q, false); else g1q.style.transform += ' rotate(' + (Math.sin(t * 4) * 6) + 'deg)';
+    show(s1, true); s1.style.opacity = 1; var cA = SW('g1', 'अट्ठा|28|अठ्ठा', 0, .02), cB = SW('g1', 'अठार|18|अठा', 0, .17), cC = SW('g1', 'उन्नीस|19', 0, .4), cS = SW('g1', 'सबसे', 0, .8);
+    function pulse(e, tc, org) { var v = 1 + .045 * Math.sin(Math.PI * u(t, tc, .35)); e.style.transform = 'scale(' + v + ')'; e.style.transformOrigin = org || '0 100%'; }
+    pulse(g1bid, cA); pulse(g1rec, cB); pulse(g1b, cC); g1l1.style.opacity = f0 ? 1 : .35 + .65 * u(t, cB, .25); g1l2.style.opacity = f0 ? 1 : .35 + .65 * u(t, cC, .25); g1sur.style.opacity = f0 ? 1 : u(t, cB, .3);
   } else if (gId === 'g2') {
-    var tB = SW('g2', 'बोली', 0, .45) - .1;
-    if (t < tB) { pop(goaChip, t, gs('g2') + .05, { dy: 30 }); } else { show(s2, true); pop(s2, t, tB, { d: .45, sc: 0, dy: 40 }); var bp = 1 + .015 * Math.sin(t * 5); bidAmt.style.transform = 'scale(' + bp + ')'; bidAmt.style.transformOrigin = '0 50%'; }
-    if (t >= tB) pop(goaChip, t, tB - 10, { dy: 0 });
-    if (t < tB) { /* sheet-free first beat: Goa chip only, big */ }
+    show(s2, true); pop(s2, t, gs('g2') - .05, { d: .3, sc: 0, dy: 24 }); var c1 = SW('g2', 'अट्ठा|28', 0, .45), c2 = SW('g2', 'अठार|18', 0, .8), c3 = SW('g2', 'ही|मिलते', 0, .9);
+    pop(g2bid, t, gs('g2') + .08, { d: .4, sc: .3 }); g2bid.style.transformOrigin = '0 100%'; pop(g2rec, t, c2 - .1, { d: .4, sc: .3 }); g2rec.style.transformOrigin = '0 100%'; show(g2cap, t >= c2 - .1);
+    popA(g2r1, t, gs('g2') + .3, { d: .35, sc: 0, dy: 20 }); popA(g2r2, t, c2 - .05, { d: .35, sc: 0, dy: 20 }); popA(g2r3, t, c2 + .45, { d: .35, sc: 0, dy: 20 });
   } else if (gId === 'g3') {
-    show(s3, true); pop(s3, t, gs('g3') - .05, { d: .3, sc: 0, dy: 24 }); var ts0 = gs('g3') + .15;
-    tsq.forEach(function (e, i) { var p = u(t, ts0 + i * .17, .45); show(e, p > 0); if (p > 0) { var q = back(p); e.style.opacity = Math.min(1, p * 3); e.style.transform = 'translateY(' + ((1 - q) * -90) + 'px) scale(' + (1 + (1 - q) * .1) + ')'; } });
-    var ta = SW('g3', 'कुल', 0, .3), tb = SWE('g3', 'च्यह|छह', 0, .66), cv = 295.6 * eo(u(t, ta, Math.max(.8, tb - ta)));
-    s3tot.textContent = 'Σ ₹' + cv.toFixed(1) + ' Cr' + (cv >= 295.55 ? '' : ''); s3val.style.opacity = u(t, ts0 + 1.9, .3);
-    pop(s3ne, t, SW('g3', 'बराबर', 0, .8) - .05, { d: .35, sc: .3 }); if (s3ne.style.display !== 'none') s3ne.style.transform += ' rotate(' + (Math.sin(t * 5) * 5) + 'deg)';
+    show(s3, true); pop(s3, t, gs('g3') - .05, { d: .3, sc: 0, dy: 24 }); var cd = SW('g3', 'दस', 0, .15), cb = SW('g3', 'सोनी|बेकर', 0, .5), cs = SW('g3', 'चौबीस|24', 0, .65);
+    popA(g3a, t, gs('g3') + .08, { d: .4, sc: .3 }); g3a.forEach(function (e) { e.style.transformOrigin = '0 100%'; }); show(g3la, true); show(g3na, true); pop(g3sa, t, cd, { d: .35, sc: 0, dy: 16 });
+    popA(g3b, t, cb - .05, { d: .4, sc: .3 }); g3b.forEach(function (e) { e.style.transformOrigin = '0 100%'; }); pop(g3lb, t, cb - .05, { d: .3, sc: 0, dy: 10 }); pop(g3nb, t, cb - .05, { d: .3, sc: 0, dy: 10 }); pop(g3sb, t, cs, { d: .35, sc: 0, dy: 16 });
   } else if (gId === 'g4') {
-    show(s4, true); pop(s4, t, gs('g4') - .05, { d: .3, sc: 0, dy: 24 }); var t7 = SW('g4', 'साथ|सात', 0, .45) - .05, tYa = SW('g4', 'यानि|यानी', 0, .62), tH = SW('g4', 'हर', 0, .66);
-    g4tot.style.opacity = u(t, gs('g4') + .1, .3); g4div.style.opacity = u(t, t7, .3);
-    g4st.forEach(function (e, i) { var p = u(t, t7 + i * .13, .25); e.style.opacity = p; e.style.background = (t >= tYa && t < tYa + .25 + i * .0) ? 'rgba(244,237,224,.28)' : 'transparent'; });
-    var slp = pop(g4slot, t, tYa + .1, { d: .4, sc: .4 }); if (slp) g4slot.style.transformOrigin = '0 100%';
+    show(s4, true); pop(s4, t, gs('g4') - .05, { d: .3, sc: 0, dy: 24 }); var tBol = SW('g4', 'बोली', 0, .5), tBase = SW('g4', 'बेस', 0, .3); var gp = eio(u(t, tBol, 1.4)); var sz = BASE4 + (P19 - BASE4) * gp;
+    show(g4cap, true); show(g4capl, true); g4sq.style.width = sz + 'px'; g4sq.style.height = sz + 'px'; g4sq.style.top = (Y4 - sz) + 'px'; g4sq.style.fontSize = (gp > .6 ? 60 : 0) + 'px'; show(g4bl, gp < .2); g4bl.style.opacity = u(t, tBase - .1, .3);
+    pop(g4t1, t, tBase, { d: .35, sc: 0, dy: 14 }); pop(g4t2, t, tBol + .9, { d: .4, sc: .3 }); g4t2.style.transformOrigin = '0 50%';
   } else if (gId === 'g5') {
-    show(s5, true); pop(s5, t, gs('g5') - .05, { d: .3, sc: 0, dy: 24 }); var t3 = SW('g5', 'तीन', 0, .45) - .05, tYa5 = SW('g5', 'यानि|यानी', 0, .62);
-    g5tot.style.opacity = u(t, gs('g5') + .1, .3); g5div.style.opacity = u(t, t3, .3); g5ghost.style.opacity = .6 * u(t, gs('g5'), .3);
-    g5st.forEach(function (e, i) { e.style.opacity = u(t, t3 + i * .15, .25); });
-    pop(g5gh, t, tYa5 - .1, { d: .2, sc: 0 }); g5gh.style.opacity = .6 * u(t, tYa5 - .1, .2); var sp5 = pop(g5slot, t, tYa5 + .05, { d: .4, sc: .4 }); if (sp5) g5slot.style.transformOrigin = '0 100%';
+    show(s5, true); pop(s5, t, gs('g5') - .05, { d: .3, sc: 0, dy: 24 }); var tS = SW('g5', 'सबसे', 0, .1), tN = SW('g5', 'नहीं|बड़ी', 0, .5);
+    G5.forEach(function (p, i) { var u1 = eo(u(t, gs('g5') + .1 + i * .18, .6)), u2 = eo(u(t, gs('g5') + .45 + i * .18, .6)), hb = p[1] * BS * u1, hr = p[2] * BS * u2; show(g5b[i], u1 > 0); show(g5r[i], u2 > 0); show(g5n[i], true); g5b[i].style.top = (Y5 - hb) + 'px'; g5b[i].style.height = hb + 'px'; g5r[i].style.top = (Y5 - hr) + 'px'; g5r[i].style.height = hr + 'px'; g5v[i][0].style.top = (Y5 - hb - 46) + 'px'; g5v[i][1].style.top = (Y5 - hr - 46) + 'px'; g5v[i][0].style.opacity = u1; g5v[i][1].style.opacity = u2; show(g5v[i][0], u1 > 0); show(g5v[i][1], u2 > 0); });
+    var sp = pop(g5star, t, gs('g5') + 1.5, { d: .4, sc: .5 }); if (sp) g5star.style.transform += ' rotate(' + (Math.sin(t * 3) * 8) + 'deg)'; pop(g5t, t, gs('g5') + 1.7, { d: .35, sc: 0, dy: 12 });
   } else if (gId === 'g6') {
-    show(s6, true); pop(s6, t, gs('g6') - .05, { d: .3, sc: 0, dy: 24 }); pop(g6a, t, gs('g6') + .05, { d: .4, sc: .4 }); g6a.style.transformOrigin = '0 100%';
-    var tg = SW('g6', 'गुजरा', 0, .3), t23 = SW('g6', 'तीन', 0, .55), tgu = SW('g6', 'गुना', 0, .66);
-    show(g6eq, t >= tg); g6eq.style.opacity = u(t, tg, .25);
-    pop(g6b[0], t, tg + .05, { d: .35, sc: .3 }); pop(g6b[1], t, t23 - .45, { d: .35, sc: .3 }); pop(g6b[2], t, t23 - .1, { d: .35, sc: .3 }); g6b.forEach(function (e) { e.style.transformOrigin = '0 100%'; });
-    var xp = pop(g6x, t, tgu - .1, { d: .45, sc: .5 }); if (xp) g6x.style.transform += ' rotate(' + (-3 + Math.sin(t * 4) * 1.2) + 'deg)';
+    show(s6, true); pop(s6, t, gs('g6') - .05, { d: .3, sc: 0, dy: 24 }); var tG = SW('g6', 'गुजरा|गुजरात', 0, .55) - .1, tL = SW('g6', 'लखनऊ|लक्न', 0, .25), tH = SW('g6', 'छह|च्यह|6', 0, .4), tD = SW('g6', 'दो|2', 0, .8);
+    var gph = t >= tG;
+    show(g6sqL, !gph); g6l.forEach(function (e, i) { show(e, !gph); e.style.opacity = u(t, tL + i * .09, .2); }); show(g6tL, !gph); show(g6dL, !gph); show(g6sL, !gph); show(g6nL, !gph); g6tL.style.opacity = u(t, gs('g6') + .1, .3); g6dL.style.opacity = u(t, tL + .3, .3); var lp = pop(g6sL, t, tH - .1, { d: .4, sc: .4 }); g6sL.style.transformOrigin = '0 100%'; if (!lp) show(g6sL, false); show(g6nL, !gph && !!lp);
+    show(g6gh, gph); show(g6sqG, gph); g6g.forEach(function (e, i) { show(e, gph); e.style.opacity = u(t, tG + .1 + i * .15, .25); }); show(g6tG, gph); show(g6dG, gph); show(g6ghs, gph); show(g6sG, gph); show(g6nG, gph);
+    if (gph) { g6tG.style.opacity = u(t, tG, .3); g6dG.style.opacity = u(t, tG + .3, .3); g6gh.style.opacity = .6 * u(t, tG, .3); g6ghs.style.opacity = .6 * u(t, tD - .2, .2); var gp2 = pop(g6sG, t, tD - .05, { d: .4, sc: .4 }); g6sG.style.transformOrigin = '0 100%'; if (!gp2) show(g6sG, false); show(g6nG, !!gp2); }
   } else if (gId === 'g7') {
-    show(s7, true); pop(s7, t, gs('g7') - .05, { d: .3, sc: 0, dy: 24 }); var tStar = SW('g7', 'सितारे|सितार', 0, .5), mv = eio(u(t, tStar, 1.4)), sc7 = 16, avgH = 6.78 * sc7;
-    var other = 6.78 - mv * 2.58, star = 6.78 + mv * 6 * 2.58;
-    g7b.forEach(function (e, i) { var v = i === 3 ? star : (i < 3 || i > 3 ? other : 0); var h = v * sc7; var gp7 = u(t, gs('g7') + .05 + i * .06, .35); h *= gp7; e.style.top = (BASE - h) + 'px'; e.style.height = h + 'px'; });
-    var ay = BASE - avgH; g7avg.style.top = ay + 'px'; g7al.style.top = (ay - 36) + 'px'; g7s.style.opacity = u(t, tStar + .3, .4);
+    show(s7, true); pop(s7, t, gs('g7') - .05, { d: .3, sc: 0, dy: 24 }); pop(g7a, t, gs('g7') + .05, { d: .4, sc: .4 }); g7a.style.transformOrigin = '0 100%';
+    var tgu = SW('g7', 'दो|2', 0, .2), t22 = SW('g7', 'गुना', 0, .45);
+    show(g7eq, t >= tgu - .2); g7eq.style.opacity = u(t, tgu - .2, .25); pop(g7b[0], t, tgu - .15, { d: .35, sc: .3 }); pop(g7b[1], t, t22 - .45, { d: .35, sc: .3 }); pop(g7b[2], t, t22 - .15, { d: .35, sc: .3 }); g7b.forEach(function (e) { e.style.transformOrigin = '0 100%'; });
+    var xp = pop(g7x, t, t22 - .05, { d: .45, sc: .5 }); if (xp) g7x.style.transform += ' rotate(' + (-3 + Math.sin(t * 4) * 1.2) + 'deg)';
   } else if (gId === 'g8') {
-    show(s8, true); pop(s8, t, gs('g8') - .05, { d: .3, sc: 0, dy: 24 }); pop(g8g, t, gs('g8') + .05, { d: .4, sc: .4 }); g8g.style.transformOrigin = '0 100%'; var ttp = SW('g8', 'गुजरात', 0, .2);
-    pop(g8t, t, gs('g8') + .5, { d: .4, sc: .4 }); g8t.style.transformOrigin = '0 100%'; pop(g8x, t, SW('g8', 'प्रति', 0, .4) - .1, { d: .4, sc: .4 }); g8x.style.transformOrigin = '0 50%'; show(g8q, t >= SW('g8', 'सही', 0, .62) - .1); g8q.style.opacity = u(t, SW('g8', 'सही', 0, .62) - .1, .3);
+    show(s8, true); pop(s8, t, gs('g8') - .05, { d: .3, sc: 0, dy: 24 }); pop(g8a, t, gs('g8') + .1, { d: .4, sc: .5 }); pop(g8b, t, gs('g8') + .3, { d: .4, sc: .5 }); show(g8or, t >= gs('g8') + .3); var pu = 1 + .025 * Math.sin(t * 5); if (g8a.style.display !== 'none') { g8a.style.transform += ' scale(' + pu + ')'; g8b.style.transform += ' scale(' + (2 - pu) + ')'; }
   } else if (gId === 'g9') {
     var tE = SW('g9', 'लाइक', 0, .55) - .05;
-    if (t < tE + .2) { show(s9, true); pop(s9, t, gs('g9') - .05, { d: .3, sc: 0, dy: 24 }); var ty = u(t, gs('g9') + .3, 1.6), txt = 'सही दाम'; var n = Math.floor(ty * 7); var alt = Math.floor((t - gs('g9')) / 1.1) % 2; c9t.textContent = (alt ? 'ज़्यादा' : 'सही दाम').slice(0, Math.max(1, Math.floor((((t - gs('g9')) % 1.1) / 0.9) * 8))) + ((Math.floor(t * 2.4) % 2) ? '|' : ''); c9s.style.opacity = u(t, SW('g9', 'दोस्त', 0, .3) - .1, .3); c9s.style.transform = 'translateX(' + ((1 - eo(u(t, SW('g9', 'दोस्त', 0, .3) - .1, .4))) * -40) + 'px)'; }
+    if (t < tE + .2) { show(s9, true); pop(s9, t, gs('g9') - .05, { d: .3, sc: 0, dy: 24 }); var ty = u(t, gs('g9') + .3, 1.6), txt = 'सही दाम'; var n = Math.floor(ty * 7); var alt = Math.floor((t - gs('g9')) / 1.1) % 2; c9t.textContent = (alt ? 'जेब में' : 'बड़ी बोली').slice(0, Math.max(1, Math.floor((((t - gs('g9')) % 1.1) / 0.9) * 8))) + ((Math.floor(t * 2.4) % 2) ? '|' : ''); c9s.style.opacity = u(t, SW('g9', 'दोस्त', 0, .3) - .1, .3); c9s.style.transform = 'translateX(' + ((1 - eo(u(t, SW('g9', 'दोस्त', 0, .3) - .1, .4))) * -40) + 'px)'; }
     var ep = u(t, tE, .4); show(endCard, ep > 0); endCard.style.opacity = ep; endCard.style.transform = 'translateY(' + ((1 - eo(ep)) * 24) + 'px) scale(' + (1 + .006 * Math.sin(t * 5)) + ')';
     var pills = endCard.querySelectorAll('.pill'), ph2 = (t * 1.5) % 3; pills.forEach(function (pl, kk) { var d = Math.max(0, 1 - Math.abs(ph2 - (kk + .5)) * 1.4); pl.style.transform = 'scale(' + (1 + .12 * d) + ')'; });
   }

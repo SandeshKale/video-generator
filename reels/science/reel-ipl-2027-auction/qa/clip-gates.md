@@ -4,14 +4,14 @@ Creator-side verification (research/clip-verification.md): every clip H.264 480x
 | Shot | Used in | Physics / contact / light | Verdict |
 |---|---|---|---|
 | 01 Ekana stadium | g1 hook | flat overcast light, consistent; stumps/pitch grounded | PASS |
-| 03 Goa cliffs | g2 (1 s) | waves move plausibly, light consistent | PASS (chip says only "Goa, 16 Dec", never the venue) |
-| 02 bidder writing | g2 | hand grips pen, sheet text illegible, contact shadows fine; generic man, not a player | PASS |
-| 05 gavel + block | g3 | clean contact/shadow, no engraving | PASS |
-| 07 coin stacks + sack | g4 | slight CGI sheen (known), coin faces illegible, stacks grounded | PASS (minor) |
-| 09 floodlit turf | g5 | yellow stumps grounded, light plausible | PASS |
+| 03 Goa cliffs | not used in this cut | waves move plausibly | PASS (unused) |
+| 02 bidder writing | g8 | hand grips pen, sheet text illegible, contact shadows fine; generic man, not a player | PASS |
+| 05 gavel + block | g2 | clean contact/shadow, no engraving | PASS |
+| 07 coin stacks + sack | g3 | slight CGI sheen (known), coin faces illegible, stacks grounded | PASS (minor) |
+| 09 floodlit turf | g4 | yellow stumps grounded, light plausible | PASS |
 | 12 empty seats | g6 | soft 960x540 source, clean at 480p | PASS (soft) |
 | 14 crowd silhouettes | g7 | B&W concert crowd, generic, no faces | PASS |
-| 15 trophy | g8 | warm light consistent, no engraving; low-res source | PASS |
+| 15 trophy | g5 | warm light consistent, no engraving; low-res source | PASS |
 | 17 auction hall | g8 | crowd writing at tables, bid sheets illegible, no player faces | PASS |
 | 20 chai pour | g9 | pour stream coherent, hands grip plausible, steam rises | PASS |
 | 22 stadium echo | g9 end | same as 01 | PASS |

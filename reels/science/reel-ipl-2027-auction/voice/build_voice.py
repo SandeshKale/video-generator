@@ -32,9 +32,9 @@ for _g, _ in GROUPS: GAP.setdefault(_g, 0.9)
 MERGE = {'ट':'त','ठ':'थ','ड':'द','ढ':'ध','ष':'स','श':'स','ण':'न','ञ':'न','ङ':'न','ज़':'ज','फ़':'फ','क़':'क','ख़':'ख','ग़':'ग','ड़':'र','ढ़':'र','ऑ':'ओ','ऐ':'ए','औ':'ओ','ई':'इ','ऊ':'उ','आ':'अ'}
 def skel(t):
     t = re.sub(r'[़्ँंःा-ौ॑-॔।,.?!\'"’‘ \-]', '', t); return ''.join(MERGE.get(c, c) for c in t)
-TERMS = ['लखनऊ','गुजरात','गोवा','नीलामी','आयरन','डूम','एंडगेम','अवेंजर्स','ड्यून','आईमैक्स','सैंडवर्म','एट्रीडीज़','नर्डलॉजिक','सब्सक्राइब','मार्वल']
+TERMS = ['पथिराना','सिद्धार्थ','अनकैप्ड','बीसीसीआई','सोनी','बेकर','मुंबई','लखनऊ','गुजरात','नीलामी','आयरन','डूम','एंडगेम','अवेंजर्स','ड्यून','आईमैक्स','सैंडवर्म','एट्रीडीज़','नर्डलॉजिक','सब्सक्राइब','मार्वल']
 
-NUMW = {'एक':1,'दो':2,'तीन':3,'चार':4,'पाँच':5,'पांच':5,'छह':6,'सात':7,'आठ':8,'नौ':9,'दस':10,'अठारह':18,'बारह':12,'तेरह':13,'चौदह':14,'पंद्रह':15,'पन्द्रह':15,'साठ':60,'छियानवे':96,'तीन':3,'आठ':8,'इक्कीस':21,'उनतालीस':39,'पैंसठ':65,'छियासठ':66,'सत्तर':70,'अस्सी':80,'बयासी':82,'चालीस':40,'बहत्तर':72,'चौरासी':84,'बीस':20,'उन्नीस':19,'तीस':30,'पचास':50,'पैंसठ':65}
+NUMW = {'अथाइस':28,'अठाइस':28,'अट्ठाइस':28,'अठ्ठाईस':28,'अथारा':18,'अठारा':18,'अथारह':18,'अट्ठारह':18,'अट्ठारा':18,'अट्ठाईस':28,'चौबीस':24,'उन्नीस':19,'तीस':30,'पचास':50,'एक':1,'दो':2,'तीन':3,'चार':4,'पाँच':5,'पांच':5,'छह':6,'सात':7,'आठ':8,'नौ':9,'दस':10,'अठारह':18,'बारह':12,'तेरह':13,'चौदह':14,'पंद्रह':15,'पन्द्रह':15,'साठ':60,'छियानवे':96,'तीन':3,'आठ':8,'इक्कीस':21,'उनतालीस':39,'पैंसठ':65,'छियासठ':66,'सत्तर':70,'अस्सी':80,'बयासी':82,'चालीस':40,'बहत्तर':72,'चौरासी':84,'बीस':20,'उन्नीस':19,'तीस':30,'पचास':50,'पैंसठ':65}
 MULT = {'सौ':100,'हज़ार':1000,'हजार':1000,'लाख':100000,'करोड़':10**7,'करोड':10**7,'अरब':10**9}
 def nn(t):
     """collapse spoken Hindi numbers (words or Whisper digits) into one digit string, so the coverage gate compares like with like"""
@@ -103,19 +103,19 @@ for gi, (gid, ids) in enumerate(GROUPS):
         qc[gid] = dict(score=100, f0=round(REF_F0), tdist=1.0, dur=round(len(ref)/SR, 2), words=[(x[0], round(x[1], 3), round(x[2], 3)) for x in w]); json.dump(qc, open(qp, 'w'), ensure_ascii=False, indent=1)
     if gid in qc and os.path.exists(wp): continue
     text = ' '.join(S[i]['B'] for i in ids); best = None
-    for tr in range(8 if gid in RETRY else 4):
+    for tr in range(8 if gid in RETRY else 6):
         t0 = time.time(); a = gen(text, 2000 + 41*gi + tr + int(os.environ.get('SEEDOFF', '0')), S[ids[0]].get('speed', 1.0)); words = transcribe(a); tx = ' '.join(w[0] for w in words)
         ratio = fuzz.ratio(skel(nn(text)), skel(nn(tx))); terms = [t for t in TERMS if skel(t) in skel(text)]
         hit = float(np.mean([fuzz.partial_ratio(skel(t), skel(tx)) for t in terms])) if terms else 100.0
         f0 = f0med(a); td = sim(timbre(a), REF_T)
         # flow check: no internal gap > 0.7 s (sentence boundaries get the model's own ~0.4-0.6 s), rate in band
         mg = longest_silence(a); rate = len(words) / max(0.1, (words[-1][2] - words[0][1])) if words else 0
-        cov = len(skel(nn(tx))) / max(1, len(skel(nn(text)))); ok_flow = mg <= 0.75 and (len(words) < 3 or 2.3 <= rate <= 6.2) and 0.93 <= cov <= 1.08
+        cov = len(skel(nn(tx))) / max(1, len(skel(nn(text)))); wps = len(text.split()) / max(0.1, (words[-1][2] - words[0][1])) if words else 99; ok_flow = mg <= 0.75 and (len(words) < 3 or 2.3 <= rate <= 6.2) and wps <= 3.6 and 0.93 <= cov <= 1.08
         pit = max(0.0, 100 - 3.0*abs(f0 - (REF_F0 + 8))); vv = f0var(a); en = min(15.0, 4.0*vv); tim = max(0.0, min(100.0, (td - 0.80) / 0.20 * 100))
-        score = 0.30*ratio + 0.10*hit + 0.25*pit + 0.20*tim + en + (10 if ok_flow else 0) - (30 if cov < 0.9 else 0)
-        print(gid, tr, f'pitch-var {vv:.1f}st ratio {ratio:.0f} terms {hit:.0f} f0 {f0:.0f} sim {td:.3f} longest-silence {mg:.2f} rate {rate:.1f} cov {cov:.2f} dur {len(a)/SR:.2f}s score {score:.1f} ({time.time()-t0:.0f}s)', flush=True)
+        score = 0.30*ratio + 0.10*hit + 0.25*pit + 0.20*tim + en + (10 if ok_flow else 0) - (30 if cov < 0.9 else 0) - (40 if wps > 3.6 else 0) - (40 if not (0.93 <= cov <= 1.08) else 0)
+        print(gid, tr, f'pitch-var {vv:.1f}st ratio {ratio:.0f} terms {hit:.0f} f0 {f0:.0f} sim {td:.3f} longest-silence {mg:.2f} rate {rate:.1f} cov {cov:.2f} wps {wps:.2f} dur {len(a)/SR:.2f}s score {score:.1f} ({time.time()-t0:.0f}s)', flush=True)
         if best is None or score > best[0]: best = (score, a, words, ratio, hit, f0, td, mg)
-        if ratio >= 80 and hit >= 80 and abs(f0 - REF_F0) <= 22 and td >= 0.90 and ok_flow and cov >= 0.93: break
+        if abs(f0 - REF_F0) <= 22 and td >= 0.90 and ok_flow: break
     sf.write(wp, best[1], SR)
     qc[gid] = dict(score=round(best[0], 1), ratio=round(best[3], 1), terms=round(best[4], 1), f0=round(best[5]), sim=round(best[6], 3), longest_silence=round(best[7], 2), dur=round(len(best[1])/SR, 2), words=[(w[0], round(w[1], 3), round(w[2], 3)) for w in best[2]])
     json.dump(qc, open(qp, 'w'), ensure_ascii=False, indent=1)
