@@ -58,7 +58,7 @@ Length: 202 characters (Unicode code points, counted with Python; each emoji cou
 
 ## 5. First comment (paste after posting)
 
-Sources are in `sources-alt.md`, section 5, paste-ready. Short version: release, trailer date, cast, 1971 setting and reunions: The Hindu, Hollywood Reporter India, Economic Times. Budget: reported by Variety India, Bollywood Hungama, News18 and Times Now; the makers have given no official figure. The scenes are AI-generated.
+Sources are in `sources-alt.md`, section 4, paste-ready. Short version: release, trailer date, cast, 1971 setting and reunions: The Hindu, Hollywood Reporter India, Economic Times. Budget: reported by Variety India, Bollywood Hungama, News18 and Times Now; the makers have given no official figure. The scenes are AI-generated.
 
 ## 6. YouTube Shorts posting sheet (Hindi reels also go to YouTube; limits per `insights/caption-template.md` section 4)
 
@@ -80,7 +80,7 @@ Sources are in `sources-alt.md`, section 5, paste-ready. Short version: release,
 
 ## 7. Alt text and cover
 
-Alt text (cover and video) is in `sources-alt.md` section 6. Cover: "दो पायलट, एक लड़की" + "1971" (5 tokens). `cover.html` / `cover-build.mjs`, frame from shot01 at 0.8 s. Not rendered yet.
+Alt text (cover and video) is in `sources-alt.md` section 5. Cover: "दो पायलट, एक लड़की" + "1971" (5 tokens). `cover.html` / `cover-build.mjs`, frame from shot01 at 0.8 s. Not rendered yet.
 
 ## Publish-day re-checks (20 Jan 2027)
 
