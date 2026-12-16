@@ -6,7 +6,7 @@ R='reels/science/reel-cold-supermoon/'
 S=json.load(open(R+'build/S.json'))['S']; NS=len(S)-1
 # shot number -> (clip file, in-point seconds)
 # clips 02, 03, 14, 15, 17, 20 FAILED the realism/physics audit (qa/clip-audit.md): their shots reuse the six passing clips at other in-points and crops
-CL={1:('01',0.0),2:('07',2.4),3:('12',3.2),5:('05',0.8),7:('07',1.0),9:('MOON',0.0),11:('12',1.0),13:('09',2.0),15:('22',0.5),17:('05',2.6),19:('01',3.4),20:('22',0.0)}
+CL={1:('01',0.0),2:('07',2.4),3:('12',1.6),5:('05',0.8),7:('07',1.0),9:('MOON',0.0),11:('12',1.0),13:('09',2.0),15:('22',0.5),17:('05',2.6),19:('01',3.4),20:('22',0.0)}
 ZOOM={2:1.3,3:1.35,13:1.25,15:1.3,17:1.3,19:1.3}  # extra crop so a reused clip does not repeat its first framing
 XOFF={2:.62,3:.38,13:.5,15:.4,17:.6,19:.35}
 os.makedirs(R+'build/seg',exist_ok=True)

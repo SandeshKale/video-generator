@@ -1,9 +1,9 @@
 {
  "voice_over_bed_db": {
-  "median": 17.9,
-  "p10": 15.5,
+  "median": 18.1,
+  "p10": 15.4,
   "min": 13.1,
-  "n": 126
+  "n": 119
  },
- "ebur128": "Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.3 LUFS\n\n  Loudness range:\n    LRA:         2.9 LU\n    Threshold: -34.2 LUFS\n    LRA low:   -15.7 LUFS\n    LRA high:  -12.8 LUFS\n\n  True peak:\n    Peak:       -1.5 dBFS"
+ "ebur128": "Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.4 LUFS\n\n  Loudness range:\n    LRA:         2.7 LU\n    Threshold: -34.3 LUFS\n    LRA low:   -15.7 LUFS\n    LRA high:  -13.0 LUFS\n\n  True peak:\n    Peak:       -1.5 dBFS"
 }
