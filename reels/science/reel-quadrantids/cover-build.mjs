@@ -2,7 +2,7 @@
 import { writeFileSync, readFileSync } from 'node:fs'; import { chromium } from 'playwright'; import { dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url';
 const D = dirname(fileURLToPath(import.meta.url)); const F = '../../../assets/fonts';
 const b64 = p => readFileSync(join(D, p)).toString('base64');
-const prof = b64('site/profile_creator.jpg');
+const prof = b64('site/profile.jpg');
 let stars = ''; let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
 for (let i = 0; i < 90; i++) { const x = rnd() * 1080, y = rnd() * 1920, r = .8 + rnd() * 2.2; stars += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#fff" opacity="${(.25 + rnd() * .5).toFixed(2)}"/>`; }
 const html = `<!doctype html><meta charset="utf-8"><style>
@@ -21,7 +21,7 @@ svg.st{position:absolute;inset:0}
 <svg class="st" width="1080" height="1920" style="z-index:0">${stars}</svg><svg class="st" width="1080" height="1920" style="z-index:5">
 <defs><linearGradient id="m" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#ffb26a"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
 <g transform="rotate(24 540 560)"><rect x="-200" y="520" width="1200" height="56" rx="28" fill="url(#m)" opacity=".98"/><rect x="-200" y="538" width="1200" height="20" rx="10" fill="#ff8a3d" opacity=".5"/><circle cx="960" cy="548" r="46" fill="#fff"/><circle cx="960" cy="548" r="92" fill="#fff" opacity=".35"/></g>
-<div class="n80">80</div><div class="dt">4 JAN · 2027</div><div class="tt"><b>टूटते तारे</b></div><div class="chip"></div>`;
+<div class="n80">80</div><div class="tt"><b>टूटते तारे</b></div><div class="chip"></div>`;
 writeFileSync(join(D, 'cover.html'), html);
 const br = await chromium.launch(); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
 await pg.goto('file://' + join(D, 'cover.html')); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(400);
