@@ -57,7 +57,7 @@ def analyse(gid, a, ref_f0=None, ref_t=None):
     miss = [t.split('|')[0] for t in TERMS.get(gid, []) if max(fuzz.partial_ratio(skel(x), skel(tx)) for x in t.split('|')) < 80]
     mg = longest_silence(a); rate = len(words) / max(0.1, (words[-1][2] - words[0][1])) if words else 0; f0, vv = f0v(a)
     td = sim(timbre(a), ref_t) if ref_t is not None else 1.0
-    ok = 0.93 <= cov <= 1.08 and mg <= 0.75 and 2.3 <= rate <= 6.2 and not miss
+    ok = 0.93 <= cov <= 1.08 and mg <= 0.75 and 2.3 <= rate <= float(os.environ.get('RATE_MAX', 6.2)) and not miss
     score = 0.4*ratio + (25 if ok else 0) + min(15, 4*vv) + (20*max(0, min(1, (td-0.8)/0.2)) if ref_t is not None else 10) - 5*len(miss) - (30 if cov < 0.9 else 0)
     if ref_f0: score -= 1.5*max(0, abs(f0 - ref_f0) - 12)
     return dict(score=round(score, 1), ratio=round(ratio, 1), cov=round(cov, 3), miss=miss, f0=round(f0), pitchvar=round(vv, 1), sim=round(td, 3), longest_silence=round(mg, 2), rate=round(rate, 2),
