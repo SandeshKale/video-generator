@@ -81,7 +81,7 @@ function ribbon(t,m,hot,dark){ // m: {iss:t0, suit:t0}
   [96,97,98,99,100].forEach(function(p){ ctx.fillStyle=dark?C.text:C.inkS; ctx.fillRect(rx(p)-2,y-13,4,26); T(p+'%',rx(p),y+36,{f:'AZ',w:700,s:22,c:base,a:'center'}); });
   if(m.iss!=null&&u(t,m.iss,.3)>0){ var g=eo(u(t,m.iss+.1,.7)); ctx.fillStyle=C.blue; rrect(RB.x0,y-7,(rx(98)-RB.x0)*g,14,7); ctx.fill(); }
   if(m.suit!=null&&u(t,m.suit,.3)>0){ var g2=eo(u(t,m.suit+.1,.8)); ctx.fillStyle=C.orange; rrect(rx(98),y-7,(rx(99.92)-rx(98))*g2,14,7); ctx.fill(); }
-  var it=[['iss',98,C.blue,'ISS 98%'],['suit',99.92,C.orange,'सूट 99.92%']];
+  var it=[['iss',98,C.blue,'ISS 98%'],['suit',99.92,C.orange,'ज़रूरी 99.92%']];
   it.forEach(function(q){ var t0=m[q[0]]; if(t0==null) return; var p=pop(t,t0,.34); if(p.p<=0) return; var x=rx(q[1]); var pulse=hot===q[0]?(1+.2*Math.sin(t*7)):1;
     X(x,y,p.s*pulse,0,p.a,function(){ ctx.beginPath(); ctx.arc(x,y,15,0,7); ctx.fillStyle=q[2]; ctx.fill(); ctx.lineWidth=5; ctx.strokeStyle=dark?C.dark:C.paper; ctx.stroke(); });
     X(x,y,1,0,p.a,function(){ T(q[3],q[0]==='suit'?x+14:x,y-34,{f:'Mukta',w:800,s:28,c:q[0]==='suit'?(dark?'#ff9d6a':C.orangeS):(dark?C.blueL:C.blueS),a:q[0]==='suit'?'right':'center',ov:0}); }); });

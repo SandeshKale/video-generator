@@ -13,3 +13,4 @@ audio/mix_pre.wav
 voice/*.log
 voice/pid
 qa/frames/
+build/slices2

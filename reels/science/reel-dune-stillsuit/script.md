@@ -84,7 +84,7 @@ Families: **F1** Grok AI video (12 clips), **F2** bespoke flat shapes / data obj
 **Never said:** that 99.92% is a spec, that a real suit exists, that the ISS system fits a suit, that any figure is measured for this suit. Clip honesty: all 12 clips are AI-generated video, labelled `AI VIDEO · ILLUSTRATIVE`; clips 03, 12, 15, 17 are AI animations derived from real people's photos (CC / NASA), no person is named on screen, and this is flagged for the creator in the scorecard. Shot 14 is a **sunset**: used for "heat", never captioned as midday. Shot 01 is used only for its first 2.5 s (AI drift after ~3 s).
 
 ## Pronunciation gate (every proper noun / number must be checked in the heard text)
-ड्यून · अंगुश्ताना · चार लीटर · साढ़े छह लीटर · पाँच मिलीलीटर · निन्यानवे दशमलव नौ दो प्रतिशत · नासा · अट्ठानवे · एक सौ बत्तीस · हरबर्ट · हीट एक्सचेंज · लाइक / शेयर / सब्सक्राइब · नर्ड लॉजिक डॉट सी ओ.
+ड्यून · अंगुश्ताना · चार लीटर · साढ़े छह लीटर · पाँच मिलीलीटर · निन्यानवे दशमलव नौ दो प्रतिशत · नासा · अट्ठानवे · एक सौ बत्तीस · हर्बर्ट · हीट एक्सचेंज · लाइक / शेयर / सब्सक्राइब · नर्ड लॉजिक डॉट सी ओ.
 Whisper spells these variously (Latin / alternate Devanagari); the heard text is read before any re-roll (see `qa/voice-report.md`).
 
 ## Shot list (named camera moves; clips are locked-off footage, the graphics supply the motion)

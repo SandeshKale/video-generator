@@ -13,7 +13,7 @@ function dk(){return k.CUR.dark;}
 function ink(){return dk()?C.text:C.ink;}
 function sub(){return dk()?'rgba(251,243,223,.92)':C.ink2;}
 function eyebrow(txt,t,t0,y){var a=clamp(u(t,t0,.25));X(150,y,1,0,a,function(){ctx.fillStyle=dk()?C.gold:C.orange;ctx.beginPath();ctx.arc(160,y,8,0,7);ctx.fill();T(txt,182,y,{f:'AZ',w:700,s:28,c:dk()?C.gold:C.orangeS,mw:730,sh:dk()});});}
-function src(txt,t,t0){var a=clamp(u(t,t0,.3));X(150,1516,1,0,a*.95,function(){T(txt,150,1516,{f:'Mukta',w:800,s:32,c:sub(),mw:768,sh:dk()});});}
+function src(txt,t,t0){var a=clamp(u(t,t0,.3));X(150,1516,1,0,a*.95,function(){T(txt,150,1516,{f:'Mukta',w:800,s:34,c:sub(),mw:768,sh:dk()});});}
 function sweep(x,y,w,h,t,per,al,col,r){var p=(t/per)%1.6-.3, cx=x+(w+h)*p-h*.5; ctx.save(); ctx.beginPath(); rrect(x,y,w,h,r||20); ctx.clip(); ctx.globalAlpha*=al; ctx.fillStyle=col||'#fff'; ctx.beginPath(); ctx.moveTo(cx,y); ctx.lineTo(cx+h*.5,y); ctx.lineTo(cx+h*.5-h*.5,y+h); ctx.lineTo(cx-h*.5,y+h); ctx.closePath(); ctx.fill(); ctx.restore();}
 function shine(x,y,w,h,t,t1){ if(t>t1+.5) sweep(x,y,w,h,t,2.5,Math.min(1,(t-t1-.5)/.4)*.34,'#ffffff'); } // slow highlight crossing a settled card
 function stamp(txt,cx,cy,t,t0,rot,col,sz,fill){
@@ -25,23 +25,23 @@ var SC={};
 // 1 hook (clip 01, first 2.5 s only) ----------------------------------------------------------------------------------------------------
 SC[1]=function(t,l){
   k.head([[{t:'सूट खोएगा'}],[{t:'रोज़ सिर्फ़'}],[{t:'5 mL?',k:1}]],t,-.5,{y:430,s:116,lh:1.12});
-  X(CX,900,1,0,1,function(){ chip('= 1 अंगुश्ताना (thimble)',150,860,{s:44,fill:C.gold,shade:C.goldS,pw:30}); });
-  X(CX,1010,1,0,1,function(){ T('ड्यून के स्टिलसूट की कहानी, गणित से',150,1010,{f:'Mukta',w:800,s:34,c:C.text,sh:1,mw:768}); });
+  X(CX,900,1,0,1,function(){ chip('1 अंगुश्ताना ≈ 5 mL · हमारी मान्यता',150,860,{s:40,fill:C.gold,shade:C.goldS,pw:28}); });
+  X(CX,1010,1,0,1,function(){ T('रेगिस्तान में रोज़ ≈ 6,600 mL निकलता है',150,1010,{f:'Mukta',w:800,s:38,c:C.text,sh:1,mw:768}); T('(हमारा मॉडल)',150,1060,{f:'Mukta',w:700,s:32,c:'rgba(251,243,223,.92)',sh:1,mw:768}); });
 };
 // 2 MG: one thimble vs a day of water -------------------------------------------------------------------------------------------------------
 SC[2]=function(t,l){
   var T0=S[1]; eyebrow('// एक अंगुश्ताना बनाम पूरा दिन',t,T0,350);
   var p=pop(t,T0+.05,.4); X(300,560,p.s,0,p.a,function(){ k.thimble(300,560,210); });
   var q=pop(t,T0+.3,.34); X(CX,520,q.s,0,q.a,function(){ T('1 अंगुश्ताना',470,515,{f:'Yatra',w:400,s:62,c:C.ink,mw:440}); T('≈ 5 mL · हमारी मान्यता',470,585,{f:'Mukta',w:800,s:32,c:C.orangeS,mw:440}); });
-  var gT=T0+1.0, gp=eo(u(t,gT,.9));
+  var gT=T0+.35, gp=eo(u(t,gT,.8));
   X(CX,740,1,0,u(t,gT-.1,.3),function(){ T('रोज़ बाहर जाने वाला पानी (हमारा मॉडल)',150,716,{f:'Mukta',w:800,s:32,c:C.ink2,mw:768}); });
   ctx.save(); ctx.fillStyle=C.blueS; rrect(150,745,768*gp,86,14); ctx.fill(); ctx.fillStyle=C.blue; rrect(150,745,768*gp,80,14); ctx.fill(); ctx.restore();
   if(gp>.5) T('≈ 6,600 mL',CX+20,788,{f:'Teko',w:700,s:68,c:C.cream,a:'center',mw:420});
-  var sl=pop(t,T0+2.0,.3); X(152,788,sl.s,0,sl.a,function(){ ctx.fillStyle=C.gold; ctx.fillRect(150,745,5,86); ctx.strokeStyle=C.gold; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(152,835); ctx.lineTo(152,872); ctx.stroke(); T('5 mL = इस पट्टी का सिर्फ़ 0.08%',150,905,{f:'Mukta',w:800,s:34,c:C.orangeS,mw:768}); });
-  var dt=T0+2.3; X(CX,985,1,0,u(t,dt-.1,.3),function(){ T('6,600 ÷ 5 = 1,320 अंगुश्ताना, सूट को खोना है सिर्फ़ 1',150,968,{f:'Mukta',w:800,s:34,c:C.ink,mw:768}); });
-  var nd=Math.floor(1320*eo(clamp((t-dt)/1.1))); ctx.fillStyle=C.blue; for(var di=0;di<nd;di++){ var dc=di%60, dr=Math.floor(di/60); ctx.beginPath(); ctx.arc(156+dc*12.8,1010+dr*12.8,4.4,0,7); ctx.fill(); }
-  var d1=pop(t,dt+1.2,.3); X(156,1010,d1.s,0,d1.a,function(){ ctx.beginPath(); ctx.arc(156,1010,9,0,7); ctx.fillStyle=C.gold; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke(); });
-  stamp('मुमकिन?',745,432,t,A('g1b')+.35,-5,C.orange,70);
+  var sl=pop(t,T0+1.2,.3); X(152,788,sl.s,0,sl.a,function(){ ctx.fillStyle=C.gold; ctx.fillRect(150,745,5,86); ctx.strokeStyle=C.gold; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(152,835); ctx.lineTo(152,872); ctx.stroke(); T('5 mL = इस पट्टी का सिर्फ़ 0.08%',150,905,{f:'Mukta',w:800,s:34,c:C.orangeS,mw:768}); });
+  var dt=T0+1.5; X(CX,985,1,0,u(t,dt-.1,.3),function(){ T('6,600 ÷ 5 = 1,320 अंगुश्ताना, सूट को खोना है सिर्फ़ 1',150,968,{f:'Mukta',w:800,s:34,c:C.ink,mw:768}); });
+  var nd=Math.floor(1320*eo(clamp((t-dt)/.9))); ctx.fillStyle=C.blue; for(var di=0;di<nd;di++){ var dc=di%60, dr=Math.floor(di/60); ctx.beginPath(); ctx.arc(156+dc*12.8,1010+dr*12.8,4.4,0,7); ctx.fill(); }
+  var d1=pop(t,dt+1.0,.3); X(156,1010,d1.s,0,d1.a,function(){ ctx.beginPath(); ctx.arc(156,1010,9,0,7); ctx.fillStyle=C.gold; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke(); });
+  stamp('मुमकिन?',770,412,t,A('g1b')+.35,-5,C.orange,66);
   src('मान्यता: अंगुश्ताना ≈ 5 mL (1–10 mL तक)',t,T0+.6);
   k.CUR.hot=null;
 };
@@ -60,8 +60,9 @@ SC[4]=function(t,l){
   var fp=pop(t,TKN('g2a',10)-.1,.4); X(fx,fy,fp.s,0,fp.a,function(){ ctx.beginPath(); ctx.arc(fx,fy,76,0,7); ctx.fillStyle=C.blueS; ctx.fill(); ctx.beginPath(); ctx.arc(fx,fy,66,0,7); ctx.fillStyle=C.blue; ctx.fill(); ctx.setLineDash([16,12]); ctx.lineDashOffset=-t*50; ctx.lineWidth=7; ctx.strokeStyle=C.cream; ctx.beginPath(); ctx.arc(fx,fy,48,0,7); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset=0; T('साफ़',fx,fy+2,{f:'Yatra',w:400,s:40,c:C.cream,a:'center',mw:80}); });
   var oa=u(t,TKN('g2a',13),.4); if(oa>0) k.arrow(fx+84,fy,fx+84+70*eo(oa),fy,C.blue,9,0);
   var op=pop(t,TKN('g2a',14)-.1,.36); X(830,fy,op.s,0,op.a,function(){ k.bottle(830,fy+70,170,C.blue); T('पीने का पानी',830,fy+118,{f:'Mukta',w:800,s:32,c:C.ink,a:'center',mw:170}); });
-  var cp=pop(t,T0+1.5,.34); X(CX,1020,cp.s,0,cp.a,function(){ card(150,940,768,170,{fill:C.cream,edge:C.ink}); T('कहानी का दावा:',186,985,{f:'Mukta',w:800,s:32,c:C.orangeS}); T('सब नमी पकड़कर दोबारा पीने लायक',186,1046,{f:'Yatra',w:400,s:44,c:C.ink,mw:700}); });
-  shine(150,940,768,170,t,T0+1.5);
+  var cp=pop(t,T0+.8,.34); X(CX,1020,cp.s,0,cp.a,function(){ card(150,940,768,170,{fill:C.cream,edge:C.ink}); T('कहानी का दावा:',186,985,{f:'Mukta',w:800,s:32,c:C.orangeS}); T('सब नमी पकड़कर दोबारा पीने लायक',186,1046,{f:'Yatra',w:400,s:44,c:C.ink,mw:700}); });
+  shine(150,940,768,170,t,T0+.8);
+  var lt=u(t,TKN('g2a',14),.4); if(lt>0){ ctx.save(); ctx.globalAlpha=lt; ctx.setLineDash([14,12]); ctx.lineDashOffset=-t*40; ctx.lineWidth=6; ctx.strokeStyle=C.blue; ctx.beginPath(); ctx.moveTo(830,fy+150); ctx.lineTo(830,850); ctx.lineTo(200,850); ctx.lineTo(200,820); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset=0; for(var di=0;di<3;di++){ var d=(((t*.35)+di/3)%1)*710, px,py; if(d<50){px=830;py=800+d;} else if(d<680){px=830-(d-50);py=850;} else {px=200;py=850-(d-680);} k.drop(px,py,26,C.blue); } ctx.restore(); T('पानी वापस लौटता है',CX,896,{f:'Mukta',w:800,s:34,c:C.blueS,a:'center',mw:600}); }
   src('कहानी का विचार · असली सूट का स्पेसिफ़िकेशन नहीं',t,T0+.5);
 };
 // 5 clip 05: hard desert day --------------------------------------------------------------------------------------------------------------------
@@ -70,10 +71,10 @@ SC[5]=function(t,l){
 };
 // 6 clip 03: sweat 4.1 L ----------------------------------------------------------------------------------------------------------------------------
 SC[6]=function(t,l){
-  var T0=S[5]; var p=pop(t,T0+.05,.3); X(150,400,p.s,0,p.a,function(){ chip('सिर्फ़ पसीना',150,360,{s:64,fill:C.gold,shade:C.goldS,pw:32}); });
-  var v=4.1*eo(clamp((t-(T0+.5))/1.3)); k.odo(330,610,Math.min(4.1,v),2,112,160,{dec:1,cell:C.cream,ink:C.ink,cc:C.cream});
-  X(CX,610,1,0,u(t,T0+.5,.3),function(){ T('लीटर / दिन',520,632,{f:'Yatra',w:400,s:54,c:C.text,sh:1,mw:300}); });
-  var q=pop(t,T0+1.6,.34); X(CX,1190,q.s,0,q.a,function(){ T('सख़्त रेगिस्तानी दिन में · दायरा 1–11 L',150,1190,{f:'Mukta',w:800,s:32,c:C.text,sh:1,mw:768}); });
+  var T0=S[5]; var p=pop(t,T0+.05,.3); X(150,780,p.s,0,p.a,function(){ chip('सिर्फ़ पसीना',150,760,{s:64,fill:C.gold,shade:C.goldS,pw:32}); });
+  var v=4.1*eo(clamp((t-(T0+.5))/1.3)); k.odo(330,950,Math.min(4.1,v),2,112,160,{dec:1,cell:C.cream,ink:C.ink,cc:C.cream});
+  X(CX,950,1,0,u(t,T0+.5,.3),function(){ T('लीटर / दिन',520,972,{f:'Yatra',w:400,s:54,c:C.text,sh:1,mw:300}); });
+  var q=pop(t,T0+1.6,.34); X(CX,1190,q.s,0,q.a,function(){ T('सख़्त रेगिस्तानी दिन में · दायरा 1–11 L',150,1190,{f:'Mukta',w:800,s:36,c:C.text,sh:1,mw:768}); });
   src('स्रोत: Adolph 1947 (NAP 1993 में)',t,T0+.6);
 };
 // 7 MG: where the 6.6 L goes ----------------------------------------------------------------------------------------------------------------------
@@ -92,7 +93,7 @@ SC[7]=function(t,l){
 // 8 clip 07: the thimble -----------------------------------------------------------------------------------------------------------------------
 SC[8]=function(t,l){
   var T0=S[7]; k.head([[{t:'1 अंगुश्ताना'}],[{t:'≈ 5 mL',k:1}]],t,T0+.05,{y:420,s:112});
-  var p=pop(t,T0+.45,.4); X(CX,760,p.s,0,p.a,function(){ k.thimble(210,760,170); T('हमारी मान्यता',330,730,{f:'Mukta',w:800,s:36,c:C.text,sh:1}); T('(असल में 1–10 mL तक)',330,780,{f:'Mukta',w:700,s:30,c:'rgba(251,243,223,.92)',sh:1,mw:560}); });
+  var p=pop(t,T0+.45,.4); X(CX,760,p.s,0,p.a,function(){ k.thimble(210,760,170); T('हमारी मान्यता',330,730,{f:'Mukta',w:800,s:36,c:C.text,sh:1}); T('(असल में 1–10 mL तक)',330,782,{f:'Mukta',w:800,s:36,c:'rgba(251,243,223,.92)',sh:1,mw:560}); });
 };
 // 9 MG: 5 / 6600 -> 99.92% -----------------------------------------------------------------------------------------------------------------------
 SC[9]=function(t,l){
@@ -100,10 +101,10 @@ SC[9]=function(t,l){
   var e=pop(t,T0+.1,.36); X(CX,455,e.s,0,e.a,function(){ T('5 ÷ 6,600 = 0.076%',CX,455,{f:'Teko',w:700,s:92,c:C.ink,a:'center',mw:768}); });
   var b=pop(t,T0+.5,.3); X(CX,590,b.s,0,b.a,function(){ ctx.fillStyle=C.blueS; rrect(150,550,768,76,12); ctx.fill(); ctx.fillStyle=C.blue; rrect(150,550,768,70,12); ctx.fill(); ctx.fillStyle=C.gold; ctx.fillRect(150,550,5,76); T('6,600 mL',CX+10,588,{f:'Teko',w:700,s:60,c:C.cream,a:'center'}); });
   var m=pop(t,T0+.9,.4); X(CX,740,m.s,0,m.a,function(){ ctx.strokeStyle=C.gold; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(152,630); ctx.lineTo(290,700); ctx.stroke(); ctx.beginPath(); ctx.arc(330,775,76,0,7); ctx.fillStyle=C.cream; ctx.fill(); ctx.lineWidth=8; ctx.strokeStyle=C.gold; ctx.stroke(); ctx.fillStyle=C.gold; ctx.fillRect(300,745,60,60); T('5 mL = खोने की छूट',450,760,{f:'Mukta',w:800,s:36,c:C.orangeS,mw:468}); T('बाक़ी सब लौटाना होगा',450,812,{f:'Mukta',w:800,s:34,c:C.ink,mw:468}); });
-  var ot=TKN('g5a',8); var v=99.92*eo(clamp((t-ot)/1.1)); X(CX,905,1,0,u(t,ot-.4,.3),function(){ T('ज़रूरी रिकवरी',150,905,{f:'Yatra',w:400,s:48,c:C.ink,mw:520}); });
+  var ot=TKN('g5a',8); var v=99.92*eo(clamp((t-(ot-.45))/1.0)); X(CX,905,1,0,u(t,ot-.4,.3),function(){ T('ज़रूरी रिकवरी',150,905,{f:'Yatra',w:400,s:48,c:C.ink,mw:520}); });
   k.odo(380,1040,Math.min(99.92,Math.max(0,v)),4,100,150,{dec:2,cell:C.cream,ink:C.orangeS,cc:C.orangeS,comma:false});
   X(CX,1040,1,0,u(t,ot,.3),function(){ T('%',700,1050,{f:'Teko',w:700,s:120,c:C.orangeS,ov:0}); });
-  var c=pop(t,T0+.6,.3); X(CX,1180,c.s,0,c.a,function(){ T('हमारा हिसाब, असली स्पेसिफ़िकेशन नहीं',150,1180,{f:'Mukta',w:800,s:32,c:C.inkS,mw:520}); });
+  var c=pop(t,T0+.6,.3); X(CX,1180,c.s,0,c.a,function(){ T('हमारा हिसाब, असली स्पेसिफ़िकेशन नहीं',150,1180,{f:'Mukta',w:800,s:34,c:C.inkS,mw:520}); });
   k.CUR.hot='suit';
   src('गणित: (1 − 5/6,600) × 100 = 99.92%',t,T0+.4);
 };
@@ -123,7 +124,7 @@ SC[11]=function(t,l){
 SC[12]=function(t,l){
   var T0=S[11]; eyebrow('// 98% पर भी',t,T0,350);
   var e=pop(t,T0+.05,.34); X(CX,450,e.s,0,e.a,function(){ T('2% × 6,600 mL =',150,450,{f:'Teko',w:700,s:80,c:C.ink,mw:768}); });
-  var vt=TKN('g6b',3); var v=132*eo(clamp((t-(vt-.15))/.9)); k.odo(430,590,Math.min(132,v),3,110,150,{cell:C.cream,ink:C.orangeS,cc:C.orangeS,comma:false});
+  var vt=TKN('g6b',3); var v=132*eo(clamp((t-(vt-.8))/.8)); k.odo(430,590,Math.min(132,v),3,110,150,{cell:C.cream,ink:C.orangeS,cc:C.orangeS,comma:false});
   X(CX,590,1,0,u(t,vt-.2,.3),function(){ T('mL / दिन',690,610,{f:'Yatra',w:400,s:50,c:C.orangeS,mw:250}); });
   var gt=TKN('g6b',5); for(var i=0;i<26;i++){ var col=i%13,row=Math.floor(i/13); var p2=pop(t,gt+i*.035,.22); (function(i,col,row,p2){ X(150+col*58+29,760+row*98,p2.s,0,p2.a,function(){ k.thimble(150+col*58+29,760+row*98,52); }); })(i,col,row,p2); }
   X(CX,960,1,0,u(t,gt+.7,.3),function(){ T('≈ 26 अंगुश्ताना, 1 नहीं',150,960,{f:'Yatra',w:400,s:58,c:C.orange,mw:768}); });
@@ -151,7 +152,7 @@ SC[15]=function(t,l){
   var T0=S[14]; eyebrow('// किताब में',t,T0,350);
   var p=pop(t,T0+.1,.4); X(300,640,p.s,0,p.a,function(){ ctx.fillStyle=C.orangeS; rrect(170,470,260,330,16); ctx.fill(); ctx.fillStyle=C.orange; rrect(170,470,260,318,16); ctx.fill(); ctx.fillStyle=C.gold; ctx.fillRect(170,470,28,330); ctx.fillStyle=C.gold; ctx.beginPath(); ctx.arc(318,610,56,Math.PI,0); ctx.fill(); T('DUNE',300,710,{f:'Teko',w:700,s:66,c:C.cream,a:'center',mw:210}); T('उपन्यास',300,760,{f:'Mukta',w:800,s:30,c:C.cream,a:'center',mw:210}); });
   var q=pop(t,T0+.6,.34); X(CX,600,q.s,0,q.a,function(){ T('हीट-एक्सचेंज',470,540,{f:'Yatra',w:400,s:60,c:C.ink,mw:450}); T('का ज़िक्र,',470,610,{f:'Yatra',w:400,s:60,c:C.ink,mw:450}); T('लिखा गया था',470,680,{f:'Mukta',w:800,s:44,c:C.green,mw:450}); });
-  var c=pop(t,T0+1.0,.34); X(CX,1030,c.s,0,c.a,function(){ card(150,880,768,290,{fill:C.cream,edge:C.ink}); T('“…you won\'t lose more than',186,935,{f:'Yatra',w:400,s:42,c:C.ink,mw:700}); T('a thimbleful of moisture a day.”',186,990,{f:'Yatra',w:400,s:42,c:C.ink,mw:700}); T('— Liet-Kynes, Dune (उपन्यास)',186,1052,{f:'Mukta',w:800,s:32,c:C.orangeS,mw:700}); T('हरबर्ट ने गर्मी का हिसाब भी लिखा था',186,1114,{f:'Mukta',w:800,s:34,c:C.green,mw:700}); });
+  var c=pop(t,T0+1.0,.34); X(CX,1030,c.s,0,c.a,function(){ card(150,880,768,290,{fill:C.cream,edge:C.ink}); T('“…you won\'t lose more than',186,935,{f:'Yatra',w:400,s:42,c:C.ink,mw:700}); T('a thimbleful of moisture a day.”',186,990,{f:'Yatra',w:400,s:42,c:C.ink,mw:700}); T('— Liet-Kynes, Dune (उपन्यास)',186,1052,{f:'Mukta',w:800,s:32,c:C.orangeS,mw:700}); T('हर्बर्ट ने गर्मी का हिसाब भी लिखा था',186,1114,{f:'Mukta',w:800,s:34,c:C.green,mw:700}); });
   shine(150,880,768,290,t,T0+1.0);
 };
 // 16 clip 15: where does the heat go -----------------------------------------------------------------------------------------------------------
@@ -175,8 +176,7 @@ SC[19]=function(t,l){
   var q=pop(t,T0+.5,.3); X(CX,540,q.s,0,q.a,function(){ T('जो रेगिस्तान में फँसा हो',150,540,{f:'Yatra',w:400,s:54,c:C.text,sh:1,mw:768}); });
   var f=u(t,T0+.3,1.6); var x=lerp(210,760,eio(f)), y=lerp(780,700,eio(f))-90*Math.sin(Math.PI*f);
   X(x,y,1,0,clamp(f*6),function(){ ctx.save(); ctx.translate(x,y); ctx.rotate(-.35+f*.7); ctx.fillStyle=C.gold; ctx.beginPath(); ctx.moveTo(-60,-30); ctx.lineTo(70,0); ctx.lineTo(-60,30); ctx.lineTo(-36,0); ctx.closePath(); ctx.fill(); ctx.restore(); });
-  [['हाँ',C.blue,C.blueS,150,T0+.9],['नहीं',C.orange,C.orangeS,544,T0+1.15]].forEach(function(b){ var p=pop(t,b[4],.3),pl=1+.025*Math.sin((t-b[4])*7); X(b[3]+187,1010,p.s*pl,0,p.a,function(){ card(b[3],940,374,130,{fill:b[1],shade:b[2],step:10}); T(b[0],b[3]+187,1006,{f:'Yatra',w:400,s:68,c:C.cream,a:'center'}); }); });
-  X(CX,1200,1,0,u(t,T0+1.3,.3),function(){ T('कमेंट: पहनोगे या नहीं?',150,1200,{f:'Mukta',w:800,s:36,c:C.text,sh:1,mw:768}); });
+  var pp=pop(t,T0+1.2,.34); X(760,700,pp.s,0,pp.a,function(){ var ph=((t-T0)*.9)%1; ctx.save(); ctx.globalAlpha=(1-ph)*.8; ctx.beginPath(); ctx.arc(760,700,26+ph*70,0,7); ctx.lineWidth=6; ctx.strokeStyle=C.gold; ctx.stroke(); ctx.restore(); ctx.beginPath(); ctx.arc(760,700,17,0,7); ctx.fillStyle=C.gold; ctx.fill(); ctx.lineWidth=5; ctx.strokeStyle=C.dark; ctx.stroke(); });
 };
 // 20 end card ----------------------------------------------------------------------------------------------------------------------------------------
 var PIMG=new Image(); PIMG.src=window.PROFILE; window.__pimg=PIMG;
@@ -187,8 +187,7 @@ SC[20]=function(t,l){
   var s='nerdlogic.co', n=Math.floor(clamp((t-(T0+.3))/.8)*s.length); var cur=((t*2)%1<.5)?'▌':'';
   X(CX,740,1,0,clamp(u(t,T0+.25,.2)),function(){ ctx.fillStyle=C.dark; rrect(150,680,768,120,26); ctx.fill(); T(s.slice(0,n)+(n<s.length||t<59.5?cur:''),CX,742,{f:'Teko',w:700,s:104,c:C.lime,a:'center',mw:700}); });
   [['LIKE',T0+.5],['SHARE',T0+.85],['SUBSCRIBE',T0+1.2]].forEach(function(b,i){var p2=pop(t,b[1],.3),pl=1+.04*Math.sin((t-b[1])*8+i*1.7); var x=[150,392,634][i],w=[236,236,284][i]; X(x+w/2,890,p2.s*pl,0,p2.a,function(){ ctx.save(); rrect(x,830,w-6,120,18); ctx.fillStyle=C.lime; ctx.fill(); ctx.restore(); T(b[0],x+(w-6)/2,890,{f:'Teko',w:700,s:60,c:C.dark,a:'center',mw:w-40});});});
-  var r=pop(t,T0+1.0,.34); X(CX,1130,r.s,0,r.a,function(){ card(150,1010,768,290,{fill:C.cream,edge:C.ink}); T('याद रखिए',186,1056,{f:'Mukta',w:800,s:34,c:C.orangeS}); T('6.6 L/दिन · 5 mL छूट',186,1112,{f:'Teko',w:700,s:64,c:C.ink,mw:700,ov:1}); T('99.92% रिकवरी चाहिए (हमारा हिसाब)',186,1172,{f:'Mukta',w:800,s:34,c:C.ink,mw:700,ov:1}); T('ISS: 98% · तब भी 132 mL रोज़',186,1224,{f:'Mukta',w:800,s:34,c:C.blueS,mw:700,ov:1}); T('असली सवाल: गर्मी कहाँ जाएगी?',186,1272,{f:'Mukta',w:700,s:32,c:C.orangeS,mw:700,ov:1}); });
-  shine(150,1010,768,290,t,T0+1.0);
+  var r=pop(t,T0+1.0,.34); X(CX,1130,r.s,0,r.a,function(){ card(150,1010,768,290,{fill:C.cream,edge:C.ink}); T('याद रखिए',186,1056,{f:'Mukta',w:800,s:34,c:C.orangeS}); T('6.6 L/दिन · 5 mL छूट',186,1112,{f:'Teko',w:700,s:64,c:C.ink,mw:700,ov:1}); T('99.92% रिकवरी चाहिए (हमारा हिसाब)',186,1172,{f:'Mukta',w:800,s:34,c:C.ink,mw:700,ov:1}); T('ISS-स्तर (98%) पर 132 mL रोज़ (हमारा हिसाब)',186,1224,{f:'Mukta',w:800,s:34,c:C.blueS,mw:700,ov:1}); T('असली सवाल: गर्मी कहाँ जाएगी?',186,1272,{f:'Mukta',w:700,s:32,c:C.orangeS,mw:700,ov:1}); });
 };
 k.S=S; k.NS=NS; k.SC=SC; k.CLIPS=CLIPS;
 })();

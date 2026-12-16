@@ -36,7 +36,7 @@ function chrome(t,n){
   T('ड्यून स्टिलसूट · पानी का हिसाब',182,174,{f:'Mukta',w:800,s:30,c:dkc?C.text:C.ink,sh:dkc,mw:600});
   if(CLIPS[n]) T('AI VIDEO · ILLUSTRATIVE',918,174,{f:'AZ',w:700,s:22,mw:330,c:'rgba(251,243,223,.95)',a:'right',sh:1});
   else T('हमारा मॉडल · हिसाब',918,174,{f:'Mukta',w:800,s:24,mw:300,c:C.inkS,a:'right'});
-  if(n>=2) k.ribbon(t,k.RBM,k.CUR.hot,dkc);
+  if(n>=2&&n!==6) k.ribbon(t,k.RBM,k.CUR.hot,dkc);
 }
 function wipe(t){ // sand-paper slab: a gold band with an ink edge sweeps across the cut
   for(var i=1;i<S.length-1;i++){ var tb=S[i], p=u(t,tb-.11,.26); if(p>0&&p<1){ var x=-420+1920*p, w=300, sk=170;

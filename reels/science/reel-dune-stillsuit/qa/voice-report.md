@@ -13,10 +13,10 @@ Engine: OmniVoice (CPU), speed 1.0, every group cloned from the channel's accept
 | g7 | असली मुश्किल गर्मी है। पसीना उड़ता है, तभी शरीर ठंडा होता है। | 1.0 | 96.4 | 0.976 | 121 | 3.33 | असली मुश्किल गर्मी है, पसीना उडता है तभी शरीट थंडा होता है |
 | g8 | हरबर्ट ने हीट एक्सचेंज लिखा था। सवाल है, गर्मी आख़िर जाएगी कहाँ? | 1.0 | 96.8 | 0.946 | 129 | 2.91 | हर्बर्ड ने हीट एक्स्चेंज लिखा था सवाल है गर्मी आखिर जाएगी कहां |
 | g9 | क्या आप ऐसा सूट पहनोगे, अगर अपना ही पानी साफ़ करके पीना पड़े? | 1.0 | 100.0 | 0.976 | 156 | 3.55 | क्या आप ऐसा सूट पहनोगे, अगर अपना ही पानी साफ करके पीना पड़े? |
-| g10 | भेजिए उसे, जो रेगिस्तान में फँसा हो। | 1.0 | 93.3 | 0.929 | 143 | 3.68 | भेजिये उसे जो रेगिस्तान में फसा हो |
+| g10 | भेजिए उसे, जो रेगिस्तान में फँसा हो। | 0.933 | 96.6 | 0.942 | 121 | 3.43 | भेजी उसे जो रेगिस्तान में फसा हो। |
 | g11 | लाइक, शेयर और सब्सक्राइब करिए, नर्ड लॉजिक डॉट सी ओ को। | 0.897 | 87.3 | 0.984 | 129 | 2.20 | लाइक, शेर और सब्स्क्राइब करीए nerdlogic .co को |
 
-Speech ends at 56.875 s; the end card holds 3.1 s after the last word.
+Speech ends at 56.871 s; the end card holds 3.1 s after the last word.
 
 ## Pronunciation gate (read from the heard text)
 | item | heard | verdict |
@@ -37,3 +37,9 @@ Speech ends at 56.875 s; the end card holds 3.1 s after the last word.
 g9: the accepted candidate (attempt 2) was heard as 'पीना बढ़ें' instead of 'पीना पड़े'; attempt 0 (clean transcript, f0 156 Hz on the question) was regenerated and used instead (`PICK=g9:0`); the old take is kept as `audio/g9_attempt2_backup.wav`.
 
 **Not auditioned by ear** (no audio playback in this environment); every judgement above is from Whisper's transcript and numeric checks.
+
+## Re-roll of g10 (16 Dec)
+The first accepted g10 ran at 3.68 words/s (over the 3.6 cap). It was re-rolled with a 3.55 cap (`RATE_MAX`): attempt 0 repeated 3.68 and failed, attempt 1 passed (cov 0.933, 3.43 words/s, f0 121 Hz vs 136 ref, sim 0.942, longest internal silence 0.08 s). Whisper hears the first word as 'भेजी' (the earlier take: 'भेजिये'), so **"भेजिए" needs a listen**; the old take is kept as `audio/g10_attempt_backup.wav`.
+Pace of every take (words/s over the spoken span): g1 3.54, g2 3.53, g3 3.11, g4 3.12, g5 2.34, g6 2.79, g7 3.33, g8 2.91, g9 3.55, g10 3.43, g11 2.20 — all <= 3.6.
+Final pause report: silence 33%, 15 stops >= 0.4 s (one every 4.0 s), longest speech run 1.0 s, no pause over 1.5 s.
+g11 coverage is 0.897 only because Whisper writes the brand in Latin ('nerdlogic .co'); every spoken word is present.

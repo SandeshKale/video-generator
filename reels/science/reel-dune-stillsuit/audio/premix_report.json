@@ -1,17 +1,17 @@
 {
- "speech_end": 56.875,
+ "speech_end": 56.871,
  "samples": 2880000,
  "sr": 48000,
  "loudnorm_measure": {
-  "input_i": "-17.18",
+  "input_i": "-17.19",
   "input_tp": "-0.96",
-  "input_lra": "3.00",
-  "input_thresh": "-28.65",
-  "output_i": "-14.23",
+  "input_lra": "3.20",
+  "input_thresh": "-28.63",
+  "output_i": "-14.24",
   "output_tp": "-1.50",
-  "output_lra": "2.70",
-  "output_thresh": "-25.48",
+  "output_lra": "2.90",
+  "output_thresh": "-25.49",
   "normalization_type": "dynamic",
-  "target_offset": "0.23"
+  "target_offset": "0.24"
  }
 }
