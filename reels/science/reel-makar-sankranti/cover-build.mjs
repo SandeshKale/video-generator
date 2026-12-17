@@ -24,7 +24,7 @@ body{width:1080px;height:1920px;position:relative;overflow:hidden;background:#F0
 <div class=rays></div>
 <div class=sheet><div class=ring style="left:150px"></div><div class=ring style="left:636px"></div>
 <div class=hdr>जनवरी 2027</div><div class=n14>14</div><div class=slash></div><div class=n15>15</div></div>
-<div class=ttl>संक्रांति <b>14</b> नहीं,<br>पंद्रह को!</div>
+<div class=ttl>संक्रांति <b>14</b> नहीं,<br>15 को!</div>
 <div class=face><img src="cover-assets/profile.jpg"></div>`;
 fs.writeFileSync(D + '/cover.html', html);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
