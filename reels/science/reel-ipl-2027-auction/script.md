@@ -2,7 +2,7 @@
 Story in two sentences: A 28 crore bid only puts 18 crore in the player's pocket (overseas limit), while an uncapped Indian bid up from a 30 lakh base gets all 19.75 crore, so the biggest bid is not the biggest pay. Then the same division, purse ÷ open slots, shows Lucknow with 2.2× Gujarat's money per place.
 
 ## Facts
-Creator's final facts of 17 Dec (see `research/sources.md`; **unverified by me, flagged for the 08:00 check**). Old pre-auction numbers (6.78, 47.45, 2.3×, 295.6, placeholders) are gone from voice, graphics, cover and caption.
+Creator's final facts of 17 Dec (see `research/sources.md`; **unverified by me, flagged for the 08:00 check**). The pre-auction numbers and placeholders of the first brief are gone from voice, graphics, cover and caption (grep-checked, see qa/scorecard.md).
 
 ## Style record
 `bauhaus-shapes` (runner-up `data-physical`): every square's area is the rupee amount (side = k·√crore): the 28 cr bid is a light-violet square, the 18 cr in hand a teal square inside it, so the visible L-shape is the 10 cr that does not reach the player; Joon's tiny ₹30 lakh square grows past the ₹18 cr limit outline to ₹19.75 cr. Invariants kept: shapes are amounts, construction grid draws then retracts, flat opaque fills, few words with the number largest. Adapted: paper sheets over full-bleed photo clips (creator's brief); plain 44 px captions.
