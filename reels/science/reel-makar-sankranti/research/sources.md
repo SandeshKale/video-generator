@@ -19,8 +19,8 @@ Tiers: A = primary / official / astronomical constants, B = established panchang
 | 12 | Drift rate of the zodiac | about 1° per 72 years | B | standard precession figure (50.3 arcsec/yr = 1° in 71.6 yr); not voiced |
 | 13 | Punya Kaal Delhi 15 Jan 07:15 – 17:46 | not used in the Reel | C | brief only |
 | 14 | The moment of entry repeats every sidereal year | 365.25636 d = 365 d 6 h 9 min | A | astronomical constant (sidereal year). Computed, not read from a page |
-| 15 | So the moment falls about 6 h later each ordinary year | 365.25636 − 365 = 0.25636 d = 6 h 9 min | V (from A) | voiced as "करीब छह घंटे देर से"; the strip on screen says ≈ +6 h |
-| 16 | And about 18 h earlier (jumps back) in a leap year | 366 − 365.25636 = 0.74364 d = 17 h 51 min | V (from A) | voiced as "लीप-वर्ष में पीछे लौटता है"; the strip shows the jump back between 2024 and 2025 |
+| 15 | So the moment falls about 6 h later each ordinary year | 365.25636 − 365 = 0.25636 d = 6 h 9 min | V (from A) | voiced as "लगभग छह घंटे विलंब से"; the strip on screen says ≈ +6 h |
+| 16 | And about 18 h earlier (jumps back) in a leap year | 366 − 365.25636 = 0.74364 d = 17 h 51 min | V (from A) | voiced as "लीप वर्ष में वापस लौटता है"; the strip shows the jump back between 2024 and 2025 |
 | 17 | Net drift against the Gregorian calendar | 365.25636 − 365.2425 = 0.0139 d ≈ 20 min per year | V (from A) | mean Gregorian year 365.2425 d. Not voiced; kept for comments |
 | 18 | About 72 years per day of drift | 1 day / 0.0139 d per yr = 72 yr | V (from A) | agrees with row 12 (about 1° per 72 years of precession). Not voiced |
 | 19 | Approximate entry times by year, anchored on 2027 (≈21:10 IST, 14 Jan) | 2024 ≈ 03:00 on 15 Jan; 2025 ≈ 09:10 on 14 Jan; 2026 ≈ 15:10 on 14 Jan; 2027 ≈ 21:10 on 14 Jan; 2028 ≈ 03:20 on 15 Jan | V | Rows 14–16 chained from the 2027 anchor. Labelled "≈, computed from year length" and schematic on screen. They agree with published panchangs to within about 10 min. Only the 2027 value is read from sources (row 1) |
@@ -37,7 +37,7 @@ My own sidereal calculation puts the Sun's entry at about 20:56 IST, 14 minutes 
 ## Added after review (Dec 2026)
 - Source spread for the entry moment is 21:06 (Prokerala) to 21:14 (Drik, Hindutone); "21:05" was removed because no source in this ledger gives it.
 - The word "उत्तरायण" was removed from the voice-over (line s6). It stays only as a hashtag (#Uttarayan).
-- New voiced line s7b: "यह पल हर साल करीब छह घंटे देर से आता है, लीप-वर्ष में पीछे लौटता है। इस साल यह रात में पड़ा, इसलिए तारीख़ पंद्रह।" Backed by rows 14–16 and 19.
+- New voiced line s7b: "यह क्षण हर वर्ष लगभग छह घंटे विलंब से आता है। लीप वर्ष में वापस लौटता है। इस वर्ष रात में पड़ा, इसलिए त्योहार पंद्रह जनवरी।" (final take; g9: "आपके घर त्योहार चौदह जनवरी को मनेगा या पंद्रह? कमेंट में बताओ, और पतंग उड़ाने वाले दोस्त को भेजो।") Backed by rows 14–16 and 19.
 
 ## RE-CHECK ON 13 JAN 2027 (publish morning)
 - [ ] (a) Sun's Makara entry time for 14 Jan 2027 on Drik Panchang plus one more source (Prokerala / Hindutone); confirm it is still after Delhi sunset (about 17:45; check timeanddate or IMD). **If the moment moves before sunset, the whole Reel's claim changes: do not post.** (Tier B for the moment, V for sunset.)
