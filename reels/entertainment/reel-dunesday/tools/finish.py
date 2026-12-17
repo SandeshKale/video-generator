@@ -98,10 +98,10 @@ put(sfx, fx['tick_glass'], WSf('g9', 'कमेंट') - .1, .45); put(sfx, fx[
 put(sfx, fx['kick_deep'], WSf('g9', 'लाइक') - .8, .6); put(sfx, fx['tap'], WSf('g9', 'लाइक') - .2, .35)
 put(sfx, fx['gong_hit'], G[ORDER[-1]]['end'] + .3, 1.0); put(sfx, fx['kick_deep'], G[ORDER[-1]]['end'] + .3, 1.0)   # end sting
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
-m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .30 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
-sfx_d = sfx * (1 - .92 * uniform_filter1d(act, int(.08 * SR))); sfx_d[int((G['g9']['end'] + .2) * SR):] = sfx[int((G['g9']['end'] + .2) * SR):]
+m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .72 * m_act; bed = (music - .75 * band(music, 1200, 4500) * m_act) * duck
+sfx_d = sfx * (1 - .97 * uniform_filter1d(act, int(.08 * SR))); sfx_d[int((G['g9']['end'] + .2) * SR):] = sfx[int((G['g9']['end'] + .2) * SR):]
 d = int(.024 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
-mixL = voice + .30 * (.75 * bed + .25 * bR) + .40 * sfx_d; mixR = voice + .30 * (.25 * bed + .75 * bR) + .40 * sfx_d
+mixL = voice + .24 * (.75 * bed + .25 * bR) + .40 * sfx_d; mixR = voice + .24 * (.25 * bed + .75 * bR) + .40 * sfx_d
 # voice-over-rest report on 250 ms windows inside spoken words
 oth = (mixL + mixR) / 2 - voice; rat = []; vmax = np.sqrt((voice ** 2).mean())
 for i in range(0, N - int(.25 * SR), int(.125 * SR)):
