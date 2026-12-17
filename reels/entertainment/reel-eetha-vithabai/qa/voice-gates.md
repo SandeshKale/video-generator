@@ -8,7 +8,7 @@ Round 3 (15 Dec, director's pace fix): g1, g7, g9, g10 were re-rolled (12 seeds 
 | g2 | seed 0 | 1.00 PASS | 3.50 PASS | 0.06 | 0.949 |
 | g3 | seed 0 | 1.00 PASS | 3.15 PASS | 0.07 | 0.960 |
 | g4 (day-11 figure) | seed 3 | 0.96 PASS (standalone; build gate 1.04) | 3.46 PASS | 0.06 | 0.944 |
-| g5 | seed 1 of 8 (kept) | 1.00 PASS | 3.42 PASS | 0.06 | 0.958 |
+| g5 | **17 Dec: 15 Dec alt take 2 + 0.30 s pause after "है,"** (replaces seed 1 of 8; see Round 4) | 1.00 PASS | **3.41** PASS | 0.06 | **0.975** |
 | g6 | seed 0 | 1.02 PASS | 3.56 PASS | 0.06 | 0.939 |
 | g7 | seed 2 of 12 + 0.32 s pause | 1.00 PASS | **3.38** PASS (3.64 before the pause) | 0.09 (+0.32 inserted) | 0.949 |
 | g8 | seed 0 | 1.00 PASS | 3.50 PASS | 0.25 | 0.970 |
@@ -48,3 +48,5 @@ Voice and mix were **measured, not auditioned by ear** (no playback in this envi
 - Re-assembled with `voice/build_voice.py 1.0`: groups after g5 moved by ≈ +0.33 s (g5 ends 21.83 s; g11 ends 56.53 s; 60.0 s total), the page re-timed from the same `timeline.json` (`tools/make_timing.py`, `tools/events.mjs`), mix re-run: **−14.02 LUFS, −1.95 dBTP**, voice over music+SFX median 19.2 dB, min 14.1 dB.
 - **Rates (all ≤ 3.6):** g1 3.45, g2 3.50, g3 3.15, g4 3.46, g5 **3.41**, g6 3.56, g7 3.38, g8 3.50, g9 3.49, g10 3.41, g11 2.47.
 - **Still not heard by a person.** घुंगरू, ठुकराया and the website line pass two recognisers, which is better evidence than before but not an audition; the director's ear remains the final gate for those three words.
+
+_Note: `qa/coverage.json` is the 15 Dec snapshot and still lists the replaced g5 take (small-Whisper "गुंगु"); the current g5 evidence is in the Round 4 section above._
