@@ -70,11 +70,15 @@ for gi, (a, b) in enumerate(gaps):
     while tt < b - .25: d = min(.42, b - tt - .05); put(flute(SCALE[(k * 2 + gi) % 7], d), tt, 1, -.25, MB); tt += d; k += 1
 # ---------- fog air bed (stereo, thickens with the fog in the picture) ----------
 def wf(g, frag, n=0):
-    w = G[g]['words']; c = 0
-    for x in w:
-        if frag in x[0]:
-            if c == n: return x[1]
-            c += 1
+    w = G[g]['words']
+    AL = {'लाख': ['lakh'], 'हज़ार': ['000', 'हजार'], 'एक': ['1', 'एको', '5'], 'सात': ['7'], 'बीस': ['20'], 'उनतीस': ['29'], 'इक्कीस': ['21'], 'पंचानवे': ['95'], 'सौ': ['100'], 'चौंतीस': ['34', '34,'], 'बाईस': ['22'], 'दर्शन': ['दर्षन', 'धर्शन', 'दर्शन'], 'सिर्फ़': ['सिर्'], 'भेजिए': ['भेजीए'], 'जाँच': ['साइट'], 'पौने': ['पौने', 'पाज']}
+    for f in [frag] + AL.get(frag, []):
+        c = 0
+        for x in w:
+            if f in x[0]:
+                if c == n: return x[1]
+                c += 1
+    print('MIX: word not found', g, frag, flush=True)
     return G[g]['start']
 FOG = {'g%d' % i: v for i, v in enumerate([.22, .2, .2, .25, .28, .25, .2, .2, .22, .2, .2, .3], 1)}
 amt = np.zeros(N, 'float32'); order = sorted(G, key=lambda k: G[k]['start'])
@@ -102,7 +106,7 @@ def ticks(a, b, n, g=.08, pan=0.3):
 cut('g2', -.3); ticks(wf('g2', 'बीस'), wf('g2', 'उनतीस'), 8, .07); ev('pro_sub_drop_soft', wf('g2', 'द्वार'), .30)       # g2 ten-day calendar fills
 cut('g3', .3); ev('pro_pop_in_round', wf('g3', 'एक') + .05, .22, -.3); ev('pro_pop_in_round', wf('g3', 'सात') + .05, .22, .3)   # g3 slips land on their dates
 cut('g4', -.3); ticks(S('g4') + .15, wf('g4', 'लाख') + .35, 10, .08); ev('pro_sub_drop_soft', wf('g4', 'लाख') + .3, .38); ev('pro_shimmer_m2', wf('g4', 'हज़ार'), .22, .3)   # g4 odometer + dot field
-cut('g5', .3); ev('reverse_swell_short', S('g5') - .55, .20); ev('pro_sub_drop_soft', wf('g5', 'इक्कीस'), .34); ev('cut_hit_rumble', wf('g5', 'सिर्फ़') - .05, .16); ev('pro_pop_in_round', wf('g5', 'एक', 1), .22, -.3)   # g5 division, stamp
+cut('g5', .3); ev('reverse_swell_short', S('g5') - .55, .20); ev('pro_sub_drop_soft', wf('g5', 'इक्कीस'), .34); ev('cut_hit_rumble', wf('g5', 'सिर्फ़') - .05, .16); ev('pro_pop_in_round', wf('g5', 'एक'), .22, -.3)   # g5 division, stamp
 cut('g6', -.3); ev('pro_pop_in_round', wf('g6', 'पौने') + .02, .25, .3); ev('pro_sub_drop_soft', wf('g6', 'प्रतिशत'), .36); ticks(wf('g6', 'सौ'), wf('g6', 'पंचानवे') + .2, 9, .06, .2)   # g6 4.8 % + 100-person grid
 cut('g7', .3); ev('pro_pop_in_round', wf('g7', 'बीस') + .02, .2, -.3); ev('pro_pop_in_round', wf('g7', 'बाईस') + .02, .2, .3); ev('fit_bell_small_bell', wf('g7', 'बिना'), .16, -.2)   # g7 two calendar blocks
 cut('g8', -.2); ev('cut_hit_rumble', S('g8') + .05, .12); ev('pro_sub_drop_soft', wf('g8', 'दर्शन'), .36); ev('pro_tap_soft', wf('g8', 'दर्शन') + .05, .28, .3)   # g8 caveat stamp
