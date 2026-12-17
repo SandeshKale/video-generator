@@ -24,15 +24,16 @@ The first meteor shower of 2027 peaks on 4 Jan. The peak itself (about 08:55 IST
 ## Sources (read what is stated; tiers in script.md)
 - Quadrantids: Wikipedia "Quadrantids" (41 km/s; radiant in Boötes RA ≈ 15h28m, Dec ≈ +50°; active 28 Dec–12 Jan; name from Quadrans Muralis; parent 2003 EH1, Jenniskens 2003) — read in full.
 - Peak time and ZHR: International Meteor Organization 2027 calendar (ZHR 80, range 60–200; peak 4 Jan 03:25 UT) — seen only via search snippets; the page itself could not be opened from the build sandbox, so it is tier B. EarthSky gives 05:47 UT. Both are re-checked on 3 Jan.
-- Real counts: American Meteor Society (lists ~25/h for dark skies); Star Walk (ZHR 120, peak lasting ~6 h) for comparison.
-- Moon: waning crescent ≈ 12% lit at the peak (Orbital Radar 11%, EarthSky ≈ 13%; one source 19% at 4 Jan midnight). New Moon 8 Jan.
+- Real counts: counts you actually see are lower than ZHR (a rate for a perfect sky); American Meteor Society and Star Walk list ZHR 120, IMO's 80 is the figure used here.
+- Moon: waning crescent ≈ 12% lit at the peak (Orbital Radar 11%, EarthSky ≈ 13%; one source 19% at 4 Jan midnight). New Moon 8 Jan IST (7 Jan 20:24 UT).
 - Arithmetic (own calculation): 41 × 3600 = 147,600 km/h; ÷ 900 = 164; 1,150 ÷ 41 ≈ 28 s; 41 × 0.3 ≈ 12.3 km; 3600 ÷ 80 = 45 s. The plane time uses the same 900 km/h assumption (1,150 ÷ 900 ≈ 77 min).
 
 ## Alt text (cover + video), ≤ 900 characters
-A dark blue night sky with a bright orange-white meteor streaking diagonally down-left across it, Hindi headline in large white letters at the top, and a small clock-ruler along the top edge showing the best watching window from 3:30 to 5:45 in the morning. The video moves through AI-generated sky clips (a meteor over a starfield, a thin Moon, a forest silhouette under the Milky Way) with simple charts: an 80-tick dial for one meteor every 45 seconds, a clock showing the 8:55 peak after sunrise, a Big Dipper sketch pointing to the radiant, a speed bar comparing a meteoroid with an airliner (164×), a Delhi–Mumbai race, and a 12% Moon gauge. It ends on the nerdlogic logo (green atom in code brackets) with the handle @sandesh_explains and Like, Share and Subscribe buttons.
+Cover: a bright blue sky gradient with a huge black "80" and an orange meteor streak crossing it, a black label reading "टूटते तारे" (shooting stars), and the nerdlogic logo (a green atom inside code brackets) in an orange ring at the lower right. Video: AI-generated sky clips (a meteor over a starfield, a thin Moon, a forest silhouette under the Milky Way, a rooftop watcher), each tagged AI on screen, with simple charts: an 80-tick dial for one meteor every 45 seconds, a clock showing the 8:55 IST peak after sunrise, a ruler marking the 3:30 to 5:45 am watching window, and a bar comparing a 41 km/s particle with an airliner at 900 km/h. The end card shows the nerdlogic logo, the handle nerdlogic.co and Like, Share and Subscribe buttons.
 
 ## First comment
 Setup for tonight-ish: set an alarm for 3:30 am IST on 4 Jan, face north-east, give your eyes 20 minutes in the dark, lie back. Dust and winter fog in the plains will cost you some meteors; hills (Ladakh, Spiti, Himachal) are better. Numbers are rates in a perfect dark sky, not what you will count. Peak time may shift by a couple of hours; the advice does not.
+Sources: Wikipedia "Quadrantids" (41 km/s, radiant, 2003 EH1); IMO 2027 calendar (ZHR 80, peak 4 Jan 03:25 UT, via search snippets); EarthSky; American Meteor Society; own arithmetic (41×3600=147,600; ÷900=164; 1,150÷41≈28 s).
 
 ## YouTube Shorts sheet
 - Title: नए साल की पहली उल्का वर्षा: कब, कहाँ, कितनी तेज़? (Quadrantids 2027)
