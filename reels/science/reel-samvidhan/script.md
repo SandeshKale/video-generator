@@ -11,11 +11,11 @@ Publish **Mon 25 Jan 2027**, Republic Day eve (Republic Day is Tue 26 Jan 2027).
 | About 1,45,000 words in about six months | "करीब एक लाख पैंतालीस हज़ार शब्द, सिर्फ़ छह महीने में" | Rediff, Wikipedia (standard account, not a day log) |
 | About 800 words a day | **our arithmetic**, always "औसतन … करीब आठ सौ"; on screen "1,45,000 ÷ 182 दिन" and "हमारा हिसाब · औसत, रोज़ का लॉग नहीं" | brief §The ONE calculation |
 | 395 articles, 8 schedules at adoption | 395 in voice; 8 schedules on screen only | brief §Verified facts |
-| About 250 pages | "करीब ढाई सौ पन्ने" (sources give 221–252, so a range only) | brief §Figure conflicts |
+| Roughly 220–250 pages (range only) | "दो सौ बीस से ढाई सौ पन्ने", on screen "के बीच / 220–250 पन्ने" (sources give 221–252; conflicting page and weight figures are only ever ranges, never one number; weight not stated, sources 3.25 kg to ~14 kg) | brief §Figure conflicts |
 | Hindi copy by Vasant Krishan Vaidya; art by Nandlal Bose's Santiniketan team | g7, slot 14 overlay | brief §Verified facts |
 | Originals in sealed glass cases in the Parliament Library (since March 1994) | "संसद की लाइब्रेरी में, बंद शीशे के केस में सुरक्षित" | NPL + Getty, brief §Verified facts |
 
-**Never voiced or shown:** a weight, the case gas (helium vs nitrogen), the nib count, Assembly duration or sitting days, any exact page count, a chief guest. The signing date (24 Jan 1950) is skipped. The script doesn't say every page was finished long before signing (Indian Express reported the final push was rushed). "Galti matlab panna phir se" isn't used.
+**Never voiced or shown:** a weight, the case gas (helium vs nitrogen), the nib count, Assembly duration or sitting days, any single page count (only the 220–250 range), a chief guest. The signing date (24 Jan 1950) is skipped. The script doesn't say every page was finished long before signing (Indian Express reported the final push was rushed). "Galti matlab panna phir se" isn't used.
 
 ## Changes from the brief's draft script (for Sandesh to hear)
 - g1: "हमारा **असली** संविधान छपा नहीं था! एक आदमी ने इसे **पूरा** हाथ से लिखा।" The fee moves to g3, so it isn't said twice.
@@ -24,7 +24,7 @@ Publish **Mon 25 Jan 2027**, Republic Day eve (Republic Day is Tue 26 Jan 2027).
 - g4: "**बस एक शर्त**, हर पन्ने पर उनका नाम…" Third person ("उनका"), not "मेरा", so it isn't put in his mouth as a quote.
 - g5 drops "हाथ से लिखे गए" (already said in g1).
 - g6 adds "**औसतन**" and drops "बिना रुके, खूबसूरत लिखाई में" ("without stopping" isn't documented).
-- g7 adds "**करीब ढाई सौ पन्ने**" and keeps 8 schedules on screen only.
+- g7 adds "**दो सौ बीस से ढाई सौ पन्ने**" (a range) and keeps 8 schedules on screen only.
 - g9 drops "बिना पैसे" and sends the reel to "उस दोस्त … जिसकी लिखावट सबसे सुंदर है" (the friend with the best handwriting), not "jo 26 January manata hai".
 
 ## Script (spoken = shown, 158 words, OmniVoice speed 1.0)
@@ -38,7 +38,7 @@ See `script.json`: `B` is sent to the voice (numbers in words), `cap` is the cap
 | g4 | 16.2–21.7 | बस एक शर्त, हर पन्ने पर उनका नाम, और आख़िरी पन्ने पर दादा जी का भी। |
 | g5 | 21.8–26.2 | अब हिसाब सुनो। करीब एक लाख पैंतालीस हज़ार शब्द, सिर्फ़ छह महीने में। |
 | g6 | 26.3–31.1 | मतलब औसतन रोज़ करीब आठ सौ शब्द, और कॉपी पेस्ट का ज़माना नहीं था। |
-| g7 | 31.2–38.1 | करीब ढाई सौ पन्ने, तीन सौ पंचानवे अनुच्छेद। हिंदी कॉपी वसंत कृष्ण वैद्य ने लिखी, सजावट शांतिनिकेतन के कलाकारों ने की। |
+| g7 | 31.2–38.1 | दो सौ बीस से ढाई सौ पन्ने, तीन सौ पंचानवे अनुच्छेद। हिंदी कॉपी वसंत कृष्ण वैद्य ने लिखी, सजावट शांतिनिकेतन के कलाकारों ने की। |
 | g8 | 38.2–43.3 | आज असली कॉपी संसद की लाइब्रेरी में, बंद शीशे के केस में सुरक्षित है। |
 | g9 | 43.4–57.3 | सोचो, छह महीने रोज़ आठ सौ शब्द, हाथ से, कर पाओगे? कमेंट में बताओ, और ये उस दोस्त को भेजो जिसकी लिखावट सबसे सुंदर है। लाइक, शेयर और सब्सक्राइब करिए, नर्डलॉजिक डॉट सी ओ को। |
 
@@ -60,7 +60,7 @@ Parchment slips with deckled edges and a red margin line, vermilion and gold wax
 | 9 | 22.5 | s07 @1.6 (ink) | counter 0 → 1,45,000 "शब्द" + ink drops |
 | 10 | 25.0 | s15 @0.0 (India Gate) | "सिर्फ़ 6 महीने" + six month tiles |
 | 11 | 27.5 | s14 @2.4 flip (tag) | "1,45,000 ÷ 182 दिन" → "औसतन, रोज़ करीब 800 शब्द" + our-arithmetic note |
-| 12 | 30.0 | s12 @1.5 push-in | Ctrl+C / Ctrl+V struck out, then "करीब ढाई सौ पन्ने" |
+| 12 | 30.0 | s12 @1.5 push-in | Ctrl+C / Ctrl+V struck out, then "के बीच / 220–250 पन्ने" |
 | 13 | 32.5 | s05 @1.6 push-in | counter 395 "अनुच्छेद" + gold seal "8 अनुसूचियाँ" |
 | 14 | 35.0 | s09 @0.5 (**re-roll**, tag) | "हिंदी कॉपी / वसंत कृष्ण वैद्य" + "सजावट / नंदलाल बोस और / शांतिनिकेतन के कलाकार" |
 | 15 | 37.5 | s02 @3.0 push-in | "असली कॉपी आज कहाँ?" + "संसद की लाइब्रेरी" + nib |

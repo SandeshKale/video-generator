@@ -41,7 +41,7 @@ Nine of the eleven photos are CC BY-SA (share-alike); see handoff item 3.
 - The Hindu, "Interesting facts about our Constitution": https://www.thehindu.com/todays-paper/tp-in-school/interesting-facts-about-our-constitution/article22493721.ece
 - Moneycontrol, Republic Day facts: http://www.moneycontrol.com/news/india/republic-day-2021-some-interesting-facts-about-indias-handwritten-original-constitution-and-the-man-who-wrote-it-6390371.html
 - "The Manuscript of Our Constitution" (NPL/Getty case history): https://ia800509.us.archive.org/2/items/the-constitution-of-india-illustrated-original-version-digital-transcription/The%20Manuscript%20of%20Our%20Constitution.pdf
-- Contested figures, ranges only: pages **about 250** (voice line "kareeb dhai sau panne"; sources give 221 to 252 sheets/pages); weight not stated (sources give 3.25 kg to about 14 kg); case gas not named. About 800 words a day is our own arithmetic (1,45,000 ÷ about 182 days), an average.
+- Contested figures, ranges only: pages given only as a **range, roughly 220–250** (voice line "do sau bees se dhai sau panne"; on screen "के बीच / 220–250 पन्ने"; sources give 221 to 252 sheets/pages, never a single number); weight not stated (sources give 3.25 kg to about 14 kg); case gas not named. About 800 words a day is our own arithmetic (1,45,000 ÷ about 182 days), an average.
 I did not re-open these pages for this sheet.
 
 ## 4. AI disclosure wording
@@ -64,7 +64,7 @@ Sources (checked 12 Dec 2026)
 Raizada, no fee, ~1,45,000 words in ~6 months: Wikipedia https://en.wikipedia.org/wiki/Prem_Behari_Narain_Raizada , Rediff https://www.rediff.com/news/special/history-in-minutes-man-who-handwrote-our-constitution/20250306.htm?print=true
 Signing 24 Jan 1950 and other facts: The Hindu https://www.thehindu.com/todays-paper/tp-in-school/interesting-facts-about-our-constitution/article22493721.ece , Moneycontrol http://www.moneycontrol.com/news/india/republic-day-2021-some-interesting-facts-about-indias-handwritten-original-constitution-and-the-man-who-wrote-it-6390371.html
 Glass cases in the Parliament Library: "The Manuscript of Our Constitution" https://ia800509.us.archive.org/2/items/the-constitution-of-india-illustrated-original-version-digital-transcription/The%20Manuscript%20of%20Our%20Constitution.pdf
-Page counts differ between sources (221–252), so we say "kareeb dhai sau panne". About 800 words a day is our own average (1,45,000 ÷ ~182 days).
+Page counts differ between sources (221–252), so we give only a range, "do sau bees se dhai sau panne" (roughly 220–250). About 800 words a day is our own average (1,45,000 ÷ ~182 days).
 
 🤖 All 12 video clips are AI-generated (Grok Imagine image-to-video) from the images below, cropped and animated. Illustrative, not real footage. The writing hand is not Raizada's. The glass-case image is itself AI-made, not the real case. Voice: AI clone of my own voice.
 

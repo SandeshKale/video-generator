@@ -96,7 +96,7 @@ html,body{width:1080px;height:1920px;background:#1B1F2B;overflow:hidden}
    Slot 14 uses s09, a KNOWN RE-ROLL (pixelated zebu artwork, garbled glyph row). If the re-roll is not ready, set
    USE_ALT_14 = true to use the s22 border crop instead. To swap in the re-roll: replace clips/samvidhan-shot09.mp4,
    delete site/v/s09.webm, run tools/prep_clips.sh, re-render. */
-var USE_ALT_14 = false;
+var USE_ALT_14 = true; // SHOT09 RE-ROLL OWED by Sandesh: true = s22 border crop (shipping default); false = clips/samvidhan-shot09.mp4
 var SLOT = 2.5;
 var SHOTS = [
  { f: 's01', off: 0.0, rate: .8, tint: '#fff2dc', sc: 1.04, drift: .05, soft: 11, fd: .1, tag: 'b' },            // 0  hook: the illuminated page (softened)
@@ -111,7 +111,7 @@ var SHOTS = [
  { f: 's07', off: 1.6, tint: '#fff0e0', sc: 1.06, drift: .04 },                                         // 9  ink: word counter
  { f: 's15', off: 0.0, tint: '#ffe6d2', sc: 1.05, drift: .04 },                                         // 10 India Gate: six months
  { f: 's14', off: 2.4, tint: '#ffe4c6', sc: 1.14, flip: true, drift: .03, tag: 'b' },                   // 11 manuscript, mirrored: our arithmetic
- { f: 's12', off: 1.5, tint: '#fff2e4', sc: 1.25, drift: .03 },                                         // 12 paper stack push-in: copy-paste, ~250 pages
+ { f: 's12', off: 1.5, tint: '#fff2e4', sc: 1.25, drift: .03 },                                         // 12 paper stack push-in: copy-paste, 220-250 pages
  { f: 's05', off: 1.6, tint: '#fff0df', sc: 1.35, drift: .03 },                                         // 13 nibs close: 395 articles, 8 schedules
  { f: 's09', off: 0.5, tint: '#ffeedd', sc: 1.06, drift: .03, tag: 'b', alt: { f: 's22', off: 0.2, rate: .8, sc: 1.5, org: '50% 0%', soft: 11, tint: '#ffe8cc' } }, // 14 artwork page (RE-ROLL)
  { f: 's02', off: 3.0, tint: '#ffeedd', sc: 1.16, org: '0% 0%', drift: .03 },                          // 15 Parliament push-in: the library
@@ -366,7 +366,7 @@ function float(el, t, ph, amp) { return 'translateY(' + ((amp || 4) * Math.sin(t
   H('div', 'key', 'Ctrl + C', 'position:absolute;left:40px;top:30px', k); H('div', 'key', 'Ctrl + V', 'position:absolute;left:390px;top:30px', k);
   var x = strike(k, 700, 170, 'left:20px;top:0');
   ovEl(sa(12), t1a, k, function (t, e) { pop(e, t, sa(12) + .05, .25); strikeDraw(x, u(t, sa(12) + .3, sa(12) + .8)); exitF(e, t, t1a); });
-  var w = slip('', '<div class="lab">करीब</div><div class="td nw" style="font-size:96px">ढाई सौ पन्ने</div>', 'left:150px;top:300px');
+  var w = slip('', '<div class="lab">कुल</div><div class="td nw" style="font-size:88px">220–250 पन्ने</div>', 'left:150px;top:300px');
   ovEl(t1a - .1, t1, w, function (t, e) { unroll(e, t, Math.max(t1a - .05, cue(12, WS('g7', 0)))); exitF(e, t, t1); });
 })();
 // 13: 395 articles, 8 schedules (the 8 is on screen only)

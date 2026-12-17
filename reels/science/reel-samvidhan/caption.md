@@ -1,6 +1,6 @@
 # Caption, hashtags, Facebook caption, first comment, alt text — Samvidhan haath se likha (publish Mon 25 Jan 2027)
 
-Re-check on the morning of 25 Jan (see HANDOFF.md, "Publish-day re-checks"): the voice says "कल गणतंत्र दिवस है", so this only works if it goes out on 25 Jan. No chief guest is named anywhere, and no page or weight figure has replaced the ranges.
+Re-check on the morning of 25 Jan (see HANDOFF.md, "Publish-day re-checks"): the voice says "कल गणतंत्र दिवस है", so this only works if it goes out on 25 Jan. The page count is only ever a range (about 220–250) and no weight is given.
 
 ## Instagram caption (हिंदी + English)
 हमारा असली संविधान छपा नहीं था, हाथ से लिखा गया था! ✍️
@@ -8,7 +8,7 @@ Re-check on the morning of 25 Jan (see HANDOFF.md, "Publish-day re-checks"): the
 हमारा हिसाब: 1,45,000 ÷ करीब 182 दिन = औसतन रोज़ करीब 800 शब्द।
 👉 कमेंट में बताओ: तुम कर पाओगे? ये उस दोस्त को भेजो जिसकी लिखावट सबसे सुंदर है।
 
-India's original Constitution was not printed. It was handwritten by calligrapher Prem Behari Narain Raizada, about 1,45,000 words in roughly six months, for no fee. His one condition: his name on every page, and his grandfather's on the last. The Hindi copy was written by Vasant Krishan Vaidya, and the art is by Nandalal Bose and the Santiniketan artists. The originals rest in sealed cases in the Parliament Library. Our arithmetic: about 800 words a day, on average. Page counts differ between sources, so we say "around 250".
+India's original Constitution was not printed. It was handwritten by calligrapher Prem Behari Narain Raizada, about 1,45,000 words in roughly six months, for no fee. His one condition: his name on every page, and his grandfather's on the last. The Hindi copy was written by Vasant Krishan Vaidya, and the art is by Nandalal Bose and the Santiniketan artists. The originals rest in sealed cases in the Parliament Library. Our arithmetic: about 800 words a day, on average. Page counts differ between sources, so we give only a range, roughly 220 to 250 pages.
 🎞️ Visuals are AI-animated (Grok) from photos and an AI still; the hands, pens, ink, papers and glass case are illustrative, not Raizada and not the real case. 🤖 Voice is an AI clone of the creator's voice; script and edit are mine; I use Claude to help build these.
 गणतंत्र दिवस की शुभकामनाएँ! लाइक, शेयर और सब्सक्राइब करें — nerdlogic.co
 
@@ -28,7 +28,7 @@ Paste line: `#RepublicDay #Samvidhan #ConstitutionOfIndia #IndianHistory #nerdlo
 *(191 characters, counted with Python `len()`)*
 
 ## First comment (sources and credits)
-Sources (brief checked 12 Dec 2026): Wikipedia, Prem Behari Narain Raizada; Rediff, "History In Minutes: Man Who Handwrote Our Constitution" (6 Mar 2025); The Hindu, "Interesting facts about our Constitution"; Moneycontrol, Republic Day 2021 facts on the handwritten original; "The Manuscript of Our Constitution" (National Physical Laboratory / Getty Conservation Institute case history). Page counts and weight differ between these sources, so the reel says "करीब ढाई सौ पन्ने" and gives no weight. The 1,45,000 words in about six months is the standard account, not a day-by-day log; 800 a day is our own average.
+Sources (brief checked 12 Dec 2026): Wikipedia, Prem Behari Narain Raizada; Rediff, "History In Minutes: Man Who Handwrote Our Constitution" (6 Mar 2025); The Hindu, "Interesting facts about our Constitution"; Moneycontrol, Republic Day 2021 facts on the handwritten original; "The Manuscript of Our Constitution" (National Physical Laboratory / Getty Conservation Institute case history). Page counts and weight differ between these sources, so the reel says "दो सौ बीस से ढाई सौ पन्ने" (on screen "कुल / 220–250 पन्ने", a range, never a single number) and gives no weight. The 1,45,000 words in about six months is the standard account, not a day-by-day log; 800 a day is our own average.
 Photo credits (each animated with AI for this reel):
 - Constitution of India, Preamble page (public domain), Wikimedia Commons
 - Sansad Bhavan, Delhi — Nikhilb239, CC BY-SA 4.0, Wikimedia Commons
@@ -43,8 +43,8 @@ Photo credits (each animated with AI for this reel):
 The glass-case manuscript is an AI still, generic, not the Parliament Library case. Licence texts: creativecommons.org/licenses (BY 4.0, BY-SA 2.0, 3.0, 4.0). Adapted works (the animated clips) are shared under the same licences.
 
 ## Alt text (≤ 1000 characters)
-A 60-second vertical Hindi reel styled like an illuminated manuscript on a calligrapher's desk: torn-edge parchment notes with a red margin line and round vermilion seals over softly lit footage. It opens on a softened, ornate Constitution page under "छपा नहीं था!", then a symbolic AI hand writing with a dip pen and a "हाथ से लिखा" seal. A gold "26 जनवरी" seal sits over Parliament House. Over pen nibs, a name card reads "प्रेम बिहारी नारायण रायज़ादा". A quill dips in ink under "फ़ीस कितनी?", answered by a "₹0 एक पैसा नहीं" seal. Three pages get his signature, and the last page adds his grandfather's name. A counter rolls to 1,45,000 words, six month tiles fill with ink, and a note works out about 800 words a day, marked as our own average. Ctrl+C and Ctrl+V keys get crossed out. Cards credit Vasant Krishan Vaidya, Nandalal Bose and the Santiniketan artists, and the Parliament Library. It asks "कर पाओगे?" and ends on the nerdlogic.co logo.
-*(952 characters)*
+A 60-second vertical Hindi reel styled like an illuminated manuscript: parchment notes with a red margin line and vermilion seals over softly lit footage. It opens on a softened, ornate Constitution page under "छपा नहीं था!", then a symbolic AI hand writing with a dip pen and a "हाथ से लिखा" seal. A gold "26 जनवरी" seal sits over Parliament House. Over pen nibs, a name card reads "प्रेम बिहारी नारायण रायज़ादा". A quill dips in ink under "फ़ीस कितनी?", answered by a "₹0 एक पैसा नहीं" seal. Three pages get his signature, and the last page adds his grandfather's name. A counter rolls to 1,45,000 words, six month tiles fill with ink, and a note works out about 800 words a day, marked as our own average. Ctrl+C and Ctrl+V keys get crossed out. Cards credit Vasant Krishan Vaidya, Nandalal Bose and the Santiniketan artists, and the Parliament Library. It asks "कर पाओगे?" and ends on the nerdlogic.co logo.
+*(911 characters)*
 
 ## Cover
 `cover.png` (built by the finishing session from `cover.html`, 1080×1920, grid-safe 1080×1440): "संविधान हाथ से लिखा था!" (4 words) on a parchment slip with a vermilion seal, over a softened frame of shot01.
