@@ -5,7 +5,7 @@ import subprocess, json, os
 R='reels/entertainment/reel-king-trailer-reaction/'
 S=json.load(open(R+'build/S.json'))['S']; NS=len(S)-1
 # shot number -> (clip file, in-point seconds)
-CL={1:('01',0.0),3:('02',1.0),5:('05',1.0),6:('03',1.0),8:('07',1.0),10:('09',1.0),11:('17',1.0),13:('14',1.0),16:('15',1.0),17:('12',1.0),18:('20',1.0),19:('22',1.0)}
+CL={1:('01',0.0),2:('22',0.0),3:('02',0.0),4:('12',0.0),5:('07',0.0),6:('09',0.0),7:('03',0.0),8:('05',0.0),9:('15',0.0),10:('14',0.0),11:('17',0.0),12:('20',0.0),13:('09',3.0),14:('12',3.0),15:('20',3.0)}
 os.makedirs(R+'build/seg',exist_ok=True)
 GRADE="scale=1080:1922:flags=lanczos,crop=1080:1920,unsharp=5:5:0.45:3:3:0.0,eq=contrast=1.04:saturation=0.96:gamma=0.98,fps=30"
 FR=lambda t:round(t*30)
@@ -16,9 +16,9 @@ for i in range(NS):
     out=R+f'build/seg/s{n:02d}.mp4'; segs.append(out)
     if n in CL:
         f,ss=CL[n]; vf=GRADE
-        cmd=['ffmpeg','-v','error','-y','-ss',str(ss),'-i',R+f'clips/src/shot{f}.mp4','-an','-vf',vf,'-frames:v',str(N),'-r','30','-c:v','libx264','-crf','12','-preset','fast','-pix_fmt','yuv420p',out]
+        cmd=['ffmpeg','-v','error','-y','-ss',str(ss),'-i',R+f'clips/src/king-shot{f}.mp4','-an','-vf',vf,'-frames:v',str(N),'-r','30','-c:v','libx264','-crf','12','-preset','fast','-pix_fmt','yuv420p',out]
     else:
-        cmd=['ffmpeg','-v','error','-y','-f','lavfi','-i','color=c=0x1a0f09:s=1080x1920:r=30','-frames:v',str(N),'-c:v','libx264','-crf','12','-preset','fast','-pix_fmt','yuv420p',out]
+        cmd=['ffmpeg','-v','error','-y','-f','lavfi','-i','color=c=0x0d0a0b:s=1080x1920:r=30','-frames:v',str(N),'-c:v','libx264','-crf','12','-preset','fast','-pix_fmt','yuv420p',out]
     subprocess.run(cmd,check=True)
     r=subprocess.run(['ffprobe','-v','error','-count_frames','-select_streams','v:0','-show_entries','stream=nb_read_frames','-of','csv=p=0',out],capture_output=True,text=True).stdout.strip()
     print(n,N,r)

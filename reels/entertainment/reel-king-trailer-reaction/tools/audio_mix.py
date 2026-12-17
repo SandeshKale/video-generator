@@ -52,11 +52,14 @@ sfx = np.zeros(N, 'float32')
 S = json.load(open(R + '/build/S.json'))['S']; NSH = len(S) - 1   # shot starts (from the page); shot n (1-based) = S[n-1]..S[n]
 for i, tb in enumerate(S[1:-1], 1): put(sfx, whoosh(.3, True)*.10, tb-.15)          # slab wipe at each cut
 EV = []
-for t in [.05, S[1]+.1]: EV.append((t, 'hit'))                                      # hook slam / first cut
-EV.append((S[1]+2.0, 'stamp')); EV.append((S[8]+2.2, 'stamp'))                  # 'possible?' stamp / 99.92 % stamp
-for n in range(2, NSH): EV += [(S[n-1]+.35, 'pop'), (S[n-1]+.95, 'pop')]            # parts popping in on every shot
-for n in (6, 7, 9, 12): EV += [(S[n-1]+.6+j*.06, 'tick') for j in range(22)]       # odometers rolling (4.1 / 6.6 / 99.92 / 132)
-for j in range(5): EV.append((.3+j*.2, 'tick'))                                    # hook
+EV.append((.05, 'hit'))                                                               # hook slam
+for n in range(2, NSH): EV += [(S[n-1]+.3, 'pop'), (S[n-1]+.9, 'pop')]                # headline + chip pops on every footage shot
+EV += [(S[2]+.35, 'stamp'), (S[2]+.9, 'stamp')]                                       # two ticket stubs punch in (15 DEC / 24 DEC)
+for n in (5, 9): EV.append((S[n-1]+.55, 'stamp'))                                     # REPORTED stamps
+EV.append((S[13]+.9, 'stamp'))                                                        # AI VIDEO != FILM stamp
+for n in (3, 4, 6, 7, 8, 10, 11, 12): EV += [(S[n-1]+.6+j*.07, 'tick') for j in range(5)]   # ledger row ticks
+for j in range(5): EV.append((.3+j*.2, 'tick'))                                      # hook
+EV += [(S[14]+1.0, 'ping'), (S[14]+1.8, 'ping')]                                      # HIT / MISS buttons
 EV += [(S[NSH-1]+.25, 'hit'), (S[NSH-1]+1.2, 'ping'), (S[NSH-1]+1.6, 'ping'), (S[NSH-1]+2.0, 'ping')]   # end card + three buttons
 EV = [(off_word(t) if k != 'hit' or t > 1 else t, k) for t, k in EV]
 for t, k in EV:
@@ -68,11 +71,11 @@ for t, k in EV:
     elif k == 'ping': put(sfx, sm(chime(1318.5, .9, .16), chime(1975.5, .6, .06)), t)
     elif k == 'whoosh': put(sfx, whoosh(.5, True)*.12, t)
 # ---------------- score ----------------
-BPM = 84; beat = 60/BPM; step = beat/4; music = np.zeros(N, 'float32')
+BPM = 96; beat = 60/BPM; step = beat/4; music = np.zeros(N, 'float32')
 def mallet(f, d=.35): return sm(tone(f, d, dec=d/3)*.6, tone(f*4, d*.3, dec=d/10)*.14)
 def pad(f, d): n = int(d*SR); t = np.arange(n)/SR; x = (np.sin(2*np.pi*f*t)+.5*np.sin(2*np.pi*f*1.5*t)+.35*np.sin(2*np.pi*f*2.0*t)); e = np.minimum(1, t/.6)*np.minimum(1, (d-t)/.8); return (x*e*.08).astype('float32')
 ROOTS = [98.0, 82.41, 110.0, 87.31]   # A, F, C, G (low)
-E1, E2, E3 = S[3], S[12], S[NSH-1]   # tense: hook+recycle intro / main: the sum / calm: the heat question / end
+E1, E2, E3 = S[4], S[9], S[NSH-1]   # tense: hook+recycle intro / main: the sum / calm: the heat question / end
 def section(t):
     if t < E1: return 'tense'
     if t < E2: return 'main'
@@ -96,7 +99,7 @@ for f in (261.6, 329.6, 392.0, 523.3): put(music, chime(f, 2.4, .12), S[NSH-1])
 n = sec(1.0); rise = noise(1.0, 800, 9000)*np.linspace(0, 1, n)**2*.18; put(music, rise, S[NSH-1]-1.0)
 # hole before the big number reveals (music dips for a beat)
 hm = np.ones(N, 'float32')
-for tt in (S[8]+1.6, S[11]+.6, S[NSH-1]):
+for tt in (S[14], S[13]+.9, S[NSH-1]):
     a0, a1 = sec(tt-.2), sec(tt+.25); hm[a0:a1] = np.linspace(1, .2, a1-a0)
 music *= hm
 # ---------------- mix ----------------

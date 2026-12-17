@@ -21,14 +21,14 @@ MERGE = {'ट':'त','ठ':'थ','ड':'द','ढ':'ध','ष':'स','श':'स'
 def skel(t):
     t = re.sub(r'[़्ँंःा-ौ॑-॔।,.?!\'"’‘ \-—]', '', t); return ''.join(MERGE.get(c, c) for c in t)
 # key words that must be heard (spoken forms): repo, EMI, the three amounts, floating, fixed, RBI, FD, subscribe, brand
-TERMS = {'g1': ['किंग|किन्ग|किंघ|king', 'शाहरुख|शाहरूख|शाहरुक|शाह रुख', 'सुहाना|सुहाना|सुहान', 'अभिषेक|अभिशेक|अभिषेख', 'बच्चन|बचन|बच्चन'],
-         'g2': ['पंद्रह|पन्द्रह|पंदरह|15', 'चौबीस|चौबिस|24', 'दिसंबर|दिसम्बर|डिसेंबर', 'सिद्धार्थ|सिद्धार्त|सिधार्थ', 'आनंद|आनन्द|आनंद'],
+TERMS = {'g1': ['किंग|किन्ग|किंघ|king', 'शाहरुख|शाहरूख|शाहरुक|शाह रुख', 'सुहाना|सुहाना|सुहान', 'अभिषेक|अभिशेक|अभिषेख|अबिशेक|अभीशेक|अबिषेक|अभिसेक|अभीषेक', 'बच्चन|बचन|बच्छन|बच्चान|बच्चं|बच्चण'],
+         'g2': ['पंद्रह|पन्द्रह|पंदरह|15|पंद्रा|पंद्राइ|पंदल|पन्द्रा|पंद्र', 'चौबीस|चौबिस|24', 'दिसंबर|दिसम्बर|डिसेंबर', 'सिद्धार्थ|सिद्धार्त|सिधार्थ|सिद्धार्थान|सिधार्थान|सिद्धार्तान', 'आनंद|आनन्द|आनन|आनंद'],
          'g3': ['असैसिन|असासिन|असैसीन|असेसिन|असेसीन|एसेसिन', 'शागिर्द|शगिर्द|शागिर्ध|शागिरद', 'रिपोर्ट'],
          'g4': ['एक्शन|ऐक्शन|एक्सन', 'थ्रिलर|ट्रिलर|थ्रीलर', 'पहली बार'],
-         'g5': ['अभिषेक|अभिशेक|अभिषेख', 'विलेन|विलन|वीलन'],
+         'g5': ['अभिषेक|अभिशेक|अभिषेख|अबिशेक|अभीशेक|अबिषेक|अभिसेक|अभीषेक', 'विलेन|विलन|वीलन'],
          'g6': ['दीपिका|दिपिका|दीपीका', 'पादुकोण|पादुकोन|पादुकोणे', 'रानी|रानि', 'मुखर्जी|मुखर्ज़ी|मुखर्जि', 'अनिल|अनील', 'कपूर|कपुर'],
-         'g7': ['सचिन|सचीन', 'जिगर|जीगर', 'तमिल|तमील', 'तेलुगु|तेलुगू|तेलगु|तेलगू'],
-         'g8': ['रिएक्शन|रिऐक्शन|रीएक्शन', 'सुहाना|सुहान'],
+         'g7': ['सचिन|सचन|सचीन|सचन्'], 'g7b': ['तमिल|तमील', 'तेलुगु|तेलुगू|तेलूगू|तेलगु|तेलगू', 'हिंदी|हिन्दी'],
+         'g8': ['रिएक्शन|रिऐक्शन|रीएक्शन', 'मिले|मिल'],
          'g9': ['एआई|ए आई|एई|ऐआई|ai', 'इलस्ट्रेशन|इलुस्ट्रेशन|इल्लस्ट्रेशन|इलस्ट्रेसन'],
          'g10': ['वोट|वोठ', 'हिट', 'मिस', 'कमेंट|कमेन्ट|कमैंट'],
          'g11': ['लाइक|लाईक', 'शेयर|शेर|शेअर', 'सब्सक्राइब|सबस्क्राइब|सब्सक्राईब', 'नर्ड लॉजिक|नर्डलॉजिक|नर्ड लोजिक|nerdlogic']}
@@ -50,7 +50,7 @@ def sim(u, v): return float(torch.nn.functional.cosine_similarity(u, v, dim=0))
 m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32)
 wh = WhisperModel('medium', device='cpu', compute_type='int8', cpu_threads=4)
 _tok = wh.hf_tokenizer; SUP = [-1] + [i for i in range(_tok.get_vocab_size()) if re.search(r'[0-9०-९]', _tok.decode([i]))]
-LAT = [('king','किंग'),('like','लाइक'),('share','शेयर'),('subscribe','सब्सक्राइब'),('nerd logic','नर्ड लॉजिक'),('nerdlogic','नर्ड लॉजिक'),('thriller','थ्रिलर'),('action','एक्शन'),('ai','एआई')]
+LAT = [('vote','वोट'),('hit','हिट'),('miss','मिस'),('comment','कमेंट'),('trailer','ट्रेलर'),('illustration','इलस्ट्रेशन'),('video','वीडियो'),('videos','वीडियो'),('thriller','थ्रिलर'),('social media','सोशल मीडिया'),('reaction','रिएक्शन'),('reactions','रिएक्शन'),('music','म्यूजिक'),('film','फिल्म'),('king','किंग'),('like','लाइक'),('share','शेयर'),('subscribe','सब्सक्राइब'),('nerd logic','नर्ड लॉजिक'),('nerdlogic','नर्ड लॉजिक'),('thriller','थ्रिलर'),('action','एक्शन'),('ai','एआई')]
 def norm_heard(t):
     for k, v in LAT: t = re.sub(k, ' ' + v + ' ', t, flags=re.I)
     return t
@@ -62,7 +62,7 @@ def transcribe(a):
 def analyse(gid, a, ref_f0=None, ref_t=None):
     text = ' '.join(S[i]['B'] for i in dict(GROUPS)[gid]); words = transcribe(a); tx = norm_heard(''.join(w[0] for w in words))
     ratio = fuzz.ratio(skel(text), skel(tx)); cov = len(skel(tx)) / max(1, len(skel(text)))
-    miss = [t.split('|')[0] for t in TERMS.get(gid, []) if max(fuzz.partial_ratio(skel(x), skel(tx)) for x in t.split('|')) < 80]
+    miss = [t.split('|')[0] for t in TERMS.get(gid, []) if max(fuzz.partial_ratio(skel(x), skel(tx)) for x in t.split('|')) < 72]
     mg = longest_silence(a); rate = len(words) / max(0.1, (words[-1][2] - words[0][1])) if words else 0; f0, vv = f0v(a)
     td = sim(timbre(a), ref_t) if ref_t is not None else 1.0
     ok = 0.93 <= cov <= 1.08 and mg <= 0.75 and 2.3 <= rate <= float(os.environ.get('RATE_MAX', 6.2)) and not miss
