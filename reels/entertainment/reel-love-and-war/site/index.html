@@ -112,14 +112,14 @@ var SHOT14 = {
 var SLOT = 2.5;
 var SHOTS = [
  { f: 's01', off: 0.0, tint: '#fff0e0', sc: 1.04, drift: .05, fd: .1 },               // 0  hook: two pilots + performer, cabaret
- { f: 's07', off: 0.0, tint: '#e6eef4', sc: 1.06, drift: .05 },                        // 1  jet takeoff (clean 0-2.64)
+ { f: 's07', off: 0.0, rate: .7, tint: '#e6eef4', sc: 1.06, drift: .05 },              // 1  jet takeoff, slowed to .7 so only source 0-1.9 s shows (the airframe morphs from ~2.2 s)
  { f: 's03', off: 0.2, tint: '#f6ece0', sc: 1.04, drift: .04 },                        // 2  two pilot friends
  { f: 's02', off: 0.3, tint: '#ffe6cc', sc: 1.04, drift: .05 },                        // 3  performer on stage, spotlight
  { f: 's05', off: 0.2, tint: '#f2e8dc', sc: 1.05, drift: .04 },                        // 4  Bombay tram street
  { f: 's12', off: 0.0, tint: '#ffe2d0', sc: 1.04, drift: .04 },                        // 5  dance rivalry (clean 0-2.64)
  { f: 's20', off: 3.2, tint: '#ffe8cc', sc: 1.28, oy: 220, drift: .03 },               // 6  cinema marquee punch-in (cast names)
  { f: 's05', off: 3.3, tint: '#efe4d6', sc: 1.12, flip: true, drift: .03 },            // 7  tram street, mirrored (reunion card)
- { f: 's07', off: 0.15, tint: '#dfe8f0', sc: 1.14, flip: true, drift: .03 },           // 8  jet, mirrored (clean 0.15-2.79)
+ { f: 's07', off: 0.15, rate: .7, tint: '#dfe8f0', sc: 1.14, flip: true, drift: .03 }, // 8  jet, mirrored, slowed to .7 (source .15-2.0 s)
  SHOT14,                                                                              // 9  SWAP SLOT (see SHOT14 block above)
  { f: 's15', off: 3.2, tint: '#ffeedd', sc: 1.12, flip: true, drift: .03 },            // 10 convertible, mirrored (trailer card)
  { f: 's09', off: 0.0, tint: '#e4ecf2', sc: 1.05, drift: .05 },                        // 11 pilot helmet (clean 0-2.64)
@@ -327,7 +327,7 @@ function line(n, k) { return H('div', null, null, 'height:1.5px;width:' + n + 'p
 // 17: the real war
 (function () {
   var t1 = sb(17) + .05;
-  var w = plate(null, '<div class="ms" style="font-size:34px;color:#D4A24C">असली जंग</div><div class="rz" style="font-size:56px">पर्दे पर, या दिलों में?</div>', 'left:150px;top:300px;width:780px');
+  var w = plate(null, '<div class="ms" style="font-size:34px;color:#D4A24C">असली लड़ाई</div><div class="rz" style="font-size:52px">सिनेमा के पर्दे पर,<br>या दिलों के अंदर?</div>', 'left:150px;top:300px;width:780px');
   ovEl(sa(17), t1, w, function (t, e) { unfold(e, t, cue(17, WS('g8', 1))); exitF(e, t, t1); });
 })();
 // 18: trailer dialogue as reported (on-screen only, not voiced), then "whose side are you on" (crosses into 19)
@@ -392,9 +392,9 @@ function line(n, k) { return H('div', null, null, 'height:1.5px;width:' + n + 'p
     ring.style.boxShadow = '0 0 0 6px #140508,0 0 0 8px rgba(212,162,76,.7),0 0 ' + (30 + 40 * pulse).toFixed(0) + 'px rgba(212,162,76,' + (.3 + .35 * pulse).toFixed(2) + ')';
     var kx = u(t, t0 + .35, t0 + .8); url.style.opacity = clamp(kx * 2.5, 0, 1); url.style.transform = 'translateY(' + ((1 - eo(kx)) * 30) + 'px)';
     var ky = u(t, t0 + .5, t0 + .95); tag.style.opacity = clamp(ky * 2.5, 0, 1); tag.style.transform = 'translateY(' + ((1 - eo(ky)) * 24) + 'px)';
-    var kh = u(t, t0 + 1.35, t0 + 1.8); hdl.style.opacity = clamp(kh * 2.5, 0, 1); hdl.style.transform = 'translateY(' + ((1 - eo(kh)) * 20) + 'px)';
+    var kh = u(t, t0 + .45, t0 + .85); hdl.style.opacity = clamp(kh * 2.5, 0, 1); hdl.style.transform = 'translateY(' + ((1 - eo(kh)) * 20) + 'px)';
     BT.forEach(function (b, i) {
-      var a = t0 + .75 + i * .22, k = u(t, a, a + .4), pu = i === 2 ? 1 + .045 * Math.max(0, Math.sin((t - a - .5) * 4.4)) : 1;
+      var a = t0 + .5 + i * .18, k = u(t, a, a + .4), pu = i === 2 ? 1 + .045 * Math.max(0, Math.sin((t - a - .5) * 4.4)) : 1;
       b.style.opacity = clamp(k * 3, 0, 1); b.style.transform = 'scale(' + ((.7 + .3 * eb(k)) * pu) + ')';
       if (i === 2) b.style.boxShadow = '0 0 ' + (14 * Math.max(0, Math.sin((t - a - .5) * 4.4))).toFixed(1) + 'px rgba(212,162,76,.9)';
     });

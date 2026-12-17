@@ -74,21 +74,22 @@ sfx_d = sfx * (1 - .92 * uniform_filter1d(act, int(.08 * SR))); sfx_d[int((G['g9
 d = int(.012 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
 mixL = voice + .22 * (.6 * bed + .4 * bR) + .55 * sfx_d; mixR = voice + .22 * (.4 * bed + .6 * bR) + .55 * sfx_d
 # voice-over-rest report on 250 ms windows inside spoken words
-oth = (mixL + mixR) / 2 - voice; rat = []
+oth = (mixL + mixR) / 2 - voice; rat = []; rat_t = []; raw = []
 for k in G:
     for w in G[k]['words']:
         a, b = int(w[1] * SR), int(w[2] * SR)
         for i in range(a, max(a + 1, b - int(.25 * SR)) + 1, int(.125 * SR)):
             j = min(b, i + int(.25 * SR)); vv = voice[i:j]; oo = oth[i:j]
             if len(vv) < SR // 20: continue
-            rat.append(20 * np.log10(max(1e-9, np.sqrt((vv ** 2).mean())) / max(1e-9, np.sqrt((oo ** 2).mean()))))
+            rms_v = float(np.sqrt((vv ** 2).mean())); rms_o = float(np.sqrt((oo ** 2).mean())); raw.append((round(i / SR, 2), rms_v, rms_o))
+thr = 0.3 * float(np.median([r[1] for r in raw])); [(rat_t.append(t_), rat.append(20 * np.log10(max(1e-9, a_) / max(1e-9, b_)))) for t_, a_, b_ in raw if a_ >= thr]
 os.makedirs(R + '/out', exist_ok=True); st = np.stack([mixL, mixR], 1); sf.write(R + '/out/mix-pre.wav', st / (np.abs(st).max() + 1e-9) * .9, SR)
 m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', R + '/out/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 js = json.loads(m1[m1.rindex('{'):m1.rindex('}') + 1])
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', R + '/out/mix-pre.wav', '-af', f"loudnorm=I=-14:TP=-1.2:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true", '-ar', '48000', '-ac', '2', A + '/final.wav'], check=True)
 m2 = subprocess.run(['ffmpeg', '-hide_banner', '-i', A + '/final.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 lufs = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m2)[-1]); tp = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', m2)[-1])
-rep = dict(lufs=lufs, true_peak=tp, has_voice=bool(voice.any()), voice_over_rest_db=(dict(median=round(float(np.median(rat)), 1), p10=round(float(np.percentile(rat, 10)), 1), min=round(float(np.min(rat)), 1), n=len(rat)) if voice.any() else None), auditioned=False)
+rep = dict(lufs=lufs, true_peak=tp, has_voice=bool(voice.any()), voice_over_rest_db=(dict(median=round(float(np.median(rat)), 1), p10=round(float(np.percentile(rat, 10)), 1), min=round(float(np.min(rat)), 1), n=len(rat)) if voice.any() else None), lowest=[(rat_t[i], round(float(rat[i]), 1)) for i in np.argsort(rat)[:14]], auditioned=False)
 json.dump(rep, open(A + '/mix-report.json', 'w'), indent=1); print('mix', rep)
 if not os.path.exists(PAGE): print('no page render yet, mux skipped'); sys.exit(0)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', PAGE, '-i', A + '/final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-t', '60', '-movflags', '+faststart', OUT], check=True); print('done', OUT)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', PAGE, '-i', A + '/final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '22', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-t', '60', '-movflags', '+faststart', OUT], check=True); print('done', OUT)

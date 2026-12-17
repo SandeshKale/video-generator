@@ -2,15 +2,15 @@
 
 Nothing here is posted. Posting happens outside this repo. The film is a Sanjay Leela Bhansali release due Thu 21 Jan 2027, so "कल / tomorrow" is true only if the reel goes live on Wed 20 Jan 2027 (see "Publish-day re-checks").
 
-Rules kept in every text below: the budget figure is **reported only** (every mention says "रिपोर्ट्स के मुताबिक" / "reportedly" and that the makers have not confirmed an official figure); the plot and the trailer dialogue are only as reported; every visual is AI-generated, none is real film or trailer footage; the voice-over is an AI clone of the creator's voice. The file uses exactly 5 distinct hashtags (the same five, repeated on the last line of each Instagram caption and in the paste line; the table lists them without the hash). Post only one caption: never both.
+Rules kept in every text below: the budget figure is **reported only** (every mention says "रिपोर्ट्स के मुताबिक" / "reportedly" and that the makers have not confirmed an official figure); the plot and the trailer dialogue are only as reported; every visual is AI-generated, none is real film or trailer footage; the voice-over is an AI clone of the creator's voice. Every caption carries exactly 5 hashtags (the same five): the last line of the Hindi caption, the last line of the English caption, and the "Hashtags (top 5)" section. The Facebook caption and the YouTube sheet carry none. Post only one Instagram caption: never both.
 
 ## 1. Instagram caption, Hindi (primary)
 
 कमेंट में बताओ: समर या करम, आप किसके साथ? ये रील उसे भेजो, जो भंसाली की फ़िल्में मिस नहीं करता। 👇
 
-दो पायलट, एक लड़की और 1971 की जंग। समर और करम, एयर फ़ोर्स के जिगरी दोस्त, दोनों का दिल एक ही लड़की रोज़ी पर। रणबीर, आलिया और विक्की पहली बार एक साथ, भंसाली की Love & War में।
+दो पायलट, एक लड़की और 1971 की जंग। समर और करम, वायु सेना के जिगरी दोस्त, दोनों का दिल एक ही लड़की रोज़ी पर। दोस्ती जान से बढ़कर थी, पर प्यार ने दोनों को आमने-सामने भिड़ा दिया। रणबीर, आलिया और विक्की पहली बार एक साथ, भंसाली की Love & War में।
 
-रिपोर्ट्स के मुताबिक बजट ₹350–425 करोड़; मेकर्स ने ऑफ़िशियल आँकड़ा नहीं दिया। फ़िल्म कल, 21 जनवरी को।
+रिपोर्ट्स के मुताबिक बजट ₹350–425 करोड़; मेकर्स ने ऑफ़िशियल आँकड़ा नहीं दिया। फ़िल्म दो बार टली और अब कल, 21 जनवरी को। असली लड़ाई सिनेमा के पर्दे पर है, या दिलों के अंदर?
 
 👍 लाइक, शेयर और सब्सक्राइब करें। @sandeshexplains · nerdlogic.co
 
@@ -22,9 +22,9 @@ Rules kept in every text below: the budget figure is **reported only** (every me
 
 Comment: Samar or Karam, whose side are you on? Send this to the friend who never misses a Bhansali film. 👇
 
-Two pilots, one girl, a 1971 war. Samar and Karam, Air Force best friends, both fall for Rozy. Ranbir, Alia and Vicky together for the first time in Bhansali's Love & War.
+Two pilots, one girl, a 1971 war. Samar and Karam, Air Force best friends, both fall for Rozy. Friendship mattered more than life, until love pitted them against each other. Ranbir, Alia and Vicky together for the first time in Bhansali's Love & War.
 
-Reportedly the budget is ₹350–425 crore; the makers have not confirmed an official figure. In cinemas tomorrow, 21 January.
+Reportedly the budget is ₹350–425 crore; the makers have not confirmed an official figure. Postponed twice, now in cinemas tomorrow, 21 January. Is the real fight on the cinema screen, or inside the heart?
 
 👍 Like, share and subscribe. @sandeshexplains · nerdlogic.co
 
@@ -38,21 +38,17 @@ Use the Hindi caption on Instagram (the reel is Hindi); keep the English one for
 
 Exactly 5, one per role (method: `insights/hashtag-research.md`). Counts could not be checked from here: check each tag's post count and top posts on the phone before posting and swap the niche slot if the tag is off-topic.
 
-| # | Tag (write with a leading hash) | Role | Why |
-|---|---|---|---|
-| 1 | LoveAndWar | topic | the film's own title, the first words viewers search |
-| 2 | SanjayLeelaBhansali | niche keyword | the director's name, the angle of the reunion line in the reel |
-| 3 | Bollywood | audience | the broad Hindi-film audience that should see this |
-| 4 | BollywoodNews | intent | people following release, trailer and cast news |
-| 5 | nerdlogic | series | the brand tag that groups this channel's reels |
-
-Paste line: `#LoveAndWar #SanjayLeelaBhansali #Bollywood #BollywoodNews #nerdlogic`
+1. #LoveAndWar (topic): the film's own title, the first words viewers search.
+2. #SanjayLeelaBhansali (niche keyword): the director's name, the angle of the reunion line in the reel.
+3. #Bollywood (audience): the broad Hindi-film audience that should see this.
+4. #BollywoodNews (intent): people following release, trailer and cast news.
+5. #nerdlogic (series): the brand tag that groups this channel's reels.
 
 ## 4. Facebook caption (Hindi, under 250 characters)
 
 दो पायलट, एक लड़की, 1971 की जंग। Love & War कल, 21 जनवरी को। रिपोर्ट्स के मुताबिक बजट ₹350–425 करोड़; मेकर्स ने ऑफ़िशियल आँकड़ा नहीं दिया। समर या करम, आप किसके साथ? 🎞️ AI दृश्य, 🤖 AI आवाज़। nerdlogic.co
 
-Length: 202 characters (Unicode code points, counted with Python; each emoji counted as 1-2, so even a counter that weighs emoji and Devanagari marks more heavily stays under the 250 limit with room to spare).
+Length: 202 characters (Unicode code points, counted with Python; 204 as UTF-16 units, so even a counter that weighs emoji and Devanagari marks more heavily stays under the 250 limit with room to spare).
 
 (No hashtags in the Facebook caption on purpose, so the file keeps exactly 5.)
 
@@ -80,7 +76,7 @@ Sources are in `sources-alt.md`, section 4, paste-ready. Short version: release,
 
 ## 7. Alt text and cover
 
-Alt text (cover and video) is in `sources-alt.md` section 5. Cover: "दो पायलट, एक लड़की" + "1971" (5 tokens). `cover.html` / `cover-build.mjs`, frame from shot01 at 0.8 s. Not rendered yet.
+Alt text (cover and video) is in `sources-alt.md` section 5. Cover: "दो पायलट, एक लड़की" + "1971" (5 tokens). `cover.html` / `cover-build.mjs`, frame from shot01 at 0.8 s (`cover.png` is rendered; eyes-on check of the final PNG belongs to the review pass).
 
 ## Publish-day re-checks (20 Jan 2027)
 
