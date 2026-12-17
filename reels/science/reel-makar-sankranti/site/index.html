@@ -165,7 +165,7 @@ shot(tS2, tS3, function (el) {
   var mk = S('g', {}, sv); S('circle', { cx: 0, cy: 0, r: 17, fill: C.tur, stroke: C.ink, 'stroke-width': 4 }, mk);
   var gap = S('text', { x: (tx(17.75) + tx(21.17)) / 2, y: 128, 'text-anchor': 'middle', 'font-family': 'SpaceM', 'font-weight': 700, 'font-size': 26, fill: C.cream }, sv); gap.textContent = '≈ 3 घंटे 25 मिनट बाद';
   var src = D('lbl', 'left:150px;top:1328px;width:768px;color:' + C.mute + ';font-size:28px', '', el);
-  src.innerHTML = 'स्रोत: पंचांग साइटें 21:06–21:14 बताती हैं · हम ≈21:10 लेते हैं';
+  src.innerHTML = 'स्रोत 21:06–21:14 · हम ≈21:10 लेते हैं';
   return function (t) { var a = tS2();
     vseek(v, (t - a) * .9); pop(v.win, t, a + .05, 40); pop(tl, t, a + .2); pop(src, t, a + .5);
     var mt = wk('g2', '9:10'), x = eo(u(t, a + .3, Math.max(.6, mt + .1 - a - .3)));
@@ -289,7 +289,7 @@ shot(function () { return wk('g7', 'इसलिए') - .05; }, function () { re
 
 // ===== 9b the moment of Makar Sankranti drifts ~6 h later each year (-18 h in a leap year): 2027's lands after sunset =====
 shot(function () { return gs('g7b'); }, function () { return gs('g8'); }, function (el) {
-  eyebrow(el, 'हर साल देर से'); head(el, 310, 'ये पल हर साल<br><b>6 घंटे</b> देर से', 80);
+  eyebrow(el, 'हर वर्ष विलंब'); head(el, 310, 'यह क्षण हर वर्ष<br><b>6 घंटे</b> विलंब से', 80);
   var pl = D('plate', 'left:150px;top:540px;width:768px;height:700px;padding:0;background:#FFF6E0', '', el);
   var sv = S('svg', { width: 768, height: 700 }, pl); var AX0 = 130, AX1 = 730, hx = function (h) { return AX0 + (AX1 - AX0) * h / 24; }, RY = [214, 324, 434, 544], YR = ['2024', '2025', '2026', '2027'], HM = [3.0, 9.17, 15.17, 21.17], DT = ['15 जन.', '14 जन.', '14 जन.', '14 जन.'];
   var tt0 = S('text', { x: 14, y: 40, 'font-family': 'NotoD', 'font-weight': 700, 'font-size': 26, fill: C.mute }, sv); tt0.textContent = 'मकर-प्रवेश का समय (दिल्ली, ≈ गणना)';
@@ -305,7 +305,7 @@ shot(function () { return gs('g7b'); }, function () { return gs('g8'); }, functi
     if (i === 0) { var lp = S('text', { x: 14, y: y + 44, 'font-family': 'NotoD', 'font-weight': 700, 'font-size': 24, fill: C.red }, g); lp.textContent = 'लीप-वर्ष'; }
     var dot = S('circle', { cx: x, cy: y, r: 19, fill: i === 3 ? C.red : C.tur, stroke: C.ink, 'stroke-width': 4 }, g);
     var hh = Math.floor(HM[i]), mm = Math.round((HM[i] - hh) * 60), lab = DT[i] + ' ≈' + (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
-    var lt = S('text', { x: i === 3 ? x - 28 : x + 28, y: y + 10, 'text-anchor': i === 3 ? 'end' : 'start', 'font-family': 'NotoD', 'font-weight': 700, 'font-size': 26, fill: C.ink }, g); lt.textContent = lab;
+    var lt = S('text', { x: i === 3 ? x - 28 : x + 28, y: y + 10, 'text-anchor': i === 3 ? 'end' : 'start', 'font-family': 'NotoD', 'font-weight': 700, 'font-size': 26, fill: C.ink, stroke: '#FFF6E0', 'stroke-width': 9, 'paint-order': 'stroke' }, g); lt.textContent = lab;
     rows.push({ g: g, dot: dot }); })(i); }
   var CL = ['−18 घं (लीप)', '+6 घं', '+6 घं'];
   for (var i = 0; i < 3; i++) { (function (i) {
@@ -375,7 +375,7 @@ shot(tG10, function () { return DUR + 1; }, function (el) {
   return function (t) { var a = tG10(); vseek(v, ping(t - a, 5.8) + .1); pop(v.win, t, a - .1, 30); popS(pf, t, a + .05, 0); pop(hn, t, a + .2);
     for (var i = 0; i < 3; i++) { var w0 = [wk('g10', 'लाइक'), wk('g10', 'शेयर'), wk('g10', 'सब्सक्राइब')][i], on = t >= w0 - .05; bts[i].style.transform = 'scale(' + (on ? 1 + .14 * Math.max(0, 1 - (t - w0) * 4) : 1) + ')'; op(bts[i], on ? 1 : .35); }
     var cyc = (t - a) % 2.2; var s = u(cyc, 0, .45); st.style.opacity = t < a + .5 ? 0 : 1; st.style.visibility = st.style.opacity > 0 ? 'visible' : 'hidden'; st.style.transform = 'rotate(-4deg) scale(' + (1.5 - .5 * eo(s)) + ')'; var lv = u(cyc, 0, .45); st.style.opacity = t < a + .5 ? 0 : (.35 + .65 * lv);
-    op(ky, 1); var tr0 = a + 1.0; var rv = t >= tr0 - .1; v.win.style.visibility = rv ? 'hidden' : 'visible'; ky.style.visibility = rv ? 'hidden' : 'visible'; rc.style.visibility = rv ? 'visible' : 'hidden'; if (!rv) rcr.forEach(function (r) { op(r, 0); }); if (rv) { pop(rc, t, tr0, 30); rcr.forEach(function (r, i) { op(r, u(t, tr0 + .25 + i * .65, .3)); }); }
+    op(ky, 1); var tr0 = a + .5; var rv = t >= tr0 - .1; v.win.style.visibility = rv ? 'hidden' : 'visible'; ky.style.visibility = rv ? 'hidden' : 'visible'; rc.style.visibility = rv ? 'visible' : 'hidden'; if (!rv) rcr.forEach(function (r) { op(r, 0); }); if (rv) { pop(rc, t, tr0, 30); rcr.forEach(function (r, i) { op(r, u(t, tr0 + .2 + i * .4, .25)); }); }
     ky.style.display = rv ? 'none' : 'block'; };
 }, { full: true });
 
