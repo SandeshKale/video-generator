@@ -44,7 +44,7 @@ The rights-holder column is my reading of whose films these are, not something a
 | SFX (`audio/sfx/`, 9 WAV cues: coins, gong_hit, kick_deep, slice, tap, tick_glass, tick_metal, timpani_hit, whoosh_airy) | `tools/finish.py` calls them "earshot-bank foley" | **Unknown**: no source page or licence on the branch | Unknown |
 
 ## 3. Fact sources
-Already in `caption.md` ("First comment (sources)"): Sacnilk advance-booking reports (10 Dec 2026, 11:20 AM IST), release dates (Sacnilk; Hollywood Reporter India / Bollywood Hungama), RDJ as Doctor Doom (Rolling Stone, Variety, GamesRadar), IMAX vs Infinity Vision (Hollywood Reporter India, Esquire India), midnight shows (Sacnilk). I did not re-open any source for this sheet. The booking figures are a week old and rise daily (`caption.md` "Re-check before posting").
+Already in `caption.md` ("First comment (sources)"): Sacnilk final pre-release advance report (17 Dec 2026, 6 AM IST; Day 1 ₹120.05 Cr, total advance ₹250.49 Cr gross; tier B, via search snippets), release dates (Sacnilk; Hollywood Reporter India / Bollywood Hungama), RDJ as Doctor Doom (Rolling Stone, Variety, GamesRadar), IMAX vs Infinity Vision (Hollywood Reporter India, Esquire India), midnight shows (Sacnilk). I did not re-open any source for this sheet. The figures were refreshed on 17 Dec (`caption.md` "Re-check before posting").
 Two reel claims are tier B in `script.md` (no on-screen source): "पहली बार एक साथ" for the three teams, and Paul's holy war from Dune Messiah. If they stay, they fit the "reports ke mutabik" rule better than plain statements.
 
 ## 4. AI disclosure check

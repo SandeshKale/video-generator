@@ -16,7 +16,7 @@ Publish target 16 Dec 2026 (eve of Doomsday). Branch `claude/reel-dunesday`.
 | Avengers + Fantastic Four + X-Men together for the first time on screen | B | brief (Marvel/press); voiced as "पहली बार एक साथ" |
 | Dune: Part Three adapts Dune Messiah; Paul is Emperor ruling through a holy war that killed billions | B | brief; voiced as "अपने ही धर्मयुद्ध की कीमत" |
 Not used: any "surpassed Ramayana" comparison (excluded by the creator), box-office predictions, Day-1 projections, cast faces, trailers.
-**Re-check on 16 Dec:** the advance total (+~₹10 Cr/day) and the Day-1 figure; the chips say "₹155 Cr+" and "₹65 Cr+" with "10 DEC" as the as-of date: update the date and numbers (still "> 150" and "> 65" in the voice).
+**REFRESHED 17 Dec 2026 (supersedes the 10 Dec rows above):** Sacnilk final pre-release advance, read via search snippets (page not opened, tier B): Day 1 ₹120.05 Cr gross incl. blocked seats (₹108.72 Cr excl.), 25,718 shows, 6:00 AM 17 Dec; total advance ₹250.49 Cr gross (16 Dec) / ₹251.07 Cr excl. blocks (17 Dec). Voice now says "दो सौ पचास करोड़ के पार" and "एक सौ बीस करोड़ से ऊपर"; chips read "₹250 Cr+" and "₹120 Cr+" (bar 48 %), as-of "17 DEC, 6 AM". **Swap flags:** slots 07 (queue) and 17 (throne) are owed re-rolls, see `site/clips.js` `OWED` and `qa/reroll-prompts.md`; install with `tools/swap_clip.sh`.
 
 ## Style record (Lemo index)
 - **Style:** `news-package` (Broadcast News Package), vertical adaptation; **runner-up** `caption-news`; also considered `silkscreen-poster` (rejected: flat inks cannot carry photoreal clips) and `double-exposure` (animal silhouettes).
@@ -38,7 +38,7 @@ Per-scene primary family changes with every clip; no scene is photo+panel+text o
 | g1 hook | shot01 Doom push-in | "आयरन मैन अब विलेन है?" plate from frame 0; "Robert Downey Jr. → Doctor Doom" chip on the word डॉक्टर |
 | g2 | shot02 Doom + tapestry | timeline 2019 Endgame → 2026 Doomsday, "7 साल" |
 | g3 | shot03 team | three tiles AVENGERS / FANTASTIC FOUR / X-MEN, "पहली बार · एक साथ" stamp |
-| g4a | shot05 cinema | ₹155 Cr odometer (as-of 10 Dec, gross) + Day-1 bar (₹65 Cr+ = 42 %) |
+| g4a | shot05 cinema | ₹250 Cr odometer (as-of 17 Dec, gross) + Day-1 bar (₹120 Cr+ = 48 %) |
 | g4b | shot07 queue | 12:01 AM midnight-show clock |
 | g5 | shot09 sandworm | date board THU 17 DEC DOOMSDAY → FRI 18 DEC DUNE |
 | g6 | shot12 Paul | "डूम का साम्राज्य VS रेत का समुद्र", सैंडवर्म tag |

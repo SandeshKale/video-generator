@@ -20,7 +20,6 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>${ff('Barl
 .ai{position:absolute;right:150px;top:1540px;font:700 24px JB;color:#EEF2F6;border:2px solid #9AA7B4;padding:8px 12px;background:rgba(10,13,18,.9)}
 </style></head><body><div class="h l"></div><div class="h r"></div><div class="tl"></div>
 <div class="title">DUNESDAY</div><div class="sub">पहले <b>कौन</b> सी?</div>
-<div class="d1">17 DEC</div><div class="d2">18 DEC</div>
 <div class="chip"><i></i>nerdlogic.co</div><div class="ai">AI ART · फ़िल्म से नहीं</div></body></html>`;
 writeFileSync(R + 'cover.html', html);
 const br = await chromium.launch(); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
