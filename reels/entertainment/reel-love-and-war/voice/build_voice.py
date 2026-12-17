@@ -143,8 +143,11 @@ for gid, ids in GROUPS:
         for w in W[k+1:]: w[1] += sec; w[2] += sec
     gp = S[ids[0]].get('gap_pause', [])           # designed phrase pauses (s) put at the largest natural word gaps of the take; never a tempo change
     if gp and len(W) > 5:
-        gaps = sorted(range(1, len(W) - 2), key=lambda j: W[j+1][1] - W[j][2], reverse=True)[:len(gp)]
-        for j, sec in zip(sorted(gaps, reverse=True), sorted(gp, reverse=True)):
+        gi = S[ids[0]].get('gap_idx')
+        if gi: pairs = sorted(zip(gi, gp), reverse=True)           # explicit phrase boundaries (index of the word BEFORE the pause), chosen by hand
+        else:
+            gaps = sorted(range(1, len(W) - 2), key=lambda j: W[j+1][1] - W[j][2], reverse=True)[:len(gp)]; pairs = list(zip(sorted(gaps, reverse=True), sorted(gp, reverse=True)))
+        for j, sec in pairs:
             cut = int((W[j][2] + W[j+1][1]) / 2 * SR); f = int(.015 * SR)
             a = np.concatenate([a[:cut] * np.r_[np.ones(max(0, cut - f)), np.linspace(1, 0, min(f, cut))].astype('float32'), np.zeros(int(sec * SR), 'float32'), a[cut:] * np.r_[np.linspace(0, 1, f), np.ones(max(0, len(a) - cut - f))].astype('float32')])
             for w in W[j+1:]: w[1] += sec; w[2] += sec
