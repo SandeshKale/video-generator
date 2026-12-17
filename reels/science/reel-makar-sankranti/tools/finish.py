@@ -99,7 +99,7 @@ put(sfx, fx['click'], wk('g7b', '6'), .5); put(sfx, fx['whoosh'], wk('g7b', 'ल
 put(sfx, fx['bellhi'], wk('g8', 'पतंग'), .25); put(sfx, fx['click'], wk('g8', 'तिल-गुड़', 0), .5); put(sfx, fx['click'], wk('g8', 'तिल-गुड़', 1), .5); put(sfx, fx['bellhi'], wk('g8', 'सूरज'), .25)
 put(sfx, fx['click'], wk('g9', '14'), .55); put(sfx, fx['click'], wk('g9', '15'), .55); put(sfx, fx['click'], wk('g9', 'कमेंट'), .55); put(sfx, fx['whoosh'], wk('g9', 'भेजो') - .2, .35)
 for w in ('लाइक', 'शेयर', 'सब्सक्राइब'): put(sfx, fx['click'], wk('g10', w), .7)
-put(sfx, fx['thud'], G['g10']['start'] + .55, .3)                           # recap card replaces the clip
+put(sfx, fx['thud'], G['g10']['start'] - .35, .3)                           # recap card replaces the clip
 # a quiet tap + airy swish on every picture cut
 CUTS = json.load(open(A + '/cuts.json')) if os.path.exists(A + '/cuts.json') else []
 for c in CUTS: put(sfx, fx['click'], c, .3); put(sfx, lp(fx['whoosh'], 3000), c - .2, .12)
