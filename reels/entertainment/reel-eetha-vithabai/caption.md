@@ -1,6 +1,6 @@
 # Caption, hashtags, Facebook caption, sources, alt text, YouTube Shorts sheet — ईथा: किसकी कहानी?
 
-> **STATUS (Tue 15 Dec 2026):** box-office line re-voiced and on-screen chip updated to the Sacnilk 15 Dec figures (day 11, Mon 14 Dec: India net ₹5.25 cr, total India net ₹91.50 cr). Still for the director before posting: (1) re-check the family-dispute status today; (2) credits in the first comment are filled; (3) give the MP4 one listen (voice and mix were measured, not auditioned; ghungroo word flagged in Open items).
+> **STATUS (Thu 17 Dec 2026, round-4 build; box-office figures are still the Sacnilk 15 Dec ones, dated on screen — re-check before posting):** box-office line re-voiced and on-screen chip updated to the Sacnilk 15 Dec figures (day 11, Mon 14 Dec: India net ₹5.25 cr, total India net ₹91.50 cr). Still for the director before posting: (1) re-check the family-dispute status today; (2) credits in the first comment are filled; (3) give the MP4 one listen (voice and mix were measured, not auditioned; ghungroo word flagged in Open items).
 
 ## Instagram caption (हिंदी + English)
 ईथा: फ़िल्म में दिखाई गई तमाशा कलाकार की कहानी, और एक बड़ा सवाल 🎬
@@ -71,4 +71,4 @@ A 60-second vertical Hindi film explainer about the film Eetha, with Hindi voice
 ## Open items
 1. **Box-office line** (scene g4) was re-voiced on 15 Dec with the Sacnilk day-11 figure (₹91.50 cr India net) and the chip matches. If the figure changes again before posting, edit `BOX` in `site/index.html`, re-roll the g4 take with `RETRY=g4 python3 voice/build_voice.py 1.0` and re-render 12–18 s.
 2. **shot02** (garbled pseudo-Devanagari over the arch and left wall, also in the director's re-roll): the delivered cut uses a tight lower punch-crop on the gate and devotees in two short windows, so no lettering is legible on screen (checked on full-size frames of the final MP4). If a clean take arrives: replace `site/v/s02.webm` (re-run `tools/prep_clips.sh`), set that sequence entry back to sc 1.0, org null, oy 0, and re-render 10–14 s.
-3. Voice and mix were measured but **not auditioned by ear**. Please listen once to the ghungroo word (about 20 s; Whisper heard it as "ghumru" in several takes, the shipped take is the best of 8 tries) and to "नर्डलॉजिक डॉट सी ओ" (about 54 s).
+3. Voice and mix were measured but **not auditioned by ear**. Please listen once to the ghungroo word (about 20 s; the 17 Dec take was re-chosen because both the small Hindi Whisper and large-v3 write "घुंगरू" for it; earlier takes were heard as "ghumru"/"गुंगु"), to "ठुकराया" (hook, ≈1.6 s) and to "नर्डलॉजिक डॉट सी ओ" (about 54 s). All three pass two recognisers but have not been heard by a person.
