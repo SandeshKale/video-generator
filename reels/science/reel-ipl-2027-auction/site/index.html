@@ -84,7 +84,7 @@ A(s2, 'm', 'left:24px;top:16px;font-size:28px;color:' + INK, 'PATHIRANA · MI ·
 var g2bid = SQ(s2, X2, Y2 - Q28, Q28, Q28, VL, '', 40), g2rec = SQ(s2, X2, Y2 - Q18, Q18, Q18, LS, '', 40), g2cap = A(s2, 'm', 'left:' + (X2 + 10) + 'px;top:' + (Y2 - Q28 + 8) + 'px;font-size:28px;color:' + INK + ';white-space:nowrap', 'सीमा ₹18 Cr');
 var g2r1 = ROW(s2, 400, 70, VL, 'बोली', '₹28 Cr'), g2r2 = ROW(s2, 400, 210, LS, 'हाथ में', '₹18 Cr'), g2r3 = ROW(s2, 400, 350, VL, 'BCCI कल्याण कोष', '₹10 Cr', VI);
 // ---- g3: Pathirana and Baker, same limit
-var s3 = SHEET(250, 540), P24 = sd(24), X3a = 30, X3b = 30 + P28 + 44, Y3 = 450;
+var s3 = SHEET(250, 570), P24 = sd(24), X3a = 30, X3b = 30 + P28 + 44, Y3 = 450;
 A(s3, 'm', 'left:24px;top:16px;font-size:28px;color:' + INK, 'बोली → हाथ में · ₹ करोड़');
 var g3a = [SQ(s3, X3a, Y3 - P28, P28, P28, VL, '', 40), SQ(s3, X3a, Y3 - P18, P18, P18, LS, '18', 64)], g3b = [SQ(s3, X3b, Y3 - P24, P24, P24, VL, '', 40), SQ(s3, X3b, Y3 - P18, P18, P18, LS, '18', 64)];
 var g3la = A(s3, 'o', 'left:' + X3a + 'px;top:' + (Y3 - P28 - 66) + 'px;font-size:52px;color:' + INK + ';white-space:nowrap', '28 → 18'), g3lb = A(s3, 'o', 'left:' + X3b + 'px;top:' + (Y3 - P24 - 66) + 'px;font-size:52px;color:' + INK + ';white-space:nowrap', '24 → 18');
@@ -98,12 +98,12 @@ var g4sq = A(s4, 'sq o', 'left:' + X4 + 'px;top:' + (Y4 - BASE4) + 'px;width:' +
 var g4bl = A(s4, 'm', 'left:' + (X4 + BASE4 + 14) + 'px;top:' + (Y4 - BASE4 - 4) + 'px;font-size:28px;color:' + INK + ';white-space:nowrap', 'बेस ₹30 लाख');
 var g4t1 = A(s4, 'o', 'left:300px;top:90px;font-size:46px;color:' + INK + ';white-space:nowrap', '₹0.30 Cr → ₹19.75 Cr'), g4t2 = A(s4, 'o', 'left:300px;top:190px;font-size:68px;color:' + VI + ';white-space:nowrap', 'पूरे ₹19.75 Cr');
 // ---- g5: bid vs hand-in-pocket for all three, to scale
-var s5 = SHEET(250, 560), BS = 11, BW = 78, BG = 8, GGAP = 52, Y5 = 470, G5 = [['PATHIRANA', 28, 18], ['BAKER', 24, 18], ['JOON', 19.75, 19.75]], g5b = [], g5r = [], g5n = [];
+var s5 = SHEET(250, 560), BS = 11, BW = 78, BG = 8, GGAP = 52, Y5 = 440, G5 = [['PATHIRANA', 28, 18], ['BAKER', 24, 18], ['JOON', 19.75, 19.75]], g5b = [], g5r = [], g5n = [];
 A(s5, 'm', 'left:24px;top:16px;font-size:28px;color:' + INK, 'बोली (हल्का) · हाथ में (गाढ़ा)');
 G5.forEach(function (p, i) { var x = 30 + i * (2 * BW + BG + GGAP); g5b.push(A(s5, 'a', 'left:' + x + 'px;width:' + BW + 'px;background:' + (i === 2 ? LS : VL), '')); g5r.push(A(s5, 'a', 'left:' + (x + BW + BG) + 'px;width:' + BW + 'px;background:' + LS, '')); g5n.push(A(s5, 'm', 'left:' + x + 'px;top:' + (Y5 + 12) + 'px;font-size:28px;color:' + INK + ';white-space:nowrap', p[0])); });
 var g5v = G5.map(function (p, i) { var x = 30 + i * (2 * BW + BG + GGAP); return [A(s5, 'o', 'left:' + x + 'px;font-size:36px;color:' + INK + ';white-space:nowrap', String(p[1])), A(s5, 'o', 'left:' + (x + BW + BG) + 'px;font-size:36px;color:' + INK + ';white-space:nowrap', String(p[2]))]; });
-var g5star = A(s5, 'a o', 'left:' + (30 + 2 * (2 * BW + BG + GGAP) + BW + BG + 8) + 'px;top:' + (Y5 - 19.75 * BS - 96) + 'px;width:64px;height:64px;border-radius:50%;background:' + VI + ';color:' + P + ';font-size:44px;display:flex;align-items:center;justify-content:center', '★');
-var g5t = A(s5, 'h', 'left:24px;top:' + (Y5 + 52) + 'px;width:720px;font-size:40px;color:' + VI, 'सबसे ज़्यादा हाथ में: ₹19.75 Cr');
+var g5star = A(s5, 'a o', 'left:' + (30 + 2 * (2 * BW + BG + GGAP) + BW + BG + 8) + 'px;top:' + (Y5 - 19.75 * BS - 128) + 'px;width:64px;height:64px;border-radius:50%;background:' + VI + ';color:' + P + ';font-size:44px;display:flex;align-items:center;justify-content:center', '★');
+var g5t = A(s5, 'h', 'left:24px;top:' + (Y5 + 50) + 'px;width:720px;font-size:40px;color:' + VI, 'सबसे ज़्यादा हाथ में: ₹19.75 Cr');
 // ---- g6: purse per slot (Lucknow 50.85 / 8 = 6.36, Gujarat 8.75 / 3 = 2.92), shapes to scale
 var K = 50, LSQ = Math.round(K * Math.sqrt(50.85)), SLL = Math.round(K * Math.sqrt(50.85 / 8)), GSQ = Math.round(K * Math.sqrt(8.75)), SLG = Math.round(K * Math.sqrt(8.75 / 3));
 var s6 = SHEET(250, 540), SLR = LSQ / 8, g6l = [], g6g = [];
@@ -152,7 +152,7 @@ function render(t) {
   function vis(arr, v) { arr.forEach(function (e) { show(e, v); }); }
   function popA(arr, t, t0, o) { var p = 0; arr.forEach(function (e) { p = pop(e, t, t0, o) || p; }); return p; }
   if (gId === 'g1') {
-    show(s1, true); s1.style.opacity = 1; var cA = SW('g1', 'अट्ठा|28|अठ्ठा', 0, .02), cB = SW('g1', 'अठार|18|अठा', 0, .17), cC = SW('g1', 'उन्नीस|19', 0, .4), cS = SW('g1', 'सबसे', 0, .8);
+    show(s1, true); s1.style.opacity = 1; var cA = SW('g1', 'अथाइस|अट्ठा|28', 0, .02), cB = SW('g1', 'अथारा|अठार|18', 0, .17), cC = SW('g1', 'उन्नीस|19', 0, .4), cS = SW('g1', 'सब', 0, .8);
     function pulse(e, tc, org) { var v = 1 + .045 * Math.sin(Math.PI * u(t, tc, .35)); e.style.transform = 'scale(' + v + ')'; e.style.transformOrigin = org || '0 100%'; }
     pulse(g1bid, cA); pulse(g1rec, cB); pulse(g1b, cC); g1l1.style.opacity = f0 ? 1 : .35 + .65 * u(t, cB, .25); g1l2.style.opacity = f0 ? 1 : .35 + .65 * u(t, cC, .25); g1sur.style.opacity = f0 ? 1 : u(t, cB, .3);
   } else if (gId === 'g2') {
@@ -160,7 +160,7 @@ function render(t) {
     pop(g2bid, t, gs('g2') + .08, { d: .4, sc: .3 }); g2bid.style.transformOrigin = '0 100%'; pop(g2rec, t, c2 - .1, { d: .4, sc: .3 }); g2rec.style.transformOrigin = '0 100%'; show(g2cap, t >= c2 - .1);
     popA(g2r1, t, gs('g2') + .3, { d: .35, sc: 0, dy: 20 }); popA(g2r2, t, c2 - .05, { d: .35, sc: 0, dy: 20 }); popA(g2r3, t, c2 + .45, { d: .35, sc: 0, dy: 20 });
   } else if (gId === 'g3') {
-    show(s3, true); pop(s3, t, gs('g3') - .05, { d: .3, sc: 0, dy: 24 }); var cd = SW('g3', 'दस', 0, .15), cb = SW('g3', 'सोनी|बेकर', 0, .5), cs = SW('g3', 'चौबीस|24', 0, .65);
+    show(s3, true); pop(s3, t, gs('g3') - .05, { d: .3, sc: 0, dy: 24 }); var cd = SW('g3', 'दस|10', 0, .15), cb = SW('g3', 'सोनी|बेकर', 0, .5), cs = SW('g3', 'चौबीस|24', 0, .65);
     popA(g3a, t, gs('g3') + .08, { d: .4, sc: .3 }); g3a.forEach(function (e) { e.style.transformOrigin = '0 100%'; }); show(g3la, true); show(g3na, true); pop(g3sa, t, cd, { d: .35, sc: 0, dy: 16 });
     popA(g3b, t, cb - .05, { d: .4, sc: .3 }); g3b.forEach(function (e) { e.style.transformOrigin = '0 100%'; }); pop(g3lb, t, cb - .05, { d: .3, sc: 0, dy: 10 }); pop(g3nb, t, cb - .05, { d: .3, sc: 0, dy: 10 }); pop(g3sb, t, cs, { d: .35, sc: 0, dy: 16 });
   } else if (gId === 'g4') {
@@ -168,18 +168,18 @@ function render(t) {
     show(g4cap, true); show(g4capl, true); g4sq.style.width = sz + 'px'; g4sq.style.height = sz + 'px'; g4sq.style.top = (Y4 - sz) + 'px'; g4sq.style.fontSize = (gp > .6 ? 60 : 0) + 'px'; show(g4bl, gp < .2); g4bl.style.opacity = u(t, tBase - .1, .3);
     pop(g4t1, t, tBase, { d: .35, sc: 0, dy: 14 }); pop(g4t2, t, tBol + .9, { d: .4, sc: .3 }); g4t2.style.transformOrigin = '0 50%';
   } else if (gId === 'g5') {
-    show(s5, true); pop(s5, t, gs('g5') - .05, { d: .3, sc: 0, dy: 24 }); var tS = SW('g5', 'सबसे', 0, .1), tN = SW('g5', 'नहीं|बड़ी', 0, .5);
+    show(s5, true); pop(s5, t, gs('g5') - .05, { d: .3, sc: 0, dy: 24 });
     G5.forEach(function (p, i) { var u1 = eo(u(t, gs('g5') + .1 + i * .18, .6)), u2 = eo(u(t, gs('g5') + .45 + i * .18, .6)), hb = p[1] * BS * u1, hr = p[2] * BS * u2; show(g5b[i], u1 > 0); show(g5r[i], u2 > 0); show(g5n[i], true); g5b[i].style.top = (Y5 - hb) + 'px'; g5b[i].style.height = hb + 'px'; g5r[i].style.top = (Y5 - hr) + 'px'; g5r[i].style.height = hr + 'px'; g5v[i][0].style.top = (Y5 - hb - 46) + 'px'; g5v[i][1].style.top = (Y5 - hr - 46) + 'px'; g5v[i][0].style.opacity = u1; g5v[i][1].style.opacity = u2; show(g5v[i][0], u1 > 0); show(g5v[i][1], u2 > 0); });
     var sp = pop(g5star, t, gs('g5') + 1.5, { d: .4, sc: .5 }); if (sp) g5star.style.transform += ' rotate(' + (Math.sin(t * 3) * 8) + 'deg)'; pop(g5t, t, gs('g5') + 1.7, { d: .35, sc: 0, dy: 12 });
   } else if (gId === 'g6') {
     show(s6, true); pop(s6, t, gs('g6') - .05, { d: .3, sc: 0, dy: 24 }); var tG = SW('g6', 'गुजरा|गुजरात', 0, .55) - .1, tL = SW('g6', 'लखनऊ|लक्न', 0, .25), tH = SW('g6', 'छह|च्यह|6', 0, .4), tD = SW('g6', 'दो|2', 0, .8);
     var gph = t >= tG;
-    show(g6sqL, !gph); g6l.forEach(function (e, i) { show(e, !gph); e.style.opacity = u(t, tL + i * .09, .2); }); show(g6tL, !gph); show(g6dL, !gph); show(g6sL, !gph); show(g6nL, !gph); g6tL.style.opacity = u(t, gs('g6') + .1, .3); g6dL.style.opacity = u(t, tL + .3, .3); var lp = pop(g6sL, t, tH - .1, { d: .4, sc: .4 }); g6sL.style.transformOrigin = '0 100%'; if (!lp) show(g6sL, false); show(g6nL, !gph && !!lp);
+    show(g6sqL, !gph); g6l.forEach(function (e, i) { show(e, !gph); e.style.opacity = u(t, tL + i * .09, .2); }); show(g6tL, !gph); show(g6dL, !gph); show(g6sL, !gph); show(g6nL, !gph); g6tL.style.opacity = u(t, gs('g6') + .1, .3); g6dL.style.opacity = u(t, tL + .3, .3); var lp = pop(g6sL, t, tH - .1, { d: .4, sc: .4 }); g6sL.style.transformOrigin = '0 100%'; if (!lp || gph) show(g6sL, false); show(g6nL, !gph && !!lp);
     show(g6gh, gph); show(g6sqG, gph); g6g.forEach(function (e, i) { show(e, gph); e.style.opacity = u(t, tG + .1 + i * .15, .25); }); show(g6tG, gph); show(g6dG, gph); show(g6ghs, gph); show(g6sG, gph); show(g6nG, gph);
     if (gph) { g6tG.style.opacity = u(t, tG, .3); g6dG.style.opacity = u(t, tG + .3, .3); g6gh.style.opacity = .6 * u(t, tG, .3); g6ghs.style.opacity = .6 * u(t, tD - .2, .2); var gp2 = pop(g6sG, t, tD - .05, { d: .4, sc: .4 }); g6sG.style.transformOrigin = '0 100%'; if (!gp2) show(g6sG, false); show(g6nG, !!gp2); }
   } else if (gId === 'g7') {
     show(s7, true); pop(s7, t, gs('g7') - .05, { d: .3, sc: 0, dy: 24 }); pop(g7a, t, gs('g7') + .05, { d: .4, sc: .4 }); g7a.style.transformOrigin = '0 100%';
-    var tgu = SW('g7', 'दो|2', 0, .2), t22 = SW('g7', 'गुना', 0, .45);
+    var tgu = SW('g7', 'दो|2', 0, .2), t22 = SW('g7', 'गुना|गुणा', 0, .45);
     show(g7eq, t >= tgu - .2); g7eq.style.opacity = u(t, tgu - .2, .25); pop(g7b[0], t, tgu - .15, { d: .35, sc: .3 }); pop(g7b[1], t, t22 - .45, { d: .35, sc: .3 }); pop(g7b[2], t, t22 - .15, { d: .35, sc: .3 }); g7b.forEach(function (e) { e.style.transformOrigin = '0 100%'; });
     var xp = pop(g7x, t, t22 - .05, { d: .45, sc: .5 }); if (xp) g7x.style.transform += ' rotate(' + (-3 + Math.sin(t * 4) * 1.2) + 'deg)';
   } else if (gId === 'g8') {

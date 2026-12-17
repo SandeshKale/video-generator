@@ -85,10 +85,10 @@ CUTS = [gs_('g2') - .1, gs_('g3') - .1, gs_('g4') - .1, gs_('g5') - .1, gs_('g6'
 for c in CUTS:
     put(sfx, fx['whoosh_airy'], c - .30, .30); put(sfx, fx['tap'], c, .4)        # the compass circle grows, the new clip starts as it closes
 put(sfx, fx['kick_deep'], .05, .5)
-put(sfx, fx['tick_metal'], SWf('g1', 'अट्ठा|28|अठ्ठा', 0, .02) + .02, .5); put(sfx, fx['tick_glass'], SWf('g1', 'अठार|18|अठा', 0, .17), .5); put(sfx, fx['tick_metal'], SWf('g1', 'उन्नीस|19', 0, .4), .45); put(sfx, fx['tap'], SWf('g1', 'सबसे', 0, .8), .4)
+put(sfx, fx['tick_metal'], SWf('g1', 'अथाइस|अट्ठा|28', 0, .02) + .02, .5); put(sfx, fx['tick_glass'], SWf('g1', 'अथारा|अठार|18', 0, .17), .5); put(sfx, fx['tick_metal'], SWf('g1', 'उन्नीस|19', 0, .4), .45); put(sfx, fx['tap'], SWf('g1', 'सब', 0, .8), .4)
 c2 = SWf('g2', 'अठार|18', 0, .8)
 put(sfx, fx['tick_glass'], gs_('g2') + .08, .4); put(sfx, fx['tick_metal'], gs_('g2') + .3, .3); put(sfx, fx['tick_glass'], c2 - .1, .5); put(sfx, fx['tick_metal'], c2 - .05, .3); put(sfx, fx['tap'], c2 + .45, .45)
-put(sfx, fx['tick_glass'], SWf('g3', 'दस', 0, .15), .45); put(sfx, fx['tick_metal'], SWf('g3', 'सोनी|बेकर', 0, .5) - .05, .45); put(sfx, fx['tick_glass'], SWf('g3', 'चौबीस|24', 0, .65), .4)
+put(sfx, fx['tick_glass'], SWf('g3', 'दस|10', 0, .15), .45); put(sfx, fx['tick_metal'], SWf('g3', 'सोनी|बेकर', 0, .5) - .05, .45); put(sfx, fx['tick_glass'], SWf('g3', 'चौबीस|24', 0, .65), .4)
 tb = SWf('g4', 'बोली', 0, .5); put(sfx, fx['tick_metal'], SWf('g4', 'बेस', 0, .3), .4)
 for i in range(5): put(sfx, fx['tick_glass'], tb + .2 + i * .24, .2 + .05 * i)
 put(sfx, fx['timpani_hit'], tb + 1.4, .45); put(sfx, fx['coins'], tb + .9, .3)
@@ -99,7 +99,7 @@ for i in range(8): put(sfx, fx['tick_glass'], tL + i * .09, .2 if i % 2 else .28
 put(sfx, fx['tick_metal'], SWf('g6', 'छह|च्यह|6', 0, .4) - .1, .45); tG = SWf('g6', 'गुजरा|गुजरात', 0, .55) - .1
 for i in range(3): put(sfx, fx['tick_glass'], tG + .1 + i * .15, .3)
 put(sfx, fx['tick_metal'], SWf('g6', 'दो|2', 0, .8) - .05, .45)
-put(sfx, fx['tick_glass'], SWf('g7', 'दो|2', 0, .2) - .15, .4); put(sfx, fx['timpani_hit'], SWf('g7', 'गुना', 0, .45) - .05, .5)
+put(sfx, fx['tick_glass'], SWf('g7', 'दो|2', 0, .2) - .15, .4); put(sfx, fx['timpani_hit'], SWf('g7', 'गुना|गुणा', 0, .45) - .05, .5)
 put(sfx, fx['tick_metal'], gs_('g8') + .1, .45); put(sfx, fx['tick_glass'], gs_('g8') + .3, .4)
 put(sfx, fx['tick_glass'], SWf('g9', 'दोस्त', 0, .1) - .1, .45)
 put(sfx, fx['kick_deep'], SWf('g9', 'लाइक', 0, .55) - .8, .6); put(sfx, fx['tap'], SWf('g9', 'लाइक', 0, .55) - .2, .35)
