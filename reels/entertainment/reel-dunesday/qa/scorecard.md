@@ -45,3 +45,18 @@ Re-roll prompts: `qa/reroll-prompts.md`. Honest labelling (every frame "AI VIDEO
 
 ## Gates run
 Overlay lint, pixel safe-zone, Devanagari proof-read, clip physics/realism notes (`qa/clip-gates.md`), motion measured by frame differences, frames either side of all 11 wipes, 360 px legibility, earshot critique, decode check.
+
+## Update — 17 Dec 2026 (refresh pass, independent re-review of the final reel.mp4)
+**Verdict: DO NOT SHIP.** Single blocker: Realism 5. The sandworm (~26–40 s, lizard-like mouth), the stained-robe Paul figure (~36–40 s), the runners (~28–33 s) and the owed placeholder shots 07 (queue) and 17 (throne) need new Grok clips. Prompts: `qa/reroll-prompts.md`; install each with `tools/swap_clip.sh <NN> <new.mp4>` (slots 07 and 17 are swappable and flagged in `site/clips.js`), then re-render, re-mix and re-run the gates.
+
+| Axis | Score | Evidence |
+|---|---|---|
+| Hook | 8 | Frame 0 already carries the Doom mask and the headline. |
+| Story | 8 | Reads with sound off. |
+| Motion | 7 | Some near-static pushes (the 7-year card, closing mask). |
+| Voice | 7 cap | Not auditioned. Every group is 2.96–3.53 words/s; g4/g7 re-rolled and read back by large-v3 (250 Cr, 120 Cr, IMAX, Infinity Vision). g7 medium-Whisper coverage 0.92 (below 0.93 on the medium model only). |
+| Mix | 7 cap | Not auditioned. −14.0 LUFS, −1.2 dBTP; voice over music median 27.5 dB, p10 22.3, min 13.8 dB (was 5.0). |
+| Polish | 7 | End card verified by eye (atom logo, nerdlogic.co, LIKE/SHARE/SUBSCRIBE); shot 17 is soft. |
+| Realism | 5 | See blocker. |
+
+Refreshed figures (tier B, Sacnilk via search snippets, 17 Dec 6 AM): advance ₹250 Cr+ gross, Day 1 ₹120 Cr+ (48 %). File: 1080×1920, 30 fps, 60.000 s, stereo, 46.5 MB, decodes clean. Not checked: every cut at full size; pronunciation of "डूम्सडे" and the CTA brand needs one human listen.
