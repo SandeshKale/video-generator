@@ -175,23 +175,23 @@ function sq(x) { return Math.min(1, Math.max(0, x)); }
 seq([
   /* g1 hook: bright face close-up from frame 0 (top origin so the eyes sit under the ticket), then the blue-saree dancer on "पर क्यों?" */
   { f: 's07', at: 0, off: .1, sc: 1.3, org: '50% 0%', drift: .09, tint: '#ffe9c8', filt: 'brightness(1.14) saturate(1.06)' },
-  { f: 's22', at: WS('g1', 9), off: 2.3, sc: 1.25, org: '50% 0%', drift: .05, tint: '#f1d0a6' },
+  { f: 's22', at: WS('g1', 9), off: 1.4, sc: 1.25, org: '50% 0%', drift: .05, tint: '#f1d0a6' },
   /* g2 */
   { f: 's17', at: A.g2, off: 0, sc: 1.04, tint: '#f1cfa0', wipe: true },
   { f: 's01', at: WS('g2', 9), off: 0, sc: 1.0, oy: 30, tint: '#f1d0a6' },
   /* g3: cast beat, no performer on screen (empty film set) */
   { f: 's14', at: A.g3, off: .6, flip: true, sc: 1.3, ox: -50, oy: 10, tint: '#f1d0a6' },
-  { f: 's14', at: WS('g3', 8) - .1, off: 3.0, sc: 1.55, org: '90% 62%', ox: -110, oy: 10, tint: '#f6d9b0' },
+  { f: 's14', at: WS('g3', 8) - .1, off: 3.0, sc: 1.55, org: '90% 62%', ox: -40, oy: 10, tint: '#f6d9b0' },
   /* g4 */
   { f: 's12', at: A.g4, off: 0, sc: 1.12, oy: -110, tint: '#f6d4a0' },
   /* g5 */
   { f: 's03g', at: A.g5, off: 0, sc: 1.03, tint: '#f3d9ac', wipe: true },
   { f: 's05', at: WS('g5', 14) - .2, off: .1, sc: 1.08, oy: -370, tint: '#f6dcb8' },   /* lifted so the dholki drum and the hands on it sit above the caption band (the bottom edge stays under the solid scrim) */
   { f: 's09', at: WS('g5', 16) - .05, off: .3, sc: 1.05, tint: '#f1c8a0' },
-  { f: 's12', at: WS('g5', 18) - .15, off: 3.6, flip: true, sc: 1.4, org: '65% 60%', oy: -150, tint: '#f6d4a0' },
+  { f: 's12', at: WS('g5', 18) - .15, off: 3.6, flip: true, sc: 1.4, org: '50% 60%', oy: -150, tint: '#f6d4a0' },
   /* g6 */
-  { f: 's22', at: A.g6, off: 1.1, sc: 1.06, tint: '#f1d0a6' },
-  { f: 's17', at: WS('g6', 10), off: .9, rate: .85, flip: true, sc: 1.06, tint: '#f1cfa0' },
+  { f: 's22', at: A.g6, off: .3, sc: 1.06, tint: '#f1d0a6' },
+  { f: 's17', at: WS('g6', 10), off: .3, rate: .7, flip: true, sc: 1.06, tint: '#f1cfa0' },
   /* g7 */
   { f: 's15', at: A.g7, off: 0, sc: 1.02, tint: '#d9e4f0', wipe: true, drift: .05 },
   { f: 's15', at: WS('g7', 7), off: 3.0, sc: 1.12, ox: 30, tint: '#d9e4f0', drift: .05 },
@@ -204,7 +204,7 @@ seq([
     clipf: function (t) { return 'inset(0 0 0 ' + (100 - 50 * eo(sq((t - tR) / .45))) + '%)'; } },
   /* g9 */
   { f: 's14', at: A.g9, off: 3.6, rate: .6, sc: 1.06, org: '50% 40%', tint: '#d4dcdc', wipe: true },
-  { f: 's07', at: WS('g9', 12), off: 2.7, flip: true, sc: 1.2, org: '50% 0%', tint: '#e6d2c0' },
+  { f: 's07', at: WS('g9', 12), off: 2.7, flip: true, sc: 1.34, org: '50% 0%', tint: '#e6d2c0' },
   /* g10 */
   { f: 's01', at: A.g10, off: .3, flip: true, sc: 1.06, tint: '#e9cfae', wipe: true },
   { f: 's20', at: WS('g10', 11), off: 0, sc: 1.02, tint: '#f6dcb0' },
@@ -362,8 +362,8 @@ seq([
   ovEl(tE + .15, DUR + 1, nm, function (t, e) { pop(e, t, tE + .15, .4, 26); });
   var sub = H('div', 'mk', 'फ़िल्म, विज्ञान और टेक — आसान भाषा में', 'left:150px;top:850px;width:768px;text-align:center;font-size:36px;color:#F6E7C8;text-shadow:0 3px 14px rgba(0,0,0,.8)');
   ovEl(tE + .3, DUR + 1, sub, function (t, e) { pop(e, t, tE + .3, .4, 20); });
-  var br = H('div', null, null, 'left:150px;top:960px;width:768px;height:110px;display:flex;gap:22px'); br.dataset.d = 'flex';
-  var BT = [['लाइक', 'heart'], ['शेयर', 'share-2'], ['सब्सक्राइब', 'ticket']]; var bw = [208, 208, 308];
+  var br = H('div', null, null, 'left:150px;top:960px;width:732px;height:110px;display:flex;gap:22px'); br.dataset.d = 'flex';
+  var BT = [['लाइक', 'heart'], ['शेयर', 'share-2'], ['सब्सक्राइब', 'ticket']]; var bw = [196, 196, 296];
   BT.forEach(function (b, i) { var w = H('div', 'tkw', null, 'width:' + bw[i] + 'px;height:110px', br); H('div', 'tk mk', '<span style="display:flex;align-items:center;gap:10px">' + IC(b[1], 'width:38px;height:38px') + b[0] + '</span>', 'width:100%;height:100%;background:#F2A81D;color:#1A0E1F;font-size:38px;display:flex;align-items:center;justify-content:center;white-space:nowrap', w); });
   ovEl(tE + .5, DUR + 1, br, function (t, e) { pop(e, t, tE + .5, .4, 30); for (var i = 0; i < 3; i++) { var ph = ((t - tE - .5 - i * .5) % 1.5 + 1.5) % 1.5; var k = ph < .45 ? Math.sin(ph / .45 * Math.PI) : 0; e.children[i].style.transform = 'scale(' + (1 + .09 * k) + ')'; e.children[i].style.filter = 'drop-shadow(0 0 ' + (24 * k) + 'px rgba(242,168,29,.95))'; } });
   var hl = hb('<div class="mk" style="font-size:30px;text-align:center">पूरी कहानी में दोनों पक्ष रखे हैं</div>', 'left:150px;top:1120px;width:768px', true);
