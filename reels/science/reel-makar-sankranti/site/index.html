@@ -375,7 +375,7 @@ shot(tG10, function () { return DUR + 1; }, function (el) {
   return function (t) { var a = tG10(); vseek(v, ping(t - a, 5.8) + .1); pop(v.win, t, a - .1, 30); popS(pf, t, a + .05, 0); pop(hn, t, a + .2);
     for (var i = 0; i < 3; i++) { var w0 = [wk('g10', 'लाइक'), wk('g10', 'शेयर'), wk('g10', 'सब्सक्राइब')][i], on = t >= w0 - .05; bts[i].style.transform = 'scale(' + (on ? 1 + .14 * Math.max(0, 1 - (t - w0) * 4) : 1) + ')'; op(bts[i], on ? 1 : .35); }
     var cyc = (t - a) % 2.2; var s = u(cyc, 0, .45); st.style.opacity = t < a + .5 ? 0 : 1; st.style.visibility = st.style.opacity > 0 ? 'visible' : 'hidden'; st.style.transform = 'rotate(-4deg) scale(' + (1.5 - .5 * eo(s)) + ')'; var lv = u(cyc, 0, .45); st.style.opacity = t < a + .5 ? 0 : (.35 + .65 * lv);
-    op(ky, 1); var tr0 = a + 1.5; var rv = t >= tr0 - .1; v.win.style.visibility = rv ? 'hidden' : 'visible'; ky.style.visibility = rv ? 'hidden' : 'visible'; rc.style.visibility = rv ? 'visible' : 'hidden'; if (!rv) rcr.forEach(function (r) { op(r, 0); }); if (rv) { pop(rc, t, tr0, 30); rcr.forEach(function (r, i) { op(r, u(t, tr0 + .3 + i * .9, .3)); }); }
+    op(ky, 1); var tr0 = a + 1.0; var rv = t >= tr0 - .1; v.win.style.visibility = rv ? 'hidden' : 'visible'; ky.style.visibility = rv ? 'hidden' : 'visible'; rc.style.visibility = rv ? 'visible' : 'hidden'; if (!rv) rcr.forEach(function (r) { op(r, 0); }); if (rv) { pop(rc, t, tr0, 30); rcr.forEach(function (r, i) { op(r, u(t, tr0 + .25 + i * .65, .3)); }); }
     ky.style.display = rv ? 'none' : 'block'; };
 }, { full: true });
 

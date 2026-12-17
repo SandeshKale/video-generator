@@ -95,10 +95,11 @@ put(sfx, fx['click'], wk('g5', 'इकतीस'), .55); put(sfx, fx['bell'], wk
 tc0 = wk('g6', 'आधा') - .2
 for i in range(0, 24, 3): put(sfx, fx['click'], tc0 + i * (2.9 / 24), .22)       # the 24 half-minute cells fill
 put(sfx, fx['whoosh'], wk('g7', 'खिसक') - .4, .3); put(sfx, fx['bell'], wk('g7', 'चौबीस', 1), .3)
+put(sfx, fx['click'], wk('g7b', '6'), .5); put(sfx, fx['whoosh'], wk('g7b', 'लीप') - .2, .3); put(sfx, fx['thud'], wk('g7b', 'रात'), .45); put(sfx, fx['bell'], wk('g7b', '15'), .3)   # 6 h late, leap-year jump back, lands at night
 put(sfx, fx['bellhi'], wk('g8', 'पतंग'), .25); put(sfx, fx['click'], wk('g8', 'तिल-गुड़', 0), .5); put(sfx, fx['click'], wk('g8', 'तिल-गुड़', 1), .5); put(sfx, fx['bellhi'], wk('g8', 'सूरज'), .25)
 put(sfx, fx['click'], wk('g9', '14'), .55); put(sfx, fx['click'], wk('g9', '15'), .55); put(sfx, fx['click'], wk('g9', 'कमेंट'), .55); put(sfx, fx['whoosh'], wk('g9', 'भेजो') - .2, .35)
 for w in ('लाइक', 'शेयर', 'सब्सक्राइब'): put(sfx, fx['click'], wk('g10', w), .7)
-put(sfx, fx['thud'], G['g10']['start'] + 3.1, .3)                           # recap card replaces the clip
+put(sfx, fx['thud'], G['g10']['start'] + 1.05, .3)                           # recap card replaces the clip
 # a quiet tap + airy swish on every picture cut
 CUTS = json.load(open(A + '/cuts.json')) if os.path.exists(A + '/cuts.json') else []
 for c in CUTS: put(sfx, fx['click'], c, .3); put(sfx, lp(fx['whoosh'], 3000), c - .2, .12)
