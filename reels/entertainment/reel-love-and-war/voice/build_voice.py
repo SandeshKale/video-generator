@@ -108,7 +108,7 @@ for gi, (gid, ids) in enumerate(GROUPS):
         hit = float(np.mean([fuzz.partial_ratio(skel(t), skel(tx)) for t in terms])) if terms else 100.0
         f0 = f0med(a); td = sim(timbre(a), REF_T)
         # flow check: no internal gap > 0.7 s (sentence boundaries get the model's own ~0.4-0.6 s), rate in band
-        mg = longest_silence(a); rate = len(words) / max(0.1, (words[-1][2] - words[0][1])) if words else 0
+        mg = longest_silence(a); rate = len(words) / max(0.1, (words[-1][2] - words[0][1]) + sum(S[ids[0]].get('gap_pause', []))) if words else 0
         cov = len(skel(nn(tx))) / max(1, len(skel(nn(text)))); ok_flow = mg <= 0.75 and (len(words) < 3 or 2.0 <= rate <= 3.6) and 0.93 <= cov <= 1.08
         pit = max(0.0, 100 - 3.0*abs(f0 - (REF_F0 + 8))); vv = f0var(a); en = min(15.0, 4.0*vv); tim = max(0.0, min(100.0, (td - 0.80) / 0.20 * 100))
         score = 0.30*ratio + 0.10*hit + 0.25*pit + 0.20*tim + en + (10 if ok_flow else 0) - (30 if cov < 0.9 else 0) - (60*max(0.0, rate-3.6) if words else 0)
@@ -141,6 +141,14 @@ for gid, ids in GROUPS:
         cut = int((W[k][2] + W[k+1][1]) / 2 * SR); f = int(.015 * SR)
         a = np.concatenate([a[:cut] * np.r_[np.ones(max(0, cut - f)), np.linspace(1, 0, min(f, cut))].astype('float32'), np.zeros(int(sec * SR), 'float32'), a[cut:] * np.r_[np.linspace(0, 1, f), np.ones(max(0, len(a) - cut - f))].astype('float32')])
         for w in W[k+1:]: w[1] += sec; w[2] += sec
+    gp = S[ids[0]].get('gap_pause', [])           # designed phrase pauses (s) put at the largest natural word gaps of the take; never a tempo change
+    if gp and len(W) > 5:
+        gaps = sorted(range(1, len(W) - 2), key=lambda j: W[j+1][1] - W[j][2], reverse=True)[:len(gp)]
+        for j, sec in zip(sorted(gaps, reverse=True), sorted(gp, reverse=True)):
+            cut = int((W[j][2] + W[j+1][1]) / 2 * SR); f = int(.015 * SR)
+            a = np.concatenate([a[:cut] * np.r_[np.ones(max(0, cut - f)), np.linspace(1, 0, min(f, cut))].astype('float32'), np.zeros(int(sec * SR), 'float32'), a[cut:] * np.r_[np.linspace(0, 1, f), np.ones(max(0, len(a) - cut - f))].astype('float32')])
+            for w in W[j+1:]: w[1] += sec; w[2] += sec
+            print('gap pause', gid, 'after word', j, W[j][0], sec, flush=True)
     takes[gid] = (a, W)
 def place(k):
     out = []; prev_end = 0.0; prev_pause = 0.0
