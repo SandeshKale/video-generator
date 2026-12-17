@@ -1,13 +1,13 @@
 {
- "lufs": -14.09,
+ "lufs": -14.12,
  "true_peak": -1.5,
  "voice_over_rest_db": {
-  "median": 25.5,
-  "p10": 20.2,
-  "min": 15.4,
-  "n": 198
+  "median": 23.8,
+  "p10": 19.9,
+  "min": 13.7,
+  "n": 184
  },
- "sfx_events": 66,
+ "sfx_events": 76,
  "music": "synth almanac score (major-7 pad, sub drone, celesta sparkles, clock tick, building pulse in the distance scenes), CC0/earshot SFX from the page event list",
  "auditioned": false
 }

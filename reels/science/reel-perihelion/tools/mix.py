@@ -24,7 +24,7 @@ def put(x, t0, g=1.0, pan=0.0, bus=None):
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', A + '/voice.wav', '-af', 'acompressor=threshold=-26dB:ratio=3:attack=3:release=140:makeup=2', A + '/voice_comp.wav'], check=True)
 v = load(A + '/voice_comp.wav'); voice = np.zeros(N, 'float32'); voice[:min(N, len(v))] = v[:N]
 env = np.sqrt(uniform_filter1d(voice ** 2, int(.05 * SR))); vad = (env > env.max() * .06).astype('float32'); vad = uniform_filter1d(vad, int(.25 * SR))
-vad = np.clip(uniform_filter1d(np.maximum(vad, np.roll(vad, -int(.12 * SR))), int(.15 * SR)) * 1.6, 0, 1)
+vad = np.clip(uniform_filter1d(np.maximum(vad, np.roll(vad, -int(.22 * SR))), int(.15 * SR)) * 1.6, 0, 1)
 def hz(n): return 440 * 2 ** ((n - 69) / 12)
 # ---- pad: Am9 / Fmaj7 / Cmaj7 / Em7, 8 s each, equal-power crossfade; end card resolves to C
 CH = [[48, 55, 59, 64, 71], [43, 50, 55, 59, 66], [45, 52, 57, 60, 67], [41, 48, 53, 57, 64]]
@@ -38,7 +38,7 @@ k = 0; t0 = 0.0
 while t0 < DUR:
     y = pad(CH[k % 4], 10.0, k * .8); n = len(y); fade = np.minimum(1, np.arange(n) / (2.0 * SR)) * np.minimum(1, (n - np.arange(n)) / (2.0 * SR)); y = (y * np.sqrt(fade)).astype('float32')
     put(y, t0 - 1.0, 1.0, -.2, (mL, mR)); put(y * .8, t0 - .98, 1.0, .25, (mL, mR)); t0 += 8.0; k += 1
-sub = np.sin(2 * np.pi * hz(33) * t).astype('float32') * .3 * (1 + .25 * np.sin(2 * np.pi * .125 * t)); mL += sub; mR += sub
+sub = np.sin(2 * np.pi * hz(33) * t).astype('float32') * .45 * (1 + .25 * np.sin(2 * np.pi * .125 * t)); mL += sub; mR += sub
 def bell(f, d=2.4, g=1.0):
     n = int(d * SR); tt = np.arange(n) / SR; y = (np.sin(2 * np.pi * f * tt) + .4 * np.sin(2 * np.pi * 2.76 * f * tt) * np.exp(-tt / .5) + .2 * np.sin(2 * np.pi * 5.4 * f * tt) * np.exp(-tt / .25)) * np.exp(-tt / 1.0)
     y[:int(.004 * SR)] *= np.linspace(0, 1, int(.004 * SR)); return (y * g).astype('float32')
@@ -68,11 +68,11 @@ for e in ED['EV']:
     if nm and e['t'] < DUR - .2:
         if e['k'] == 'tick' and int(e['t'] * 1000) % 3: continue          # thin the 80-tick ZHR dial run
         ev(nm, e['t'], g * float(e['v']), float(rng.uniform(-.2, .2)))
-ev('boom_deep', .25, .25); ev('riser_tone', .0, .16)
+ev('boom_deep', .25, .25); ev('riser_tone', .0, .05)
 for nm, tb in BND:
-    if nm == 'hook': continue
-    kd = TRK.get(nm, 'dive'); x = {'whip': 'whoosh_airy', 'iris': 'whoosh_soft', 'dive': 'whoosh_deep', 'streak': 'whoosh_airy'}[kd]
-    ev(x, tb - .18, .14, -.25 if kd == 'whip' else 0.0); ev('tap_tone', tb, .06)
+    if nm == 'hook' or nm == 'cold': continue   # 'cold' is zero-length (same boundary as 'earth')
+    kd = TRK.get(nm, 'dive'); x = {'whip': 'whoosh_airy', 'iris': 'whoosh_soft', 'dive': 'whoosh_soft', 'streak': 'whoosh_airy'}[kd]
+    ev(x, tb - .18, .14, -.25 if kd == 'whip' else 0.0); ev('tap_tone', tb, .06); (put(thump(.5), tb - .02, 1, 0, (mL, mR)), put(thump(.25), tb + .21, 1, 0, (mL, mR))) if vad[int(min(tb, DUR - 1) * SR)] < .15 else None   # low-end hit on every cut
 ev('success_done', gs('g11') + .2, .10)
 TE = G['g11']['end'] + .12   # ending sting: boom + bell chord right after the last word, un-ducked
 ev('boom_deep', TE, .9); ev('bell_desk', TE + .02, .5, .2)
@@ -86,13 +86,13 @@ def widen(a, b):
     nb = np.r_[np.zeros(dl, 'float32'), b[:-dl]] * .75 - np.r_[np.zeros(dl2, 'float32'), a[:-dl2]] * .25; na = a * .85 + np.r_[np.zeros(dl2, 'float32'), b[:-dl2]] * .15; a[:] = na; b[:] = nb
 widen(mL, mR); widen(L, Rr)    # width on music + SFX only; the voice stays centred and untouched
 VG = float(os.environ.get('VG', '1.35')); MUS = float(os.environ.get('MUS', '.13')); AMB = float(os.environ.get('AMB', '.9'))
-L *= AMB; Rr *= AMB; L += mL * MUS + voice * VG; Rr += mR * MUS + voice * VG
+L *= AMB; Rr *= AMB; from scipy.ndimage import maximum_filter1d; vw = uniform_filter1d(maximum_filter1d(vad, int(1.0 * SR)), int(.4 * SR)); mdyn = 1 + .85 * (1 - np.clip(vw * 1.0, 0, 1)); L += mL * MUS * mdyn + voice * VG; Rr += mR * MUS * mdyn + voice * VG   # music opens up in the gaps, ducked under every word
 fo = int(.4 * SR); L[-fo:] *= np.linspace(1, .6, fo); Rr[-fo:] *= np.linspace(1, .6, fo)
 mix = np.stack([L, Rr], 1); mix /= np.abs(mix).max() * 1.05; tmp = A + '/mix-pre.wav'; sf.write(tmp, mix, SR)
 p1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', tmp, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 js = json.loads(p1[p1.rfind('{'):p1.rfind('}') + 1])
 af = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true"
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-af', af + ',aresample=48000', '-t', str(DUR), '-ar', '48000', '-ac', '2', A + '/final.wav'], check=True)
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-af', 'afade=t=in:st=0:d=0.04,' + af + ',aresample=48000', '-t', str(DUR), '-ar', '48000', '-ac', '2', A + '/final.wav'], check=True)
 rest = np.stack([L - voice * VG, Rr - voice * VG], 1).mean(1); vv = voice * VG; win = int(.25 * SR); vals = []; WT = []
 for i in range(0, N - win, win):
     if vad[i:i + win].mean() > .8 and np.sqrt((vv[i:i + win] ** 2).mean()) > .5 * np.sqrt((vv[vad > .5] ** 2).mean()):

@@ -112,9 +112,9 @@ for gi, (gid, ids) in enumerate(GROUPS):
         f0 = f0med(a); td = sim(timbre(a), REF_T)
         # flow check: no internal gap > 0.7 s (sentence boundaries get the model's own ~0.4-0.6 s), rate in band
         mg = longest_silence(a); rate = len(words) / max(0.1, (words[-1][2] - words[0][1])) if words else 0
-        cov = len(skel(tx)) / max(1, len(skel(text))); ok_flow = mg <= 0.75 and (len(words) < 3 or 2.3 <= rate <= 6.2) and 0.93 <= cov <= 1.08
+        cov = len(skel(tx)) / max(1, len(skel(text))); ok_flow = mg <= 0.75 and (len(words) < 3 or 2.3 <= rate <= 4.0) and 0.93 <= cov <= 1.08
         pit = max(0.0, 100 - 3.0*abs(f0 - (REF_F0 + 8))); vv = f0var(a); en = min(15.0, 4.0*vv); tim = max(0.0, min(100.0, (td - 0.80) / 0.20 * 100))
-        score = 0.30*ratio + 0.10*hit + 0.25*pit + 0.20*tim + en + (10 if ok_flow else 0) - (30 if cov < 0.9 else 0)
+        score = 0.30*ratio + 0.10*hit + 0.25*pit + 0.20*tim + en + (10 if ok_flow else 0) - (30 if cov < 0.9 else 0) - (25 if rate > 4.0 else 0)
         print(gid, tr, f'pitch-var {vv:.1f}st ratio {ratio:.0f} terms {hit:.0f} f0 {f0:.0f} sim {td:.3f} longest-silence {mg:.2f} rate {rate:.1f} cov {cov:.2f} dur {len(a)/SR:.2f}s score {score:.1f} ({time.time()-t0:.0f}s) | {tx}', flush=True)
         os.makedirs(R_ + '/audio/cands', exist_ok=True); sf.write(f'{R_}/audio/cands/{gid}_{os.environ.get("SEEDOFF","0")}_{tr}.wav', a, SR)
         if best is None or score > best[0]: best = (score, a, words, ratio, hit, f0, td, mg)

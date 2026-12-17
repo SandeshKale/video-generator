@@ -11,7 +11,7 @@ var LEAD=.14;
 function G(id){return GI[id]}
 var BND=[
  ['hook',0],
- ['cold',Wc('g1','ठंड')-LEAD],
+ ['cold',G('g2').w0-LEAD],   /* thermometer card dropped: the hook clip now holds until the Earth scene (no cut before 3 s) */
  ['earth',G('g2').w0-LEAD],
  ['sun',Wc('g2','दूरी')-LEAD],
  ['orbit',G('g3').w0-LEAD],
@@ -37,7 +37,7 @@ var BND=[
  ['tea',Wc('g10','कमेंट')-LEAD],
  ['end',G('g11').w0-LEAD]
 ];
-var TRK={cold:'whip',earth:'dive',sun:'iris',orbit:'whip',fog:'dive',sub:'streak',res:'iris',globe:'whip',laps:'dive',bars:'streak',sec:'iris',nodist:'whip',tilt:'dive',frost:'whip',lowsun:'iris',rays:'dive',iss:'whip',bondi:'iris',split:'dive',july:'whip',hot:'dive',scale:'iris',ask:'streak',tea:'whip',end:'dive'};
+var TRK={cold:'dive',earth:'dive',sun:'iris',orbit:'whip',fog:'dive',sub:'streak',res:'iris',globe:'whip',laps:'dive',bars:'streak',sec:'iris',nodist:'whip',tilt:'dive',frost:'whip',lowsun:'iris',rays:'dive',iss:'whip',bondi:'iris',split:'dive',july:'whip',hot:'dive',scale:'iris',ask:'streak',tea:'whip',end:'dive'};
 window.BND=BND;window.TRK=TRK;
 function A(id){for(var i=0;i<BND.length;i++)if(BND[i][0]===id)return BND[i][1]}
 function B(id){for(var i=0;i<BND.length;i++)if(BND[i][0]===id)return i+1<BND.length?BND[i+1][1]:DUR}
@@ -47,9 +47,9 @@ function aiTag(w,top,txt){return tagEl(w,txt||AI,150,top||770)}
 function bigNum(par,css,txt,fs,col){return E(par,'ez nw',css+';font-size:'+fs+'px;color:'+col+';line-height:1',txt)}
 function lineSvg(par,x,y,w,h){var s=S(par,'svg',{width:w,height:h,viewBox:'0 0 '+w+' '+h});s.style.cssText='position:absolute;left:'+x+'px;top:'+y+'px;overflow:visible';return s}
 /* ===== 1. HOOK — shot 01 ===== */
-(function(){var o=clipScene('hook','s01',.8,3.3,[1.0,1.1],'62% 55%');var w=o.w;topShade(w,.8);
+(function(){var o=clipScene('hook','s01',.8,3.3,[1.2,1.27],'62% 0%');var w=o.w;topShade(w,.8);
   var eb=eyebrow(w,'// पेरीहीलियन · 3 जनवरी 2027',238,C.amber);
-  var h=head(w,['सूरज के सबसे पास —','फिर भी ठंड?'],310,118,C.off,'left',150,768,true);
+  var h=head(w,['सूरज के सबसे पास —','फिर भी ठंड?'],312,104,C.off,'left',150,768,true);
   var tg=aiTag(w,770);var st=stampEl(w,'3 जनवरी · सुबह 8:03 (IST)',C.amber,150,830,36);
   o.upd=function(t,L){setO(eb,1);st.style.display='block';h.style.transform='translateY('+(-10*u(L,0,3)).toFixed(1)+'px)'}})();
 /* ===== 2. COLD — thermometer, falling snow ===== */
@@ -69,8 +69,8 @@ function lineSvg(par,x,y,w,h){var s=S(par,'svg',{width:w,height:h,viewBox:'0 0 '
 (function(){var o=clipScene('earth','s02',1.0,5.9,[1.0,1.09],'50% 60%');var w=o.w;topShade(w,.78);
   var eb=eyebrow(w,'// पेरीहीलियन = सूरज के सबसे पास',238,C.amber);
   var h=head(w,['3 जनवरी','सुबह 8:03 (IST)'],318,128,C.off,'left',150,768,true);
-  var tg=aiTag(w,760,'AI क्लिप · सांकेतिक · हिस्सा समय से अलग');var ch=stampEl(w,'अभी भी जनवरी की ठंड',C.frostL,150,826,34);
-  o.upd=function(t,L){setO(eb,1);rise(h,L,0,.4,20);pop(ch,L,.6)}})();
+  var tg=aiTag(w,760,'AI क्लिप · सांकेतिक · हिस्सा समय से अलग');
+  o.upd=function(t,L){setO(eb,1);rise(h,L,0,.4,20)}})();
 /* ===== 4. SUN — shot 03, count to 14.71 ===== */
 (function(){var o=clipScene('sun','s03',2.0,5.9,[1.0,1.1],'50% 50%');var w=o.w;topShade(w,.66);
   var eb=eyebrow(w,'// 3 जनवरी · सबसे कम दूरी',238,C.amber);
@@ -89,9 +89,9 @@ function lineSvg(par,x,y,w,h){var s=S(par,'svg',{width:w,height:h,viewBox:'0 0 '
   var pJ={x:cx+a,y:cy},pL={x:cx-a,y:cy};
   var lnJ=S(sv,'line',{x1:sx,y1:cy,x2:pJ.x,y2:pJ.y,stroke:C.frost,'stroke-width':5});var lnL=S(sv,'line',{x1:sx,y1:cy,x2:pL.x,y2:pL.y,stroke:C.coral,'stroke-width':5,'stroke-dasharray':'12 8'});
   var eJ=S(sv,'circle',{cx:pJ.x,cy:pJ.y,r:18,fill:C.frostL,stroke:C.ink,'stroke-width':4});var eL=S(sv,'circle',{cx:pL.x,cy:pL.y,r:18,fill:C.coral,stroke:C.ink,'stroke-width':4});
-  var tJ=E(cd,'ez nw','left:420px;top:470px;font-size:46px;color:'+C.frost,'जनवरी');var vJ=E(cd,'mono nw','left:420px;top:526px;font-size:28px;color:'+C.ink,'14.71 करोड़ km');
-  var tL=E(cd,'ez nw','left:34px;top:470px;font-size:46px;color:'+C.coral,'जुलाई');var vL=E(cd,'mono nw','left:34px;top:526px;font-size:28px;color:'+C.ink,'15.21 करोड़ km');
-  var nt=E(cd,'a nw','left:0;top:742px;width:768px;text-align:center;font-size:25px;color:rgba(19,36,58,.7);font-family:Hind','कक्षा का आकार बढ़ा-चढ़ाकर बनाया है');
+  var tJ=E(cd,'ez nw','left:420px;top:470px;font-size:46px;color:'+C.frost,'जनवरी');var vJ=E(cd,'mono nw','left:420px;top:526px;font-size:30px;color:'+C.ink,'14.71 करोड़ km');
+  var tL=E(cd,'ez nw','left:34px;top:470px;font-size:46px;color:'+C.coral,'जुलाई');var vL=E(cd,'mono nw','left:34px;top:526px;font-size:30px;color:'+C.ink,'15.21 करोड़ km');
+  var nt=E(cd,'a nw','left:0;top:742px;width:768px;text-align:center;font-size:32px;color:rgba(19,36,58,.7);font-family:Hind','कक्षा का आकार बढ़ा-चढ़ाकर बनाया है');
   var tj=Wc('g3','जुलाई');
   o.upd=function(t,L){setO(eb,1);rays.forEach(function(r,i){var an=i/12*Math.PI*2+L*.4,k=1+.18*Math.sin(L*5+i);r.setAttribute('x1',sx+Math.cos(an)*44);r.setAttribute('y1',cy+Math.sin(an)*44);r.setAttribute('x2',sx+Math.cos(an)*(44+14*k));r.setAttribute('y2',cy+Math.sin(an)*(44+14*k))});
    var xJ=eo(u(L,0,.5));lnJ.setAttribute('x2',mix(sx,pJ.x,xJ));eJ.setAttribute('r',18*xJ);pop(tJ,L,.3);pop(vJ,L,.5);
@@ -122,7 +122,7 @@ function lineSvg(par,x,y,w,h){var s=S(par,'svg',{width:w,height:h,viewBox:'0 0 '
   var bars=cardEl(w,150,1060,768,170);var bs=lineSvg(bars,0,0,768,170);
   var bJ=S(bs,'rect',{x:50,y:34,width:600,height:36,rx:8,fill:C.frostL,stroke:C.ink,'stroke-width':3});var bL=S(bs,'rect',{x:50,y:94,width:600,height:36,rx:8,fill:C.coral,stroke:C.ink,'stroke-width':3});
   var df=S(bs,'rect',{x:599,y:94,width:51,height:36,rx:4,fill:C.amberL,stroke:C.ink,'stroke-width':3});
-  E(bars,'mono nw','left:664px;top:30px;font-size:22px;color:'+C.ink,'जन');E(bars,'mono nw','left:664px;top:90px;font-size:22px;color:'+C.ink,'जुलाई');
+  E(bars,'mono nw','left:664px;top:30px;font-size:28px;color:'+C.ink,'जन');E(bars,'mono nw','left:664px;top:90px;font-size:28px;color:'+C.ink,'जुलाई');
   o.upd=function(t,L){setO(eb,1);pop(nm,L,.0,.4);pop(un,L,.25);rise(sub,L,.5,.4);pop(st,L,.8);
    var x=eo(u(L,.5,.7));bJ.setAttribute('width',600*(14.71/15.21)*x);bL.setAttribute('width',600*x);df.style.opacity=u(L,1.2,.3)}})();
 /* ===== 9. GLOBE — shot 07 ===== */
@@ -135,7 +135,7 @@ function lineSvg(par,x,y,w,h){var s=S(par,'svg',{width:w,height:h,viewBox:'0 0 '
 (function(){var o=addScene({id:'laps'});var w=o.w;var eb=eyebrow(w,'// 50 लाख km = कितने चक्कर?',238,C.teal);
   var cd=cardEl(w,150,330,768,830);var nm=bigNum(cd,'left:0;top:30px;width:768px;text-align:center','0',210,C.teal);var un=E(cd,'ez nw','left:0;top:250px;width:768px;text-align:center;font-size:62px;color:'+C.ink,'चक्कर, धरती के');
   var grid=lineSvg(cd,0,0,768,830);var dots=[];for(var i=0;i<125;i++){var r=Math.floor(i/15),cc=i%15;dots.push(S(grid,'circle',{cx:60+cc*42.5,cy:370+r*44,r:15,fill:'none',stroke:C.ink,'stroke-width':3}))}
-  var lab=E(cd,'mono nw','left:0;top:760px;width:768px;text-align:center;font-size:24px;color:rgba(19,36,58,.75)','लगभग · भूमध्य रेखा पर');
+  var lab=E(cd,'mono nw','left:0;top:760px;width:768px;text-align:center;font-size:32px;color:rgba(19,36,58,.75)','लगभग · भूमध्य रेखा पर');
   var t0=Wc('g5','सौ');ev(t0,'stamp');rollEv(t0,1.6,14);
   o.upd=function(t,L){setO(eb,1);var x=eo(u(t,t0-.1,1.6)),n=Math.round(125*x);nm.textContent=n;dots.forEach(function(d,i){var on=i<n;d.setAttribute('fill',on?C.teal:'none');d.setAttribute('stroke',on?C.ink:'rgba(19,36,58,.4)')});setO(lab,u(L,.3,.4))}})();
 /* ===== 11. LIGHT-TIME BARS ===== */
@@ -147,7 +147,7 @@ function lineSvg(par,x,y,w,h){var s=S(par,'svg',{width:w,height:h,viewBox:'0 0 '
   S(sv,'rect',{x:50,y:210,width:W,height:60,rx:10,fill:'none',stroke:'rgba(19,36,58,.35)','stroke-width':2,'stroke-dasharray':'6 6'});S(sv,'rect',{x:50,y:574,width:W,height:60,rx:10,fill:'none',stroke:'rgba(19,36,58,.35)','stroke-width':2,'stroke-dasharray':'6 6'});
   var bj=S(sv,'rect',{x:50,y:210,width:0,height:60,rx:10,fill:C.frostL,stroke:C.ink,'stroke-width':4});var bl=S(sv,'rect',{x:50,y:574,width:0,height:60,rx:10,fill:C.coral,stroke:C.ink,'stroke-width':4});
   var pj=S(sv,'circle',{cx:50,cy:240,r:11,fill:C.amberL,stroke:C.ink,'stroke-width':3});var pl=S(sv,'circle',{cx:50,cy:604,r:11,fill:C.amberL,stroke:C.ink,'stroke-width':3});
-  var sc=E(cd,'mono nw','left:50px;top:700px;font-size:23px;color:rgba(19,36,58,.7)','0 से शुरू · पूरी लंबाई की तुलना');
+  var sc=E(cd,'mono nw','left:50px;top:700px;font-size:32px;color:rgba(19,36,58,.7)','0 से शुरू · पूरी लंबाई की तुलना');
   o.upd=function(t,L){setO(eb,1);rise(tj,L,.1,.4);rise(tl,L,.7,.4);var x=eo(u(L,.2,1.1)),y=eo(u(L,.8,1.1));bj.setAttribute('width',wj*x);pj.setAttribute('cx',50+wj*x);bl.setAttribute('width',W*y);pl.setAttribute('cx',50+W*y);setO(sc,u(L,1.4,.4))}})();
 /* ===== 12. ONLY 17 SECONDS ===== */
 (function(){var o=addScene({id:'sec'});var w=o.w;var eb=eyebrow(w,'// फ़र्क़ बस इतना',238,C.amber);
@@ -181,7 +181,7 @@ function lineSvg(par,x,y,w,h){var s=S(par,'svg',{width:w,height:h,viewBox:'0 0 '
   var ax=S(sv,'g',{transform:'rotate(23.5 '+cx+' '+cy+')'});S(ax,'line',{x1:cx,y1:cy-R-70,x2:cx,y2:cy+R+70,stroke:C.coral,'stroke-width':6,'stroke-dasharray':'12 8'});S(ax,'line',{x1:cx-R,y1:cy,x2:cx+R,y2:cy,stroke:C.ink,'stroke-width':3,'stroke-dasharray':'3 8'});var nl=S(ax,'text',{x:cx+14,y:cy-R-58,fill:C.ink,'font-size':34,'font-weight':800,'font-family':'Eczar, Hind, sans-serif'});nl.textContent='उत्तर';
   S(sv,'line',{x1:cx,y1:cy-R-70,x2:cx,y2:cy+R+70,stroke:'rgba(19,36,58,.45)','stroke-width':3,'stroke-dasharray':'3 8'});
   var arc=S(sv,'path',{d:'',fill:'none',stroke:C.coral,'stroke-width':5});
-  var n=bigNum(cd,'left:40px;top:640px','23.5°',150,C.teal);E(cd,'mono nw','left:40px;top:798px;font-size:21px;color:rgba(19,36,58,.7)','(सटीक: 23.44°)');
+  var n=bigNum(cd,'left:40px;top:640px','23.5°',150,C.teal);E(cd,'mono nw','left:40px;top:798px;font-size:30px;color:rgba(19,36,58,.7)','(सटीक: 23.44°)');
   var lab=E(cd,'ez nw','left:450px;top:690px;font-size:52px;color:'+C.ink,'धरती का<br>झुकाव');
   var t0=Wc('g7','साढ़े');ev(t0,'stamp');
   o.upd=function(t,L){setO(eb,1);var th=23.5*eo(u(L,.0,.7));ax.setAttribute('transform','rotate('+th+' '+cx+' '+cy+')');var rr=R+95,a0=-Math.PI/2,a1=a0+th*Math.PI/180;arc.setAttribute('d','M'+cx+' '+(cy-rr)+' A'+rr+' '+rr+' 0 0 1 '+(cx+Math.cos(a1)*rr)+' '+(cy+Math.sin(a1)*rr));
@@ -205,9 +205,9 @@ function lineSvg(par,x,y,w,h){var s=S(par,'svg',{width:w,height:h,viewBox:'0 0 '
     S(sv,'line',{x1:50,y1:gy,x2:720,y2:gy,stroke:C.ink,'stroke-width':6});var fp=S(sv,'rect',{x:gx,y:gy-8,width:fw,height:16,rx:4,fill:col,stroke:C.ink,'stroke-width':3});
     return {poly:poly,ln:ln,gy:gy,H:H,t:t,fw:fw,gx:gx,fp:fp,bw:bw,ang:ang}}
   var P1=beam(300,0,C.coral),P2=beam(760,60,C.frost);
-  var t1=E(cd,'ez nw','left:50px;top:30px;font-size:50px;color:'+C.coral,'सीधी किरणें');var t1b=E(cd,'a nw','left:50px;top:98px;font-size:30px;color:'+C.ink,'छोटा हिस्सा, ज़्यादा गर्मी');
-  var t2=E(cd,'ez nw','left:50px;top:446px;font-size:50px;color:'+C.frost,'तिरछी किरणें');var t2b=E(cd,'a nw','left:50px;top:514px;font-size:30px;color:'+C.ink,'दोगुना फैलाव, कम गर्मी');
-  var nt=E(cd,'a nw','left:0;top:800px;width:768px;text-align:center;font-size:23px;color:rgba(19,36,58,.7)','समझाने के लिए बढ़ा-चढ़ाकर बनाया है');
+  var t1=E(cd,'ez nw','left:50px;top:30px;font-size:50px;color:'+C.coral,'सीधी किरणें');var t1b=E(cd,'a nw','left:50px;top:98px;font-size:32px;color:'+C.ink,'छोटा हिस्सा, ज़्यादा गर्मी');
+  var t2=E(cd,'ez nw','left:50px;top:446px;font-size:50px;color:'+C.frost,'तिरछी किरणें');var t2b=E(cd,'a nw','left:50px;top:514px;font-size:32px;color:'+C.ink,'दोगुना फैलाव, कम गर्मी');
+  var nt=E(cd,'a nw','left:0;top:800px;width:768px;text-align:center;font-size:32px;color:rgba(19,36,58,.7)','समझाने के लिए बढ़ा-चढ़ाकर बनाया है');
   o.upd=function(t,L){setO(eb,1);
    [P1,P2].forEach(function(P,k){var x=eo(u(L,k?.35:0,.6));var H=P.H;var gx0=P.gx,gx1=P.gx+P.fw*x;var tx0=gx0-P.t*H,tx1=gx0+P.fw*x-P.t*H;
      P.poly.setAttribute('points',tx0+','+(P.gy-H)+' '+tx1+','+(P.gy-H)+' '+gx1+','+P.gy+' '+gx0+','+P.gy);P.fp.setAttribute('width',P.fw*x);
@@ -216,7 +216,7 @@ function lineSvg(par,x,y,w,h){var s=S(par,'svg',{width:w,height:h,viewBox:'0 0 '
 /* ===== 18. BONDI — shot 09 ===== */
 (function(){var o=clipScene('bondi','s09',1.0,5.9,[1.0,1.08],'50% 55%');var w=o.w;topShade(w,.66);
   var eb=eyebrow(w,'// उसी वक़्त · दक्षिणी हिस्सा',238,C.coral);
-  var h=head(w,['ऑस्ट्रेलिया:','गर्मी'],318,130,C.off,'left',150,768,true);var tg=aiTag(w,700);var ch=stampEl(w,'दक्षिणी हिस्सा सूरज की ओर',C.coral,150,764,34);
+  var h=head(w,['ऑस्ट्रेलिया में','गर्मी'],318,130,C.off,'left',150,768,true);var tg=aiTag(w,700);var ch=stampEl(w,'दक्षिणी हिस्सा सूरज की ओर',C.coral,150,764,34);
   o.upd=function(t,L){setO(eb,1);rise(h,L,0,.4,18);pop(ch,L,.5)}})();
 /* ===== 19. ISS — shot 15 ===== */
 (function(){var o=clipScene('iss','s15',1.0,5.9,[1.0,1.07],'45% 55%');var w=o.w;topShade(w,.7);
@@ -269,7 +269,7 @@ function lineSvg(par,x,y,w,h){var s=S(par,'svg',{width:w,height:h,viewBox:'0 0 '
 /* ===== 22. TEA — shot 20 ===== */
 (function(){var o=clipScene('tea','s20',1.0,5.9,[1.0,1.08],'50% 55%');var w=o.w;topShade(w,.7);
   var eb=eyebrow(w,'// कमेंट में बताइए',238,C.amber);
-  var h=head(w,['कमेंट में','जवाब लिखिए'],318,112,C.off,'left',150,768,true);var tg=aiTag(w,640,'1985 की B&W तस्वीर से बना AI क्लिप');
+  var h=head(w,['कमेंट में','बताइए'],318,112,C.off,'left',150,768,true);var tg=aiTag(w,640,'1985 की B&W तस्वीर से बना AI क्लिप');
   var bub=stampEl(w,'दूरी / झुकाव ?',C.ink,150,706,40);
   o.upd=function(t,L){setO(eb,1);rise(h,L,0,.4,18);pop(bub,L,.5)}})();
 /* ===== 24. END CARD ===== */
@@ -282,7 +282,7 @@ function lineSvg(par,x,y,w,h){var s=S(par,'svg',{width:w,height:h,viewBox:'0 0 '
   var r1=E(rc,'ez nw','left:24px;top:14px;font-size:44px;color:'+C.coral,'दूरी: 50 लाख km पास');var r2=E(rc,'ez nw','left:24px;top:86px;font-size:44px;color:'+C.teal,'झुकाव: 23.5°');var r3=E(rc,'ez nw','left:24px;top:158px;font-size:44px;color:'+C.ink,'मुख्य वजह = झुकाव');
   var bt=[['LIKE',C.coral],['SHARE',C.teal],['SUBSCRIBE',C.amber]].map(function(x,i){return stampEl(cd,x[0],x[1],0,750,40)});
   var bx=[50,236,436];bt.forEach(function(b,i){b.style.left=bx[i]+'px'});
-  var sheen=E(cd,'a','left:-260px;top:0;width:180px;height:1040px;background:linear-gradient(90deg,rgba(255,176,58,0),rgba(255,176,58,.16),rgba(255,176,58,0));transform:skewX(-14deg);pointer-events:none;opacity:0',null);var ft=E(cd,'a nw','left:0;top:880px;width:768px;text-align:center;font-size:30px;color:'+C.ink,'नए तथ्य हर हफ़्ते · nerdlogic');
+  var sheen=E(cd,'a','left:-260px;top:0;width:180px;height:1040px;background:linear-gradient(90deg,rgba(255,176,58,0),rgba(255,176,58,.16),rgba(255,176,58,0));transform:skewX(-14deg);pointer-events:none;opacity:0',null);var ft=E(cd,'a nw','left:0;top:880px;width:768px;text-align:center;font-size:32px;color:'+C.ink,'नए तथ्य हर हफ़्ते · nerdlogic');
   var ts=[Wc('g11','लाइक'),Wc('g11','शेयर'),Wc('g11','सब्सक्राइब')];ts.forEach(function(x){ev(x,'stamp')});
   o.upd=function(t,L){pop(logo,L,.0,.4);pop(hd,L,.2);pop(site,L,.4);setO(rc,u(L,.45,.3));rise(r1,L,.5,.4);rise(r2,L,.9,.4);rise(r3,L,1.3,.4);bt.forEach(function(b,i){pop(b,t,ts[i]-.05)});setO(ft,u(L,1.8,.4));var p=.5+.5*Math.sin(L*4);logo.style.boxShadow='6px 6px 0 '+C.ink+',0 0 0 '+(p*7).toFixed(1)+'px rgba(242,140,15,.35)';
     /* ambient: a sheen band sweeps the card every 1.4 s and the three recap rows take the highlight in turn, so the card changes at least every ~1.4 s */
