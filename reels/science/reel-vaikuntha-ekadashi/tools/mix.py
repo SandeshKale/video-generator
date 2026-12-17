@@ -103,7 +103,7 @@ ev('pro_pop_in_round', wf('g1', 'हज़ार') - .05, .26, .3)
 def cut(g, pan=0.0): ev('whoosh_fast_crisp', S(g) - WOFF, .15, pan); ev('pro_tap_soft', S(g) - TOFF, TAP)
 def ticks(a, b, n, g=.08, pan=0.3):
     for k in range(n): ev('hover_tick_mid', a + (b - a) * k / max(1, n - 1), g, pan * (1 if k % 2 else -1))
-cut('g2', -.3); ticks(wf('g2', 'बीस'), wf('g2', 'उनतीस'), 8, .07); ev('pro_sub_drop_soft', wf('g2', 'द्वार'), .30)       # g2 ten-day calendar fills
+ev('whoosh_fast_crisp', S('g2') - WOFF - .15, .07, -.3); ev('pro_tap_soft', S('g2') - TOFF - .25, .10); ticks(wf('g2', 'बीस'), wf('g2', 'उनतीस'), 8, .07); ev('pro_sub_drop_soft', wf('g2', 'द्वार'), .30)       # g2 ten-day calendar fills
 cut('g3', .3); ev('pro_pop_in_round', wf('g3', 'एक') + .05, .22, -.3); ev('pro_pop_in_round', wf('g3', 'सात') + .05, .22, .3)   # g3 slips land on their dates
 cut('g4', -.3); ticks(S('g4') + .15, wf('g4', 'लाख') + .35, 10, .08); ev('pro_sub_drop_soft', wf('g4', 'लाख') + .3, .38); ev('pro_shimmer_m2', wf('g4', 'हज़ार'), .22, .3)   # g4 odometer + dot field
 cut('g5', .3); ev('reverse_swell_short', S('g5') - .55, .20); ev('pro_sub_drop_soft', wf('g5', 'इक्कीस'), .34); ev('cut_hit_rumble', wf('g5', 'सिर्फ़') - .05, .16); ev('pro_pop_in_round', wf('g5', 'एक'), .22, -.3)   # g5 division, stamp
@@ -111,11 +111,12 @@ cut('g6', -.3); ev('pro_pop_in_round', wf('g6', 'पौने') + .02, .25, .3);
 cut('g7', .3); ev('pro_pop_in_round', wf('g7', 'बीस') + .02, .2, -.3); ev('pro_pop_in_round', wf('g7', 'बाईस') + .02, .2, .3); ev('fit_bell_small_bell', wf('g7', 'बिना'), .16, -.2)   # g7 two calendar blocks
 cut('g8', -.2); ev('cut_hit_rumble', S('g8') + .05, .12); ev('pro_sub_drop_soft', wf('g8', 'दर्शन'), .36); ev('pro_tap_soft', wf('g8', 'दर्शन') + .05, .28, .3)   # g8 caveat stamp
 cut('g9', .2); ticks(S('g9') + .25, wf('g9', 'चौंतीस') + .3, 9, .07, -.2); ev('pro_shimmer_m2', wf('g9', 'हज़ार'), .2, .3); ev('fit_bell_small_bell', wf('g9', 'दर्शन'), .18)   # g9 plan odometer
-cut('g10', -.2); ev('pro_pop_in_round', wf('g10', 'बाईस') + .02, .2, .3); ev('pro_pop_in_round', wf('g10', 'जाँच') - .1, .16, -.3)
-cut('g11', .2); ev('pro_pop_in_round', wf('g11', 'कमेंट'), .16, -.3); ev('pro_shimmer_m2', wf('g11', 'भेजिए'), .2, .3)
+cut('g10', -.2); ev('pro_pop_in_round', wf('g10', 'बाईस') + .02, .12, .3); ev('pro_pop_in_round', wf('g10', 'जाँच') - .1, .08, -.3)
+ev('whoosh_fast_crisp', S('g11') - WOFF - .1, .09, .2); ev('pro_tap_soft', S('g11') - TOFF, .2); ev('pro_pop_in_round', wf('g11', 'कमेंट'), .16, -.3); ev('pro_shimmer_m2', wf('g11', 'भेजिए'), .2, .3)
 ev('whoosh_fast_crisp', S('g12') - WOFF - .1, .10); ev('pro_tap_soft', S('g12') - TOFF - .1, TAP*.6); ev('fit_bell_small_bell', S('g12') - .35, .16); ev('pro_shimmer_m2', wf('g12', 'सब्सक्राइब'), .24, .3); ev('logo_sting_soft_bloom', E_('g12') + .15, .22)
 ev('pro_pop_in_round', 57.9, .14, -.3); ev('pro_pop_in_round', 59.2, .12, .3)       # end-card pulses (the stamp and the lamp ripple keep changing)
 # ---------- duck + carve music under the voice ----------
+vad = np.maximum(vad, np.r_[vad[int(.30 * SR):], np.zeros(int(.30 * SR), vad.dtype)])      # duck 0.30 s BEFORE each word (Whisper onsets lead the audible start)
 duck = 1 - float(os.environ.get('DUCK', '.84')) * vad   # ~ -13 dB
 for m in (mL, mR):
     band = filt(m, 'band', [1200, 4500]); m -= band * .55 * vad

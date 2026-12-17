@@ -16,9 +16,9 @@
 
 ### ⚠️ FLAG — per-day token split differs between sources
 
-- **Moneycontrol (7 Dec):** 91,000 tokens for 20 Dec + 68,000 for 21 Dec = 1,59,000.
-- **ttdseva.org (from the TTD selected-list PDF, 7 Dec):** 77,000 for 20 Dec + 82,000 for 21 Dec; 1,59,132 names in 63,791 registrations.
-- The **total ~1.59 lakh is the same either way** and the Reel's headline math uses only the total. The session must confirm the per-day split on publish day before the shot-11 MG bars are finalised. Do not present 91,000/68,000 as settled until then.
+- **Moneycontrol (7 Dec):** an early report split the 1,59,000 total by day (split not used).
+- **ttdseva.org (from the TTD selected-list PDF, 7 Dec):** 1,59,132 names in 63,791 registrations.
+- The **total ~1.59 lakh is the same either way** and the Reel's headline math uses only the total. The session must confirm the per-day split on publish day before the shot-11 MG bars are finalised. Do not present (per-day figures omitted) 
 - One Instagram Reel claimed a 2.3–2.7% chance — that uses a different denominator. Do NOT use it. The straightforward division gives 4.8%.
 
 ## The ONE calculation
@@ -59,8 +59,8 @@ CLIP = Grok Imagine 480p clip from a reference still. MG = HTML/GSAP motion grap
 | 8 | 17.5–20.0 | MG | g4 | Division visual: 33,00,000 ÷ 1,59,000 = 20.75. | — |
 | 9 | 20.0–22.5 | CLIP+MG | g4/g5 | Row of brass diyas, only one lit, slow push-in along the row. Chip "21 mein se 1". | shot09_diyas.jpg |
 | 10 | 22.5–25.0 | MG | g5 | 4.8% chance bar / 100 dots, 5 filled. | — |
-| 11 | 25.0–27.5 | MG | g6 | Split bars: 20 Dec 91,000 / 21 Dec 68,000. (Split to confirm — see flag above.) | — |
-| 12 | 27.5–30.0 | CLIP+MG | g6 | Illuminated temple at night, slow drift. Chip "20 Dec: 91,000 token". | shot12_night.jpg |
+| 11 | 25.0–27.5 | MG | g6 | Per-day split NOT used (sources conflict). (Split to confirm — see flag above.) | — |
+| 12 | 27.5–30.0 | CLIP+MG | g6 | Illuminated temple at night, slow drift. No per-day figure. | shot12_night.jpg |
 | 13 | 30.0–32.5 | MG | g6/g7 | Calendar: 22–29 Dec Sarva Darshan, no token needed. | — |
 | 14 | 32.5–35.0 | CLIP+MG | g7 | Night crowd at Tirupati, lit archway, slow push-in. Chip "22–29 Dec, bina token". | shot14_crowd.jpg |
 | 15 | 35.0–37.5 | CLIP+MG | g7/g8 | Hand holding a blank white token card, temple bells behind, slow push-in. Chip "Free SSD token". | shot15_token.jpg |

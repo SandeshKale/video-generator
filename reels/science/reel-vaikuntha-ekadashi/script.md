@@ -36,7 +36,7 @@ This sandbox cannot open TTD or news pages (all hosts blocked; WebFetch DNS erro
 | F7 | Tokens cover 20–21 Dec only; Rs 300 / VIP break darshan cancelled on those days | g3, g7, H | C | brief; one outlet |
 | F8 | Sarva Darshan (no token) resumes 22–29 Dec | g7, g10, H, K | C | brief / travel blog; **not read from TTD** |
 | F9 | TTD plan ≈ 8.34 lakh devotees over the 10 days (92% of darshan time for common devotees) | g9, J | C | Deccan Chronicle 18 Nov; shown on screen as "TTD की योजना (अनुमान)" |
-| F10 | **CONFLICT** per-day tokens: 91,000 + 68,000 (Moneycontrol early report) vs 77,000 + 82,000 (ttdseva.org counts) | **not used** | — | only the sum 1.59 lakh used |
+| F10 | **CONFLICT** per-day token split: sources disagree (two different splits reported) | **not used** | — | only the sum 1.59 lakh used |
 
 Spoken-number notes: hook says "डेढ़ लाख" (approx. of 1.59 lakh); g4 says the rounded "करीब एक लाख साठ हज़ार" (the TTS + Whisper could not reliably render/verify "उनसठ" vs "उनहत्तर"; the exact 1,59,000 stays on screen). 33 lakh = "तैंतीस लाख"; 95 = 100 − 4.8 rounded (95.2).
 
