@@ -53,3 +53,19 @@ Every number was read as web-search snippets because TTD and news sites were unr
 
 ## Deliverables
 `reel.mp4`, `cover.png` (+ `cover-build.mjs`; marigold token-slip "21 में 1", one lit diya), `caption.md` (Hindi + English, exactly 5 hashtags + role table, sources, credits, alt text 842 characters, Facebook caption 189 characters, YouTube Shorts sheet), `script.md`, `verify-on-19-dec.md`, `qa/`.
+
+
+## Round 3 (17 Dec 2026): fix pass on voice, mix and polish
+Final cut: reel.mp4 H.264+AAC, 1080x1920, 30 fps, exactly 60.000 s, 34.5 MB, -14.0 LUFS, -1.5 dBTP.
+Changes: script lines g3/g8-g11 reworded and every sentence re-timed with designed pauses so all are 3.33-3.52 script words/s; g12 and all takes re-rolled with Whisper coverage gate 0.93-1.08; music duck now starts 0.30 s before each word (voice-over-music min 11.2 -> 12.9 dB, median 26.5); English micro-labels replaced by Hindi; assumption/legend tags enlarged; no per-day split anywhere (also scrubbed from internal notes); caption.md wording made consistent.
+| Axis | Round 2 | Round 3 (independent) |
+|---|---|---|
+| Hook | 8 | 8 |
+| Story | 8 | 8 |
+| Motion | 8 | 8 |
+| Voice | 6 | 7 (measured only) |
+| Mix | 7 | 8 (measured only; min 12.9 dB vs 13 target) |
+| Polish | 7 | 7 |
+| Realism | 7 | 6-7 |
+Verdict: **not shippable at all-axes >= 8.** Single blocker: Realism = the two generic AI clips (blank card, family with phone) plus unresolved per-author CC BY-SA credits for 8 source photos; Voice/Polish need a human listen and a larger-type/lower-content layout pass, which would need new clips or a redesign.
+Exact re-roll prompts for the clips: see verify-on-19-dec.md. Open creator actions: supply Wikimedia authors/file names; listen once (g3 "ई-डिप", "वैकुंठ द्वार", "तारीख़ें", brand name in the CTA); 19 Dec morning checklist.

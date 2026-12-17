@@ -17,3 +17,8 @@ Nothing in this reel was read from a TTD page: the build sandbox could not open 
 | ☐ | Still no Gita Jayanti mention; the gopuram clip is not captioned as the Dwara | — | scene A/B |
 
 If the registrations or token total changed by more than ~3%: the "≈ 21 में 1", "4.8%" and "95" would be re-derived; below that, keep and note the update in the caption.
+
+## Exact clip re-roll prompts (only if Realism must reach 8; no new clips were generated in this pass)
+1. **Hand with a token slip (replaces the blank-card clip, 28-36 s):** "Photoreal vertical 9:16, 6 s, close-up of a pilgrim's hand holding a plain printed paper slip with no readable text, soft evening temple lights bokeh, slow handheld drift, warm marigold tone, no logos, no on-screen text, no faces."
+2. **Family looking at a phone (replaces the generic family clip, 44-50 s):** "Photoreal vertical 9:16, 6 s, over-the-shoulder shot of an Indian family of three at home in warm lamp light looking at a phone, calm hopeful expressions (no wide grins), slight push-in, shallow depth of field, no text, no brand logos, phone screen blurred."
+Label any generated clip "AI-generated footage, symbolic" as now.
