@@ -5,7 +5,7 @@ Story in two sentences: A 28 crore bid only puts 18 crore in the player's pocket
 Creator's final facts of 17 Dec (see `research/sources.md`; **unverified by me, flagged for the 08:00 check**). The pre-auction numbers and placeholders of the first brief are gone from voice, graphics, cover and caption (grep-checked, see qa/scorecard.md).
 
 ## Style record
-`bauhaus-shapes` (runner-up `data-physical`): every square's area is the rupee amount (side = k·√crore): the 28 cr bid is a light-violet square, the 18 cr in hand a teal square inside it, so the visible L-shape is the 10 cr that does not reach the player; Joon's tiny ₹30 lakh square grows past the ₹18 cr limit outline to ₹19.75 cr. Invariants kept: shapes are amounts, construction grid draws then retracts, flat opaque fills, few words with the number largest. Adapted: paper sheets over full-bleed photo clips (creator's brief); plain 44 px captions.
+`bauhaus-shapes` (runner-up `data-physical`): every square's area is the rupee amount (side = k·√crore): the 28 cr bid is a light-violet square, the 18 cr in hand a teal square inside it, so the visible L-shape is the 10 cr that does not reach the player; Joon's tiny ₹30 lakh square grows past the ₹18 cr limit outline to ₹19.75 cr. Invariants kept: shapes are amounts, flat opaque fills, few words with the number largest. Adapted: paper sheets over full-bleed photo clips (creator's brief); plain 44 px captions.
 New technique: **compass-circle reveal** at each clip change (a circle grows from a focus point with a paper-colour ring).
 Palette: paper `#F4EDE0`, ink `#1A1633`, **teal = what reaches the player / Lucknow**, **light violet = bid or amount above the limit**, **tangerine = Gujarat**, violet = ratio/emphasis; brand lime only on the end card.
 
@@ -13,7 +13,7 @@ Palette: paper `#F4EDE0`, ink `#1A1633`, **teal = what reaches the player / Luck
 (1) numbers as area-true shapes readable on mute from frame 0, (2) the first still frame already tells the whole hook (28→18 vs 19.75→19.75), (3) compass-circle transitions instead of slab/dip wipes, (4) captions kept clear of every shape (lint 0).
 
 ## Asset families (≥5)
-Real photographs animated with AI (11 clips) · bespoke area-true data shapes · kinetic type + plain captions · compass-circle transition grammar + construction-grid hairlines · synth score + earshot SFX on shape events · cloned voice · brand end card. Overlays are DOM, not Blender, because the brief mandates the supplied clips (disclosed).
+Real photographs animated with AI (11 clips) · bespoke area-true data shapes · kinetic type + plain captions · compass-circle transition grammar + a moving highlight sweep on every sheet · synth score + earshot SFX on shape events · cloned voice · brand end card. Overlays are DOM, not Blender, because the brief mandates the supplied clips (disclosed).
 
 ## Scenes (voice-timed)
 | Group | Voice | Clip | Picture |
