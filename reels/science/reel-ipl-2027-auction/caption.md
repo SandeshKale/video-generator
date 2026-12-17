@@ -1,5 +1,5 @@
 # caption.md — IPL 2027 auction reel ("पैसा किसे मिला?")
-> **FIGURES ARE THE CREATOR'S FINAL FACTS (17 Dec brief). I could not confirm them independently (web search returned no post-auction coverage). The 08:00 verification job must check every number below against IPL.com / ESPNcricinfo before posting, and confirm whether the Lucknow ₹50.85 cr / 8 slots and Gujarat ₹8.75 cr / 3 slots are pre- or post-auction purses.** Prashant Veer's ₹14.20 cr belongs to the previous auction and is not used.
+> **FIGURES ARE THE CREATOR'S FINAL FACTS (17 Dec brief). I could not confirm them independently (web search returned no post-auction coverage). The 08:00 verification job must check every number below against IPL.com / ESPNcricinfo before posting, and confirm whether the Lucknow ₹50.85 cr / 8 slots and Gujarat ₹8.75 cr / 3 slots are pre- or post-auction purses.** The previous-auction price mentioned in the brief (a different player) is not used.
 
 ## 1. Instagram caption (Hindi + English, 633 characters)
 28 करोड़ की बोली, हाथ में 18? 👇 कमेंट में बताओ: बड़ी बोली अच्छी, या जेब में आया पैसा?

@@ -41,7 +41,7 @@ def pad(f, d, g=.3):
     n = int(d * SR); tt = np.arange(n) / SR; y = sum(np.sin(2 * np.pi * f * k * tt + k) / k for k in (1, 2, 3)); env = np.minimum(1, tt / .8) * np.minimum(1, (d - tt) / .8); return (y * env * g / 3).astype('float32')
 SC = [0, 2, 4, 7, 9]
 def pent(k, root): return root * 2 ** (((k // 5) * 12 + SC[k % 5]) / 12)
-music = np.zeros(N, 'float32'); BPM = 112; beat = 60 / BPM
+music = np.zeros(N, 'float32'); BPM = 100; beat = 60 / BPM
 ORDER = sorted(G, key=lambda k: G[k]['start']); starts = [G[k]['start'] for k in ORDER] + [DUR]
 roots = [196.0, 196.0, 220.0, 246.94, 196.0, 220.0, 261.63, 246.94, 220.0, 196.0, 196.0, 196.0]
 for si in range(len(ORDER)):
@@ -64,6 +64,7 @@ music[:int(.3 * SR)] *= np.linspace(0, 1, int(.3 * SR))
 # end: let the last chord ring out over the end card, no hard stop
 tail = mar(261.63, 3.0, .6) + mar(329.63, 3.0, .45) + mar(392.0, 3.0, .4) + mar(130.81, 3.0, .7); put(music, tail, G[ORDER[-1]]['end'] + .3, 2.2)
 fx = {k: n1(load(f'{A}/sfx/{k}.wav')) for k in ('tick_glass', 'tick_metal', 'kick_deep', 'gong_hit', 'slice', 'coins', 'tap', 'whoosh_airy', 'timpani_hit')}
+for _k, _g in (('tick_glass', .5), ('tick_metal', .5), ('tap', .65), ('coins', .7)): fx[_k] = fx[_k] * _g   # earshot: too many salient hits, soften the small ticks ~5 dB
 sfx = np.zeros(N, 'float32')
 def SWf(g, subs, k=0, frac=.3):
     n = 0; al = subs.split('|')
@@ -83,19 +84,19 @@ gs_ = lambda g: G[g]['start']
 # clip cuts (same rule as the page's SCHED): a compass circle grows from c-0.36 to c, the new clip starts at c
 CUTS = [gs_('g2') - .1, gs_('g3') - .1, gs_('g4') - .1, gs_('g5') - .1, gs_('g6') - .1, gs_('g7') - .1, gs_('g8') - .1, SWf('g8', 'जेब', 0, .5) - .15, gs_('g9') - .1, SWf('g9', 'लाइक', 0, .55) - .15]
 for c in CUTS:
-    put(sfx, fx['whoosh_airy'], c - .30, .30); put(sfx, fx['tap'], c, .4)        # the compass circle grows, the new clip starts as it closes
+    put(sfx, fx['whoosh_airy'], c - .30, .30); put(sfx, fx['tap'], c, .4)       # the compass circle grows, the new clip starts as it closes
 put(sfx, fx['kick_deep'], .05, .5)
 put(sfx, fx['tick_metal'], SWf('g1', 'अथाइस|अट्ठा|28', 0, .02) + .02, .5); put(sfx, fx['tick_glass'], SWf('g1', 'अथारा|अठार|18', 0, .17), .5); put(sfx, fx['tick_metal'], SWf('g1', 'उन्नीस|19', 0, .4), .45); put(sfx, fx['tap'], SWf('g1', 'सब', 0, .8), .4)
 c2 = SWf('g2', 'अठार|18', 0, .8)
-put(sfx, fx['tick_glass'], gs_('g2') + .08, .4); put(sfx, fx['tick_metal'], gs_('g2') + .3, .3); put(sfx, fx['tick_glass'], c2 - .1, .5); put(sfx, fx['tick_metal'], c2 - .05, .3); put(sfx, fx['tap'], c2 + .45, .45)
+put(sfx, fx['tick_glass'], gs_('g2') + .08, .4); put(sfx, fx['tick_glass'], c2 - .1, .5); put(sfx, fx['tick_metal'], c2 - .05, .3); put(sfx, fx['tap'], c2 + .45, .45)
 put(sfx, fx['tick_glass'], SWf('g3', 'दस|10', 0, .15), .45); put(sfx, fx['tick_metal'], SWf('g3', 'सोनी|बेकर', 0, .5) - .05, .45); put(sfx, fx['tick_glass'], SWf('g3', 'चौबीस|24', 0, .65), .4)
 tb = SWf('g4', 'बोली', 0, .5); put(sfx, fx['tick_metal'], SWf('g4', 'बेस', 0, .3), .4)
-for i in range(5): put(sfx, fx['tick_glass'], tb + .2 + i * .24, .2 + .05 * i)
+for i in range(0, 5, 2): put(sfx, fx['tick_glass'], tb + .2 + i * .24, .25)
 put(sfx, fx['timpani_hit'], tb + 1.4, .45); put(sfx, fx['coins'], tb + .9, .3)
-for i in range(3): put(sfx, fx['tick_glass'], gs_('g5') + .1 + i * .18, .25); put(sfx, fx['tick_metal'], gs_('g5') + .45 + i * .18, .3)
+put(sfx, fx['tick_glass'], gs_('g5') + .1, .25); put(sfx, fx['tick_metal'], gs_('g5') + .63, .3)
 put(sfx, fx['gong_hit'], gs_('g5') + 1.5, .3)
 tL = SWf('g6', 'लखनऊ|लक्न', 0, .25)
-for i in range(8): put(sfx, fx['tick_glass'], tL + i * .09, .2 if i % 2 else .28)
+for i in range(0, 8, 3): put(sfx, fx['tick_glass'], tL + i * .09, .28)
 put(sfx, fx['tick_metal'], SWf('g6', 'छह|च्यह|6', 0, .4) - .1, .45); tG = SWf('g6', 'गुजरा|गुजरात', 0, .55) - .1
 for i in range(3): put(sfx, fx['tick_glass'], tG + .1 + i * .15, .3)
 put(sfx, fx['tick_metal'], SWf('g6', 'दो|2', 0, .8) - .05, .45)
