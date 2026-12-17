@@ -1,0 +1,2 @@
+file '/home/user/video-generator/reels/science/reel-cold-supermoon/build/part/a.mp4'
+file '/home/user/video-generator/reels/science/reel-cold-supermoon/build/part/b.mp4'

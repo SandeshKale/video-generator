@@ -39,7 +39,7 @@ How to read it: 7.8% / 16% compare with an average full Moon (384,400 km); that 
 
 ## 4. Alt text (≤ 900 characters)
 
-Vertical Hindi explainer about December 2026's cold supermoon. AI-generated illustrative clips show a huge golden Moon rising behind apartment blocks, a family on a rooftop looking up, a hand holding a coin in front of the Moon, a Moon over a mountain ridge, a bright close-up Moon, a light path on water, a steel ring framing the Moon, and two friends pointing at the sky. Graphics add a distance ribbon from 350,000 to 410,000 km, a clock showing 06:58 IST, distance odometers (356,740 km vs 384,400 km), a 27,660 km gap, a ratio of 1.078, two discs 7.8% apart, squares showing 16% more light, an orbit with perigee and apogee, a baseline card (this Moon vs the average Moon), a bar chart of the closest full Moons from 2018 to 2028, and a comment card for 23 or 24 December. It ends with the nerdlogic.co profile picture and Like, Share, Subscribe buttons.
+Vertical Hindi explainer about December 2026's cold supermoon. AI-generated illustrative clips show a large golden Moon rising behind apartment blocks, a night Moon with passing clouds, a hand holding a coin in front of the Moon, a bright winter Moon over tree silhouettes, and a huge Moon over rooftops. Graphics add a distance ribbon from 350,000 to 410,000 km, a clock at 06:58 IST, distance odometers (356,740 km vs 384,400 km), a 27,660 km gap, a ratio of 1.078, two discs 7.8% apart, squares showing 16% more light, a NASA lunar-map close-up, an orbit with perigee and apogee, a baseline card (this Moon vs the average Moon), and a bar chart of the closest full Moons from 2018 to 2028. It ends with the nerdlogic.co logo and Like, Share, Subscribe buttons.
 
 ## 5. Facebook caption (< 250 characters)
 
@@ -56,7 +56,7 @@ Vertical Hindi explainer about December 2026's cold supermoon. AI-generated illu
 - **Tags (≤ 500 chars):** cold supermoon, कोल्ड सुपरमून, supermoon December 2026, 24 December full moon, पूर्णिमा, चाँद, perigee, full moon 2026, closest full moon since 2018, astronomy India, nerdlogic
 - **Visibility & schedule:** Public; 22 Dec 2026, evening 7–9 pm IST (same slot as Instagram).
 - **Audience:** No, it's not made for kids.
-- **Altered or synthetic content:** **Yes**: most video clips are AI-generated realistic scenes (the ~26 s close-up is a render of NASA's LROC Moon map, labelled on screen) and the voice is AI-generated.
+- **Altered or synthetic content:** **Yes**: most video clips are AI-generated realistic scenes (the ~27 s close-up is a render of NASA's LROC Moon map, labelled on screen) and the voice is AI-generated.
 - **Category:** Education (Science & Technology); **Language:** Hindi.
 - **Comments:** On (hold potentially spam). **Pinned comment:** "आप किस दिन देखेंगे: 23 या 24 की शाम? स्रोत: Space.com/Espenak, Sky at Night; 7.8% = हमारी गणना (औसत चाँद के मुक़ाबले)।"
 - **Playlist:** Shastra ya Science. **Thumbnail:** Shorts frame picker: the hook frame (0.5–1.2 s) with the Moon and "?% बड़ा".
