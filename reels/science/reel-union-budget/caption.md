@@ -14,7 +14,7 @@ Build only. Nothing here has been posted.
 ## Instagram caption (हिंदी + English)
 कल नया बजट आएगा। उससे पहले, पिछले साल का हिसाब: केंद्र सरकार का कुल ख़र्च ₹53 लाख करोड़ (बजट अनुमान 2026-27)। इसे भारत की लगभग 148 करोड़ आबादी से बाँटो, तो हर इंसान के हिस्से लगभग ₹99 रोज़।
 ध्यान दो: ये पैसे किसी को नकद नहीं मिलते, ये बस समझाने का सांकेतिक हिसाब है। और असली ट्विस्ट: हर ₹100 के ख़र्च में ₹26 सिर्फ़ पुराने कर्ज़ का ब्याज। राज्यों का बजट अलग है।
-👉 कमेंट में बताओ: आपको लगता है रोज़ के ₹99 जितना मिलता है? ये उसे भेजो जो बजट की ख़बर देखता है।
+👉 कमेंट में बताओ: आपको लगता है रोज़ के ₹99 जितना मिलता है? ये उसे भेजो जो बजट की ख़बर देखता है। ये निवेश सलाह नहीं है।
 
 Before the new Budget, last year's maths: the Centre planned to spend ₹53 lakh crore in 2026-27. Divided across roughly 148 crore people, that is about ₹99 per person per day. That's an illustration, not cash anyone receives. And ₹26 of every ₹100 spent goes only to interest on old debt. Centre only; states have their own budgets. Not investment advice.
 🎞️ Scenes are AI video made from openly licensed photos and AI stills (credits in the first comment). 🤖 Voice is an AI clone of the creator's voice; script and edit are mine; I use Claude to help build these.
@@ -34,22 +34,31 @@ Before the new Budget, last year's maths: the Centre planned to spend ₹53 lakh
 Paste line: `#UnionBudget #Budget2027 #IndianEconomy #ShastraYaScience #nerdlogic`
 
 ## Facebook caption (< 250 characters including hashtags)
-बजट से पहले हिसाब: पिछले साल केंद्र सरकार का ख़र्च ₹53 लाख करोड़, यानी हर इंसान के हिस्से लगभग ₹99 रोज़ (सांकेतिक, नकद नहीं)। और हर ₹100 में ₹26 पुराने कर्ज़ का ब्याज! आपको उतना मिलता है? #UnionBudget nerdlogic.co
-*(213 characters, counted with Python `len()`)*
+बजट से पहले हिसाब: पिछले साल के बजट में केंद्र का अनुमानित ख़र्च ₹53 लाख करोड़, यानी हर इंसान के हिस्से लगभग ₹99 रोज़ (सांकेतिक, नकद नहीं)। हर ₹100 में ₹26 कर्ज़ के ब्याज में! आपको उतना मिलता है? #UnionBudget nerdlogic.co
+*(221 characters, counted with Python `len()`)*
 
-## First comment (sources and credits)
-Sources (checked 13 Dec 2026): total expenditure ₹53,47,315 crore, interest ₹14,03,972 crore (26.3% of expenditure) and capital expenditure ₹12,21,821 crore are Budget Estimates 2026-27 from PRS Legislative Research's Union Budget 2026-27 Analysis, based on the Union Budget documents. Population about 147.7 crore: UN World Population Prospects 2024. Per-person figures are our own division (total ÷ population ÷ 365) and are illustrative only: nobody receives this money in cash. Centre only; state budgets are separate. ये हिसाब समझने के लिए है, निवेश सलाह नहीं।
-Footage: AI video clips (Grok image-to-video) made from these photos, so every scene is an AI adaptation, not the original photo:
-- New Parliament House, New Delhi: Ashwin Kumar, CC BY-SA 2.0
-- Busy New Delhi railway station: dlisbona, CC BY 2.0
-- Stall in Pink: Meanest Indian, CC BY 2.0
-- Tower and building of Reserve Bank of India, Mumbai 03: Pinakpani, CC BY-SA 4.0
-- National highway india: Imjha1, CC0 1.0
-- Indian Railways: Bhavishya Goel, CC BY 2.0
-- Inde India ecole ecoliers enfants: etrenard, CC BY-SA 2.0
-- Roadside, tea stall: sourabhmassey, CC BY-SA 2.0
-- Ledger, calculator and coins scenes: AI-generated stills
-Links to every source and photo are in `sources.md`.
+## First comment (sources and credits, paste after posting; no hashtags)
+```
+Sources (checked Dec 2026)
+FY2026-27 Budget Estimates, total spending ₹53,47,315 crore and interest ₹14,03,972 crore (26.3%): PRS Legislative Research https://prsindia.org/files/budget/budget_parliament/2026/Union_Budget_Analysis-2026-27.pdf ; capex ₹12,21,821 crore: Budget at a Glance 2026-27, Business Today.
+Population ~147.7 crore: UN World Population Prospects 2024 (estimate).
+Budget 2027-28 expected 1 Feb 2027, 11 AM, reported, not yet official (Economic Times https://economictimes.indiatimes.com/news/budget-faqs/union-budget-2027-28-date-and-time-when-will-the-finance-minister-present-the-budget-key-details-to-know/articleshow/136633052.cms ).
+₹99 / ₹26 / ₹23 a day is our own division, for illustration only. Nobody gets this as cash, and state budgets are separate.
+ये हिसाब समझने के लिए है, निवेश सलाह नहीं।
+
+🤖 All 12 video clips are AI-generated (Grok Imagine image-to-video), cropped and animated. Three come from AI images (ledger, calculator, coins). Illustrative, not real footage. Voice: AI clone of my own voice.
+
+Clips adapted from:
+1. "New Parliament House, New Delhi" by Ashwin Kumar, CC BY-SA 2.0 (Flickr)
+2. "Busy New Delhi railway station" by David Lisbona, CC BY 2.0 (Flickr)
+3. "Stall in Pink" by Meena Kadri, CC BY 2.0 (Flickr)
+4. "Tower and building of Reserve Bank of India, Mumbai 03" by Pinakpani, CC BY-SA 4.0 (Wikimedia Commons)
+5. "National highway india" by Imjha1, CC0 (Wikimedia Commons)
+6. "Indian Railways" by Bhavishya Goel, CC BY 2.0 (Flickr)
+7. "Inde India ecole ecoliers enfants" by etrenard, CC BY-SA 2.0 (Flickr)
+8. "Roadside, tea stall.. [India]" by Sourabh Massey, CC BY-SA 2.0 (Flickr)
+Adapted clips from CC BY-SA images are shared under the same licence.
+```
 
 ## Alt text (≤ 1000 characters)
 A 60-second vertical Hindi explainer in a red account-book style: ruled cream ledger slips with a red margin, rubber stamps and stitched cloth tags over AI video of India. Over the Parliament emblem at night, a counter rolls up to ₹53 लाख करोड़, last year's Budget spending, and asks how much is yours each day. A red ledger opens on "पिछले साल का हिसाब"; over a calculator and coins the total is divided by 148 crore people, giving ₹36,200 a year and a stamp "लगभग ₹99 रोज़" over a chai stall. At a kirana shop the ₹99 is struck out with a "नकद नहीं" stamp. Near the RBI tower a ₹100 strip splits and ₹26 slides out as interest on old debt, ₹14 lakh crore a year. Over a highway and a train, construction gets about ₹23 a day, and schoolchildren carry "सिर्फ़ केंद्र का ख़र्च". The reel asks viewers to comment and share and ends on the nerdlogic.co logo with Like, Share and Subscribe buttons. A label says the scenes are AI and illustrative.

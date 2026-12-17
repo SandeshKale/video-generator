@@ -58,15 +58,15 @@ Keep the voice sentence only if the delivered voice is the OmniVoice clone.
 
 Use this version if posting **before** the speech. If posting after it, add the FY28 source line (handoff item 2).
 
-`caption.md` on the branch has its own first comment with the same facts and photos. It credits three photos by their Flickr handles (dlisbona, Meanest Indian, sourabhmassey) and gives no links. This version uses the names the Flickr pages show and the brief's two links. Use one of them, not both.
+`caption.md` now carries this same block (one first comment only, 17 Dec).
 
 ```
-Sources (checked 12 Dec 2026)
+Sources (checked Dec 2026)
 FY2026-27 Budget Estimates, total spending ₹53,47,315 crore and interest ₹14,03,972 crore (26.3%): PRS Legislative Research https://prsindia.org/files/budget/budget_parliament/2026/Union_Budget_Analysis-2026-27.pdf ; capex ₹12,21,821 crore: Budget at a Glance 2026-27, Business Today.
 Population ~147.7 crore: UN World Population Prospects 2024 (estimate).
-Budget 2027-28 expected 1 Feb 2027, 11 AM, reports ke mutabik (Economic Times https://economictimes.indiatimes.com/news/budget-faqs/union-budget-2027-28-date-and-time-when-will-the-finance-minister-present-the-budget-key-details-to-know/articleshow/136633052.cms ).
+Budget 2027-28 expected 1 Feb 2027, 11 AM, reported, not yet official (Economic Times https://economictimes.indiatimes.com/news/budget-faqs/union-budget-2027-28-date-and-time-when-will-the-finance-minister-present-the-budget-key-details-to-know/articleshow/136633052.cms ).
 ₹99 / ₹26 / ₹23 a day is our own division, for illustration only. Nobody gets this as cash, and state budgets are separate.
-Ye hisaab samajhne ke liye hai, nivesh salah nahi.
+ये हिसाब समझने के लिए है, निवेश सलाह नहीं।
 
 🤖 All 12 video clips are AI-generated (Grok Imagine image-to-video), cropped and animated. Three come from AI images (ledger, calculator, coins). Illustrative, not real footage. Voice: AI clone of my own voice.
 

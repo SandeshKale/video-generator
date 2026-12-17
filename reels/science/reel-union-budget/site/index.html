@@ -105,19 +105,19 @@ var SHOTS = [
  { f: 's03', off: 2.6, tint: '#ffeedd', sc: 1.12, flip: true, drift: .03 },       // 7  calculator mirrored: 36,200 / year
  { f: 's20', off: 1.5, tint: '#fff0dc', sc: 1.04, drift: .04 },                   // 8  chai pour: ~99 a day
  { f: 's09', off: 0.3, tint: '#ffeedd', sc: 1.04, drift: .04, band: 820 },        // 9  kirana, shelf band blurred: no cash
- { f: 's02', off: 3.0, tint: '#ffe6d2', sc: 1.12, flip: true, drift: .03 },       // 10 ledger mirrored: only arithmetic
+ { f: 's03', off: 3.5, tint: '#ffe6d2', sc: 1.06, drift: .03 },       // 10 calculator hands (ledger is a plain camera push): only arithmetic
  { f: 's12', off: 0.0, tint: '#f2ecef', sc: 1.04, drift: .05 },                   // 11 RBI tower tilt: the twist, Rs 100 strip
  { f: 's05', off: 3.0, tint: '#ffe4d0', sc: 1.12, flip: true, drift: .03 },       // 12 coins mirrored: Rs 26 slides out
  { f: 's12', off: 0.2, tint: '#ece6ee', sc: 1.16, flip: true, drift: .03 },       // 13 RBI mirrored punch-in: old debt
  { f: 's20', off: 3.0, tint: '#ffe8d2', sc: 1.12, flip: true, drift: .03 },       // 14 chai mirrored: 14 lakh crore counter
- { f: 's22', off: 0.5, tint: '#ffe4d4', sc: 1.12, flip: true, drift: .03 },       // 15 emblem mirrored: price of old borrowing
+ { f: 's22', off: 0.5, tint: '#ffe4d4', sc: 1.12, drift: .03 },       // 15 emblem (not mirrored: asymmetric): price of old borrowing
  { f: 's14', off: 2.0, tint: '#fff2e0', sc: 1.04, drift: .05 },                   // 16 highway push-in: capex
  { f: 's15', off: 3.2, tint: '#f6efe6', sc: 1.06, drift: .04 },                   // 17 train at night: ~23 a day, full strip
- { f: 's17', off: 0.0, tint: '#fff0dc', sc: 1.14, ox: 60, drift: .03 },           // 18 school children: Centre only
+ { f: 's05', off: 3.0, tint: '#fff0dc', sc: 1.05, drift: .03 },                   // 18 coins (s17 children dropped: cow head not croppable): Centre only
  { f: 's09', off: 2.8, tint: '#ffe6d6', sc: 1.12, flip: true, drift: .03, band: 820 }, // 19 kirana mirrored: the question
  { f: 's14', off: 0.3, tint: '#ffe8d4', sc: 1.12, flip: true, drift: .03 },       // 20 highway mirrored: comment
  { f: 's01', off: 0.2, tint: '#ffe6d2', sc: 1.1, drift: .04 },                    // 21 loop echo: emblem, ~99 re-stamps
- { f: 's17', off: 0.0, tint: '#ffeedd', sc: 1.18, flip: true, ox: -80, drift: .03 }, // 22 children mirrored: like/share/subscribe
+ { f: 's07', off: 0.8, tint: '#ffeedd', sc: 1.08, drift: .03 }, // 22 crowd (s17 dropped): like/share/subscribe
  { f: 's02', off: 0.2, tint: '#d9b8a8', sc: 1.1, blur: 16, dark: .5, last: true } // 23 end card backdrop, blurred ledger
 ];
 
@@ -198,7 +198,7 @@ function drift(el, t) { el.style.marginTop = (4 * Math.sin(t * 1.3)) + 'px'; }
 // 0-1: hook. "last year's Budget" slip, total rolls to 53 lakh crore on the spoken word, then the question
 (function () {
   var t1 = sb(1) + .05, land = WS('g1', 8);
-  var w = slip('', '<div class="hand" style="font-size:44px">पिछले साल का बजट</div><div class="lab" style="color:#8E1B1B;margin-top:2px">2026-27 · सरकार का कुल ख़र्च</div>', 'left:150px;top:250px');
+  var w = slip('', '<div class="hand" style="font-size:44px">पिछले साल का बजट</div><div class="lab" style="color:#8E1B1B;margin-top:2px">केंद्र सरकार · बजट अनुमान 2026-27</div>', 'left:150px;top:250px');
   ovEl(0, t1, w, function (t, e) { slipIn(e, t, .1, t1, -1.5); });
   var n = H('div', 'num', '', 'left:150px;top:470px;font-size:118px;color:#E3A21A;text-shadow:0 6px 22px rgba(0,0,0,.8);white-space:nowrap');
   ovEl(0, t1, n, function (t, e) {
