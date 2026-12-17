@@ -108,12 +108,14 @@ function updPlacements(t) {
     p.d.style.display = 'block';
     var clip = 'none';
     if (o.wipe && t < o.a + WIPE_T) { var x = eo(u(t, o.a, o.a + WIPE_T)); var lead = x * (1080 + 150); wipeX = lead; clip = 'inset(0 ' + (100 * (1 - Math.min(1080, lead) / 1080)) + '% 0 0)'; }
+    else if (o.clipf) clip = o.clipf(t);
     p.d.style.clipPath = clip;
     var la = t - o.a, pu = o.wipe ? 0 : u(la, 0, .28);                       // small camera punch on a hard cut
     var k = (o.sc || 1) * (1 + .045 * (1 - eo(pu))) * (1 + (o.drift == null ? .035 : o.drift) * u(t, o.a, o.b));
     var wx = Math.sin(t * 6.1) * 1.6, wy = Math.sin(t * 4.7 + 1) * 1.6;
-    p.v.style.filter = o.filt || 'none'; p.v.style.transformOrigin = o.org || '50% 38%'; p.v.style.transform = 'translate(' + ((o.ox || 0) + wx) + 'px,' + ((o.oy || 0) + wy) + 'px) scale(' + (o.flip ? -k : k) + ',' + k + ')';
-    var x2 = (o.off || 0) + la; x2 = Math.min(x2, 6.0); var tt = Math.floor(x2 * 30 + 1e-6) / 30 + 1 / 60;
+    var oxv = o.oxf ? o.oxf(t) : (o.ox || 0);
+    p.v.style.filter = o.filt || 'none'; p.v.style.transformOrigin = o.org || '50% 38%'; p.v.style.transform = 'translate(' + (oxv + wx) + 'px,' + ((o.oy || 0) + wy) + 'px) scale(' + (o.flip ? -k : k) + ',' + k + ')';
+    var x2 = (o.off || 0) + la * (o.rate || 1); x2 = Math.min(x2, 6.0); var tt = Math.floor(x2 * 30 + 1e-6) / 30 + 1 / 60;
     jobs.push(seekVid(p.v, tt));
   });
   var bar = $('wipe').firstChild; if (wipeX == null) bar.style.display = 'none'; else { bar.style.display = 'block'; bar.style.left = (wipeX - 150) + 'px'; }
@@ -121,8 +123,8 @@ function updPlacements(t) {
 }
 function seq(list) {   // [{f,at,off,flip,sc,ox,oy,tint,wipe,drift}], ends given by next .at; last has .end
   list.forEach(function (o, i) {
-    var q = { org: o.org, f: o.f, a: o.at, b: i + 1 < list.length ? list[i + 1].at : o.end, off: o.off, flip: o.flip, sc: o.sc, ox: o.ox, oy: o.oy, tint: o.tint, wipe: o.wipe, drift: o.drift, filt: o.filt };
-    if (i + 1 < list.length && list[i + 1].wipe) q.tail = WIPE_T + .02;
+    var q = { org: o.org, f: o.f, a: o.at, b: o.end != null ? o.end : (i + 1 < list.length ? list[i + 1].at : o.end), off: o.off, flip: o.flip, sc: o.sc, ox: o.ox, oy: o.oy, tint: o.tint, wipe: o.wipe, drift: o.drift, filt: o.filt, rate: o.rate, clipf: o.clipf, oxf: o.oxf };
+    if (o.tail != null) q.tail = o.tail; else if (i + 1 < list.length && list[i + 1].wipe) q.tail = WIPE_T + .02;
     var p = place(q); EV.push([o.at, o.wipe ? 'wipe' : 'cut']);
   });
 }
@@ -168,45 +170,54 @@ function drawSnow(t, a0, a1) {
 var A = {}; ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9', 'g10', 'g11'].forEach(function (g) { A[g] = GS(g); });
 var tE = WS('g11', 0) - .35;      // end card start
 
+var tR = WS('g8', 10) - .15;      // makers' half of the split screen comes in here
+function sq(x) { return Math.min(1, Math.max(0, x)); }
 seq([
-  { f: 's01', at: 0, off: 0, sc: 1.08, tint: '#f4d7a8' },
-  { f: 's07', at: WS('g1', 9), off: .15, sc: 1.05, tint: '#f6d9b0' },
-  { f: 's14', at: A.g2, off: 0, sc: 1.04, tint: '#f6dcb4', wipe: true },
-  { f: 's01', at: WS('g2', 6), off: 3.4, flip: true, sc: 1.22, ox: 30, oy: 20, tint: '#f1d0a6' },
-  { f: 's17', at: WS('g2', 13), off: 0, sc: 1.04, tint: '#f1cfa0' },
-  { f: 's14', at: A.g3, off: 0.6, flip: true, sc: 1.3, ox: -50, oy: 10, tint: '#f1d0a6' },   /* cast beat: no performer on screen, so no generic dancer is ever captioned as Shraddha Kapoor or Vithabai */
-  { f: 's12', at: A.g4, off: 0, sc: 1.04, tint: '#f6d4a0' },
-  { f: 's03', at: A.g5, off: 0, sc: 1.03, tint: '#f3d9ac', wipe: true, filt: 'saturate(.42) contrast(1.04)' },   /* the clip's blue-teal horns/cart are muted */
-  { f: 's17', at: WS('g5', 8), off: 1.2, sc: 1.06, tint: '#f1cfa0' },
-  { f: 's05', at: WS('g5', 14) - .45, off: .1, sc: 1.08, oy: -370, tint: '#f6dcb8' },   /* lifted so the dholki drum and the hands on it sit above the caption band (the bottom edge stays under the solid scrim) */
-  { f: 's09', at: WS('g5', 16) - .25, off: .3, sc: 1.05, tint: '#f1c8a0' },
-  { f: 's12', at: WS('g5', 18) - .2, off: 3.5, flip: true, sc: 1.08, tint: '#f6d4a0' },
-  { f: 's14', at: A.g6, off: 3.0, flip: true, sc: 1.06, tint: '#f6dcb4' },
-  { f: 's17', at: WS('g6', 10), off: 3.3, sc: 1.06, tint: '#f1cfa0' },
-  { f: 's01', at: WS('g6', 14), off: 3.4, sc: 1.3, ox: -50, oy: 30, tint: '#f1d0a6' },
+  /* g1 hook: bright face close-up from frame 0 (top origin so the eyes sit under the ticket), then the blue-saree dancer on "पर क्यों?" */
+  { f: 's07', at: 0, off: .1, sc: 1.3, org: '50% 0%', drift: .09, tint: '#ffe9c8', filt: 'brightness(1.14) saturate(1.06)' },
+  { f: 's22', at: WS('g1', 9), off: 2.3, sc: 1.25, org: '50% 0%', drift: .05, tint: '#f1d0a6' },
+  /* g2 */
+  { f: 's17', at: A.g2, off: 0, sc: 1.04, tint: '#f1cfa0', wipe: true },
+  { f: 's01', at: WS('g2', 9), off: 0, sc: 1.0, oy: 30, tint: '#f1d0a6' },
+  /* g3: cast beat, no performer on screen (empty film set) */
+  { f: 's14', at: A.g3, off: .6, flip: true, sc: 1.3, ox: -50, oy: 10, tint: '#f1d0a6' },
+  { f: 's14', at: WS('g3', 8) - .1, off: 3.0, sc: 1.55, org: '90% 62%', ox: -110, oy: 10, tint: '#f6d9b0' },
+  /* g4 */
+  { f: 's12', at: A.g4, off: 0, sc: 1.12, oy: -110, tint: '#f6d4a0' },
+  /* g5 */
+  { f: 's03g', at: A.g5, off: 0, sc: 1.03, tint: '#f3d9ac', wipe: true },
+  { f: 's05', at: WS('g5', 14) - .2, off: .1, sc: 1.08, oy: -370, tint: '#f6dcb8' },   /* lifted so the dholki drum and the hands on it sit above the caption band (the bottom edge stays under the solid scrim) */
+  { f: 's09', at: WS('g5', 16) - .05, off: .3, sc: 1.05, tint: '#f1c8a0' },
+  { f: 's12', at: WS('g5', 18) - .15, off: 3.6, flip: true, sc: 1.4, org: '65% 60%', oy: -150, tint: '#f6d4a0' },
+  /* g6 */
+  { f: 's22', at: A.g6, off: 1.1, sc: 1.06, tint: '#f1d0a6' },
+  { f: 's17', at: WS('g6', 10), off: .9, rate: .85, flip: true, sc: 1.06, tint: '#f1cfa0' },
+  /* g7 */
   { f: 's15', at: A.g7, off: 0, sc: 1.02, tint: '#d9e4f0', wipe: true, drift: .05 },
   { f: 's15', at: WS('g7', 7), off: 3.0, sc: 1.12, ox: 30, tint: '#d9e4f0', drift: .05 },
   { f: 's15', at: WS('g7', 11), off: 1.2, flip: true, sc: 1.2, ox: -30, tint: '#d9e4f0', drift: .05 },
-  { f: 's09', at: A.g8, off: 3.1, flip: true, sc: 1.06, tint: '#d8b4c6', wipe: true },
-  { f: 's14', at: WS('g8', 10), off: 3.4, sc: 1.06, tint: '#b8b6e6' },
-  { f: 's02', at: WS('g8', 15), off: 2.0, sc: 1.7, org: '82% 90%', oy: -580, tint: '#b8b6e6' },   /* same tight reframe as scene 3: the arch and wall lettering stay out of frame */
-  { f: 's12', at: A.g9, off: 0.3, flip: true, sc: 1.08, tint: '#d4dcdc', wipe: true },
-  { f: 's01', at: WS('g9', 12), off: 1.7, sc: 1.22, ox: 40, oy: 30, tint: '#e6d2c0' },
-  { f: 's09', at: WS('g9', 16), off: 3.0, flip: true, sc: 1.1, tint: '#e6d2c0' },
-  { f: 's17', at: A.g10, off: 1.6, flip: true, sc: 1.04, tint: '#e9cfae', wipe: true },
+  /* g8: split screen = both sides, no people: the family's side (ghungroo feet, rose) | the makers' side (film camera, indigo) */
+  { f: 's09', at: A.g8, end: A.g9, tail: WIPE_T + .02, off: .2, rate: .8, flip: true, sc: 1.15, oy: -220, tint: '#d8b4c6', wipe: true,
+    oxf: function (t) { return -270 * eo(sq((t - tR) / .45)); },
+    clipf: function (t) { return 'inset(0 ' + (50 * eo(sq((t - tR) / .45))) + '% 0 0)'; } },
+  { f: 's14', at: tR, end: A.g9, tail: WIPE_T + .02, off: 1.6, sc: 1.5, org: '70% 55%', ox: -40, tint: '#b8b6e6',
+    clipf: function (t) { return 'inset(0 0 0 ' + (100 - 50 * eo(sq((t - tR) / .45))) + '%)'; } },
+  /* g9 */
+  { f: 's14', at: A.g9, off: 3.6, rate: .6, sc: 1.06, org: '50% 40%', tint: '#d4dcdc', wipe: true },
+  { f: 's07', at: WS('g9', 12), off: 2.7, flip: true, sc: 1.2, org: '50% 0%', tint: '#e6d2c0' },
+  /* g10 */
+  { f: 's01', at: A.g10, off: .3, flip: true, sc: 1.06, tint: '#e9cfae', wipe: true },
   { f: 's20', at: WS('g10', 11), off: 0, sc: 1.02, tint: '#f6dcb0' },
-  { f: 's20', at: WS('g10', 17), off: 3.2, flip: true, sc: 1.3, ox: -70, oy: 20, tint: '#f6dcb0' },
-  { f: 's22', at: tE, off: 0, flip: true, sc: 1.1, tint: '#b79bb0', wipe: true, end: tE + 5.6 },
-  { f: 's09', at: tE + 5.6, off: 3.6, sc: 1.1, tint: '#a98aa4', end: DUR },
+  { f: 's20', at: WS('g10', 17), off: 3.2, flip: true, sc: 1.3, ox: -70, oy: -190, tint: '#f6dcb0' },
+  /* end card */
+  { f: 's14', at: tE, off: .2, rate: .75, flip: true, sc: 1.12, tint: '#b79bb0', wipe: true, end: DUR },   /* person-free backdrop so no ring/ticket covers a face */
 ]);
-// seq() needs .end only for the last; give the s22 entry's successor its at
-PL[PL.length - 2].o.b = tE + 5.6;
 
 /* ---------- S1 hook (g1): the question, in a handbill ---------- */
 (function () {
   var t0 = 0, t1 = A.g2;
-  setTag('#16A3A6', 'कहा जाता है', t0, t1);
-  var h = hb('<div class="rz" style="font-size:72px;line-height:1.14">राज कपूर का ऑफ़र <span class="hlp">ठुकराया?</span></div>', 'left:150px;top:312px;width:700px;transform:rotate(-1.5deg)', false);
+  setTag('#16A3A6', 'कहा जाता है', -.3, t1);   /* already in place at frame 0 */
+  var h = hb('<div class="rz" style="font-size:72px;line-height:1.14">एक ‘ना’ के पीछे की <span class="hlp">वजह?</span></div>', 'left:150px;top:312px;width:700px;transform:rotate(-1.5deg)', false);
   ovEl(t0, t1, h, function (t, e) { var x = pop(e, t, -.3, .3, 18); e.style.transform += ' rotate(-1.5deg)'; exitF(e, t, t1); }, false);
   var st = stamp('क्यों?', '#F2A81D', 'left:150px;top:1060px;width:250px', 66);
   ovEl(WS('g1', 9), t1, st, function (t, e) { popR(e, t, WS('g1', 9), .32, -5); exitF(e, t, t1); }, 'stamp');
@@ -227,7 +238,8 @@ PL[PL.length - 2].o.b = tE + 5.6;
 /* ---------- S3 (g3): cast + Pandharpur ---------- */
 (function () {
   var t0 = A.g3, t1 = A.g4;
-  setTag('#F2A81D', 'फ़िल्म में', t0, t1);
+  setTag('#F2A81D', 'फ़िल्म में', t0, WS('g3', 7));   /* cast: the film shows it */
+  setTag('#16A3A6', 'कहा जाता है', WS('g3', 7), t1);   /* "Pandharpur's tamasha samradnyi" is a reported claim, so it gets the teal attribution chip */
   var c1 = hb('<div class="mk" style="font-size:44px">श्रद्धा कपूर</div>', 'left:150px;top:312px;width:400px', false);
   ovEl(WS('g3', 2) - .1, WS('g3', 8), c1, function (t, e) { pop(e, t, WS('g3', 2) - .1, .35, 22); exitF(e, t, WS('g3', 8)); });
   var c2 = hb('<div class="dm" style="font-size:20px;opacity:.7">फ़िल्म में किरदार</div><div class="rz" style="font-size:58px">विठाबाई</div>', 'left:150px;top:420px;width:400px', true);
@@ -272,11 +284,11 @@ PL[PL.length - 2].o.b = tE + 5.6;
 (function () {
   var t0 = A.g6, t1 = A.g7;
   setTag('#F2A81D', 'फ़िल्म में दिखाया गया है', t0, t1);
-  var st = stamp('बड़े ऑफ़र ठुकराए', '#FF8A6B', 'left:150px;top:330px;width:620px;background:rgba(26,14,31,.82)', 58);
+  var st = stamp('बड़े ऑफ़र ठुकराए', '#FF8A6B', 'left:150px;top:330px;width:620px;background:rgba(26,14,31,.82);transform-origin:0 50%', 58);
   ovEl(WS('g6', 6), WS('g6', 10), st, function (t, e) { popR(e, t, WS('g6', 6), .3, -3); exitF(e, t, WS('g6', 10)); }, 'stamp');
-  var pn = hb('<div class="mk" style="font-size:36px;margin-bottom:10px">दर्जनों परिवार, एक मंच</div><div id="hs" style="display:flex;flex-wrap:wrap;gap:10px 14px;width:620px"></div>', 'left:150px;top:312px;width:700px', false);
+  var pn = hb('<div class="mk" style="font-size:36px;margin-bottom:6px">दर्जनों परिवार, एक मंच</div><div id="hs" style="display:flex;flex-wrap:nowrap;gap:0 8px;width:640px"></div>', 'left:150px;top:312px;width:700px', false);
   var hs = pn.querySelector('#hs'); hs.removeAttribute('id'); var hh = [];
-  for (var i = 0; i < 12; i++) hh.push(H('span', 'ic', IC('home', 'width:64px;height:64px;color:#D8452B'), 'width:64px;height:64px;opacity:.2', hs));
+  for (var i = 0; i < 12; i++) hh.push(H('span', 'ic', IC('home', 'width:44px;height:44px;color:#D8452B'), 'width:44px;height:44px;opacity:.2', hs));
   ovEl(WS('g6', 10) - .05, t1, pn, function (t, e) { pop(e, t, WS('g6', 10) - .05, .35, 22); e.style.transform += ' rotate(-1deg)'; for (var j = 0; j < 12; j++) hh[j].style.opacity = .2 + .8 * eo(u(t, WS('g6', 10) + j * .1, WS('g6', 10) + j * .1 + .3)); exitF(e, t, t1); });
   var lk = hb(IC('music', 'width:36px;height:36px;margin-right:8px') + '<span class="mk" style="font-size:38px">मंडली का मंच = रोज़ी</span>', 'left:150px;top:1040px;width:640px', true);
   ovEl(WS('g6', 15), t1, lk, function (t, e) { pop(e, t, WS('g6', 15), .35, 20); exitF(e, t, t1); });
@@ -306,7 +318,7 @@ PL[PL.length - 2].o.b = tE + 5.6;
   ovEl(WS('g8', 1) - .1, t1, left, function (t, e) { pop(e, t, WS('g8', 1) - .1, .4, 28); e.style.transform += ' rotate(-1.4deg)'; exitF(e, t, t1); });
   var right = hb('<div class="mk" style="font-size:25px;color:#5B54D6;letter-spacing:.02em">निर्माताओं का कहना है</div><div class="mk" style="font-size:42px;line-height:1.18;margin-top:4px">फ़िल्म <span class="hlh">किताब की घटनाओं</span> से प्रेरित</div>', 'left:548px;top:330px;width:370px', false);
   ovEl(WS('g8', 10) - .1, t1, right, function (t, e) { pop(e, t, WS('g8', 10) - .1, .4, 28); e.style.transform += ' rotate(1.2deg)'; exitF(e, t, t1); });
-  var mid = H('div', null, null, 'left:527px;top:340px;height:260px;border-left:5px dashed rgba(246,231,200,.8)');
+  var mid = H('div', null, null, 'left:538px;top:340px;height:260px;border-left:5px dashed rgba(246,231,200,.8)');
   ovEl(WS('g8', 10) - .1, t1, mid, function (t, e) { e.style.opacity = u(t, WS('g8', 10) - .1, WS('g8', 10) + .2); exitF(e, t, t1); }, false);
   var nf = hb('<div class="mk" style="font-size:30px;text-align:center">दोनों की बात · कोई फ़ैसला नहीं</div>', 'left:150px;top:640px;width:768px', true);
   ovEl(WS('g8', 15), t1, nf, function (t, e) { pop(e, t, WS('g8', 15), .35, 20); exitF(e, t, t1); });
@@ -318,12 +330,12 @@ PL[PL.length - 2].o.b = tE + 5.6;
   setTag('#F6E7C8', 'बॉम्बे हाई कोर्ट', t0, WS('g9', 12));
   var court = hb(IC('scale', 'width:54px;height:54px;margin-right:12px;color:#1A0E1F') + '<span class="rz" style="font-size:54px">रिलीज़ नहीं रुकी</span>', 'left:150px;top:312px;width:700px', false);
   ovEl(t0 + .1, WS('g9', 12), court, function (t, e) { pop(e, t, t0 + .1, .35, 24); e.style.transform += ' rotate(-1deg)'; exitF(e, t, WS('g9', 12)); });
-  var pend = hb('<div class="mk" style="font-size:40px;line-height:1.2">आरोपों पर <span class="hlp">अंतिम फ़ैसला बाक़ी</span></div><div class="dm" id="dots" style="font-size:36px;margin-top:6px;letter-spacing:.3em">●●●</div>', 'left:150px;top:470px;width:700px', true);
+  var pend = hb('<div class="mk" style="font-size:40px;line-height:1.2">आरोपों पर <span class="hlp">अंतिम फ़ैसला बाक़ी</span></div><div class="dm" id="dots" style="font-size:36px;margin-top:6px;letter-spacing:.3em">●●●</div>', 'left:150px;top:1040px;width:700px', true);
   var dots = pend.querySelector('#dots'); dots.removeAttribute('id');
   ovEl(WS('g9', 6), WS('g9', 12), pend, function (t, e) { pop(e, t, WS('g9', 6), .35, 22); var k = Math.floor(t * 3) % 3; dots.innerHTML = ['<span style="opacity:1">●</span><span style="opacity:.3">●</span><span style="opacity:.3">●</span>', '<span style="opacity:.3">●</span><span style="opacity:1">●</span><span style="opacity:.3">●</span>', '<span style="opacity:.3">●</span><span style="opacity:.3">●</span><span style="opacity:1">●</span>'][k]; exitF(e, t, WS('g9', 12)); });
   var q = hb('<div class="rz" style="font-size:62px;line-height:1.14">लोक कलाकार की कहानी, <span class="hlh">कौन कहेगा?</span></div>', 'left:150px;top:330px;width:740px', false);
   ovEl(WS('g9', 12) - .05, t1, q, function (t, e) { pop(e, t, WS('g9', 12) - .05, .4, 26); e.style.transform += ' rotate(-1.2deg)'; exitF(e, t, t1); });
-  var qt = H('div', 'rz', '?', 'left:690px;top:640px;font-size:420px;line-height:1;color:rgba(242,168,29,.92);text-shadow:0 8px 40px rgba(0,0,0,.6)');
+  var qt = H('div', 'rz', '?', 'left:745px;top:930px;font-size:320px;line-height:1;color:rgba(242,168,29,.92);text-shadow:0 8px 40px rgba(0,0,0,.6)');
   ovEl(WS('g9', 16), t1, qt, function (t, e) { pop(e, t, WS('g9', 16), .5, 40); exitF(e, t, t1); }, 'stamp');
 })();
 
@@ -333,9 +345,9 @@ PL[PL.length - 2].o.b = tE + 5.6;
   setTag('#F6E7C8', 'आपकी राय', t0, t1);
   var q = hb('<div class="rz" style="font-size:56px;line-height:1.15">अगर परिवार राज़ी न हो, तो क्या ऐसी फ़िल्म <span class="hlp">बननी चाहिए?</span></div>', 'left:150px;top:312px;width:740px', false);
   ovEl(t0, WS('g10', 11) + .6, q, function (t, e) { pop(e, t, t0 + .05, .4, 24); e.style.transform += ' rotate(-1deg)'; exitF(e, t, WS('g10', 11) + .6); });
-  var cm = hb(IC('quote' in window.ICON ? 'quote' : 'send-2', 'width:0') + '<span class="mk" style="font-size:44px"><span class="hlp">कमेंट</span> में बताओ</span>', 'left:150px;top:1110px;width:520px', false);
+  var cm = hb(IC('quote' in window.ICON ? 'quote' : 'send-2', 'width:0') + '<span class="mk" style="font-size:44px"><span class="hlp">कमेंट</span> में बताओ</span>', 'left:150px;top:1170px;width:520px', false);
   ovEl(WS('g10', 11), WS('g10', 14) + .15, cm, function (t, e) { pop(e, t, WS('g10', 11), .35, 20); exitF(e, t, WS('g10', 14) + .15); });
-  var sn = hb('<span class="mk" style="font-size:44px">दोस्त को भेजो</span> ' + IC('send-2', 'width:44px;height:44px;margin-left:8px;color:#D8452B'), 'left:150px;top:1110px;width:600px', false);
+  var sn = hb('<span class="mk" style="font-size:44px">दोस्त को भेजो</span> ' + IC('send-2', 'width:44px;height:44px;margin-left:8px;color:#D8452B'), 'left:150px;top:1170px;width:600px', false);
   ovEl(WS('g10', 14) + .1, t1, sn, function (t, e) { pop(e, t, WS('g10', 14) + .1, .35, 20); exitF(e, t, t1); });
 })();
 

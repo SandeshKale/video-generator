@@ -31,7 +31,7 @@ Previous reel in this repo: `reel-gukesh-shannon` ("Chess Clock", 7/7/7/7/8/8/8 
 ## Script (11 breath groups; ≈178 words spoken, speed 1.0)
 | id | time (real, from `audio/timeline.json`) | Hindi (as spoken and captioned) | picture (family) |
 |---|---|---|---|
-| g1 | 0.0–2.7 s | राज कपूर का ऑफ़र ठुकराया, ऐसा कहा जाता है। पर क्यों? | lavani dancers (AI-animated photo) → close dancer; handbill headline, teal chip, "क्यों?" stamp |
+| g1 | 0.0–2.7 s | राज कपूर का ऑफ़र ठुकराया, ऐसा कहा जाता है। पर क्यों? | bright dancer close-up from frame 0 (face under the ticket) → blue-saree stage dancer; handbill headline "एक ‘ना’ के पीछे की वजह?" (no longer repeats the caption words), teal "कहा जाता है" chip, "क्यों?" stamp |
 | g2 | 3.3–7.5 s | फ़िल्म ईथा में दिखाया गया है, तमाशा कलाकार की कहानी, जिसने सिनेमा छोड़कर, मंच चुना। | studio gate + vintage camera (AI still) → village stage; "ईथा" title card, सिनेमा→मंच chips |
 | g3 | 8.2–12.7 s | फ़िल्म में श्रद्धा कपूर, विठाबाई बनी हैं, जिन्हें पंढरपुर की तमाशा सम्राज्ञी कहा जाता है। | studio-camera shot → Pandharpur street/temple (shot02 punch-cropped to gate + devotees, no lettering legible); cast chips sit over the camera, never over a performer |
 | g4 | 13.3–15.4 s | फ़िल्म ग्यारह दिन में इक्यानवे करोड़ पार कर गई। **(re-voiced 15 Dec: seed 3 of 4, coverage 1.04, passed)** | yatra crowd; box-office ticket, counter lands on ₹91.50 at "करोड़", 11 day-blocks light one by one |

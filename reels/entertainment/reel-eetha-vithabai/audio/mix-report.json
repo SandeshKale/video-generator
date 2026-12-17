@@ -1,13 +1,13 @@
 {
- "lufs": -14.0,
- "true_peak": -1.68,
+ "lufs": -14.02,
+ "true_peak": -1.95,
  "voice_over_rest_db": {
   "median": 19.2,
-  "p10": 16.8,
+  "p10": 16.7,
   "min": 14.1,
-  "n": 186
+  "n": 184
  },
- "sfx_events": 114,
+ "sfx_events": 110,
  "music": "one continuous synth score (tanpura drone, dholki and ghungroo, pentatonic pluck; sparse for 1962, slow pulse for the dispute)",
  "auditioned": false
 }

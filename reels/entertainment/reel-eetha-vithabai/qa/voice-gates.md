@@ -40,3 +40,11 @@ Heard correctly: Raj Kapoor, Shraddha Kapoor, Vithabai, Pandharpur, Ghumantu, dh
 Voice and mix were **measured, not auditioned by ear** (no playback in this environment).
 
 **Rate note:** every take is now at or under 3.6 words/s. The narration was never sped up and never slowed in synthesis (speed 1.0).
+## Round 4 (17 Dec, fix pass for Voice 7)
+- **Second opinion on pronunciation.** The small Hindi Whisper used by the build gate is weak on aspirated/nasal clusters. `faster-whisper large-v3` (int8, CPU) was added as a second ASR for the flagged words only (a stronger recogniser is evidence, not an ear test).
+- **घुँघरू (g5, ~20.6 s) — improved, still unauditioned.** Shipped before: small Whisper wrote "गुंगु", large-v3 wrote "घुंगुरू". Re-chosen from the 15 Dec tries: **alt take 2**, where *both* ASRs write **"घुंगरू"** (the standard nasal spelling of घुँघरू), and the full sentence is heard correctly by large-v3 ("…ढोलकी बजी घुंगरू बजे भीड़ रुक गई"). The take was 3.6 words/s on its own, so one natural 0.30 s room-tone pause was inserted after "है," (`tools/add_pause.py g5 2 4 0.3`; no re-synthesis, no tempo change): **3.41 words/s**, WavLM similarity to the opening take **0.975** (was 0.958). Coverage by the build gate unchanged (script words, number-aware).
+- **ठुकराया (g1 hook).** large-v3 writes "राज कपूर का ओफर ठुकराया ऐसा कहा जाता है पर क्यों?" — ठुकराया is correct (the small Whisper's "थुकराया" was its own error).
+- **"नर्डलॉजिक डॉट सी ओ" (g11).** large-v3 writes "लाइक, शेयर और सब्सक्राइब करिए nerdlogic.co को" — heard as the domain.
+- Re-assembled with `voice/build_voice.py 1.0`: groups after g5 moved by ≈ +0.33 s (g5 ends 21.83 s; g11 ends 56.53 s; 60.0 s total), the page re-timed from the same `timeline.json` (`tools/make_timing.py`, `tools/events.mjs`), mix re-run: **−14.02 LUFS, −1.95 dBTP**, voice over music+SFX median 19.2 dB, min 14.1 dB.
+- **Rates (all ≤ 3.6):** g1 3.45, g2 3.50, g3 3.15, g4 3.46, g5 **3.41**, g6 3.56, g7 3.38, g8 3.50, g9 3.49, g10 3.41, g11 2.47.
+- **Still not heard by a person.** घुंगरू, ठुकराया and the website line pass two recognisers, which is better evidence than before but not an audition; the director's ear remains the final gate for those three words.
