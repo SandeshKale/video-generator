@@ -8,7 +8,7 @@ Final file: `reel.mp4` — 60.00 s, 1080×1920, 30 fps, H.264 (CRF 18), AAC ster
 2. Review 2 (render 2): Hook 8 · Story 6 · Motion 8 · Voice 7 · Mix 7 · Polish 7 · Realism 6 — not shippable (voiced holiday claim unverified; unreadable drift note).
 3. Fix pass (creator decision: remove the holiday claim from the AUDIO): g2 re-recorded without it, new g7b (the "moment drifts ~6 h a year" line) and g9 recorded with long-word text so every take passes the ≤3.6 words/s gate; scene 3 redrawn without a holiday stamp; new scene 9b (drift strip); recap card moved earlier.
 4. Review 3 (fresh independent reviewer, render of commit `b661fe90`): **Hook 7 · Story 8 · Motion 8 · Voice 7 (proxy) · Mix 8 (proxy) · Polish 7 · Realism 8**; "SHIPPABLE: yes, conditional on one native-ear check".
-5. After review 3 I made small fixes (see "Changes after review 3") and re-rendered. A re-score of the changed items is recorded at the bottom.
+5. After review 3 I made small fixes (see "Changes after review 3") and re-rendered (commit `63c78e3b`). The same independent reviewer re-verified the changes on fresh frames: **Hook 8 · Story 8 · Motion 8 · Voice 7 (proxy) · Mix 8 (proxy) · Polish 8 · Realism 8** — see "Final re-score" below.
 
 ## Scores (7 axes) — independent reviewer, render `b661fe90`
 | Axis | Score | Basis |
@@ -53,3 +53,20 @@ Hook: the 14 is struck at ≈1.1–1.4 s instead of ≈2.3 s, after a small wobb
 
 ## Known headroom
 Voice and mix not heard; scenes 7–9b (27.7–45.3 s) are 17.5 s of diagram with no footage; the lantern clip is nearly still by 17–18 s; earshot salient-hit density is still 2.00/s (thinning the arp tin and cell clicks changed nothing, so it is probably counting speech onsets).
+
+## Final re-score (independent reviewer, final render `63c78e3b`)
+| Axis | Score |
+|---|---|
+| Hook | 8 |
+| Story / script | 8 |
+| Motion | 8 |
+| Voice (proxy) | **7** |
+| Mix (proxy) | 8 |
+| Polish | 8 |
+| Realism | 8 |
+
+Verified on fresh frames: 14 wobbles from 0.25 s and is struck by 1.4 s, the 15 is circled at 1.8 s and the "कैलेंडर ग़लत नहीं" plate is in by 2.6 s; no tag/CAVEAT overlap at 47.1–47.7 s; recap row 1 shows from the first end-card frame and all four rows are readable from ≈57.3 s to 60 s (≈2.7 s); roundel, @nerdlogic.co, LIKE/SHARE/SUBSCRIBE, 15 जनवरी stamp, no personal photo; regression frames at 8.5, 21.5, 31, 40, 51 and 58.8 s clean. The reviewer did not re-run the motion frame-diff on this last render (the earlier render passed it, and `change-cadence` reported 0 stretches > 2 s on this page).
+
+**Voice is the only axis below 8, and it is a single blocker: no one has listened to it.** All measured gates pass (every take ≤3.6 words/s, Whisper coverage 0.93–1.08, terms ≥80, speaker similarity 0.958–0.978). Note on the field names in `audio/qc3.json`: `ratio` is the Whisper text-match ratio with its own gate of ≥80 (the lowest take is 87.0); coverage is a separate figure and is inside 0.93–1.08. Exact next step is under "Axes below 8" above (native-ear check of g3 "सुबह संक्रांति", लोहड़ी, इकतीस/उन्नीस, नर्डलॉजिक and the "इसीलिए आसमान में पतंग" connective, then re-roll only a failing group with `RETRY=gN python3 voice/build_voice.py`).
+
+**Verdict:** no visual, fact or numeric blocker. Ready to post **only after** that one listen (and the 13 Jan re-checks in `research/sources.md`). Nothing has been posted.
