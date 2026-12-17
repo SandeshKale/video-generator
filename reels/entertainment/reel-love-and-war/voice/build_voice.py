@@ -94,7 +94,7 @@ if not ONLY:
     for f in sorted(_g.glob(OUT + '/qc3_*.json')): qc.update({k: v for k, v in json.load(open(f)).items() if k not in qc})
 import re
 GMERGE = {'ट':'त','ठ':'थ','ड':'द','ढ':'ध','ष':'स','श':'स','ण':'न','ञ':'न','ङ':'न','ज़':'ज','फ़':'फ','क़':'क','ख़':'ख','ग़':'ग','ड़':'र','ढ़':'र','ऑ':'ओ','ऐ':'ए','औ':'ओ','ई':'इ','ऊ':'उ','आ':'अ'}
-def gskel(t): t = re.sub(r'[़्ँंःा-ौ॑-॔।,.?!\'"’‘ \-]', '', t); return ''.join(GGMERGE.get(c, c) for c in t)
+def gskel(t): t = re.sub(r'[़्ँंःा-ौ॑-॔।,.?!\'"’‘ \-]', '', t); return ''.join(GMERGE.get(c, c) for c in t)
 GNUM = {'1971': 'उन्नीस सौ इकहत्तर', '350': 'तीन सौ पचास', '425': 'चार सौ पच्चीस', '21': 'इक्कीस', '2': 'दो'}
 def gnorm(tx):
     tx = re.sub(r'(\d)\s*,\s*(\d{3})', r'\1\2', tx); tx = re.sub(r'(?i)eiffel', 'एफ़िल', tx); tx = re.sub(r'(?i)tower', 'टावर', tx)
@@ -120,7 +120,7 @@ for gi, (gid, ids) in enumerate(GROUPS):
         mg = longest_silence(a); rate = len(words) / max(0.1, (words[-1][2] - words[0][1]) + sum(S[ids[0]].get('gap_pause', []))) if words else 0
         cov = len(gskel(gnorm(tx))) / max(1, len(gskel(text))); ok_flow = mg <= 0.75 and (len(words) < 3 or 2.0 <= rate <= 3.6) and 0.93 <= cov <= 1.08
         pit = max(0.0, 100 - 3.0*abs(f0 - (REF_F0 + 8))); vv = f0var(a); en = min(15.0, 4.0*vv); tim = max(0.0, min(100.0, (td - 0.80) / 0.20 * 100))
-        score = 0.30*ratio + 0.10*hit + 0.25*pit + 0.20*tim + en + (10 if ok_flow else 0) - (30 if cov < 0.9 else 0) - (60*max(0.0, rate-3.6) if words else 0)
+        score = 0.30*ratio + 0.10*hit + 0.25*pit + 0.20*tim + en + (10 if ok_flow else 0) - (30 if cov < 0.9 else 0) - (60*max(0.0, rate-3.6) if words else 0) - (40 if cov < 0.93 else 0)
         print(gid, tr, f'pitch-var {vv:.1f}st ratio {ratio:.0f} terms {hit:.0f} f0 {f0:.0f} sim {td:.3f} longest-silence {mg:.2f} rate {rate:.1f} cov {cov:.2f} dur {len(a)/SR:.2f}s score {score:.1f} ({time.time()-t0:.0f}s)', flush=True)
         if best is None or score > best[0]: best = (score, a, words, ratio, hit, f0, td, mg)
         if ratio >= 80 and hit >= 80 and abs(f0 - REF_F0) <= 22 and td >= 0.90 and ok_flow and cov >= 0.93 and rate <= 3.6: break
