@@ -82,11 +82,11 @@ SC[4]=function(t,l){
 SC[5]=function(t,l){
   var T0=S[4]; k.head([[{t:'शाहरुख़ ='}],[{t:'असैसिन',k:1}]],t,T0+.05,{y:400,s:116});
   stamp('रिपोर्टेड',CX-90,700,t,A('g3a')+.2,-4,C.rose,92);
-  src('रिपोर्ट के मुताबिक़ · बाकी दुनिया की रिपोर्ट्स, फ़िल्म ने पुष्टि नहीं की',t,T0+.6);
+  src('रिपोर्ट के मुताबिक़ · फ़िल्म ने पुष्टि नहीं की',t,T0+.6);
 };
 // 6 protege -------------------------------------------------------------------------------------------------------------------------------
 SC[6]=function(t,l){
-  var T0=S[5]; k.head([[{t:'सुहाना ='}],[{t:'शागिर्द',k:1}]],t,T0+.05,{y:400,s:116});
+  var T0=S[5]; k.head([[{t:'सुहाना ='}],[{t:'शागिर्द',k:1}]],t,T0+.05,{y:305,s:92});
   var p=pop(t,TKN('g3a',9),.3); X(CX,700,p.s,0,p.a,function(){ chip('रिपोर्टेड · शाहरुख़ की शागिर्द',150,670,{s:36,fill:C.rose,shade:C.roseS,c:C.bone}); });
   src('रिपोर्ट के मुताबिक़ · Wikipedia / प्रेस · टियर B',t,T0+.6);
 };
@@ -103,13 +103,13 @@ SC[8]=function(t,l){
 };
 // 9 villain -------------------------------------------------------------------------------------------------------------------------------
 SC[9]=function(t,l){
-  var T0=S[8]; k.head([[{t:'अभिषेक ='}],[{t:'विलेन',k:1}]],t,T0+.05,{y:400,s:116});
-  stamp('रिपोर्टेड',CX-90,700,t,TKN('g5a',4),-4,C.rose,92);
+  var T0=S[8]; k.head([[{t:'अभिषेक ='}],[{t:'विलेन',k:1}]],t,T0+.05,{y:305,s:92});
+  stamp('रिपोर्टेड',CX,860,t,TKN('g5a',4),-4,C.rose,92);
   src('रिपोर्ट के मुताबिक़ · Wikipedia / प्रेस · टियर B',t,T0+.6);
 };
 // 10 cast ---------------------------------------------------------------------------------------------------------------------------------
 SC[10]=function(t,l){
-  var T0=S[9]; k.head([[{t:'स्टार'}],[{t:'कास्ट',k:1}]],t,T0+.05,{y:400,s:120});
+  var T0=S[9]; k.head([[{t:'स्टार'}],[{t:'कास्ट',k:1}]],t,T0+.05,{y:305,s:92});
   var N=[['दीपिका पादुकोण',TKN('g6a',2),C.bone,C.ink,C.boneS],['रानी मुखर्जी',TKN('g6a',4),C.ember,C.ink,C.emberS],['अनिल कपूर',TKN('g6a',7),C.rose,C.bone,C.roseS]];
   N.forEach(function(n,i){ var p=pop(t,n[1]-.05,.3); X(CX,700+i*92,p.s,0,p.a,function(){ chip(n[0],150,665+i*92,{s:44,fill:n[2],shade:n[4],c:n[3],pw:28}); }); });
   src('स्रोत: Wikipedia कास्ट-लिस्ट · टियर B (रोल की पुष्टि नहीं)',t,T0+.6);
@@ -134,8 +134,8 @@ SC[12]=function(t,l){
 };
 // 13 two takes --------------------------------------------------------------------------------------------------------------------------------
 SC[13]=function(t,l){
-  var T0=S[12]; k.head([[{t:'किसी को'}],[{t:'सुहाना छा गईं',k:1}]],t,T0+.05,{y:380,s:96});
-  var p=pop(t,TKN('g8b',8)-.05,.3); X(CX,780,p.s,0,p.a,function(){ chip('किसी को: ट्रेलर थोड़ा भरा-भरा',150,740,{s:38,fill:C.bone,shade:C.boneS,c:C.ink,pw:28}); });
+  var T0=S[12]; k.head([[{t:'किसी को'}],[{t:'सुहाना छा गईं',k:1}]],t,T0+.05,{y:305,s:84});
+  var p=pop(t,TKN('g8b',8)-.05,.3); X(CX,880,p.s,0,p.a,function(){ chip('किसी को: ट्रेलर थोड़ा भरा-भरा',150,840,{s:38,fill:C.bone,shade:C.boneS,c:C.ink,pw:28}); });
   src('स्रोत: सोशल-मीडिया रिपोर्ट्स (India.com आदि) · टियर B',t,T0+.6);
 };
 // 14 AI disclosure ----------------------------------------------------------------------------------------------------------------------------
@@ -158,7 +158,7 @@ SC[16]=function(t,l){
   X(CX,cy,p.s,0,p.a,function(){ ctx.beginPath(); ctx.arc(CX,cy,R+26,0,7); ctx.fillStyle=C.ink; ctx.fill(); ctx.save(); ctx.beginPath(); ctx.arc(CX,cy,R,0,7); ctx.clip(); ctx.drawImage(PIMG,CX-R,cy-R,R*2,R*2); ctx.restore(); ctx.beginPath(); ctx.arc(CX,cy,R+10,0,7); ctx.lineWidth=14; ctx.strokeStyle=C.lime; ctx.stroke(); });
   ctx.save(); ctx.globalAlpha=(1-pulse)*.7; ctx.beginPath(); ctx.arc(CX,cy,R+30+pulse*90,0,7); ctx.lineWidth=6; ctx.strokeStyle=C.lime; ctx.stroke(); ctx.restore();
   var s='nerdlogic.co', n=Math.floor(clamp((t-(T0+.3))/.8)*s.length); var cur=((t*2)%1<.5)?'▌':'';
-  X(CX,740,1,0,clamp(u(t,T0+.25,.2)),function(){ ctx.fillStyle='rgba(180,240,0,.1)'; rrect(150,680,768,120,26); ctx.fill(); ctx.lineWidth=4; ctx.strokeStyle=C.lime; rrect(150,680,768,120,26); ctx.stroke(); T(s.slice(0,n)+(n<s.length||t<59.5?cur:''),CX,742,{f:'Bebas',w:400,s:104,c:C.lime,a:'center',mw:700,ls:3}); });
+  X(CX,740,1,0,clamp(u(t,T0+.25,.2)),function(){ ctx.fillStyle='rgba(180,240,0,.1)'; rrect(150,680,768,120,26); ctx.fill(); ctx.lineWidth=4; ctx.strokeStyle=C.lime; rrect(150,680,768,120,26); ctx.stroke(); T(s.slice(0,n)+(n<s.length||t<59.5?cur:''),CX,742,{f:'Mukta',w:800,s:100,c:C.lime,a:'center',mw:700}); });
   [['LIKE',T0+.5],['SHARE',T0+.85],['SUBSCRIBE',T0+1.2]].forEach(function(b,i){var p2=pop(t,b[1],.3),pl=1+.04*Math.sin((t-b[1])*8+i*1.7); var x=[150,392,634][i],w=[236,236,284][i]; X(x+w/2,890,p2.s*pl,0,p2.a,function(){ ctx.save(); rrect(x,830,w-6,120,18); ctx.fillStyle=C.lime; ctx.fill(); ctx.restore(); T(b[0],x+(w-6)/2,890,{f:'Bebas',w:400,s:66,c:C.ink,a:'center',mw:w-40,ls:2});});});
   var r=pop(t,T0+1.5,.34); X(CX,1130,r.s,0,r.a,function(){ card(150,1010,768,250,{fill:C.ink2,shade:C.ink,edge:C.rose}); T('आपका वोट',186,1056,{f:'Mukta',w:800,s:34,c:C.rose}); T('ट्रेलर: HIT या MISS?',186,1118,{f:'Rozha',w:400,s:60,c:C.bone,mw:700,ov:1}); T('24 दिसंबर · सिर्फ़ ऑफ़िशियल ट्रेलर पर आधारित',186,1186,{f:'Mukta',w:800,s:32,c:C.smoke,mw:700,ov:1}); });
 };

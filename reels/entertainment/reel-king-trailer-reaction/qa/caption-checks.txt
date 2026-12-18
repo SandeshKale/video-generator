@@ -1,0 +1,5 @@
+IG caption chars: 635 (target 300-700)
+hashtags: 5 ['#KingTrailer', '#ShahRukhKhan', '#SuhanaKhan', '#BollywoodNews', '#nerdlogic']
+FB caption chars: 192 (<250)
+alt text chars: 721 (<=900)
+cover words: 5 (KING TRAILER: HIT OR MISS?)
