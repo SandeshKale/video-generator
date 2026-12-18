@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><title>cover</title><style>
+/* Cover: standalone design from the reel's own Vigil system (midnight + diya amber). 4 words: "24 साल" + "कल्पना चावला". Key content inside the 3:4 grid crop (y 240-1680, x 90-990); nothing top-right (play icon) or bottom-left (view badge). */
+@font-face{font-family:SD;font-weight:700;src:url(site/fonts/noto-serif-devanagari-devanagari-700-normal.woff2)}
+@font-face{font-family:SL;font-weight:700;src:url(site/fonts/noto-serif-devanagari-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#05081a}
+#bg{position:absolute;inset:0;background:url(cover-bg.jpg) center/cover;filter:saturate(1.1) brightness(1.05)}
+#sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,26,.5) 0,rgba(5,8,26,.04) 26%,rgba(5,8,26,.22) 44%,rgba(5,8,26,.82) 56%,rgba(5,8,26,.94) 68%,#05081a 100%)}
+#n24{position:absolute;left:70px;top:860px;font-family:SL,SD,serif;font-weight:700;font-size:560px;line-height:1;letter-spacing:-.04em;color:#ffb347;text-shadow:0 14px 50px rgba(0,0,0,.75)}
+#sal{position:absolute;left:92px;top:1360px;font-family:SD,serif;font-weight:700;font-size:150px;line-height:1.1;color:#eef1f8;text-shadow:0 8px 30px rgba(0,0,0,.8)}
+#nm{position:absolute;left:560px;top:1396px;width:430px;font-family:SD,serif;font-weight:700;font-size:78px;line-height:1.12;color:#eef1f8;text-shadow:0 6px 22px rgba(0,0,0,.85);border-left:6px solid #ffb347;padding-left:22px}
+#ch{position:absolute;left:800px;top:1530px;width:150px;height:150px;border-radius:50%;border:6px solid #ffb347;overflow:hidden;box-shadow:0 0 30px rgba(255,179,71,.45);}
+#ch img{width:100%;height:100%;object-fit:cover}
+#ln{position:absolute;left:92px;top:1352px;width:896px;height:3px;background:linear-gradient(90deg,#ffb347,rgba(255,179,71,0))}
+</style></head><body><div id="bg"></div><div id="sh"></div><div id="n24">24</div><div id="ln"></div><div id="sal">साल</div><div id="nm">कल्पना<br>चावला</div><div id="ch"><img src="site/nerdlogic-logo.jpg"></div></body></html>
