@@ -1,0 +1,2 @@
+- "tanpura drone#3.aif" by MieliTietty (freesound), CC0 1.0: https://freesound.org/people/MieliTietty/sounds/619263
+- "Tanpura Droning Pluck Riff longer C sharp.wav" by luckylittleraven (freesound), CC0 1.0: https://freesound.org/people/luckylittleraven/sounds/416575

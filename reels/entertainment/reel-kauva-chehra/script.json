@@ -1,0 +1,191 @@
+{
+ "sentences": [
+  {
+   "id": "s1",
+   "g": "g1",
+   "slot": [
+    0,
+    4
+   ],
+   "B": "कौवे को तुम्हारा चेहरा याद क्यों रहता है?",
+   "A": "Kauve ko tumhara chehra yaad kyun rehta hai?",
+   "cap": "Kauve ko tumhara chehra yaad kyun rehta hai?",
+   "pause_after": 0.4,
+   "speed": 1.0
+  },
+  {
+   "id": "s2",
+   "g": "g2",
+   "slot": [
+    4,
+    8
+   ],
+   "B": "दादी कहती है, कौवा पुरखों का संदेश लाता है।",
+   "A": "Dadi kehti hai, kauva purkhon ka sandesh laata hai.",
+   "cap": "Dadi kehti hai, kauva purkhon ka sandesh laata hai.",
+   "pause_after": 0.3,
+   "speed": 0.97
+  },
+  {
+   "id": "s3",
+   "g": "g3",
+   "slot": [
+    8,
+    12
+   ],
+   "B": "इसलिए छत की पहली रोटी कौवे की।",
+   "A": "Isliye chhat ki pehli roti kauve ki.",
+   "cap": "Isliye chhat ki pehli roti kauve ki.",
+   "pause_after": 0.5,
+   "speed": 0.95
+  },
+  {
+   "id": "s4",
+   "g": "g4",
+   "slot": [
+    12,
+    16
+   ],
+   "B": "एक दिन वैज्ञानिकों ने कौवों को जाल में पकड़ा।",
+   "A": "Ek din vaigyanikon ne kauvon ko jaal mein pakda.",
+   "cap": "Ek din vaigyanikon ne kauvon ko jaal mein pakda.",
+   "pause_after": 0.3,
+   "speed": 1.0
+  },
+  {
+   "id": "s5",
+   "g": "g5",
+   "slot": [
+    16,
+    20
+   ],
+   "B": "पकड़ने वाले ने नकली चेहरा लगाया था।",
+   "A": "Pakadne wale ne nakli chehra lagaya tha.",
+   "cap": "Pakadne wale ne nakli chehra lagaya tha.",
+   "pause_after": 0.3,
+   "speed": 1.05
+  },
+  {
+   "id": "s6",
+   "g": "g6",
+   "slot": [
+    20,
+    24
+   ],
+   "B": "फिर वही चेहरा खाली हाथ लेकर आया।",
+   "A": "Phir wahi chehra khaali haath lekar aaya.",
+   "cap": "Phir wahi chehra khaali haath lekar aaya.",
+   "pause_after": 0.4,
+   "speed": 1.05
+  },
+  {
+   "id": "s7",
+   "g": "g7",
+   "slot": [
+    24,
+    30
+   ],
+   "B": "कौवे चिल्ला उठे। उन्होंने उसे पहचान लिया।",
+   "A": "Kauve chilla uthe. Unhone use pehchaan liya.",
+   "cap": "Kauve chilla uthe. Unhone use pehchaan liya.",
+   "pause_after": 0.5,
+   "speed": 0.95,
+   "inner_pause": [
+    [
+     "उठे|उठ",
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "s8",
+   "g": "g8",
+   "slot": [
+    30,
+    34
+   ],
+   "B": "जो कौवे पकड़े ही नहीं गए, वो भी चिल्लाए।",
+   "A": "Jo kauve pakde hi nahi gaye, woh bhi chillaye.",
+   "cap": "Jo kauve pakde hi nahi gaye, woh bhi chillaye.",
+   "pause_after": 0.3,
+   "speed": 1.0
+  },
+  {
+   "id": "s9",
+   "g": "g9",
+   "slot": [
+    34,
+    38
+   ],
+   "B": "बच्चों ने भी वही चेहरा देखकर शोर मचाया।",
+   "A": "Bachchon ne bhi wahi chehra dekhkar shor machaya.",
+   "cap": "Bachchon ne bhi wahi chehra dekhkar shor machaya.",
+   "pause_after": 0.3,
+   "speed": 1.0
+  },
+  {
+   "id": "s10",
+   "g": "g10",
+   "slot": [
+    38,
+    46
+   ],
+   "B": "कौवा चेहरा याद रखता है। और बताता भी है। सालों तक। बिना भूले।",
+   "A": "Kauva chehra yaad rakhta hai. Aur batata bhi hai. Saalon tak. Bina bhoole.",
+   "cap": "Kauva chehra yaad rakhta hai. Aur batata bhi hai. Saalon tak. Bina bhoole.",
+   "pause_after": 0.8,
+   "speed": 0.95,
+   "inner_pause": [
+    [
+     "भी",
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "s11",
+   "g": "g11",
+   "slot": [
+    46,
+    50
+   ],
+   "B": "तुम रोज़ उसे भगाते हो।",
+   "A": "Tum roz use bhagate ho.",
+   "cap": "Tum roz use bhagate ho.",
+   "pause_after": 0.5,
+   "speed": 0.95
+  },
+  {
+   "id": "s12",
+   "g": "g12",
+   "slot": [
+    50,
+    54
+   ],
+   "B": "वो रोज़ तुम्हें पहचानता है।",
+   "A": "Woh roz tumhein pehchaanta hai.",
+   "cap": "Woh roz tumhein pehchaanta hai.",
+   "pause_after": 0.5,
+   "speed": 0.95
+  },
+  {
+   "id": "s13",
+   "g": "g13",
+   "slot": [
+    54,
+    60
+   ],
+   "B": "वो अशुभ नहीं, गवाह है। तुम उसे क्या खिलाते हो? लिखो।",
+   "A": "Woh ashubh nahi, gawaah hai. Tum use kya khilaate ho? Likho.",
+   "cap": "Woh ashubh nahi, gawaah hai. Tum use kya khilaate ho? Likho.",
+   "pause_after": 0,
+   "speed": 0.95,
+   "inner_pause": [
+    [
+     "गवाह|गवा",
+     0.8
+    ]
+   ]
+  }
+ ]
+}

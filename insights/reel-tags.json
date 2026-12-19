@@ -414,5 +414,19 @@
   "voice": "clone",
   "host": "no",
   "length": "~64s"
+ },
+ "reel-mahabharata-akshauhini": {
+  "genre": "science",
+  "company": "mythology",
+  "voice": "clone",
+  "host": "no",
+  "length": "~62s"
+ },
+ "reel-geminids": {
+  "genre": "science",
+  "company": "sky",
+  "voice": "clone",
+  "host": "no",
+  "length": "60s"
  }
 }
