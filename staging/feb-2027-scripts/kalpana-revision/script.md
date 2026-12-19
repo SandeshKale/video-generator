@@ -35,7 +35,7 @@ Lines marked with "रिपोर्ट्स के मुताबिक" are
 
 ## Calls for Sandesh
 
-- The branch script is 169 words and slows four takes to speed 0.85-0.93; both fail the gate. This revision is 162 words at speed 1.0 (cuts: "भी" in g3, "की ओर चल पड़ीं" → "उड़ान भरी").
+- The branch script is 169 words and slows four takes to speed 0.85-0.93; both fail the gate. This revision is 165 words at speed 1.0 (cuts: "भी" in g3, "की ओर चल पड़ीं" → "उड़ान भरी").
 - The branch's on-screen text writes "पाई/गई" because its font drops the chandrabindu; that is a Devanagari error on screen. This revision keeps "पाईं/गईं" and needs a font that renders them.
 - The branch's life line shows "1962–2003"; the slate says her birth year differs across records. Show "करनाल → 2003" instead, or a range.
 - STS-87 label: Latin letters on screen; I wrote it as "मिशन एसटीएस-87". Your call.
