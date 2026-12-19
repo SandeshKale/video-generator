@@ -6,11 +6,11 @@ Clips: 12 Grok Imagine clips, prompts in Drive `grok clips / Samudra neela - Ram
 |---|---|---|---|---|
 | g1 | 0.0–5.21 | raman-shot01 | 0.0–2.5 | बड़ा सवाल "समुद्र नीला क्यों?" · मेडल आइकन |
 | g2 | 5.21–11.06 | raman-shot02, raman-shot03 | 2.5–5.0, 5.0–7.5 | चिप "सितंबर 1921 · जहाज़ पर" (जहाज़ का नाम नहीं) |
-| g3 | 11.06–16.6 | raman-shot01 | 0.0–2.5 | डायग्राम: आसमान → समुद्र → आँख, लेबल "पुरानी सोच: सिर्फ़ परछाईं" |
+| g3 | 11.06–16.6 | raman-shot01 | 0.0–2.5 | डायग्राम: आसमान → समुद्र → आँख, लेबल "पुरानी सोच: सिर्फ़ आसमान का अक्स" |
 | g4 | 16.6–21.81 | raman-shot05, raman-shot03 | 10.0–12.5, 5.0–7.5 | प्रिज़्म आइकन, चमक की लकीरें कटती हुई · "फिर भी नीला ✓" |
 | g5 | 21.81–26.7 | raman-shot14 | 32.5–35.0 | अणु बिंदु, रोशनी की किरणें चारों तरफ़ बिखरती हुई |
 | g6 | 26.7–30.3 | raman-shot07 | 15.0–17.5 | चिप "कोलकाता" |
-| g7 | 30.3–38.08 | raman-shot12, raman-shot05 | 27.5–30.0, 10.0–12.5 | चावल के ढेर में एक दाना लाल होता है, लेबल "बहुत छोटा हिस्सा (illustrative)" · तारीख़ "28 फ़रवरी 1928" |
+| g7 | 30.3–38.08 | raman-shot12, raman-shot05 | 27.5–30.0, 10.0–12.5 | चावल के ढेर में एक दाना लाल होता है, लेबल "बहुत छोटा हिस्सा (उदाहरण)" · तारीख़ "28 फ़रवरी 1928" |
 | g8 | 38.08–44.25 | raman-shot09, raman-shot15 | 20.0–22.5, 35.0–37.5 | टाइटल "रमन इफ़ेक्ट" · टाइमलाइन 1928 → 1930 |
 | g9 | 44.25–51.07 | raman-shot17 | 40.0–42.5 | बैज "राष्ट्रीय विज्ञान दिवस · 28 फ़रवरी" |
 | g10 | 51.07–56.6 | raman-shot20, raman-shot22 | 47.5–50.0, 52.5–55.0 | शेयर बटन + nerdlogic लोगो एंड कार्ड (57–60 s) |
@@ -20,4 +20,4 @@ Each clip is 6 s long; windows longer than 2.5 s chain the clip (no freeze) or c
 
 ## Changes to the Drive prompts
 
-- Shot 12: Overlay text on shot 12 changes from "10 lakh-1 crore" to "बहुत छोटा हिस्सा (illustrative)"; the clip prompt itself is unchanged.
+- Shot 12: Overlay text on shot 12 changes from "10 lakh-1 crore" to "बहुत छोटा हिस्सा (उदाहरण)"; the clip prompt itself is unchanged.
