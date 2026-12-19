@@ -1,0 +1,17 @@
+{
+ "speech_end": 59.086,
+ "samples": 2880000,
+ "sr": 48000,
+ "loudnorm_measure": {
+  "input_i": "-18.18",
+  "input_tp": "-0.76",
+  "input_lra": "3.50",
+  "input_thresh": "-29.30",
+  "output_i": "-14.65",
+  "output_tp": "-1.50",
+  "output_lra": "3.00",
+  "output_thresh": "-25.70",
+  "normalization_type": "dynamic",
+  "target_offset": "0.65"
+ }
+}

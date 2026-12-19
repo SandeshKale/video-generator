@@ -66,8 +66,17 @@
   {
    "id": "s8",
    "g": "g8",
-   "B": "इसलिए संसद ने नया फ़ॉर्मूला पास किया: हर राज्य की कुर्सियाँ पचास परसेंट बढ़ेंगी। यूपी की अस्सी से एक सौ बीस, तमिलनाडु की उनतालीस से उनसठ।",
-   "A": "Isliye Sansad ne naya formula paas kiya: har rajya ki kursiyan 50 percent badhengi. UP ki 80 se 120, Tamil Nadu ki 39 se 59.",
+   "B": "इसलिए संसद ने नया फ़ॉर्मूला पास किया: हर राज्य की कुर्सियाँ पचास परसेंट बढ़ेंगी।",
+   "A": "Isliye Sansad ne naya formula paas kiya: har rajya ki kursiyan 50 percent badhengi.",
+   "cap": "Isliye Sansad ne naya formula paas kiya: har rajya ki kursiyan 50 percent badhengi. UP ki 80 se 120, Tamil Nadu ki 39 se 59.",
+   "pause_after": 0.35,
+   "speed": 1.0
+  },
+  {
+   "id": "s8b",
+   "g": "g8b",
+   "B": "यूपी की अस्सी से एक सौ बीस, तमिलनाडु की उनतालीस से उनसठ।",
+   "A": "UP ki 80 se 120, Tamil Nadu ki 39 se 59.",
    "cap": "Isliye Sansad ne naya formula paas kiya: har rajya ki kursiyan 50 percent badhengi. UP ki 80 se 120, Tamil Nadu ki 39 se 59.",
    "pause_after": 0.6,
    "speed": 1.0
