@@ -1,32 +1,60 @@
-# Instagram caption (Hindi, with English summary)
+# GTA 6 vs Avengers: caption, hashtags, first comment, alt text, YouTube Shorts sheet
 
-Comment "GTA" aur hum bhejenge poori tulna ka cheat-sheet! 🎮💰
+## 1. Instagram caption (bilingual)
+एक गेम ने एक दिन में Hollywood की सबसे बड़ी फिल्म को पीछे छोड़ दिया! 🎮
+GTA 6 — पहले दिन $3.79 अरब। Avengers: Endgame — पूरी ज़िंदगी में ~$2.94 अरब।
+यानी एक दिन में $85 करोड़ (850 मिलियन डॉलर) ज़्यादा — और Endgame के रिकॉर्ड ओपनिंग वीकेंड ($1.21 अरब) से 3 गुना से भी ज़्यादा।
+One game. One day. More than the biggest film ever made earned in its entire run.
+⚠️ Honest note: $3.79B is Take-Two's own company estimate (retail sales, not profit). Sensor Tower's independent estimate is lower (~$2.36B). Endgame's lifetime includes its Oct 2026 re-release.
+ये उस दोस्त को भेजो जो कहता है गेम सिर्फ़ टाइम-पास है। अगला रिकॉर्ड कौन तोड़ेगा? 👇
+🤖 Visuals: AI-generated video (Grok), labelled on screen. Voice: an AI clone of my own voice. The script, research and edit are mine; I use Claude to help build these.
+Sources: Take-Two Interactive press release + SEC Form 8-K, 20 Nov 2026; Box Office Mojo / Business Today (2 Dec 2026).
+#GTA6 #AvengersEndgame #Gaming #NerdLogic #ShastraYaScience
 
-एक गेम ने एक दिन में $3.79 अरब की बिक्री की, Take-Two का अपना अनुमान। Avengers Endgame ने पूरी ज़िंदगी में लगभग $2.94 अरब कमाए। फ़र्क़: $850 मिलियन। और Endgame के पहले वीकेंड ($1.209 अरब) से GTA 6 का एक दिन 3.13× से ज़्यादा।
-⚠️ ये बिक्री है, मुनाफ़ा नहीं; आँकड़े कंपनी के अपने अनुमान हैं, ऑडिटेड नहीं। Sensor Tower का अनुमान इससे कम है (~$2.36B)।
-👉 उस दोस्त को भेजो जो कहता है गेम सिर्फ़ टाइम-पास है।
+### Hashtags (top 5)
+| Tag | Role | Why |
+|---|---|---|
+| #GTA6 | topic | the subject; the search people type this week |
+| #AvengersEndgame | comparison topic | the other side of the comparison; brings film audiences |
+| #Gaming | audience | broad gaming audience |
+| #NerdLogic | brand/series | channel tag (nerdlogic.co) |
+| #ShastraYaScience | series | the "Shastra ya Science" scale-question series |
 
-English: GTA 6's reported first-day sales ($3.79B, Take-Two's own estimate) vs Avengers Endgame's lifetime gross (~$2.94B) and opening weekend ($1.209B), both drawn to the same scale. Sales, not profit; not audited.
+## 2. First comment (sources)
+📚 Sources (as of 5 Dec 2026)
+• GTA 6 day one: $3.79B worldwide retail sales, 32.5M copies sold before launch. Take-Two Interactive press release + SEC Form 8-K (exhibit 99.1), 20 Nov 2026. This is a company estimate, not audited.
+• Independent estimate: Sensor Tower, ~24.6M copies / ~$2.36B through launch day.
+• Avengers: Endgame: ~$2.94B lifetime incl. the Oct 2026 "Encore" re-release (Business Today, 2 Dec 2026; Box Office Mojo). Opening weekend $1.209B worldwide.
+• Math: 3.79 − 2.94 = $0.85B (+$850M = $85 करोड़); 3.79 ÷ 2.94 = 1.29×; 3.79 ÷ 1.209 = 3.13×.
+• Retail sales ≠ profit (platform, tax and retailer shares come out). Visuals are AI-generated and illustrative.
 
-🤖 Disclosure: the visuals are AI-generated video (labelled on screen) and the voice-over is my AI-cloned voice; script, numbers and edit are mine. No Rockstar, Marvel or Disney footage or characters.
+## 3. Alt text (≤ 900 characters)
+Vertical news explainer in Hindi comparing GTA 6's first-day sales with Avengers: Endgame's lifetime box office. AI-generated scenes:
+- a bank vault door opens onto piles of gold coins and cash
+- a crowd with phones queues outside a neon game store at night
+- two stacks of gold coins
+- a man on a hill at dawn faces a huge curved cinema screen
+- two friends on a village rooftop at dusk laugh at a phone
 
-## Hashtags (top 5)
-1. #GTA6 — topic
-2. #BoxOffice — intent (money comparison)
-3. #GamingNews — audience
-4. #HindiExplained — niche keyword
-5. #nerdlogic — series/brand
+Gold and violet bars drawn to scale show GTA 6's one day at $3.79 billion against Endgame's lifetime $2.94 billion, with an $850 million gap (1.29 times). Three blocks the size of Endgame's $1.21 billion opening weekend stack up to just under the GTA 6 bar (3.13 times). On-screen notes say the $3.79 billion is Take-Two's own estimate and that the video is AI. It ends with the nerdlogic.co logo and Like, Share, Subscribe.
 
-## First comment (sources)
-- Take-Two press release + SEC 8-K, 20 Nov 2026: $3.79B estimated day-one retail sales; 32.5M pre-release units; launch 19 Nov 2026 on PS5 / Xbox Series X|S.
-- Business Today, 2 Dec 2026: Endgame ≈ $2.94B lifetime ($2.797B original run + Oct 2026 Encore re-release); opening weekend $1.209B.
-- Derived: 3.79 − 2.94 = $0.85B; 3.79 / 2.94 = 1.29×; 3.79 / 1.209 = 3.13×.
-- Caveat: Sensor Tower estimated lower (~$2.36B). Retail sales ≠ profit. Not independently audited.
-
-## Alt text (≈ 400 characters)
-Vertical explainer: AI-generated clips of a golden game controller over a night city, a midnight queue, a vault of gold and two rising gold bars, with two horizontal bars drawn to the same scale: GTA 6 first-day sales $3.79B against Endgame lifetime $2.94B, an $850M gap, and a 3.13x comparison with Endgame's $1.21B opening weekend. A caveat card reads: company's own estimate, sales not profit.
-
-## YouTube Shorts sheet
-- Title: GTA 6 ने एक दिन में Avengers Endgame को हरा दिया? $3.79 अरब का सच
-- Description: GTA 6 की पहले दिन की बिक्री (Take-Two का अपना अनुमान, $3.79B) बनाम Avengers Endgame की पूरी कमाई (~$2.94B) और पहला वीकेंड ($1.209B), एक ही पैमाने पर। ये बिक्री है, मुनाफ़ा नहीं। स्रोत: Take-Two 8-K (20 नवंबर 2026), Business Today (2 दिसंबर 2026). Visuals AI-generated; voice AI-cloned. लाइक, शेयर और सब्सक्राइब करें — nerdlogic.co
-- Tags: GTA 6, GTA VI, Take-Two, Avengers Endgame, box office, gaming news, Hindi explainer, nerdlogic
+## 4. YouTube Shorts sheet
+- **Title (≤100):** GTA 6 ने एक दिन में Avengers Endgame को पीछे छोड़ दिया! $3.79 अरब vs $2.94 अरब
+- **Description:**
+  एक गेम ने एक दिन में Hollywood की सबसे बड़ी फिल्म से ज़्यादा कमा लिया — GTA 6 vs Avengers: Endgame, पैमाने पर।
+  GTA 6 पहले दिन: $3.79 अरब (Take-Two का अपना अनुमान, बिक्री, मुनाफ़ा नहीं)। Endgame पूरी ज़िंदगी: ~$2.94 अरब (री-रिलीज़ सहित)।
+  फ़र्क: $85 करोड़ (850 मिलियन डॉलर) · 1.29× · Endgame के ओपनिंग वीकेंड का 3.13×।
+  Sources: Take-Two press release + SEC 8-K, 20 Nov 2026; Box Office Mojo / Business Today, 2 Dec 2026; Sensor Tower estimate ~$2.36B.
+  Visuals are AI-generated (Grok) and labelled on screen; the voice is an AI clone of the creator's own voice.
+  Like, Share aur Subscribe karein — nerdlogic.co
+  #GTA6 #AvengersEndgame #Gaming
+- **Tags:** GTA 6, GTA VI, Grand Theft Auto 6, GTA 6 sales, GTA 6 day one, Avengers Endgame, Endgame box office, biggest launch ever, Take-Two, gaming vs movies, जीटीए 6, एवेंजर्स एंडगेम, box office record, nerdlogic
+- **Visibility & schedule:** Scheduled, 7:30 pm IST on a weekday; post to Instagram at the same time.
+- **Audience:** No, it's not made for kids.
+- **Altered or synthetic content:** **Yes**: realistic AI-generated scenes, and an AI-cloned voice.
+- **Category:** News & Politics (pure news comparison). **Language:** Hindi (Devanagari captions burned in).
+- **Comments:** On (hold potentially spam). **Pinned comment:** the sources block from section 2.
+- **Playlist:** Shastra ya Science. **Thumbnail:** choose the frame at ~41 s (to-scale bars with the 3.13× stack) in the Shorts picker. A custom thumbnail is not reliably offered for Shorts; `cover.png` is the Instagram cover.
+- **Remixing:** off. **Licence:** Standard YouTube. **Paid promotion:** No.
+- **Format check:** 1080×1920, 30 fps, H.264/AAC, 60.0 s, no third-party watermark (the Grok mark is removed and the clips are disclosed as AI).
+- **Do not forget:** re-check the GTA 6 figure on the day of posting (Take-Two may publish a newer number). No Rockstar or Marvel artwork is used.

@@ -14,7 +14,7 @@ def skel(t):
     t = re.sub(r'[़्ँंःा-ौ॑-॔।,.?!:;\'"’‘ \-]', '', t); return ''.join(MERGE.get(c, c) for c in t)
 if not os.path.exists(RAW):
     shutil.copytree(TK, RAW); shutil.copy(A + '/qc3.json', A + '/qc3_raw.json')
-qc = json.load(open(A + '/qc3_raw.json')); SL = json.load(open(R + '/script.json')); S = SL['sentences']; OV = SL.get('pause_after', {})
+qc = json.load(open(A + '/qc3_raw.json')); SL = json.load(open(R + '/script.json')); S = SL['sentences']; OV = SL.get('pause_after', {}); PT = SL.get('pause_tok', {})
 groups = {}
 for s in S: groups.setdefault(s['g'], []).append(s)
 rng_seed = 0; report = []; NEWQ = json.loads(json.dumps(qc))
@@ -40,6 +40,7 @@ for gid, ids in groups.items():
             t, si = toks[mapw[j]]; kind = PR.mark_kind(t); stext = ids[si]['B']
             last_tok_of_sentence = (mapw[j] + 1 >= len(toks)) or (toks[mapw[j] + 1][1] != si)
             if last_tok_of_sentence and ids[si]['id'] in OV: ov = OV[ids[si]['id']]
+            if t in PT: ov = PT[t]      # per-token override (script.json "pause_tok"), e.g. a shorter pause after a hook question
         else:
             kind = PR.mark_kind(W[j][0])
         if kind: bnd.append((j, kind, PR.target(kind, stext, ov)))
