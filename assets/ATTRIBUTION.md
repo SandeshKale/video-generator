@@ -28,7 +28,7 @@ below.
 | `animations/magic-css/` | [miniMAC/magic](https://github.com/miniMAC/magic) | MIT | `dist/` — one-liner CSS entrance/exit transition classes. |
 | `animations/csshake/` | [elrumordelaluz/csshake](https://github.com/elrumordelaluz/csshake) | MIT | `dist/` — shake/bounce CSS micro-animation classes. |
 | `animations/hover-css/` | [IanLunn/Hover](https://github.com/IanLunn/Hover) | MIT | `hover.css` (+min) — hover-triggered CSS transition classes. |
-| `animations/gsap/` | [greensock/GSAP](https://github.com/greensock/GSAP) (via [npm: gsap](https://www.npmjs.com/package/gsap), v3.15.0) | GSAP Standard "no charge" license (free for this use — see `LICENSE.md` in this folder); **not MIT** | `gsap.min.js` — core animation engine only (no bonus/club plugins). Loaded as a classic `<script>` tag (works over `file://`, no bundler needed) so plain self-contained-HTML reels can use it. |
+| `animations/gsap/` | [greensock/GSAP](https://github.com/greensock/GSAP) (via [npm: gsap](https://www.npmjs.com/package/gsap), v3.15.1) | GSAP Standard "no charge" license (free for this use — see `LICENSE.md` in this folder); **not MIT** | `gsap.min.js` — core animation engine only (no bonus/club plugins). Loaded as a classic `<script>` tag (works over `file://`, no bundler needed) so plain self-contained-HTML reels can use it. |
 | `animations/lottie/` | [airbnb/lottie-web](https://github.com/airbnb/lottie-web) (via [npm: lottie-web](https://www.npmjs.com/package/lottie-web), v5.13.0) | MIT | `lottie.min.js` — the full SVG-renderer build (not `lottie_light`, which drops expression support some AE exports rely on). A second GSAP-style exception to "engines aren't assets" (see below) — its `goToAndStop(frame, true)` + `totalFrames` API is a clean, native fit for `window.__seek(t)`. No bundled `.json` animation files are included — see the note below on why those still have to be sourced per-reel. |
 | `animations/video-overlay/` | [Pixabay](https://pixabay.com) (3 individual clips — see `LICENSE.md` in this folder for each source URL) | [Pixabay License](https://pixabay.com/service/license-summary/) — free for commercial use, no attribution required | 3 texture overlays (`light-leak-dust.webm`, `dust-particles.webm`, `film-grain.webm`), transcoded from the source MP4s to VP9/WebM and scaled to 1080px wide (230KB-2.3MB each, down from 8-98MB). A third GSAP/Lottie-style exception — `video.currentTime` + the `seeked` event is a clean fit for `window.__seek(t)`, hand-verified (see "Video overlays" below) before vendoring. |
 | `fonts/poppins/`, `fonts/inter/`, `fonts/jetbrains-mono/`, `fonts/space-grotesk/` | Google Fonts / JetBrains releases, repackaged via the `@fontsource/*` npm packages (v5.3.0) | SIL Open Font License 1.1 — see `LICENSE-OFL.txt` in `fonts/` | Specific `.woff2` weights only (not full family ranges) extracted from each `@fontsource` package's `files/` directory — `bun add --no-save @fontsource/<name>`, copy the needed weight(s), `bun remove @fontsource/<name>`. Loaded per reel via `@font-face` + a relative `url(...)`. |
@@ -331,3 +331,19 @@ All sources and terms were read from the sites on 31 Oct 2026; full table and cr
 - **Not fetched (blocked or login-only):** Solar System Scope textures (connection failed from the sandbox; CC BY 4.0), Pexels/Pixabay (403), Vecteezy/Videezy (account + attribution), Sketchfab/CGTrader GPS satellites (account, per-model licences), Google Earth Studio (account/approval/terms), Freesound/Epidemic/Artlist/YouTube Audio Library, SF Pro / Helvetica Now (proprietary). Steps: `docs/ASSET-LOGIN-STEPS.md` Part B.
 
 Added for `reel-gilli-danda-sweet-spot`: 64_01, 64_02, 64_03, 63_01 (golf swing; stand-in for the danda strike) from the same una-dinosauria/cmu-mocap mirror (`data/0<subject>/`) — same CMU terms/acknowledgment as above.
+
+
+## Vendored upstream check — 19 Dec 2026
+
+Latest upstream pushes pulled/noted into `main` (curated subsets unchanged where upstream churn is icons/logos only; pull individual new icons per reel as needed):
+
+- **GSAP** (greensock/GSAP): vendored version bumped **3.15.0 → 3.15.1** (upstream 4 Nov 2026); `package.json` now `^3.15.1`.
+- **tabler/tabler-icons**: upstream active, latest checked 19 Dec 2026.
+- **simple-icons/simple-icons**: upstream latest checked 17 Dec 2026.
+- **duerrsimon/bioicons**: upstream latest checked 18 Nov 2026 (mostly webapp; per-icon licences still apply).
+- **gilbarbara/logos**: upstream latest checked 22 Nov 2026.
+- **nexu-io/html-video** (render recipe, not vendored code): upstream latest checked 17 Nov 2026.
+- **lemomo-ai/lemo-opuscar** (opuscar, latest 26 Nov 2026): **reference-only, NOT vendored** — its docs/prompts are CC BY-NC 4.0 (noncommercial), unsafe for monetised nerdlogic.co output. Do not copy its prompts/styles verbatim into commercial reels; use only as general inspiration and record any reliance.
+- Other vendored sets (feather, animate.css, loaders, Hover, etc.) dormant upstream; Lottie 5.13.0 effectively current.
+
+See `DELEGATE-NOTICE-vendored-latest.md` at repo root.
