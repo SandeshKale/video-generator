@@ -28,3 +28,14 @@ Publish target: **Sun 7 Feb 2027 (28 years since 7 Feb 1999)**. Staging only: no
 
 - Clips (Drive), voice reference and voice tools, pipeline tools (`tools/` on `claude/reel-kalpana-24-saal` or `claude/reel-quadrantids`: pause_inject.py, finish.py, make_timing.py, shots.mjs, overlay-lint.mjs, pixel-safe.mjs, text-audit.mjs), fonts, logo. Copy with `git checkout origin/<branch> -- <path>` and move into this folder.
 - COORDINATION.md / SESSION-RULES.md (`~/nerdlogic-content`) were not available in the staging environment; read them if your environment has them.
+
+## Update 19 Dec 2026: main is now 81a40fbf
+
+This branch was staged on main ed04bec8, before 81a40fbf. The finishing session does the following (staging did not rebase or force-push anything):
+
+1. Read `DELEGATE-NOTICE-vendored-latest.md` on main, then rebase or merge latest main into this branch before resuming (Tue 22 Dec). Report conflicts instead of forcing.
+2. Render with GSAP **3.15.1** (`assets/animations/gsap/`, mapped onto `window.__seek(t)`, no club/bonus plugins) and the refreshed tabler / simple-icons / gilbarbara logos / bioicons sets. Record the licence of every bioicon used and add attribution for any icon pulled from upstream.
+3. Follow the in-repo Hyperframes/`__seek` render contract; check the html-video upstream docs (moved 17 Nov 2026) before hand-rolling a render feature.
+4. Opuscar (lemomo-ai/lemo-opuscar) is reference-only under CC BY-NC 4.0: never copy its prompts or styles into this reel.
+5. The pipeline protocol VO gates A–J apply to this build. `tools/vo_gate.py` is an extra pre-check; where the two differ, gates A–J win. (The protocol file was not on main or in the staging environment, so the mapping was not checked.)
+6. PRs to main are auto-approved per Sandesh (19 Dec). That changes repo merges only: nothing is posted, scheduled or uploaded anywhere.
