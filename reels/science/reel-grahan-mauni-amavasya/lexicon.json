@@ -1,0 +1,43 @@
+{
+ "note": "S6 static: each spoken form must appear in B exactly; forbid lists wrong spellings. roman = string the English-forced Whisper check (T4) should hear.",
+ "terms": [
+  {
+   "spoken": "छह फ़रवरी"
+  },
+  {
+   "spoken": "मौनी अमावस्या",
+   "roman": "mauni"
+  },
+  {
+   "spoken": "पाँच डिग्री",
+   "roman": "degree"
+  },
+  {
+   "spoken": "चिली",
+   "roman": "chile"
+  },
+  {
+   "spoken": "अर्जेंटीना",
+   "roman": "argentina"
+  },
+  {
+   "spoken": "घाना",
+   "roman": "ghana"
+  },
+  {
+   "spoken": "नाइजीरिया",
+   "roman": "nigeria"
+  },
+  {
+   "spoken": "सूतक"
+  },
+  {
+   "spoken": "नर्डलॉजिक",
+   "roman": "nerd",
+   "forbid": [
+    "नर्डलोजिक",
+    "नर्ड लॉजिक"
+   ]
+  }
+ ]
+}

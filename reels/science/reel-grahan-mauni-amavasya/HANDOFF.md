@@ -1,0 +1,30 @@
+# HANDOFF — Grahan wali Mauni Amavasya (staged 19 Dec 2026)
+
+Publish target: **Fri 5 Feb 2027 (eclipse and amavasya Sat 6 Feb 2027)**. Staging only: nothing has been voiced, rendered, posted, scheduled or uploaded. Not shippable; nothing here is self-certified.
+
+## Done on this branch
+
+- `script.json` / `script.md`: 9 breath groups, spoken text with numbers spelled as said, on-screen Devanagari, draft windows, facts ledger, calls for Sandesh.
+- `SHOTS.md`: shot list mapping each breath group to its Grok clip(s) and the motion-graphic overlay text.
+- `lexicon.json`: proper nouns and numbers with their spoken spelling and the Roman string the pronunciation check should hear.
+- `tools/vo_gate.py`: deterministic VO gate. Static mode passes now (see the end of `script.md`).
+
+## What the finishing Claude Code session must do
+
+1. **Read the calls** at the end of `script.md`. Do not voice a line Sandesh has not cleared; if he changes words, re-run step 4 before any voice.
+2. **Clips.** Download the 12 clips `grahan-shotNN.mp4` from Drive `grok clips / Grahan - Mauni Amavasya` into `source/clips/` unchanged (prompts: `GROK-PROMPTS.md`, file id `1p5CQbz7a_PippCaxGLXvDK7d2JytUM3i`). Run the clip gate (format, hard cuts, motion in every second, no text/logos/digits/recognisable faces). Write `qa/clip-gate.md` and list any clip to re-roll. If clips are missing, stop and report which.
+3. **Publish-week re-checks:** Mauni Amavasya date for your city in a panchang (6 Feb in New Delhi per PanchangBodh). Eclipse time and path against the NASA GSFC page (no change expected).
+4. **Static VO gate:** `python3 -I tools/vo_gate.py` must print `VO GATE: PASS` before any take is generated.
+5. **Voice (handoff item; voice happens outside the staging lane).** OmniVoice clone from the liked reference take (`audio/takes/ref.wav` on `claude/reel-quadrantids` or `claude/reel-kalpana-24-saal`, with its REF_TEXT). Copy the voice tools from `reels/science/reel-kalpana-24-saal/voice/` on that branch (build_voice.py, coverage_gate.py, pause_rules.py, pron_check.py). One take per breath group, **speed 1.0**, never time-stretch or speed up; pace is fixed by cutting words. Then run `python3 -I tools/vo_gate.py --takes audio/qc3.json --pron qa/pron_en.json`: coverage 0.93-1.08, 2.3-3.6 words/s, no internal gap over 0.55 s, every lexicon term heard. A failing take is re-generated, not edited.
+6. **Re-time** each group's `win` in `script.json` to the real take lengths, then re-run the static gate.
+7. **Render (handoff item).** Build `site/` with its own palette and components (not a copy of another reel's look). Motion on every frame; ultrarealistic clips only; each overlay in `SHOTS.md` drawn as an animated object that reads on mute; Devanagari proofread on rendered frames exactly as `SHOTS.md`/`cap` spell it (nukta, chandrabindu, anusvara; pick a font that renders "ईं/आँ"). 1080x1920, 30 fps, exactly 60.00 s, stereo −14 LUFS, faststart. Use the reel-render-guardrails skill (source lint, live-page audit, mp4 check, eyes-on frame review) if it is installed; if not, say so in the scorecard.
+8. **SFX licences (earshot gate):** every file in `audio/sfx/` gets a row in `audio/sfx/SOURCES.md` with source and licence; `tools/vo_gate.py` fails E1 otherwise.
+9. **End card:** nerdlogic profile logo (`reels/science/reel-quadrantids/site/profile.jpg` or `reels/science/reel-kalpana-24-saal/site/nerdlogic-logo.jpg`), never Sandesh's personal photo or `profile_creator.jpg`. Check it by eye on a frame pulled from the delivered mp4.
+10. **Cover and captions:** `cover.png` (no personal photo); `caption.md` with a Facebook caption under 250 characters including hashtags and an Instagram caption with exactly 5 hashtags; unconfirmed claims keep "रिपोर्ट्स के मुताबिक", contested figures stay ranges.
+11. **Scorecard:** `qa/scorecard.md`, independent 7 axes (Hook, Story, Motion, Voice, Mix, Polish, Realism). Mark voice and mix "not auditioned by ear". Do not call the reel shippable; Sandesh decides.
+12. **Never** post, schedule, upload or publish anywhere. Do not delete files, branches or Drive items. Shared pipeline files on main stay untouched.
+
+## Files this branch does not contain
+
+- Clips (Drive), voice reference and voice tools, pipeline tools (`tools/` on `claude/reel-kalpana-24-saal` or `claude/reel-quadrantids`: pause_inject.py, finish.py, make_timing.py, shots.mjs, overlay-lint.mjs, pixel-safe.mjs, text-audit.mjs), fonts, logo. Copy with `git checkout origin/<branch> -- <path>` and move into this folder.
+- COORDINATION.md / SESSION-RULES.md (`~/nerdlogic-content`) were not available in the staging environment; read them if your environment has them.
