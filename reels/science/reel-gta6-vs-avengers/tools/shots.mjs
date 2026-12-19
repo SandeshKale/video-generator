@@ -1,0 +1,7 @@
+import { chromium } from 'playwright'; import { pathToFileURL } from 'node:url';
+const R = new URL('..', import.meta.url).pathname; const ts = process.argv.slice(2).map(Number);
+const br = await chromium.launch(); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
+pg.on('pageerror', e => console.log('PAGEERR', e.message));
+await pg.goto(pathToFileURL(R + 'site/index.html').href); await pg.waitForFunction(() => window.__ready === true);
+for (const t of ts) { await pg.evaluate(t => window.__seek(t), t); await pg.screenshot({ path: `/tmp/art_gv_${t}.png` }); }
+await br.close();

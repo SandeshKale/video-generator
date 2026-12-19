@@ -1,0 +1,2 @@
+# brief-draft.md and clip-verification.md are the creator's PRE-auction brief (12-13 Dec 2026)
+Its story (a purse-per-slot comparison with the older Lucknow purse, a ten-team total and top-bid placeholders) is **superseded** by the final facts of 17 Dec (see `sources.md`). Nothing from those numbers appears in the voice, graphics, cover or caption (checked by grep, see qa/scorecard.md). The file is kept only for the photo credits and the clip notes, which are unchanged.

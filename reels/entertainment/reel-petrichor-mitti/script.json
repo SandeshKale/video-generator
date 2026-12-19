@@ -1,0 +1,212 @@
+{
+ "sentences": [
+  {
+   "id": "s1",
+   "g": "g1",
+   "slot": [
+    0,
+    4
+   ],
+   "B": "पहली बारिश की खुशबू किसकी है?",
+   "A": "Pehli baarish ki khushboo kiski hai?",
+   "cap": "Pehli baarish ki khushboo kiski hai?",
+   "pause_after": 0.4,
+   "speed": 1.0
+  },
+  {
+   "id": "s2",
+   "g": "g2",
+   "slot": [
+    4,
+    8
+   ],
+   "B": "दादी कहती है, धरती अपनी साँस छोड़ती है।",
+   "A": "Dadi kehti hai, dharti apni saans chhodti hai.",
+   "cap": "Dadi kehti hai, dharti apni saans chhodti hai.",
+   "pause_after": 0.3,
+   "speed": 0.97
+  },
+  {
+   "id": "s3",
+   "g": "g3",
+   "slot": [
+    8,
+    12
+   ],
+   "B": "हम कहते हैं, सोंधी खुशबू। मिट्टी की।",
+   "A": "Hum kehte hain, sondhi khushboo. Mitti ki.",
+   "cap": "Hum kehte hain, sondhi khushboo. Mitti ki.",
+   "pause_after": 0.5,
+   "speed": 0.97
+  },
+  {
+   "id": "s4",
+   "g": "g4",
+   "slot": [
+    12,
+    16
+   ],
+   "B": "मिट्टी में कुछ रहता है। बहुत छोटा।",
+   "A": "Mitti mein kuch rehta hai. Bahut chhota.",
+   "cap": "Mitti mein kuch rehta hai. Bahut chhota.",
+   "pause_after": 0.4,
+   "speed": 0.97
+  },
+  {
+   "id": "s5",
+   "g": "g5",
+   "slot": [
+    16,
+    20
+   ],
+   "B": "मिट्टी का एक जीवाणु खुशबू बनाता है।",
+   "A": "Mitti ka ek jeevanu khushboo banata hai.",
+   "cap": "Mitti ka ek jeevanu khushboo banata hai.",
+   "pause_after": 0.3,
+   "speed": 1.05
+  },
+  {
+   "id": "s6",
+   "g": "g6",
+   "slot": [
+    20,
+    24
+   ],
+   "B": "उस खुशबू का नाम जियोस्मिन है।",
+   "A": "Us khushboo ka naam geosmin hai.",
+   "cap": "Us khushboo ka naam geosmin hai.",
+   "pause_after": 0.4,
+   "speed": 1.05
+  },
+  {
+   "id": "s7",
+   "g": "g7",
+   "slot": [
+    24,
+    27
+   ],
+   "B": "बूँद गिरती है। बुलबुला फँसता है।",
+   "A": "Boond girti hai. Bulbula phansta hai.",
+   "cap": "Boond girti hai. Bulbula phansta hai.",
+   "pause_after": 0.3,
+   "speed": 1.05
+  },
+  {
+   "id": "s8",
+   "g": "g8",
+   "slot": [
+    27,
+    30
+   ],
+   "B": "बुलबुला फूटता है। खुशबू उछलती है।",
+   "A": "Bulbula footta hai. Khushboo uchhalti hai.",
+   "cap": "Bulbula footta hai. Khushboo uchhalti hai.",
+   "pause_after": 0.5,
+   "speed": 1.05
+  },
+  {
+   "id": "s9",
+   "g": "g9",
+   "slot": [
+    30,
+    34
+   ],
+   "B": "तुम मिट्टी नहीं, वो उछलती खुशबू सूँघते हो।",
+   "A": "Tum mitti nahi, woh uchhalti khushboo soonghte ho.",
+   "cap": "Tum mitti nahi, woh uchhalti khushboo soonghte ho.",
+   "pause_after": 0.4,
+   "speed": 0.97
+  },
+  {
+   "id": "s10",
+   "g": "g10",
+   "slot": [
+    34,
+    38
+   ],
+   "B": "और वो खुशबू एक बुलावा है।",
+   "A": "Aur woh khushboo ek bulaava hai.",
+   "cap": "Aur woh khushboo ek bulaava hai.",
+   "pause_after": 0.6,
+   "speed": 0.97
+  },
+  {
+   "id": "s11",
+   "g": "g11",
+   "slot": [
+    38,
+    42
+   ],
+   "B": "मिट्टी के छोटे जीव उसकी तरफ खिंचते हैं।",
+   "A": "Mitti ke chhote jeev uski taraf khinchte hain.",
+   "cap": "Mitti ke chhote jeev uski taraf khinchte hain.",
+   "pause_after": 0.3,
+   "speed": 0.97
+  },
+  {
+   "id": "s12",
+   "g": "g12",
+   "slot": [
+    42,
+    46
+   ],
+   "B": "जीवाणु उन्हें सवारी बनाकर फैलता है।",
+   "A": "Jeevanu unhe sawaari banakar phailta hai.",
+   "cap": "Jeevanu unhe sawaari banakar phailta hai.",
+   "pause_after": 0.5,
+   "speed": 0.97
+  },
+  {
+   "id": "s13",
+   "g": "g13",
+   "slot": [
+    46,
+    50
+   ],
+   "B": "जिसे तुम बारिश की खुशबू कहते हो।",
+   "A": "Jise tum baarish ki khushboo kehte ho.",
+   "cap": "Jise tum baarish ki khushboo kehte ho.",
+   "pause_after": 0.4,
+   "speed": 0.95
+  },
+  {
+   "id": "s14",
+   "g": "g14",
+   "slot": [
+    50,
+    54
+   ],
+   "B": "वो किसी का बुलावा है।",
+   "A": "Woh kisi ka bulaava hai.",
+   "cap": "Woh kisi ka bulaava hai.",
+   "pause_after": 0.6,
+   "speed": 0.95
+  },
+  {
+   "id": "s15",
+   "g": "g15",
+   "slot": [
+    54,
+    57
+   ],
+   "B": "मिट्टी नहीं। ज़िंदगी।",
+   "A": "Mitti nahi. Zindagi.",
+   "cap": "Mitti nahi. Zindagi.",
+   "pause_after": 0.9,
+   "speed": 0.95
+  },
+  {
+   "id": "s16",
+   "g": "g16",
+   "slot": [
+    57,
+    60
+   ],
+   "B": "पहली बारिश में क्या करते हो?",
+   "A": "Pehli baarish mein kya karte ho?",
+   "cap": "Pehli baarish mein kya karte ho?",
+   "pause_after": 0.6,
+   "speed": 0.97
+  }
+ ]
+}

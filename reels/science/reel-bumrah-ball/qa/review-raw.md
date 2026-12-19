@@ -1,0 +1,32 @@
+# Independent review: reel-bumrah-ball (60.0 s, 1080x1920, 30 fps)
+Method: 60 frames at 1 fps (full size), frames at 0/0.5/1/1.5/2 s, a 360 px contact sheet, frame-diff per second, ffmpeg silencedetect on voice.wav, mix-report.json, earshot text. **Voice and Mix are measured only, not heard.**
+
+## Scores
+- **Hook 8/10.** Frame 0 is composed: bowler, ball, "0.52 सेकंड", live clock, voice at 0.00 s, and the ball flies then freezes with a ring on the batter by ~1 s. Weaknesses: the red ball dot sits on the bowler's hip at t=0, and the "batter" the ring lands on is not the squatting fielder in the foreground, so the cut from the 1x shot to the card (1 s) happens before the number is felt.
+- **Story 8/10.** Clean chain: half a second, 22 yd, 140 km/h, divide, blink, 58 %, 153 km/h, 0.5 m, 13 ms, so batters read the hand. Labels keep the honesty tiers (assumed full pitch, "हमारा हिसाब", TV figures not official). Send-to-a-friend ask and CTA are in the right order.
+- **Motion 6/10.** The 1 fps frame diff shows long, near-static holds (diff < 1.0 / frame-pair): 1-4 s (freeze, ~3 s, only caption colour changes), 7-9 s, 11-12 s, 16-17 s, 25-26 s, 28-29 s, 33-34 s, 52-53 s, 57-60 s end card (~3 s, only the sweeping ball). The 2-s rule is no longer a gate, but the hold-only stretches (1-4 s, 57-60 s) are dead pictures where the viewer is not learning anything new.
+- **Voice 6/10 (measured only, not heard).** Starts at 0.00 s, ~14 stops >= 0.4 s in 55.6 s (about one per 3.9 s, natural cadence), voice ends 55.64 s so the last 4.4 s of the end card is silent for speech. Whisper's heard text for g1 is "आदा सेकंट ... बुम्राह ... पहुँज": could be Whisper noise (ratio 76.7) or a real mispronunciation of the hook words. Needs a human listen to g1, g4 (ratio 59.7), the numerals and the CTA brand.
+- **Mix 6/10 (measured only, not heard).** -14.0 LUFS, -1.0 dBTP, voice over music+SFX median 20.3 dB, p10 13.1, **min 7.9 dB (below the 13 dB target)**. Earshot: launch-grade, sync 97 %, but p_real 0.57 (0:28-0:36 and 0:56-1:00 lean synthesised), sub share -24.3 dB (thin bottom). Music is a code-made loop, so there is no real recording anywhere.
+- **Polish 6.5/10.** Consistent look and sharp Devanagari, but several small-text and collision problems (list below).
+- **Realism 7/10.** Arithmetic is right (below), but the photo identity handling is risky.
+
+## Arithmetic check (all correct)
+20.12 / 38.889 = 0.5174 s; 140/3.6 = 38.89 m/s; 38.9 x 0.3 = 11.7 m = 58.0 % of 20.12; 153/3.6 = 42.5 m/s, 20.12/42.5 = 0.4734 s, difference 44 ms; 0.5/38.89 = 12.9 ms. Caveat to keep on screen: 0.5 m and 153 km/h are different deliveries; the 13 ms combines them at 140 km/h (fine, it is labelled "हमारा हिसाब").
+
+## Defects (timestamp, what, fix)
+1. **0:00-0:04, 0:28-0:31, 0:36-0:38 (identity).** The bowler in the Trent Bridge photo is not Bumrah (and is not identified). VO says "बुमराह की गेंद" over him; 0:28-0:30 shows a 153 km/h speed gun and 0:36-0:38 a "RELEASE POINT" ring on the same man while the VO says "बुमराह गेंद को ... छोड़ते दिखे". The only disclaimer is a ~20 px mono chip "गेंदबाज़: भारत, 2018 · पहचान नहीं बताई गई", unreadable at phone size. Fix: make the chip 30+ px and add "(फ़ोटो में बुमराह नहीं)" or use "एक तेज़ गेंदबाज़" wording; ideally use the PMO Bumrah portrait or a neutral silhouette for the 153 / release shots, and make the speed gun belong to a graphic, not the photographed man.
+2. **0:05-0:09 (g2 portrait).** A black band ~135 px tall at the top of the portrait frame (and blank dark band in the first frame of the card) while the Ken Burns image has not covered the canvas. Fix: scale/offset the portrait so it covers y 0-1920 at all times.
+3. **0:47-0:52 (g12).** The cyan swoosh arc crosses the caption text "दोस्त को भेजिए" (collision); "0.47 सेकंड में" headline is dim orange on a brown field, low contrast (~2:1). Fix: move the swoosh above y 1300, raise the headline colour or add a dark scrim.
+4. **0:56-1:00 end card.** Profile mark is ~135 px (rule: >= 200 px); LIKE/SHARE/SUBSCRIBE pills are small (~28 px text) and the card is not centred in the safe zone (sits y 1090-1270 with 600 px of empty dark below); the earlier-scene HUD ("FREEZE 0.517 s") and header remain on the end card; the last ~3 s are visually static and have no voice (voice ends 55.64 s). Fix: enlarge the profile to 220 px, enlarge pills to 40 px text, hold voice on the CTA through ~58 s or add a pulse/typed handle, drop the freeze HUD.
+5. **Phone-size legibility (360 px contact sheet).** All mono footnote chips (e.g. "140 ÷ 3.6 = 38.89 m/s", "38.9 x 0.3 = 11.7 m", photo credits, section chips such as "ANALYSIS") are unreadable, and the lower ~25 % of the frame (y 1500-1920) is empty on most scenes. Fix: >= 28 px for any chip that carries information, or move the formula into the main graphic.
+6. **0:09-0:13 and 0:24-0:27 holds.** The same pitch diagram and dial are on screen about 3 s with only a number counting; add a second element on the word (e.g. arrow, highlight) or tighten.
+7. **0:42-0:44 (g11 ball photo).** The "हाथ पढ़ो" label is still ~25 % opaque and unreadable while the ring draws, and the first half-second shows a ghost box. Fix: start label at full opacity by the word, or delay the ring.
+8. **Photo frames outside the safe box.** The pitch photo card spans x 90-990 (outside 150-918). Content only (no text) so it is acceptable, but note it.
+9. **Orange wipe band at ~0:28 hides the "0 km/h" gun and the first caption words** (a deliberate transition; the gun reading 0 for 0.3 s looks like a glitch). Fix: start the wipe 0.2 s earlier or start the gun at 40.
+10. **Audio (measured):** voice-over-rest min 7.9 dB (< 13 dB target), sub layer thin (-24.3 dB share), synthetic last 4 s. Fix: duck music 3-4 dB more under soft word tails, add a sub hit on 0.52 / 13 ms reveals, let the final sting ring out.
+
+## Not checked
+Actual audio (not listened), Hindi pronunciation of numbers and "नर्डलॉजिक डॉट सी ओ", licence text of the photos beyond what the caption states.
+
+## Verdict
+**FIX FIRST.** Top fixes: (1) bowler identity labelling / do not run the 153 gun and release ring over a non-Bumrah photo without a readable disclaimer; (2) end card: bigger profile and pills, CTA voice held longer, no leftover HUD; (3) caption collision and low contrast at 0:47-0:52; (4) black band on the portrait at 0:05-0:09; (5) enlarge tiny info chips for phone size and fill/trim the static holds (1-4 s, 57-60 s); (6) listen to g1/g4/CTA and fix the soft-word-tail mix minimum.

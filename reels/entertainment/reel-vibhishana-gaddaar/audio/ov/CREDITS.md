@@ -1,0 +1,3 @@
+- "Monk in the wind - Drums Ethno Choir Monk Voice Drone World Hum Action Dark Cinematic Music Surround.wav" by szegvari (freesound), CC0 1.0: https://freesound.org/people/szegvari/sounds/609034
+- "Big Boom" by unfa (freesound), CC0 1.0: https://freesound.org/people/unfa/sounds/189779
+- "Dhol adibashi.wav" by makbulchowdhury (freesound), CC0 1.0: https://freesound.org/people/makbulchowdhury/sounds/172445
