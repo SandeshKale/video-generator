@@ -1,0 +1,110 @@
+{
+ "shot01": {
+  "frames": 145,
+  "frame_diff_min": 2.129,
+  "frame_diff_median": 2.846,
+  "step025_min": 8.866,
+  "step025_median": 10.865,
+  "step025_max": 13.285,
+  "luma_mean": 72.2
+ },
+ "shot02": {
+  "frames": 145,
+  "frame_diff_min": 1.061,
+  "frame_diff_median": 2.456,
+  "step025_min": 5.576,
+  "step025_median": 9.458,
+  "step025_max": 13.094,
+  "luma_mean": 185.0
+ },
+ "shot03": {
+  "frames": 145,
+  "frame_diff_min": 2.202,
+  "frame_diff_median": 3.572,
+  "step025_min": 8.21,
+  "step025_median": 9.683,
+  "step025_max": 10.644,
+  "luma_mean": 66.3
+ },
+ "shot05": {
+  "frames": 145,
+  "frame_diff_min": 4.766,
+  "frame_diff_median": 9.842,
+  "step025_min": 21.728,
+  "step025_median": 34.056,
+  "step025_max": 39.154,
+  "luma_mean": 116.7
+ },
+ "shot07": {
+  "frames": 145,
+  "frame_diff_min": 4.188,
+  "frame_diff_median": 5.892,
+  "step025_min": 13.785,
+  "step025_median": 14.679,
+  "step025_max": 15.283,
+  "luma_mean": 112.0
+ },
+ "shot09": {
+  "frames": 145,
+  "frame_diff_min": 0.478,
+  "frame_diff_median": 0.743,
+  "step025_min": 2.5,
+  "step025_median": 3.53,
+  "step025_max": 5.209,
+  "luma_mean": 26.0
+ },
+ "shot12": {
+  "frames": 145,
+  "frame_diff_min": 3.43,
+  "frame_diff_median": 5.849,
+  "step025_min": 10.57,
+  "step025_median": 15.487,
+  "step025_max": 18.583,
+  "luma_mean": 116.1
+ },
+ "shot14": {
+  "frames": 145,
+  "frame_diff_min": 1.083,
+  "frame_diff_median": 2.323,
+  "step025_min": 6.502,
+  "step025_median": 11.884,
+  "step025_max": 14.126,
+  "luma_mean": 119.3
+ },
+ "shot15": {
+  "frames": 145,
+  "frame_diff_min": 0.102,
+  "frame_diff_median": 0.191,
+  "step025_min": 0.509,
+  "step025_median": 0.888,
+  "step025_max": 1.238,
+  "luma_mean": 12.8
+ },
+ "shot17": {
+  "frames": 145,
+  "frame_diff_min": 2.555,
+  "frame_diff_median": 3.259,
+  "step025_min": 8.414,
+  "step025_median": 8.822,
+  "step025_max": 9.475,
+  "luma_mean": 89.0
+ },
+ "shot20": {
+  "frames": 145,
+  "frame_diff_min": 1.369,
+  "frame_diff_median": 4.548,
+  "step025_min": 5.987,
+  "step025_median": 17.379,
+  "step025_max": 29.213,
+  "luma_mean": 124.1
+ },
+ "shot22": {
+  "frames": 145,
+  "frame_diff_min": 2.512,
+  "frame_diff_median": 3.558,
+  "step025_min": 11.204,
+  "step025_median": 16.52,
+  "step025_max": 26.713,
+  "luma_mean": 62.1
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "title": "Loan ne aapko dhoondha",
+ "format": "1080x1920",
+ "version": 2,
+ "sentences": [
+  {
+   "id": "h1",
+   "g": "g1",
+   "beat": "h1",
+   "B": "दोपहर के दो बजकर सैंतालीस मिनट। आप घर में हो। दरवाज़े की घंटी बजती है।",
+   "A": "Dopahar ke do bajkar saintalis minute. Aap ghar mein ho. Darwaze ki ghanti bajti hai.",
+   "cap": "Dopahar ke do bajkar saintalis minute. Aap ghar mein ho. Darwaze ki ghanti bajti hai."
+  },
+  {
+   "id": "h2",
+   "g": "g1",
+   "beat": "h2",
+   "B": "बाहर एक आदमी: सर, लोन चाहिए? आपने लोन माँगा ही नहीं था।",
+   "A": "Bahar ek aadmi: \"Sir, loan chahiye?\" Aapne loan maanga hi nahi tha.",
+   "cap": "Bahar ek aadmi: \"Sir, loan chahiye?\" Aapne loan maanga hi nahi tha."
+  },
+  {
+   "id": "h3",
+   "g": "g2",
+   "beat": "h3",
+   "B": "लोन ने आपको ढूँढा।",
+   "A": "Loan ne aapko dhoondha.",
+   "cap": "Loan ne aapko dhoondha."
+  },
+  {
+   "id": "a1",
+   "g": "g3",
+   "beat": "a1",
+   "B": "समझ लो, आपका फ़ोन नंबर आपके घर की घंटी है। कोई भी बजा सकता है।",
+   "A": "Samajh lo, aapka phone number aapke ghar ki ghanti hai. Koi bhi baja sakta hai.",
+   "cap": "Samajh lo, aapka phone number aapke ghar ki ghanti hai. Koi bhi baja sakta hai."
+  },
+  {
+   "id": "a2",
+   "g": "g3",
+   "beat": "a2",
+   "B": "ट्रूकॉलर के अपने यूज़र्स की घंटी पिछले साल लगभग बयालीस अरब बार बजी।",
+   "A": "Truecaller ke apne users ki ghanti pichle saal lagbhag 42 arab baar baji.",
+   "cap": "Truecaller ke apne users ki ghanti pichle saal lagbhag 42 arab baar baji."
+  },
+  {
+   "id": "a3",
+   "g": "g4",
+   "beat": "a3",
+   "B": "यानी महीने के लगभग दस बार, मेरे रफ़ हिसाब से।",
+   "A": "Yaani mahine ke lagbhag das baar, mere rough hisaab se.",
+   "cap": "Yaani mahine ke lagbhag das baar, mere rough hisaab se."
+  },
+  {
+   "id": "t1",
+   "g": "g5",
+   "beat": "t1",
+   "B": "सरकार ने सोचा: सारे सेल्समैन एक ही गली में खड़े हो जाएँ। उस गली का नंबर चौदह सौ, और सर्विस वालों का सोलह सौ।",
+   "A": "Sarkar ne socha: saare salesman ek hi gali mein khade ho jaayein. Us gali ka number 1400, aur service walon ka 1600.",
+   "cap": "Sarkar ne socha: saare salesman ek hi gali mein khade ho jaayein. Us gali ka number 1400, aur service walon ka 1600."
+  },
+  {
+   "id": "t2",
+   "g": "g5",
+   "beat": "t2",
+   "B": "अब घंटी बजे, तो पता चलेगा: यह गली से आया है, यानी दुकान।",
+   "A": "Ab ghanti baje, to pata chalega: yeh gali se aaya hai, yaani dukaan.",
+   "cap": "Ab ghanti baje, to pata chalega: yeh gali se aaya hai, yaani dukaan."
+  },
+  {
+   "id": "r1",
+   "g": "g6",
+   "beat": "r1",
+   "B": "पर हम भी चालाक हैं। जिस गली का नाम ही दुकान, वहाँ से घंटी आए तो हम दरवाज़ा खोलते ही नहीं।",
+   "A": "Par hum bhi chalaak hain. Jis gali ka naam hi dukaan, wahan se ghanti aaye to hum darwaza kholte hi nahi.",
+   "cap": "Par hum bhi chalaak hain. Jis gali ka naam hi dukaan, wahan se ghanti aaye to hum darwaza kholte hi nahi."
+  },
+  {
+   "id": "r2",
+   "g": "g6",
+   "beat": "r2",
+   "B": "ट्रूकॉलर के सीईओ के मुताबिक आठ महीने में चौदह सौ की इक्यासी परसेंट घंटियाँ इग्नोर हुईं, और सोलह सौ की उन्यासी।",
+   "A": "Truecaller ke CEO ke mutabik aath mahine mein 1400 ki 81 percent ghantiyan ignore hui, aur 1600 ki 79.",
+   "cap": "Truecaller ke CEO ke mutabik aath mahine mein 1400 ki 81 percent ghantiyan ignore hui, aur 1600 ki 79."
+  },
+  {
+   "id": "w1",
+   "g": "g7",
+   "beat": "w1",
+   "B": "और मोहल्ले का चौकीदार, ट्रूकॉलर, उस गली को स्पैम बोल भी नहीं सकता।",
+   "A": "Aur mohalle ka chowkidaar, Truecaller, us gali ko spam bol bhi nahi sakta.",
+   "cap": "Aur mohalle ka chowkidaar, Truecaller, us gali ko spam bol bhi nahi sakta."
+  },
+  {
+   "id": "w2",
+   "g": "g7",
+   "beat": "w2",
+   "B": "बस इतना लिख सकता है: फ़्रीक्वेंटली ब्लॉक्ड। यानी स्पैम का सभ्य नाम।",
+   "A": "Bas itna likh sakta hai: \"Frequently Blocked\". Yaani spam ka sabhya naam.",
+   "cap": "Bas itna likh sakta hai: \"Frequently Blocked\". Yaani spam ka sabhya naam."
+  },
+  {
+   "id": "f1",
+   "g": "g8",
+   "beat": "f1",
+   "B": "कुछ घंटियाँ तो सीधा धोखा होती हैं: बैंक, पुलिस, पेमेंट ऐप बनकर।",
+   "A": "Kuch ghantiyan to seedha dhokha hoti hain: bank, police, payment app bankar.",
+   "cap": "Kuch ghantiyan to seedha dhokha hoti hain: bank, police, payment app bankar."
+  },
+  {
+   "id": "f2",
+   "g": "g8",
+   "beat": "f2",
+   "B": "सात सौ सत्तर करोड़ ऐसी घंटियाँ, ट्रूकॉलर के हिसाब से।",
+   "A": "Sat sau sattar crore aisi ghantiyan, Truecaller ke hisaab se.",
+   "cap": "Sat sau sattar crore aisi ghantiyan, Truecaller ke hisaab se."
+  },
+  {
+   "id": "x1",
+   "g": "g9",
+   "beat": "x1",
+   "B": "अठारह सितंबर को ट्राई ने मोहल्ले के गेट पर तीन नियम लगाए।",
+   "A": "Atharah September ko TRAI ne mohalle ke gate par teen niyam lagaye.",
+   "cap": "Atharah September ko TRAI ne mohalle ke gate par teen niyam lagaye."
+  },
+  {
+   "id": "x2",
+   "g": "g9",
+   "beat": "x2",
+   "B": "एक: चौकीदार के पास जो शिकायतें आती हैं, वो टेलीकॉम के प्लेटफ़ॉर्म को भी भेजनी होंगी।",
+   "A": "Ek: chowkidaar ke paas jo shikayatein aati hain, woh telecom ke platform ko bhi bhejni hongi.",
+   "cap": "Ek: chowkidaar ke paas jo shikayatein aati hain, woh telecom ke platform ko bhi bhejni hongi."
+  },
+  {
+   "id": "x3",
+   "g": "g10",
+   "beat": "x3",
+   "B": "दो: रोबोट से आई कॉल बिना बताए आई, तो सीधे स्पैम।",
+   "A": "Do: robot se aayi call bina bataye aayi, to seedhe spam.",
+   "cap": "Do: robot se aayi call bina bataye aayi, to seedhe spam."
+  },
+  {
+   "id": "x4",
+   "g": "g10",
+   "beat": "x4",
+   "B": "तीन: मशीन की कॉल पर पाँच पैसे प्रति मिनट तक का टोल।",
+   "A": "Teen: machine ki call par paanch paise per minute tak ka toll.",
+   "cap": "Teen: machine ki call par paanch paise per minute tak ka toll."
+  },
+  {
+   "id": "x5",
+   "g": "g11",
+   "beat": "x5",
+   "B": "पर काम करेगा? अभी कोई नहीं जानता। ट्रूकॉलर इसे एंटी-कॉम्पिटिटिव बोलता है।",
+   "A": "Par kaam karega? Abhi koi nahi jaanta. Truecaller ise anti-competitive bolta hai.",
+   "cap": "Par kaam karega? Abhi koi nahi jaanta. Truecaller ise anti-competitive bolta hai."
+  },
+  {
+   "id": "c1",
+   "g": "g12",
+   "beat": "c1",
+   "B": "तो अगली बार दरवाज़े पर लोन चाहिए सुनाई दे, याद रखना: उस लोन को अब अपना नाम बताना पड़ेगा।",
+   "A": "Toh agli baar darwaze par \"loan chahiye?\" sunai de, yaad rakhna: us loan ko ab apna naam batana padega.",
+   "cap": "Toh agli baar darwaze par \"loan chahiye?\" sunai de, yaad rakhna: us loan ko ab apna naam batana padega."
+  },
+  {
+   "id": "cta",
+   "g": "g13",
+   "beat": "cta",
+   "B": "ये उस दोस्त को भेजिए जो कहता है, मैं तो कभी उठाता ही नहीं। लाइक, शेयर और सब्सक्राइब करिए, संदेश एक्सप्लेन्स को।",
+   "A": "Yeh us dost ko bhejiye jo kehta hai \"main to kabhi uthata hi nahi\". Like, share aur subscribe karein, Sandesh Explains.",
+   "cap": "Yeh us dost ko bhejiye jo kehta hai \"main to kabhi uthata hi nahi\". Like, share aur subscribe karein, Sandesh Explains."
+  }
+ ]
+}
