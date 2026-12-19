@@ -8,9 +8,9 @@ Adi Parva (chapter 2) defines the army unit: 1 chariot, 1 elephant, 3 horses, 5 
 After the war, in Stri Parva (26), Yudhishthira says 166 crore fell, more than 400 times the whole army.
 Two numbers in one book that don't match. It doesn't make the story false: the Mahabharata is an epic, not a census, and its numbers show the scale of the war. And 18 runs through it: 18 days, 18 akshauhinis, 18 parvas.
 
-🎙️ Voice: my own voice, cloned with AI. Images marked "AI IMAGE" are AI-generated illustrations, not historical pictures.
+🎙️ Voice: my own voice, cloned with AI. The opening shot is AI video (Grok Imagine); the rest is a 3D reconstruction in Blender. None of it is historical footage.
 Sources: Mahabharata, Adi Parva section II and Stri Parva section 26 (K. M. Ganguli translation). 39 lakh and 421× are our own arithmetic.
-3D: clay diya scan from Blendkit (royalty-free), wood material ambientCG (CC0).
+3D (free tier): Blendkit elephant and draft horse by Irena Aidlin Moonin, Indian Warrior by Muhammed Ismayil, spear by foehn N (CC0), clay diya scan (royalty-free); ambientCG Ground109 and Wood099 (CC0). Rendered in Blender.
 
 ## Hashtags (top 5)
 | Tag | Role | Why |
@@ -27,11 +27,11 @@ Sources: Mahabharata, Adi Parva section II and Stri Parva section 26 (K. M. Gang
 - **Title:** महाभारत में कितने योद्धा लड़े? 39 लाख या 166 करोड़? | Mahabharata army math
 - **Description:** महाभारत ख़ुद अपनी सेना का हिसाब देता है: आदि पर्व की अक्षौहिणी, 18 अक्षौहिणी = क़रीब 39 लाख योद्धा (हमारा जोड़). फिर स्त्री पर्व में युधिष्ठिर कहते हैं 166 करोड़ मारे गए. दो संख्याएँ, एक ग्रंथ.
   Sources: Mahabharata, Adi Parva II and Stri Parva 26 (K. M. Ganguli translation). 39 lakh and 421× are our own arithmetic.
-  Voice: my own voice cloned with AI. AI-generated illustrations are labelled "AI IMAGE". 3D: Blendkit clay diya (royalty-free), ambientCG wood (CC0).
+  Voice: my own voice cloned with AI. Opening shot: AI video (Grok Imagine). The rest: Blender 3D with free Blendkit/ambientCG assets.
   #Mahabharata #Kurukshetra #HistoryFacts
 - **Tags:** Mahabharata, महाभारत, akshauhini, अक्षौहिणी, Kurukshetra, कुरुक्षेत्र, Adi Parva, Stri Parva, Yudhishthira, Mahabharata army size, Mahabharata facts, Indian mythology, nerdlogic
 - **Visibility:** Scheduled, 7:30 pm IST weekday (same evening as Instagram).
-- **Audience:** No, not made for kids. **Altered or synthetic content:** Yes (AI-cloned voice, AI-generated illustrations).
+- **Audience:** No, not made for kids. **Altered or synthetic content:** Yes (AI-cloned voice, AI-generated video opening, 3D reconstruction).
 - **Category:** Education. **Language:** Hindi; captions Hinglish (Roman) burned in.
 - **Comments:** On. **Pinned comment:** "आपके हिसाब से असली संख्या क्या रही होगी? Sources: Adi Parva II, Stri Parva 26 (Ganguli)."
 - **Remixing:** allowed. **Paid promotion:** No. **Format:** 1080×1920, 62 s, H.264/AAC.

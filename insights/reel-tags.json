@@ -421,5 +421,12 @@
   "voice": "clone",
   "host": "no",
   "length": "~62s"
+ },
+ "reel-geminids": {
+  "genre": "science",
+  "company": "sky",
+  "voice": "clone",
+  "host": "no",
+  "length": "60s"
  }
 }
