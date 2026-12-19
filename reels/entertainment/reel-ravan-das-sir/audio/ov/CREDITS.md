@@ -1,0 +1,3 @@
+- "Heartbeat Slow Tempo" by CTCollab (freesound), BY 3.0: https://freesound.org/people/CTCollab/sounds/223624
+- "sitar1_stacked.aif" by thanvannispen (freesound), BY 4.0: https://freesound.org/people/thanvannispen/sounds/36419
+- "Tanpura 10" by sankalp (freesound), CC0 1.0: https://freesound.org/people/sankalp/sounds/153262

@@ -1,0 +1,2 @@
+- "Crows" by blimp66 (freesound), CC0 1.0: https://freesound.org/people/blimp66/sounds/353432
+- "tanpura drone#3.aif" by MieliTietty (freesound), CC0 1.0: https://freesound.org/people/MieliTietty/sounds/619263
