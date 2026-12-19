@@ -12,7 +12,10 @@ Inputs: `brief-draft.md`, `GROK-PROMPTS.md`, `clips/NOTES.md`, `qa/clip-gates.md
 
 ## 1. Video clips (12) and the stills they were made from
 
-All 12 clips are Grok Imagine image-to-video (480×854, 24 fps, 6.04 s, audio dropped; `qa/clip-gates.md`). **Six of them were made from the studios' own artwork**, per the brief:
+All 12 clips are Grok Imagine image-to-video (480×854, 24 fps, 6.04 s, audio dropped; `qa/clip-gates.md`). **Six of them were made from the studios' own artwork**, per the brief.
+
+**Decision, 19 Dec 2026 (Sandesh, in Claude Duet): re-make these six clips (shot01, shot22, shot02, shot09, shot12, shot17) from AI-made images.** Until that is done, the current cut still contains studio artwork and should not be posted with the version B credit line in section 5.
+
 
 | clip | still | where the still came from | rights holder (likely) | status |
 |---|---|---|---|---|
@@ -52,12 +55,12 @@ Two reel claims are tier B in `script.md` (no on-screen source): "पहली �
 **Already in `caption.md`:** "all video clips are AI-generated art (labelled on screen), not footage from either film; the voice-over is my AI-cloned voice." On screen: "AI VIDEO · फ़िल्म से नहीं" on every frame.
 
 **Two wordings to check:**
-1. "Not footage from either film" is true, but six clips were animated from the films' own posters and trailer stills. A fuller line would be: "All clips are AI-animated (Grok Imagine). Some were made from the films' official posters and trailer stills; none is footage from either film." **Sandesh decides** whether to say that, or to re-roll those six clips from AI-made stills instead (which would also remove the studio artwork from the reel).
+1. "Not footage from either film" is true, but six clips were animated from the films' own posters and trailer stills. A fuller line would be: "All clips are AI-animated (Grok Imagine). Some were made from the films' official posters and trailer stills; none is footage from either film." **Decided 19 Dec:** Sandesh chose to re-make those six clips from AI-made stills, so once that is done the existing line is accurate and no extra wording is needed.
 2. "My AI-cloned voice": `audio/takes/ref.wav` is the same file as on the Gukesh and Golmaal 5 branches, and the Gukesh `voice/build_voice.py` notes describe it as an OmniVoice **voice-design** take the creator liked, not a recording of him. If that is right, say "AI voice" instead.
 
 ## 5. Credit lines to append to the existing first comment (draft)
 
-Paste under the list in `caption.md` "First comment (sources)". Use version A if the six artwork-based clips stay, version B if they are re-rolled from AI-made stills.
+Paste under the list in `caption.md` "First comment (sources)". **Use version B** (Sandesh's decision, 19 Dec), and only once all six artwork-based clips have been re-made from AI-made stills. Version A is kept below for the record only.
 
 Version A:
 ```
@@ -86,7 +89,7 @@ Already in `caption.md` (about 420 characters). Not redrafted. Checks:
 - **Unknown:** where the shot05 and shot14 stills came from; the cover's two source images; the 9 SFX files' source and licence; licence files for Barlow Condensed, Mukta and Yatra One; the AI tools' output terms; whether `ref.wav` is Sandesh's own voice.
 
 ## 8. For the finishing Claude Code session (handoff items)
-1. Ask Sandesh which credit version to use (section 5). If B, all six artwork-based clips need new AI stills, not only the re-rolls already planned.
+1. Re-make the six artwork-based clips (shot01, shot22, shot02, shot09, shot12, shot17) from **new AI-made stills**, never from the posters, trailer stills or film stills, then use credit version B (section 5). `qa/reroll-prompts.md` covers the sandworm, Paul, runners and throne shots; check those prompts are run from fresh AI images, not from the old stills. The Doctor Doom shots (01, 22, 02) are not in that file yet and need their own prompts. The Doom character itself stays a creator-accepted IP risk, labelled on screen.
 2. Record where `shot05_cinema.jpg`, `shot14_screen.jpg`, `cover-src/doom.png` and `cover-src/worm.png` came from.
 3. Find the source and licence of the 9 `audio/sfx/` cues (earshot bank). If none, swap them for cues from `assets/sfx/uisfx/` (CC0) or `assets/sfx/kenney/` (CC0) on main and re-run `tools/finish.py`.
 4. Add OFL notes for Barlow Condensed, Mukta and Yatra One to `assets/ATTRIBUTION.md`.
