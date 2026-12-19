@@ -1,0 +1,44 @@
+{
+ "note": "S6 static: each spoken form must appear in B exactly; forbid lists wrong spellings. roman = string the English-forced Whisper check (T4) should hear.",
+ "terms": [
+  {
+   "spoken": "इच्छाधारी",
+   "roman": "ichcha"
+  },
+  {
+   "spoken": "नागज़िला",
+   "roman": "naag",
+   "forbid": [
+    "नागजिला"
+   ]
+  },
+  {
+   "spoken": "साढ़े दस से बारह लाख"
+  },
+  {
+   "spoken": "एक सौ पैंतालीस से एक सौ पैंसठ"
+  },
+  {
+   "spoken": "चौरानवे प्रतिशत"
+  },
+  {
+   "spoken": "रसेल वाइपर",
+   "roman": "russell"
+  },
+  {
+   "spoken": "करैत",
+   "roman": "kar"
+  },
+  {
+   "spoken": "झाड़-फूँक"
+  },
+  {
+   "spoken": "नर्डलॉजिक",
+   "roman": "nerd",
+   "forbid": [
+    "नर्डलोजिक",
+    "नर्ड लॉजिक"
+   ]
+  }
+ ]
+}
