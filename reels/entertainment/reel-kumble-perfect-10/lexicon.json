@@ -1,0 +1,45 @@
+{
+ "note": "S6 static: each spoken form must appear in B exactly; forbid lists wrong spellings. roman = string the English-forced Whisper check (T4) should hear.",
+ "terms": [
+  {
+   "spoken": "अनिल कुंबले",
+   "roman": "kumble"
+  },
+  {
+   "spoken": "फ़िरोज़शाह कोटला",
+   "roman": "kotla"
+  },
+  {
+   "spoken": "चार सौ बीस"
+  },
+  {
+   "spoken": "एक सौ उनसठ"
+  },
+  {
+   "spoken": "चौहत्तर"
+  },
+  {
+   "spoken": "जिम लेकर",
+   "roman": "laker"
+  },
+  {
+   "spoken": "तैंतालीस"
+  },
+  {
+   "spoken": "एजाज़ पटेल",
+   "roman": "patel"
+  },
+  {
+   "spoken": "महिला प्रीमियर लीग",
+   "roman": "premier"
+  },
+  {
+   "spoken": "नर्डलॉजिक",
+   "roman": "nerd",
+   "forbid": [
+    "नर्डलोजिक",
+    "नर्ड लॉजिक"
+   ]
+  }
+ ]
+}
