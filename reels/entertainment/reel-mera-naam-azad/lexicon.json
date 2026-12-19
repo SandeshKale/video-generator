@@ -1,0 +1,43 @@
+{
+ "note": "S6 static: each spoken form must appear in B exactly; forbid lists wrong spellings. roman = string the English-forced Whisper check (T4) should hear.",
+ "terms": [
+  {
+   "spoken": "चंद्रशेखर आज़ाद",
+   "roman": "azad"
+  },
+  {
+   "spoken": "स्वतंत्र"
+  },
+  {
+   "spoken": "उन्नीस सौ इक्कीस"
+  },
+  {
+   "spoken": "असहयोग आंदोलन"
+  },
+  {
+   "spoken": "तेईस जुलाई उन्नीस सौ छह"
+  },
+  {
+   "spoken": "भाभरा",
+   "roman": "bha"
+  },
+  {
+   "spoken": "सत्ताईस फ़रवरी उन्नीस सौ इकत्तीस"
+  },
+  {
+   "spoken": "अल्फ़्रेड पार्क",
+   "roman": "alfred"
+  },
+  {
+   "spoken": "चौबीस साल सात महीने"
+  },
+  {
+   "spoken": "नर्डलॉजिक",
+   "roman": "nerd",
+   "forbid": [
+    "नर्डलोजिक",
+    "नर्ड लॉजिक"
+   ]
+  }
+ ]
+}
