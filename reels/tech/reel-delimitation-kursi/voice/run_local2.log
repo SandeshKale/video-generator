@@ -1,0 +1,10 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 8645.44it/s]
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 1794.33it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 118/313 [00:00<00:00, 1149.07it/s]Loading weights:  74%|███████▍  | 233/313 [00:00<00:00, 1071.85it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 1411.56it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 145/527 [00:00<00:00, 1447.59it/s]Loading weights:  55%|█████▌    | 290/527 [00:00<00:00, 1437.22it/s]Loading weights:  82%|████████▏ | 434/527 [00:00<00:00, 1429.28it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1715.25it/s]
+/usr/local/lib/python3.11/dist-packages/torch/nn/functional.py:6876: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+ref f0 134
+g10 0 pitch-var 3.3st ratio 71 terms 81 f0 133 sim 0.967 longest-silence 0.43 rate 3.3 cov 0.83 dur 7.39s score 47.0 (95s)
+g10 1 pitch-var 3.0st ratio 70 terms 81 f0 137 sim 0.976 longest-silence 0.22 rate 3.3 cov 0.82 dur 7.40s score 49.6 (95s)
