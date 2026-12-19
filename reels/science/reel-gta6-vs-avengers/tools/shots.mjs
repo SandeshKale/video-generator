@@ -1,7 +1,12 @@
-import { chromium } from 'playwright'; import { pathToFileURL } from 'node:url';
-const R = new URL('..', import.meta.url).pathname; const ts = process.argv.slice(2).map(Number);
-const br = await chromium.launch(); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
-pg.on('pageerror', e => console.log('PAGEERR', e.message));
-await pg.goto(pathToFileURL(R + 'site/index.html').href); await pg.waitForFunction(() => window.__ready === true);
-for (const t of ts) { await pg.evaluate(t => window.__seek(t), t); await pg.screenshot({ path: `/tmp/art_gv_${t}.png` }); }
-await br.close();
+// usage: bun tools/shots.mjs <outdir> t1 t2 ...  (overlay over a mid-grey/clip-ish backdrop for checking)
+import { chromium } from 'playwright';
+import { pathToFileURL } from 'node:url';
+import path from 'node:path';
+const [out, ...ts] = process.argv.slice(2);
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+await p.goto(pathToFileURL(path.resolve('site/index.html')).href);
+await p.waitForFunction(() => window.__ready === true);
+await p.evaluate(() => document.body.classList.add('preview'));
+for (const t of ts) { await p.evaluate(x => window.__seek(x), +t); await p.screenshot({ path: `${out}/o_${(+t).toFixed(2)}.png` }); }
+console.log(await p.evaluate(() => window.__miss.join(',')));
+await b.close();
