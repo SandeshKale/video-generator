@@ -1,0 +1,3 @@
+- "raindrops falling on leaves.mp3" by J_Bond (freesound), CC0 1.0: https://freesound.org/people/J_Bond/sounds/201811
+- "Raindrops" by Bradovic (freesound), CC0 1.0: https://freesound.org/people/Bradovic/sounds/166427
+- "tiny raindrops under an umbrella" by launemax (freesound), CC0 1.0: https://freesound.org/people/launemax/sounds/274765
