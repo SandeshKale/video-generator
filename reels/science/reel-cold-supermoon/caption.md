@@ -13,7 +13,7 @@ Baseline used everywhere: the **average** full Moon (384,400 km). No other basel
 
 आप किस दिन देखेंगे? कमेंट में बताइए। 👇 जिसे चाँद पसंद है, उसे भेजिए।
 
-🎞 Illustrative visuals: AI-generated clips + one NASA Moon-map close-up · 🔊 AI voice. Script, research, calculations: ours. Sources: Space.com / Espenak, timeanddate, Sky at Night; ratios = our calculation. Moon map: NASA/GSFC/SVS.
+🎞 Illustrative visuals: AI-animated clips, most made from CC BY Flickr photos (credits in the first comment), + one NASA Moon-map close-up · 🔊 AI voice. Script, research, calculations: ours. Sources: Space.com / Espenak, timeanddate, Sky at Night; ratios = our calculation. Moon map: NASA/GSFC/SVS.
 
 #ColdSupermoon #SuperMoon #FullMoon #Astronomy #nerdlogic
 
@@ -35,7 +35,17 @@ One line to paste: `#ColdSupermoon #SuperMoon #FullMoon #Astronomy #nerdlogic`
 ## 3. First comment (sources and how to read it)
 
 Sources read: Space.com (Espenak data) for the 24 Dec 2026 full Moon at 01:28 UTC and the 356,740 km distance; Sky at Night magazine for perigee at ~08:30 UTC (356,650 km); Farmers' Almanac for "closest full Moon since January 2018"; Starwalk for the viewing window. Our own PyEphem check: distance at the full-Moon instant 356,738 km; 384,400 − 356,740 = 27,660 km; 384,400 ÷ 356,740 = 1.0775 (7.8%); 1.0775² = 1.161 (≈16% more light); full Moons 2018–2028 compared by distance (closest since 2 Jan 2018; next closer 10 Feb 2028).
-How to read it: 7.8% / 16% compare with an average full Moon (384,400 km); that is the only baseline used. "Brightness" is the surface-brightness-times-area estimate (distance²); atmosphere and phase also matter. The Moon is full at 06:58 IST on 24 Dec, so look on the evenings of 23 and 24 Dec. The close-up shots are AI-generated illustrations.
+How to read it: 7.8% / 16% compare with an average full Moon (384,400 km); that is the only baseline used. "Brightness" is the surface-brightness-times-area estimate (distance²); atmosphere and phase also matter. The Moon is full at 06:58 IST on 24 Dec, so look on the evenings of 23 and 24 Dec. The Moon close-up is rendered from NASA's LROC map; the other clips are AI-animated from photos and one AI image.
+
+Credits
+🤖 Clips are AI-animated (Grok Imagine image-to-video), illustrative, not real footage. The coin scene comes from an AI-made image. The Moon close-up is rendered from NASA's LROC Moon map: NASA/GSFC/Scientific Visualization Studio. The other clips are adapted from Flickr photos:
+1. Moonrise over apartments: [title] by [photographer], CC BY [version]
+2. Moon over mountain ridge: [title] by [photographer], CC BY [version]
+3. Moon over pine trees: [title] by [photographer], CC BY [version]
+4. Full Moon close-up: [title] by [photographer], CC BY [version]
+Voice: AI voice (OmniVoice).
+
+<!-- DO NOT POST until the four [title] / [photographer] / [version] placeholders above are filled from the Flickr pages (names owed by Sandesh). Re-count the first comment after (Instagram limit 2,200). -->
 
 ## 4. Alt text (≤ 900 characters)
 
@@ -60,7 +70,7 @@ Vertical Hindi explainer about December 2026's cold supermoon. AI-generated illu
 - **Category:** Education (Science & Technology); **Language:** Hindi.
 - **Comments:** On (hold potentially spam). **Pinned comment:** "आप किस दिन देखेंगे: 23 या 24 की शाम? स्रोत: Space.com/Espenak, Sky at Night; 7.8% = हमारी गणना (औसत चाँद के मुक़ाबले)।"
 - **Playlist:** Shastra ya Science. **Thumbnail:** Shorts frame picker: the hook frame (0.5–1.2 s) with the Moon and "?% बड़ा".
-- **Remixing / licence:** remixing off; standard licence; paid promotion: No; Content ID risk: none expected (no third-party footage; score is code-made).
+- **Remixing / licence:** remixing off; standard licence; paid promotion: No; Content ID risk: low (no film or TV footage; most clips are AI-animated from CC BY Flickr photos, credited in the first comment; score is code-made).
 - **Format:** 1080×1920, 30 fps, 60.0 s, H.264/AAC.
 - **Do not forget:** comment question (which day?), not a keyword DM. Re-check the numbers on 22 Dec and keep "सुबह 6:58 (24 दिसंबर)" wherever the full instant is mentioned.
 
