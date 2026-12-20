@@ -29,9 +29,9 @@ The model fails on **Urdu-origin nukta clusters** (`र्ज़`, `ख़्व
 
 ---
 
-# Part 2. On-screen Devanagari lexicon and style guide (draft, 19 Dec 2026)
+# Part 2. On-screen Devanagari lexicon and style guide (19 Dec 2026; decisions accepted 20 Dec 2026)
 
-**Status: draft for Sandesh's review, not a sign-off.** Built from the Jan–Feb proofread sweep of 19 Dec (Claude Doc "Devanagari proofread sweep, Jan–Feb 2027 reels") and a word-by-word pass over every staged script: 15 reel branches, the staged Kalpana revision on `claude/feb-2027-script-review`, the 10 evergreen Shastra ya Science scripts and the 8 March top-8 drafts. Rules tagged **[Dn]** follow the recommended option of an open decision (list at the end) and change if Sandesh picks another.
+**Status: house rules. Sandesh accepted all nine decisions (D1–D9) on 20 Dec 2026. This is not a ship sign-off for any reel.** Built from the Jan–Feb proofread sweep of 19 Dec (Claude Doc "Devanagari proofread sweep, Jan–Feb 2027 reels") and a word-by-word pass over every staged script: 15 reel branches, the staged Kalpana revision on `claude/feb-2027-script-review`, the 10 evergreen Shastra ya Science scripts and the 8 March top-8 drafts. Rules tagged **[Dn]** come from those decisions (list at the end).
 
 Part 1 above stays the source for **what the voice reads** (`B`). Part 2 is for **what the viewer reads**: subtitles (`cap`), every string on the page (`site/`), the cover, and the captions and first comment.
 
@@ -197,9 +197,9 @@ Never on screen: नर्डलॉजिक डॉट को (reads as the word
 | बस एक शर्त... / बस एक शर्त… | | PUN-3 |
 | रोज़ के ₹99 / उतना मिलता है? | आपको रोज़ ₹99 मिलते हैं? | a card must read whole on its own |
 
-## 14. Open decisions (recommended option is what the rules above use)
+## 14. Decisions (all accepted by Sandesh, 20 Dec 2026)
 
-| # | Question | Recommended | Other options |
+| # | Question | Accepted | Options not taken |
 |---|---|---|---|
 | D1 | Brand in the voice and on screen | Voice नर्डलॉजिक; screen `nerdlogic.co`, no को after it | Voice नर्डलॉजिक डॉट सी ओ everywhere (+2 words; Samudra at 164 words would fail the 165 gate) |
 | D2 | Viewer register and CTA verb | आप + बताइए / भेजिए / कीजिए | Keep तुम forms (बताओ / भेजो) with करो, dropping आप |
@@ -208,5 +208,5 @@ Never on screen: नर्डलॉजिक डॉट को (reads as the word
 | D5 | Units in subtitles | Words (किलोमीटर) in subtitles; Latin symbols in chips | Latin symbols everywhere |
 | D6 | Time in Hindi lines | सुबह 8:03 (IST) | 8:03 AM IST |
 | D7 | Em dash in subtitles | none; comma or colon | allow — |
-| D8 | Instagram handle on screen | one handle everywhere; memory says @sandesh.explains | @sandesh_explains, @sandeshexplains are both in use |
+| D8 | Instagram handle on screen | one handle everywhere: @sandesh.explains (check the live profile at the next build) | @sandesh_explains, @sandeshexplains are both in use |
 | D9 | AI disclosure label | AI दृश्य · सांकेतिक (+ असली कलाकार / फ़ुटेज नहीं where needed) | keep per-reel wording |

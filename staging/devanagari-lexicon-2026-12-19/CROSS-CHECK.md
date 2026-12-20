@@ -1,6 +1,6 @@
 # Devanagari cross-check against the lexicon (19 Dec 2026)
 
-Draft for Sandesh, not a sign-off. Every staged Jan–Feb script, the ten evergreen scripts (1–10) and the eight March top-8 scripts, checked with `tools/devanagari_lint.py` against `docs/devanagari-lexicon.json` on branch `claude/devanagari-lexicon-2026-12-19`, plus the items a lint cannot see (section C). Rules tagged [Dn] follow the recommended option of an open decision and change if another option is picked. Nothing on any reel branch was changed.
+Draft for Sandesh, not a sign-off. Every staged Jan–Feb script, the ten evergreen scripts (1–10) and the eight March top-8 scripts, checked with `tools/devanagari_lint.py` against `docs/devanagari-lexicon.json` on branch `claude/devanagari-lexicon-2026-12-19`, plus the items a lint cannot see (section C). Rules tagged [Dn] come from decisions D1–D9, all accepted by Sandesh on 20 Dec 2026. Nothing on any reel branch was changed.
 
 **Action key:** *re-render* = the reel is rendered, change the source and render again; *voice re-take* = the words are in the voiced file, re-voice that group; *edit before render / voicing* = text only.
 

@@ -1,5 +1,7 @@
 # Devanagari lexicon expansion, round 2 (19 Dec 2026)
 
+**Update 20 Dec 2026: Sandesh accepted all nine decisions (D1–D9). The rules file and guide now carry them as house rules.**
+
 Staging, research and QA draft only. Nothing voiced, rendered, posted, merged or uploaded. Not a sign-off: no reel is called ship-ready by this.
 
 ## 1. Decision-ready summary
@@ -14,7 +16,7 @@ Staging, research and QA draft only. Nothing voiced, rendered, posted, merged or
 5. Love & War g9 आप किसके साथ हो → हैं (voice re-take), and Makar units 10h 19m → 10 घंटे 19 मिनट.
 6. March top-8 drafts: `cap` holds chip lines, not subtitles as in Jan–Feb, so the build session must decide which field drives March subtitles before the first March build; their caption drafts end Hindi sentences with "." instead of "।". (C19, C21)
 
-**Decisions needed (recommended option first):**
+**Decisions (all accepted 20 Dec 2026):**
 
 | # | Decision | Recommend | Why |
 |---|---|---|---|
@@ -45,8 +47,9 @@ For reels already voiced, style decisions (D1–D3) change subtitles and on-page
 
 | Action | Owner | When |
 |---|---|---|
-| Pick D1–D9 (or accept the recommendations) | Sandesh (director) | before Tue 22 Dec 07:30 IST |
-| Merge this branch to main after the picks; update the JSON if any pick differs | next Code session | Tue 22 Dec 07:30 IST, first |
+| Pick D1–D9 | Sandesh (director) | done 20 Dec: all nine accepted |
+| Check the live Instagram handle is @sandesh.explains before changing end cards (D8) | next Code session | Tue 22 Dec, with the first re-render |
+| Merge this branch to main | next Code session | Tue 22 Dec 07:30 IST, first |
 | Run `tools/devanagari_lint.py` on every reel before render; apply CROSS-CHECK sections B and C | next Code session | Tue 22 Dec, per reel, before render |
 | Re-voice Union Budget g6 and Love & War g9 | next Code session (voice) | Tue 22 Dec, before those renders |
 | Settle the March `cap` field (chips vs subtitles) and apply the March rows | next Code session | before the first March build |

@@ -1,7 +1,7 @@
 {
   "name": "nerdlogic.co Devanagari lexicon (on-screen + voice)",
-  "version": "2026-12-19-draft",
-  "status": "DRAFT for Sandesh's review. Rules marked decision=Dn follow the recommended option and change if he picks another. Not a sign-off.",
+  "version": "2026-12-20",
+  "status": "House rules. D1–D9 accepted by Sandesh on 20 Dec 2026 (all recommended options). D8: one handle everywhere; @sandesh.explains per his saved profile, to be checked against the live Instagram profile at the next build. Not a ship sign-off for any reel.",
   "companion": "docs/HINGLISH-PRONUNCIATION-LEXICON.md (human-readable guide; the voice table there stays the source for TTS spellings)",
   "layers": {
     "screen": "script.json cap, every Devanagari string in site/*.js|html, cover.html",
@@ -517,7 +517,7 @@
         "voice"
       ],
       "rule": "N2",
-      "decision": "D3"
+      "decision": "D3 (accepted)"
     },
     {
       "wrong": "मुताबिक़",
@@ -528,7 +528,7 @@
         "voice"
       ],
       "rule": "N2",
-      "decision": "D3"
+      "decision": "D3 (accepted)"
     },
     {
       "wrong": "क़ीमत",
@@ -539,7 +539,7 @@
         "voice"
       ],
       "rule": "N2",
-      "decision": "D3"
+      "decision": "D3 (accepted)"
     },
     {
       "wrong": "वक़्त",
@@ -550,7 +550,7 @@
         "voice"
       ],
       "rule": "N2",
-      "decision": "D3"
+      "decision": "D3 (accepted)"
     },
     {
       "wrong": "ताक़त",
@@ -561,7 +561,7 @@
         "voice"
       ],
       "rule": "N2",
-      "decision": "D3"
+      "decision": "D3 (accepted)"
     },
     {
       "wrong": "बाक़ी",
@@ -572,7 +572,7 @@
         "voice"
       ],
       "rule": "N2",
-      "decision": "D3"
+      "decision": "D3 (accepted)"
     },
     {
       "wrong": "मुलाक़ात",
@@ -583,7 +583,7 @@
         "voice"
       ],
       "rule": "N2",
-      "decision": "D3"
+      "decision": "D3 (accepted)"
     },
     {
       "wrong": "मुक़ाबले",
@@ -594,7 +594,7 @@
         "voice"
       ],
       "rule": "N2",
-      "decision": "D3"
+      "decision": "D3 (accepted)"
     },
     {
       "wrong": "मुक़ाबला",
@@ -605,7 +605,7 @@
         "voice"
       ],
       "rule": "N2",
-      "decision": "D3"
+      "decision": "D3 (accepted)"
     },
     {
       "wrong": "फ़र्क़",
@@ -616,7 +616,7 @@
         "voice"
       ],
       "rule": "N2",
-      "decision": "D3"
+      "decision": "D3 (accepted)"
     },
     {
       "wrong": "क़र्ज़",
@@ -626,7 +626,7 @@
         "caption"
       ],
       "rule": "N2",
-      "decision": "D3"
+      "decision": "D3 (accepted)"
     },
     {
       "wrong": "क़ानून",
@@ -637,7 +637,7 @@
         "voice"
       ],
       "rule": "N2",
-      "decision": "D3"
+      "decision": "D3 (accepted)"
     },
     {
       "wrong": "क़िस्मत",
@@ -648,7 +648,7 @@
         "voice"
       ],
       "rule": "N2",
-      "decision": "D3"
+      "decision": "D3 (accepted)"
     },
     {
       "wrong": "क़दम",
@@ -659,7 +659,7 @@
         "voice"
       ],
       "rule": "N2",
-      "decision": "D3"
+      "decision": "D3 (accepted)"
     },
     {
       "wrong": "फ़िर",
@@ -767,7 +767,7 @@
       "screen": "nerdlogic.co",
       "voice": "नर्डलॉजिक",
       "why": "D1: short spoken brand; never 'डॉट को'",
-      "decision": "D1"
+      "decision": "D1 (accepted)"
     },
     {
       "screen": "सी. वी. रमन",
@@ -839,7 +839,7 @@
       ],
       "only_if_devanagari": true,
       "msg": "In a Hindi line write सुबह 8:03 (IST), not 8:03 AM IST",
-      "decision": "D6"
+      "decision": "D6 (accepted)"
     },
     {
       "id": "UNIT-1",
@@ -848,7 +848,7 @@
         "cap"
       ],
       "msg": "Subtitles mirror the voice: write the unit in Devanagari (किलोमीटर, किलोमीटर प्रति सेकंड); Latin symbols only in chips and charts",
-      "decision": "D5"
+      "decision": "D5 (accepted)"
     },
     {
       "id": "DATE-1",
@@ -896,7 +896,7 @@
         "cap"
       ],
       "msg": "No em dash in subtitles; use a comma or colon",
-      "decision": "D7"
+      "decision": "D7 (accepted)"
     },
     {
       "id": "PUN-5",
@@ -935,7 +935,7 @@
         "voice"
       ],
       "msg": "Brand spoken/shown as 'डॉट को' reads as the word को; screen: nerdlogic.co, voice: नर्डलॉजिक",
-      "decision": "D1"
+      "decision": "D1 (accepted)"
     },
     {
       "id": "BR-2",
@@ -945,7 +945,7 @@
         "caption"
       ],
       "msg": "Drop को after the Latin domain: 'सब्सक्राइब कीजिए: nerdlogic.co'",
-      "decision": "D1"
+      "decision": "D1 (accepted)"
     },
     {
       "id": "BR-4",
@@ -954,7 +954,7 @@
         "voice"
       ],
       "msg": "Spoken brand: नर्डलॉजिक (short form, option A). Keep 'डॉट सी ओ' only if Sandesh picks option B",
-      "decision": "D1",
+      "decision": "D1 (accepted)",
       "severity": "style"
     },
     {
@@ -964,7 +964,7 @@
         "cap"
       ],
       "msg": "Subtitles show the brand in Latin: nerdlogic.co (the voice still says नर्डलॉजिक)",
-      "decision": "D1"
+      "decision": "D1 (accepted)"
     },
     {
       "id": "BR-3",
@@ -974,7 +974,7 @@
         "caption"
       ],
       "msg": "Handle differs across reels; confirm one handle (memory says @sandesh.explains)",
-      "decision": "D8"
+      "decision": "D8 (accepted)"
     },
     {
       "id": "REG-1",
@@ -985,7 +985,7 @@
         "voice"
       ],
       "msg": "आप and तुम forms mixed in one line or subtitle group; with आप use बताइए / भेजिए / देखिए / सोचिए",
-      "decision": "D2"
+      "decision": "D2 (accepted)"
     },
     {
       "id": "REG-2",
@@ -1006,7 +1006,7 @@
         "voice"
       ],
       "msg": "CTA verb: सब्सक्राइब कीजिए (house form)",
-      "decision": "D2",
+      "decision": "D2 (accepted)",
       "severity": "style"
     },
     {
