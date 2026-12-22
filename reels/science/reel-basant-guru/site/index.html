@@ -179,9 +179,9 @@ function updHud(t) { $('hud').__mk.style.left = (clamp(t / DUR, 0, 1) * 756) + '
 (function () {
   var t0 = 0, t1 = GE('g1') + .6;
   var h = H('div', 'is', 'The brightest<br>“star” tonight<br><span style="font-style:italic;color:var(--yel)">isn’t a star.</span>', 'left:150px;top:318px;width:768px;font-size:128px;line-height:1.0;text-shadow:0 6px 28px rgba(0,0,0,.85)');
-  ovEl(t0, t1, h, function (t, e) { var x = u(t, 0, .5), k = eb(x); e.style.opacity = clamp(x * 4, 0, 1); e.style.transform = 'translateY(' + ((1 - k) * 40) + 'px)'; exitF(e, t, t1); }, false);
+  ovEl(t0, t1, h, function (t, e) { var x = u(t, -.45, .25), k = eb(x); e.style.opacity = clamp(x * 4, 0, 1); e.style.transform = 'translateY(' + ((1 - k) * 40) + 'px)'; exitF(e, t, t1); }, false);
   var st = H('div', 'gm', '10–11 FEB · TONIGHT', 'left:150px;top:268px;font-size:26px;color:var(--night);background:var(--yel);padding:9px 20px');
-  ovEl(t0, t1, st, function (t, e) { pop(e, t, .1, .3, 12); exitF(e, t, t1); }, false);
+  ovEl(t0, t1, st, function (t, e) { pop(e, t, -.3, .3, 12); exitF(e, t, t1); }, false);
   var ln = H('div', null, null, 'left:150px;top:1010px;width:768px;height:3px;background:var(--yel);transform-origin:0 0');
   ovEl(t0, t1, ln, function (t, e) { e.style.transform = 'scaleX(' + eo(u(t, .3, 1.1)) + ')'; exitF(e, t, t1); }, false);
   var sub = H('div', 'gm', 'IT IS A PLANET · IT IS CLOSER THAN IT WILL BE ALL YEAR', 'left:150px;top:1030px;width:768px;font-size:24px;color:var(--ice);text-shadow:0 2px 12px #000;line-height:1.35');
