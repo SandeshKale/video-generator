@@ -39,7 +39,7 @@ html,body{width:1080px;height:1920px;background:#1D1712;overflow:hidden}
 #cap .rb b.on{color:var(--gold)}
 #cap .rb b.done{color:var(--salt)}
 #hud{left:150px;top:158px;width:768px;height:64px}
-#aitag{left:470px;top:226px;width:448px;text-align:right}
+#aitag{left:150px;top:226px;width:768px;text-align:right}
 #aitag span{display:inline-block;font-family:SE,monospace;font-size:18px;letter-spacing:.06em;color:var(--salt);border:2px solid rgba(251,248,240,.6);padding:4px 10px;background:rgba(29,23,18,.7);white-space:nowrap}
 #grain{inset:-40px;opacity:.06;mix-blend-mode:screen;pointer-events:none}
 #flick{inset:0;background:#000;pointer-events:none;opacity:0}
@@ -51,7 +51,7 @@ html,body{width:1080px;height:1920px;background:#1D1712;overflow:hidden}
  <div id="sc" class="abs"></div>
  <div id="ov" class="abs"></div>
  <div id="hud" class="abs"></div>
- <div id="aitag" class="abs"><span>AI-ANIMATED · ILLUSTRATIVE</span></div>
+ <div id="aitag" class="abs"><span>AI-ANIMATED STAND-IN FOOTAGE · NOT THE REAL PLACES</span></div>
  <div id="cap" class="abs"></div>
  <canvas id="grain" class="abs" width="270" height="480" style="width:1190px;height:2000px"></canvas>
  <div id="flick" class="abs"></div>
@@ -143,8 +143,9 @@ seq([
   { f: 's11', at: g('g7', 0), off: 0.2 },                                                    // the sea at Dandi (stand-in coast)
   { f: 's09', at: g('g8', 0), off: 3.2, flip: true, sc: 1.25, org: '50% 45%', tint: 'rgba(29,23,18,.2)' },
   { f: 's10', slot: 's10', at: g('g8', 2.0), off: 0.3 },                                      // OWED re-roll: the crowd on the beach (off until the new clip arrives)
-  { f: 's12', at: g('g9', 0), off: 0.3 },                                                    // white salt flat
-  { f: 's08', at: g('g10', 0), off: 0.3, tint: 'rgba(29,23,18,.2)' },                       // the spinning wheel: quiet, non-violent work
+  { f: 's12', at: g('g9', 0), off: 1.5, rate: .85 },                                                    // white salt flat
+  { f: 's08', at: g('g10', 0), end: g('g10', 3.1), off: 0.0, tint: 'rgba(29,23,18,.2)' },
+  { f: 's03', at: g('g10', 3.1), off: 0.3, flip: true, tint: 'rgba(29,23,18,.25)' },                       // the spinning wheel: quiet, non-violent work
   { f: 's03', at: GS('g11') + .3, off: 0.3, tint: 'rgba(29,23,18,.45)', noblur: true },     // end card ground: salt crystals
 ]);
 
@@ -155,18 +156,19 @@ H('div', 'se', '', 'position:absolute;right:0;top:0;font-size:22px;color:var(--g
 var stripBase = H('div', null, null, 'position:absolute;left:0;top:44px;width:768px;height:3px;background:rgba(251,248,240,.35)', hud), stripFill = H('div', null, null, 'position:absolute;left:0;top:44px;width:0;height:3px;background:var(--gold)', hud);
 for (var ti = 0; ti <= 24; ti++) H('div', null, null, 'position:absolute;left:' + (ti * 768 / 24 - 1) + 'px;top:' + (ti % 6 === 0 ? 34 : 39) + 'px;width:2px;height:' + (ti % 6 === 0 ? 20 : 11) + 'px;background:rgba(251,248,240,.6)', hud);
 var dot = H('div', null, null, 'position:absolute;left:0;top:37px;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold);transform:translateX(-8px)', hud);
-function dayProg(t) { return u(t, FR('g3', .12), FR('g3', .92)); }
+function dayProg(t) { return eio(u(t, FR('g3', .12), FR('g3', .92))); }
 function updHud(t) {
   var p = dayProg(t), day = Math.round(p * 24), started = t >= GS('g2');
+  $('aitag').style.display = t >= GS('g11') - .05 ? 'none' : 'block';
   stripFill.style.width = (p * 768) + 'px'; dot.style.left = (p * 768) + 'px';
   $('hl').textContent = 'THE DANDI MARCH · 1930';
-  $('hr').textContent = !started ? 'DAY 0' : (p <= 0 ? 'DAY 1 · 12 MAR' : (p >= 1 ? 'DAY 24 · 5 APR' : 'DAY ' + Math.max(1, day) + ' / 24'));
+  $('hr').textContent = !started ? 'DAY 0' : (p <= 0 ? 'DAY 0 · 12 MAR' : (p >= 1 ? 'DAY 24 · 5 APR' : 'DAY ' + Math.max(1, day) + ' / 24'));
 }
 
 /* ---------- S1 (g1): the hook ---------- */
 (function () {
   var t0 = 0, t1 = GE('g1') + .5;
-  var hl = H('div', 'fr', 'A PINCH<br>OF SALT.', 'left:150px;top:290px;width:768px;font-size:150px;line-height:.98;color:var(--salt);text-shadow:0 6px 0 var(--ink),0 8px 30px rgba(0,0,0,.8)');
+  var hl = H('div', 'fr', 'A PINCH<br>OF SALT.', 'left:150px;top:760px;width:768px;font-size:150px;line-height:.98;color:var(--salt);text-shadow:0 6px 0 var(--ink),0 8px 30px rgba(0,0,0,.8)');
   ovEl(t0, t1, hl, function (t, e) { var x = u(t, -.45, .25), k = eb(x); e.style.opacity = clamp(x * 4, 0, 1); e.style.transform = 'translateY(' + ((1 - k) * 40) + 'px)'; exitF(e, t, t1); }, false);
   var C = [['60', 'YEARS OLD', HW('g1', '60', .05)], ['24', 'DAYS ON FOOT', HW('g1', '24', .3)], ['1', 'PINCH', HW('g1', 'चुट्की', .65)]];
   C.forEach(function (c, i) {
@@ -234,11 +236,11 @@ function updHud(t) {
 /* ---------- S5 (g5): the letter ---------- */
 (function () {
   var a = GS('g5') - .05, c = GE('g5') + .3;
-  var p = paper(150, 300, 768, 640);
+  var p = paper(150, 770, 768, 480);
   H('div', 'se', 'TO THE VICEROY · 2 MARCH 1930', 'left:34px;top:30px;font-size:26px;color:var(--ink);white-space:nowrap', p);
-  H('div', 'fr', '“', 'left:30px;top:60px;font-size:180px;color:var(--brick);line-height:1', p);
-  var q = H('div', 'fr', 'I regard this tax to be the most iniquitous of all from the <span class="hl" id="hlq">poor man’s standpoint.</span>', 'left:46px;top:200px;width:676px;font-size:52px;line-height:1.14;font-style:italic;color:var(--ink)', p);
-  H('div', 'se', 'GANDHI’S LETTER TO LORD IRWIN · VIA WIKIPEDIA', 'left:34px;top:560px;font-size:19px;color:rgba(29,23,18,.75);white-space:nowrap', p);
+  H('div', 'fr', '“', 'left:30px;top:40px;font-size:110px;color:var(--brick);line-height:1', p);
+  var q = H('div', 'fr', 'I regard this tax to be the most iniquitous of all from the <span class="hl" id="hlq">poor man’s standpoint.</span>', 'left:46px;top:110px;width:676px;font-size:50px;line-height:1.12;font-style:italic;color:var(--ink)', p);
+  H('div', 'se', 'GANDHI’S LETTER TO LORD IRWIN · VIA WIKIPEDIA', 'left:34px;top:420px;font-size:19px;color:rgba(29,23,18,.75);white-space:nowrap', p);
   var tw = HW('g5', 'गरीप', .4), hlq = null;
   ovEl(a, c, p, function (t, e) { pop(e, t, a, .4, 40); exitF(e, t, c); if (!hlq) hlq = e.querySelector('#hlq'); hlq.style.backgroundSize = (u(t, tw, tw + .6) * 100) + '% 100%'; hlq.style.backgroundRepeat = 'no-repeat'; hlq.style.backgroundImage = 'linear-gradient(transparent 52%,rgba(227,169,59,.9) 52% 92%,transparent 92%)'; hlq.style.background = hlq.style.backgroundImage + ' no-repeat 0 0 / ' + (u(t, tw, tw + .6) * 100) + '% 100%'; });
 })();
@@ -290,13 +292,13 @@ function updHud(t) {
 /* ---------- S9 (g9): no instant win ---------- */
 (function () {
   var a = GS('g9') - .05, c = GE('g9') + .3;
-  var p = paper(150, 300, 768, 640);
+  var p = paper(150, 792, 768, 456);
   H('div', 'se', 'WHAT CHANGED · WHAT DID NOT', 'left:34px;top:28px;font-size:30px;color:var(--ink);white-space:nowrap', p);
   var L = [['1930', 'SALT ACT OF 1882', 'IN FORCE', 'var(--brick)', FR('g9', .05)], ['MAR 1931', 'GANDHI–IRWIN PACT', 'COASTAL PEOPLE MAY MAKE SALT', 'var(--sea)', HW('g9', 'अगले', .3)], ['AFTER THE PACT', 'THE SALT LAW', 'NOT REPEALED', 'var(--brick)', HW('g9', 'हटा', .75)]], rows = [];
   L.forEach(function (r, i) {
-    var y = 100 + i * 170, row = H('div', null, null, 'left:34px;top:' + y + 'px;width:700px;height:150px;border-top:3px solid var(--ink)', p);
-    H('div', 'se', r[0], 'left:6px;top:14px;font-size:24px;color:rgba(29,23,18,.8)', row); H('div', 'fr', r[1], 'left:6px;top:50px;font-size:44px;color:var(--ink);white-space:nowrap', row);
-    H('div', 'se', r[2], 'left:6px;top:106px;font-size:26px;padding:3px 12px;background:' + r[3] + ';color:var(--salt);white-space:nowrap', row); rows.push([row, r[4]]);
+    var y = 84 + i * 124, row = H('div', null, null, 'left:34px;top:' + y + 'px;width:700px;height:118px;border-top:3px solid var(--ink)', p);
+    H('div', 'se', r[0], 'left:6px;top:8px;font-size:20px;color:rgba(29,23,18,.8)', row); H('div', 'fr', r[1], 'left:6px;top:30px;font-size:38px;color:var(--ink);white-space:nowrap', row);
+    H('div', 'se', r[2], 'left:6px;top:76px;font-size:22px;padding:3px 12px;background:' + r[3] + ';color:var(--salt);white-space:nowrap', row); rows.push([row, r[4]]);
   });
   ovEl(a, c, p, function (t, e) { pop(e, t, a, .4, 40); exitF(e, t, c); rows.forEach(function (r) { var x = u(t, r[1] - .05, r[1] + .3); r[0].style.opacity = x; r[0].style.transform = 'translateX(' + ((1 - eo(x)) * 40) + 'px)'; }); });
 })();
@@ -332,7 +334,7 @@ var tE = GS('g11') + .3;
   ovEl(tE + .5, DUR + 1, br, function (t, e) { pop(e, t, tE + .5, .4, 30); for (var i = 0; i < 3; i++) { var ph = ((t - tE - .5 - i * .5) % 1.5 + 1.5) % 1.5, k = ph < .45 ? Math.sin(ph / .45 * Math.PI) : 0; e.children[i].style.transform = 'scale(' + (1 + .08 * k) + ')'; } });
   var hl = H('div', 'se', 'SOURCES IN THE FIRST COMMENT', 'left:150px;top:1098px;width:768px;text-align:center;font-size:22px;color:var(--salt);text-shadow:0 3px 14px #000');
   ovEl(tE + 1.4, DUR + 1, hl, function (t, e) { pop(e, t, tE + 1.4, .4, 20); });
-  var FACTS = [['12 MAR 1930 · DAY 1', 'SABARMATI ASHRAM · 78 COMPANIONS'], ['5 APR 1930 · DAY 24', 'DANDI · ABOUT 385 KM ON FOOT'], ['6 APR 1930', 'SALT LAW BROKEN ON THE SHORE'], ['MAR 1931', 'PACT: COASTAL PEOPLE MAY MAKE SALT']];
+  var FACTS = [['12 MAR 1930 · DAY 0', 'SABARMATI ASHRAM · 78 COMPANIONS'], ['5 APR 1930 · DAY 24', 'DANDI · ABOUT 385 KM ON FOOT'], ['6 APR 1930', 'SALT LAW BROKEN ON THE SHORE'], ['MAR 1931', 'PACT: COASTAL PEOPLE MAY MAKE SALT']];
   var fs = paper(150, 1150, 768, 100); var f1 = H('div', 'se', '', 'left:28px;top:14px;font-size:22px;color:var(--brick);white-space:nowrap', fs), f2 = H('div', 'in', '', 'left:28px;top:44px;font-size:28px;color:var(--ink);white-space:nowrap', fs);
   var fT = tE + 1.0;
   ovEl(fT, DUR + 1, fs, function (t, e) { pop(e, t, fT, .4, 20); var k = Math.floor((t - fT) / 2.0), ph = ((t - fT) % 2.0) / 2.0, F = FACTS[((k % 4) + 4) % 4]; f1.textContent = F[0]; f2.textContent = F[1]; var o = Math.min(u(ph, 0, .12), 1 - u(ph, .88, 1)); f1.style.opacity = f2.style.opacity = o; f1.style.transform = f2.style.transform = 'translateY(' + ((1 - o) * 10) + 'px)'; }, 'tick');
