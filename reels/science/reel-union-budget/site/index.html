@@ -18,7 +18,7 @@
 html,body{width:1080px;height:1920px;background:#140f0c;overflow:hidden}
 #st{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#140f0c;font-family:MD,ML,sans-serif;color:var(--kagaz)}
 .abs{position:absolute}
-#foot{inset:0}
+#foot{inset:0;z-index:0}
 .pl{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;display:none}
 .pl video{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 40%}
 .pl .band{position:absolute;left:0;top:0;width:1080px;backdrop-filter:blur(18px) brightness(.62) saturate(.7);-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%)}
@@ -416,9 +416,14 @@ function drift(el, t) { el.style.marginTop = (4 * Math.sin(t * 1.3)) + 'px'; }
   H('img', null, null, 'width:100%;height:100%;object-fit:cover;display:block', ring).src = 'nerdlogic-logo.jpg';
   var dash = []; for (var k = 0; k < 36; k++) { var ang = k / 36 * Math.PI * 2; dash.push(H('i', null, null, 'position:absolute;display:block;width:18px;height:6px;border-radius:3px;background:#E3A21A;left:' + (540 - 9 + Math.cos(ang) * 222).toFixed(1) + 'px;top:' + (512 - 3 + Math.sin(ang) * 222).toFixed(1) + 'px;transform:rotate(' + (ang * 180 / Math.PI + 90).toFixed(1) + 'deg)', card)); }
   H('div', 'num', 'nerdlogic.co', 'position:absolute;left:150px;top:770px;width:780px;text-align:center;font-size:72px;color:#E3A21A;text-shadow:0 4px 16px rgba(0,0,0,.7)', card);
+  H('div', 'lab', '@sandesh_explains', 'position:absolute;left:150px;top:852px;width:780px;text-align:center;font-size:40px;letter-spacing:.02em;color:#F4EAD0;text-shadow:0 3px 12px rgba(0,0,0,.8)', card);
   var row = H('div', null, null, 'position:absolute;left:150px;top:900px;width:780px;height:100px;display:flex;justify-content:center;gap:24px', card);
-  [['लाइक', 190], ['शेयर', 190], ['सब्सक्राइब', 300]].forEach(function (b, i) { H('div', 'hd', b[0], 'width:' + b[1] + 'px;height:100px;border-radius:12px;padding-top:8px;background:' + (i === 2 ? '#B8261F' : '#E3A21A') + ';color:' + (i === 2 ? '#F4EAD0' : '#1C2541') + ';font-size:42px;display:flex;align-items:center;justify-content:center', row); });
-  ovEl(t0, t1, card, function (t, e) { var x = eo(u(t, t0, t0 + .4)); e.style.opacity = x; ring.style.transform = 'scale(' + (.85 + .15 * eb(u(t, t0, t0 + .45)) + .012 * Math.sin(t * 3)) + ')'; dash.forEach(function (d, k) { d.style.opacity = ((Math.floor(t * 8) + k) % 3 === 0) ? 1 : .35; }); });
+  var btns = []; [['लाइक', 190], ['शेयर', 190], ['सब्सक्राइब', 300]].forEach(function (b, i) { btns.push(H('div', 'hd', b[0], 'width:' + b[1] + 'px;height:100px;border-radius:12px;padding-top:8px;background:' + (i === 2 ? '#B8261F' : '#E3A21A') + ';color:' + (i === 2 ? '#F4EAD0' : '#1C2541') + ';font-size:42px;display:flex;align-items:center;justify-content:center', row)); });
+  var sheen = H('div', null, null, 'position:absolute;top:300px;left:-300px;width:150px;height:760px;background:linear-gradient(90deg,rgba(255,236,190,0),rgba(255,236,190,.22),rgba(255,236,190,0));transform:rotate(14deg);pointer-events:none', card);
+  ovEl(t0, t1, card, function (t, e) { var x = eo(u(t, t0, t0 + .4)); e.style.opacity = x; ring.style.transform = 'scale(' + (.85 + .15 * eb(u(t, t0, t0 + .45)) + .012 * Math.sin(t * 3)) + ')'; dash.forEach(function (d, k) { d.style.opacity = ((Math.floor(t * 8) + k) % 3 === 0) ? 1 : .35; });
+    var ph = ((t - t0) % 1.5) / 1.5; sheen.style.left = (-300 + ph * 1500) + 'px';
+    btns.forEach(function (b, k) { var q = ((t - t0) % 1.8) / .6 - k; var p = q >= 0 && q < 1 ? Math.sin(q * Math.PI) : 0; b.style.transform = 'scale(' + (1 + .12 * p) + ')'; b.style.boxShadow = '0 0 ' + (28 * p) + 'px rgba(227,162,26,' + (.8 * p) + ')'; });
+  });
 })();
 
 /* ---------- captions ---------- */
