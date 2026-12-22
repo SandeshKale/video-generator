@@ -1,0 +1,3 @@
+facebook chars 202 (limit <250)
+alt chars 771 (limit <=1000)
+instagram hashtags 5

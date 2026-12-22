@@ -51,7 +51,7 @@ while tt < DUR - 3:
     if not thin and k % 2 == 0: put(music, celesta(pn(pat[k % len(pat)] + 5, D2), 2.4, .20 if tt < DUR - 8 else .26), tt)
     tt += beat; k += 1
 music[:int(.4 * SR)] *= np.linspace(0, 1, int(.4 * SR))
-tail = pad(D2 * 2, 4.2, .5) + pad(D2 * 3, 4.2, .3) + celesta(D2 * 8, 3, .22); put(music, tail, G[ORDER[-1]]['end'] + .05, 1.0)
+tail = pad(D2 * 2, 4.2, .5) + pad(D2 * 3, 4.2, .3); put(music, tail, G[ORDER[-1]]['end'] + .05, 1.0); put(music, celesta(D2 * 8, 3, .22), G[ORDER[-1]]['end'] + .05, 1.0)
 fx = {k: n1(load(f'{A}/sfx/{k}.wav')) for k in ('fit_bell_small_bell', 'hover_tick_mid', 'logo_sting_soft_bloom', 'pro_pop_in_round', 'pro_shimmer_m2', 'pro_sub_drop_soft', 'pro_tap_soft', 'reverse_swell_short')}
 sfx = np.zeros(N, 'float32')
 SLOT = 2.5

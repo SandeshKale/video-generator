@@ -48,7 +48,7 @@ html,body{width:1080px;height:1920px;background:#05081a;overflow:hidden}
 #cap .box b.done{color:#d8ddee}
 #cap .rule{height:3px;background:var(--amber);margin:8px auto 0;border-radius:2px;opacity:.85}
 #ai{left:150px;top:154px}
-#ai span{display:block;font-family:ND,sans-serif;font-weight:600;font-size:27px;white-space:nowrap;letter-spacing:.02em;color:var(--cy);border:1.5px solid rgba(127,216,245,.6);padding:3px 12px 1px;background:rgba(5,8,26,.7)}
+#ai span{display:block;font-family:ND,sans-serif;font-weight:600;font-size:27px;white-space:nowrap;letter-spacing:.02em;color:var(--cy);border:1.5px solid rgba(127,216,245,.6);padding:3px 12px 1px;background:rgba(5,8,26,.92)}
 </style></head>
 <body>
 <div id="st">
@@ -353,7 +353,7 @@ ovEl(0, DUR + .1, life, function (t, e) {
 // 18: lantern rising — quiet hold; "24" waits on the life line (ghost marker starts walking)
 (function () {
   var t0 = sa(18), t1 = sb(18) + .05;
-  var w = H('div', 'serif', 'आज भी<br><span style="color:#ffb347">ऊपर देखने वाले</span>', 'left:150px;top:520px;width:768px;font-size:84px;text-shadow:0 5px 22px rgba(0,0,0,.85)');
+  var w = H('div', 'serif', 'आज भी<br><span style="color:#ffd89a">ऊपर देखने वाले</span>', 'left:150px;top:520px;width:768px;font-size:84px;text-shadow:0 0 6px rgba(5,8,26,.95),0 0 22px rgba(5,8,26,.95),0 0 46px rgba(5,8,26,.9),0 4px 14px rgba(0,0,0,.9)');
   ovEl(t0, t1, w, function (t, e) { rise(e, t, t0 + .15, .7); fadeOut(e, t, t1, .3); });
 })();
 // 19-20: 24 years — odometer
@@ -367,14 +367,14 @@ ovEl(0, DUR + .1, life, function (t, e) {
 // 21-22: share ask — three quiet buttons
 (function () {
   var t0 = sa(21), t1 = Math.min(sb(22) + .05, DUR - 3.0 + .15);
-  var q = H('div', 'serif', 'उस बच्चे तक<br><span style="color:#ffb347">पहुँचाइए</span>', 'left:150px;top:380px;width:768px;font-size:92px;text-shadow:0 5px 22px rgba(0,0,0,.85)');
+  var q = H('div', 'serif', 'उस बच्चे तक<br><span style="color:#ffd89a">पहुँचाइए</span>', 'left:150px;top:380px;width:768px;font-size:92px;text-shadow:0 0 6px rgba(5,8,26,.95),0 0 22px rgba(5,8,26,.95),0 0 46px rgba(5,8,26,.9),0 4px 14px rgba(0,0,0,.9)');
   ovEl(t0, t1 - .3, q, function (t, e) { rise(e, t, t0 + .1, .6); fadeOut(e, t, t1 - .3, .3); });
   var row = H('div', null, null, 'left:150px;top:760px;width:768px;display:flex;gap:20px'); row.dataset.d = 'flex';
   var B = [['लाइक', 'लाइक', 200], ['शेयर', 'शेयर', 200], ['सब्सक्राइब', 'सब्सक्राइब', 320]];
-  var els = B.map(function (b) { return H('div', 'sans', b[0], 'height:98px;width:' + b[2] + 'px;border:2px solid rgba(238,241,248,.6);background:rgba(5,8,26,.7);color:#eef1f8;font-size:42px;display:flex;align-items:center;justify-content:center;white-space:nowrap', row); });
+  var els = B.map(function (b) { return H('div', 'sans', b[0], 'height:98px;width:' + b[2] + 'px;border:2px solid rgba(238,241,248,.6);background:rgba(5,8,26,.92);color:#eef1f8;font-size:42px;display:flex;align-items:center;justify-content:center;white-space:nowrap', row); });
   ovEl(t0, t1, row, function (t, e) {
     e.style.opacity = eo(u(t, t0 + 1.2, t0 + 1.6)); fadeOut(e, t, t1, .25);
-    B.forEach(function (b, i) { var c = WF('g10', b[1], t0 + 2.2 + i * .5) - .05; var on = t >= c; els[i].style.background = on ? '#ffb347' : 'rgba(5,8,26,.7)'; els[i].style.color = on ? '#05081a' : '#eef1f8'; els[i].style.borderColor = on ? '#ffb347' : 'rgba(238,241,248,.6)'; els[i].style.transform = 'scale(' + (1 + .05 * Math.max(0, 1 - (t - c) * 4) * (on ? 1 : 0)) + ')'; });
+    B.forEach(function (b, i) { var c = WF('g10', b[1], t0 + 2.2 + i * .5) - .05; var on = t >= c; els[i].style.background = on ? '#ffb347' : 'rgba(5,8,26,.92)'; els[i].style.color = on ? '#05081a' : '#eef1f8'; els[i].style.borderColor = on ? '#ffb347' : 'rgba(238,241,248,.6)'; els[i].style.transform = 'scale(' + (1 + .05 * Math.max(0, 1 - (t - c) * 4) * (on ? 1 : 0)) + ')'; });
   });
 })();
 // 23 (from 57.0 s): end card — nerdlogic mark (never a personal photo)
