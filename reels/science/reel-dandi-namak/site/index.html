@@ -138,8 +138,8 @@ seq([
   { f: 's04', at: g('g3', 0), off: 0.3, tint: 'rgba(29,23,18,.28)' },                       // the road (under the route map)
   { f: 's05', slot: 's05', at: g('g3', 3.0), off: 0.3 },                                      // OWED re-roll: feet on the road (off until the new clip arrives)
   { f: 's09', at: g('g4', 0), off: 0.2 },                                                    // salt market: what only the Raj could sell
-  { f: 's07', at: g('g5', 0), off: 0.2, tint: 'rgba(29,23,18,.22)' },                       // a home that needs salt
-  { f: 's06', at: g('g6', 0), off: 0.3 },                                                    // salt pans: nature makes it
+  { f: 's07', at: g('g5', 0), off: 0.3, rate: .6, tint: 'rgba(29,23,18,.22)' },                       // a home that needs salt
+  { f: 's06', at: g('g6', 0), off: 2.0 },                                                    // salt pans: nature makes it
   { f: 's11', at: g('g7', 0), off: 0.2 },                                                    // the sea at Dandi (stand-in coast)
   { f: 's09', at: g('g8', 0), off: 3.2, flip: true, sc: 1.25, org: '50% 45%', tint: 'rgba(29,23,18,.2)' },
   { f: 's10', slot: 's10', at: g('g8', 2.0), off: 0.3 },                                      // OWED re-roll: the crowd on the beach (off until the new clip arrives)
@@ -162,7 +162,7 @@ function updHud(t) {
   $('aitag').style.display = t >= GS('g11') - .05 ? 'none' : 'block';
   stripFill.style.width = (p * 768) + 'px'; dot.style.left = (p * 768) + 'px';
   $('hl').textContent = 'THE DANDI MARCH · 1930';
-  $('hr').textContent = !started ? 'DAY 0' : (p <= 0 ? 'DAY 0 · 12 MAR' : (p >= 1 ? 'DAY 24 · 5 APR' : 'DAY ' + Math.max(1, day) + ' / 24'));
+  $('hr').textContent = t >= GE('g3') + .4 ? '24 DAYS · ABOUT 385 KM' : !started ? 'DAY 0' : (p <= 0 ? 'DAY 0 · 12 MAR' : (p >= 1 ? 'DAY 24 · 5 APR' : 'DAY ' + Math.max(1, day) + ' / 24'));
 }
 
 /* ---------- S1 (g1): the hook ---------- */
@@ -184,8 +184,8 @@ function updHud(t) {
   var p = paper(150, 300, 768, 590), e1 = H('div', 'se', 'SABARMATI ASHRAM · AHMEDABAD', 'left:34px;top:30px;font-size:26px;color:var(--ink);white-space:nowrap', p);
   var pm = H('div', null, null, 'left:34px;top:84px;width:330px;height:330px;border-radius:50%;border:6px solid var(--brick);transform:rotate(-8deg)', p);
   H('div', 'se', '12', 'left:0;top:52px;width:100%;text-align:center;font-size:110px;color:var(--brick);line-height:1', pm); H('div', 'se', 'MARCH', 'left:0;top:176px;width:100%;text-align:center;font-size:44px;color:var(--brick)', pm); H('div', 'se', '1930', 'left:0;top:232px;width:100%;text-align:center;font-size:48px;color:var(--brick)', pm);
-  var dots = []; for (var i = 0; i < 78; i++) { var cx = 392 + (i % 8) * 40, cy = 100 + Math.floor(i / 8) * 40; dots.push(H('div', null, null, 'left:' + cx + 'px;top:' + cy + 'px;width:26px;height:26px;border-radius:50%;background:var(--indigo);opacity:0', p)); }
-  H('div', 'fr', '78', 'left:392px;top:420px;font-size:92px;color:var(--ink)', p); H('div', 'se', 'COMPANIONS', 'left:520px;top:452px;font-size:28px;color:var(--ink)', p); H('div', 'se', 'SET OUT WITH GANDHI · WIKIPEDIA', 'left:34px;top:530px;font-size:18px;color:rgba(29,23,18,.7)', p);
+  var dots = []; for (var i = 0; i < 78; i++) { var cx = 392 + (i % 8) * 40, cy = 96 + Math.floor(i / 8) * 33; dots.push(H('div', null, null, 'left:' + cx + 'px;top:' + cy + 'px;width:24px;height:24px;border-radius:50%;background:var(--indigo);opacity:0', p)); }
+  H('div', 'fr', '78', 'left:392px;top:438px;font-size:84px;color:var(--ink)', p); H('div', 'se', 'COMPANIONS', 'left:512px;top:466px;font-size:28px;color:var(--ink)', p); H('div', 'se', 'SET OUT WITH GANDHI · WIKIPEDIA', 'left:34px;top:530px;font-size:18px;color:rgba(29,23,18,.7)', p);
   var tW = HW('g2', '78', .6);
   ovEl(a, c, p, function (t, e) {
     pop(e, t, a, .4, 40); exitF(e, t, c);
@@ -221,13 +221,13 @@ function updHud(t) {
 /* ---------- S4 (g4): the Salt Act ---------- */
 (function () {
   var a = GS('g4') - .05, c = GE('g4') + .3;
-  var p = paper(150, 300, 768, 640);
-  H('div', 'se', 'BRITISH SALT ACT · 1882', 'left:34px;top:28px;font-size:32px;color:var(--ink);white-space:nowrap', p);
+  var p = paper(150, 792, 768, 456);
+  H('div', 'se', 'BRITISH SALT ACT · 1882', 'left:34px;top:22px;font-size:28px;color:var(--ink);white-space:nowrap', p);
   var R = [['MAKE SALT', HW('g4', 'बना', .35)], ['SELL SALT', HW('g4', 'बेच', .55)], ['SALT TAX', HW('g4', 'टैक्स', .8)]], rows = [];
   R.forEach(function (r, i) {
-    var y = 100 + i * 170, row = H('div', null, null, 'left:34px;top:' + y + 'px;width:700px;height:140px;border-top:3px solid var(--ink)', p);
-    H('div', 'fr', r[0], 'left:6px;top:38px;font-size:60px;color:var(--ink);white-space:nowrap', row);
-    var mk = i < 2 ? H('div', 'stp', 'NOT ALLOWED', 'left:380px;top:34px;font-size:30px;opacity:0', row) : H('div', 'stp', 'TAXED', 'left:480px;top:34px;font-size:34px;opacity:0', row);
+    var y = 76 + i * 124, row = H('div', null, null, 'left:34px;top:' + y + 'px;width:700px;height:118px;border-top:3px solid var(--ink)', p);
+    H('div', 'fr', r[0], 'left:6px;top:26px;font-size:50px;color:var(--ink);white-space:nowrap', row);
+    var mk = i < 2 ? H('div', 'stp', 'NOT ALLOWED', 'left:376px;top:24px;font-size:26px;opacity:0', row) : H('div', 'stp', 'TAXED', 'left:420px;top:24px;font-size:28px;opacity:0', row);
     rows.push([row, mk, r[1]]); EV.push([r[1], 'stamp']);
   });
   ovEl(a, c, p, function (t, e) { pop(e, t, a, .4, 40); exitF(e, t, c); rows.forEach(function (r, i) { var s = r[2]; var x = u(t, s - .05, s + .22); r[0].style.opacity = clamp((t - (s - .5)) * 4, 0, 1) < 1 && x <= 0 ? .55 : 1; slam(r[1], t, s, i === 1 ? 3 : -3); }); });
@@ -236,11 +236,11 @@ function updHud(t) {
 /* ---------- S5 (g5): the letter ---------- */
 (function () {
   var a = GS('g5') - .05, c = GE('g5') + .3;
-  var p = paper(150, 770, 768, 480);
+  var p = paper(150, 262, 768, 410);
   H('div', 'se', 'TO THE VICEROY · 2 MARCH 1930', 'left:34px;top:30px;font-size:26px;color:var(--ink);white-space:nowrap', p);
-  H('div', 'fr', '“', 'left:30px;top:40px;font-size:110px;color:var(--brick);line-height:1', p);
-  var q = H('div', 'fr', 'I regard this tax to be the most iniquitous of all from the <span class="hl" id="hlq">poor man’s standpoint.</span>', 'left:46px;top:110px;width:676px;font-size:50px;line-height:1.12;font-style:italic;color:var(--ink)', p);
-  H('div', 'se', 'GANDHI’S LETTER TO LORD IRWIN · VIA WIKIPEDIA', 'left:34px;top:420px;font-size:19px;color:rgba(29,23,18,.75);white-space:nowrap', p);
+  
+  var q = H('div', 'fr', '“I regard this tax to be the most iniquitous of all from the <span class="hl" id="hlq">poor man’s standpoint.</span>”', 'left:40px;top:78px;width:690px;font-size:47px;line-height:1.1;font-style:italic;color:var(--ink)', p);
+  H('div', 'se', 'GANDHI’S LETTER TO LORD IRWIN · VIA WIKIPEDIA', 'left:34px;top:350px;font-size:19px;color:rgba(29,23,18,.75);white-space:nowrap', p);
   var tw = HW('g5', 'गरीप', .4), hlq = null;
   ovEl(a, c, p, function (t, e) { pop(e, t, a, .4, 40); exitF(e, t, c); if (!hlq) hlq = e.querySelector('#hlq'); hlq.style.backgroundSize = (u(t, tw, tw + .6) * 100) + '% 100%'; hlq.style.backgroundRepeat = 'no-repeat'; hlq.style.backgroundImage = 'linear-gradient(transparent 52%,rgba(227,169,59,.9) 52% 92%,transparent 92%)'; hlq.style.background = hlq.style.backgroundImage + ' no-repeat 0 0 / ' + (u(t, tw, tw + .6) * 100) + '% 100%'; });
 })();
@@ -248,14 +248,14 @@ function updHud(t) {
 /* ---------- S6 (g6): nature makes salt free ---------- */
 (function () {
   var a = GS('g6') - .05, c = GE('g6') + .3;
-  var p = paper(150, 300, 768, 560);
-  H('div', 'se', 'BY THE SEA · NATURE’S SALT', 'left:34px;top:28px;font-size:30px;color:var(--ink);white-space:nowrap', p);
-  var eq = H('div', null, null, 'left:34px;top:92px;width:700px;height:140px;display:flex;align-items:center;justify-content:space-between;color:var(--ink)', p);
-  H('div', null, IC('sun', 'width:96px;height:96px;color:var(--gold)') + '<div class="se" style="font-size:22px;text-align:center">SUN</div>', 'text-align:center', eq); H('div', 'fr', '+', 'font-size:80px', eq);
-  H('div', null, IC2('waves', 'width:96px;height:96px;color:var(--sea)') + '<div class="se" style="font-size:22px;text-align:center">SEA</div>', 'text-align:center', eq); H('div', 'fr', '=', 'font-size:80px', eq);
-  H('div', null, '<div style="width:96px;height:96px;display:flex;align-items:flex-end;justify-content:center"><div style="width:0;height:0;border-left:48px solid transparent;border-right:48px solid transparent;border-bottom:70px solid var(--salt);filter:drop-shadow(0 0 0 var(--ink)) drop-shadow(3px 3px 0 rgba(29,23,18,.5))"></div></div><div class="se" style="font-size:22px;text-align:center">SALT</div>', 'text-align:center', eq);
-  var cv = H('canvas', null, null, 'left:34px;top:250px;width:700px;height:250px;background:rgba(29,23,18,.06)', p); cv.width = 350; cv.height = 125; var cx = cv.getContext('2d');
-  H('div', 'se', 'FREE · NO MACHINE · NO MINE', 'left:34px;top:508px;font-size:20px;color:rgba(29,23,18,.75);white-space:nowrap', p);
+  var p = paper(150, 792, 768, 456);
+  H('div', 'se', 'BY THE SEA · NATURE’S SALT', 'left:34px;top:20px;font-size:28px;color:var(--ink);white-space:nowrap', p);
+  var eq = H('div', null, null, 'left:34px;top:62px;width:700px;height:120px;display:flex;align-items:center;justify-content:space-between;color:var(--ink)', p);
+  H('div', null, IC('sun', 'width:76px;height:76px;color:var(--gold)') + '<div class="se" style="font-size:22px;text-align:center">SUN</div>', 'text-align:center', eq); H('div', 'fr', '+', 'font-size:80px', eq);
+  H('div', null, IC2('waves', 'width:76px;height:76px;color:var(--sea)') + '<div class="se" style="font-size:22px;text-align:center">SEA</div>', 'text-align:center', eq); H('div', 'fr', '=', 'font-size:80px', eq);
+  H('div', null, '<div style="width:76px;height:76px;display:flex;align-items:flex-end;justify-content:center"><div style="width:0;height:0;border-left:38px solid transparent;border-right:38px solid transparent;border-bottom:56px solid var(--salt);filter:drop-shadow(0 0 0 var(--ink)) drop-shadow(3px 3px 0 rgba(29,23,18,.5))"></div></div><div class="se" style="font-size:22px;text-align:center">SALT</div>', 'text-align:center', eq);
+  var cv = H('canvas', null, null, 'left:104px;top:190px;width:560px;height:200px;background:rgba(29,23,18,.06)', p); cv.width = 350; cv.height = 125; var cx = cv.getContext('2d');
+  H('div', 'se', 'FREE · NO MACHINE · NO MINE', 'left:34px;top:408px;font-size:20px;color:rgba(29,23,18,.75);white-space:nowrap', p);
   var T0 = GS('g6') + .3;
   ovEl(a, c, p, function (t, e) {
     pop(e, t, a, .4, 40); exitF(e, t, c);
@@ -337,7 +337,7 @@ var tE = GS('g11') + .3;
   var FACTS = [['12 MAR 1930 · DAY 0', 'SABARMATI ASHRAM · 78 COMPANIONS'], ['5 APR 1930 · DAY 24', 'DANDI · ABOUT 385 KM ON FOOT'], ['6 APR 1930', 'SALT LAW BROKEN ON THE SHORE'], ['MAR 1931', 'PACT: COASTAL PEOPLE MAY MAKE SALT']];
   var fs = paper(150, 1150, 768, 100); var f1 = H('div', 'se', '', 'left:28px;top:14px;font-size:22px;color:var(--brick);white-space:nowrap', fs), f2 = H('div', 'in', '', 'left:28px;top:44px;font-size:28px;color:var(--ink);white-space:nowrap', fs);
   var fT = tE + 1.0;
-  ovEl(fT, DUR + 1, fs, function (t, e) { pop(e, t, fT, .4, 20); var k = Math.floor((t - fT) / 2.0), ph = ((t - fT) % 2.0) / 2.0, F = FACTS[((k % 4) + 4) % 4]; f1.textContent = F[0]; f2.textContent = F[1]; var o = Math.min(u(ph, 0, .12), 1 - u(ph, .88, 1)); f1.style.opacity = f2.style.opacity = o; f1.style.transform = f2.style.transform = 'translateY(' + ((1 - o) * 10) + 'px)'; }, 'tick');
+  ovEl(fT, DUR + 1, fs, function (t, e) { pop(e, t, fT, .4, 20); var k = Math.floor((t - fT) / 2.0), ph = ((t - fT) % 2.0) / 2.0, F = FACTS[((k % 4) + 4) % 4]; f1.textContent = F[0]; f2.textContent = F[1]; var o = Math.min(Math.max(u(ph, 0, .06), .55), 1 - u(ph, .94, 1) * .45); f1.style.opacity = f2.style.opacity = o; f1.style.transform = f2.style.transform = 'translateY(' + ((1 - o) * 10) + 'px)'; }, 'tick');
 })();
 
 /* ---------- captions: English subtitles timed to the Hindi voice (plain text, no box) ---------- */

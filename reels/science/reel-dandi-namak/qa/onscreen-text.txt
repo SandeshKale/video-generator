@@ -39,7 +39,7 @@
 16.8s	CAP|or sell salt. And salt was
 18.6s	CAP|taxed.
 19.5s	CAP|Every home needs salt, the poor
-19.7s	OV|TO THE VICEROY · 2 MARCH 1930 “ I regard this tax to be the most iniquitous of all from the poor man’s standpoint. GANDHI’S LETTER TO LORD IRWIN · VIA WIKIPEDIA
+19.7s	OV|TO THE VICEROY · 2 MARCH 1930 “I regard this tax to be the most iniquitous of all from the poor man’s standpoint.” GANDHI’S LETTER TO LORD IRWIN · VIA WIKIPEDIA
 21.7s	CAP|too. Gandhi called the tax the
 23.8s	CAP|worst injustice to the poor.
 26.5s	CAP|Yet by the sea, nature makes

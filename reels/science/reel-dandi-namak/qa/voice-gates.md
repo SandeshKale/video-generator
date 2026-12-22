@@ -37,4 +37,4 @@ Two independent second opinions per take: Whisper medium forced to English (Roma
 Heard text per take: `qa/pron_en2.json` (English-forced). Coverage details: `qa/coverage.json`.
 
 ## Not done
-No human has listened to this voice. Flagged for one listen: "दांडी", "अठहत्तर", "पचासी", "शेयर", "नर्डलॉजिक". The model slurs some consonants (Whisper heard e.g. "भारतिये", "गरीप") which are within normal Hindi-TTS accent drift but are a reason for a human check.
+No human has listened to this voice. Flagged for one listen: "दांडी", "अठहत्तर", "शेयर", "नर्डलॉजिक". The model slurs some consonants (Whisper heard e.g. "भारतिये", "गरीप") which are within normal Hindi-TTS accent drift but are a reason for a human check.
