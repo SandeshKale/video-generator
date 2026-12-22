@@ -81,9 +81,9 @@ var SHOTS = [
  { f: 's12', off: 0.2, tint: '#e8eefc', sc: 1.05, drift: .03, stars: .35 },                 // 10 visor / station
  { f: 's12', off: 2.7, chain: true, stars: .35 },                                           // 11 (continues)
  { f: 's09', off: 3.4, tint: '#dfe8ff', sc: 1.2, flip: true, drift: .03, stars: .5 },       // 12 Earth again, mirrored punch-in
- { f: 's14', off: 0.2, tint: '#e6ebfb', sc: 1.04, drift: .03, stars: .2 },                  // 13 foam, symbolic
- { f: 's15', off: 0.2, tint: '#f2eaf2', sc: 1.04, drift: .03, stars: .2 },                  // 14 trail dissolving into dusk
- { f: 's15', off: 2.7, chain: true, stars: .2 },                                            // 15 (continues)
+ { f: 's03', off: 2.4, tint: '#e4ecff', sc: 1.24, flip: true, drift: .03, stars: 0 },                  // 13 foam, symbolic
+ { f: 's09', off: 0.9, tint: '#cfdcf8', sc: 1.34, flip: true, drift: .03, stars: .5, dark: .22 },                  // 14 trail dissolving into dusk
+ { f: 's09', off: 3.4, chain: true, stars: .5 },                                            // 15 (continues)
  { f: 's17', off: 0.2, tint: '#fff0e0', sc: 1.04, drift: .04, stars: 1 },                   // 16 memorial lamp
  { f: 's17', off: 2.7, chain: true, stars: 1 },                                             // 17 (continues)
  { f: 's01', off: 3.3, tint: '#e8ecff', sc: 1.1, flip: true, drift: .04, stars: .9 },       // 18 lantern rising, mirrored
@@ -216,7 +216,7 @@ ovEl(0, DUR + .1, life, function (t, e) {
 (function () {
   var t1 = sb(1) + .05, a = sa(1) + .15;
   var w = plate('', '<div class="lab">करनाल, हरियाणा</div><div class="serif" style="font-size:64px;margin-top:6px">कल्पना की पहली आसमान-देखती गली</div>', 'left:150px;top:380px;width:470px');
-  w.innerHTML = '<div class="lab">29.69° N · 76.99° E</div><div class="serif" style="font-size:68px;margin-top:8px">करनाल, हरियाणा</div>';
+  w.innerHTML = '<div class="lab">29.69° N · 76.99° E</div><div class="serif" style="font-size:58px;margin-top:8px">करनाल, हरियाणा</div>';
   ovEl(sa(1), t1, w, function (t, e) { rise(e, t, a); fadeOut(e, t, t1, .2); });
   var pg = H('div', null, null, 'left:548px;top:408px;width:60px;height:60px'); var ps = SV('svg', { width: 60, height: 60, viewBox: '0 0 60 60' }, pg);
   var pr = SV('circle', { cx: 30, cy: 30, r: 8, fill: 'none', stroke: '#ffb347', 'stroke-width': 3 }, ps); SV('circle', { cx: 30, cy: 30, r: 6, fill: '#ffb347' }, ps);
@@ -280,16 +280,16 @@ ovEl(0, DUR + .1, life, function (t, e) {
 // 8-9: robotic arm schematic + 16 mission days
 (function () {
   var t0 = sa(8), t1 = sb(9) + .05, a = Math.max(t0 + .1, WF('g4', 'रोबोटिक', 21) - .4);
-  var box = H('div', null, null, 'left:150px;top:380px;width:768px;height:420px');
+  var box = H('div', null, null, 'left:150px;top:600px;width:768px;height:420px');
   var svg = SV('svg', { width: 768, height: 420, viewBox: '0 0 768 420' }, box); svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
   SV('rect', { x: 0, y: 360, width: 150, height: 14, fill: '#9aa4c7' }, svg);
   var g1 = SV('g', { transform: 'translate(70 360)' }, svg), arm1 = SV('line', { x1: 0, y1: 0, x2: 0, y2: -190, stroke: '#eef1f8', 'stroke-width': 12, 'stroke-linecap': 'round' }, g1);
   var g2 = SV('g', { transform: 'translate(0 -190)' }, g1); SV('circle', { cx: 0, cy: 0, r: 15, fill: '#ffb347' }, g2); SV('line', { x1: 0, y1: 0, x2: 0, y2: -170, stroke: '#eef1f8', 'stroke-width': 10, 'stroke-linecap': 'round' }, g2);
   var g3 = SV('g', { transform: 'translate(0 -170)' }, g2); SV('circle', { cx: 0, cy: 0, r: 12, fill: '#ffb347' }, g3); SV('line', { x1: 0, y1: 0, x2: 0, y2: -84, stroke: '#7fd8f5', 'stroke-width': 8, 'stroke-linecap': 'round' }, g3);
   SV('circle', { cx: 0, cy: 0, r: 5, fill: '#ffd89a' }, g3);
-  var tl = H('div', 'serif', 'रोबोटिक आर्म<br><span style="color:#ffb347">उन्हीं के हाथ में</span>', 'left:260px;top:20px;width:500px;font-size:54px;text-shadow:0 4px 16px rgba(0,0,0,.85)', box);
+  var tl = H('div', 'serif', 'रोबोटिक आर्म चलाना<br><span style="color:#ffb347">उन्हीं की ज़िम्मेदारी</span>', 'position:absolute;left:0;top:-250px;width:768px;font-size:56px;text-shadow:0 4px 16px rgba(0,0,0,.85)', box);
   var days = H('div', null, null, 'position:absolute;left:260px;top:240px;width:500px', box);
-  H('div', 'lab', 'मिशन के लगभग 16 दिन', 'margin-bottom:12px', days);
+  H('div', 'lab', 'मिशन के 16 दिन', 'margin-bottom:12px', days);
   var row = H('div', null, null, 'display:flex;gap:6px', days), cells = []; for (var d = 0; d < 16; d++) cells.push(H('i', null, null, 'display:block;width:26px;height:34px;border:2px solid rgba(238,241,248,.5);', row));
   ovEl(t0, t1, box, function (t, e) {
     var x = eo(u(t, a, a + .5)); e.style.opacity = x; fadeOut(e, t, t1, .25);
@@ -305,13 +305,13 @@ ovEl(0, DUR + .1, life, function (t, e) {
   ovEl(t0, t1, w, function (t, e) { rise(e, t, a, .55); fadeOut(e, t, t1, .25); });
   var crew = ['Rick Husband', 'William McCool', 'Michael Anderson', 'Ilan Ramon', 'Kalpana Chawla', 'David Brown', 'Laurel Clark'];
   var box = H('div', null, null, 'left:150px;top:600px;width:768px;height:380px'); var rows = [];
-  crew.forEach(function (n, i) { var r = H('div', null, '<span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:' + (i === 4 ? '#ffb347' : '#7fd8f5') + ';margin-right:18px;vertical-align:middle"></span><span class="mono" style="font-size:27px;letter-spacing:.08em;color:' + (i === 4 ? '#ffd89a' : '#eef1f8') + '">' + n + '</span>', 'position:absolute;left:0;top:' + (i * 46) + 'px;text-shadow:0 2px 10px rgba(0,0,0,.95)', box); rows.push(r); });
-  var cnt = H('div', null, '<div class="serif" style="font-size:132px;line-height:1;color:#ffb347"><span id="exn" style="display:inline-block;line-height:1">0</span><span style="font-size:70px">+</span></div><div class="sans" style="font-size:34px;color:#eef1f8;margin-top:16px">प्रयोग</div>', 'position:absolute;left:520px;top:30px;width:248px;text-align:right;text-shadow:0 4px 16px rgba(0,0,0,.9)', box);
-  var tag = H('div', 'mono', '7 · क्रू', 'position:absolute;left:520px;top:250px;width:248px;text-align:right;font-size:25px;color:#7fd8f5', box); tag.style.fontFamily = 'ND,sans-serif';
+  crew.forEach(function (n, i) { var r = H('div', null, '<span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:' + (i === 4 ? '#ffb347' : '#7fd8f5') + ';margin-right:18px;vertical-align:middle"></span><span class="mono" style="font-size:30px;font-weight:700;letter-spacing:.06em;color:' + (i === 4 ? '#ffd89a' : '#eef1f8') + '">' + n + '</span>', 'position:absolute;left:-14px;top:' + (i * 50) + 'px;padding:2px 16px 2px 14px;background:rgba(5,8,26,.72);border-radius:6px;text-shadow:0 2px 10px rgba(0,0,0,.95)', box); rows.push(r); });
+  var cnt = H('div', null, '<div class="serif" style="font-size:132px;line-height:1;color:#ffb347"><span id="exn" style="display:inline-block;line-height:1">0</span><span style="font-size:70px">+</span></div><div class="sans" style="font-size:40px;color:#ffffff;margin-top:16px;background:rgba(5,8,26,.72);display:inline-block;padding:2px 14px;border-radius:6px">प्रयोग</div>', 'position:absolute;left:520px;top:30px;width:248px;text-align:right;text-shadow:0 4px 16px rgba(0,0,0,.9)', box);
+  var tag = H('div', 'mono', '7 · क्रू', 'position:absolute;left:520px;top:262px;width:248px;text-align:right;font-size:34px;font-weight:700;color:#bfeaff;text-shadow:0 2px 10px rgba(0,0,0,.95)', box); tag.style.fontFamily = 'ND,sans-serif';
   ovEl(t0, t1, box, function (t, e) {
     var x = eo(u(t, a + .2, a + .7)); e.style.opacity = x; fadeOut(e, t, t1, .25);
     rows.forEach(function (r, i) { var k = eo(u(t, a + .4 + i * .28, a + .75 + i * .28)); r.style.opacity = k; r.style.transform = 'translateX(' + ((1 - k) * -18) + 'px)'; });
-    $('exn').textContent = Math.round(80 * eo(u(t, WF('g5', '80', a + 4), WF('g5', '80', a + 4) + 1.1)));
+    var w80 = WF('g5', '80', a + 4); $('exn').textContent = Math.round(80 * eo(u(t, w80 - .9, w80 + .15)));
   });
 })();
 // 13: foam strike, schematic (symbolic diagram, not a recreation)
@@ -321,8 +321,8 @@ ovEl(0, DUR + .1, life, function (t, e) {
   SV('path', { d: 'M60 250 L560 130 L700 160 L690 190 L560 210 L120 300 Z', fill: 'rgba(5,8,26,.55)', stroke: '#eef1f8', 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
   SV('line', { x1: 60, y1: 250, x2: 560, y2: 130, stroke: '#ffb347', 'stroke-width': 6, 'stroke-linecap': 'round' }, svg);
   var foam = SV('circle', { cx: 80, cy: 60, r: 16, fill: '#ffd89a' }, svg), ring = SV('circle', { cx: 330, cy: 190, r: 12, fill: 'none', stroke: '#ffb347', 'stroke-width': 3, opacity: 0 }, svg);
-  var tx = H('div', 'serif', 'उड़ान भरते ही', 'position:absolute;left:0;top:340px;width:768px;font-size:60px;text-shadow:0 4px 16px rgba(0,0,0,.9)', box);
-  var tx2 = H('div', 'lab', 'बायाँ पंख · जाँच बोर्ड (CAIB) का निष्कर्ष · चित्र प्रतीकात्मक', 'position:absolute;left:0;top:420px;width:768px;font-size:22px', box); tx2.style.fontFamily = 'ND,sans-serif'; tx2.style.letterSpacing = '0'; tx2.style.textTransform = 'none';
+  var tx = H('div', 'serif', 'उड़ान भरते ही', 'position:absolute;left:0;top:330px;width:768px;font-size:60px;text-shadow:0 0 8px rgba(5,8,26,.95),0 0 28px rgba(5,8,26,.9),0 4px 16px rgba(0,0,0,.9)', box);
+  var tx2 = H('div', 'lab', 'बायाँ पंख · जाँच बोर्ड (CAIB) का निष्कर्ष · चित्र प्रतीकात्मक', 'position:absolute;left:0;top:420px;width:768px;font-size:28px;color:#ffd89a;background:rgba(5,8,26,.72);padding:6px 12px;border-radius:6px', box); tx2.style.fontFamily = 'ND,sans-serif'; tx2.style.letterSpacing = '0'; tx2.style.textTransform = 'none';
   ovEl(t0, t1, box, function (t, e) {
     e.style.opacity = eo(u(t, t0, t0 + .3)); fadeOut(e, t, t1, .2); var q = eio(u(t, t0 + .3, t0 + 1.5));
     foam.setAttribute('cx', 80 + 250 * q); foam.setAttribute('cy', 60 + 130 * q); foam.setAttribute('r', 16 - 6 * q);
@@ -337,7 +337,7 @@ ovEl(0, DUR + .1, life, function (t, e) {
   var row = H('div', null, null, 'left:150px;top:640px;width:768px;height:60px'); var dots = [];
   for (var i = 0; i < 7; i++) dots.push(H('i', null, null, 'position:absolute;left:' + (i * 56 + 8) + 'px;top:18px;width:22px;height:22px;border-radius:50%;background:' + (i === 4 ? '#ffb347' : '#eef1f8') + ';box-shadow:0 0 18px 6px ' + (i === 4 ? 'rgba(255,179,71,.6)' : 'rgba(238,241,248,.35)'), row));
   var cap = H('div', 'sans', 'सातों अंतरिक्ष यात्री', 'position:absolute;left:430px;top:6px;font-size:34px;color:#d8ddee;text-shadow:0 2px 10px rgba(0,0,0,.95)', row);
-  ovEl(t0, t1, row, function (t, e) { e.style.opacity = 1; fadeOut(e, t, t1, .35); var b = WF('g7', 'सातों', 38); dots.forEach(function (d, i) { var k = eo(u(t, b + i * .16, b + i * .16 + .4)); d.style.opacity = k * (.8 + .2 * Math.sin(t * 2 + i)); }); cap.style.opacity = eo(u(t, b + .4, b + 1)); });
+  var t1r = sb(16) + .05; ovEl(t0, t1r, row, function (t, e) { e.style.opacity = 1; fadeOut(e, t, t1r, .35); var b = WF('g7', 'सातों', 38) - .1; dots.forEach(function (d, i) { var k = eo(u(t, b + i * .13, b + i * .13 + .35)); d.style.opacity = k * (.8 + .2 * Math.sin(t * 2 + i)); }); cap.style.opacity = eo(u(t, b + .4, b + 1)); });
 })();
 // 16-17: memorials — asteroid 51826 Kalpanachawla (orbit ring), medical college, Karnal
 (function () {
@@ -361,13 +361,13 @@ ovEl(0, DUR + .1, life, function (t, e) {
   var t0 = sa(19), t1 = sb(20) + .05, a = Math.max(t0 + .1, WF('g9', '24', 48) - .6);
   var big = H('div', null, '<div class="serif" style="font-size:300px;line-height:.95;color:#eef1f8;text-shadow:0 8px 30px rgba(0,0,0,.8)"><span id="y24" style="display:inline-block;line-height:.95">0</span></div><div class="serif" style="font-size:78px;color:#ffb347;margin-top:10px">साल</div>', 'left:150px;top:420px;width:768px;text-align:left');
   var lab = H('div', 'mono', '1 फ़रवरी 2003 → 1 फ़रवरी 2027', 'left:150px;top:880px;width:768px;font-size:30px;color:#ffd89a;text-shadow:0 2px 10px rgba(0,0,0,.95)'); lab.style.fontFamily = 'ND,sans-serif'; lab.style.letterSpacing = '0'; lab.style.textTransform = 'none';
-  ovEl(t0, t1, big, function (t, e) { e.style.opacity = eo(u(t, a, a + .4)); fadeOut(e, t, t1, .3); $('y24').textContent = Math.round(24 * eio(u(t, a + .1, a + 2.2))); });
+  ovEl(t0, t1, big, function (t, e) { e.style.opacity = eo(u(t, a, a + .4)); fadeOut(e, t, t1, .3); var w24 = WF('g9', '24', 48); $('y24').textContent = Math.round(24 * eio(u(t, w24 - 1.3, w24 + .15))); });
   ovEl(t0, t1, lab, function (t, e) { rise(e, t, a + .6, .5, 12); fadeOut(e, t, t1, .3); });
 })();
 // 21-22: share ask — three quiet buttons
 (function () {
   var t0 = sa(21), t1 = Math.min(sb(22) + .05, DUR - 3.0 + .15);
-  var q = H('div', 'serif', 'उस बच्चे तक<br><span style="color:#ffd89a">पहुँचाइए</span>', 'left:150px;top:380px;width:768px;font-size:92px;text-shadow:0 0 6px rgba(5,8,26,.95),0 0 22px rgba(5,8,26,.95),0 0 46px rgba(5,8,26,.9),0 4px 14px rgba(0,0,0,.9)');
+  var q = H('div', 'serif', 'उस बच्चे तक<br><span style="color:#ffd89a">पहुँचाइए</span>', 'left:150px;top:380px;width:768px;box-sizing:border-box;padding:12px 22px;background:rgba(5,8,26,.55);border-radius:12px;font-size:92px;text-shadow:0 0 6px rgba(5,8,26,.95),0 0 22px rgba(5,8,26,.95),0 0 46px rgba(5,8,26,.9),0 4px 14px rgba(0,0,0,.9)');
   ovEl(t0, t1 - .3, q, function (t, e) { rise(e, t, t0 + .1, .6); fadeOut(e, t, t1 - .3, .3); });
   var row = H('div', null, null, 'left:150px;top:760px;width:768px;display:flex;gap:20px'); row.dataset.d = 'flex';
   var B = [['लाइक', 'लाइक', 200], ['शेयर', 'शेयर', 200], ['सब्सक्राइब', 'सब्सक्राइब', 320]];

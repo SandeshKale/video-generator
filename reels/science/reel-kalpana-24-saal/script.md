@@ -7,7 +7,7 @@ Golmaal's ceiling: bold ticket/burst components, 24 slots × 2.5 s of AI clips, 
 This reel does differently:
 1. **A single life line (1962 → 2003 → 2027) as the through-line**: a hairline timeline whose marker moves on the spoken dates, stops at 1 Feb 2003 where a flame appears, then continues dotted for 24 years (ghost marker). Golmaal had no through-line.
 2. **Dip-through-dark cuts (0.12 s out, 0.12 s in) and continuous 5 s chained shots** instead of dissolves, so nothing ghosts; the bottom third keeps the footage visible (lighter scrim) instead of going black.
-3. **Bespoke data objects per claim, no cards-with-text**: flight rings (1 closed, 2 never closes), study route, flying dial, robotic-arm schematic + 16 mission-day cells, crew roll with 80+ counter, foam-strike diagram (labelled symbolic), seven lights, orbiting asteroid, 24-year odometer.
+3. **Bespoke data objects per claim, no cards-with-text**: flight rings (1 closed, 2 never closes), study route, flying dial, robotic-arm schematic + 16 mission-length cells (labelled "मिशन के 16 दिन", mission length only, not time on the arm), crew roll with 80+ counter, foam-strike diagram (labelled symbolic), seven lights, orbiting asteroid, 24-year odometer.
 4. **Every take paced ≤ 3.6 words/s** by slowing the take (never by speeding), checked per take.
 Own visual identity: midnight observatory ground, star-white ink, diya amber (her/home) + orbit cyan (flight data); Noto Serif Devanagari + Noto Sans Devanagari + JetBrains Mono; hairline plates with corner ticks. Not shared with any earlier reel.
 
@@ -32,7 +32,7 @@ Own visual identity: midnight observatory ground, star-white ink, diya amber (he
 g1 करनाल की एक लड़की ने दो बार अंतरिक्ष देखा। दूसरी बार वो लौट नहीं पाई। (hook, voice from 0.00 s, frame 0 fully composed)
 g2 उनका नाम था कल्पना चावला। चंडीगढ़ के पंजाब इंजीनियरिंग कॉलेज से पढ़ाई की, फिर अमेरिका गई।
 g3 उन्होंने हवाई जहाज़ उड़ाना भी सीखा। फिर 19 नवंबर 1997 को, कोलंबिया शटल से अंतरिक्ष की ओर चल पड़ीं।
-g4 वो भारतीय मूल की पहली महिला थीं जो अंतरिक्ष पहुँचीं। करीब 16 दिन तक रोबोटिक आर्म उन्हीं के हाथ में थी।
+g4 वो भारतीय मूल की पहली महिला थीं जो अंतरिक्ष पहुँचीं। 16 दिन के उस मिशन में रोबोटिक आर्म चलाना उन्हीं की ज़िम्मेदारी थी।
 g5 छह साल बाद, 16 जनवरी 2003 को, वो फिर कोलंबिया में थीं। सात लोगों की टीम, 80 से ज़्यादा प्रयोग।
 g6 उड़ान भरते ही, फ़ोम का एक टुकड़ा बाएँ पंख से टकराया था।
 g7 1 फ़रवरी को, उतरने से कुछ ही मिनट पहले, कोलंबिया से संपर्क टूट गया। सातों अंतरिक्ष यात्री नहीं रहे।
@@ -48,7 +48,7 @@ g10 इसे उस बच्चे तक पहुँचाइए, जो आ
 | 2–3 | 5–10 | s03 wing over farmland (5 s chained) | name plate; study-route line (SVG) |
 | 4–5 | 10–15 | s05 propeller (chained) | flying dial with sweeping needle (SVG) |
 | 6–7 | 15–20 | s07 distant launch trail (chained) | date plate STS-87; "1" medallion |
-| 8–9 | 20–25 | s09 Earth from orbit (chained) | robotic-arm schematic + 16 mission-day cells |
+| 8–9 | 20–25 | s09 Earth from orbit (chained) | robotic-arm schematic + 16 mission-length cells (labelled "मिशन के 16 दिन", mission length only, not time on the arm) |
 | 10–12 | 25–32.5 | s12 station/visor (chained); s09 mirrored | STS-107 date; crew roll; 80+ counter |
 | 13 | 32.5–35 | s14 foam (symbolic) | foam-strike diagram, labelled symbolic |
 | 14–15 | 35–40 | s15 sunset trail (chained) | 1 Feb 2003 plate; seven lights; flame on life line |
@@ -58,3 +58,9 @@ g10 इसे उस बच्चे तक पहुँचाइए, जो आ
 | 21–22 | 52.5–57.5 | s22 / s01 lantern | share ask + like/share/subscribe buttons |
 | 23 | 57–60 | s22 blurred backdrop | nerdlogic end card |
 Families used: (1) Grok AI video, (2) SVG data objects, (3) life-line timeline through-line, (4) kinetic serif type, (5) Canvas star/grain ambient layers, (6) cloned-voice narration, (7) synth score + CC0 SFX, (8) nerdlogic brand mark. Max per scene: no scene is clip + text only.
+
+
+## Revision 23 Dec 2026 (after independent review round 1)
+- g4b re-voiced: the earlier line implied she held the arm for about 16 days; the ledger supports only "mission specialist who operated the arm" and "16-day mission". New line: "16 दिन के उस मिशन में रोबोटिक आर्म चलाना उन्हीं की ज़िम्मेदारी थी।"
+- Slot 13 (32.5-35 s) no longer uses clip s14 (foam read as whipped cream): it shows the real-looking wing clip s03 (mirrored, zoomed) under the symbolic foam diagram. Slots 14-15 (35-40 s) no longer use s15 (jagged contrail echoed breakup imagery): calm Earth-from-orbit s09 instead.
+- Seven lights now stay through the lamp slot; counters land on their spoken words; crew roll has dark plates and larger type.

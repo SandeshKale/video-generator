@@ -18,3 +18,8 @@ Gates: motion (the clip moves for its whole window) · ultrarealism (photographi
 | 22 lantern push-in | 50–60 s | push-in | PASS | internal dissolve to a smaller lantern at ~3.9–4.3 s | none | PASS; only 0.2–2.7 s and ≥4.4 s windows used |
 
 Realism ceiling: AI imagery at 480p; no real people are shown as Kalpana Chawla (all clips are generic). Not a defect per brief, but it caps Realism.
+
+
+## Update 23 Dec 2026 (after independent review)
+- s14 (foam) and s15 (sunset contrails) are no longer used. s14 read as whipped cream; s15's jagged diagonal trail echoed breakup imagery at the "contact lost" line. Slot 13 now reuses s03 (wing, mirrored, zoomed) under the symbolic foam diagram; slots 14-15 reuse s09 (Earth from orbit, mirrored, zoomed, darker). Re-roll prompts for both are in qa/reroll-prompts.md and qa/review-independent.md and would replace the reuse.
+- s09 is now used in 5 slots (8-9, 12, 14-15) and s03 in 3: repetition is a known Polish cost.

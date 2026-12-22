@@ -31,7 +31,7 @@ Paste line: `#KalpanaChawla #STS107 #SpaceHistory #ScienceInHindi #nerdlogic` (i
 
 ## 4. First comment (sources, paste-ready; manual)
 स्रोत / Sources (read 17 Dec 2026):
-• STS-87 launch 19 Nov 1997, 16-day mission; robotic arm (RMS) role: NASA photo captions sts087-357-022 etc., images-api.nasa.gov (tier A)
+• STS-87 launch 19 Nov 1997, 16-day mission; she was the mission specialist who operated the robotic arm (RMS) — the film states only the role and the 16-day mission length, never time on the arm; source: NASA photo captions sts087-357-022 etc., images-api.nasa.gov (tier A)
 • STS-107 launch 16 Jan 2003, seven crew, 16-day mission, 80+ experiments; crew list: NASA KSC-03pd0124, KSC-03pd0127, 0300307 (tier A)
 • Karnal / 1962, studies (Chandigarh 1982, UT Arlington 1984, Colorado 1988), pilot training, "first woman of Indian heritage in space", asteroid 51826 Kalpanachawla, Kalpana Chawla Government Medical College (Karnal): en.wikipedia.org/wiki/Kalpana_Chawla (tier B)
 • Foam strike on the left wing at launch: CAIB finding as summarised on en.wikipedia.org/wiki/STS-107 (tier B)
@@ -39,7 +39,7 @@ Paste line: `#KalpanaChawla #STS107 #SpaceHistory #ScienceInHindi #nerdlogic` (i
 Scenes are AI-generated generic video, not real footage; no NASA logo; NASA does not endorse this video.
 
 ## 5. Alt text (≤ 1000 characters)
-Vertical 60-second tribute in Hindi to astronaut Kalpana Chawla. Dark night-sky look with amber lantern light. A thin timeline from 1962 to 2027 stays at the top while AI-generated clips play: a glowing sky lantern, schoolgirls seen from behind, an aircraft wing, a propeller plane, a rocket launch plume, Earth from orbit, a gloved hand in a space station, foam on a dark surface (symbolic), sunset contrails, brass oil lamps, a man pointing a laser at stars, and a lantern rising. Plates name her, Karnal, 19 Nov 1997, 16 Jan 2003 with the seven crew names, 1 Feb 2003, asteroid 51826 Kalpanachawla, and a counter reaching 24 years. A label says the scenes are AI visuals, not real footage. The last three seconds show the nerdlogic logo with Like, Share and Subscribe.
+Vertical 60-second tribute in Hindi to astronaut Kalpana Chawla. Dark night-sky look with amber lantern light. A thin timeline from 1962 to 2027 stays at the top while AI-generated clips play: a glowing sky lantern, schoolgirls seen from behind, an aircraft wing, a propeller plane, a rocket launch plume, Earth from orbit, a gloved hand in a space station, a wing again with a symbolic diagram of a foam piece (the diagram is not footage), Earth from orbit again, brass oil lamps, a man pointing a laser at stars, and a lantern rising. Plates name her, Karnal, 19 Nov 1997, 16 Jan 2003 with the seven crew names, 1 Feb 2003, asteroid 51826 Kalpanachawla, and a counter reaching 24 years. A label says the scenes are AI visuals, not real footage. The last three seconds show the nerdlogic logo with Like, Share and Subscribe.
 
 ## 6. YouTube Shorts sheet
 - **Title** (≤100): कल्पना चावला: 24 साल बाद भी आसमान देखते बच्चे | Kalpana Chawla
