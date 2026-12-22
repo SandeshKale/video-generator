@@ -6,3 +6,10 @@ Shot 17 (students, jagged notch in the spectrum from ~1.2 s; only the first 2.6 
 > Two Indian school students in a bright science lab, a glass prism on white paper splits sunlight into a clean continuous rainbow band with smooth edges and no shadows cutting the beam; they lean in and point at it; steady camera, natural window light, photorealistic, vertical 9:16, no text, no logos, no audio.
 
 Shot 09 (Raman 1930): an AI animation of a real person's archive photo — replace with a rights-cleared real archive clip or keep the AI-ANIMATED ARCHIVE PHOTO label.
+
+## Realism blocker (all three independent reviews held Realism at 7–8; Hook 7) — re-roll prompts that would lift it
+Shot 15 (Nobel medal, used 1.3–3.9 s; reads as a blank, airbrushed CG disc):
+> Close-up of a heavy antique gold Nobel-style medallion hanging from a dark ribbon, resting against dark wood, warm side light, micro scratches and fingerprints, subtle engraved concentric rings and a plain embossed profile relief with NO readable letters or digits, slow gentle camera push-in, tiny dust motes catching the light, photorealistic macro, vertical 9:16, no text, no logo, no audio.
+Shot 02 (replaced in the cut by a sepia open-sea clip; the line "जहाज़ से लौट रहे थे" has no ship on screen) — optional:
+> Photorealistic archival-style footage of a single-funnel passenger steamship on open sea, level horizon, upright mast-free deck line, smoke drifting from the funnel, gentle swell, sepia tone, steady slow tracking shot, vertical 9:16, no text, no watermark, no audio.
+Shot 17 (students; soft hands) — optional re-roll: keep the prism prompt above and add "natural well-formed hands, no distortion".
