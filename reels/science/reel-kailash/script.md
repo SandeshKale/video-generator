@@ -33,3 +33,28 @@ Colour code: saffron = Kailash/pilgrim path, cool grey = Everest, blue = water, 
 TTS notes: no Latin acronyms ("nerdlogic.co" is spoken "नर्डलॉजिक डॉट सी ओ"); proper nouns to pronunciation-gate: एवरेस्ट, कैलाश, मानसरोवर, स्पेनिश, महाशिवरात्रि, नर्डलॉजिक; all numbers spelled in `spoken`.
 Recheck on 5 Mar 2027: Shivaratri date still Sat 6 Mar; "कल" in g10 only valid if posted 5 Mar.
 Left out of voice (in ledger only): Messner, Milarepa legend, Yatra 2025/2026 figures (dropped for time), 52 vs 53 km exact.
+
+---
+
+## Benchmark to beat (CLAUDE.md "keep raising the bar")
+Previous reel `reel-grahan-mauni-amavasya` (Eclipse): independent review H7 S8 M6 V5 Mix8 P6 R6; blocker = generic low-res AI footage + schematic diagrams + empty lower half. This reel must beat it on:
+1. **Through-line object that carries every scene:** a to-scale altimeter ruler (0-9,000 m) at the left edge. The cursor, the Kailash marker (6,638), the Everest marker (8,849), the red 2,211 m gap bracket, the lake marker (about 4,600) and the pass marker (5,600+) all sit on the same scale, so every number is shown against the same physical ruler instead of a new card each time.
+2. **A bespoke data object per claim:** to-scale bars with counters (g2), a struck-out "मुश्किल" with a stamped "पाबंदी" (g3), a striped boom-gate plus 2001 note (g4), four faith chips on a dashed orbit (g5), a countdown ring that plants the kora (g6), four river flow lines (g7), a kora loop odometer 0 to 52 km (g8), a hedged 0-ascents counter (g9), a date card plus chat (g10), logo end card with recap rows (g11).
+3. **New technique:** vertical shutter-blade transition (ink blades close and open, one scene visible at a time) and a deterministic canvas snow/wind layer; every non-real-time element is a pure function of t.
+4. **Fewer empty regions:** content is stacked in a right column beside the ruler (x 410 to 918) from the top band down to the caption; the lower 20% stays empty because it is Instagram's reserved zone.
+
+## Asset families and audit
+| Scene | Time | Primary family | Also |
+|---|---|---|---|
+| A g1 | 0-5.3 | AI video clip (shot01) | kinetic type, ruler gap bracket, snow canvas |
+| B g2 | 5.3-9.9 | AI video clip (shot02) | to-scale bar graphics, counters |
+| C g3 | 9.9-14.1 | AI video clip (shot03) | strike-out + stamp type objects |
+| D g4 | 14.1-19.5 | AI video clip (shot10) | SVG boom-gate, note card |
+| E g5 | 19.5-23.5 | AI video clip (shot12) | faith chips, dashed orbit |
+| F g6 | 23.5-28.3 | AI video clip (shot07, cropped to the shrine) | question card, countdown ring |
+| H g7 | 28.3-33.9 | AI video clip (shot05) | river flow lines (SVG) |
+| I g8 | 33.9-40.5 | AI video clip (shot06 then shot11) | SVG kora loop + odometer |
+| J g9 | 40.5-44.0 | AI video clip (shot01, slow push) | choice panels, counter |
+| K g10 | 44.0-49.1 | AI video clip (shot08, cropped) | date card, chat bubbles |
+| L g11 | 49.1-60 | nerdlogic logo end card over dimmed shot01 | recap rows, buttons |
+Families used: (1) AI video footage, (2) bespoke SVG/DOM data objects, (3) kinetic Devanagari type, (4) tabler icons, (5) canvas snow/light-sweep ambient, (6) brand/logo end card, (7) cloned-voice + synth score + SFX. That is 7 families; the audit flags that family (1) is the primary visual in every scene, so neighbouring scenes differ by clip and by object, not by family. No Blender, no photo parallax, no mocap, no humaaans (banned). This is the single weakest point against the asset-variety rule and is named in the scorecard.
