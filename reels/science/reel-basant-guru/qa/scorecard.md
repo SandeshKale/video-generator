@@ -21,7 +21,7 @@ Fixed afterwards: illegible "knowledge." highlight (39–44 s), telescope clip u
 - SIRIUS bar label: its fade-in threshold was too high (label stayed ~30 % opaque); now fully opaque once the bar is wide enough.
 - 26–30 s background: sunrise and telescope clips replaced by night-sky clips so nothing contradicts the narration.
 - AI tag moved up 4 px, clear of the eyebrow chip.
-These were checked on frames of the page; the re-scored delivered file is listed in `script.md` / the final report.
+Re-spliced delivered file: 60.000 s, 1080x1920, 30 fps, 73.8 MB, -14.0 LUFS, -1.4 dBFS true peak, motion gate 0 static windows (min diff 3.42). Frames at 27, 29.95, 30.1, 32.5 s checked by eye: night-sky background, Sirius label legible, seam clean. A ~0.5 s near-empty transition remains at ~34 s and ~48.8 s. A third independent review was NOT run on this last splice; the scores above are from round 2.
 
 ## Shippable? **NO**
 **Single blocker: Motion 7.** Most of the 12 AI clips are slow digital push-ins on stills with little movement inside the picture, so the 8+ bar for Motion cannot be reached from the page side. Exact re-roll prompts (Jupiter, night sky ×2, marigolds, mustard, books) are in the Drive folder file `BASANT-REROLL-PROMPTS.md`.
