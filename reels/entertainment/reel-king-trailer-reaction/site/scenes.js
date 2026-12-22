@@ -145,10 +145,10 @@ SC[14]=function(t,l){
 };
 // 15 vote -----------------------------------------------------------------------------------------------------------------------------------
 SC[15]=function(t,l){
-  var T0=S[14]; k.head([[{t:'ट्रेलर:'}],[{t:'हिट',k:1},{t:'या मिस?'}]],t,T0+.05,{y:380,s:112});
+  var T0=S[14]; k.head([[{t:'फ़ैसला:'}],[{t:'हिट',k:1},{t:'या मिस?'}]],t,T0+.05,{y:380,s:112});
   var bt=[[TKN('g10a',6),'HIT',C.rose,C.roseS,C.bone],[TKN('g10a',8),'MISS',C.ember,C.emberS,C.ink]];
-  bt.forEach(function(b,i){ var p=pop(t,b[0]-.05,.3), pl=1+.04*Math.sin((t-b[0])*7+i); var x=150+i*392; X(x+188,1030,p.s*pl,0,p.a,function(){ ctx.save(); rrect(x,940,376,180,26); ctx.fillStyle=b[3]; ctx.fill(); rrect(x,940,376,170,26); ctx.fillStyle=b[2]; ctx.fill(); ctx.restore(); T(b[1],x+188,1026,{f:'Bebas',w:400,s:130,c:b[4],a:'center',ls:3}); rec0(x,740,x+376,920); }); });
-  var c=pop(t,A('g10b'),.3); X(CX,1210,c.s,0,c.a,function(){ chip('कमेंट में लिखिए: HIT या MISS',150,1175,{s:38,fill:C.bone,shade:C.boneS,c:C.ink,pw:28}); var by=Math.sin(t*6)*8; k.arrow(CX,1285+by-30,CX,1285+by+30,C.bone,10,34); });
+  bt.forEach(function(b,i){ var p=pop(t,b[0]-.05,.3), pl=1+.04*Math.sin((t-b[0])*7+i); var x=150+i*392; X(x+188,1160,p.s*pl,0,p.a,function(){ ctx.save(); rrect(x,1090,376,150,26); ctx.fillStyle=b[3]; ctx.fill(); rrect(x,1090,376,140,26); ctx.fillStyle=b[2]; ctx.fill(); ctx.restore(); T(b[1],x+188,1148,{f:'Bebas',w:400,s:110,c:b[4],a:'center',ls:3}); rec0(x,740,x+376,920); }); });
+  var c=pop(t,A('g10b'),.3); X(CX,1280,c.s,0,c.a,function(){ chip('कमेंट में लिखिए: HIT या MISS',150,1250,{s:38,fill:C.bone,shade:C.boneS,c:C.ink,pw:28});  });
 };
 function rec0(){}
 // 16 end card -----------------------------------------------------------------------------------------------------------------------------------
@@ -160,7 +160,7 @@ SC[16]=function(t,l){
   var s='nerdlogic.co', n=Math.floor(clamp((t-(T0+.3))/.8)*s.length); var cur=((t*2)%1<.5)?'▌':'';
   X(CX,800,1,0,clamp(u(t,T0+.25,.2)),function(){ ctx.fillStyle='rgba(180,240,0,.1)'; rrect(150,740,768,120,26); ctx.fill(); ctx.lineWidth=4; ctx.strokeStyle=C.lime; rrect(150,740,768,120,26); ctx.stroke(); T(s.slice(0,n)+(n<s.length||t<59.5?cur:''),CX,802,{f:'Mukta',w:800,s:100,c:C.lime,a:'center',mw:700}); });
   [['LIKE',T0+.5],['SHARE',T0+.85],['SUBSCRIBE',T0+1.2]].forEach(function(b,i){var p2=pop(t,b[1],.3),pl=1+.04*Math.sin((t-b[1])*8+i*1.7); var x=[150,392,634][i],w=[236,236,284][i]; X(x+w/2,950,p2.s*pl,0,p2.a,function(){ ctx.save(); rrect(x,890,w-6,120,18); ctx.fillStyle=C.lime; ctx.fill(); ctx.restore(); T(b[0],x+(w-6)/2,950,{f:'Bebas',w:400,s:66,c:C.ink,a:'center',mw:w-40,ls:2});});});
-  var r=pop(t,T0+1.5,.34); X(CX,1160,r.s,0,r.a,function(){ card(150,1040,768,250,{fill:C.ink2,shade:C.ink,edge:C.rose}); T('आपका वोट',186,1086,{f:'Mukta',w:800,s:34,c:C.rose}); T('ट्रेलर: HIT या MISS?',186,1148,{f:'Rozha',w:400,s:60,c:C.bone,mw:700,ov:1}); T('24 दिसंबर · रिपोर्ट्स पर आधारित · AI इलस्ट्रेशन',186,1216,{f:'Mukta',w:800,s:32,c:C.smoke,mw:700,ov:1}); });
+  var r=pop(t,T0+1.5,.34); X(CX,1160,r.s,0,r.a,function(){ card(150,1040,768,250,{fill:C.ink2,shade:C.ink,edge:C.rose}); T('आपका वोट',186,1086,{f:'Mukta',w:800,s:34,c:C.rose}); T('फ़ैसला: HIT या MISS?',186,1148,{f:'Rozha',w:400,s:60,c:C.bone,mw:700,ov:1}); T('24 दिसंबर · रिपोर्ट्स पर आधारित · AI इलस्ट्रेशन',186,1216,{f:'Mukta',w:800,s:32,c:C.smoke,mw:700,ov:1}); });
 };
 k.S=S; k.NS=NS; k.SC=SC; k.CLIPS=CLIPS;
 })();
