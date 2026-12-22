@@ -58,6 +58,7 @@ html,body{width:1080px;height:1920px;background:#05081a;overflow:hidden}
  <div id="ov" class="abs"></div>
  <div id="ai" class="abs"><span>AI दृश्य · असली फ़ुटेज नहीं</span></div>
  <div id="cap" class="abs"></div>
+ <div id="sw" class="abs" data-ov="1" style="pointer-events:none;mix-blend-mode:screen;display:none"></div>
  <canvas id="grain" class="abs" width="270" height="480" style="width:1160px;height:2000px"></canvas>
 </div>
 <script src="timing.js"></script>
@@ -412,6 +413,7 @@ function updCaps(t) {
 window.__seek = function (t) {
   t = Math.max(0, Math.min(DUR, t));
   drawStars(t); drawGrain(t);
+  (function () { var sw = $('sw'), on = t >= 15.0 && t <= 17.7; sw.style.display = on ? 'block' : 'none'; if (on) { var p = ((t - 15.0) % 1.5) / 1.5, x = -40 + 180 * p; sw.style.background = 'linear-gradient(100deg, rgba(255,179,71,0) ' + (x - 18) + '%, rgba(255,200,120,.16) ' + x + '%, rgba(255,179,71,0) ' + (x + 18) + '%)'; } })();
   ACT.forEach(function (a) { var on = t >= a.t0 - .02 && t <= a.t1; a.el.style.display = on ? (a.el.dataset.d || 'block') : 'none'; if (on) a.upd(t, a.el); });
   updCaps(t);
   return updPlacements(t);

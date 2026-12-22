@@ -1,0 +1,1 @@
+split[m][s];[s]crop=330:250:374:0,boxblur=22:2,format=yuva420p,geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='255*min(1,min(X/50,(H-Y)/50))'[s2];[m][s2]overlay=374:0

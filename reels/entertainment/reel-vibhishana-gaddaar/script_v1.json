@@ -1,0 +1,262 @@
+{
+ "sentences": [
+  {
+   "id": "s1",
+   "g": "g1",
+   "B": "जिस भाई ने दुनिया हिला दी, उसका अपना भाई उसके खिलाफ क्यों खड़ा हुआ?",
+   "A": "Jis bhai ne duniya hila di, uska apna bhai uske khilaf kyun khada hua?",
+   "cap": "Jis bhai ne duniya hila di, uska apna bhai uske khilaf kyun khada hua?",
+   "pause_after": 0.5,
+   "speed": 1.0,
+   "slot": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "s2",
+   "g": "g2",
+   "B": "विभीषण ने रावण से कहा।",
+   "A": "Vibhishana ne Ravana se kaha.",
+   "cap": "Vibhishana ne Ravana se kaha.",
+   "pause_after": 0.3,
+   "speed": 1.0,
+   "slot": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "s3",
+   "g": "g3",
+   "B": "सीता को लौटा दो। ये अधर्म है।",
+   "A": "\"Sita ko lauta do. Yeh adharm hai.\"",
+   "cap": "\"Sita ko lauta do. Yeh adharm hai.\"",
+   "pause_after": 0.5,
+   "speed": 1.0
+  },
+  {
+   "id": "s4",
+   "g": "g4",
+   "B": "रावण ने कहा।",
+   "A": "Ravana ne kaha.",
+   "cap": "Ravana ne kaha.",
+   "pause_after": 0.3,
+   "speed": 0.92,
+   "slot": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "s5",
+   "g": "g5",
+   "B": "तो निकल जाओ। लंका से। मेरे परिवार से।",
+   "A": "\"Toh nikal jao. Lanka se. Mere parivaar se.\"",
+   "cap": "\"Toh nikal jao. Lanka se. Mere parivaar se.\"",
+   "pause_after": 0.6,
+   "speed": 0.92
+  },
+  {
+   "id": "s6",
+   "g": "g6",
+   "B": "उसने महल छोड़ा। सोना छोड़ा। नाम छोड़ा।",
+   "A": "Usne mahal chhoda. Sona chhoda. Naam chhoda.",
+   "cap": "Usne mahal chhoda. Sona chhoda. Naam chhoda.",
+   "pause_after": 0.4,
+   "speed": 1.0,
+   "slot": [
+    12,
+    16
+   ]
+  },
+  {
+   "id": "s7",
+   "g": "g7",
+   "B": "एक शॉल लेकर निकल गया।",
+   "A": "Ek shawl lekar nikal gaya.",
+   "cap": "Ek shawl lekar nikal gaya.",
+   "pause_after": 0.5,
+   "speed": 1.0
+  },
+  {
+   "id": "s8",
+   "g": "g8",
+   "B": "समंदर पार, दुश्मन के दरबार में, सर झुका दिया।",
+   "A": "Samundar paar, dushman ke darbaar mein, sar jhuka diya.",
+   "cap": "Samundar paar, dushman ke darbaar mein, sar jhuka diya.",
+   "pause_after": 0.6,
+   "speed": 0.95,
+   "slot": [
+    16,
+    20
+   ]
+  },
+  {
+   "id": "s9",
+   "g": "g9",
+   "B": "सुग्रीव बोले। ये दुश्मन का भाई है। विश्वास क्या?",
+   "A": "Sugriva bole. \"Yeh dushman ka bhai hai. Vishwas kya?\"",
+   "cap": "Sugriva bole. \"Yeh dushman ka bhai hai. Vishwas kya?\"",
+   "pause_after": 0.3,
+   "speed": 1.05,
+   "slot": [
+    20,
+    24
+   ]
+  },
+  {
+   "id": "s10",
+   "g": "g10",
+   "B": "राम बोले। जो शरण में आया, वो अपना है। बस।",
+   "A": "Ram bole. \"Jo sharan mein aaya, woh apna hai. Bas.\"",
+   "cap": "Ram bole. \"Jo sharan mein aaya, woh apna hai. Bas.\"",
+   "pause_after": 0.7,
+   "speed": 1.0,
+   "slot": [
+    24,
+    27
+   ]
+  },
+  {
+   "id": "s11",
+   "g": "g11",
+   "B": "लंका के सारे राज उसके पास थे। वो बेचे नहीं।",
+   "A": "Lanka ke saare raaz uske paas the. Woh beche nahi.",
+   "cap": "Lanka ke saare raaz uske paas the. Woh beche nahi.",
+   "pause_after": 0.4,
+   "speed": 1.05,
+   "slot": [
+    27,
+    30
+   ]
+  },
+  {
+   "id": "s12",
+   "g": "g12",
+   "B": "लड़ने गया। अपने भाई के खिलाफ।",
+   "A": "Ladne gaya. Apne bhai ke khilaf.",
+   "cap": "Ladne gaya. Apne bhai ke khilaf.",
+   "pause_after": 0.6,
+   "speed": 1.05
+  },
+  {
+   "id": "s13",
+   "g": "g13",
+   "B": "युद्ध हुआ। रावण गिरा। लंका झुकी।",
+   "A": "Yudh hua. Ravana gira. Lanka jhuki.",
+   "cap": "Yudh hua. Ravana gira. Lanka jhuki.",
+   "pause_after": 0.8,
+   "speed": 1.0,
+   "slot": [
+    30,
+    34
+   ]
+  },
+  {
+   "id": "s14",
+   "g": "g14",
+   "B": "विजय के बाद, राम ने ताज किसके सिर पर रखा?",
+   "A": "Vijay ke baad Ram ne taaj kis ke sir par rakha?",
+   "cap": "Vijay ke baad Ram ne taaj kis ke sir par rakha?",
+   "pause_after": 0.8,
+   "speed": 1.0,
+   "slot": [
+    34,
+    38
+   ]
+  },
+  {
+   "id": "s15",
+   "g": "g15",
+   "B": "उसी गद्दार के।",
+   "A": "Usi gaddaar ke.",
+   "cap": "Usi gaddaar ke.",
+   "pause_after": 0.4,
+   "speed": 1.0,
+   "slot": [
+    38,
+    42
+   ]
+  },
+  {
+   "id": "s16",
+   "g": "g16",
+   "B": "विभीषण के।",
+   "A": "Vibhishana ke.",
+   "cap": "Vibhishana ke.",
+   "pause_after": 0.6,
+   "speed": 0.95
+  },
+  {
+   "id": "s17",
+   "g": "g17",
+   "B": "क्योंकि उसने खून नहीं, धर्म चुना था।",
+   "A": "Kyunki usne khoon nahi, dharm chuna tha.",
+   "cap": "Kyunki usne khoon nahi, dharm chuna tha.",
+   "pause_after": 0.7,
+   "speed": 0.92,
+   "slot": [
+    42,
+    46
+   ]
+  },
+  {
+   "id": "s18",
+   "g": "g18",
+   "B": "आज भी जो अपने ही लोगों के गलत काम के खिलाफ बोलता है, उसे कहते हैं।",
+   "A": "Aaj bhi jo apne hi logon ke galat kaam ke khilaf bolta hai, use kehte hain.",
+   "cap": "Aaj bhi jo apne hi logon ke galat kaam ke khilaf bolta hai, use kehte hain.",
+   "pause_after": 0.4,
+   "speed": 1.05,
+   "slot": [
+    46,
+    50
+   ]
+  },
+  {
+   "id": "s19",
+   "g": "g19",
+   "B": "गद्दार।",
+   "A": "Gaddaar.",
+   "cap": "Gaddaar.",
+   "pause_after": 0.7,
+   "speed": 1.0
+  },
+  {
+   "id": "s20",
+   "g": "g20",
+   "B": "सच ये है। असली गद्दार वो है, जो देख कर चुप रह जाता है।",
+   "A": "Sach yeh hai. Asli gaddaar woh hai, jo dekh kar chup reh jaata hai.",
+   "cap": "Sach yeh hai. Asli gaddaar woh hai, jo dekh kar chup reh jaata hai.",
+   "pause_after": 0.8,
+   "speed": 0.95,
+   "slot": [
+    50,
+    54
+   ]
+  },
+  {
+   "id": "s21",
+   "g": "g21",
+   "B": "आपके परिवार का विभीषण कौन है?",
+   "A": "Aapke parivaar ka Vibhishana kaun hai?",
+   "cap": "Aapke parivaar ka Vibhishana kaun hai?",
+   "pause_after": 0.3,
+   "speed": 1.0,
+   "slot": [
+    54,
+    60
+   ]
+  },
+  {
+   "id": "s22",
+   "g": "g22",
+   "B": "कमेंट में लिखो।",
+   "A": "Comment mein likho.",
+   "cap": "Comment mein likho.",
+   "pause_after": 0,
+   "speed": 1.0
+  }
+ ]
+}
