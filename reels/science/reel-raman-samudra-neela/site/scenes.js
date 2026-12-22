@@ -6,7 +6,7 @@ function A(id){return SEN[id].a} function B(id){return SEN[id].b} function TKN(i
 var S=[0,A('g1b')-.1,A('g2a')-.1,A('g2b')-.1,A('g3a')-.1,A('g4a')-.1,A('g5a')-.1,TKN('g5b',1)-.1,A('g7a')-.1,A('g8a')-.1,A('g9a')-.1,A('g10a')-.1,A('g10b')-.1,B('g10b')+.12,TKN('g11a',4)-.1,60];
 var NS=15;
 var CLIPS={1:1,2:1,3:1,4:1,6:1,8:1,10:1,11:1,12:1,13:1,14:1};
-var SX=140,SY=300,SW=800,SH=1000, SC={};
+var SX=150,SY=300,SW=768,SH=1000, SC={};
 var RL=[.5,.5,.5,.5,.5,.5,.5]; // spectrum rail brightness per colour (the through-line), set by each scene
 function setRail(a){ for(var i=0;i<7;i++) RL[i]=a[i]; }
 // ---- chrome shared by footage scenes: table shadow, bezel, loupe corner marks, glass sheen, scrims, labels ----
@@ -19,7 +19,7 @@ function slide(t,loc,n,o){
   // glass sheen sweeping across the slide (transmitted light), never a wipe
   var p=((t/3.4)%1.5)-.25, cx=SX-200+(SW+400)*p; ctx.save(); ctx.beginPath(); ctx.rect(SX,SY,SW,SH); ctx.clip(); var sg=ctx.createLinearGradient(cx-90,0,cx+90,0); sg.addColorStop(0,'rgba(255,255,255,0)'); sg.addColorStop(.5,'rgba(255,255,255,.11)'); sg.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=sg; ctx.beginPath(); ctx.moveTo(cx-90,SY); ctx.lineTo(cx+250,SY); ctx.lineTo(cx+90,SY+SH); ctx.lineTo(cx-250,SY+SH); ctx.closePath(); ctx.fill(); ctx.restore();
   // loupe corner marks (signal blue)
-  ctx.save(); ctx.strokeStyle=C.blue; ctx.lineWidth=5; ctx.lineCap='square'; var L=46,m=18; [[SX,SY,-1,-1],[SX+SW,SY,1,-1],[SX,SY+SH,-1,1],[SX+SW,SY+SH,1,1]].forEach(function(c){ var x=c[0]+c[2]*m,y=c[1]+c[3]*m; ctx.beginPath(); ctx.moveTo(x-c[2]*L,y); ctx.lineTo(x,y); ctx.lineTo(x,y-c[3]*L); ctx.stroke(); }); ctx.restore();
+  ctx.save(); ctx.strokeStyle=C.blue; ctx.lineWidth=5; ctx.lineCap='square'; var L=46,m=-16; [[SX,SY,-1,-1],[SX+SW,SY,1,-1],[SX,SY+SH,-1,1],[SX+SW,SY+SH,1,1]].forEach(function(c){ var x=c[0]+c[2]*m,y=c[1]+c[3]*m; ctx.beginPath(); ctx.moveTo(x-c[2]*L,y); ctx.lineTo(x,y); ctx.lineTo(x,y-c[3]*L); ctx.stroke(); }); ctx.restore();
   T(o.tag||'AI VIDEO · ILLUSTRATIVE',SX+24,SY+34,{f:'Chivo',w:700,s:25,c:C.white,sh:1,ls:1.5,mw:SW-48});
   if(o.src){ var a=clamp(u(loc,.4,.4)); X(CX,SY+SH-36,1,0,a,function(){ T(o.src,SX+24,SY+SH-36,{f:'Hind',w:600,s:26,c:C.white,sh:1,mw:SW-48}); }); }
 }
@@ -65,9 +65,11 @@ SC[1]=function(t,l){ setRail([.3,1,.45,.3,.3,.3,.3]);
 };
 // ---------------------------------------------------------------- 2 the Nobel payoff, previewed
 SC[2]=function(t,l){ setRail([.3,.4,.3,.3,1,1,.3]);
-  k.head([[{t:'सवाल से'},{t:'नोबेल',k:1,c:C.amberS,sh:'#8a4304'}]],t,A('g1b')-.1+.05,{y:236,s:88});
+  k.head([[{t:'एक भारतीय,'},{t:'एक नोबेल',k:1,c:C.amberS,sh:'#8a4304'}]],t,A('g1b')-.1+.05,{y:236,s:70});
   slide(t,l,2,{});
-  var a=pop(t,TKN('g1b',1)-.05,.3); X(CX,1190,a.s,0,a.a,function(){ chip('एक भारतीय वैज्ञानिक',150,1160,{s:34,fill:C.ink2,shade:C.ink}); });
+  var tn=TKN('g1b',6); // gold burst + flash on the word "नोबेल" (physics: ballistic sparks, gravity)
+  var bu=t-tn; if(bu>0&&bu<1.4){ var bx=SX+SW/2,by=SY+470; ctx.save(); ctx.beginPath(); ctx.rect(SX,SY,SW,SH); ctx.clip(); for(var q=0;q<36;q++){ var an=q/36*6.2832+(q%3)*.3, sp=260+((q*53)%140), px=bx+Math.cos(an)*sp*bu, py=by+Math.sin(an)*sp*bu+420*bu*bu; ctx.globalAlpha=Math.max(0,1-bu/1.4); ctx.fillStyle=q%2?'#ffd25a':'#ffffff'; ctx.beginPath(); ctx.arc(px,py,5+(q%4),0,7); ctx.fill(); } ctx.globalAlpha=Math.max(0,.55*(1-bu/.22)); ctx.fillStyle='#fff'; ctx.fillRect(SX,SY,SW,SH); ctx.restore(); }
+  var a=pop(t,TKN('g1b',1)-.05,.3); X(CX,1190,a.s,0,a.a,function(){ chip('सी वी रमन · 1930 का नोबेल',150,1160,{s:32,fill:C.ink2,shade:C.ink,mw:700}); });
 };
 // ---------------------------------------------------------------- 3 the 1921 voyage
 SC[3]=function(t,l){ setRail([.3,.5,.4,.3,.3,.3,.3]);
@@ -95,9 +97,10 @@ SC[5]=function(t,l){ setRail([.3,1,.8,.3,.3,.3,.3]);
   // reflected ray: sun -> sea -> eye (mirror idea), drawn on the word "आईना"
   var cl=clamp(u(t,A('g3a')+.05,.45)); if(cl>0){ ctx.save(); ctx.beginPath(); ctx.rect(x0,skyY,w,skyH); ctx.clip(); ctx.globalAlpha=.85*cl; ctx.fillStyle='#ffffff'; [[0,90,150,44],[.5,200,190,52],[.85,140,120,36]].forEach(function(c,i){ var cx=x0+((c[0]*w+t*(16+i*7))%(w+260))-130, cy=skyY+c[1]; rrect(cx,cy,c[2],c[3],c[3]/2); ctx.fill(); rrect(cx+c[2]*.2,cy-c[3]*.5,c[2]*.5,c[3],c[3]/2); ctx.fill(); }); ctx.restore(); }
   var wv=clamp(u(t,A('g3a')+.2,.45)); if(wv>0){ ctx.save(); ctx.beginPath(); ctx.rect(x0,seaY,w,seaH); ctx.clip(); ctx.strokeStyle='rgba(255,255,255,'+(.3*wv)+')'; ctx.lineWidth=4; for(var kq=0;kq<6;kq++){ ctx.beginPath(); for(var xx=0;xx<=w;xx+=12){ var yy=seaY+28+kq*52+7*Math.sin(xx/38+t*2.2+kq*1.3); if(xx===0) ctx.moveTo(x0+xx,yy); else ctx.lineTo(x0+xx,yy); } ctx.stroke(); } ctx.restore(); }
-  var pr=eio(u(t,TKN('g3a',8)-.1,.9)); var sxp=x0+130,syp=skyY+90, hx=x0+w*.5, hy=seaY, ex=x0+w-90, ey=skyY+skyH*.55;
-  ctx.save(); ctx.lineWidth=8; ctx.lineCap='round'; ctx.strokeStyle='#e8a317'; ctx.beginPath(); ctx.moveTo(sxp,syp); var q1=Math.min(pr*2,1); ctx.lineTo(sxp+(hx-sxp)*q1,syp+(hy-syp)*q1); if(pr>.5){ var q2=(pr-.5)*2; ctx.lineTo(hx+(ex-hx)*q2,hy+(ey-hy)*q2); } ctx.stroke(); ctx.restore();
-  if(pr>.95){ photons([[sxp,syp],[hx,hy],[ex,ey]],t,230,4,'#fff3c4',9,1); ctx.fillStyle=C.ink; ctx.beginPath(); ctx.arc(ex,ey,18,0,7); ctx.fill(); ctx.fillStyle=C.white; ctx.beginPath(); ctx.arc(ex+3,ey,6,0,7); ctx.fill(); }
+  var pr=eio(u(t,A('g3a')+.7,.9)); var pr2=eio(u(t,TKN('g3a',8)-.15,.8)); var sxp=x0+130,syp=skyY+90, hx=x0+w*.5, hy=seaY, ex=hx+190, ey=hy-280;
+  ctx.save(); ctx.lineWidth=8; ctx.lineCap='round'; ctx.strokeStyle='#e8a317'; ctx.beginPath(); ctx.moveTo(sxp,syp); ctx.lineTo(sxp+(hx-sxp)*pr,syp+(hy-syp)*pr); if(pr2>0){ ctx.lineTo(hx+(ex-hx)*pr2,hy+(ey-hy)*pr2); } ctx.stroke(); ctx.restore();
+  if(pr>.9) photons([[sxp,syp],[hx,hy]],t,200,3,'#fff3c4',9,1);
+  if(pr2>.95){ photons([[hx,hy],[ex,ey]],t,200,3,'#fff3c4',9,1); ctx.fillStyle=C.ink; ctx.beginPath(); ctx.arc(ex,ey,18,0,7); ctx.fill(); ctx.fillStyle=C.white; ctx.beginPath(); ctx.arc(ex+3,ey,6,0,7); ctx.fill(); }
   // doubt: a red question stamp on "शक"
   stamp('शक?',CX,SY+SH-210,t,TKN('g3b',2)-.05,-5,C.red,92);
   srcline('स्रोत: Wikipedia · रैले की व्याख्या, जिस पर रमन ने सवाल उठाया (टियर B)',l,true);
@@ -134,7 +137,7 @@ SC[8]=function(t,l){ var tr=TKN('g5b',3), tb=TKN('g5b',9);
   k.head([[{t:'लाल गया,'},{t:'नीला',k:1},{t:'बचा'}]],t,TKN('g5b',1)-.05,{y:236,s:84});
   slide(t,l,8,{src:'स्रोत: Wikipedia · जल में लाल/नारंगी का अवशोषण (टियर B)',tag:'AI VIDEO · ILLUSTRATIVE'});
   // depth gauge on the right edge of the slide: seven bars sinking to different depths (qualitative, not to scale)
-  var bx=SX+SW-250, by=SY+110, bh=620, bw=26;
+  var bx=SX+44, by=SY+84, bh=300, bw=22;
   X(CX,by,1,0,clamp(u(t,TKN('g5b',1),.4)),function(){ ctx.fillStyle='rgba(6,12,24,.45)'; pcut(bx-30,by-30,bw*7+30+bw*.2*7+34,bh+60,18); ctx.fill();
     for(var i=0;i<7;i++){ var reach=[1,.97,.9,.72,.45,.28,.14][i]; var f=i>=3?(1-u(t,tr,.9)*(1-reach)*1.0):1; var hh=bh*(i<3?1:f); var x=bx+i*(bw+6); ctx.fillStyle=SP[i]; ctx.fillRect(x,by,bw,hh); }
     T('गहराई',bx-4,by+bh+34,{f:'Hind',w:600,s:26,c:C.white,sh:1}); T('पैमाना नहीं',bx+bw*7+40,by+bh+34,{f:'Hind',w:500,s:24,c:C.white,a:'right',sh:1,mw:200}); });
@@ -158,7 +161,7 @@ SC[9]=function(t,l){ setRail([.3,.4,.5,.3,.3,1,.3]);
   var ps=clamp(u(t,TKN('g7a',10),.5)); if(ps>0){ // many unchanged rays (same colour), fading
     for(var i=0;i<6;i++){ var ang=[-.7,-.35,.0,.35,.7,1.0][i]*1.2+.2, d=ps*(150+i*8); ctx.save(); ctx.globalAlpha=.85; ctx.strokeStyle='#e8a317'; ctx.lineWidth=5; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(fx+fw*.7,fy+fh*.5); ctx.lineTo(fx+fw*.7+Math.cos(ang)*d,fy+fh*.5+Math.sin(ang)*d); ctx.stroke(); ctx.restore(); } }
   var pn=eio(u(t,TKN('g7a',11),.8)); if(pn>0){ ctx.save(); ctx.strokeStyle=C.amber; ctx.lineWidth=11; ctx.lineCap='round'; ctx.shadowColor='rgba(255,138,31,.7)'; ctx.shadowBlur=18; ctx.beginPath(); ctx.moveTo(fx+fw*.5,fy+fh*.2); ctx.lineTo(fx+fw*.5+210*pn,fy+fh*.2-190*pn); ctx.stroke(); ctx.restore(); if(pn>.98) photons([[fx+fw*.5,fy+fh*.2],[fx+fw*.5+210,fy+fh*.2-190]],t,200,2,'#fff',8,1); }
-  var ln=pop(t,TKN('g7a',12)-.1,.3); X(CX,SY+SH-290,ln.s,0,ln.a,function(){ chip('नया रंग: बहुत ही कम कणों का',SX+40,SY+SH-330,{s:32,fill:C.amber,shade:C.amberS,c:C.ink,mw:720}); });
+  var ln=pop(t,TKN('g7a',12)-.1,.3); X(CX,SY+SH-290,ln.s,0,ln.a,function(){ chip('बहुत कम रोशनी बदलती है रंग',SX+40,SY+SH-330,{s:32,fill:C.amber,shade:C.amberS,c:C.ink,mw:720}); });
   // term card on "रमन प्रभाव"
   var tp=pop(t,A('g7b')-.05,.34); X(CX,SY+SH-190,tp.s,0,tp.a,function(){ card(SX+40,SY+SH-250,SW-100,150,{fill:C.ink,shade:'#050b16',edge:C.amber,bw:4,c:22}); T('THIS IS CALLED',SX+70,SY+SH-218,{f:'Chivo',w:700,s:24,c:C.amber,ls:2}); T('रमन प्रभाव',SX+70,SY+SH-160,{f:'Yatra',w:400,s:66,c:C.white}); T('Raman effect',SX+SW-90,SY+SH-160,{f:'Chivo',w:500,s:28,c:C.white,a:'right'}); });
   srcline('स्रोत: Wikipedia · रमन व कृष्णन, Nature 1928 (टियर B)',l,true);
@@ -173,7 +176,7 @@ SC[10]=function(t,l){ setRail([.3,.3,.3,.3,.4,1,.3]);
   X(CX,y0+dy*2.5,lit.s,0,lit.a,function(){ var px=x0+31*dx+dx/2,py=y0+3*dy+dy/2; ctx.save(); ctx.shadowColor='rgba(255,138,31,.9)'; ctx.shadowBlur=26; ctx.fillStyle=C.amber; ctx.beginPath(); ctx.arc(px,py,13,0,7); ctx.fill(); ctx.restore(); });
   var cn=u(t,TKN('g8a',4),B('g8a')-TKN('g8a',4)); var val=Math.round(eo(cn)*1000000); var s=String(val).replace(/(\d)(?=(\d\d)+\d$)/g,'$1,').replace(/^(\d+?)(\d{3})$/,'$1,$2'); // lakh grouping below
   function lakh(n){ var s=String(n); if(s.length<=3) return s; var last=s.slice(-3), rest=s.slice(0,-3); return rest.replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+last; }
-  X(CX,SY+160,1,0,pa,function(){ T(lakh(val),SX+40,SY+150,{f:'Chivo',w:700,s:84,c:C.white,sh:1,mw:SW-80}); T('कण : 1',SX+40,SY+226,{f:'Hind',w:600,s:34,c:C.white,sh:1}); });
+  X(CX,SY+160,1,0,pa,function(){ T(lakh(val),SX+40,SY+150,{f:'Chivo',w:700,s:84,c:C.white,sh:1,mw:SW-80}); T('प्रकाश-कण : 1',SX+40,SY+226,{f:'Hind',w:600,s:34,c:C.white,sh:1}); });
 };
 // ---------------------------------------------------------------- 11 1930 Nobel
 SC[11]=function(t,l){ setRail([.4,.4,.4,.4,1,1,.4]);
@@ -185,7 +188,7 @@ SC[11]=function(t,l){ setRail([.4,.4,.4,.4,1,1,.4]);
 SC[12]=function(t,l){ setRail([.5,1,.5,.5,.5,.5,.5]);
   k.head([[{t:'राष्ट्रीय'},{t:'विज्ञान दिवस',k:1}]],t,A('g10a')-.05,{y:236,s:80});
   slide(t,l,12,{src:'स्रोत: Wikipedia · 28 फ़रवरी 1928 की खोज की याद में (टियर B)'});
-  var a=pop(t,TKN('g10a',1)-.05,.34); X(CX,1130,a.s,0,a.a,function(){ card(150,1066,230,136,{fill:C.paper,shade:C.paperS,edge:C.ink2,bw:3,c:16}); ctx.fillStyle=C.red; ctx.fillRect(153,1069,224,34); T('FEB',265,1086,{f:'Chivo',w:700,s:24,c:C.white,a:'center'}); T('28',265,1155,{f:'Chivo',w:700,s:70,c:C.ink,a:'center'}); T('हर साल',410,1134,{f:'Hind',w:600,s:34,c:C.white,sh:1}); });
+  var a=pop(t,TKN('g10a',1)-.05,.34); X(CX,1130,a.s,0,a.a,function(){ card(150,1066,230,136,{fill:C.paper,shade:C.paperS,edge:C.ink2,bw:3,c:16}); ctx.fillStyle=C.red; ctx.fillRect(153,1069,224,34); T('FEB',265,1086,{f:'Chivo',w:700,s:24,c:C.white,a:'center'}); T('28',265,1155,{f:'Chivo',w:700,s:70,c:C.ink,a:'center'}); ctx.fillStyle='rgba(6,12,24,.7)'; pcut(398,1100,170,66,14); ctx.fill(); T('हर साल',483,1134,{f:'Hind',w:600,s:34,c:C.white,a:'center'}); });
 };
 // ---------------------------------------------------------------- 13 send it to a friend
 SC[13]=function(t,l){ setRail([.4,.4,.4,.8,.8,.4,.4]);
@@ -208,6 +211,7 @@ SC[15]=function(t,l){ setRail([.7,.7,.7,.7,.7,.7,.7]); var T0=S[14];
   var p=pop(t,T0+.05,.35), R=165, cy=560, pulse=(t*.9)%1;
   X(CX,cy,p.s,0,p.a,function(){ ctx.save(); ctx.shadowColor='rgba(15,27,45,.35)'; ctx.shadowBlur=30; ctx.shadowOffsetY=12; ctx.fillStyle=C.dark; ctx.beginPath(); ctx.arc(CX,cy,R+26,0,7); ctx.fill(); ctx.restore(); ctx.save(); ctx.beginPath(); ctx.arc(CX,cy,R,0,7); ctx.clip(); ctx.drawImage(PIMG,CX-R,cy-R,R*2,R*2); ctx.restore(); ctx.beginPath(); ctx.arc(CX,cy,R+10,0,7); ctx.lineWidth=14; ctx.strokeStyle=C.lime; ctx.stroke(); });
   ctx.save(); ctx.globalAlpha=(1-pulse)*.6; ctx.beginPath(); ctx.arc(CX,cy,R+34+pulse*90,0,7); ctx.lineWidth=6; ctx.strokeStyle=C.blue; ctx.stroke(); ctx.restore();
+  for(var oq=0;oq<7;oq++){ var oa=t*1.1+oq*(6.2832/7), ox=CX+Math.cos(oa)*(R+62), oy=cy+Math.sin(oa)*(R+62); ctx.save(); ctx.globalAlpha=p.a*.95; ctx.fillStyle=SP[oq]; ctx.shadowColor=SP[oq]; ctx.shadowBlur=12; ctx.beginPath(); ctx.arc(ox,oy,10,0,7); ctx.fill(); ctx.restore(); }
   var s='nerdlogic.co', n=Math.floor(clamp((t-(T0+.3))/.8)*s.length); var cur=((t*2)%1<.5)?'▌':'';
   X(CX,830,1,0,clamp(u(t,T0+.25,.2)),function(){ ctx.fillStyle=C.dark; pcut(150,770,768,120,30); ctx.fill(); T(s.slice(0,n)+(n<s.length||t<59.5?cur:''),CX,832,{f:'Hind',w:600,s:68,c:C.lime,a:'center'}); });
   [['LIKE',T0+.5],['SHARE',T0+.85],['SUBSCRIBE',T0+1.2]].forEach(function(b,i){ var p2=pop(t,b[1],.3),pl=1+.04*Math.sin((t-b[1])*8+i*1.7); var x=[150,392,634][i],w=[236,236,284][i];

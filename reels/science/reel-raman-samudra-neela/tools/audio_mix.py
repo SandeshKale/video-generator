@@ -115,7 +115,7 @@ mus = music - carve*.5*duck
 MUS_GAIN = .74; DUCK = .62   # raised bed (was .6 / .88: voice over bed median 29.5 dB, too quiet); a limiter below keeps it >= BED_MIN dB under the voice
 mus = mus*MUS_GAIN*(1-DUCK*duck)
 sfx_g = .55*(1-.8*duck)
-BED_MIN = 16.5
+BED_MIN = 17.5
 def rms_env(x, w=.25): return np.sqrt(np.maximum(0, uniform_filter1d(x.astype('float64')**2, sec(w)))).astype('float32')
 rv_ = rms_env(voice); rb_ = rms_env(mus + sfx*sfx_g)
 ratio_db = 20*np.log10((rv_+1e-9)/(rb_+1e-9))
