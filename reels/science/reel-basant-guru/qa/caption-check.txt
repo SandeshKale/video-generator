@@ -1,0 +1,3 @@
+facebook caption characters (hashtags included): 224 (< 250 required)
+alt text characters: 812 (<= 1000)
+instagram hashtags: ['#Jupiter', '#BasantPanchami', '#SkyWatching', '#ScienceInHindi', '#nerdlogic'] = 5
