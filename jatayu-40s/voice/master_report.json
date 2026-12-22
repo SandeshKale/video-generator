@@ -1,0 +1,316 @@
+{
+ "sample_rate": 48000,
+ "samples": 1920000,
+ "duration_s": 40.0,
+ "lufs": -16.0,
+ "true_peak_dbtp": -1.5,
+ "lufs_before_norm": -23.32,
+ "fits_40s": true,
+ "speech_end": 39.8,
+ "silence_pct": 34.0,
+ "groups": [
+  {
+   "gid": "g1",
+   "start": -0.001,
+   "len": 5.29,
+   "pauses": [
+    {
+     "after": "के",
+     "kind": "C",
+     "gap": 0.0,
+     "added": 0,
+     "note": "no silence, skipped"
+    },
+    {
+     "after": "रोके",
+     "kind": "C",
+     "gap": 0.0,
+     "added": 0,
+     "note": "no silence, skipped"
+    },
+    {
+     "after": "था।",
+     "kind": "S",
+     "gap": 0.0,
+     "added": 0,
+     "note": "no silence, skipped"
+    }
+   ]
+  },
+  {
+   "gid": "g2",
+   "start": 5.651,
+   "len": 4.02,
+   "pauses": [
+    {
+     "after": "चला,",
+     "kind": "S",
+     "gap": 0.1,
+     "added": 0.46
+    },
+    {
+     "after": "सुनी",
+     "kind": "C",
+     "gap": 0.0,
+     "added": 0,
+     "note": "no silence, skipped"
+    }
+   ]
+  },
+  {
+   "gid": "g3",
+   "start": 10.042,
+   "len": 2.37,
+   "pauses": [
+    {
+     "after": "तोड़ा",
+     "kind": "C",
+     "gap": 0.0,
+     "added": 0,
+     "note": "no silence, skipped"
+    },
+    {
+     "after": "से",
+     "kind": "C",
+     "gap": 0.0,
+     "added": 0,
+     "note": "no silence, skipped"
+    },
+    {
+     "after": "से",
+     "kind": "C",
+     "gap": 0.0,
+     "added": 0.25
+    }
+   ]
+  },
+  {
+   "gid": "g4",
+   "start": 14.992,
+   "len": 4.25,
+   "pauses": [
+    {
+     "after": "वार",
+     "kind": "S",
+     "gap": 0.0,
+     "added": 0.61
+    },
+    {
+     "after": "तल्वार।",
+     "kind": "S",
+     "gap": 0.0,
+     "added": 0,
+     "note": "no silence, skipped"
+    }
+   ]
+  },
+  {
+   "gid": "g5",
+   "start": 20.0,
+   "len": 1.57,
+   "pauses": []
+  },
+  {
+   "gid": "g6",
+   "start": 23.781,
+   "len": 2.75,
+   "pauses": [
+    {
+     "after": "कहा",
+     "kind": "C",
+     "gap": 0.0,
+     "added": 0,
+     "note": "no silence, skipped"
+    }
+   ]
+  },
+  {
+   "gid": "g7",
+   "start": 26.792,
+   "len": 1.86,
+   "pauses": []
+  },
+  {
+   "gid": "g8",
+   "start": 28.901,
+   "len": 3.37,
+   "pauses": [
+    {
+     "after": "पक्षी",
+     "kind": "C",
+     "gap": 0.0,
+     "added": 0,
+     "note": "no silence, skipped"
+    }
+   ]
+  },
+  {
+   "gid": "g9",
+   "start": 32.477,
+   "len": 3.07,
+   "pauses": [
+    {
+     "after": "आवाज",
+     "kind": "C",
+     "gap": 0.0,
+     "added": 0,
+     "note": "no silence, skipped"
+    },
+    {
+     "after": "है",
+     "kind": "C",
+     "gap": 0.0,
+     "added": 0.26
+    }
+   ]
+  },
+  {
+   "gid": "g10",
+   "start": 35.806,
+   "len": 4.11,
+   "pauses": [
+    {
+     "after": "कीजिए",
+     "kind": "C",
+     "gap": 0.0,
+     "added": 0,
+     "note": "no silence, skipped"
+    },
+    {
+     "after": "कीजिए",
+     "kind": "S",
+     "gap": 0.0,
+     "added": 0.59
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "L1",
+   "shot": 1,
+   "shot_t": 0.0,
+   "start": 0.04,
+   "end": 1.587,
+   "offset": 0.04,
+   "text": "रावण सीता को लेकर भाग रहा था।"
+  },
+  {
+   "id": "L2",
+   "shot": 2,
+   "shot_t": 2.5,
+   "start": 1.942,
+   "end": 5.14,
+   "offset": -0.56,
+   "text": "आसमान में कोई नहीं था जो रोके — सिवाय एक बूढ़े गिद्ध के, जटायु।"
+  },
+  {
+   "id": "L3",
+   "shot": 3,
+   "shot_t": 5.0,
+   "start": 5.69,
+   "end": 7.969,
+   "offset": 0.69,
+   "text": "जटायु ने सीता की आवाज़ सुनी, और उड़ चला।"
+  },
+  {
+   "id": "L4",
+   "shot": 4,
+   "shot_t": 7.5,
+   "start": 8.472,
+   "end": 9.529,
+   "offset": 0.97,
+   "text": "रावण के सामने आ गया।"
+  },
+  {
+   "id": "L5",
+   "shot": 5,
+   "shot_t": 10.0,
+   "start": 10.079,
+   "end": 12.265,
+   "offset": 0.08,
+   "text": "पंजों से, चोंच से — धनुष तोड़ा, रथ तोड़ा।"
+  },
+  {
+   "id": "L6",
+   "shot": 7,
+   "shot_t": 15.0,
+   "start": 15.04,
+   "end": 16.764,
+   "offset": 0.04,
+   "text": "पर रावण के पास थी चंद्रहास तलवार।"
+  },
+  {
+   "id": "L7",
+   "shot": 8,
+   "shot_t": 17.5,
+   "start": 17.173,
+   "end": 19.136,
+   "offset": -0.33,
+   "text": "एक ही वार... पंख कट गए।"
+  },
+  {
+   "id": "L8",
+   "shot": 9,
+   "shot_t": 20.0,
+   "start": 20.04,
+   "end": 21.414,
+   "offset": 0.04,
+   "text": "जटायु ज़मीन पर गिर पड़ा।"
+  },
+  {
+   "id": "L9",
+   "shot": 11,
+   "shot_t": 25.0,
+   "start": 23.82,
+   "end": 26.43,
+   "offset": -1.18,
+   "text": "आखिरी साँस में कहा — रावण सीता को लंका ले गया है।"
+  },
+  {
+   "id": "L10",
+   "shot": 12,
+   "shot_t": 27.5,
+   "start": 26.83,
+   "end": 28.547,
+   "offset": -0.67,
+   "text": "और राम की गोद में प्राण त्याग दिए।"
+  },
+  {
+   "id": "L11",
+   "shot": 13,
+   "shot_t": 30.0,
+   "start": 28.947,
+   "end": 32.147,
+   "offset": -1.05,
+   "text": "एक बूढ़ा पक्षी, जिसने राजा से लड़ने में एक पल भी नहीं सोचा।"
+  },
+  {
+   "id": "L12",
+   "shot": 14,
+   "shot_t": 32.5,
+   "start": 32.547,
+   "end": 35.45,
+   "offset": 0.05,
+   "text": "फिल्म में यही सीन सबसे बड़ा है — आवाज़, अनुपम खेर।"
+  },
+  {
+   "id": "L13",
+   "shot": 15,
+   "shot_t": 35.0,
+   "start": 35.85,
+   "end": 37.362,
+   "offset": 0.85,
+   "text": "कहानी छू गई, तो शेयर कीजिए।"
+  },
+  {
+   "id": "L14",
+   "shot": 16,
+   "shot_t": 37.5,
+   "start": 37.887,
+   "end": 39.8,
+   "offset": 0.39,
+   "text": "फॉलो कीजिए, nerdlogic.co।"
+  }
+ ]
+}
