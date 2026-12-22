@@ -56,7 +56,7 @@ html,body{width:1080px;height:1920px;background:#1B0F1F;overflow:hidden}
 #cap .pill b.done{color:#e6d9c4}
 #cap .acc{height:5px;background:var(--mag);border-radius:3px;margin-top:8px}
 #ai{left:150px;top:156px}
-#ai span{display:block;font-family:KD,sans-serif;font-weight:600;font-size:30px;white-space:nowrap;letter-spacing:.04em;color:var(--teal);border:2px solid rgba(0,194,168,.7);border-radius:8px;padding:3px 12px 1px;background:rgba(27,15,31,.62)}
+#ai span{display:block;font-family:KD,sans-serif;font-weight:600;font-size:34px;white-space:nowrap;letter-spacing:.04em;color:var(--teal);border:2px solid rgba(0,194,168,.7);border-radius:8px;padding:3px 12px 1px;background:rgba(27,15,31,.62)}
 </style></head>
 <body>
 <div id="st">
@@ -82,7 +82,7 @@ var SHOTS = [
  { f: 's09', off: 3.4, tint: '#a898d0', sc: 1.12, drift: .04, dark: .18 },          // 1  villain teaser, darkened silhouette
  { f: 's02', off: 0.3, tint: '#ffe0d0', sc: 1.04, drift: .05 },                     // 2  old cinema, projector beam
  { f: 's20', off: 0.3, tint: '#fff0dc', sc: 1.04, drift: .04 },                     // 3  audience laughing
- { f: 's05', off: 1.0, tint: '#ffeedd', sc: 1.06, drift: .03 },                     // 4  car chaos (grounded window 1.0-3.4 s; the car is airborne at 0-0.5 s and from 3.5 s)
+ { f: 's05', off: 0.7, tint: '#ffeedd', sc: 1.06, drift: .03 },                     // 4  car chaos (grounded window 1.0-3.4 s; the car is airborne at 0-0.5 s and from 3.5 s)
  { f: 's03', off: 0.3, tint: '#fff2e4', sc: 1.04, drift: .04 },                     // 5  mansion slapstick
  { f: 's07', off: 0.0, tint: '#fff0e0', sc: 1.04, drift: .04 },                     // 6  homecoming hug
  { f: 's15', off: 0.2, tint: '#f6f0e6', sc: 1.05, drift: .04 },                     // 7  jeep road trip
@@ -90,7 +90,7 @@ var SHOTS = [
  { f: 's07', off: 3.0, tint: '#ffe6d6', sc: 1.16, flip: true, drift: .03 },         // 9  hug, mirrored punch-in
  { f: 's09', off: 0.3, tint: '#ece0ff', sc: 1.04, drift: .04, dark: .5 },                     // 10 villain placeholder walks in
  { f: 's09', off: 2.9, tint: '#ffd6ea', sc: 1.32, flip: true, oy: 60, drift: .04, dark: .5 }, // 11 villain placeholder punch-in
- { f: 's05', off: 1.0, tint: '#ffe9d2', sc: 1.16, flip: true, drift: .02 },         // 12 car chaos, mirrored punch-in (grounded window 1.0-3.4 s)
+ { f: 's05', off: 0.7, tint: '#ffe9d2', sc: 1.16, flip: true, drift: .02 },         // 12 car chaos, mirrored punch-in (grounded window 1.0-3.4 s)
  { f: 's12', off: 0.2, tint: '#fff0e2', sc: 1.04, drift: .04 },                     // 13 three lookalikes pointing
  { f: 's17', off: 0.2, tint: '#fff0de', sc: 1.04, drift: .04 },                     // 14 dinner chaos
  { f: 's03', off: 3.0, tint: '#ffe4ea', sc: 1.14, flip: true, drift: .03 },         // 15 slapstick, mirrored
@@ -186,10 +186,12 @@ function ticketIn(el, t, a, t1) { pop(el, t, a); exitF(el, t, t1); }
   var a = cue(1, WS('g1', 12)), t1 = sb(1) + .05;
   var b = burst('mg', '<div class="yd" style="font-size:62px;line-height:1.1">रहस्यमयी<br>एंट्री?</div>', 380, 380, 'left:170px;top:760px');
   ovEl(sa(1), t1, b, function (t, e) { spin(e, t, a, -7); exitF(e, t, t1); });
+  var d = H('div', 'kd', 'प्रतीकात्मक AI दृश्य · असली लुक नहीं', 'left:150px;top:1130px;font-size:34px;font-weight:600;color:#FFF4E0;background:rgba(27,15,31,.82);padding:6px 14px 2px;border-radius:8px;border:2px solid rgba(255,46,136,.7);white-space:nowrap');
+  ovEl(sa(1), t1, d, function (t, e) { e.style.opacity = 1; exitF(e, t, t1); });
 })();
 // 2: title ticket + date chip
 (function () {
-  var t1 = sb(2) + .05;
+  var t1 = sb(2) - .02;
   var w = tkt('mg', '<div class="lab" style="color:#ffd23f">अब सिनेमाघरों की ओर</div><div class="yd" style="font-size:92px">गोलमाल 5</div>', '<div class="bg" style="font-size:22px">JAN</div><div class="bg" style="font-size:58px;margin-top:4px">08</div>', 'left:150px;top:300px');
   ovEl(sa(2), t1, w, function (t, e) { ticketIn(e, t, sa(2) + .1, t1); });
   var c = tkt('', '<div class="kd" style="font-size:46px">8 जनवरी को रिलीज़</div>', null, 'left:180px;top:560px');
@@ -197,13 +199,13 @@ function ticketIn(el, t, a, t1) { pop(el, t, a); exitF(el, t, t1); }
 })();
 // 3: Rohit Shetty since 2006
 (function () {
-  var t1 = sb(3) + .05;
+  var t1 = sb(3) - .02;
   var w = tkt('dk', '<div class="lab" style="color:#00C2A8">डायरेक्टर</div><div class="yd" style="font-size:72px">रोहित शेट्टी</div>', '<div class="lab" style="color:#1B0F1F">से</div><div class="bg" style="font-size:44px;margin-top:6px;color:#1B0F1F">2006</div>', 'left:150px;top:300px');
   ovEl(sa(3), t1, w, function (t, e) { ticketIn(e, t, cue(3, WS('g2', 7)), t1); });
 })();
 // 4-5: cast list card (names light up as spoken), then "poori gang" chip
 (function () {
-  var t0 = sa(4), t1 = sb(5) + .05;
+  var t0 = sa(4), t1 = sb(5) - .02;
   var N = ['अजय', 'अरशद', 'तुषार', 'श्रेयस', 'कुणाल'];
   var body = '<div class="lab" style="color:#b3135d;margin-bottom:8px">वापस आ रही गैंग</div><div style="display:flex;flex-wrap:wrap;gap:6px 26px;width:560px">' + N.map(function (n, i) { return '<span class="yd" id="cn' + i + '" style="font-size:58px">' + n + '</span>'; }).join('') + '</div>';
   var w = tkt('', body, null, 'left:150px;top:290px');
@@ -217,7 +219,7 @@ function ticketIn(el, t, a, t1) { pop(el, t, a); exitF(el, t, t1); }
 })();
 // 6: big news: Sharman wapas
 (function () {
-  var t1 = sb(6) + .05;
+  var t1 = sb(6) - .02;
   var b = burst('', '<div class="kd" style="font-size:40px;line-height:1">बड़ी<br>खबर!</div>', 250, 250, 'left:630px;top:250px');
   ovEl(sa(6), t1, b, function (t, e) { spin(e, t, sa(6) + .05, 8); exitF(e, t, t1); });
   var w = tkt('mg', '<div class="yd" style="font-size:78px">शरमन जोशी</div><div class="kd" style="font-size:46px;color:#FFD23F">वापस!</div>', null, 'left:150px;top:470px');
@@ -225,13 +227,13 @@ function ticketIn(el, t, a, t1) { pop(el, t, a); exitF(el, t, t1); }
 })();
 // 7: Laxman in the first film
 (function () {
-  var t1 = sb(7) + .05;
+  var t1 = sb(7) - .02;
   var w = tkt('', '<div class="lab" style="color:#b3135d">पहली गोलमाल</div><div class="yd" style="font-size:80px">लक्ष्मण</div>', '<div class="bg" style="font-size:44px">2006</div>', 'left:150px;top:300px');
   ovEl(sa(7), t1, w, function (t, e) { ticketIn(e, t, cue(7, WS('g4', 0)), t1); });
 })();
 // 8: timeline 2006 -> 2027, three films without him
 (function () {
-  var t0 = sa(8), t1 = sb(8) + .05;
+  var t0 = sa(8), t1 = sb(8) - .02;
   var Y = [['2006', 1], ['2008', 0], ['2010', 0], ['2017', 0], ['2027', 1]];
   var box = H('div', null, null, 'left:150px;top:300px;width:770px;height:300px');
   var line = H('div', null, null, 'position:absolute;left:70px;top:96px;height:6px;width:0;background:#FFF4E0;border-radius:3px', box);
@@ -253,37 +255,37 @@ function ticketIn(el, t, a, t1) { pop(el, t, a); exitF(el, t, t1); }
 })();
 // 9: back in the gang after 20 years
 (function () {
-  var t1 = sb(9) + .05;
+  var t1 = sb(9) - .02;
   var w = tkt('', '<div class="kd" style="font-size:44px;color:#b3135d">20 साल बाद</div><div class="yd" style="font-size:70px">फिर गैंग में</div>', '<div class="bg" style="font-size:40px">2027</div>', 'left:150px;top:300px');
   ovEl(sa(9), t1, w, function (t, e) { ticketIn(e, t, cue(9, WS('g4', 11)), t1); });
 })();
 // 10: Akshay Kumar name card, with the placeholder disclaimer
 (function () {
-  var t1 = sb(10) + .05;
-  var w = tkt('dk', '<div class="lab" style="color:#FF2E88">ट्रेलर में नहीं दिखे</div><div class="yd" style="font-size:80px">अक्षय कुमार</div>', null, 'left:150px;top:300px');
+  var t1 = sb(10) - .02;
+  var w = tkt('dk', '<div class="lab" style="color:#FF2E88">ट्रेलर में नहीं दिखे</div><div class="yd" style="font-size:80px">अक्षय कुमार</div>', null, 'left:150px;top:930px');
   ovEl(sa(10), t1, w, function (t, e) { ticketIn(e, t, cue(10, WS('g5', 3)), t1); });
-  var d = H('div', 'kd', 'प्रतीकात्मक AI दृश्य · असली लुक नहीं', 'left:150px;top:560px;font-size:30px;font-weight:600;color:#FFF4E0;background:rgba(27,15,31,.78);padding:6px 14px 2px;border-radius:8px;border:2px solid rgba(255,46,136,.7);white-space:nowrap');
-  ovEl(sa(10), t1, d, function (t, e) { ticketIn(e, t, cue(10, WS('g5', 3)) + .15, t1); });
+  var d = H('div', 'kd', 'प्रतीकात्मक AI दृश्य · असली लुक नहीं', 'left:150px;top:1150px;font-size:34px;font-weight:600;color:#FFF4E0;background:rgba(27,15,31,.82);padding:6px 14px 2px;border-radius:8px;border:2px solid rgba(255,46,136,.7);white-space:nowrap');
+  ovEl(sa(10), t1, d, function (t, e) { ticketIn(e, t, sa(10) + .05, t1); });
 })();
 // 11: reportedly a comic villain
 (function () {
-  var t1 = sb(11) + .05;
+  var t1 = sb(11) - .02;
   var b = burst('', '<div class="kd" style="font-size:34px;line-height:1.05">मेकर्स ने<br>छुपा रखा</div>', 270, 270, 'left:612px;top:250px');
   ovEl(sa(11), t1, b, function (t, e) { spin(e, t, cue(11, WS('g5', 9)), -6); exitF(e, t, t1); });
   var w = tkt('mg', '<div class="yd" style="font-size:80px">ट्रेलर में नहीं!</div>', null, 'left:150px;top:900px');
   ovEl(sa(11), t1, w, function (t, e) { ticketIn(e, t, cue(11, WS('g5', 6)), t1); });
-  var d = H('div', 'kd', 'प्रतीकात्मक AI दृश्य · असली लुक नहीं', 'left:150px;top:1070px;font-size:30px;font-weight:600;color:#FFF4E0;background:rgba(27,15,31,.78);padding:6px 14px 2px;border-radius:8px;border:2px solid rgba(255,46,136,.7);white-space:nowrap');
+  var d = H('div', 'kd', 'प्रतीकात्मक AI दृश्य · असली लुक नहीं', 'left:150px;top:1070px;font-size:34px;font-weight:600;color:#FFF4E0;background:rgba(27,15,31,.82);padding:6px 14px 2px;border-radius:8px;border:2px solid rgba(255,46,136,.7);white-space:nowrap');
   ovEl(sa(11), t1, d, function (t, e) { e.style.opacity = eo(u(t, sa(11), sa(11) + .2)); exitF(e, t, t1); });
 })();
 // 12: gang vs villain
 (function () {
-  var t1 = sb(12) + .05;
+  var t1 = sb(12) - .02;
   var w = tkt('', '<div class="yd" style="font-size:78px">अक्षय <span style="color:#FF2E88">कहाँ</span> हैं?</div>', null, 'left:150px;top:300px');
   ovEl(sa(12), t1, w, function (t, e) { ticketIn(e, t, sa(12) + .15, t1); });
 })();
 // 13: three Laxmans together
 (function () {
-  var t1 = sb(13) + .05;
+  var t1 = sb(13) - .02;
   var w = tkt('', '<div class="lab" style="color:#b3135d">गोलमाल के तीनों</div><div class="yd" style="font-size:80px">लक्ष्मण</div>', '<div class="bg" style="font-size:72px">×3</div>', 'left:150px;top:300px');
   ovEl(sa(13), t1, w, function (t, e) { ticketIn(e, t, cue(13, WS('g6', 0)), t1); });
   var b = burst('tl', '<div class="kd" style="font-size:40px;line-height:1.05">पहली बार<br>साथ</div>', 280, 280, 'left:610px;top:600px');
@@ -291,13 +293,13 @@ function ticketIn(el, t, a, t1) { pop(el, t, a); exitF(el, t, t1); }
 })();
 // 14: Rohit Shetty madness
 (function () {
-  var t1 = sb(14) + .05;
+  var t1 = sb(14) - .02;
   var b = burst('mg', '<div class="kd" style="font-size:36px;line-height:1.05">रोहित शेट्टी<br>का पागलपन</div>', 360, 360, 'left:360px;top:300px');
   ovEl(sa(14), t1, b, function (t, e) { spin(e, t, cue(14, WS('g6', 10)), -5); exitF(e, t, t1); });
 })();
 // 15: story hidden, chaos certain
 (function () {
-  var t1 = sb(15) + .05;
+  var t1 = sb(15) - .02;
   var a1 = tkt('dk', '<div class="kd" style="font-size:46px">कहानी: <span style="color:#00C2A8">छुपी</span></div>', null, 'left:150px;top:300px');
   var a2 = tkt('mg', '<div class="kd" style="font-size:46px">हंगामा: <span style="color:#FFD23F">पक्का</span></div>', null, 'left:330px;top:440px');
   ovEl(sa(15), t1, a1, function (t, e) { ticketIn(e, t, cue(15, WS('g6', 15)), t1); });
@@ -305,13 +307,13 @@ function ticketIn(el, t, a, t1) { pop(el, t, a); exitF(el, t, t1); }
 })();
 // 16: tomorrow in cinemas
 (function () {
-  var t1 = sb(16) + .05;
+  var t1 = sb(16) - .02;
   var w = tkt('mg', '<div class="lab" style="color:#FFD23F">ट्रेलर आ गया</div><div class="yd" style="font-size:72px">अक्षय गायब!</div>', '<div class="bg" style="font-size:22px">JAN</div><div class="bg" style="font-size:56px;margin-top:4px">08</div>', 'left:150px;top:300px');
   ovEl(sa(16), t1, w, function (t, e) { ticketIn(e, t, cue(16, WS('g7', 0)), t1); });
 })();
 // 17: friend, foe or the biggest golmaal
 (function () {
-  var t1 = sb(17) + .05;
+  var t1 = sb(17) - .02;
   var O = [['दोस्त?', '', 5, 150, 300], ['दुश्मन?', 'mg', 6, 420, 420], ['या गोलमाल?', 'dk', 7, 220, 560]];
   O.forEach(function (o) {
     var w = tkt(o[1], '<div class="yd" style="font-size:60px">' + o[0] + '</div>', null, 'left:' + o[3] + 'px;top:' + o[4] + 'px');
@@ -320,31 +322,31 @@ function ticketIn(el, t, a, t1) { pop(el, t, a); exitF(el, t, t1); }
 })();
 // 18: the question
 (function () {
-  var t1 = sb(18) + .05;
+  var t1 = sb(18) - .02;
   var w = tkt('', '<div class="yd" style="font-size:66px;width:585px;line-height:1.15">अक्षय को ट्रेलर से <span style="color:#d0145f">क्यों छुपाया?</span></div>', '<div class="bg" style="font-size:80px">?</div>', 'left:150px;top:300px');
   ovEl(sa(18), t1, w, function (t, e) { ticketIn(e, t, cue(18, WS('g8', 4)), t1); });
 })();
 // 19: comment
 (function () {
-  var t1 = sb(19) + .05;
+  var t1 = sb(19) - .02;
   var b = burst('', '<div class="kd" style="font-size:44px;line-height:1.05">कमेंट में<br>बताओ</div>', 340, 340, 'left:370px;top:330px');
   ovEl(sa(19), t1, b, function (t, e) { spin(e, t, cue(19, WS('g8', 11)), -6); exitF(e, t, t1); });
 })();
 // 20: send to a friend
 (function () {
-  var t1 = sb(20) + .05;
+  var t1 = sb(20) - .02;
   var w = tkt('mg', '<div class="yd" style="font-size:66px">दोस्त को भेजो</div><div class="kd" style="font-size:38px;color:#FFD23F">जो गोलमाल का फ़ैन है</div>', '<div class="bg" style="font-size:60px">&gt;</div>', 'left:150px;top:300px');
   ovEl(sa(20), t1, w, function (t, e) { ticketIn(e, t, cue(20, WS('g8', 14)), t1); });
 })();
 // 21: loop echo, release date stamp
 (function () {
-  var t1 = sb(21) + .05;
+  var t1 = sb(21) - .02;
   var s = H('div', null, '<div class="yd" style="font-size:90px;color:#FF2E88;line-height:1.15">8 जनवरी</div><div class="bg" style="font-size:30px;color:#FF2E88;margin-top:10px;letter-spacing:.12em">GOLMAAL 5</div>', 'left:270px;top:330px;padding:22px 40px 18px;border:8px solid #FF2E88;border-radius:18px;text-align:center;background:rgba(255,244,224,.9)');
   ovEl(sa(21), t1, s, function (t, e) { var x = u(t, sa(21) + .15, sa(21) + .45); var k = eb(x); e.style.opacity = clamp(x * 3, 0, 1); e.style.transform = 'rotate(' + (-8 + 2 * Math.sin(t * 1.7)) + 'deg) scale(' + (1.8 - .8 * k) + ')'; exitF(e, t, t1); });
 })();
 // 22: like / share / subscribe
 (function () {
-  var t1 = sb(22) + .1;
+  var t1 = sb(22) - .1;
   var row = H('div', null, null, 'left:150px;top:330px;width:780px;display:flex;gap:22px'); row.dataset.d = 'flex';
   var B = [['लाइक', 24, 200], ['शेयर', 25, 200], ['सब्सक्राइब', 27, 310]];
   var els = B.map(function (b) { return H('div', 'kd', b[0], 'width:' + b[2] + 'px;height:104px;border-radius:52px;background:#FFF4E0;color:#1B0F1F;font-size:44px;display:flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:0 10px 20px rgba(0,0,0,.5)', row); });
@@ -356,7 +358,7 @@ function ticketIn(el, t, a, t1) { pop(el, t, a); exitF(el, t, t1); }
 })();
 // 23: end card (nerdlogic profile logo, never a personal photo)
 (function () {
-  var t0 = sa(23), t1 = DUR + .1;
+  var t0 = sa(23) - .5, t1 = DUR + .1;
   var card = H('div', null, null, 'left:0;top:0;width:1080px;height:1500px');
   var ring = H('div', null, null, 'position:absolute;left:358px;top:470px;width:364px;height:364px;border-radius:50%;background:#1B0F1F;border:10px solid #FFD23F;overflow:hidden;box-shadow:0 0 40px rgba(255,210,63,.45)', card);
   H('img', null, null, 'width:100%;height:100%;object-fit:cover;display:block', ring).src = 'nerdlogic-logo.jpg';
