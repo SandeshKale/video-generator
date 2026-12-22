@@ -163,7 +163,7 @@ var lineSolid = SV('line', { x1: LX0, y1: LY, x2: LX0, y2: LY, stroke: '#eef1f8'
 var lineDash = SV('line', { x1: yx(2003), y1: LY, x2: yx(2003), y2: LY, stroke: '#9aa4c7', 'stroke-width': 3, 'stroke-dasharray': '2 9', 'stroke-linecap': 'round' }, lsvg);
 var TK = [];
 for (var yy = 1962; yy <= 2027; yy += 1) { var mj = (yy === 1962 || yy === 1997 || yy === 2003 || yy === 2027); var tk = SV('line', { x1: yx(yy), y1: LY - (mj ? 14 : 5), x2: yx(yy), y2: LY + (mj ? 14 : 5), stroke: mj ? '#ffb347' : 'rgba(238,241,248,.5)', 'stroke-width': mj ? 3 : 1.5 }, lsvg); tk.style.opacity = 0; TK.push([yy, tk, mj]); }
-var YL = {}; [1962, 1997, 2003, 2027].forEach(function (y) { var t = H('div', 'mono', String(y), 'position:absolute;left:' + (yx(y) - 60) + 'px;top:' + (LY - 54) + 'px;width:120px;text-align:center;font-size:25px;color:#eef1f8;text-shadow:0 2px 8px rgba(0,0,0,.9)', life); t.style.opacity = 0; YL[y] = t; });
+var YL = {}; [1962, 1997, 2003, 2027].forEach(function (y) { var t = H('div', 'mono', String(y), 'position:absolute;left:' + (yx(y) - (y === 1997 ? 108 : y === 2003 ? 12 : y === 1962 ? 0 : 120)) + 'px;top:' + (LY - 54) + 'px;width:120px;text-align:' + (y === 1997 || y === 2027 ? 'right' : 'left') + ';font-size:25px;color:#eef1f8;text-shadow:0 2px 8px rgba(0,0,0,.9)', life); t.style.opacity = 0; YL[y] = t; });
 var mk = SV('circle', { cx: LX0, cy: LY, r: 11, fill: '#ffb347' }, lsvg), mkg = SV('circle', { cx: LX0, cy: LY, r: 11, fill: 'none', stroke: '#ffb347', 'stroke-width': 2 }, lsvg);
 var flame = SV('path', { d: 'M0 -2 C-9 -14 -4 -24 0 -36 C4 -24 9 -14 0 -2 Z', fill: '#ffd89a', stroke: '#ffb347', 'stroke-width': 2 }, lsvg); flame.style.opacity = 0;
 var nm = H('div', 'mono', 'KALPANA CHAWLA &nbsp;·&nbsp; 1962 – 2003', 'position:absolute;left:' + LX0 + 'px;top:' + (LY + 30) + 'px;font-size:23px;color:#ffd89a;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.9)', life);
@@ -300,12 +300,12 @@ ovEl(0, DUR + .1, life, function (t, e) {
 // 10-12: second flight — 16 Jan 2003, seven crew, 80+ experiments (counter)
 (function () {
   var t0 = sa(10), t1 = sb(12) + .05, a = Math.max(t0 + .1, WF('g5', '2003', 27) - .6);
-  var w = plate('', '<div class="lab">STS-87 से छह साल बाद · STS-107</div><div class="serif" style="font-size:88px;margin-top:6px">16 जनवरी 2003</div>', 'left:150px;top:380px;width:768px');
+  var w = plate('', '<div class="lab">STS-87 से छह साल बाद · STS-107</div><div class="serif" style="font-size:88px;margin-top:22px;line-height:1.25">16 जनवरी 2003</div>', 'left:150px;top:380px;width:768px');
   ovEl(t0, t1, w, function (t, e) { rise(e, t, a, .55); fadeOut(e, t, t1, .25); });
   var crew = ['Rick Husband', 'William McCool', 'Michael Anderson', 'Ilan Ramon', 'Kalpana Chawla', 'David Brown', 'Laurel Clark'];
   var box = H('div', null, null, 'left:150px;top:600px;width:768px;height:380px'); var rows = [];
   crew.forEach(function (n, i) { var r = H('div', null, '<span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:' + (i === 4 ? '#ffb347' : '#7fd8f5') + ';margin-right:18px;vertical-align:middle"></span><span class="mono" style="font-size:27px;letter-spacing:.08em;color:' + (i === 4 ? '#ffd89a' : '#eef1f8') + '">' + n + '</span>', 'position:absolute;left:0;top:' + (i * 46) + 'px;text-shadow:0 2px 10px rgba(0,0,0,.95)', box); rows.push(r); });
-  var cnt = H('div', null, '<div class="serif" style="font-size:132px;line-height:1;color:#ffb347"><span id="exn">0</span><span style="font-size:70px">+</span></div><div class="sans" style="font-size:34px;color:#eef1f8">प्रयोग</div>', 'position:absolute;left:520px;top:30px;width:248px;text-align:right;text-shadow:0 4px 16px rgba(0,0,0,.9)', box);
+  var cnt = H('div', null, '<div class="serif" style="font-size:132px;line-height:1;color:#ffb347"><span id="exn" style="display:inline-block;line-height:1">0</span><span style="font-size:70px">+</span></div><div class="sans" style="font-size:34px;color:#eef1f8;margin-top:16px">प्रयोग</div>', 'position:absolute;left:520px;top:30px;width:248px;text-align:right;text-shadow:0 4px 16px rgba(0,0,0,.9)', box);
   var tag = H('div', 'mono', '7 · क्रू', 'position:absolute;left:520px;top:250px;width:248px;text-align:right;font-size:25px;color:#7fd8f5', box); tag.style.fontFamily = 'ND,sans-serif';
   ovEl(t0, t1, box, function (t, e) {
     var x = eo(u(t, a + .2, a + .7)); e.style.opacity = x; fadeOut(e, t, t1, .25);
@@ -331,7 +331,7 @@ ovEl(0, DUR + .1, life, function (t, e) {
 // 14-15: 1 February 2003 — quiet date plate, seven small lights
 (function () {
   var t0 = sa(14), t1 = sb(15) + .05, a = Math.max(t0 + .15, WF('g7', 'फ़रवरी', 35.2) - .3);
-  var w = plate('', '<div class="lab">STS-107 · उतरने से कुछ ही मिनट पहले</div><div class="serif" style="font-size:96px;margin-top:6px">1 फ़रवरी 2003</div>', 'left:150px;top:380px;width:768px');
+  var w = plate('', '<div class="lab">STS-107 · उतरने से कुछ ही मिनट पहले</div><div class="serif" style="font-size:96px;margin-top:22px;line-height:1.25">1 फ़रवरी 2003</div>', 'left:150px;top:380px;width:768px');
   ovEl(t0, t1, w, function (t, e) { rise(e, t, a, .7); fadeOut(e, t, t1, .35); });
   var row = H('div', null, null, 'left:150px;top:640px;width:768px;height:60px'); var dots = [];
   for (var i = 0; i < 7; i++) dots.push(H('i', null, null, 'position:absolute;left:' + (i * 56 + 8) + 'px;top:18px;width:22px;height:22px;border-radius:50%;background:' + (i === 4 ? '#ffb347' : '#eef1f8') + ';box-shadow:0 0 18px 6px ' + (i === 4 ? 'rgba(255,179,71,.6)' : 'rgba(238,241,248,.35)'), row));
@@ -358,14 +358,14 @@ ovEl(0, DUR + .1, life, function (t, e) {
 // 19-20: 24 years — odometer
 (function () {
   var t0 = sa(19), t1 = sb(20) + .05, a = Math.max(t0 + .1, WF('g9', '24', 48) - .6);
-  var big = H('div', null, '<div class="serif" style="font-size:300px;line-height:.95;color:#eef1f8;text-shadow:0 8px 30px rgba(0,0,0,.8)"><span id="y24">0</span></div><div class="serif" style="font-size:78px;color:#ffb347;margin-top:-6px">साल</div>', 'left:150px;top:420px;width:768px;text-align:left');
+  var big = H('div', null, '<div class="serif" style="font-size:300px;line-height:.95;color:#eef1f8;text-shadow:0 8px 30px rgba(0,0,0,.8)"><span id="y24" style="display:inline-block;line-height:.95">0</span></div><div class="serif" style="font-size:78px;color:#ffb347;margin-top:10px">साल</div>', 'left:150px;top:420px;width:768px;text-align:left');
   var lab = H('div', 'mono', '1 फ़रवरी 2003 → 1 फ़रवरी 2027', 'left:150px;top:880px;width:768px;font-size:30px;color:#ffd89a;text-shadow:0 2px 10px rgba(0,0,0,.95)'); lab.style.fontFamily = 'ND,sans-serif'; lab.style.letterSpacing = '0'; lab.style.textTransform = 'none';
   ovEl(t0, t1, big, function (t, e) { e.style.opacity = eo(u(t, a, a + .4)); fadeOut(e, t, t1, .3); $('y24').textContent = Math.round(24 * eio(u(t, a + .1, a + 2.2))); });
   ovEl(t0, t1, lab, function (t, e) { rise(e, t, a + .6, .5, 12); fadeOut(e, t, t1, .3); });
 })();
 // 21-22: share ask — three quiet buttons
 (function () {
-  var t0 = sa(21), t1 = sb(22) + .05;
+  var t0 = sa(21), t1 = Math.min(sb(22) + .05, DUR - 3.0 + .15);
   var q = H('div', 'serif', 'उस बच्चे तक<br><span style="color:#ffb347">पहुँचाइए</span>', 'left:150px;top:380px;width:768px;font-size:92px;text-shadow:0 5px 22px rgba(0,0,0,.85)');
   ovEl(t0, t1 - .3, q, function (t, e) { rise(e, t, t0 + .1, .6); fadeOut(e, t, t1 - .3, .3); });
   var row = H('div', null, null, 'left:150px;top:760px;width:768px;display:flex;gap:20px'); row.dataset.d = 'flex';

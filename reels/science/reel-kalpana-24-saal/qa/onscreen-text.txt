@@ -1,0 +1,82 @@
+0.0s	OV|दो बार अंतरिक्ष गई। लौटीं सिर्फ़ एक बार।
+0.0s	OV|1 2 लौटीं
+0.0s	CAP|करनाल की एक लड़की ने दो बार
+0.4s	OV|1962 1997 2003 2027 KALPANA CHAWLA · 1962 – 2003
+1.7s	CAP|अंतरिक्ष देखा। दूसरी बार वो
+2.8s	OV|29.69° N · 76.99° E करनाल, हरियाणा
+3.4s	CAP|लौट नहीं पाई।
+4.9s	CAP|उनका नाम था कल्पना चावला।
+5.6s	OV|उनका नाम कल्पना चावला
+6.4s	CAP|चंडीगढ़ के पंजाब
+7.4s	CAP|इंजीनियरिंग कॉलेज से पढ़ाई
+7.6s	OV|1982 चंडीगढ़ पंजाब इंजीनियरिंग कॉलेज 1984 टेक्सास आर्लिंगटन 1988 कोलोराडो पीएच.डी.
+8.9s	CAP|की, फिर अमेरिका गई।
+10.3s	OV|पायलट बनने की ट्रेनिंग
+10.3s	CAP|उन्होंने हवाई जहाज़ उड़ाना
+10.5s	OV|उन्होंने हवाई जहाज़ उड़ाना भी सीखा
+11.9s	CAP|भी सीखा। फिर 19 नवंबर 1997
+13.7s	CAP|को, कोलंबिया शटल से
+14.9s	CAP|अंतरिक्ष की ओर चल पड़ीं।
+15.0s	OV|STS-87 · अंतरिक्ष शटल कोलंबिया 19 नवंबर 1997
+17.4s	CAP|वो भारतीय मूल की पहली महिला
+18.4s	OV|भारतीय मूल की पहली महिला अंतरिक्ष यात्री
+18.6s	OV|1
+19.2s	CAP|थीं जो अंतरिक्ष पहुँचीं।
+20.7s	CAP|करीब 16 दिन तक रोबोटिक आर्म
+21.3s	OV|रोबोटिक आर्म उन्हीं के हाथ में मिशन के लगभग 16 दिन
+22.4s	CAP|उन्हीं के हाथ में थी।
+24.9s	CAP|छह साल बाद, 16 जनवरी 2003
+25.8s	OV|STS-87 से छह साल बाद · STS-107 16 जनवरी 2003
+26.0s	OV|RICK HUSBAND WILLIAM MCCOOL MICHAEL ANDERSON ILAN RAMON KALPANA CHAWLA DAVID BROWN LAUREL CLARK 0+ प्रयोग 7 · क्रू
+26.6s	CAP|को, वो फिर कोलंबिया में
+28.1s	CAP|थीं। सात लोगों की टीम, 80
+29.5s	OV|RICK HUSBAND WILLIAM MCCOOL MICHAEL ANDERSON ILAN RAMON KALPANA CHAWLA DAVID BROWN LAUREL CLARK 17+ प्रयोग 7 · क्रू
+29.6s	OV|RICK HUSBAND WILLIAM MCCOOL MICHAEL ANDERSON ILAN RAMON KALPANA CHAWLA DAVID BROWN LAUREL CLARK 34+ प्रयोग 7 · क्रू
+29.7s	OV|RICK HUSBAND WILLIAM MCCOOL MICHAEL ANDERSON ILAN RAMON KALPANA CHAWLA DAVID BROWN LAUREL CLARK 47+ प्रयोग 7 · क्रू
+29.7s	CAP|से ज़्यादा प्रयोग।
+29.8s	OV|RICK HUSBAND WILLIAM MCCOOL MICHAEL ANDERSON ILAN RAMON KALPANA CHAWLA DAVID BROWN LAUREL CLARK 58+ प्रयोग 7 · क्रू
+29.9s	OV|RICK HUSBAND WILLIAM MCCOOL MICHAEL ANDERSON ILAN RAMON KALPANA CHAWLA DAVID BROWN LAUREL CLARK 66+ प्रयोग 7 · क्रू
+30.0s	OV|RICK HUSBAND WILLIAM MCCOOL MICHAEL ANDERSON ILAN RAMON KALPANA CHAWLA DAVID BROWN LAUREL CLARK 72+ प्रयोग 7 · क्रू
+30.1s	OV|RICK HUSBAND WILLIAM MCCOOL MICHAEL ANDERSON ILAN RAMON KALPANA CHAWLA DAVID BROWN LAUREL CLARK 76+ प्रयोग 7 · क्रू
+30.2s	OV|RICK HUSBAND WILLIAM MCCOOL MICHAEL ANDERSON ILAN RAMON KALPANA CHAWLA DAVID BROWN LAUREL CLARK 78+ प्रयोग 7 · क्रू
+30.3s	OV|RICK HUSBAND WILLIAM MCCOOL MICHAEL ANDERSON ILAN RAMON KALPANA CHAWLA DAVID BROWN LAUREL CLARK 79+ प्रयोग 7 · क्रू
+30.4s	OV|RICK HUSBAND WILLIAM MCCOOL MICHAEL ANDERSON ILAN RAMON KALPANA CHAWLA DAVID BROWN LAUREL CLARK 80+ प्रयोग 7 · क्रू
+32.4s	CAP|उड़ान भरते ही, फ़ोम का एक
+32.6s	OV|उड़ान भरते ही बायाँ पंख · जाँच बोर्ड (CAIB) का निष्कर्ष · चित्र प्रतीकात्मक
+34.1s	CAP|टुकड़ा बाएँ पंख से टकराया।
+35.0s	OV|सातों अंतरिक्ष यात्री
+35.8s	OV|STS-107 · उतरने से कुछ ही मिनट पहले 1 फ़रवरी 2003
+36.1s	CAP|1 फ़रवरी को, उतरने से कुछ
+37.3s	CAP|ही मिनट पहले, कोलंबिया से
+38.7s	CAP|संपर्क टूट गया। सातों
+39.9s	CAP|अंतरिक्ष यात्री नहीं रहे।
+41.5s	OV|क्षुद्रग्रह · 51826 Kalpanachawla
+41.7s	CAP|आज एक क्षुद्रग्रह उनके नाम
+43.3s	CAP|पर है, और करनाल का मेडिकल
+44.2s	OV|करनाल कल्पना चावला गवर्नमेंट मेडिकल कॉलेज
+45.0s	CAP|कॉलेज भी।
+45.3s	OV|आज भी ऊपर देखने वाले
+47.4s	CAP|1 फ़रवरी को 24 साल हो
+47.8s	OV|0 साल
+48.2s	OV|1 साल
+48.4s	OV|2 साल
+48.4s	OV|1 फ़रवरी 2003 → 1 फ़रवरी 2027
+48.5s	OV|4 साल
+48.6s	OV|5 साल
+48.7s	OV|8 साल
+48.8s	OV|11 साल
+48.9s	OV|14 साल
+49.0s	OV|17 साल
+49.1s	OV|19 साल
+49.1s	CAP|जाएँगे। कहीं कोई बच्ची आज
+49.2s	OV|21 साल
+49.3s	OV|22 साल
+49.4s	OV|23 साल
+49.6s	OV|24 साल
+50.8s	CAP|भी आसमान देख रही है।
+52.6s	CAP|इसे उस बच्चे तक पहुँचाइए,
+52.8s	OV|उस बच्चे तक पहुँचाइए
+53.8s	OV|लाइक शेयर सब्सक्राइब
+54.2s	CAP|जो आसमान देखता है। लाइक,
+55.7s	CAP|शेयर और सब्सक्राइब करिए,
+57.2s	OV|nerdlogic.co विज्ञान और टेक की कहानियाँ लाइक शेयर सब्सक्राइब एक फ़रवरी को कल्पना चावला को याद करें
