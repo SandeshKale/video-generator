@@ -54,10 +54,10 @@ SLOT = 2.5
 for i in range(1, 24): put(sfx, fx['pro_tap_soft'], i * SLOT - .01, .3); put(sfx, fx['whoosh_fast_crisp'], i * SLOT - .28, .12)   # every 2.5 s picture cut
 put(sfx, fx['cut_hit_rumble'], .05, .35)                                             # hook slip lands
 put(sfx, fx['mallet_marimba'], wt('g1', 8), .45)                                     # total lands on "53"
-for g, i in (('g4', 14), ('g6', 9), ('g8', 7)): put(sfx, fx['pro_sub_drop_soft'], wt(g, i) - .02, .45)   # stamps: ~99, 26 slides out, ~23
+for g, i in (('g4', 14), ('g6', 9), ('g8', 7)): put(sfx, fx['pro_sub_drop_soft'], wt(g, i) + .12, .2)   # stamps: ~99, 26 slides out, ~23
 for g, i in (('g3', 0), ('g7', 3)): put(sfx, fx['hover_tick_mid'], wt(g, i) + .1, .3)   # counters start
-put(sfx, fx['pro_pop_in_round'], wt('g6', 3), .35)                                   # Rs 100 strip appears
-put(sfx, fx['reverse_swell_short'], wt('g6', 0) - .45, .3)                           # "asli twist"
+put(sfx, fx['pro_pop_in_round'], wt('g6', 3) + .1, .2)                                   # Rs 100 strip appears
+put(sfx, fx['reverse_swell_short'], wt('g6', 0) - .6, .14)                           # "asli twist"
 put(sfx, fx['fit_bell_small_bell'], wt('g5', 6), .35)                                # "nakad nahin"
 put(sfx, fx['pro_shimmer_m2'], wt('g9', 0), .3)                                      # the question
 put(sfx, fx['logo_sting_soft_bloom'], 23 * SLOT + .05, .55)                          # end card
