@@ -77,10 +77,10 @@ mixL = voice + .22 * (.6 * bed + .4 * bR) + .55 * sfx_d; mixR = voice + .22 * (.
 # sidechain safety limiter: wherever the voice is speaking, the non-voice bus is held >= 17 dB under it (fast attack, short release)
 from scipy.ndimage import minimum_filter1d
 def _rms(x, w): return np.sqrt(np.maximum(0, uniform_filter1d(x.astype('float64') ** 2, int(w * SR))))
-_ev = _rms(voice, .06); _vt = .3 * float(np.median(_ev[_ev > _ev.max() * .05])); _va = _ev > _vt
+_ev = _rms(voice, .06); _vt = .1 * float(np.median(_ev[_ev > _ev.max() * .05])); _va = _ev > _vt
 _restL = mixL - voice; _restR = mixR - voice; _er = _rms((_restL + _restR) / 2, .06) + 1e-9
-_g = np.where(_va, np.minimum(1.0, _ev * 10 ** (-17 / 20) / _er), 1.0)
-_g = uniform_filter1d(minimum_filter1d(_g, int(.16 * SR)), int(.05 * SR)).astype('float32')
+_g = np.where(_va, np.minimum(1.0, _ev * 10 ** (-20 / 20) / _er), 1.0)
+_g = uniform_filter1d(minimum_filter1d(_g, int(.30 * SR)), int(.06 * SR)).astype('float32')
 mixL = voice + _restL * _g; mixR = voice + _restR * _g
 # voice-over-rest report on 250 ms windows inside spoken words
 oth = (mixL + mixR) / 2 - voice; rat = []; rat_t = []; raw = []
