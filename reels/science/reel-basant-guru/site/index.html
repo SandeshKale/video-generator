@@ -155,9 +155,9 @@ seq([   // absolute times from the real voice timing (groups: g1 0, g2 3.92, g3 
   { f: 's14', at: g('g6', 2.85), off: 0.2 },
   { f: 's15', at: g('g7', 0), off: 2.6, flip: true },
   { f: 's22', at: g('g7', 2.0), off: 2.8, flip: true },
-  { f: 's14', at: g('g8', 0), off: 1.3, sc: 1.25, org: '50% 60%' },
-  { f: 's05', at: g('g9', 0), off: 0.2 },
-  { f: 's07', at: g('g9', 2.55), off: 0.2 },
+  { f: 's09', at: g('g8', 0), off: 1.0, sc: 1.3, flip: true, org: '50% 40%', tint: 'rgba(7,11,31,.18)' },
+  { f: 's05', at: g('g9', 0), off: 0.2, tint: 'rgba(7,11,31,.38)' },
+  { f: 's07', at: g('g9', 2.55), off: 0.2, tint: 'rgba(7,11,31,.32)' },
   { f: 's20', at: g('g10', 0), off: 0.3 },
   { f: 's22', at: g('g11', 0), off: 0.3, tint: 'rgba(7,11,31,.22)' },
   { f: 's01', at: g('g11', 5.6), off: 0.3, flip: true, tint: 'rgba(7,11,31,.26)' }
@@ -169,9 +169,9 @@ var hud = $('hud');
   H('div', 'gm', 'NERDLOGIC · SKY LOG', 'position:absolute;left:0;top:0;font-size:22px;color:var(--cream);text-shadow:0 2px 10px rgba(0,0,0,.8)', hud);
   H('div', 'gm', '10–11 FEB 2027', 'position:absolute;right:0;top:0;font-size:22px;color:var(--yel);text-shadow:0 2px 10px rgba(0,0,0,.8)', hud);
   var r = H('div', null, null, 'position:absolute;left:0;top:36px;width:768px;height:22px', hud);
-  var ticks = ''; for (var i = 0; i <= 48; i++) ticks += '<div style="position:absolute;left:' + (i * 16) + 'px;top:' + (i % 4 === 0 ? 0 : 9) + 'px;width:2px;height:' + (i % 4 === 0 ? 20 : 11) + 'px;background:rgba(191,217,255,' + (i % 4 === 0 ? .8 : .45) + ')"></div>';
+  var ticks = ''; for (var i = 0; i <= 48; i++) ticks += '<div style="position:absolute;left:' + (i * 16) + 'px;top:' + (i % 4 === 0 ? 0 : 5) + 'px;width:2px;height:' + (i % 4 === 0 ? 16 : 10) + 'px;background:rgba(191,217,255,' + (i % 4 === 0 ? .8 : .45) + ')"></div>';
   r.innerHTML = ticks; hud.__mk = H('div', null, null, 'position:absolute;top:-4px;width:12px;height:28px;background:var(--yel);box-shadow:0 0 14px var(--yel);left:0', r);
-  [['6 PM', 0], ['MIDNIGHT', 384], ['6 AM', 768]].forEach(function (a) { var el = H('div', 'gm', a[0], 'position:absolute;top:62px;font-size:15px;color:rgba(191,217,255,.7);white-space:nowrap;text-shadow:0 2px 8px #000', hud); el.style.left = a[1] + 'px'; if (a[1] === 384) el.style.transform = 'translateX(-50%)'; if (a[1] === 768) el.style.transform = 'translateX(-100%)'; });
+  [['6 PM', 0], ['MIDNIGHT', 384], ['6 AM', 768]].forEach(function (a) { var el = H('div', 'gm', a[0], 'position:absolute;top:50px;font-size:14px;color:rgba(191,217,255,.7);white-space:nowrap;text-shadow:0 2px 8px #000', hud); el.style.left = a[1] + 'px'; if (a[1] === 384) el.style.transform = 'translateX(-50%)'; if (a[1] === 768) el.style.transform = 'translateX(-100%)'; });
 })();
 function updHud(t) { $('hud').__mk.style.left = (clamp(t / DUR, 0, 1) * 756) + 'px'; }
 
@@ -313,7 +313,7 @@ function updHud(t) { $('hud').__mk.style.left = (clamp(t / DUR, 0, 1) * 756) + '
   var p = panel(150, 340, 768, 640, '');
   H('div', 'gm', 'BRIGHTNESS · MAGNITUDE (LOWER = BRIGHTER)', 'left:34px;top:28px;font-size:19px;color:var(--ice)', p);
   var bj = H('div', null, null, 'left:34px;top:84px;height:64px;width:0;background:var(--rust)', p), bs = H('div', null, null, 'left:34px;top:190px;height:64px;width:0;background:var(--ice)', p);
-  H('div', 'in', 'JUPITER  −2.5', 'left:50px;top:98px;font-size:32px;color:#070B1F', p); H('div', 'in', 'SIRIUS  −1.46', 'left:50px;top:204px;font-size:32px;color:#070B1F', p);
+  var lj = H('div', 'in', 'JUPITER  −2.5', 'left:50px;top:98px;font-size:32px;color:#070B1F', p), ls = H('div', 'in', 'SIRIUS  −1.46', 'left:50px;top:204px;font-size:32px;color:#070B1F', p);
   H('div', 'gm', 'SIRIUS = BRIGHTEST STAR · ≈ 2.6× BRIGHTER', 'left:34px;top:272px;font-size:21px;color:var(--yel)', p);
   H('div', 'gm', 'STAR', 'left:34px;top:362px;font-size:24px;color:var(--ice)', p); H('div', 'gm', 'PLANET', 'left:34px;top:490px;font-size:24px;color:var(--rust)', p);
   var tw = SV('<path id="w1" d="" stroke="#BFD9FF" stroke-width="5" fill="none"/><path id="w2" d="" stroke="#E8773F" stroke-width="5" fill="none"/>', 'left:0;top:0;width:768px;height:640px;position:absolute', p); tw.setAttribute('viewBox', '0 0 768 640');
@@ -322,7 +322,7 @@ function updHud(t) { $('hud').__mk.style.left = (clamp(t / DUR, 0, 1) * 756) + '
   var w1 = tw.querySelector('#w1'), w2 = tw.querySelector('#w2');
   ovEl(a, c, p, function (t, e) {
     pop(e, t, a, .4, 30); exitF(e, t, c);
-    var x = eo(u(t, t0, t0 + .8)), y = eo(u(t, t0 + .5, t0 + 1.5)); bs.style.width = (700 * x / 2.6) + 'px'; bj.style.width = (700 * y) + 'px';
+    var x = eo(u(t, t0, t0 + .8)), y = eo(u(t, t0 + .5, t0 + 1.5)); bs.style.width = (700 * x / 2.6) + 'px'; bj.style.width = (700 * y) + 'px'; ls.style.opacity = clamp((700 * x / 2.6 - 250) / 60, 0, 1); lj.style.opacity = clamp((700 * y - 250) / 60, 0, 1);
     var d1 = 'M 150 412', d2 = 'M 150 540'; for (var i = 0; i <= 60; i++) { var X = 150 + i * 8.6, jt = (hash(i * 3.1 + Math.floor(t * 14)) - .5) * 40 * (1 - .3 * Math.sin(i / 7)); d1 += ' L ' + X + ' ' + (412 + jt); d2 += ' L ' + X + ' ' + (540 + 2 * Math.sin(i / 5 + t * 2)); }
     w1.setAttribute('d', d1); w2.setAttribute('d', d2);
   });
@@ -351,7 +351,7 @@ function updHud(t) { $('hud').__mk.style.left = (clamp(t / DUR, 0, 1) * 756) + '
 (function () {
   var a = GS('g9'), c = GE('g9') + .4, tm = HW('g9', 'ग्यान', .35);
   eyebrow('IN ASTROLOGY · A TRADITIONAL BELIEF', a, c, false);
-  var h = H('div', 'is', 'Guru, the giver<br>of <span class="mark" style="font-style:italic">knowledge.</span>', 'left:150px;top:330px;width:768px;font-size:112px;line-height:1.02;text-shadow:0 6px 28px rgba(0,0,0,.9)');
+  var h = H('div', 'is', 'Guru, the giver<br>of <span style="font-style:italic;color:var(--yel);text-shadow:0 5px 26px rgba(0,0,0,.95),0 2px 6px rgba(0,0,0,.9)">knowledge.</span>', 'left:150px;top:330px;width:768px;font-size:112px;line-height:1.02;text-shadow:0 6px 28px rgba(0,0,0,.9)');
   ovEl(a, c, h, function (t, e) { var x = u(t, a + .05, a + .5); e.style.opacity = clamp(x * 4, 0, 1); e.style.transform = 'translateY(' + ((1 - eb(x)) * 34) + 'px)'; exitF(e, t, c); });
   var q = panel(150, 1030, 768, 200, '');
   H('div', 'in', 'BASANT PANCHAMI', 'left:30px;top:24px;font-size:48px;color:var(--yel)', q);
