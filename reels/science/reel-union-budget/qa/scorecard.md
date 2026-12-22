@@ -13,7 +13,7 @@ Branch `claude/reel-union-budget`. Delivered file: `reel.mp4`. Two fully indepen
 | Physics | n/a | 7 | Contact and light plausible; the AI emblem's lion heads morph in close-ups; kirana woman's head/neck is smeared. |
 | Realism | 6 | 6 | AI emblem and kirana woman read as AI; clip reuse (10 clips fill 24 slots); heavy sepia on the tea clip. |
 
-**Verdict: NOT shippable.** Four axes are below 8 (Hook 7, Motion 7, Voice 7, Mix 6, Physics 7, Realism 6).
+**Verdict: NOT shippable.** Six of seven axes are below 8 (Hook 7, Motion 7, Voice 7, Mix 6, Physics 7, Realism 6); only Script reaches 8.
 
 ## The single blocker, and why
 Realism/Physics: the build needs **new clips** (a distortion-free Lion Capital close-up and a faceless kirana shot) and the library only has 10 usable clips for 24 slots. Exact re-roll prompts are in `qa/reroll-prompts.md` and in the Drive folder "Union Budget - 53 lakh crore". After that: one human listen to the voice and mix (Voice and Mix cannot be lifted by any measurement), then one more independent review.
@@ -38,3 +38,4 @@ Realism/Physics: the build needs **new clips** (a distortion-free Lion Capital c
 - SFX source/licence unrecorded (earshot bank); replace with CC0 cues if posting commercially.
 - Rolling counters show intermediate wrong values while they roll (by design); the hook tease tag (₹74/₹72/…) can read as an answer.
 - Publish-day: `BUDGET.mode` and the g2 line must switch together ("कल" vs "आज"); re-check the Budget date from PIB.
+Drive copy of the re-roll prompts: folder "Union Budget - 53 lakh crore", file "Union Budget re-roll prompts (build-only notes).md".
