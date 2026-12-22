@@ -1,0 +1,11 @@
+{
+ "lufs": -14.0,
+ "true_peak": -1.2,
+ "voice_over_rest_db": {
+  "median": 28.9,
+  "p10": 23.9,
+  "min": 13.3,
+  "n": 348
+ },
+ "auditioned": false
+}

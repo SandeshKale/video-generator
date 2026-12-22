@@ -41,9 +41,9 @@ def pad(f, d, g=.3):
     n = int(d * SR); tt = np.arange(n) / SR; y = sum(np.sin(2 * np.pi * f * k * tt + k) / k for k in (1, 2, 3)); env = np.minimum(1, tt / .8) * np.minimum(1, (d - tt) / .8); return (y * env * g / 3).astype('float32')
 SC = [0, 3, 5, 7, 10]
 def pent(k, root): return root * 2 ** (((k // 5) * 12 + SC[k % 5]) / 12)
-music = np.zeros(N, 'float32'); BPM = 100; beat = 60 / BPM
+music = np.zeros(N, 'float32'); BPM = 80; beat = 60 / BPM
 ORDER = sorted(G, key=lambda k: G[k]['start']); starts = [G[k]['start'] for k in ORDER] + [DUR]
-roots = [220.0, 220.0, 196.0, 196.0, 174.61, 174.61, 220.0, 246.94, 233.08, 220.0, 220.0, 220.0]
+roots = [196.0, 196.0, 174.61, 174.61, 164.81, 164.81, 196.0, 220.0, 196.0, 174.61, 174.61, 196.0, 196.0, 196.0]
 for si in range(len(ORDER)):
     s0, s1 = starts[si], starts[si + 1]; tt = s0; step = 0; root = roots[si % len(roots)]; pat = [0, 2, 4, 2, 7, 4, 2, 4]
     put(music, pad(root / 2, s1 - s0 + 1.6, .3), s0 - .8, .75); put(music, pad(root, s1 - s0 + 1.6, .3), s0 - .8, .35)
@@ -80,28 +80,40 @@ def WEf(g, sub, k=0):
             n += 1
     return G[g]['end']
 gs_ = lambda g: G[g]['start']
-CUTS = [gs_(g) - .1 for g in ('g2', 'g3', 'g4')] + [WSf('g4', 'आधी') - .15] + [gs_(g) - .1 for g in ('g5', 'g6', 'g7')] + [WSf('g7', 'इन्फिनिटी') - .15] + [gs_(g) - .1 for g in ('g8', 'g9')] + [WSf('g9', 'दोस्त') - .1]
+def plan(Gl, DURr):   # same clip schedule as site/clips.js (cut times only)
+    order = 12; MAXD = {10: 4.2, 11: 4.3}; cuts = [g['start'] - .12 for g in Gl[1:]]; out = []; t = 0.0; tl = DURr - 4.3
+    for i in range(order):
+        left = order - i - 1; mx = MAXD.get(i, 5.9)
+        if left == 0: break
+        cand = [c for c in cuts if c > t + 2.4 and c <= t + mx]; end = cand[-1] if cand else t + mx
+        if tl - end > (left - 1) * 5.9: end = min(t + mx, end + 1)
+        if left == 1: end = tl
+        out.append(end); t = end
+    return out
+CUTS = plan([G[k] for k in ORDER], DUR)
 for c in CUTS:
-    put(sfx, fx['whoosh_airy'], c - .22, .35); put(sfx, fx['tap'], c, .5)        # the sting wipe crosses, the cut lands under it
-put(sfx, fx['kick_deep'], .05, .5)
-put(sfx, fx['tick_glass'], WSf('g1', 'डॉक्टर'), .45); put(sfx, fx['tick_metal'], WSf('g2', 'सात'), .5); put(sfx, fx['tick_glass'], WSf('g2', 'रॉबर्ट'), .45)
-for sub in ('अवेंजर्स', 'फैंटास्टिक', 'एक्स'): put(sfx, fx['tick_metal'], WSf('g3', sub) - .1, .5)
-put(sfx, fx['kick_deep'], WSf('g3', 'पहली') - .05, .6)
-a0, a1 = WSf('g4', 'बुकिंग'), WEf('g4', 'के', 0) + .6
-for i in range(7): put(sfx, fx['tick_glass'], a0 + (a1 - a0) * i / 6, .3)
-put(sfx, fx['coins'], a1, .35); put(sfx, fx['tick_metal'], WSf('g4', 'पहले') - .1, .5); put(sfx, fx['tick_glass'], WSf('g4', 'आधी') - .12, .5)
-put(sfx, fx['tick_metal'], gs_('g5') + .05, .5); put(sfx, fx['kick_deep'], WSf('g5', 'ड्यून') - .1, .55)
-put(sfx, fx['slice'], WSf('g6', 'डूम') - .1, .45); put(sfx, fx['slice'], WSf('g6', 'रेत') - .1, .45); put(sfx, fx['timpani_hit'], WSf('g6', 'सैंडवर्म') - .1, .45)
-put(sfx, fx['tick_metal'], WSf('g7', 'आईमैक्स') - .2, .5); put(sfx, fx['tick_metal'], WSf('g7', 'इन्फिनिटी') - .2, .5); put(sfx, fx['tick_glass'], WSf('g7', 'दिन') - .3, .5)
-put(sfx, fx['tick_metal'], gs_('g8') + .1, .5); put(sfx, fx['tick_metal'], gs_('g8') + .25, .5)
-put(sfx, fx['tick_glass'], WSf('g9', 'कमेंट') - .1, .45); put(sfx, fx['tick_metal'], WSf('g9', 'A') + .05, .4); put(sfx, fx['tick_metal'], WSf('g9', 'D') + .05, .4); put(sfx, fx['tick_glass'], WSf('g9', 'दोस्त') - .15, .45)
-put(sfx, fx['kick_deep'], WSf('g9', 'लाइक') - .8, .6); put(sfx, fx['tap'], WSf('g9', 'लाइक') - .2, .35)
-put(sfx, fx['gong_hit'], G[ORDER[-1]]['end'] + .3, 1.0); put(sfx, fx['kick_deep'], G[ORDER[-1]]['end'] + .3, 1.0)   # end sting
+    put(sfx, fx['whoosh_airy'], c - .25, .22)          # soft air under each fade-through cut, no hit
+put(sfx, fx['tick_metal'], .15, .35)
+# bespoke-object sounds land on their words
+put(sfx, fx['tick_glass'], WSf('g1', 'पंद्रह'), .4)
+for key, sfxn in (('आज़ाद', 'tick_metal'), ('स्वतंत्रता', 'tick_metal'), ('जेल', 'kick_deep')): put(sfx, fx[sfxn], WSf('g2', key) - .05, .45)
+t0, t1 = WSf('g3', 'पंद्रह'), G['g3a']['end'] - .3
+for i in range(15): put(sfx, fx['tap'], t0 + (t1 - t0) * i / 15, .28)
+put(sfx, fx['tick_glass'], gs_('g3b') + .1, .35); put(sfx, fx['tick_glass'], gs_('g4') + .1, .35)
+put(sfx, fx['kick_deep'], WSf('g5', 'आज़ाद') - .15, .5); put(sfx, fx['timpani_hit'], WSf('g5', 'आज़ाद') - .15, .35)
+put(sfx, fx['tick_glass'], gs_('g5b') + .1, .35); put(sfx, fx['tick_glass'], gs_('g5c') + .1, .35)
+put(sfx, fx['tick_metal'], gs_('g6') + .1, .4); put(sfx, fx['gong_hit'], WSf('g6', 'आख़िरी') - .05, .45)
+put(sfx, fx['tick_glass'], gs_('g7') + .1, .35)
+c0 = WSf('g8', 'छियानवे'); c1 = c0 + 1.1
+for i in range(8): put(sfx, fx['tick_glass'], c0 + (c1 - c0) * i / 7, .22)
+put(sfx, fx['tick_glass'], gs_('g8b') + .1, .35)
+e0 = WSf('g9', 'लाइक') - .2; put(sfx, fx['gong_hit'], e0, .4)
+for key in ('लाइक', 'शेयर', 'सब्सक्राइब'): put(sfx, fx['tap'], WSf('g9', key) - .1, .4)
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
 m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .72 * m_act; bed = (music - .75 * band(music, 1200, 4500) * m_act) * duck
 sfx_d = sfx * (1 - .97 * uniform_filter1d(act, int(.08 * SR))); sfx_d[int((G['g9']['end'] + .2) * SR):] = sfx[int((G['g9']['end'] + .2) * SR):]
 d = int(.024 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
-mixL = voice + .24 * (.75 * bed + .25 * bR) + .40 * sfx_d; mixR = voice + .24 * (.25 * bed + .75 * bR) + .40 * sfx_d
+mixL = voice + .18 * (.75 * bed + .25 * bR) + .30 * sfx_d; mixR = voice + .18 * (.25 * bed + .75 * bR) + .30 * sfx_d
 # voice-over-rest report on 250 ms windows inside spoken words
 oth = (mixL + mixR) / 2 - voice; rat = []; vmax = np.sqrt((voice ** 2).mean())
 for i in range(0, N - int(.25 * SR), int(.125 * SR)):
