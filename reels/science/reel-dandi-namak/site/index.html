@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>Dandi March — a pinch of salt</title>
+<style>
+@font-face{font-family:FR;font-weight:900;font-style:normal;src:url(fonts/fraunces-latin-900-normal.woff2);font-display:block}
+@font-face{font-family:FR;font-weight:900;font-style:italic;src:url(fonts/fraunces-latin-900-italic.woff2);font-display:block}
+@font-face{font-family:SE;font-weight:400;src:url(fonts/special-elite-latin-400-normal.woff2);font-display:block}
+@font-face{font-family:IN;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2);font-display:block}
+@font-face{font-family:IN;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2);font-display:block}
+:root{--ink:#1D1712;--indigo:#1B2A4A;--paper:#EFE4CB;--salt:#FBF8F0;--brick:#B5452B;--sea:#1F7A8C;--gold:#E3A93B}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:#1D1712;overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#1D1712;font-family:IN,sans-serif;color:var(--salt)}
+.abs{position:absolute}
+#foot{inset:0}
+.pl{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;display:none}
+.pl .vw{position:absolute;inset:-30px}
+.pl video{position:absolute;left:30px;top:30px;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 38%}
+.pl .tint{position:absolute;inset:0}
+.pl .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(29,23,18,0) 40%,rgba(29,23,18,.6) 100%)}
+#sc{inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(29,23,18,.62) 0%,rgba(29,23,18,.12) 16%,rgba(29,23,18,0) 34%,rgba(29,23,18,.10) 58%,rgba(29,23,18,.72) 69%,rgba(29,23,18,.97) 76%,#1D1712 79.5%,#1D1712 100%)}
+#dust{inset:0;overflow:hidden;mix-blend-mode:screen;opacity:.15;pointer-events:none}
+#dust video{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) rotate(90deg)}
+#ov{inset:0;pointer-events:none}
+#ov>*{position:absolute}
+.pn>*{position:absolute}
+.pp{background:var(--paper);color:var(--ink);box-shadow:10px 10px 0 rgba(0,0,0,.42);border:3px solid var(--ink);background-image:repeating-linear-gradient(0deg,rgba(29,23,18,.045) 0 2px,transparent 2px 6px),repeating-linear-gradient(90deg,rgba(29,23,18,.04) 0 2px,transparent 2px 6px)}
+.pp::after{content:"";position:absolute;inset:9px;border:2px dashed rgba(29,23,18,.45);pointer-events:none}
+.fr{font-family:FR,serif;font-weight:900;letter-spacing:-.02em;line-height:1.0}
+.se{font-family:SE,monospace;font-weight:400;letter-spacing:.04em;text-transform:uppercase}
+.in{font-family:IN,sans-serif;font-weight:800}
+.tp{position:absolute;display:inline-block;background:var(--gold);color:var(--ink);font-family:SE,monospace;font-size:26px;letter-spacing:.05em;text-transform:uppercase;padding:8px 20px 9px;white-space:nowrap;box-shadow:5px 5px 0 rgba(0,0,0,.4)}
+.stp{position:absolute;display:inline-block;border:6px solid var(--brick);color:var(--brick);font-family:SE,monospace;letter-spacing:.06em;text-transform:uppercase;padding:6px 18px;white-space:nowrap;background:rgba(239,228,203,.55)}
+.hl{background:linear-gradient(transparent 52%,rgba(227,169,59,.9) 52% 92%,transparent 92%);padding:0 6px;margin:0 -4px}
+.ic{display:inline-block;width:40px;height:40px;vertical-align:middle}
+.ic svg{width:100%;height:100%}
+#cap{left:150px;width:768px;top:1342px;height:140px;display:flex;align-items:center;justify-content:center}
+#cap .rb{color:var(--salt);text-align:center;font-family:IN,sans-serif;font-weight:800;font-size:42px;line-height:1.3;text-shadow:0 3px 14px rgba(0,0,0,.9),0 1px 3px rgba(0,0,0,.9)}
+#cap .rb b{font-weight:800;color:rgba(251,248,240,.6);padding:0 3px}
+#cap .rb b.on{color:var(--gold)}
+#cap .rb b.done{color:var(--salt)}
+#hud{left:150px;top:158px;width:768px;height:64px}
+#aitag{left:470px;top:226px;width:448px;text-align:right}
+#aitag span{display:inline-block;font-family:SE,monospace;font-size:18px;letter-spacing:.06em;color:var(--salt);border:2px solid rgba(251,248,240,.6);padding:4px 10px;background:rgba(29,23,18,.7);white-space:nowrap}
+#grain{inset:-40px;opacity:.06;mix-blend-mode:screen;pointer-events:none}
+#flick{inset:0;background:#000;pointer-events:none;opacity:0}
+</style></head>
+<body>
+<div id="st">
+ <div id="foot" class="abs"></div>
+ <div id="dust" class="abs"><video id="dustv" muted playsinline preload="auto" src="dust.webm"></video></div>
+ <div id="sc" class="abs"></div>
+ <div id="ov" class="abs"></div>
+ <div id="hud" class="abs"></div>
+ <div id="aitag" class="abs"><span>AI-ANIMATED · ILLUSTRATIVE</span></div>
+ <div id="cap" class="abs"></div>
+ <canvas id="grain" class="abs" width="270" height="480" style="width:1190px;height:2000px"></canvas>
+ <div id="flick" class="abs"></div>
+</div>
+<script src="timing.js"></script>
+<script src="icons.js"></script>
+<script>
+var DUR = window.TIMING.dur; window.__reelDurationSec = DUR; window.__ready = false;
+var G = window.TIMING.groups, GI = {}; G.forEach(function (g, i) { GI[g.id] = i; });
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function u(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+function eo(x) { return 1 - Math.pow(1 - x, 3); }
+function eio(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function eb(x) { var c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+function lerp(a, b, x) { return a + (b - a) * x; }
+function $(id) { return document.getElementById(id); }
+function H(tag, cls, html, st, par) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (st) e.style.cssText = st; if (par) par.appendChild(e); return e; }
+function SV(html, st, par) { var e = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); e.innerHTML = html; if (st) e.style.cssText = st; if (par) par.appendChild(e); return e; }
+function hash(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function GS(g) { return G[GI[g]].start; }
+function GE(g) { return G[GI[g]].end; }
+function W0(g) { return G[GI[g]].w0; }
+function W1(g) { return G[GI[g]].w1; }
+function FR(g, f) { return W0(g) + (W1(g) - W0(g)) * f; }
+function HW(g, sub, f) { var hw = G[GI[g]].hw || []; for (var i = 0; i < hw.length; i++) if (hw[i][0].indexOf(sub) >= 0) return hw[i][1]; return FR(g, f == null ? .5 : f); }
+function HE(g, sub, f) { var hw = G[GI[g]].hw || []; for (var i = 0; i < hw.length; i++) if (hw[i][0].indexOf(sub) >= 0) return hw[i][2]; return FR(g, f == null ? .5 : f); }
+function IC(n, st) { return '<span class="ic" style="' + (st || '') + '">' + (window.ICON[n] || '') + '</span>'; }
+var ov = $('ov'), foot = $('foot'), EV = window.EV = [];
+
+/* ---------- OWED re-rolls (shots 05 and 10): flip to true only after the new clip is in src/ and tools/prep_clips.sh has run ---------- */
+var OWED = { s05: false, s10: false };
+
+/* ---------- footage placements: one <video> per placement, seeked as a pure function of t ---------- */
+var PL = [];
+function place(o) {
+  var d = H('div', 'pl', null, null, foot), vw = H('div', 'vw', null, null, d), v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = 'v/' + o.f + '.webm'; vw.appendChild(v);
+  H('div', 'tint', null, 'background:' + (o.tint || 'transparent'), d); H('div', 'vig', null, null, d);
+  var p = { d: d, v: v, o: o }; PL.push(p); return p;
+}
+function seekVid(v, tt) { return new Promise(function (res) { if (!v.duration) { res(); return; } tt = Math.min(Math.max(tt, 0), v.duration - .06); if (Math.abs(v.currentTime - tt) < 1e-3) { res(); return; } var f = function () { v.removeEventListener('seeked', f); res(); }; v.addEventListener('seeked', f); v.currentTime = tt; setTimeout(res, 4000); }); }
+function updPlacements(t) {
+  var jobs = [];
+  PL.forEach(function (p) {
+    var o = p.o, act = t >= o.a && t <= o.b + .02;
+    if (!act) { p.d.style.display = 'none'; return; }
+    p.d.style.display = 'block';
+    var la = t - o.a, pu = u(la, 0, .3);
+    var blur = o.noblur ? 0 : 12 * Math.pow(1 - eo(pu), 1.4), k = (o.sc || 1) * (1 + .04 * (1 - eo(pu))) * (1 + (o.drift == null ? .03 : o.drift) * u(t, o.a, o.b));
+    var wx = Math.sin(t * 5.3) * 1.2, wy = Math.sin(t * 4.1 + 1) * 1.2;
+    p.v.style.filter = (blur > .3 ? 'blur(' + blur.toFixed(1) + 'px) ' : '') + (o.filt || '') || 'none'; p.v.style.transformOrigin = o.org || '50% 38%';
+    p.v.style.transform = 'translate(' + ((o.ox || 0) + wx) + 'px,' + ((o.oy || 0) + wy) + 'px) scale(' + (o.flip ? -k : k) + ',' + k + ')';
+    var x2 = (o.off || 0) + la * (o.rate || 1); x2 = Math.min(x2, 6.0); var tt = Math.floor(x2 * 30 + 1e-6) / 30 + 1 / 60;
+    jobs.push(seekVid(p.v, tt));
+  });
+  return Promise.all(jobs);
+}
+function seq(list) {
+  list = list.filter(function (o) { return !o.slot || OWED[o.slot]; });
+  list.forEach(function (o, i) {
+    var q = { f: o.f, a: o.at, b: o.end != null ? o.end : (i + 1 < list.length ? list[i + 1].at : DUR), off: o.off, flip: o.flip, sc: o.sc, ox: o.ox, oy: o.oy, tint: o.tint, filt: o.filt, drift: o.drift, rate: o.rate, org: o.org, noblur: o.noblur };
+    place(q); EV.push([o.at, 'cut']);
+  });
+}
+
+/* ---------- overlay helpers ---------- */
+var ACT = [];
+function ovEl(t0, t1, el, upd, kind) { ov.appendChild(el); ACT.push({ el: el, t0: t0, t1: t1, upd: upd }); if (kind !== false) EV.push([t0, kind || 'pop']); return el; }
+function pop(el, t, a, d, dy) { var x = u(t, a, a + (d || .35)); var e = eb(x); el.style.opacity = clamp(x * 3, 0, 1); el.style.transform = 'translateY(' + ((1 - e) * (dy == null ? 24 : dy)) + 'px)'; return x; }
+function exitF(el, t, t1) { var o = 1 - u(t, t1 - .2, t1); if (o < 1) el.style.opacity = Math.min(+el.style.opacity || 0, o); }
+function paper(l, tp, w, h) { return H('div', 'pp pn', null, 'left:' + l + 'px;top:' + tp + 'px;width:' + w + 'px;height:' + h + 'px'); }
+function tape(txt, st) { return H('div', 'tp', txt, st); }
+function slam(el, t, a, rot) { var x = u(t, a, a + .22), s = 1 + 1.4 * Math.pow(1 - x, 2); el.style.opacity = clamp(x * 4, 0, 1); el.style.transform = 'rotate(' + rot + 'deg) scale(' + s.toFixed(3) + ')'; return x; }
+var CUSTOM = {
+  waves: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>',
+  bino: ''
+};
+function IC2(n, st) { return '<span class="ic" style="' + (st || '') + '">' + (CUSTOM[n] || window.ICON[n] || '') + '</span>'; }
+
+/* ---------- footage plan (absolute times from the real voice timing; every clip holds off+length <= 6.0 s) ---------- */
+var g = function (id, d) { return GS(id) + d; };
+seq([
+  { f: 's01', at: 0, off: 0.0, noblur: true, drift: .02 },                                   // HOOK: archival-photo walk (AI-animated), wide
+  { f: 's02', at: g('g2', 0), off: 0.2 },                                                    // Sabarmati Ashram
+  { f: 's04', at: g('g3', 0), off: 0.3, tint: 'rgba(29,23,18,.28)' },                       // the road (under the route map)
+  { f: 's05', slot: 's05', at: g('g3', 3.0), off: 0.3 },                                      // OWED re-roll: feet on the road (off until the new clip arrives)
+  { f: 's09', at: g('g4', 0), off: 0.2 },                                                    // salt market: what only the Raj could sell
+  { f: 's07', at: g('g5', 0), off: 0.2, tint: 'rgba(29,23,18,.22)' },                       // a home that needs salt
+  { f: 's06', at: g('g6', 0), off: 0.3 },                                                    // salt pans: nature makes it
+  { f: 's11', at: g('g7', 0), off: 0.2 },                                                    // the sea at Dandi (stand-in coast)
+  { f: 's09', at: g('g8', 0), off: 3.2, flip: true, sc: 1.25, org: '50% 45%', tint: 'rgba(29,23,18,.2)' },
+  { f: 's10', slot: 's10', at: g('g8', 2.0), off: 0.3 },                                      // OWED re-roll: the crowd on the beach (off until the new clip arrives)
+  { f: 's12', at: g('g9', 0), off: 0.3 },                                                    // white salt flat
+  { f: 's08', at: g('g10', 0), off: 0.3, tint: 'rgba(29,23,18,.2)' },                       // the spinning wheel: quiet, non-violent work
+  { f: 's03', at: GS('g11') + .3, off: 0.3, tint: 'rgba(29,23,18,.45)', noblur: true },     // end card ground: salt crystals
+]);
+
+/* ---------- HUD: the day strip (through-line) ---------- */
+var hud = $('hud'), HT = [];
+H('div', 'se', '', 'position:absolute;left:0;top:0;font-size:22px;color:var(--salt);text-shadow:0 2px 10px #000;white-space:nowrap', hud).id = 'hl';
+H('div', 'se', '', 'position:absolute;right:0;top:0;font-size:22px;color:var(--gold);text-shadow:0 2px 10px #000;white-space:nowrap', hud).id = 'hr';
+var stripBase = H('div', null, null, 'position:absolute;left:0;top:44px;width:768px;height:3px;background:rgba(251,248,240,.35)', hud), stripFill = H('div', null, null, 'position:absolute;left:0;top:44px;width:0;height:3px;background:var(--gold)', hud);
+for (var ti = 0; ti <= 24; ti++) H('div', null, null, 'position:absolute;left:' + (ti * 768 / 24 - 1) + 'px;top:' + (ti % 6 === 0 ? 34 : 39) + 'px;width:2px;height:' + (ti % 6 === 0 ? 20 : 11) + 'px;background:rgba(251,248,240,.6)', hud);
+var dot = H('div', null, null, 'position:absolute;left:0;top:37px;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold);transform:translateX(-8px)', hud);
+function dayProg(t) { return u(t, FR('g3', .12), FR('g3', .92)); }
+function updHud(t) {
+  var p = dayProg(t), day = Math.round(p * 24), started = t >= GS('g2');
+  stripFill.style.width = (p * 768) + 'px'; dot.style.left = (p * 768) + 'px';
+  $('hl').textContent = 'THE DANDI MARCH · 1930';
+  $('hr').textContent = !started ? 'DAY 0' : (p <= 0 ? 'DAY 1 · 12 MAR' : (p >= 1 ? 'DAY 24 · 5 APR' : 'DAY ' + Math.max(1, day) + ' / 24'));
+}
+
+/* ---------- S1 (g1): the hook ---------- */
+(function () {
+  var t0 = 0, t1 = GE('g1') + .5;
+  var hl = H('div', 'fr', 'A PINCH<br>OF SALT.', 'left:150px;top:290px;width:768px;font-size:150px;line-height:.98;color:var(--salt);text-shadow:0 6px 0 var(--ink),0 8px 30px rgba(0,0,0,.8)');
+  ovEl(t0, t1, hl, function (t, e) { var x = u(t, -.45, .25), k = eb(x); e.style.opacity = clamp(x * 4, 0, 1); e.style.transform = 'translateY(' + ((1 - k) * 40) + 'px)'; exitF(e, t, t1); }, false);
+  var C = [['60', 'YEARS OLD', HW('g1', 'साठ', .05)], ['24', 'DAYS ON FOOT', HW('g1', 'चौबीस', .3)], ['1', 'PINCH', HW('g1', 'चुटकी', .65)]];
+  C.forEach(function (c, i) {
+    var el = H('div', 'pp pn', null, 'left:' + (150 + i * 262) + 'px;top:1040px;width:244px;height:200px;box-shadow:6px 6px 0 rgba(0,0,0,.45)');
+    H('div', 'fr', c[0], 'left:0;top:26px;width:100%;text-align:center;font-size:96px;color:var(--ink)', el); H('div', 'se', c[1], 'left:0;top:140px;width:100%;text-align:center;font-size:21px;color:var(--ink)', el);
+    ovEl(Math.max(0.15, c[2] - .1), t1, el, function (t, e) { pop(e, t, Math.max(0.15, c[2] - .1), .4, 30); e.style.transform += ' rotate(' + ((i - 1) * 1.6) + 'deg)'; exitF(e, t, t1); });
+  });
+})();
+
+/* ---------- S2 (g2): 12 March 1930, Sabarmati Ashram, 78 companions ---------- */
+(function () {
+  var a = GS('g2') - .05, c = GE('g2') + .3;
+  var p = paper(150, 300, 768, 590), e1 = H('div', 'se', 'SABARMATI ASHRAM · AHMEDABAD', 'left:34px;top:30px;font-size:26px;color:var(--ink);white-space:nowrap', p);
+  var pm = H('div', null, null, 'left:34px;top:84px;width:330px;height:330px;border-radius:50%;border:6px solid var(--brick);transform:rotate(-8deg)', p);
+  H('div', 'se', '12', 'left:0;top:52px;width:100%;text-align:center;font-size:110px;color:var(--brick);line-height:1', pm); H('div', 'se', 'MARCH', 'left:0;top:176px;width:100%;text-align:center;font-size:44px;color:var(--brick)', pm); H('div', 'se', '1930', 'left:0;top:232px;width:100%;text-align:center;font-size:48px;color:var(--brick)', pm);
+  var dots = []; for (var i = 0; i < 78; i++) { var cx = 392 + (i % 8) * 40, cy = 100 + Math.floor(i / 8) * 40; dots.push(H('div', null, null, 'left:' + cx + 'px;top:' + cy + 'px;width:26px;height:26px;border-radius:50%;background:var(--indigo);opacity:0', p)); }
+  H('div', 'fr', '78', 'left:392px;top:420px;font-size:92px;color:var(--ink)', p); H('div', 'se', 'COMPANIONS', 'left:520px;top:452px;font-size:28px;color:var(--ink)', p); H('div', 'se', 'SET OUT WITH GANDHI · WIKIPEDIA', 'left:34px;top:530px;font-size:18px;color:rgba(29,23,18,.7)', p);
+  var tW = HW('g2', 'अठहत्तर', .6);
+  ovEl(a, c, p, function (t, e) {
+    pop(e, t, a, .4, 40); exitF(e, t, c);
+    var k = u(t, tW - .1, tW + .9) * 78; dots.forEach(function (d, i) { d.style.opacity = k > i ? 1 : 0; });
+  });
+})();
+
+/* ---------- S3 (g3): the route (schematic) with day + km odometer ---------- */
+(function () {
+  var a = GS('g3') - .05, c = GE('g3') + .3, T0 = FR('g3', .12), T1 = FR('g3', .92);
+  var p = paper(150, 290, 768, 780);
+  H('div', 'se', 'SABARMATI → DANDI', 'left:34px;top:26px;font-size:30px;color:var(--ink)', p);
+  var svg = SV('<rect x="0" y="0" width="150" height="560" fill="#1F7A8C" opacity=".22"/><path d="M150 0 C 120 120, 170 200, 130 300 C 100 380, 150 460, 120 560" stroke="#1F7A8C" stroke-width="5" fill="none" opacity=".6"/>' +
+    '<path id="rt0" d="M470 70 C 520 130, 430 190, 470 250 C 510 310, 400 350, 380 410 C 360 470, 300 490, 230 540" stroke="#1D1712" stroke-opacity=".25" stroke-width="8" stroke-dasharray="2 16" stroke-linecap="round" fill="none"/>' +
+    '<path id="rt1" d="M470 70 C 520 130, 430 190, 470 250 C 510 310, 400 350, 380 410 C 360 470, 300 490, 230 540" stroke="#B5452B" stroke-width="9" stroke-linecap="round" fill="none" stroke-dasharray="1000" stroke-dashoffset="1000"/>' +
+    '<circle id="wk" cx="470" cy="70" r="13" fill="#E3A93B" stroke="#1D1712" stroke-width="4"/><circle cx="470" cy="70" r="7" fill="#1D1712"/><circle cx="230" cy="540" r="9" fill="#1D1712"/>', 'left:34px;top:84px;width:700px;height:580px;position:absolute', p);
+  svg.setAttribute('viewBox', '0 0 700 580');
+  H('div', 'se', 'ARABIAN SEA', 'left:46px;top:200px;font-size:22px;color:var(--sea);transform:rotate(-90deg);transform-origin:0 0;position:absolute;left:58px;top:420px', p);
+  H('div', 'se', 'SABARMATI', 'left:520px;top:118px;font-size:22px;color:var(--ink)', p); H('div', 'se', 'DANDI', 'left:260px;top:636px;font-size:24px;color:var(--ink);white-space:nowrap', p);
+  var km = H('div', 'fr', '0', 'left:474px;top:420px;font-size:100px;color:var(--brick);text-align:right;width:240px', p); H('div', 'se', 'KM · ABOUT 385', 'left:420px;top:530px;font-size:22px;color:var(--ink);width:294px;text-align:right', p);
+  H('div', 'se', 'SCHEMATIC ROUTE · NOT TO SCALE', 'left:34px;top:738px;font-size:18px;color:rgba(29,23,18,.7)', p);
+  var rt1 = null, wk = null, len = 0;
+  ovEl(a, c, p, function (t, e) {
+    pop(e, t, a, .4, 40); exitF(e, t, c);
+    if (!rt1) { rt1 = e.querySelector('#rt1'); wk = e.querySelector('#wk'); len = rt1.getTotalLength(); rt1.setAttribute('stroke-dasharray', len); }
+    var q = eio(u(t, T0, T1)); rt1.setAttribute('stroke-dashoffset', len * (1 - q)); var pt = rt1.getPointAtLength(len * q); wk.setAttribute('cx', pt.x); wk.setAttribute('cy', pt.y);
+    km.textContent = Math.round(385 * q);
+  });
+  var tg = tape('4 DISTRICTS · 48 VILLAGES', 'left:174px;top:1030px'); var tg2 = FR('g3', .55);
+  ovEl(tg2, c, tg, function (t, e) { pop(e, t, tg2, .35, 16); exitF(e, t, c); });
+})();
+
+/* ---------- S4 (g4): the Salt Act ---------- */
+(function () {
+  var a = GS('g4') - .05, c = GE('g4') + .3;
+  var p = paper(150, 300, 768, 640);
+  H('div', 'se', 'BRITISH SALT ACT · 1882', 'left:34px;top:28px;font-size:32px;color:var(--ink);white-space:nowrap', p);
+  var R = [['MAKE SALT', HW('g4', 'बना', .35)], ['SELL SALT', HW('g4', 'बेच', .55)], ['SALT TAX', HW('g4', 'टैक्स', .8)]], rows = [];
+  R.forEach(function (r, i) {
+    var y = 100 + i * 170, row = H('div', null, null, 'left:34px;top:' + y + 'px;width:700px;height:140px;border-top:3px solid var(--ink)', p);
+    H('div', 'fr', r[0], 'left:6px;top:38px;font-size:60px;color:var(--ink);white-space:nowrap', row);
+    var mk = i < 2 ? H('div', 'stp', 'NOT ALLOWED', 'left:380px;top:34px;font-size:30px;opacity:0', row) : H('div', 'stp', 'TAXED', 'left:480px;top:34px;font-size:34px;opacity:0', row);
+    rows.push([row, mk, r[1]]); EV.push([r[1], 'stamp']);
+  });
+  ovEl(a, c, p, function (t, e) { pop(e, t, a, .4, 40); exitF(e, t, c); rows.forEach(function (r, i) { var s = r[2]; var x = u(t, s - .05, s + .22); r[0].style.opacity = clamp((t - (s - .5)) * 4, 0, 1) < 1 && x <= 0 ? .55 : 1; slam(r[1], t, s, i === 1 ? 3 : -3); }); });
+})();
+
+/* ---------- S5 (g5): the letter ---------- */
+(function () {
+  var a = GS('g5') - .05, c = GE('g5') + .3;
+  var p = paper(150, 300, 768, 640);
+  H('div', 'se', 'TO THE VICEROY · 2 MARCH 1930', 'left:34px;top:30px;font-size:26px;color:var(--ink);white-space:nowrap', p);
+  H('div', 'fr', '“', 'left:30px;top:60px;font-size:180px;color:var(--brick);line-height:1', p);
+  var q = H('div', 'fr', 'I regard this tax to be the most iniquitous of all from the <span class="hl" id="hlq">poor man’s standpoint.</span>', 'left:46px;top:200px;width:676px;font-size:52px;line-height:1.14;font-style:italic;color:var(--ink)', p);
+  H('div', 'se', 'GANDHI’S LETTER TO LORD IRWIN · VIA WIKIPEDIA', 'left:34px;top:560px;font-size:19px;color:rgba(29,23,18,.75);white-space:nowrap', p);
+  var tw = HW('g5', 'ग़रीब', .4), hlq = null;
+  ovEl(a, c, p, function (t, e) { pop(e, t, a, .4, 40); exitF(e, t, c); if (!hlq) hlq = e.querySelector('#hlq'); hlq.style.backgroundSize = (u(t, tw, tw + .6) * 100) + '% 100%'; hlq.style.backgroundRepeat = 'no-repeat'; hlq.style.backgroundImage = 'linear-gradient(transparent 52%,rgba(227,169,59,.9) 52% 92%,transparent 92%)'; hlq.style.background = hlq.style.backgroundImage + ' no-repeat 0 0 / ' + (u(t, tw, tw + .6) * 100) + '% 100%'; });
+})();
+
+/* ---------- S6 (g6): nature makes salt free ---------- */
+(function () {
+  var a = GS('g6') - .05, c = GE('g6') + .3;
+  var p = paper(150, 300, 768, 560);
+  H('div', 'se', 'BY THE SEA · NATURE’S SALT', 'left:34px;top:28px;font-size:30px;color:var(--ink);white-space:nowrap', p);
+  var eq = H('div', null, null, 'left:34px;top:92px;width:700px;height:140px;display:flex;align-items:center;justify-content:space-between;color:var(--ink)', p);
+  H('div', null, IC('sun', 'width:96px;height:96px;color:var(--gold)') + '<div class="se" style="font-size:22px;text-align:center">SUN</div>', 'text-align:center', eq); H('div', 'fr', '+', 'font-size:80px', eq);
+  H('div', null, IC2('waves', 'width:96px;height:96px;color:var(--sea)') + '<div class="se" style="font-size:22px;text-align:center">SEA</div>', 'text-align:center', eq); H('div', 'fr', '=', 'font-size:80px', eq);
+  H('div', null, '<div style="width:96px;height:96px;display:flex;align-items:flex-end;justify-content:center"><div style="width:0;height:0;border-left:48px solid transparent;border-right:48px solid transparent;border-bottom:70px solid var(--salt);filter:drop-shadow(0 0 0 var(--ink)) drop-shadow(3px 3px 0 rgba(29,23,18,.5))"></div></div><div class="se" style="font-size:22px;text-align:center">SALT</div>', 'text-align:center', eq);
+  var cv = H('canvas', null, null, 'left:34px;top:250px;width:700px;height:250px;background:rgba(29,23,18,.06)', p); cv.width = 350; cv.height = 125; var cx = cv.getContext('2d');
+  H('div', 'se', 'FREE · NO MACHINE · NO MINE', 'left:34px;top:508px;font-size:20px;color:rgba(29,23,18,.75);white-space:nowrap', p);
+  var T0 = GS('g6') + .3;
+  ovEl(a, c, p, function (t, e) {
+    pop(e, t, a, .4, 40); exitF(e, t, c);
+    cx.clearRect(0, 0, 350, 125); var el = Math.max(0, t - T0), N = 90;
+    for (var i = 0; i < N; i++) { var bt = i * .035, lt = el - bt; if (lt < 0) continue; var x = 40 + hash(i * 1.7) * 270, fall = Math.min(1, lt / 1.1), hgt = 110 - 70 * (1 - Math.abs(x - 175) / 150) * Math.min(1, el / 3.2) - hash(i * 3.3) * 6; var y = lerp(-6, hgt, fall * fall); cx.fillStyle = hash(i * 9.1) > .5 ? '#FBF8F0' : '#E7DFCB'; cx.fillRect(x, y, 4, 4); cx.strokeStyle = 'rgba(29,23,18,.5)'; cx.strokeRect(x, y, 4, 4); }
+  });
+})();
+
+/* ---------- S7 (g7): 5 April / 6 April ---------- */
+(function () {
+  var a = GS('g7') - .05, c = GE('g7') + .3;
+  var p = paper(150, 300, 768, 520);
+  var r1 = H('div', 'se', '5 APRIL 1930', 'left:34px;top:34px;font-size:48px;color:var(--ink);white-space:nowrap', p); H('div', 'se', 'REACHES DANDI · DAY 24', 'left:34px;top:100px;font-size:28px;color:var(--ink);white-space:nowrap', p);
+  H('div', null, null, 'left:34px;top:170px;width:700px;height:3px;background:var(--ink)', p);
+  var r2 = H('div', 'se', '6 APRIL 1930', 'left:34px;top:214px;font-size:48px;color:var(--ink);white-space:nowrap;opacity:0', p), r3 = H('div', 'se', 'MORNING · A LUMP OF SALT FROM THE SHORE', 'left:34px;top:280px;font-size:23px;color:var(--ink);white-space:nowrap;opacity:0', p);
+  var st = H('div', 'stp', 'SALT LAW<br>BROKEN', 'left:380px;top:330px;font-size:46px;line-height:1.1;text-align:center;opacity:0', p);
+  var t5 = HW('g7', 'अप्रैल', .3), t6 = HW('g7', 'उठा', .8);
+  ovEl(a, c, p, function (t, e) { pop(e, t, a, .4, 40); exitF(e, t, c); var x = u(t, FR('g7', .5), FR('g7', .5) + .3); r2.style.opacity = r3.style.opacity = x; slam(st, t, t6 - .1, -5); });
+  EV.push([t6 - .1, 'stamp']);
+})();
+
+/* ---------- S8 (g8): more than 60,000 jailed (reported) ---------- */
+(function () {
+  var a = GS('g8') - .05, c = GE('g8') + .3;
+  var p = paper(150, 300, 768, 620);
+  var big = H('div', 'fr', '0', 'left:34px;top:26px;width:700px;font-size:150px;color:var(--brick);white-space:nowrap', p);
+  H('div', 'se', 'JAILED · REPORTED · 1 SQUARE = 1,000', 'left:34px;top:196px;font-size:23px;color:var(--ink);white-space:nowrap', p);
+  var sq = []; for (var i = 0; i < 60; i++) sq.push(H('div', null, null, 'left:' + (34 + (i % 12) * 58) + 'px;top:' + (250 + Math.floor(i / 12) * 62) + 'px;width:48px;height:48px;background:var(--indigo);opacity:.12', p));
+  H('div', 'se', 'SALT-LAW PROTESTS ACROSS INDIA · SOURCE: WIKIPEDIA (TIER B)', 'left:34px;top:572px;font-size:17px;color:rgba(29,23,18,.75);white-space:nowrap', p);
+  var T0 = HW('g8', 'देश', .3), T1 = HE('g8', 'हज़ार', .9);
+  ovEl(a, c, p, function (t, e) { pop(e, t, a, .4, 40); exitF(e, t, c); var q = eio(u(t, T0, Math.max(T0 + .8, T1))); big.textContent = (Math.round(60000 * q)).toLocaleString('en-US') + (q >= 1 ? '+' : ''); sq.forEach(function (s, i) { s.style.opacity = q * 60 > i ? 1 : .12; }); });
+})();
+
+/* ---------- S9 (g9): no instant win ---------- */
+(function () {
+  var a = GS('g9') - .05, c = GE('g9') + .3;
+  var p = paper(150, 300, 768, 640);
+  H('div', 'se', 'WHAT CHANGED · WHAT DID NOT', 'left:34px;top:28px;font-size:30px;color:var(--ink);white-space:nowrap', p);
+  var L = [['1930', 'SALT ACT OF 1882', 'IN FORCE', 'var(--brick)', FR('g9', .05)], ['MAR 1931', 'GANDHI–IRWIN PACT', 'COASTAL PEOPLE MAY MAKE SALT', 'var(--sea)', HW('g9', 'अगले', .3)], ['AFTER THE PACT', 'THE SALT LAW', 'NOT REPEALED', 'var(--brick)', HW('g9', 'हटा', .75)]], rows = [];
+  L.forEach(function (r, i) {
+    var y = 100 + i * 170, row = H('div', null, null, 'left:34px;top:' + y + 'px;width:700px;height:150px;border-top:3px solid var(--ink)', p);
+    H('div', 'se', r[0], 'left:6px;top:14px;font-size:24px;color:rgba(29,23,18,.8)', row); H('div', 'fr', r[1], 'left:6px;top:50px;font-size:44px;color:var(--ink);white-space:nowrap', row);
+    H('div', 'se', r[2], 'left:6px;top:106px;font-size:26px;padding:3px 12px;background:' + r[3] + ';color:var(--salt);white-space:nowrap', row); rows.push([row, r[4]]);
+  });
+  ovEl(a, c, p, function (t, e) { pop(e, t, a, .4, 40); exitF(e, t, c); rows.forEach(function (r) { var x = u(t, r[1] - .05, r[1] + .3); r[0].style.opacity = x; r[0].style.transform = 'translateX(' + ((1 - eo(x)) * 40) + 'px)'; }); });
+})();
+
+/* ---------- S10 (g10): one pinch, no violence ---------- */
+(function () {
+  var a = GS('g10') - .05, c = GE('g10') + .35;
+  var h = H('div', 'fr', 'NO WEAPONS.<br><span style="color:var(--gold)">ONE PINCH.</span>', 'left:150px;top:300px;width:768px;font-size:112px;line-height:1.0;color:var(--salt);text-shadow:0 6px 0 var(--ink),0 8px 30px rgba(0,0,0,.8)');
+  ovEl(a, c, h, function (t, e) { pop(e, t, a, .45, 40); exitF(e, t, c); });
+  var S = [['WALK', FR('g10', .1)], ['PICK UP SALT', FR('g10', .4)], ['SAY NO', HW('g10', 'चुनौती', .8)]];
+  S.forEach(function (s, i) {
+    var el = H('div', 'pp pn', null, 'left:' + (150 + i * 262) + 'px;top:1080px;width:244px;height:130px;box-shadow:6px 6px 0 rgba(0,0,0,.45)');
+    H('div', 'se', (i + 1) + '', 'left:16px;top:10px;font-size:24px;color:var(--brick)', el); H('div', 'se', s[0], 'left:0;top:52px;width:100%;text-align:center;font-size:' + (i === 1 ? 26 : 34) + 'px;color:var(--ink);white-space:nowrap', el);
+    ovEl(s[1] - .1, c, el, function (t, e) { pop(e, t, s[1] - .1, .4, 30); exitF(e, t, c); });
+  });
+})();
+
+/* ---------- S11: end card ---------- */
+var tE = GS('g11') + .3;
+(function () {
+  var dim = H('div', null, null, 'left:0;top:0;width:1080px;height:1920px;background:rgba(29,23,18,.4)');
+  ovEl(tE, DUR + 1, dim, function (t, e) { e.style.opacity = u(t, tE, tE + .5); }, false);
+  var ring = H('div', null, null, 'left:352px;top:300px;width:376px;height:376px;border-radius:50%;background:#1D1712;border:10px solid var(--gold);overflow:hidden');
+  H('img', null, null, 'width:100%;height:100%;object-fit:cover;display:block', ring).src = 'profile.jpg';
+  ovEl(tE, DUR + 1, ring, function (t, e) { pop(e, t, tE, .5, 40); var pu = Math.max(0, 1 - ((t - tE) % 1.5) / .6); e.style.boxShadow = '0 0 ' + (24 + 40 * pu) + 'px rgba(227,169,59,' + (.35 + .45 * pu).toFixed(2) + ')'; });
+  var nm = H('div', 'fr', 'nerdlogic.co', 'left:150px;top:712px;width:768px;text-align:center;font-size:112px;color:var(--salt);text-shadow:0 5px 0 var(--ink),0 8px 24px rgba(0,0,0,.8)');
+  ovEl(tE + .15, DUR + 1, nm, function (t, e) { pop(e, t, tE + .15, .4, 26); });
+  var sub = H('div', 'se', 'STORIES WORTH KNOWING · SIMPLE WORDS', 'left:150px;top:850px;width:768px;text-align:center;font-size:26px;color:var(--salt);text-shadow:0 3px 14px rgba(0,0,0,.9)');
+  ovEl(tE + .3, DUR + 1, sub, function (t, e) { pop(e, t, tE + .3, .4, 20); });
+  var br = H('div', null, null, 'left:150px;top:960px;width:768px;height:110px;display:flex;gap:20px'); br.dataset.d = 'flex';
+  var BT = [['LIKE', 'heart'], ['SHARE', 'share-2'], ['SUBSCRIBE', 'bell']], bw = [200, 214, 314];
+  BT.forEach(function (b, i) { H('div', 'in', '<span style="display:flex;align-items:center;gap:10px">' + IC(b[1], 'width:36px;height:36px') + b[0] + '</span>', 'width:' + bw[i] + 'px;height:110px;background:var(--gold);color:var(--ink);font-size:36px;display:flex;align-items:center;justify-content:center;letter-spacing:.04em;box-shadow:6px 6px 0 rgba(0,0,0,.45)', br); });
+  ovEl(tE + .5, DUR + 1, br, function (t, e) { pop(e, t, tE + .5, .4, 30); for (var i = 0; i < 3; i++) { var ph = ((t - tE - .5 - i * .5) % 1.5 + 1.5) % 1.5, k = ph < .45 ? Math.sin(ph / .45 * Math.PI) : 0; e.children[i].style.transform = 'scale(' + (1 + .08 * k) + ')'; } });
+  var hl = H('div', 'se', 'SOURCES IN THE FIRST COMMENT', 'left:150px;top:1098px;width:768px;text-align:center;font-size:22px;color:var(--salt);text-shadow:0 3px 14px #000');
+  ovEl(tE + 1.4, DUR + 1, hl, function (t, e) { pop(e, t, tE + 1.4, .4, 20); });
+  var FACTS = [['12 MAR 1930 · DAY 1', 'SABARMATI ASHRAM · 78 COMPANIONS'], ['5 APR 1930 · DAY 24', 'DANDI · ABOUT 385 KM ON FOOT'], ['6 APR 1930', 'SALT LAW BROKEN ON THE SHORE'], ['MAR 1931', 'PACT: COASTAL PEOPLE MAY MAKE SALT']];
+  var fs = paper(150, 1150, 768, 100); var f1 = H('div', 'se', '', 'left:28px;top:14px;font-size:22px;color:var(--brick);white-space:nowrap', fs), f2 = H('div', 'in', '', 'left:28px;top:44px;font-size:28px;color:var(--ink);white-space:nowrap', fs);
+  var fT = tE + 1.0;
+  ovEl(fT, DUR + 1, fs, function (t, e) { pop(e, t, fT, .4, 20); var k = Math.floor((t - fT) / 2.0), ph = ((t - fT) % 2.0) / 2.0, F = FACTS[((k % 4) + 4) % 4]; f1.textContent = F[0]; f2.textContent = F[1]; var o = Math.min(u(ph, 0, .12), 1 - u(ph, .88, 1)); f1.style.opacity = f2.style.opacity = o; f1.style.transform = f2.style.transform = 'translateY(' + ((1 - o) * 10) + 'px)'; }, 'tick');
+})();
+
+/* ---------- captions: English subtitles timed to the Hindi voice (plain text, no box) ---------- */
+var PAGES = [];
+G.forEach(function (g, gi) { var cur = [], len = 0; g.words.forEach(function (w, i) { var l = w[0].length + 1; if (len + l > 32 && cur.length) { PAGES.push({ g: gi, ws: cur }); cur = []; len = 0; } cur.push(w); len += l; }); if (cur.length) PAGES.push({ g: gi, ws: cur }); });
+var capEl = $('cap'), capKey = -1;
+function updCaps(t) {
+  var pg = null, pi = -1;
+  for (var i = 0; i < PAGES.length; i++) { var p = PAGES[i], a = p.ws[0][1], b = p.ws[p.ws.length - 1][2], nxt = PAGES[i + 1], hold = nxt && nxt.g === p.g ? nxt.ws[0][1] : b + .35; if (t >= a - .05 && t < hold) { pg = p; pi = i; break; } }
+  if (!pg) { capEl.innerHTML = ''; capKey = -1; return; }
+  if (capKey !== pi) { capKey = pi; capEl.innerHTML = '<div class="rb" id="cw"></div>'; var cw = $('cw'); pg.ws.forEach(function (w) { H('b', null, w[0] + ' ', null, cw); }); }
+  var cw2 = $('cw'); pg.ws.forEach(function (w, i) { cw2.children[i].className = t >= w[2] ? 'done' : t >= w[1] ? 'on' : ''; });
+}
+
+/* ---------- ambient grain ---------- */
+var grC = $('grain').getContext('2d');
+function drawGrain(t) { var im = grC.createImageData(270, 480), d = im.data, s = Math.floor(t * 24) * 9973; for (var i = 0; i < d.length; i += 4) { var v = (hash(i * .013 + s) * 255) | 0; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; } grC.putImageData(im, 0, 0); }
+var dv = $('dustv');
+window.__seek = function (t) {
+  t = Math.max(0, Math.min(DUR, t));
+  drawGrain(t); updHud(t);
+  $('flick').style.opacity = (.02 + .04 * hash(Math.floor(t * 24) * 1.7)).toFixed(3);
+  ACT.forEach(function (a) { var on = t >= a.t0 - .02 && t <= a.t1; a.el.style.display = on ? (a.el.dataset.d || 'block') : 'none'; if (on) a.upd(t, a.el); });
+  updCaps(t);
+  var jobs = [updPlacements(t)];
+  if (dv.duration) jobs.push(seekVid(dv, (t % Math.max(1, dv.duration - .2)) + .05));
+  return Promise.all(jobs);
+};
+var faces = ['900 40px FR', 'italic 900 40px FR', '400 20px SE', '700 40px IN', '800 40px IN'];
+Promise.all(faces.map(function (f) { return document.fonts.load(f, 'ABC abc 0123456789 .,–?!≈·× “”’→'); })).catch(function () { }).then(function () { return document.fonts.ready; })
+  .then(function () { return Promise.all(PL.concat([{ v: dv }]).map(function (p) { return new Promise(function (r) { if (p.v.readyState >= 1) r(); else p.v.addEventListener('loadedmetadata', r, { once: true }); setTimeout(r, 20000); }); })); })
+  .then(function () { return window.__seek(0); }).then(function () { window.__ready = true; });
+</script></body></html>

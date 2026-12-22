@@ -1,0 +1,112 @@
+{
+ "sentences": [
+  {
+   "id": "s1",
+   "g": "g1",
+   "B": "साठ साल का एक आदमी, चौबीस दिन पैदल चला, सिर्फ़ चुटकी भर नमक के लिए।",
+   "cap": "A 60-year-old man walked for 24 days, for a pinch of salt.",
+   "en": "A 60-year-old man walked for 24 days, for a pinch of salt.",
+   "pause_after": 0.7,
+   "speed": 1.0
+  },
+  {
+   "id": "s2a",
+   "g": "g2",
+   "B": "बारह मार्च, उन्नीस सौ तीस।",
+   "cap": "12 March 1930.",
+   "en": "12 March 1930.",
+   "pause_after": 0.35,
+   "speed": 1.0
+  },
+  {
+   "id": "s2b",
+   "g": "g2",
+   "B": "साबरमती आश्रम से गांधी जी, अठहत्तर साथियों के साथ, निकले।",
+   "cap": "From Sabarmati Ashram, Gandhi set out with 78 companions.",
+   "en": "From Sabarmati Ashram, Gandhi set out with 78 companions.",
+   "pause_after": 0.6,
+   "speed": 1.0
+  },
+  {
+   "id": "s3",
+   "g": "g3",
+   "B": "समंदर तक का रास्ता, करीब तीन सौ पचासी किलोमीटर।",
+   "cap": "The road to the sea: about 385 kilometres.",
+   "en": "The road to the sea: about 385 kilometres.",
+   "pause_after": 0.8,
+   "speed": 1.0
+  },
+  {
+   "id": "s4",
+   "g": "g4",
+   "B": "वजह? अंग्रेज़ों के क़ानून में, आम भारतीय नमक बना या बेच नहीं सकता था। और नमक पर टैक्स भी था।",
+   "cap": "Why? Under British law, ordinary Indians could not make or sell salt. And salt was taxed.",
+   "en": "Why? Under British law, ordinary Indians could not make or sell salt. And salt was taxed.",
+   "pause_after": 0.6,
+   "speed": 1.0
+  },
+  {
+   "id": "s5",
+   "g": "g5",
+   "B": "नमक हर घर में लगता है, ग़रीब के घर में भी। गांधी जी ने इसे, ग़रीब के साथ सबसे बड़ा अन्याय कहा।",
+   "cap": "Every home needs salt, the poor too. Gandhi called the tax the worst injustice to the poor.",
+   "en": "Every home needs salt, the poor too. Gandhi called the tax the worst injustice to the poor.",
+   "pause_after": 0.8,
+   "speed": 1.0
+  },
+  {
+   "id": "s6",
+   "g": "g6",
+   "B": "जबकि समंदर किनारे, नमक कुदरत मुफ़्त में बनाती है।",
+   "cap": "Yet by the sea, nature makes salt for free.",
+   "en": "Yet by the sea, nature makes salt for free.",
+   "pause_after": 0.8,
+   "speed": 1.0
+  },
+  {
+   "id": "s7",
+   "g": "g7",
+   "B": "पाँच अप्रैल को वो दांडी पहुँचे। अगली सुबह, उन्होंने किनारे से नमक उठा लिया।",
+   "cap": "On 5 April he reached Dandi. Next morning, he picked up salt from the shore.",
+   "en": "On 5 April he reached Dandi. Next morning, he picked up salt from the shore.",
+   "pause_after": 0.6,
+   "speed": 1.0
+  },
+  {
+   "id": "s8",
+   "g": "g8",
+   "B": "बस, क़ानून टूट गया। देश भर में लोग नमक बनाने लगे, और साठ हज़ार से ज़्यादा जेल गए।",
+   "cap": "The law was broken. People across India made salt, and over 60,000 went to jail.",
+   "en": "The law was broken. People across India made salt, and over 60,000 went to jail.",
+   "pause_after": 0.8,
+   "speed": 1.0
+  },
+  {
+   "id": "s9",
+   "g": "g9",
+   "B": "जीत तुरंत नहीं मिली। अगले साल, समंदर किनारे के लोगों को छूट मिली, क़ानून हटा नहीं।",
+   "cap": "No instant win. A year later, coastal people got relief, but the law stayed.",
+   "en": "No instant win. A year later, coastal people got relief, but the law stayed.",
+   "pause_after": 0.7,
+   "speed": 1.0
+  },
+  {
+   "id": "s10",
+   "g": "g10",
+   "B": "फिर भी, चुटकी भर नमक ने दिखाया, कि बिना हिंसा भी, अन्याय को चुनौती दी जा सकती है।",
+   "cap": "Still, a pinch of salt showed that injustice can be challenged without violence.",
+   "en": "Still, a pinch of salt showed that injustice can be challenged without violence.",
+   "pause_after": 1.0,
+   "speed": 1.0
+  },
+  {
+   "id": "s11",
+   "g": "g11",
+   "B": "ऐसी ही कहानियों के लिए, लाइक, शेयर और सब्सक्राइब कीजिए, नर्डलॉजिक को।",
+   "cap": "For more stories like this: like, share and subscribe to nerdlogic.",
+   "en": "For more stories like this: like, share and subscribe to nerdlogic.",
+   "pause_after": 0,
+   "speed": 1.0
+  }
+ ]
+}
