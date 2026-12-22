@@ -172,3 +172,8 @@ Source: https://en.wikipedia.org/wiki/Mars_Orbiter_Mission (tier B, cites ISRO p
 - Opposition is **15:43 UTC = 21:13 IST** and closest approach **00:13 UTC = 05:43 IST** (the first pass read DE421's TDB as UTC, one minute off). Distances unchanged (101,415,244 km).
 - The 2018 closest approach was **31 July** (57.59 M km), opposition day 27 July (57.74 M km).
 - At 21:00 IST, 19 Feb, Delhi: Mars alt 37.4 / az 92.1, mag about -1.3; Jupiter alt 47.0 / az 97.9, mag -2.55 (10.4 deg from Mars); Moon alt 54.8, 97.5 % lit, 18.2 deg from Mars; Regulus 4.0 deg from Mars (mag 1.36, fainter than Mars). Engines agree to 0.001 deg (positions) and 0.16 mag (magnitude formulas).
+
+## Review addendum (22 Dec 2026, independent reviewer)
+- The reviewer's PyEphem run puts closest approach at 23:54 UT (05:24 IST) against 00:13 UT (05:43 IST) from DE421 and 00:14 UT from the ALPO snippet. The distance minimum is very flat (about 2,000 km change over 8 hours), so the captions now say "around 05:30 IST (±20 min by engine)"; the video and voice never state this time. Opposition agrees across engines within 5 minutes (21:13 IST).
+- The Mangalyaan path length "~78 crore km" is Wikipedia only (tier B; ISRO page unreachable); it is tagged on screen. Re-check on ISRO/NASA in publish week.
+- Derived on-screen numbers that are not spoken: 264 / 257 Moon-distances, 07:16 Mars set, the odometer rate, 5.6 km (60 km/h x 338 s), 10.4 deg Mars-Jupiter. All are computed (DE421 or arithmetic) and labelled.

@@ -8,7 +8,7 @@ The reel says "कल रात" (tomorrow night); the captions name the date (1
 ## Instagram caption (Hindi)
 <!--HI-->
 कमेंट में बताइए: आपकी छत से मंगल कैसा दिखा? 🔴
-19 फ़रवरी की रात पूरब में जो नारंगी बिंदु दिखेगा, वो तारा नहीं, मंगल है। रात करीब 9:15 बजे धरती, सूरज और मंगल एक सीध में होंगे।
+19 फ़रवरी की रात पूरब में जो नारंगी बिंदु दिखेगा, वो तारा नहीं, मंगल है। रात करीब 9:13 बजे धरती, सूरज और मंगल एक सीध में होंगे।
 दूरी 10 करोड़ 14 लाख km। 60 km/h की बाइक सीधी चले तो करीब 193 साल; रोशनी को 5 मिनट 38 सेकंड। यानी आप मंगल का 5 मिनट पुराना रूप देखेंगे।
 ईमानदारी से: ये रिकॉर्ड नज़दीकी नहीं है, 2003 में मंगल करीब आधी दूरी पर था।
 पहचान: बृहस्पति ज़्यादा चमकीला और सफ़ेद है, चाँद करीब 97% पूरा। मंगल नारंगी बिंदु है।
@@ -20,7 +20,7 @@ The reel says "कल रात" (tomorrow night); the captions name the date (1
 ## English caption
 <!--EN-->
 Comment below: how did Mars look from your roof? 🔴
-The orange dot in the east on the night of 19 Feb 2027 is not a star, it is Mars. Earth, Sun and Mars line up (opposition) at about 21:13 IST on 19 Feb; closest approach follows at about 05:43 IST on 20 Feb. Mars rises around 18:05 in Delhi and is about 37° up at 9 pm.
+The orange dot in the east on the night of 19 Feb 2027 is not a star, it is Mars. Earth, Sun and Mars line up (opposition) at about 21:13 IST on 19 Feb; closest approach follows around 05:30 IST on 20 Feb (the minimum is very flat: engines differ by up to ~20 minutes, the distance changes by only ~2,000 km in 8 hours). Mars rises around 18:05 in Delhi and is about 37° up at 9 pm.
 The distance is about 101.4 million km (10.14 crore km). A bike at a steady 60 km/h, in a straight line without stopping, would need about 193 years (the thought experiment freezes Mars at that distance). Light takes 5 min 38 s, so you see Mars as it was about five minutes ago.
 Honest part: this is not a record year. In 2003 Mars came to about 55.8 million km, roughly half of this distance. Real spacecraft fly curved paths: India's Mangalyaan (an orbiter, 5 Nov 2013 to 24 Sep 2014) took more than 10 months.
 How to spot it: Jupiter (about −2.4) is brighter and whiter, about 10° from Mars; the Moon is about 97% lit; Mars (about −1.2) is the orange point, near the star Regulus. Positions are computed (JPL DE421) for Delhi; other cities differ by minutes and a few degrees.
@@ -48,7 +48,7 @@ One line to paste: `#Mars #Stargazing #Astronomy #MarsOpposition #nerdlogic`
 - Own arithmetic: 193 years = 101,415,244 km ÷ 60 km/h ÷ 8,766 h/yr (192.8); light 338.3 s. Assumptions: straight line, constant speed, no stops, Mars frozen at closest distance.
 
 ## First comment
-Sources: JPL DE421 ephemeris computed for Delhi (28.61 N, 77.21 E); EarthSky and ALPO agree to 0.01 million km. Opposition Fri 19 Feb 21:13 IST, closest approach Sat 20 Feb 05:43 IST, 101.4 million km. 193 years = 101,415,244 km at a steady 60 km/h in a straight line (thought experiment). Jupiter is brighter than Mars; the Moon is about 97% lit. Clips are AI-generated; the sky chart is computed. Which cloud-free roof did you watch from?
+Sources: JPL DE421 ephemeris computed for Delhi (28.61 N, 77.21 E); EarthSky and ALPO agree to 0.01 million km. Opposition Fri 19 Feb 21:13 IST, closest approach Sat 20 Feb around 05:30 IST (±20 min by engine), 101.4 million km. 193 years = 101,415,244 km at a steady 60 km/h in a straight line (thought experiment). Jupiter is brighter than Mars; the Moon is about 97% lit. Clips are AI-generated; the sky chart is computed. Which cloud-free roof did you watch from?
 
 ## Facebook caption
 <!--FB-->
@@ -65,7 +65,7 @@ Sources: JPL DE421 ephemeris computed for Delhi (28.61 N, 77.21 E); EarthSky and
 **Description:**
 तारा नहीं, मंगल है: 19 फ़रवरी 2027 की रात पूरब में दिखने वाला नारंगी बिंदु। जानिए मंगल कितनी दूर है और उसे कैसे पहचानें।
 
-• 19 फ़रवरी को धरती, सूरज और मंगल एक सीध में (रात करीब 9:14 बजे IST); सबसे कम दूरी 20 फ़रवरी सुबह करीब 5:44 बजे।
+• 19 फ़रवरी को धरती, सूरज और मंगल एक सीध में (रात करीब 9:13 बजे IST); सबसे कम दूरी 20 फ़रवरी सुबह करीब 5:30 बजे।
 • दूरी करीब 10 करोड़ 14 लाख किलोमीटर। 60 km/h की बाइक सीधी चले तो करीब 193 साल (कल्पना: सीधी लाइन, बिना रुके)। रोशनी को 5 मिनट 38 सेकंड।
 • ईमानदारी से: ये रिकॉर्ड नज़दीकी नहीं है। 2003 में मंगल करीब आधी दूरी (5.58 करोड़ km) पर था। असली यान घुमावदार रास्ते से जाते हैं; मंगलयान (ऑर्बिटर) को 10 महीने से ज़्यादा लगे।
 • कैसे पहचानें: बृहस्पति ज़्यादा चमकीला और सफ़ेद है, चाँद करीब 97% पूरा; मंगल नारंगी बिंदु है, मघा (Regulus) तारे के पास।
@@ -100,7 +100,7 @@ Hindi explainer in an observing-log style: dark navy night ground, rust-orange M
 
 ## Pre-publish checklist (not part of any posted text)
 Run **RE-CHECK IN PUBLISH WEEK** (`research/sources.md` section 9). In short:
-- (a) Re-run DE421/PyEphem: opposition about 19 Feb 21:13 IST, closest approach about 20 Feb 05:43 IST, 101,415,244 km, light time 5 min 38 s. All four captions repeat these numbers.
+- (a) Re-run DE421/PyEphem: opposition about 19 Feb 21:13 IST, closest approach around 20 Feb 05:30 IST (±20 min by engine; very flat minimum), 101,415,244 km, light time 5 min 38 s. All four captions repeat these numbers.
 - (b) Moon phase on 19 Feb (about 97%) and Jupiter (about −2.4, about 10° from Mars, brighter), checked on a live planetarium or timeanddate page (blocked here).
 - (c) Re-read the ISRO Mars Orbiter Mission page (launch 5 Nov 2013, insertion 24 Sep 2014, "more than 10 months") and the Parker/Moon-distance constants only if you add them to a caption.
 - (d) Weather and the Delhi east horizon on 18–19 Feb; no news of a new "closest" claim.
