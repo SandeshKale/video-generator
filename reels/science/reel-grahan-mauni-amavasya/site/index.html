@@ -164,7 +164,8 @@ Dd.num = D('rz o gm', 'left:640px;top:850px;font-size:150px', '≈5°');
 Dd.l1 = D('sm o', 'left:150px;top:850px;width:470px;font-size:30px;color:#B8B4FF', '— धरती की कक्षा का तल<br><span style="color:#F4F1E8">— चाँद की कक्षा, ज़रा झुकी</span>');
 Dd.nd = D('mono o', 'left:150px;top:1010px;width:768px;text-align:center;font-size:26px;color:#FFE8A3', 'दोनों तल जहाँ मिलते हैं (●), वहीं ग्रहण संभव');
 Dd.sc = D('mono o', 'left:150px;top:1060px;width:768px;text-align:center;font-size:22px;color:#8F8C84', 'चित्र में झुकाव बढ़ाकर दिखाया गया है');
-var Dsv = [plane, orb, earth, moon, nodeA, nodeB, arc];
+var trail = []; for (var tq = 0; tq < 14; tq++) trail.push(S('circle', { cx: 0, cy: 0, r: 9, fill: '#F4F1E8' }, dg));
+var Dsv = [plane, orb, earth, moon, nodeA, nodeB, arc].concat(trail);
 
 // ================= E: the shadow line =================
 var E = {};
@@ -178,7 +179,9 @@ E.up = D('chip o', 'left:150px;top:350px;border-color:#FF4D2E;color:#FF4D2E;font
 E.dn = D('chip o', 'left:560px;top:1090px;border-color:#FF4D2E;color:#FF4D2E;font-size:32px', '✕ नीचे से निकल गई');
 E.ok = D('chip o', 'left:290px;top:440px;border-color:#FFE8A3;color:#FFE8A3;font-size:42px;background:rgba(255,159,28,.28)', '✓ सीधी रेखा = ग्रहण');
 E.sc = D('mono o', 'left:150px;top:1020px;width:768px;text-align:center;font-size:22px;color:#8F8C84', 'आकार और दूरी पैमाने पर नहीं');
-var Esv = [eSun, eAxis, eEarth, eEring, eCone, eMoon, eLine];
+var phot = []; for (var pq = 0; pq < 7; pq++) phot.push(S('circle', { cx: 0, cy: 760, r: 6, fill: '#FFE8A3' }, eg));
+var eGlow = S('circle', { cx: 230, cy: 760, r: 100, fill: 'none', stroke: '#FF9F1C', 'stroke-width': 2, opacity: .4 }, eg);
+var Esv = [eSun, eAxis, eEarth, eEring, eCone, eMoon, eLine, eGlow].concat(phot);
 
 // ================= F: total vs annular =================
 var F = {};
@@ -249,7 +252,7 @@ P.sm = D('mono o', 'left:150px;top:1010px;width:768px;text-align:center;font-siz
 // ================= M: send it =================
 var M = {};
 M.b1 = D('o', 'left:150px;top:350px;width:560px;padding:22px 30px;border-radius:30px 30px 30px 6px;background:rgba(244,241,232,.94);color:#05060a;font:800 38px/1.3 \'Muk\'', 'छत पर चलें? ग्रहण देखना है!');
-M.b2 = D('o', 'left:358px;top:560px;width:560px;padding:22px 30px;border-radius:30px 30px 6px 30px;background:linear-gradient(180deg,#FFB347,#FF9F1C);color:#05060a;font:800 38px/1.3 \'Muk\'', 'पहले ये रील देख ले!');
+M.b2 = D('o', 'left:358px;top:560px;width:560px;padding:22px 30px;border-radius:30px 30px 6px 30px;background:linear-gradient(180deg,#FFB347,#FF9F1C);color:#05060a;font:800 38px/1.3 \'Muk\'', 'पहले ये रील देखिए!');
 M.snd = D('chip o', 'left:250px;top:760px;border-color:#FFE8A3;color:#FFE8A3;font-size:40px;display:flex;align-items:center;gap:14px;background:rgba(255,159,28,.25)', icon('send', 48, '#FFE8A3', 2.2) + '<span>दोस्त को भेजिए</span>');
 M.ok = D('mono o', 'left:150px;top:920px;width:768px;text-align:center;font-size:26px;color:#2DD4BF', '✓ भेज दिया');
 
@@ -330,7 +333,7 @@ window.__seek = function (t) {
 
   if (scn === 'A') {
     var tR = wf('g1', 'छल्ला');
-    clip('01', 1, t, 0, s0[3], .3, 1, 1.0, 1.1, 0, 0, 20, -20, .8, 1); credTxt = CRED.g; dimA = .1;
+    clip('01', 1, t, 0, s0[3], .3, 1, 1.0, 1.1, 0, 0, 20, -20, 1.0, 1.2); credTxt = CRED.g; dimA = .03;
     show(A.date, t < .01 ? 1 : eo(u(t, 0, .3)), 0, 1); show(A.h1, t < .01 ? 1 : eo(u(t, 0, .3)), 0, 1 + (t > tR ? .05 * Math.sin(u(t, tR, .6) * Math.PI) : 0)); show(A.sub, eo(u(t, .5, .4)), (1 - eo(u(t, .5, .4))) * 16);
     embers(t, 1, 26, 80, 1000, '255,190,80'); drawBg(t, 0);
   }
@@ -349,15 +352,17 @@ window.__seek = function (t) {
   if (scn === 'D') { sOp(dg,1);
     clip('05', 1, t, s0[2], s0[3], .3, .55, 1.0, 1.1, 0, 0, 0, 0, .55, .9); credTxt = CRED.a; dimA = .5; bgA = .6;
     show(Dd.q, eo(u(ts, .1, .4)), (1 - eo(u(ts, .1, .4))) * 20);
-    var kO = eo(u(t, wf('g4', 'कक्षा') - .3, .6)), th = t * .7, mx = 540 + 340 * Math.cos(th), my0 = 720 + 62 * Math.sin(th);   // Moon rides the tilted ellipse
-    var ca = Math.cos(11 * Math.PI / 180), sa = Math.sin(11 * Math.PI / 180), dxm = mx - 540, dym = my0 - 720;
-    var rx = dxm * ca - dym * sa, ry = dxm * sa + dym * ca, mxr = 540 + 340 * Math.cos(th) * ca - 62 * Math.sin(th) * sa, myr = 720 + 340 * Math.cos(th) * sa + 62 * Math.sin(th) * ca;
-    grp(Dsv, 1); var k0 = eo(u(ts, .35, .5)); sOp(plane, k0); sOp(earth, k0); sOp(orb, kO); sOp(moon, kO); sOp(nodeA, kO * u(t, wf('g4', 'झुकी') - .2, .4)); sOp(nodeB, kO * u(t, wf('g4', 'झुकी') - .2, .4)); sOp(arc, kO * u(t, wf('g4', 'पाँच') - .1, .4));
-    moon.setAttribute('cx', mxr); moon.setAttribute('cy', myr);
-    // nodes: where the tilted ellipse crosses the plane's horizontal axis y=720
-    var kn = Math.atan2(-340 * sa, 62 * ca); var nxA = 540 + 340 * Math.cos(kn) * ca - 62 * Math.sin(kn) * sa, nyA = 720 + 340 * Math.cos(kn) * sa + 62 * Math.sin(kn) * ca;
-    nodeA.setAttribute('cx', nxA); nodeA.setAttribute('cy', nyA); nodeB.setAttribute('cx', 1080 - nxA); nodeB.setAttribute('cy', 1440 - nyA);
-    show(Dd.num, eo(u(t, wf('g4', 'पाँच') - .1, .4)), (1 - eo(u(t, wf('g4', 'पाँच') - .1, .4))) * 24, 1 + .04 * Math.sin(t * 3)); show(Dd.l1, eo(u(t, wf('g4', 'कक्षा') - .1, .4)));
+    var tK = wf('g4', 'कक्षा'), kO = eo(u(t, tK - .3, .6)), kTilt = eio(u(t, tK + .3, 1.3)), angD = 11 * kTilt, ca = Math.cos(angD * Math.PI / 180), sa = Math.sin(angD * Math.PI / 180);
+    grp(Dsv, 1); var k0 = eo(u(ts, .35, .5)); sOp(plane, k0); sOp(earth, k0); sOp(orb, kO); sOp(moon, kO); var kN = kO * u(t, tK + .9, .4); sOp(nodeA, kN); sOp(nodeB, kN); sOp(arc, kO * u(t, wf('g4', 'पाँच') - .1, .4));
+    orb.setAttribute('transform', 'rotate(' + angD + ' 540 720)');
+    function mpos(th) { return [540 + 340 * Math.cos(th) * ca - 62 * Math.sin(th) * sa, 720 + 340 * Math.cos(th) * sa + 62 * Math.sin(th) * ca]; }
+    var thM = t * 1.5, mp = mpos(thM); moon.setAttribute('cx', mp[0]); moon.setAttribute('cy', mp[1]); moon.setAttribute('r', 15 + 4 * Math.sin(thM));
+    for (var tq = 0; tq < trail.length; tq++) { var tp = mpos(thM - (tq + 1) * .09); trail[tq].setAttribute('cx', tp[0]); trail[tq].setAttribute('cy', tp[1]); trail[tq].setAttribute('r', 8 * (1 - tq / 14)); sOp(trail[tq], kO * (1 - tq / 14) * .6); }
+    var kn = Math.atan2(-340 * sa, 62 * ca), nA = mpos(kn);
+    nodeA.setAttribute('cx', nA[0]); nodeA.setAttribute('cy', nA[1]); nodeB.setAttribute('cx', 1080 - nA[0]); nodeB.setAttribute('cy', 1440 - nA[1]);
+    var pul = 9 + 4 * Math.sin(t * 6); nodeA.setAttribute('r', pul); nodeB.setAttribute('r', pul);
+    var an5 = 5 * eo(u(t, wf('g4', 'पाँच') - .1, .9)); Dd.num.textContent = '≈' + an5.toFixed(0) + '°';
+    show(Dd.num, eo(u(t, wf('g4', 'पाँच') - .1, .4)), (1 - eo(u(t, wf('g4', 'पाँच') - .1, .4))) * 24, 1 + .04 * Math.sin(t * 3)); show(Dd.l1, eo(u(t, tK - .1, .4)));
     show(Dd.nd, eo(u(t, wf('g4', 'झुकी') - .1, .4))); show(Dd.sc, eo(u(t, wf('g4', 'झुकी') + .4, .4)));
   }
   if (scn === 'E') { sOp(eg,1);
@@ -373,6 +378,8 @@ window.__seek = function (t) {
     eCone.setAttribute('d', 'M 540 ' + (my - 24) + ' L ' + ex + ' ' + (ey - 8) + ' L ' + ex + ' ' + (ey + 8) + ' L 540 ' + (my + 24) + ' Z');
     eEring.setAttribute('opacity', hit ? 1 : 0); eEring.setAttribute('r', 34 + (hit ? 14 * (.5 + .5 * Math.sin(t * 8)) : 0)); eLine.setAttribute('opacity', hit ? .9 : 0);
     var up = t >= tU - .1 && t < tD - .1, dn = t >= tD - .1 && t < tS - .3;
+    for (var pq = 0; pq < phot.length; pq++) { var pk = ((t * .55) + pq / phot.length) % 1, px = 320 + pk * 510, blocked = px > 540 && px < 570 && Math.abs(my - 760) < 30; phot[pq].setAttribute('cx', px); phot[pq].setAttribute('cy', 760 + (px > 540 ? (my - 760) * 0 : 0)); sOp(phot[pq], blocked ? 0 : .8 * Math.sin(pk * Math.PI)); }
+    eGlow.setAttribute('r', 100 + 10 * Math.sin(t * 5)); eSun.setAttribute('r', 78 + 3 * Math.sin(t * 4));
     show(E.up, up ? eo(u(t, tU - .1, .3)) : 0); show(E.dn, dn ? eo(u(t, tD - .1, .3)) : 0); show(E.ok, hit ? eo(u(t, tS + .1, .3)) : 0, 0, 1 + .06 * Math.sin(t * 7)); show(E.sc, eo(u(ts, .4, .4)));
   }
   if (scn === 'F') { sOp(fg,1);
