@@ -1,89 +1,75 @@
-# Independent review: reel-kalpana-24-saal (reel.mp4, 60.00 s)
-Reviewer: independent, 22 Dec 2026. Method: ffprobe/ffmpeg ebur128, 29 full-size frames plus contact sheets (full size and 360 px), frame-difference motion scan of all 1800 frames, cut-dip scan, read of script.md, script.json, caption.md, qa/*, audio/*. No render or Chromium run. **I have not heard the audio**: Voice and Mix are scored from measurements only and are capped for that reason.
+# Independent review, round 2: reel-kalpana-24-saal (reel.mp4, 60.00 s)
+Reviewer: independent, round 2 (the round-1 review is kept in `qa/review-independent-round1.md`). Method: ffprobe, ffmpeg ebur128, full-size frames at 28 timestamps (all those requested plus extras), 1 fps contact sheet at 180 px, 14-frame strips inside 7 cuts, a 270 px phone-size check, per-frame luma/difference scan of all 1800 frames, crops of both counters every 0.3 s, read of script.md, script.json, caption.md, qa/*, audio/timeline.json, qc3.json, mix-report.json. No render or Chromium run. **I have not heard the audio. Voice and Mix are scored from measurements only and are capped for that reason; nothing here is a human listen.**
 
 ## Scorecard (ship bar: every axis >= 8)
-| Axis | Score | Verdict |
+| Axis | Round 1 | Round 2 | Note |
+|---|---|---|---|
+| Hook | 8 | 8 | frame 0 composed, voice at 0.05 s |
+| Story/Script | 7 | 8 | arm overstatement fixed; foam beat still weakly shown |
+| Motion | 8 | 8 | every second changes; 16-18 s and end card are the slowest |
+| Voice (measured only) | 6 | 6 | pronunciation of key nouns still unproven; groups still slowed, not speed 1.0 |
+| Mix (measured only) | 7 | 7 | numbers pass, file is effectively mono |
+| Polish | 6 | 7 | most overlaps fixed, small-text and one glitch remain |
+| Realism | 6 | 6 | 480p AI, and the two replacement shots are repeats of earlier clips |
+
+**Shippable: NO.** Voice, Mix, Polish and Realism are under 8. Single most important blocker: **Realism**, specifically the 32.5-35.0 s foam sentence, which now shows no foam at all (an airliner wing already used at 5-10 s, with a dim parallelogram and a 5 px dot), and the contact-lost beat at 35-40 s, which is the Earth clip used for the third time. Voice cannot pass without a native Hindi listen regardless of anything else.
+
+## Container (pass)
+1080x1920, 30 fps, 60.000 s, H.264 + AAC stereo, 46.2 MB. Re-measured on reel.mp4: -14.1 LUFS, LRA 4.4 LU, true peak -1.7 dBFS. earshot: launch-grade, 20 of 23 metrics in range; low only on stereo width (-34 dB, effectively mono), sub-bass share and realness p_real 0.70.
+
+## Verification of the fix pass (frames of reel.mp4)
+| Fix claimed | Status | Evidence |
 |---|---|---|
-| Hook | 8 | passes |
-| Story/Script | 7 | below bar |
-| Motion | 8 | passes |
-| Voice (measured only) | 6 | below bar |
-| Mix (measured only) | 7 | below bar |
-| Polish | 6 | below bar |
-| Realism | 6 | below bar |
+| g4b re-voiced "सोलह दिन के उस मिशन में रोबोटिक आर्म चलाना उन्हीं की ज़िम्मेदारी थी।" | **Fixed** | qc3/coverage: g4 cov 0.982, heard "सोला दिन के उस मिशन में रोबोटिक आरम चलाना उन्हीं की जिम्मिदारी थी"; on-screen caption matches; claim traces to ledger rows 4, 5 (16-day mission, operated the arm). The 16-cell bar is labelled "मिशन के 16 दिन" (mission length), but that label is tiny orange text on bright cloud at 22.5-24.5 s: illegible at phone size. |
+| Foam clip s14 replaced by mirrored/zoomed wing s03 under a symbolic diagram | **Partly fixed** | No whipped-cream shot any more; the label "बायाँ पंख · जाँच बोर्ड (CAIB) का निष्कर्ष · चित्र प्रतीकात्मक" now sits on a dark plate and is readable (33.2 s). But the picture is an ordinary airliner wing (same clip as 5-10 s), the "foam" is a small dot that drifts onto a dim wing parallelogram, and at 34.9-35.0 s the diagram fades into the dip exactly on the word "टकराया". The story beat is carried by the voice, not the picture. |
+| Contrail clip s15 replaced by mirrored Earth s09 at 35-40 s | **Fixed for sensitivity, new repetition** | No jagged trail, no breakup echo; calm Earth under the 1 Feb 2003 plate (36 s, 38.5 s). But s09 is now on screen in 20-25, 30-32.5 and 35-40 s (three separate visits, plus the 8-9 slot logged in clip-gates): the same cloud bank is recognisable each time despite mirroring. |
+| Arm headline moved clear of arm and life line | **Fixed** | 22.5, 23.7, 24.5 s: headline at y~170-230, arm schematic below y~290, no crossing; headline sits directly under the "KALPANA CHAWLA · 1962 – 2003" line with ~15 px air: tight but not touching. |
+| Counters land on spoken words | **Fixed (slightly early)** | "80" word at 29.78 s (timeline); counter is 0 at 28.4 s, 49 at 28.8, 77 at 29.2, 80 from ~29.4 s: lands 0.3-0.4 s before the word, no longer 0.7 s after. Odometer: "24" word at 48.33 s; display reads 21 at 48.0 and 24 by 48.3 s: on the word. |
+| Crew-roll names dark plates, larger type | **Mostly fixed** | Names are legible on plates (28.8, 30.4 s), "प्रयोग" now on a dark plate. "7 · क्रू" is still small pale-blue with no plate and is unreadable on the white station panels at 28.8 s. Names are still Latin monospace (see below). |
+| Seven lights persist through the lamp slot | **Fixed** | Seven dots with one amber and "सातों अंतरिक्ष यात्री" visible at 40-41 s and onward through the lamp slot. They do not appear during 35-40 s, and the planned "flame on the life line at 1 Feb 2003" is still just a dot (script.md still lists "flame on life line"). |
+| CTA headline given a scrim | **Fixed** | 52.5-55.2 s: "उस बच्चे तक पहुँचाइए" on a dark plate, high contrast over the lantern. |
+| Karnal plate shrunk | **Fixed** | 3.7 s: plate spans x~150-620, rings at x~710-890; no overlap. |
 
-**Shippable: NO.** Four of seven axes are under 8. Single most important blocker: the 32.5-35 s foam shot (reads as whipped cream / ice-cream scoop, the symbol overlay is illegible on it, and it is the sentence the whole tragedy turns on). Second hard blocker: the "16 days" robotic-arm claim.
+## New or remaining defects
+1. **Foam beat shows no foam (32.5-35.0 s), Story/Realism.** See above. This is the sentence the tragedy turns on and the viewer sees a wing and a faint outline.
+2. **Footage repetition (Polish/Realism).** Wing s03 at 5-10 s and 32.5-35 s; Earth s09 three times; schoolgirls s02 at 0-5 s and 50-52 s (the latter is a deliberate bookend). The film has 12 clips for 13 slots and reads thinner than round 1.
+3. **Lantern glitch inside the CTA, 54.9 -> 55.2 s (Polish).** The lantern is large at 54.9 s, gone at 55.0 s (a dip cut inside the same clip), and back smaller at 55.2 s, while "लाइक," is being spoken. A pop on the ask.
+4. **Hook visual leaves mid-sentence (2.47 s dip)**, unchanged from round 1: lantern replaced by schoolgirls while "अंतरिक्ष देखा" is spoken. Acceptable but noted.
+5. **45.3-47.4 s headline "आज भी ऊपर देखने वाले"**: second line amber on the lantern's orange glow, weak contrast for ~1 s; lantern overlaps the 2003/2027 marker on the life line.
+6. **Small text at phone size:** "मिशन के 16 दिन", "7 · क्रू", "उनका नाम" label above the name plate, and the end-card line "एक फ़रवरी को कल्पना चावला को याद करें" (grey, ~22 px) are below readable size at 360 px.
+7. **Laser/hand overlaps the "1 फ़रवरी 2003 → 1 फ़रवरी 2027" line at 49.8 s** (footage under a label); minor.
+8. **Latin text on a Devanagari film:** crew roll (7 names), KALPANA CHAWLA, STS-87/STS-107, CAIB, coordinates, "Kalpanachawla" (asteroid designation, acceptable). The crew names are the only large Latin block.
+9. **Plume at 16-19 s** still curls into a hairpin arch with spectators' raised hands at the bottom (optional re-roll from round 1, not done). Slowest stretch of the film (difference 0.5-0.6).
+10. **Brass lamp 40-45 s:** flames/streaks spill from a dark finial and read as fire pouring down at the line "सातों अंतरिक्ष यात्री नहीं रहे" (41 s). Not breakup imagery and culturally a vigil lamp, but the shape is odd; low-res.
+11. **Spelling consistency:** the film uses गयीं/पायीं, caption.md uses पाईं. Both are valid; pick one. All strings in qa/onscreen-text.txt otherwise proofread clean; "आर्लिंगटन" is a non-standard spelling of Arlington.
 
-## Container checks (all pass)
-1080x1920, 30 fps, 60.000 s, H.264 + AAC stereo, 46 MB. Integrated -14.1 LUFS, LRA 3.9 LU, true peak -1.7 dBFS (mix-report says -2.0, the encoded file measures -1.7, both pass). Caption lengths verified: Facebook 202 chars (<250), alt text 771 (<=1000), Instagram caption has exactly 5 hashtags; AI disclosure present; YouTube sheet present.
+## Voice (measured only, not heard): 6
+- Coverage gate 0.941-1.018 on all ten groups (g8 0.941, g3 1.018): pass 0.93-1.08.
+- Words per second (script words / take duration, spoken numbers counted as words): g1 3.4, g2 3.2, g3 3.2, g4 3.1, g5 3.5 (3.7 if display tokens are counted; the borderline group), g6 3.3, g7 3.4, g8 3.2, g9 3.3, g10 2.7: all at or under 3.6 on the spoken-word count, g5 borderline.
+- **Not at speed 1.0:** script.json slows g1 and g6 and g9 to 0.85, g4 to 0.88, g5 to 0.93 (slowing only, never faster). The brief says speed 1.0 cloned from the opening take. This is a deviation to disclose, not a speed-up.
+- Internal pauses: g1 0.58 s and g9 0.57 s (slightly over the 0.55 s flow rule).
+- **Pronunciation gate still not demonstrably passed.** Whisper heard "कर्पना" for कल्पना (g2), "वडाना" for उड़ाना (g3), "माये पंक" for बाएँ पंख (g6, ratio 87.5), "शुद्र ग्रा" for क्षुद्रग्रह (g8), "कर्णाल/कर्नाल" for करनाल, "नर्ड लोजिक" for नर्डलॉजिक (g10). These may be Whisper errors; only a native Hindi listener can say. caption.md flag 4 already asks for it. Until then Voice stays at 6.
+- g4b specifically: heard text matches the script; the "सोला" for सोलह is Whisper's spelling.
 
-## Defects with timestamps
-### Blockers / major
-1. **32.5-35.0 s, foam shot (Realism, Polish, Story).** Clip s14 is a white, dimpled, glossy mass with a paste-like strand extruding at the bottom: it reads as whipped cream / yoghurt / ice cream, not insulating foam. It does not tumble or fall (no gravity cue), scale is unreadable. The "wing" diagram (grey parallelogram) sits on top of the blob at y 510-680 and the sub-label "बायाँ पंख · जाँच बोर्ड (CAIB) का निष्कर्ष · चित्र प्रतीकात्मक" (y ~810) is small orange text on white foam: illegible at phone size. The headline "उड़ान भरते ही" is white on white foam: low contrast. clip-gates.md itself marks this shot WEAK; it was shipped anyway.
-2. **Fact framing, 20.7-24 s (g4b + on-screen "मिशन के लगभग 16 दिन" bar).** The voice says "करीब सोलह दिन तक रोबोटिक आर्म उन्हीं के हाथ में थी" and the arm schematic fills 16 mission-day cells. The ledger supports only "mission specialist who operated the arm (RMS)" and "16-day mission". Saying she held the arm for about 16 days overstates it (she operated it during part of the mission). Fix wording: "रोबोटिक आर्म चलाना उनकी ज़िम्मेदारी थी" (needs g4b re-voiced) and drop the day-cell fill, or keep the cells as "mission length" only.
-3. **Voice pronunciation gate not clean (measured).** Hindi Whisper transcripts of the takes (qa/coverage.json): "कर्पना" for कल्पना (g2), "वडाना" for उड़ाना (g3), "माये पंक" for बाएँ पंख (g6), "शुद्र ग्रा" for क्षुद्रग्रह (g8), "कर्णाल/कर्नाल" for करनाल. The English-forced pass (qa/pron_en.json) back-translates क्षुद्रग्रह as "holy planet", the foam sentence as "a piece of foam hit the wing with a wing", and g5 as "The team of 7 people was more than 80 people". These may be Whisper errors, but the pronunciation gate for proper nouns (कल्पना, क्षुद्रग्रह, करनाल, नर्डलॉजिक) is not demonstrably passed. A Hindi speaker must listen (caption.md flag 4 already says this). Until then Voice cannot score above 6.
-4. **Sensitivity, 35.0-40.0 s.** The "contact lost / seven died" line is played over a dusk sky with a jagged, forking brown trail (clip s15). A jagged diverging trail at that exact line echoes the well-known Columbia breakup photographs; the brief says no wreckage/fireball/breakup imagery. Also 16.2-19 s: the launch plume curls into a hairpin arch (18.7 s) with spectators holding heads at the bottom edge (clip-gates already notes the hands). Replace both (prompts below).
+## Mix (measured only, not heard): 7
+voice over music+SFX median 27.5 dB, p10 22.7, min 13.4 dB (gate median >= 19, min >= 13: pass, minimum only 0.4 dB over). -14.1 LUFS, -1.7 dBTP. Stereo width -34 dB (mono in practice), sub-bass thin, one visual event at 4.90 s without a sound, SFX in audio/sfx have no licence record (caption.md flag 2: resolve before posting). Not auditioned.
 
-### Polish / overlaps (all exactly as they appear on screen)
-5. **23.7 s:** the robotic-arm schematic's white arm line runs straight through the headline "रोबोटिक आर्म / उन्हीं के हाथ में" (cuts the letters "टि" and "के"). Overlap.
-6. **26.0-32.4 s crew roll:** seven Latin monospace names (RICK HUSBAND ... LAUREL CLARK) on a bright, busy ISS clip; the counter caption "प्रयोग" is grey and "7 · क्रू" is tiny pale blue on near-white station panels: illegible at 360 px (28.7 s, 31.2 s).
-7. **Counter vs voice, 28.7-30.4 s:** the "0+" counter still shows 0 while the voice has reached "80 से ज़्यादा प्रयोग"; it reaches 80+ at 30.4 s, about 0.7 s after the word (30.0 s). Same at 47.8-49.6 s: the odometer shows 8 (48.7 s) while the caption/voice says "24 साल"; it reads 24 at 49.6 s, about 0.7-1.0 s late.
-8. **53.7-57.2 s:** the headline "उस बच्चे तक पहुँचाइए" (amber second line) sits directly on the lantern's yellow-orange glow (56.2 s): "पहुँचाइए" is amber on yellow, weak contrast.
-9. **3.7 s:** the Karnal coordinates plate overlaps the "1"/"2" flight rings (right edge of plate meets the rings).
-10. **46.2 s:** the lantern overlaps the 2003 marker on the life line; the headline "आज भी ऊपर देखने वाले" fades in grey over the lantern's bokeh (low contrast for ~0.4 s).
-11. **Planned objects missing:** "seven lights" and the flame on the life line at 1 Feb 2003 (screenplay slot 14-15, 35-40 s) are not visible in any frame sampled at 35.4, 36.2, 36.8, 37.6, 38.7, 39.4 s. The 2003 marker is a plain dot. The 1 Feb plate and a faint "सातों अंतरिक्ष यात्री" label are all that remain.
-12. **Latin text on screen** despite "English-free Devanagari": KALPANA CHAWLA and the crew names, STS-87/STS-107, "Kalpanachawla", CAIB, 29.69° N · 76.99° E, "AI" in the label, nerdlogic.co (brand, acceptable). The crew roll is the visible offender.
-13. **Spelling consistency:** video uses गयीं/पायीं; caption.md uses पाईं. Both are valid; pick one. Proofread of every string in qa/onscreen-text.txt found no wrong matras; "आर्लिंगटन" is a non-standard spelling of Arlington (अर्लिंग्टन more common); not wrong enough to block.
-14. **Karnal coordinates plate and "1962" on the life line** are not in the facts ledger (1962 is, as tier B; the birth-year dispute is listed under "not used" but 1962 is still displayed on every frame). Low risk; note it.
+## Other checks (pass unless noted)
+- Safe zones: text and plates inside x 150-918, y 140-1536; captions at y~1380-1445; AI label top-left at y 155-197. Full-bleed clips only cross.
+- AI label "AI दृश्य · असली फुटेज नहीं" on every frame. No real person presented as Kalpana Chawla; schoolgirls and the stargazer are generic and faceless/small. No breakup, wreckage or fireball imagery in this cut.
+- End card (57.2-60.0 s): nerdlogic atom-bracket logo ring, "nerdlogic.co", LIKE/SHARE/SUBSCRIBE cycling highlight; no personal photo anywhere. Verified by eye at 58.5 s.
+- Cuts: 13 dip-through-dark cuts (2.47, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 32.5, 35.0, 40.0, 45.0, 52.5, 55.0 s), 4-7 frames each, no double exposure in the strips examined. Frame-difference scan: no second below 0.48; no still frames; no Ken Burns stills.
+- Caption.md: exactly 5 hashtags, Facebook caption within 250 characters (qa/caption-lengths.txt), alt text under 1000, AI disclosure, sources, YouTube altered-content = Yes.
+- Facts discipline: every spoken fact traces to script.md ledger rows 4, 5, 7, 9, 11 plus date arithmetic. Displayed "1962" (tier B) and the Karnal coordinates are not voiced; the coordinates are not in the ledger (low risk).
 
-### Realism / physics (clip gates, my eyes)
-15. **Resolution:** every clip is 480p upscaled; soft in every frame, visible even at 1080 wide (lantern edges, propeller, lamp). Caps Realism at about 6-7 whatever else is fixed.
-16. **25-30 s station clip (s12):** strongly fisheye / distorted, station geometry warps; it is shown under the "STS-107" plate, so the viewer sees the ISS-like interior rather than a shuttle (disclosed as generic AI scene, so not dishonest, but poor match).
-17. **40.0-45.0 s brass lamp (s17):** the dark finial reads as a vase with fire spilling from it; low-res, odd shape (already noted in clip-gates).
-18. **22 s lantern:** clip-gates says an internal dissolve to a smaller lantern at 3.9-4.3 s; avoided by windowing, fine.
-19. **Cuts:** 12 dip-through-dark cuts, 4-7 frames, no ghosting. Good. But the first dip lands at 2.45-2.55 s, inside the hook's second sentence, so the hook visual (lantern) leaves the frame at the 2.5 s mark, mid-word.
+## Cheapest fixes without new clips (could lift Polish to 8)
+Add a plate and 28 px to "7 · क्रू", "मिशन के 16 दिन", and the end-card line; place a dark scrim behind "आज भी ऊपर देखने वाले"; remove the 55.0 s dip inside the CTA (extend the lantern window or cross-hold); fade the foam diagram out after "टकराया" ends (35.7 s) instead of at 34.9 s; render the crew names in Devanagari. These do not touch Realism or Voice.
 
-## Axis notes (cause and cheapest fix for each below 8)
-### Story/Script: 7
-Cause: (a) the "16 days arm" overstatement (defect 2); (b) the foam sentence is dropped with no context (what foam, from where) and the next beat jumps to "1 फ़रवरी": acceptable for tone, but a viewer who does not know the story gets "foam hit the wing" and "contact lost" with no link; (c) "आज भी ऊपर देखने वाले" at 45.3-47.4 s is a fragment with two seconds of silence after "कॉलेज भी" (45.4 to 47.6 s). Otherwise the arc is clean, respectful, facts match the ledger (no quote, no breakup detail, no unverified claim apart from 2 and 14), and the close lands on a calm human line.
-Cheapest fix: re-voice g4b with the corrected wording and relabel the cell bar "मिशन: 16 दिन". Optional: add a half-sentence to g6 ("लॉन्च के वक़्त फ़ोम...") only if the 3.6 w/s cap still holds.
-
-### Voice: 6 (measurements only, not heard)
-Rates (script words / voiced span from audio/timeline.json): g1 about 2.5, g2 3.1, g3 2.8, g4 3.1, g5 3.0, g6 3.6, g7 3.0, g8 3.5, g9 3.0, g10 3.1 words/s. By Whisper word count (audio/qc3.json, which splits Hindi words and over-counts) the highest are g8 3.72 on the timeline span (3.48 on the take), g1 3.57 and g6 3.57: borderline against the 3.6 cap but acceptable by script-word count. No take sped up; script.json slows g1, g4, g5, g6, g9 to speed 0.85-0.93, so the clone is not at one constant speed 1.0 as the brief states (slowing only, never faster). Coverage gate (qa/coverage.json): 1.000 on 7 groups, g3 1.018, g8 0.941, g10 0.979: all inside 0.93-1.08. Longest internal pause 0.58 s (g1) and 0.57 s (g9) from qc3: slightly over the 0.55 s flow rule. Onset: voice reaches speech level at 0.05 s (first word present at 0.00 s, take had its 0.2 s lead trimmed): good for the hook; a clipped consonant on "करनाल" cannot be ruled out without listening.
-Cause of the score: unverifiable pronunciation of कल्पना / क्षुद्रग्रह / करनाल / नर्डलॉजिक (defect 3) plus the g8 "holy planet" back-translation.
-Cheapest fix: a native Hindi listen to g2, g6, g8, g10; re-roll only the failing group via `RETRY=gN python3 voice/build_voice.py 1.0` with phonetic spelling in `B` (e.g. "क्षुद्रग्रह" written "क्षुद्र ग्रह").
-
-### Mix: 7 (measurements only, not heard)
-Good: -14.1 LUFS, TP -1.7 dBFS, LRA 3.9 LU, voice over music+SFX median 27.5 dB, p10 22.7, min 13.4 dB (gate >=19 median / >=13 min: pass, the minimum is only 0.4 dB over). earshot verdict launch-grade, 20 of 23 metrics in range. Weak: L/R correlation 1.00 (the file is stereo in container only; it is effectively mono, side -33.7 dB vs mid); sub-bass share -41 dB (thin low end); one visual event at 4.90 s without a sound; p_real 0.69 (nothing flagged synthetic). Not auditioned. SFX in audio/sfx came from an earlier reel with no licence record (caption.md flag 2): must be resolved before posting.
-Cheapest fix: widen the music/ambience stereo (haas or a stereo pad) and add a sub layer under the 2003 plate; record SFX provenance.
-
-### Polish: 6
-Cause: defects 1, 5-10 and 11 (overlap on the arm headline, illegible crew-roll captions, foam labels, headline on lantern, missing seven lights, counter lag, Latin crew names).
-Cheapest fix (no new clips): move the arm schematic below the headline or shorten the arm line so it clears y 370-490; set crew names in Devanagari at 28 px bold with a plate behind; raise "प्रयोग" / "7 · क्रू" contrast and size; time the counter to finish on the spoken word (80 at 29.9 s, 24 at 48.9 s); put a scrim behind the CTA headline over the lantern or shift the lantern clip right; implement or delete the "seven lights" claim in script.md.
-
-### Realism: 6
-Cause: defects 1, 15, 16, 17 plus the sensitivity concerns in 4. It is AI at 480p; the cap is acknowledged in clip-gates.md.
-Cheapest fix: re-roll shot 14 and shot 15 (below); if no re-roll, re-use the s03 wing clip for 32.5-35 s with the wing diagram (the sentence says "बाएँ पंख", the wing is the honest picture) and relabel "चित्र प्रतीकात्मक".
-
-### Hook: 8 (pass)
-Frame 0 is fully composed (lantern, headline "दो बार अंतरिक्ष गयीं। लौटीं सिर्फ़ एक बार।", rings 1/2, life line), voice reaches speech level at 0.05 s, caption highlights word by word. Watch-outs: the lantern is a slow, quiet image (fits the tone), and the first dip-to-dark lands at 2.5 s mid-sentence.
-
-### Motion: 8 (pass)
-Frame-difference scan: every second of the 60 s has frame-to-frame change above 0.7 (mean abs diff on 108x192 gray); no still frames, no Ken Burns, clips move in every slot; slowest seconds are 16-18 s (0.7-0.9, the plume) and 36-38 s (0.8, drifting sky): present but gentle. End card 57.2-60.0 s (2.8 s, >=2.5 s) has ambient motion (orbiting dots, button highlight cycle) but no video; acceptable.
-
-## Other checks
-- Safe zones: all text and plates inside x 150-918, y 140-1536; caption band at y ~1380-1445; AI label at y 155-197, x 150-464; OK. The only things crossing are the full-bleed clips (allowed).
-- End card (57.2-60 s): nerdlogic logo (code-atom emblem), "nerdlogic.co", "विज्ञान और टेक की कहानियाँ", Like/Share/Subscribe buttons cycling; no personal photo anywhere. Passes. Empty lower 45 % of the card is fine.
-- Cover (cover.png): "24 साल कल्पना चावला" (4 words), lantern in the centre, readable when squinted; the 3:4 centre crop (y 240-1680) keeps everything. The lantern source is soft/low-res; the orange 24 over the yellow glow is slightly low contrast; passes.
-- caption.md: exactly 5 hashtags (#KalpanaChawla #STS107 #SpaceHistory #ScienceInHindi #nerdlogic), FB caption 202 chars, alt 771 chars, AI disclosure, sources and first comment, YouTube sheet complete (altered-content = Yes). No comment-keyword CTA (intended). Open items it lists itself: SFX licence, Claude-written end-card wording, human listen.
-- Facts discipline: all spoken facts trace to the ledger except the "16-day arm" framing (defect 2) and displayed Karnal coordinates (not in ledger). No quote, no breakup detail, no Spartan story, no hours/orbits: good.
-
-## Exact re-roll prompts (Grok, 9:16, 6 s)
-Use the style header from qa/reroll-prompts.md. Replace these two, then re-assemble:
-1. **Shot 14 (foam), required.** "Ultrarealistic documentary video, bright blue sky, a rigid chunk of pale orange-tan closed-cell insulating foam, hard-edged and dry like cork or polystyrene, about the size of a suitcase, falling and tumbling end over end away from the camera, shedding small crumbs that fall with gravity, strong sun with a hard moving shadow on the foam, slight motion blur, 24 mm lens, handheld micro-vibration, film grain. No cream, no liquid, no food, no glossy surfaces, no text, no people, no spacecraft, no flames."
-2. **Shot 15 (sunset contrails), replace for sensitivity.** "Ultrarealistic video, calm golden-hour sky seen from the ground, two or three perfectly straight, parallel white jet contrails slowly spreading and fading, soft warm clouds drifting, no smoke, no jagged or branching trails, no fire, no glow, gentle slow tilt up, film grain. No text, no people."
-3. **Shot 07 (launch), optional.** Keep the existing prompt in qa/reroll-prompts.md and add "the smoke trail rises in one straight, slightly wind-bent line; it never loops or curls".
-4. **Shot 12 (station), optional.** "Ultrarealistic video, a gloved hand in a white pressurised suit resting on a handrail outside a space station module, Earth curving slowly below, steady camera with gentle drift, no wide-angle distortion, sharp 4K detail, sunlit side with hard shadows. No text, no logos, no face visible."
+## Exact Grok re-roll prompts (9:16, 6 s, ultrarealistic live-action, no text/logos, no recognisable real person)
+These are also in `qa/reroll-prompts.md` ("Added 23 Dec 2026"). Replace only these two; drop into `clips/`, run `tools/prep_clips.sh`, repoint slots 13 and 14-15, re-render and re-mix.
+1. **Foam shot (32.5-35 s), required.** "Ultrarealistic documentary video, bright blue sky, a rigid chunk of pale orange-tan closed-cell insulating foam, hard-edged and dry like cork or polystyrene, about the size of a suitcase, falling and tumbling end over end away from the camera, shedding small crumbs that fall with gravity, strong sun with a hard moving shadow on the foam, slight motion blur, 24 mm lens, handheld micro-vibration, film grain. No cream, no liquid, no food, no glossy surfaces, no text, no people, no spacecraft, no flames."
+2. **Contact-lost sky (35-40 s), required to remove the third Earth repeat.** "Ultrarealistic video, calm golden-hour sky seen from the ground, two or three perfectly straight, parallel white jet contrails slowly spreading and fading, soft warm clouds drifting, no smoke, no jagged or branching trails, no fire, no glow, gentle slow tilt up, film grain. No text, no people."
+3. Optional launch (16-19 s): the existing shot 07 prompt plus "the smoke trail rises in one straight, slightly wind-bent line; it never loops or curls".
 
 ## Verdict
-Not shippable as is. Without new clips (cheap): fix defect 2 wording, overlaps 5-10, counters, and swap the 32.5-35 s shot to the existing wing clip; with the two re-rolls above plus a native listen to the Voice, Polish and Realism can plausibly reach 8, Voice/Mix still need a human ear.
+Not shippable. Round-1 content defects (arm claim, whipped-cream foam, breakup-echo trail, arm-headline overlap, crew-roll legibility, counter lag, CTA contrast, Karnal overlap, seven lights) are fixed or mostly fixed, which lifts Story to 8 and Polish to 7. Remaining gates: Realism 6 (needs the two new clips above), Polish 7 (small-text and the 55.0 s pop), Voice 6 and Mix 7 (measurement-only; a native Hindi listen is required before posting, and the 0.85-0.93 speeds should be disclosed).
