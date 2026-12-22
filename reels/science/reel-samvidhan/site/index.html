@@ -90,7 +90,7 @@ html,body{width:1080px;height:1920px;background:#1B1F2B;overflow:hidden}
      handwriting, so only 0.0-2.0 s is used (0.8x) and the page is blurred 11 px (tested: 5 px still left "Indin" readable).
    - s07: never before 1.6 s (the glass inkwell morphs into an ink blob in 0.0-1.0 s).
    - s03: from 0.6 s (part of a face at the top edge at 0.0 s), never past ~4.4 s (odd grip, motion blur).
-   - s20: scaled 1.42 from the top so the cup's leaking bottom and the matchbox (bottom-left) stay out of frame.
+   - s20 (retired, replaced by s12 at slot 20): scaled 1.42 from the top so the cup's leaking bottom and the matchbox (bottom-left) stay out of frame.
    - s14: never past ~5.0 s. s02: scaled from the top-left so the tiny yellow sign (bottom-right) is cropped.
    - s15 (INDIA inscription), s17 (flag), s01/s22 (page text) are never flipped.
    Slot 14 uses s09, a KNOWN RE-ROLL (pixelated zebu artwork, garbled glyph row). If the re-roll is not ready, set
@@ -119,7 +119,7 @@ var SHOTS = [
  { f: 's15', off: 1.2, tint: '#ffe8d6', sc: 1.1, drift: .03 },                                          // 17 India Gate: think about it
  { f: 's17', off: 2.0, tint: '#fff4e6', sc: 1.05, drift: .04 },                                         // 18 the flag: could you do it?
  { f: 's15', off: 3.0, tint: '#ffe4d0', sc: 1.16, drift: .03 },                                         // 19 India Gate push-in: comment
- { f: 's20', off: 0.6, tint: '#fff0dc', sc: 1.42, org: '50% 0%', drift: .02 },                         // 20 chai stall (cropped): send to a friend
+ { f: 's12', off: 0.3, tint: '#fff0de', sc: 1.3, org: '100% 50%', flip: true, drift: .04 },                         // 20 chai stall (cropped): send to a friend
  { f: 's22', off: 0.0, rate: .8, tint: '#fff2dc', sc: 1.06, drift: .05, soft: 11, fd: .1, tag: 'b' },             // 21 loop echo of the page (softened)
  { f: 's17', off: 3.4, tint: '#fff2e4', sc: 1.15, drift: .03 },                                        // 22 the flag again: closing stamp
  { f: 's01', off: 0.3, rate: .8, tint: '#e9d6b8', sc: 1.1, blur: 18, dark: .55, last: true }           // 23 end card backdrop, blurred
@@ -208,7 +208,7 @@ function deckle(seed) { // torn-paper edge as a clip-path polygon, fixed per ele
   return 'polygon(' + p.join(',') + ')';
 }
 function slip(cls, html, st) { var w = H('div', 'sw', null, st); var s = H('div', 'slip ' + (cls || ''), html, null, w); s.style.clipPath = deckle(SEED++); return w; }
-function seal(cls, html, d, st) { return H('div', 'seal ' + (cls || ''), html, 'width:' + d + 'px;height:' + d + 'px;' + st); }
+function seal(cls, html, d, st) { var e = H('div', 'seal ' + (cls || ''), html, 'width:' + d + 'px;height:' + d + 'px;' + st); e.dataset.d = 'flex'; return e; }
 // nib underline: an SVG brush stroke that writes on from left to right
 function nib(par, w, st, col) {
   var s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('width', w + 20); s.setAttribute('height', 30); s.setAttribute('viewBox', '0 0 ' + (w + 20) + ' 30'); s.style.cssText = 'position:absolute;overflow:visible;' + (st || '');
@@ -249,7 +249,7 @@ function float(el, t, ph, amp) { return 'translateY(' + ((amp || 4) * Math.sin(t
   var t1 = sb(1) + .05;
   var w = slip('ink', '<div class="ka nw" style="font-size:52px">एक आदमी ने, पूरा</div>', 'left:150px;top:300px');
   ovEl(sa(1), t1, w, function (t, e) { unroll(e, t, cue(1, WS('g1', 6))); exitF(e, t, t1); });
-  var s = seal('', '<div><div class="td" style="font-size:62px;line-height:1.05">हाथ से</div><div class="td" style="font-size:62px;line-height:1.05">लिखा</div></div>', 330, 'left:520px;top:440px');
+  var s = seal('', '<div><div class="td" style="font-size:56px;line-height:1.05">हाथ से</div><div class="td" style="font-size:56px;line-height:1.05">लिखा</div></div>', 330, 'left:520px;top:440px');
   ovEl(sa(1), t1, s, function (t, e) { stamp(e, t, cue(1, WS('g1', 11)), -9); exitF(e, t, t1); });
 })();
 // 2: tomorrow, 26 January, Republic Day
@@ -399,7 +399,7 @@ function float(el, t, ph, amp) { return 'translateY(' + ((amp || 4) * Math.sin(t
   var t1 = sb(16) + .05;
   var w = slip('', '<div class="td nw" style="font-size:72px">बंद शीशे के केस में</div>', 'left:150px;top:300px');
   ovEl(sa(16), t1, w, function (t, e) { unroll(e, t, cue(16, WS('g8', 7))); exitF(e, t, t1); });
-  var s = seal('', '<div class="td" style="font-size:58px">सुरक्षित</div>', 290, 'left:560px;top:500px');
+  var s = seal('', '<div class="td" style="font-size:52px">सुरक्षित</div>', 290, 'left:560px;top:500px');
   ovEl(sa(16), t1, s, function (t, e) { stamp(e, t, cue(16, WS('g8', 12)), -7); exitF(e, t, t1); });
 })();
 // 17-18: the challenge builds: 6 months / 800 words a day / by hand / could you?
@@ -456,7 +456,7 @@ function float(el, t, ph, amp) { return 'translateY(' + ((amp || 4) * Math.sin(t
 // 22: closing stamp on the page
 (function () {
   var t1 = sb(22) + .05;
-  var s = seal('', '<div><div class="ka" style="font-size:34px;line-height:1.15">हाथ से लिखा</div><div class="td" style="font-size:66px;line-height:1.05">संविधान</div></div>', 360, 'left:360px;top:300px');
+  var s = seal('', '<div><div class="ka" style="font-size:30px;line-height:1.15">हाथ से लिखा</div><div class="td" style="font-size:60px;line-height:1.05">संविधान</div></div>', 360, 'left:360px;top:300px');
   ovEl(sa(22), t1, s, function (t, e) { stamp(e, t, sa(22) + .1, -10); exitF(e, t, t1); });
   var w = slip('', '<div class="td nw" style="font-size:56px">गणतंत्र दिवस की शुभकामनाएँ</div>', 'left:150px;top:720px');
   ovEl(sa(22), t1, w, function (t, e) { unroll(e, t, sa(22) + .55); exitF(e, t, t1); });
@@ -474,7 +474,7 @@ function float(el, t, ph, amp) { return 'translateY(' + ((amp || 4) * Math.sin(t
   var row = H('div', null, null, 'position:absolute;left:150px;top:990px;width:780px;height:100px;display:flex;justify-content:center;gap:24px', card);
   [['लाइक', 190], ['शेयर', 190], ['सब्सक्राइब', 310]].forEach(function (b, i) { H('div', 'td', b[0], 'width:' + b[1] + 'px;height:100px;border-radius:50px;background:' + (i === 2 ? '#C2412D' : '#C99A3B') + ';color:' + (i === 2 ? '#F7EDD3' : '#1B1F2B') + ';font-size:44px;display:flex;align-items:center;justify-content:center', row); });
   ovEl(t0, t1, card, function (t, e) {
-    var x = eo(u(t, t0, t0 + .4)); e.style.opacity = x; ring.style.transform = 'scale(' + (.85 + .15 * eb(u(t, t0, t0 + .45)) + .012 * Math.sin(t * 3)) + ')';
+    var x = eo(u(t, t0, t0 + .4)); e.style.opacity = x; e.style.transform = 'scale(' + (1 + .035 * u(t, t0, DUR)).toFixed(4) + ')'; e.style.transformOrigin = '540px 700px'; row.style.transform = 'scale(' + (1 + .04 * Math.max(0, Math.sin((t - t0) * 4.2))).toFixed(3) + ')'; ring.style.transform = 'scale(' + (.85 + .15 * eb(u(t, t0, t0 + .45)) + .012 * Math.sin(t * 3)) + ')';
     beads.forEach(function (b, k) { var on = (Math.floor(t * 6) + k) % 4 === 0; b.style.opacity = on ? 1 : .45; });
   });
 })();
