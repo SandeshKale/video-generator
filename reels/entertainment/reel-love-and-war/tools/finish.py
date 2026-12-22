@@ -68,9 +68,9 @@ put(sfx, fx['fit_bell_small_bell'], wt('g7', 11), .4)                           
 put(sfx, fx['pro_shimmer_m2'], 18 * SLOT + .1, .3)                                   # trailer-line quote card
 put(sfx, fx['reverse_swell_short'], 21 * SLOT - .45, .3)                             # loop echo
 put(sfx, fx['logo_sting_soft_bloom'], 23 * SLOT + .05, .55)                          # end card
-ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
-m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .55 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
-sfx_d = sfx * (1 - .92 * uniform_filter1d(act, int(.08 * SR))); sfx_d[int((G['g9']['end'] + .2) * SR):] = sfx[int((G['g9']['end'] + .2) * SR):]
+ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.28 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
+m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .72 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
+sfx_d = sfx * (1 - .97 * uniform_filter1d(act, int(.12 * SR))); sfx_d[int((G['g9']['end'] + .2) * SR):] = sfx[int((G['g9']['end'] + .2) * SR):]
 d = int(.012 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
 mixL = voice + .22 * (.6 * bed + .4 * bR) + .55 * sfx_d; mixR = voice + .22 * (.4 * bed + .6 * bR) + .55 * sfx_d
 # voice-over-rest report on 250 ms windows inside spoken words
