@@ -8,3 +8,4 @@ audio/takes_raw
 audio/qc3_raw.json
 qa/frames
 qa/rev
+*.pid
