@@ -1,0 +1,169 @@
+{
+ "sentences": [
+  {
+   "id": "s1",
+   "g": "g1",
+   "slot": [
+    0.0,
+    4.0
+   ],
+   "B": "एक गुरु ने अपने शिष्य का अँगूठा क्यों माँगा?",
+   "A": "Ek guru ne apne shishya ka angootha kyun maanga?",
+   "cap": "Ek guru ne apne shishya ka angootha kyun maanga?"
+  },
+  {
+   "id": "s2",
+   "g": "g2",
+   "slot": [
+    4.0,
+    8.0
+   ],
+   "B": "एकलव्य ने सीखना चाहा। द्रोण ने मना कर दिया... वो राजकुमार नहीं था।",
+   "A": "Ekalavya ne seekhna chaha. Drona ne mana kar diya… woh rajkumar nahi tha.",
+   "cap": "Ekalavya ne seekhna chaha. Drona ne mana kar diya… woh rajkumar nahi tha."
+  },
+  {
+   "id": "s3",
+   "g": "g3",
+   "slot": [
+    8.0,
+    12.0
+   ],
+   "B": "तो वो जंगल चला गया। अकेला।",
+   "A": "Toh woh jungle chala gaya. Akela.",
+   "cap": "Toh woh jungle chala gaya. Akela."
+  },
+  {
+   "id": "s4",
+   "g": "g4",
+   "slot": [
+    12.0,
+    16.0
+   ],
+   "B": "मिट्टी का द्रोण बनाया। उसी के सामने रोज अभ्यास किया।",
+   "A": "Mitti ka Drona banaya. Usi ke saamne roz abhyas kiya.",
+   "cap": "Mitti ka Drona banaya. Usi ke saamne roz abhyas kiya."
+  },
+  {
+   "id": "s5",
+   "g": "g5",
+   "slot": [
+    16.0,
+    20.0
+   ],
+   "B": "बिना गुरु, बिना स्कूल, बिना डिग्री। सिर्फ रोज।",
+   "A": "Bina guru, bina school, bina degree. Sirf roz.",
+   "cap": "Bina guru, bina school, bina degree. Sirf roz."
+  },
+  {
+   "id": "s6",
+   "g": "g6",
+   "slot": [
+    20.0,
+    24.0
+   ],
+   "B": "एक दिन उसने भौंकते कुत्ते का मुँह, सात तीरों से बंद कर दिया... बिना चोट पहुँचाए।",
+   "A": "Ek din usne bhaunkte kutte ka muh, saat teeron se band kar diya… bina chot pahunchaye.",
+   "cap": "Ek din usne bhaunkte kutte ka muh, saat teeron se band kar diya… bina chot pahunchaye."
+  },
+  {
+   "id": "s7",
+   "g": "g7",
+   "slot": [
+    24.0,
+    27.0
+   ],
+   "B": "राजकुमारों ने देखा। द्रोण ने देखा।",
+   "A": "Rajkumaron ne dekha. Drona ne dekha.",
+   "cap": "Rajkumaron ne dekha. Drona ne dekha."
+  },
+  {
+   "id": "s8",
+   "g": "g8",
+   "slot": [
+    27.0,
+    30.0
+   ],
+   "B": "और गुरु सामने आ खड़े हुए।",
+   "A": "Aur guru saamne aa khade hue.",
+   "cap": "Aur guru saamne aa khade hue."
+  },
+  {
+   "id": "s9",
+   "g": "g9",
+   "slot": [
+    30.0,
+    34.0
+   ],
+   "B": "एकलव्य ने मिट्टी की मूर्ति दिखाई। ये मेरे गुरु हैं।",
+   "A": "Ekalavya ne mitti ki murti dikhayi — \"Yeh mere guru hain.\"",
+   "cap": "Ekalavya ne mitti ki murti dikhayi — \"Yeh mere guru hain.\""
+  },
+  {
+   "id": "s10",
+   "g": "g10",
+   "slot": [
+    34.0,
+    38.0
+   ],
+   "B": "द्रोण ने कहा, तो गुरु दक्षिणा दो।",
+   "A": "Drona ne kaha — \"Toh guru dakshina do.\"",
+   "cap": "Drona ne kaha — \"Toh guru dakshina do.\""
+  },
+  {
+   "id": "s11",
+   "g": "g11",
+   "slot": [
+    38.0,
+    42.0
+   ],
+   "B": "माँगा क्या? दाहिना अँगूठा।",
+   "A": "Maanga kya? Dahina angootha.",
+   "cap": "Maanga kya? Dahina angootha."
+  },
+  {
+   "id": "s12",
+   "g": "g12",
+   "slot": [
+    42.0,
+    46.0
+   ],
+   "B": "एकलव्य ने बिना पलक झपकाए काट दिया... और गुरु के हाथ में रख दिया।",
+   "A": "Ekalavya ne bina palak jhapkaaye kaat diya… aur guru ke haath mein rakh diya.",
+   "cap": "Ekalavya ne bina palak jhapkaaye kaat diya… aur guru ke haath mein rakh diya."
+  },
+  {
+   "id": "s13",
+   "g": "g13",
+   "slot": [
+    46.0,
+    50.0
+   ],
+   "B": "तीर अब भी चलता था। उँगलियाँ बदल गई थीं।",
+   "A": "Teer ab bhi chalta tha. Ungliyan badal gayi thi.",
+   "cap": "Teer ab bhi chalta tha. Ungliyan badal gayi thi."
+  },
+  {
+   "id": "s14",
+   "g": "g14",
+   "slot": [
+    50.0,
+    54.0
+   ],
+   "B": "आज भी कितने एकलव्य दरवाजे पर खड़े हैं... डिग्री के, सिस्टम के।",
+   "A": "Aaj bhi kitne Ekalavya darwaze par khade hain… degree ke, system ke.",
+   "cap": "Aaj bhi kitne Ekalavya darwaze par khade hain… degree ke, system ke."
+  },
+  {
+   "id": "s15",
+   "g": "g15",
+   "slot": [
+    54.0,
+    60.0
+   ],
+   "B": "सवाल ये नहीं कि द्रोण सही था या गलत। सवाल ये है, आपका अँगूठा क्या है? कमेंट में बताओ।",
+   "A": "Sawal yeh nahi ki Drona sahi tha ya galat. Sawal yeh — aapka angootha kya hai? Comment mein batao.",
+   "cap": "Sawal yeh nahi ki Drona sahi tha ya galat. Sawal yeh — aapka angootha kya hai? Comment mein batao."
+  }
+ ]
+}

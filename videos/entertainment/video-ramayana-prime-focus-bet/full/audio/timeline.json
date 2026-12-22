@@ -1,0 +1,7746 @@
+{
+ "sentences": [
+  {
+   "id": "s1",
+   "group": "g1",
+   "start": 0.0,
+   "end": 4.004,
+   "text": "Pandrah din. Pandrah sau saintalis crore se upar ki kamaai, andaaze se.",
+   "cap": ""
+  },
+  {
+   "id": "s2",
+   "group": "g1",
+   "start": 3.824,
+   "end": 6.864,
+   "text": "Par is film ko banane wali company par? Paanch hazaar crore ka karza.",
+   "cap": ""
+  },
+  {
+   "id": "s3",
+   "group": "g2",
+   "start": 7.453,
+   "end": 12.075,
+   "text": "Ye Ramayana Part 1 ka haal hai. Aur theatre ki line aur bank ki line, ek jaisi nahi hoti.",
+   "cap": ""
+  },
+  {
+   "id": "s4",
+   "group": "g3",
+   "start": 12.63,
+   "end": 19.138,
+   "text": "To aaj film ki nahi, us company ki kahani. Ek garage, aath Oscar, ek strike, aur ek number jo aakhir mein sab badal deta hai.",
+   "cap": ""
+  },
+  {
+   "id": "s5",
+   "group": "g3",
+   "start": 18.958,
+   "end": 21.598,
+   "text": "Sirf business ki baat hogi. Na aastha, na acting.",
+   "cap": ""
+  },
+  {
+   "id": "s6",
+   "group": "g4",
+   "start": 22.159,
+   "end": 26.285,
+   "text": "Pehle ek chhoti si baat. Gross matlab ticket par kata hua poora paisa.",
+   "cap": ""
+  },
+  {
+   "id": "s7",
+   "group": "g4",
+   "start": 26.105,
+   "end": 31.245,
+   "text": "Net matlab tax hatane ke baad ka number. Aur producer ke haath mein jo aata hai, wo dono se alag hota hai, aur kam.",
+   "cap": ""
+  },
+  {
+   "id": "s8",
+   "group": "g5",
+   "start": 31.718,
+   "end": 36.89,
+   "text": "Saal unnees sau pachaanbe. Mumbai. Ek unnees saal ka ladka, Namit Malhotra, bank se loan leta hai.",
+   "cap": ""
+  },
+  {
+   "id": "s9",
+   "group": "g5",
+   "start": 36.61,
+   "end": 40.07,
+   "text": "Ek profile ke hisaab se, pehli company wahin shuru hui: ek garage mein.",
+   "cap": ""
+  },
+  {
+   "id": "s10",
+   "group": "g6",
+   "start": 40.557,
+   "end": 44.267,
+   "text": "Usi profile ke mutabik, is safar mein baadh, aag aur mandi, teeno aaye.",
+   "cap": ""
+  },
+  {
+   "id": "s11",
+   "group": "g6",
+   "start": 43.987,
+   "end": 47.527,
+   "text": "Aur ye baat baar baar lautegi: ye kaarobaar kabhi seedhi line mein nahi chalta.",
+   "cap": ""
+  },
+  {
+   "id": "s12",
+   "group": "g7",
+   "start": 48.147,
+   "end": 50.943,
+   "text": "Do hazaar aath. Mandi aayi, aur film industry mein strike.",
+   "cap": ""
+  },
+  {
+   "id": "s13",
+   "group": "g7",
+   "start": 50.403,
+   "end": 55.183,
+   "text": "Company bachi 3D conversion ke kaam se: purani aur nayi films ko 3D mein badalna.",
+   "cap": ""
+  },
+  {
+   "id": "s14",
+   "group": "g8",
+   "start": 55.772,
+   "end": 60.96,
+   "text": "3D conversion matlab, ek normal film ke har frame mein depth banana, taaki wo 3D screen par chale.",
+   "cap": ""
+  },
+  {
+   "id": "s15",
+   "group": "g8",
+   "start": 60.68,
+   "end": 64.64,
+   "text": "Pehla sabak: jab sab ruk jaye, tab bhi ek kaam chalta rehna chahiye.",
+   "cap": ""
+  },
+  {
+   "id": "s16",
+   "group": "g9",
+   "start": 65.277,
+   "end": 70.338,
+   "text": "Do hazaar chaudah. Prime Focus ka London ki ek VFX company, Double Negative, se merger.",
+   "cap": ""
+  },
+  {
+   "id": "s17",
+   "group": "g9",
+   "start": 70.058,
+   "end": 73.378,
+   "text": "Staff saat sau se badhkar, profile ke mutabik, lagbhag nau hazaar.",
+   "cap": ""
+  },
+  {
+   "id": "s18",
+   "group": "g10",
+   "start": 73.972,
+   "end": 79.294,
+   "text": "Phir Oscar. Inception, Interstellar, Ex Machina, Blade Runner 2049, First Man, Tenet, Dune.",
+   "cap": ""
+  },
+  {
+   "id": "s19",
+   "group": "g10",
+   "start": 79.074,
+   "end": 85.034,
+   "text": "Kul aath Oscar. Interstellar ke liye to ek asli black hole ka software bana, aur uske do research paper bhi chhape.",
+   "cap": ""
+  },
+  {
+   "id": "s20",
+   "group": "g11",
+   "start": 85.698,
+   "end": 90.626,
+   "text": "Sirf Dune Part Two mein, lagbhag ek hazaar VFX shots. Ye company ka apna bayaan hai.",
+   "cap": ""
+  },
+  {
+   "id": "s21",
+   "group": "g11",
+   "start": 90.426,
+   "end": 94.486,
+   "text": "Interstellar ke kuch frames render hone mein, reports ke hisaab se, sau ghante tak lage.",
+   "cap": ""
+  },
+  {
+   "id": "s22",
+   "group": "g12",
+   "start": 95.136,
+   "end": 100.498,
+   "text": "Isliye Oscar sirf award nahi hota. Wo bharose ka certificate hai, jo agle order mein badal jaata hai.",
+   "cap": ""
+  },
+  {
+   "id": "s23",
+   "group": "g12",
+   "start": 100.338,
+   "end": 101.578,
+   "text": "Ye hamara analysis hai.",
+   "cap": ""
+  },
+  {
+   "id": "s24",
+   "group": "g13",
+   "start": 102.073,
+   "end": 106.496,
+   "text": "Par VFX ek ajeeb business hai. Ye kaarkhaana hai, jahan sabse bada kharcha insaan hain.",
+   "cap": ""
+  },
+  {
+   "id": "s25",
+   "group": "g14",
+   "start": 107.03,
+   "end": 112.032,
+   "text": "Vitt varsh do hazaar chaubees mein staff ka kharcha, lagbhag do hazaar aath sau pachaasi crore.",
+   "cap": ""
+  },
+  {
+   "id": "s26",
+   "group": "g14",
+   "start": 111.712,
+   "end": 115.292,
+   "text": "Upar se lagbhag paanch sau athaavan crore ka interest. Reports ke hisaab se.",
+   "cap": ""
+  },
+  {
+   "id": "s27",
+   "group": "g15",
+   "start": 115.915,
+   "end": 118.933,
+   "text": "Ek chhota udaaharan. Maan lijiye sau rupaye ki kamaai aayi.",
+   "cap": ""
+  },
+  {
+   "id": "s28",
+   "group": "g15",
+   "start": 118.613,
+   "end": 123.693,
+   "text": "Usmein se tehattar rupaye staff ki salary mein chale gaye, aur kuch interest mein. Bachta hai bahut kam.",
+   "cap": ""
+  },
+  {
+   "id": "s29",
+   "group": "g16",
+   "start": 124.248,
+   "end": 129.575,
+   "text": "Ab maan lijiye order aadhe ho gaye, par salary wahi rahi. Tab bachna door, kai baar ghaata ho jaata hai.",
+   "cap": ""
+  },
+  {
+   "id": "s30",
+   "group": "g16",
+   "start": 129.375,
+   "end": 131.875,
+   "text": "Ye sirf samjhane ke liye hai, asli company ke numbers nahi.",
+   "cap": ""
+  },
+  {
+   "id": "s31",
+   "group": "g17",
+   "start": 132.451,
+   "end": 136.969,
+   "text": "Jab order aate hain, to chaaron weight sambhal jaate hain. Jab order ruk jaye? Beam jhukta hai.",
+   "cap": ""
+  },
+  {
+   "id": "s32",
+   "group": "g17",
+   "start": 136.609,
+   "end": 144.769,
+   "text": "Do hazaar baais mein, ek SPAC ke raaste, lagbhag ek dashamlav saat billion dollar par listing ka plan bana, aur market ki halat dekhkar wapas le liya gaya.",
+   "cap": ""
+  },
+  {
+   "id": "s33",
+   "group": "g18",
+   "start": 145.374,
+   "end": 149.536,
+   "text": "Asli sabak: jahan kharcha pehle se fix ho, wahan order ka rukna sabse bada khatra hai.",
+   "cap": ""
+  },
+  {
+   "id": "s34",
+   "group": "g19",
+   "start": 150.063,
+   "end": 154.588,
+   "text": "Phir aayi do hazaar teis aur chaubees ki Hollywood strike. Writers aur actors, dono.",
+   "cap": ""
+  },
+  {
+   "id": "s35",
+   "group": "g19",
+   "start": 154.228,
+   "end": 156.848,
+   "text": "Shooting ruki, to post-production bhi ruk gaya.",
+   "cap": ""
+  },
+  {
+   "id": "s36",
+   "group": "g20",
+   "start": 157.435,
+   "end": 162.939,
+   "text": "Revenue lagbhag chaar hazaar chhah sau crore se girkar, teen hazaar nau sau pachaas ke aas paas aaya.",
+   "cap": ""
+  },
+  {
+   "id": "s37",
+   "group": "g20",
+   "start": 162.519,
+   "end": 166.179,
+   "text": "Aur ghaata, alag alag reports ke hisaab se, chaar sau pachaas se paanch sau crore ke beech.",
+   "cap": ""
+  },
+  {
+   "id": "s38",
+   "group": "g21",
+   "start": 166.773,
+   "end": 171.077,
+   "text": "Artists bench par. Software ke license chalu. Studio ka kiraya chalu.",
+   "cap": ""
+  },
+  {
+   "id": "s39",
+   "group": "g21",
+   "start": 170.557,
+   "end": 172.297,
+   "text": "Kaarkhaana khaali, par meter chalta raha.",
+   "cap": ""
+  },
+  {
+   "id": "s40",
+   "group": "g22",
+   "start": 172.931,
+   "end": 175.53,
+   "text": "Phir do hazaar pachchees mein Hollywood ka pipeline dobara khula.",
+   "cap": ""
+  },
+  {
+   "id": "s41",
+   "group": "g22",
+   "start": 175.07,
+   "end": 184.85,
+   "text": "Finshots ke hisaab se, pehli timahi mein revenue teis percent badhkar, lagbhag nau sau chhihattar crore hua. Pichhle saal ke ghaate ki jagah, lagbhag ek sau das crore ka munafa aaya.",
+   "cap": ""
+  },
+  {
+   "id": "s42",
+   "group": "g23",
+   "start": 185.362,
+   "end": 191.445,
+   "text": "Poore saal mein company ne lagbhag teen sau ek crore ka munafa dikhaya. Wahi bench, jo pehle dhakel rahe the, ab margin badhane lage.",
+   "cap": ""
+  },
+  {
+   "id": "s43",
+   "group": "g24",
+   "start": 192.035,
+   "end": 196.418,
+   "text": "Aise waqt mein zyadatar company kharcha ghatati hai. Prime Focus ne doosra raasta chuna.",
+   "cap": ""
+  },
+  {
+   "id": "s44",
+   "group": "g24",
+   "start": 196.158,
+   "end": 201.438,
+   "text": "Do hazaar chaubees ke July mein, Double Negative ne Prime Focus Technologies lagbhag saat sau crore mein kharidi.",
+   "cap": ""
+  },
+  {
+   "id": "s45",
+   "group": "g25",
+   "start": 202.014,
+   "end": 209.879,
+   "text": "Matlab: studios ab alag alag vendor nahi chahte. Jo ek hi jagah effects bhi banaye, aur content ko streaming ke liye taiyaar bhi kare, uski keemat badhti hai.",
+   "cap": ""
+  },
+  {
+   "id": "s46",
+   "group": "g25",
+   "start": 209.759,
+   "end": 212.259,
+   "text": "Aur phir ek aur daav: apni khud ki film.",
+   "cap": ""
+  },
+  {
+   "id": "s47",
+   "group": "g26",
+   "start": 212.824,
+   "end": 219.41,
+   "text": "Yahi hai Ramayana. Ab tak ye company doosron ki films ke effects banati thi, yaani kiraye ka kaam. Ab wo makaan maalik bhi banna chahti hai.",
+   "cap": ""
+  },
+  {
+   "id": "s48",
+   "group": "g27",
+   "start": 219.931,
+   "end": 223.433,
+   "text": "Makers ke hisaab se, do hisson ka budget lagbhag chaar hazaar crore.",
+   "cap": ""
+  },
+  {
+   "id": "s49",
+   "group": "g27",
+   "start": 223.053,
+   "end": 231.533,
+   "text": "Alag trade reports Part 1 ke liye sola sau se do hazaar crore ka andaaza deti hain, aur ek shuruaati report aath sau paintees se nau sau. Budget ka number khud ek paheli hai.",
+   "cap": ""
+  },
+  {
+   "id": "s50",
+   "group": "g28",
+   "start": 232.188,
+   "end": 240.954,
+   "text": "Kiraye par kaam karne wale ki kamaai tab tak, jab tak order aata hai. Makaan maalik ki kamaai film ke saath saalon tak chal sakti hai: theatre, OTT, music, aur Part 2.",
+   "cap": ""
+  },
+  {
+   "id": "s51",
+   "group": "g28",
+   "start": 240.694,
+   "end": 245.014,
+   "text": "Par makaan banane ka kharcha pehle dena padta hai. Aur wahi karze ka sawaal wapas laata hai.",
+   "cap": ""
+  },
+  {
+   "id": "s52",
+   "group": "g29",
+   "start": 245.6,
+   "end": 248.982,
+   "text": "Ye daav pehle bhi lag chuka hai. Do hazaar teis mein Adipurush.",
+   "cap": ""
+  },
+  {
+   "id": "s53",
+   "group": "g29",
+   "start": 248.582,
+   "end": 258.002,
+   "text": "Reports ke hisaab se budget paanch se saat sau crore, VFX par online aalochna, makers ne kaam dobara kiya, aur ek trade estimate ke mutabik lagbhag do sau pachchees crore ka ghaata.",
+   "cap": ""
+  },
+  {
+   "id": "s54",
+   "group": "g30",
+   "start": 258.531,
+   "end": 263.796,
+   "text": "Ye kisi film ka mazaak nahi. Bas ye dikhana hai ki is zameen par VFX ka daav kitna jokhim bhara hota hai.",
+   "cap": ""
+  },
+  {
+   "id": "s55",
+   "group": "g31",
+   "start": 264.41,
+   "end": 267.93,
+   "text": "Is baar tech par poora zor. Filmed for IMAX.",
+   "cap": ""
+  },
+  {
+   "id": "s56",
+   "group": "g31",
+   "start": 267.11,
+   "end": 272.95,
+   "text": "Cinematographer ke mutabik, motion capture floor par lagbhag bayaalees infrared cameras, aur Jatayu poori tarah CG.",
+   "cap": ""
+  },
+  {
+   "id": "s57",
+   "group": "g32",
+   "start": 273.599,
+   "end": 281.763,
+   "text": "Trailer kai delay ke baad tees July do hazaar chhabbees ko aaya. Plan tha: Part 1 Diwali do hazaar chhabbees, Part 2 Diwali do hazaar sattaees.",
+   "cap": ""
+  },
+  {
+   "id": "s58",
+   "group": "g32",
+   "start": 281.383,
+   "end": 289.103,
+   "text": "Do hisson mein banane ka faayda: sets, assets aur technology ek baar ban kar dono mein chalte hain. Par risk bhi bada: Part 1 ki kamaai se Part 2 ka bharosa judta hai.",
+   "cap": ""
+  },
+  {
+   "id": "s59",
+   "group": "g33",
+   "start": 289.635,
+   "end": 290.741,
+   "text": "Ab dhyaan se sunna.",
+   "cap": ""
+  },
+  {
+   "id": "s60",
+   "group": "g34",
+   "start": 291.943,
+   "end": 298.384,
+   "text": "Pehla number: pandrah din mein, Sacnilk ke estimate ke mutabik, duniya bhar ka gross, lagbhag pandrah sau saintalis crore.",
+   "cap": ""
+  },
+  {
+   "id": "s61",
+   "group": "g34",
+   "start": 297.744,
+   "end": 304.724,
+   "text": "Doosra: Part 1 ka budget, andaaze se, sola sau se do hazaar crore. Teesra: Prime Focus ka gross karza, lagbhag paanch hazaar crore.",
+   "cap": ""
+  },
+  {
+   "id": "s62",
+   "group": "g35",
+   "start": 305.329,
+   "end": 311.611,
+   "text": "Par gross wo paisa hai, jo ticket par kata. Usmein se tax, theatre ka hissa aur distributor ka hissa nikalta hai.",
+   "cap": ""
+  },
+  {
+   "id": "s63",
+   "group": "g35",
+   "start": 311.311,
+   "end": 318.661,
+   "text": "Producer tak kitna pahunchta hai, ye exact split public nahi. Isliye pandrah sau crore ko kamaai kehna galat hoga. Ye ticket ki keemat hai.",
+   "cap": ""
+  },
+  {
+   "id": "s64",
+   "group": "g36",
+   "start": 319.185,
+   "end": 326.585,
+   "text": "Ab teeno ko saath rakhte hain. Agar budget sola sau se do hazaar crore ke beech hai, to gross ne pandrah din mein budget ke lagbhag barabar ka number chhoo liya.",
+   "cap": ""
+  },
+  {
+   "id": "s65",
+   "group": "g36",
+   "start": 326.225,
+   "end": 331.965,
+   "text": "Par us gross ka sirf ek hissa producer tak jaata hai. Aur karze ka square? Wo abhi bhi sabse bada hai.",
+   "cap": ""
+  },
+  {
+   "id": "s66",
+   "group": "g37",
+   "start": 332.617,
+   "end": 336.802,
+   "text": "Hindi version akela, The Week ke mutabik, lagbhag chhah sau pachaas crore net par pahuncha.",
+   "cap": ""
+  },
+  {
+   "id": "s67",
+   "group": "g38",
+   "start": 337.306,
+   "end": 342.993,
+   "text": "Ab ek aur parat. Finshots ke mutabik Ranbir Kapoor ne Prime Focus mein pandrah crore rupaye khud lagaaye.",
+   "cap": ""
+  },
+  {
+   "id": "s68",
+   "group": "g38",
+   "start": 342.493,
+   "end": 347.293,
+   "text": "Matlab film mein ek aadmi do jagah baitha hai: parde par, aur shareholder ke roop mein.",
+   "cap": ""
+  },
+  {
+   "id": "s69",
+   "group": "g39",
+   "start": 347.827,
+   "end": 355.021,
+   "text": "Do hazaar pachchees ke September mein, Madhusudan Kela aur Utpal Sheth jaise nivesh ne milkar, lagbhag teen dashamlav teen percent hissa kharida.",
+   "cap": ""
+  },
+  {
+   "id": "s70",
+   "group": "g40",
+   "start": 355.563,
+   "end": 363.1,
+   "text": "Share bazaar ne daav ko pehle hi daam mein daal diya: trailer ke mahine mein paintees percent, aur ek saal mein lagbhag attanve percent ki badhat.",
+   "cap": ""
+  },
+  {
+   "id": "s71",
+   "group": "g40",
+   "start": 362.7,
+   "end": 366.22,
+   "text": "Jab ummeedein pehle se daam mein hon, to kabhi kabhi badi safalta bhi kaafi nahi lagti.",
+   "cap": ""
+  },
+  {
+   "id": "s72",
+   "group": "g41",
+   "start": 366.876,
+   "end": 375.08,
+   "text": "Ye mera analysis hai, investment salaah nahi. Ek aalochak ka manna ye bhi hai ki marketing film se zyada studio ko bech rahi hai. Dekhna ye hai ki sach kya nikalta hai.",
+   "cap": ""
+  },
+  {
+   "id": "s73",
+   "group": "g42",
+   "start": 375.7,
+   "end": 381.669,
+   "text": "Unnees sau pachaanbe mein, bank loan se kharide computer. Do hazaar chhabbees mein, ek film jo IMAX ke liye shoot hui.",
+   "cap": ""
+  },
+  {
+   "id": "s74",
+   "group": "g42",
+   "start": 381.229,
+   "end": 385.889,
+   "text": "Daav ka size badla, par sawaal wahi: jab order ruke, tab bhi kya kaarkhaana chalta rahega?",
+   "cap": ""
+  },
+  {
+   "id": "s75",
+   "group": "g43",
+   "start": 386.537,
+   "end": 392.88,
+   "text": "Aur ye kahani sirf ek company ki nahi, ek tareeke ki hai. Jo kaam kiraye par karta hai, wo dheere dheere makaan banane ki taraf badhta hai.",
+   "cap": ""
+  },
+  {
+   "id": "s76",
+   "group": "g43",
+   "start": 392.74,
+   "end": 394.78,
+   "text": "Isme jeet bhi badi hoti hai, aur girna bhi.",
+   "cap": ""
+  },
+  {
+   "id": "s77",
+   "group": "g44",
+   "start": 395.393,
+   "end": 399.94,
+   "text": "Part 2 ke liye teen cheezein dekhna. Ek: company ke results mein film ki kamaai kab aur kitni dikhti hai.",
+   "cap": ""
+  },
+  {
+   "id": "s78",
+   "group": "g44",
+   "start": 399.58,
+   "end": 407.08,
+   "text": "Do: karze ka number kitna ghatta hai. Teen: Hollywood ke orders kitne aate hain. Reports ke hisaab se Part 2 Diwali do hazaar sattaees mein hai.",
+   "cap": ""
+  },
+  {
+   "id": "s79",
+   "group": "g45",
+   "start": 407.755,
+   "end": 413.497,
+   "text": "Agar business ko is tarah dekhna pasand aaya, to like, share aur subscribe karein, nerdlogic dot co ko.",
+   "cap": ""
+  },
+  {
+   "id": "s80",
+   "group": "g45",
+   "start": 413.137,
+   "end": 416.697,
+   "text": "Aur ye video us dost ko bhejiye, jo gross ko hi kamaai samajhta hai.",
+   "cap": ""
+  }
+ ],
+ "groups": [
+  {
+   "group": "g1",
+   "start": 0.0,
+   "end": 6.903,
+   "words": [
+    [
+     " 15",
+     -0.156,
+     0.304
+    ],
+    [
+     " दिन,",
+     0.304,
+     0.684
+    ],
+    [
+     " 1547",
+     0.764,
+     1.684
+    ],
+    [
+     " करोड",
+     1.684,
+     1.964
+    ],
+    [
+     " से",
+     1.964,
+     2.144
+    ],
+    [
+     " उपर",
+     2.144,
+     2.384
+    ],
+    [
+     " की",
+     2.384,
+     2.504
+    ],
+    [
+     " कमाई",
+     2.504,
+     2.784
+    ],
+    [
+     " अंदाजे",
+     2.784,
+     3.184
+    ],
+    [
+     " से",
+     3.184,
+     3.504
+    ],
+    [
+     " पर",
+     3.504,
+     3.824
+    ],
+    [
+     " इस",
+     3.824,
+     4.004
+    ],
+    [
+     " फिल्म",
+     4.004,
+     4.264
+    ],
+    [
+     " को",
+     4.264,
+     4.384
+    ],
+    [
+     " बनाने",
+     4.384,
+     4.764
+    ],
+    [
+     " वाली",
+     4.764,
+     4.904
+    ],
+    [
+     " कम्पनी",
+     4.904,
+     5.224
+    ],
+    [
+     " पर",
+     5.224,
+     5.584
+    ],
+    [
+     " 5000",
+     5.584,
+     6.004
+    ],
+    [
+     " करोड",
+     6.004,
+     6.404
+    ],
+    [
+     " का",
+     6.404,
+     6.544
+    ],
+    [
+     " कर्जा",
+     6.544,
+     6.864
+    ]
+   ]
+  },
+  {
+   "group": "g2",
+   "start": 7.453,
+   "end": 12.08,
+   "words": [
+    [
+     " ये",
+     7.295,
+     7.675
+    ],
+    [
+     " रामायन",
+     7.675,
+     8.095
+    ],
+    [
+     " पाट",
+     8.095,
+     8.275
+    ],
+    [
+     " वन",
+     8.275,
+     8.475
+    ],
+    [
+     " का",
+     8.475,
+     8.635
+    ],
+    [
+     " हाल",
+     8.635,
+     8.875
+    ],
+    [
+     " है",
+     8.875,
+     9.115
+    ],
+    [
+     " और",
+     9.115,
+     9.475
+    ],
+    [
+     " थेटर",
+     9.475,
+     9.895
+    ],
+    [
+     " की",
+     9.895,
+     10.015
+    ],
+    [
+     " लाइन",
+     10.015,
+     10.215
+    ],
+    [
+     " और",
+     10.215,
+     10.335
+    ],
+    [
+     " बैंक",
+     10.335,
+     10.615
+    ],
+    [
+     " की",
+     10.615,
+     10.755
+    ],
+    [
+     " लाइन",
+     10.755,
+     11.055
+    ],
+    [
+     " एक",
+     11.055,
+     11.295
+    ],
+    [
+     " जैसी",
+     11.295,
+     11.575
+    ],
+    [
+     " नहीं",
+     11.575,
+     11.815
+    ],
+    [
+     " होती।",
+     11.815,
+     12.075
+    ]
+   ]
+  },
+  {
+   "group": "g3",
+   "start": 12.63,
+   "end": 21.609,
+   "words": [
+    [
+     " तो",
+     12.478,
+     12.798
+    ],
+    [
+     " आज",
+     12.798,
+     13.038
+    ],
+    [
+     " फिल्म",
+     13.038,
+     13.338
+    ],
+    [
+     " की",
+     13.338,
+     13.478
+    ],
+    [
+     " नहीं",
+     13.478,
+     13.858
+    ],
+    [
+     " उस",
+     13.858,
+     14.038
+    ],
+    [
+     " कामपनी",
+     14.038,
+     14.378
+    ],
+    [
+     " काहानी",
+     14.378,
+     15.018
+    ],
+    [
+     " एक",
+     15.018,
+     15.298
+    ],
+    [
+     " गेराज,",
+     15.298,
+     15.738
+    ],
+    [
+     " आट",
+     15.798,
+     16.018
+    ],
+    [
+     " हूसकर,",
+     16.018,
+     16.438
+    ],
+    [
+     " एक",
+     16.558,
+     16.678
+    ],
+    [
+     " स्ट्राइक",
+     16.678,
+     17.078
+    ],
+    [
+     " और",
+     17.078,
+     17.238
+    ],
+    [
+     " एक",
+     17.238,
+     17.358
+    ],
+    [
+     " नम्बर",
+     17.358,
+     17.698
+    ],
+    [
+     " जो",
+     17.698,
+     17.798
+    ],
+    [
+     " आखिर",
+     17.798,
+     18.098
+    ],
+    [
+     " में",
+     18.098,
+     18.218
+    ],
+    [
+     " सब",
+     18.218,
+     18.398
+    ],
+    [
+     " बदल",
+     18.398,
+     18.698
+    ],
+    [
+     " देता",
+     18.698,
+     18.958
+    ],
+    [
+     " है",
+     18.958,
+     19.138
+    ],
+    [
+     " सिर्व",
+     19.138,
+     19.518
+    ],
+    [
+     " बिसनेस",
+     19.518,
+     19.878
+    ],
+    [
+     " की",
+     19.878,
+     19.938
+    ],
+    [
+     " बात",
+     19.938,
+     20.138
+    ],
+    [
+     " होगी",
+     20.138,
+     20.458
+    ],
+    [
+     " न",
+     20.458,
+     20.658
+    ],
+    [
+     " आस्ता",
+     20.658,
+     21.058
+    ],
+    [
+     " न",
+     21.058,
+     21.218
+    ],
+    [
+     " एक्टिंग",
+     21.218,
+     21.598
+    ]
+   ]
+  },
+  {
+   "group": "g4",
+   "start": 22.159,
+   "end": 31.168,
+   "words": [
+    [
+     " पहले",
+     22.005,
+     22.425
+    ],
+    [
+     " एक",
+     22.425,
+     22.585
+    ],
+    [
+     " छोटी",
+     22.585,
+     22.905
+    ],
+    [
+     " सी",
+     22.905,
+     23.025
+    ],
+    [
+     " बात,",
+     23.025,
+     23.445
+    ],
+    [
+     " ग्रॉस",
+     23.625,
+     23.885
+    ],
+    [
+     " मतलब",
+     23.885,
+     24.165
+    ],
+    [
+     " टिकेट",
+     24.165,
+     24.485
+    ],
+    [
+     " पर",
+     24.485,
+     24.585
+    ],
+    [
+     " कटा",
+     24.585,
+     24.925
+    ],
+    [
+     " हुआ",
+     24.925,
+     25.125
+    ],
+    [
+     " पूरा",
+     25.125,
+     25.385
+    ],
+    [
+     " पैसा,",
+     25.385,
+     25.845
+    ],
+    [
+     " नेट",
+     26.105,
+     26.285
+    ],
+    [
+     " मतलब",
+     26.285,
+     26.585
+    ],
+    [
+     " तैक्स",
+     26.585,
+     26.845
+    ],
+    [
+     " अटाने",
+     26.845,
+     27.205
+    ],
+    [
+     " के",
+     27.205,
+     27.265
+    ],
+    [
+     " बात",
+     27.265,
+     27.465
+    ],
+    [
+     " का",
+     27.465,
+     27.565
+    ],
+    [
+     " नम्बर,",
+     27.565,
+     27.945
+    ],
+    [
+     " और",
+     28.005,
+     28.105
+    ],
+    [
+     " प्रोडूसर",
+     28.105,
+     28.605
+    ],
+    [
+     " के",
+     28.605,
+     28.685
+    ],
+    [
+     " हात",
+     28.685,
+     28.905
+    ],
+    [
+     " में",
+     28.905,
+     29.025
+    ],
+    [
+     " जो",
+     29.025,
+     29.145
+    ],
+    [
+     " आता",
+     29.145,
+     29.405
+    ],
+    [
+     " है",
+     29.405,
+     29.505
+    ],
+    [
+     " वो",
+     29.505,
+     29.625
+    ],
+    [
+     " दोनों",
+     29.625,
+     29.925
+    ],
+    [
+     " से",
+     29.925,
+     30.045
+    ],
+    [
+     " अलग",
+     30.045,
+     30.245
+    ],
+    [
+     " होता",
+     30.245,
+     30.525
+    ],
+    [
+     " है",
+     30.525,
+     30.665
+    ],
+    [
+     " और",
+     30.665,
+     30.845
+    ],
+    [
+     " कम।",
+     30.845,
+     31.245
+    ]
+   ]
+  },
+  {
+   "group": "g5",
+   "start": 31.718,
+   "end": 40.007,
+   "words": [
+    [
+     " साल",
+     31.55,
+     32.11
+    ],
+    [
+     " नुजिस्सो",
+     32.11,
+     32.53
+    ],
+    [
+     " पचान्वे",
+     32.53,
+     33.05
+    ],
+    [
+     " मुभई",
+     33.05,
+     33.41
+    ],
+    [
+     " एक",
+     33.41,
+     33.63
+    ],
+    [
+     " नुजिस्साल",
+     33.63,
+     34.17
+    ],
+    [
+     " का",
+     34.17,
+     34.27
+    ],
+    [
+     " लड़का",
+     34.27,
+     34.71
+    ],
+    [
+     " नमित",
+     34.71,
+     35.05
+    ],
+    [
+     " मल्होत्रा",
+     35.05,
+     35.53
+    ],
+    [
+     " बैंक",
+     35.53,
+     35.77
+    ],
+    [
+     " से",
+     35.77,
+     35.89
+    ],
+    [
+     " लोन",
+     35.89,
+     36.11
+    ],
+    [
+     " लेता",
+     36.11,
+     36.45
+    ],
+    [
+     " है",
+     36.45,
+     36.61
+    ],
+    [
+     " एक",
+     36.61,
+     36.89
+    ],
+    [
+     " प्रोफाईल",
+     36.89,
+     37.35
+    ],
+    [
+     " के",
+     37.35,
+     37.47
+    ],
+    [
+     " हिसाब",
+     37.47,
+     37.75
+    ],
+    [
+     " से",
+     37.75,
+     37.89
+    ],
+    [
+     " पहली",
+     37.89,
+     38.15
+    ],
+    [
+     " कंपनी",
+     38.15,
+     38.55
+    ],
+    [
+     " वहीं",
+     38.55,
+     38.81
+    ],
+    [
+     " शुरू",
+     38.81,
+     39.07
+    ],
+    [
+     " हुए",
+     39.07,
+     39.19
+    ],
+    [
+     " एक",
+     39.19,
+     39.43
+    ],
+    [
+     " गैराज",
+     39.43,
+     39.83
+    ],
+    [
+     " में",
+     39.83,
+     40.07
+    ]
+   ]
+  },
+  {
+   "group": "g6",
+   "start": 40.557,
+   "end": 47.597,
+   "words": [
+    [
+     " उसी",
+     40.407,
+     40.867
+    ],
+    [
+     " प्रोफाल",
+     40.867,
+     41.307
+    ],
+    [
+     " के",
+     41.307,
+     41.407
+    ],
+    [
+     " मुताबे",
+     41.407,
+     41.847
+    ],
+    [
+     " कि",
+     41.847,
+     41.967
+    ],
+    [
+     " सफर",
+     41.967,
+     42.327
+    ],
+    [
+     " में",
+     42.327,
+     42.587
+    ],
+    [
+     " बाड,",
+     42.587,
+     42.907
+    ],
+    [
+     " आग",
+     42.907,
+     43.147
+    ],
+    [
+     " और",
+     43.147,
+     43.207
+    ],
+    [
+     " मंदी",
+     43.207,
+     43.487
+    ],
+    [
+     " तीनो",
+     43.487,
+     43.747
+    ],
+    [
+     " आये",
+     43.747,
+     43.987
+    ],
+    [
+     " और",
+     43.987,
+     44.267
+    ],
+    [
+     " ये",
+     44.267,
+     44.427
+    ],
+    [
+     " बाद",
+     44.427,
+     44.667
+    ],
+    [
+     " बार",
+     44.667,
+     44.907
+    ],
+    [
+     " बार",
+     44.907,
+     45.067
+    ],
+    [
+     " लोटेगी",
+     45.067,
+     45.567
+    ],
+    [
+     " ये",
+     45.567,
+     45.847
+    ],
+    [
+     " कारोबार",
+     45.847,
+     46.267
+    ],
+    [
+     " कभी",
+     46.267,
+     46.507
+    ],
+    [
+     " सीधी",
+     46.507,
+     46.847
+    ],
+    [
+     " लाइन",
+     46.847,
+     46.987
+    ],
+    [
+     " में",
+     46.987,
+     47.087
+    ],
+    [
+     " नहीं",
+     47.087,
+     47.247
+    ],
+    [
+     " चलता",
+     47.247,
+     47.527
+    ]
+   ]
+  },
+  {
+   "group": "g7",
+   "start": 48.147,
+   "end": 55.222,
+   "words": [
+    [
+     " 2008",
+     47.983,
+     48.743
+    ],
+    [
+     " मंदी",
+     48.743,
+     49.123
+    ],
+    [
+     " आई",
+     49.123,
+     49.423
+    ],
+    [
+     " और",
+     49.423,
+     49.583
+    ],
+    [
+     " फिल्म",
+     49.583,
+     49.883
+    ],
+    [
+     " इंड़स्ट्री",
+     49.883,
+     50.223
+    ],
+    [
+     " में",
+     50.223,
+     50.403
+    ],
+    [
+     " स्ट्राइक",
+     50.403,
+     50.943
+    ],
+    [
+     " कंपनी",
+     50.943,
+     51.423
+    ],
+    [
+     " बची",
+     51.423,
+     51.683
+    ],
+    [
+     " 3D",
+     51.683,
+     52.043
+    ],
+    [
+     " कंवर्जन",
+     52.043,
+     52.543
+    ],
+    [
+     " के",
+     52.543,
+     52.643
+    ],
+    [
+     " काम",
+     52.643,
+     52.883
+    ],
+    [
+     " से",
+     52.883,
+     53.123
+    ],
+    [
+     " पूरानी",
+     53.123,
+     53.563
+    ],
+    [
+     " और",
+     53.563,
+     53.663
+    ],
+    [
+     " नहीं",
+     53.663,
+     53.843
+    ],
+    [
+     " फिल्मों",
+     53.843,
+     54.203
+    ],
+    [
+     " को",
+     54.203,
+     54.303
+    ],
+    [
+     " 3D",
+     54.303,
+     54.643
+    ],
+    [
+     " में",
+     54.643,
+     54.763
+    ],
+    [
+     " बदलना",
+     54.763,
+     55.183
+    ]
+   ]
+  },
+  {
+   "group": "g8",
+   "start": 55.772,
+   "end": 64.727,
+   "words": [
+    [
+     " 3D",
+     55.62,
+     56.26
+    ],
+    [
+     " Conversion",
+     56.26,
+     56.6
+    ],
+    [
+     " मतलब",
+     56.6,
+     57.04
+    ],
+    [
+     " एक",
+     57.04,
+     57.3
+    ],
+    [
+     " नौर्मल",
+     57.3,
+     57.68
+    ],
+    [
+     " फिल्म",
+     57.68,
+     57.9
+    ],
+    [
+     " के",
+     57.9,
+     58.02
+    ],
+    [
+     " हर",
+     58.02,
+     58.22
+    ],
+    [
+     " फ्रेम",
+     58.22,
+     58.46
+    ],
+    [
+     " में",
+     58.46,
+     58.6
+    ],
+    [
+     " ड़ेप्थ",
+     58.6,
+     58.86
+    ],
+    [
+     " मनाना",
+     58.86,
+     59.42
+    ],
+    [
+     " ताकि",
+     59.42,
+     59.74
+    ],
+    [
+     " वो",
+     59.74,
+     59.88
+    ],
+    [
+     " 3D",
+     59.88,
+     60.26
+    ],
+    [
+     " स्क्रीन",
+     60.26,
+     60.54
+    ],
+    [
+     " पर",
+     60.54,
+     60.68
+    ],
+    [
+     " चले",
+     60.68,
+     60.96
+    ],
+    [
+     " पहला",
+     60.96,
+     61.66
+    ],
+    [
+     " सबक,",
+     61.66,
+     61.98
+    ],
+    [
+     " जब",
+     62.16,
+     62.24
+    ],
+    [
+     " सब",
+     62.24,
+     62.5
+    ],
+    [
+     " रुग",
+     62.5,
+     62.74
+    ],
+    [
+     " जाये",
+     62.74,
+     63.06
+    ],
+    [
+     " तब",
+     63.06,
+     63.24
+    ],
+    [
+     " भी",
+     63.24,
+     63.36
+    ],
+    [
+     " एक",
+     63.36,
+     63.54
+    ],
+    [
+     " काम",
+     63.54,
+     63.76
+    ],
+    [
+     " चलता",
+     63.76,
+     64.08
+    ],
+    [
+     " रहना",
+     64.08,
+     64.3
+    ],
+    [
+     " चाहिए",
+     64.3,
+     64.64
+    ]
+   ]
+  },
+  {
+   "group": "g9",
+   "start": 65.277,
+   "end": 73.422,
+   "words": [
+    [
+     " 2014",
+     65.118,
+     66.098
+    ],
+    [
+     " प्राइम",
+     66.098,
+     66.538
+    ],
+    [
+     " फोकस",
+     66.538,
+     66.838
+    ],
+    [
+     " का",
+     66.838,
+     66.958
+    ],
+    [
+     " लंडण",
+     66.958,
+     67.298
+    ],
+    [
+     " की",
+     67.298,
+     67.498
+    ],
+    [
+     " एक",
+     67.498,
+     67.798
+    ],
+    [
+     " वी",
+     67.798,
+     67.898
+    ],
+    [
+     " एफ़ेक्स",
+     67.898,
+     68.258
+    ],
+    [
+     " कम्पनी",
+     68.258,
+     68.738
+    ],
+    [
+     " डबल",
+     68.738,
+     69.078
+    ],
+    [
+     " नेगेटिव",
+     69.078,
+     69.438
+    ],
+    [
+     " से",
+     69.438,
+     69.598
+    ],
+    [
+     " मर्जर,",
+     69.598,
+     69.978
+    ],
+    [
+     " स्टाफ",
+     70.058,
+     70.338
+    ],
+    [
+     " 700",
+     70.338,
+     70.658
+    ],
+    [
+     " से",
+     70.658,
+     70.878
+    ],
+    [
+     " बढ़कर,",
+     70.878,
+     71.278
+    ],
+    [
+     " प्रोफाइल",
+     71.318,
+     71.738
+    ],
+    [
+     " के",
+     71.738,
+     71.838
+    ],
+    [
+     " मुताबिक",
+     71.838,
+     72.418
+    ],
+    [
+     " लगभभग",
+     72.418,
+     72.958
+    ],
+    [
+     " नो",
+     72.958,
+     73.058
+    ],
+    [
+     " हजार",
+     73.058,
+     73.378
+    ]
+   ]
+  },
+  {
+   "group": "g10",
+   "start": 73.972,
+   "end": 85.148,
+   "words": [
+    [
+     " फिर",
+     73.794,
+     74.174
+    ],
+    [
+     " आसकर",
+     74.174,
+     74.594
+    ],
+    [
+     " इंसेपशन,",
+     74.594,
+     75.434
+    ],
+    [
+     " इंटरस",
+     75.574,
+     75.914
+    ],
+    [
+     " टेलर,",
+     75.914,
+     76.174
+    ],
+    [
+     " एक्स",
+     76.334,
+     76.594
+    ],
+    [
+     " माकिना,",
+     76.594,
+     77.034
+    ],
+    [
+     " ब्लेड",
+     77.114,
+     77.394
+    ],
+    [
+     " रौनर,",
+     77.394,
+     77.634
+    ],
+    [
+     " फरस्त",
+     77.674,
+     78.034
+    ],
+    [
+     " मैं,",
+     78.034,
+     78.214
+    ],
+    [
+     " टेनेट",
+     78.234,
+     78.594
+    ],
+    [
+     " दून,",
+     78.594,
+     78.974
+    ],
+    [
+     " कुल",
+     79.074,
+     79.294
+    ],
+    [
+     " आथ",
+     79.294,
+     79.494
+    ],
+    [
+     " आसकर",
+     79.494,
+     79.994
+    ],
+    [
+     " इंटरस",
+     79.994,
+     80.534
+    ],
+    [
+     " टेलर",
+     80.534,
+     80.814
+    ],
+    [
+     " के",
+     80.814,
+     80.934
+    ],
+    [
+     " लिए",
+     80.934,
+     81.134
+    ],
+    [
+     " तो",
+     81.134,
+     81.294
+    ],
+    [
+     " एक",
+     81.294,
+     81.534
+    ],
+    [
+     " असली",
+     81.534,
+     81.874
+    ],
+    [
+     " ब्लाक",
+     81.874,
+     82.194
+    ],
+    [
+     " होल",
+     82.194,
+     82.374
+    ],
+    [
+     " का",
+     82.374,
+     82.514
+    ],
+    [
+     " सॉफ्ट्वेर",
+     82.514,
+     82.994
+    ],
+    [
+     " बना",
+     82.994,
+     83.314
+    ],
+    [
+     " और",
+     83.314,
+     83.574
+    ],
+    [
+     " उसके",
+     83.574,
+     83.854
+    ],
+    [
+     " दो",
+     83.854,
+     84.014
+    ],
+    [
+     " रिसर्च",
+     84.014,
+     84.374
+    ],
+    [
+     " पेपर",
+     84.374,
+     84.654
+    ],
+    [
+     " भी",
+     84.654,
+     84.774
+    ],
+    [
+     " चपे",
+     84.774,
+     85.034
+    ]
+   ]
+  },
+  {
+   "group": "g11",
+   "start": 85.698,
+   "end": 94.586,
+   "words": [
+    [
+     " सिर्फ",
+     85.566,
+     86.186
+    ],
+    [
+     " द्यून",
+     86.186,
+     86.586
+    ],
+    [
+     " पार्ट",
+     86.586,
+     86.846
+    ],
+    [
+     " टू",
+     86.846,
+     86.966
+    ],
+    [
+     " में",
+     86.966,
+     87.146
+    ],
+    [
+     " लगभग",
+     87.146,
+     87.546
+    ],
+    [
+     " एक",
+     87.546,
+     87.726
+    ],
+    [
+     " हजार",
+     87.726,
+     88.106
+    ],
+    [
+     " वी",
+     88.106,
+     88.246
+    ],
+    [
+     " एफक्स",
+     88.246,
+     88.606
+    ],
+    [
+     " शॉर्ट्स",
+     88.606,
+     89.166
+    ],
+    [
+     " ये",
+     89.166,
+     89.326
+    ],
+    [
+     " कंपनी",
+     89.326,
+     89.726
+    ],
+    [
+     " का",
+     89.726,
+     89.846
+    ],
+    [
+     " अपना",
+     89.846,
+     90.086
+    ],
+    [
+     " बयान",
+     90.086,
+     90.426
+    ],
+    [
+     " है",
+     90.426,
+     90.626
+    ],
+    [
+     " इंटरस्टेलर",
+     90.626,
+     91.406
+    ],
+    [
+     " के",
+     91.406,
+     91.526
+    ],
+    [
+     " कुछ",
+     91.526,
+     91.706
+    ],
+    [
+     " फ्रेम",
+     91.706,
+     92.006
+    ],
+    [
+     " रेंडर",
+     92.006,
+     92.306
+    ],
+    [
+     " होने",
+     92.306,
+     92.566
+    ],
+    [
+     " में",
+     92.566,
+     92.666
+    ],
+    [
+     " रिपोट्स",
+     92.666,
+     93.066
+    ],
+    [
+     " के",
+     93.066,
+     93.146
+    ],
+    [
+     " हिसाब",
+     93.146,
+     93.466
+    ],
+    [
+     " से",
+     93.466,
+     93.606
+    ],
+    [
+     " सो",
+     93.606,
+     93.746
+    ],
+    [
+     " घंटे",
+     93.746,
+     94.106
+    ],
+    [
+     " तक",
+     94.106,
+     94.266
+    ],
+    [
+     " लगे",
+     94.266,
+     94.486
+    ]
+   ]
+  },
+  {
+   "group": "g12",
+   "start": 95.136,
+   "end": 101.523,
+   "words": [
+    [
+     " इसलिए",
+     94.978,
+     95.558
+    ],
+    [
+     " असकर",
+     95.558,
+     95.878
+    ],
+    [
+     " सिर्फ",
+     95.878,
+     96.138
+    ],
+    [
+     " अवर्ड",
+     96.138,
+     96.378
+    ],
+    [
+     " नहीं",
+     96.378,
+     96.578
+    ],
+    [
+     " होता।",
+     96.578,
+     97.138
+    ],
+    [
+     " वो",
+     97.138,
+     97.238
+    ],
+    [
+     " भरोसे",
+     97.238,
+     97.678
+    ],
+    [
+     " का",
+     97.678,
+     97.798
+    ],
+    [
+     " सर्टिफिकेट",
+     97.798,
+     98.398
+    ],
+    [
+     " है,",
+     98.398,
+     98.538
+    ],
+    [
+     " जो",
+     98.678,
+     98.798
+    ],
+    [
+     " अगले",
+     98.798,
+     99.118
+    ],
+    [
+     " अदर",
+     99.118,
+     99.358
+    ],
+    [
+     " में",
+     99.358,
+     99.498
+    ],
+    [
+     " बदल",
+     99.498,
+     99.758
+    ],
+    [
+     " जाता",
+     99.758,
+     100.098
+    ],
+    [
+     " है।",
+     100.098,
+     100.338
+    ],
+    [
+     " यह",
+     100.338,
+     100.498
+    ],
+    [
+     " हमारा",
+     100.498,
+     100.858
+    ],
+    [
+     " इनालिसिस",
+     100.858,
+     101.338
+    ],
+    [
+     " है।",
+     101.338,
+     101.578
+    ]
+   ]
+  },
+  {
+   "group": "g13",
+   "start": 102.073,
+   "end": 106.48,
+   "words": [
+    [
+     " पर",
+     101.916,
+     102.276
+    ],
+    [
+     " VFX",
+     102.276,
+     102.796
+    ],
+    [
+     " एक",
+     102.796,
+     103.016
+    ],
+    [
+     " अजीब",
+     103.016,
+     103.296
+    ],
+    [
+     " बिसनेस",
+     103.296,
+     103.656
+    ],
+    [
+     " है,",
+     103.656,
+     103.896
+    ],
+    [
+     " यह",
+     104.056,
+     104.216
+    ],
+    [
+     " कार्खाना",
+     104.216,
+     104.676
+    ],
+    [
+     " है",
+     104.676,
+     104.756
+    ],
+    [
+     " जहां",
+     104.756,
+     105.056
+    ],
+    [
+     " सबसे",
+     105.056,
+     105.436
+    ],
+    [
+     " बढ़ा",
+     105.436,
+     105.656
+    ],
+    [
+     " खरचा",
+     105.656,
+     105.936
+    ],
+    [
+     " इंसान",
+     105.936,
+     106.316
+    ],
+    [
+     " है।",
+     106.316,
+     106.496
+    ]
+   ]
+  },
+  {
+   "group": "g14",
+   "start": 107.03,
+   "end": 115.365,
+   "words": [
+    [
+     " वित्तवर्श",
+     106.872,
+     107.592
+    ],
+    [
+     " 2024",
+     107.592,
+     108.212
+    ],
+    [
+     " में",
+     108.212,
+     108.572
+    ],
+    [
+     " स्टाफ",
+     108.572,
+     108.872
+    ],
+    [
+     " का",
+     108.872,
+     109.032
+    ],
+    [
+     " खर्चा",
+     109.032,
+     109.452
+    ],
+    [
+     " लगभभग",
+     109.452,
+     110.012
+    ],
+    [
+     " 2885",
+     110.012,
+     111.072
+    ],
+    [
+     " करोड,",
+     111.072,
+     111.612
+    ],
+    [
+     " उपर",
+     111.712,
+     112.032
+    ],
+    [
+     " से",
+     112.032,
+     112.152
+    ],
+    [
+     " लगभभभ",
+     112.152,
+     112.532
+    ],
+    [
+     " 558",
+     112.532,
+     113.412
+    ],
+    [
+     " करोड",
+     113.412,
+     113.692
+    ],
+    [
+     " का",
+     113.692,
+     113.812
+    ],
+    [
+     " इंट्रेस्ट",
+     113.812,
+     114.272
+    ],
+    [
+     " रिपोट्स",
+     114.272,
+     114.712
+    ],
+    [
+     " के",
+     114.712,
+     114.832
+    ],
+    [
+     " हिसाब",
+     114.832,
+     115.152
+    ],
+    [
+     " से",
+     115.152,
+     115.292
+    ]
+   ]
+  },
+  {
+   "group": "g15",
+   "start": 115.915,
+   "end": 123.698,
+   "words": [
+    [
+     " एक",
+     115.773,
+     116.153
+    ],
+    [
+     " चोटा",
+     116.153,
+     116.493
+    ],
+    [
+     " उदाहरण,",
+     116.493,
+     117.073
+    ],
+    [
+     " मान",
+     117.193,
+     117.433
+    ],
+    [
+     " लिजी",
+     117.433,
+     117.693
+    ],
+    [
+     " 100",
+     117.693,
+     117.893
+    ],
+    [
+     " रूपे",
+     117.893,
+     118.193
+    ],
+    [
+     " की",
+     118.193,
+     118.293
+    ],
+    [
+     " कमाई",
+     118.293,
+     118.613
+    ],
+    [
+     " आई,",
+     118.613,
+     118.933
+    ],
+    [
+     " उसमेसे",
+     119.073,
+     119.513
+    ],
+    [
+     " 73",
+     119.513,
+     119.853
+    ],
+    [
+     " रूपे",
+     119.853,
+     120.173
+    ],
+    [
+     " स्टाफ",
+     120.173,
+     120.473
+    ],
+    [
+     " की",
+     120.473,
+     120.593
+    ],
+    [
+     " सैलरी",
+     120.593,
+     120.993
+    ],
+    [
+     " में",
+     120.993,
+     121.133
+    ],
+    [
+     " चले",
+     121.133,
+     121.433
+    ],
+    [
+     " गए",
+     121.433,
+     121.633
+    ],
+    [
+     " और",
+     121.633,
+     121.933
+    ],
+    [
+     " कुछ",
+     121.933,
+     122.153
+    ],
+    [
+     " इंट्रेस्ट",
+     122.153,
+     122.593
+    ],
+    [
+     " में",
+     122.593,
+     122.713
+    ],
+    [
+     " बचता",
+     122.713,
+     123.093
+    ],
+    [
+     " है",
+     123.093,
+     123.153
+    ],
+    [
+     " बहुत",
+     123.153,
+     123.493
+    ],
+    [
+     " कम।",
+     123.493,
+     123.693
+    ]
+   ]
+  },
+  {
+   "group": "g16",
+   "start": 124.248,
+   "end": 131.901,
+   "words": [
+    [
+     " अब",
+     124.095,
+     124.475
+    ],
+    [
+     " मान",
+     124.475,
+     124.735
+    ],
+    [
+     " लिजी",
+     124.735,
+     124.975
+    ],
+    [
+     " आदे",
+     124.975,
+     125.475
+    ],
+    [
+     " हो",
+     125.475,
+     125.595
+    ],
+    [
+     " गए",
+     125.595,
+     125.715
+    ],
+    [
+     " पर",
+     125.715,
+     125.875
+    ],
+    [
+     " सैलरी",
+     125.875,
+     126.295
+    ],
+    [
+     " वही",
+     126.295,
+     126.495
+    ],
+    [
+     " रही",
+     126.495,
+     126.775
+    ],
+    [
+     " तब",
+     126.775,
+     127.255
+    ],
+    [
+     " बचना",
+     127.255,
+     127.675
+    ],
+    [
+     " दूर",
+     127.675,
+     127.935
+    ],
+    [
+     " कई",
+     127.935,
+     128.155
+    ],
+    [
+     " बार",
+     128.155,
+     128.335
+    ],
+    [
+     " घाता",
+     128.335,
+     128.695
+    ],
+    [
+     " हो",
+     128.695,
+     128.835
+    ],
+    [
+     " जाता",
+     128.835,
+     129.135
+    ],
+    [
+     " है",
+     129.135,
+     129.175
+    ],
+    [
+     " ये",
+     129.175,
+     129.375
+    ],
+    [
+     " सिर्व",
+     129.375,
+     129.575
+    ],
+    [
+     " सम्जाने",
+     129.575,
+     130.115
+    ],
+    [
+     " के",
+     130.115,
+     130.215
+    ],
+    [
+     " लिए",
+     130.215,
+     130.335
+    ],
+    [
+     " है",
+     130.335,
+     130.475
+    ],
+    [
+     " असली",
+     130.475,
+     130.835
+    ],
+    [
+     " कंपनी",
+     130.835,
+     131.215
+    ],
+    [
+     " के",
+     131.215,
+     131.315
+    ],
+    [
+     " नमबर",
+     131.315,
+     131.615
+    ],
+    [
+     " नहीं",
+     131.615,
+     131.875
+    ]
+   ]
+  },
+  {
+   "group": "g17",
+   "start": 132.451,
+   "end": 144.824,
+   "words": [
+    [
+     " जब",
+     132.289,
+     132.709
+    ],
+    [
+     " order",
+     132.709,
+     132.969
+    ],
+    [
+     " आते",
+     132.969,
+     133.269
+    ],
+    [
+     " हैं",
+     133.269,
+     133.489
+    ],
+    [
+     " तो",
+     133.489,
+     133.629
+    ],
+    [
+     " चारो",
+     133.629,
+     133.969
+    ],
+    [
+     " वजन",
+     133.969,
+     134.229
+    ],
+    [
+     " समपल",
+     134.229,
+     134.549
+    ],
+    [
+     " जाते",
+     134.549,
+     134.869
+    ],
+    [
+     " हैं",
+     134.869,
+     135.289
+    ],
+    [
+     " जब",
+     135.289,
+     135.429
+    ],
+    [
+     " order",
+     135.429,
+     135.649
+    ],
+    [
+     " रुग",
+     135.649,
+     135.889
+    ],
+    [
+     " जाए",
+     135.889,
+     136.229
+    ],
+    [
+     " भीम",
+     136.229,
+     136.609
+    ],
+    [
+     " जुकता",
+     136.609,
+     136.969
+    ],
+    [
+     " है",
+     136.969,
+     137.129
+    ],
+    [
+     " 2022",
+     137.129,
+     137.809
+    ],
+    [
+     " में",
+     137.809,
+     138.089
+    ],
+    [
+     " एक",
+     138.089,
+     138.269
+    ],
+    [
+     " SPAC",
+     138.269,
+     138.549
+    ],
+    [
+     " के",
+     138.549,
+     138.669
+    ],
+    [
+     " रास्ते",
+     138.669,
+     139.069
+    ],
+    [
+     " लगभग",
+     139.069,
+     139.589
+    ],
+    [
+     " एक",
+     139.589,
+     139.769
+    ],
+    [
+     " दश्मलव",
+     139.769,
+     140.189
+    ],
+    [
+     " 7",
+     140.189,
+     140.629
+    ],
+    [
+     " बिल्यन",
+     140.629,
+     140.969
+    ],
+    [
+     " डॉलर",
+     140.969,
+     141.269
+    ],
+    [
+     " पर",
+     141.269,
+     141.409
+    ],
+    [
+     " लिस्टिंग",
+     141.409,
+     141.749
+    ],
+    [
+     " का",
+     141.749,
+     141.869
+    ],
+    [
+     " प्लान",
+     141.869,
+     142.089
+    ],
+    [
+     " बना",
+     142.089,
+     142.449
+    ],
+    [
+     " और",
+     142.449,
+     142.709
+    ],
+    [
+     " market",
+     142.709,
+     143.049
+    ],
+    [
+     " की",
+     143.049,
+     143.249
+    ],
+    [
+     " हालत",
+     143.249,
+     143.529
+    ],
+    [
+     " देख",
+     143.529,
+     143.729
+    ],
+    [
+     " कर",
+     143.729,
+     143.929
+    ],
+    [
+     " वापस",
+     143.929,
+     144.249
+    ],
+    [
+     " ले",
+     144.249,
+     144.409
+    ],
+    [
+     " लिया",
+     144.409,
+     144.609
+    ],
+    [
+     " गया",
+     144.609,
+     144.769
+    ]
+   ]
+  },
+  {
+   "group": "g18",
+   "start": 145.374,
+   "end": 149.513,
+   "words": [
+    [
+     " असली",
+     145.216,
+     145.796
+    ],
+    [
+     " सबक।",
+     145.796,
+     146.236
+    ],
+    [
+     " जहां",
+     146.236,
+     146.396
+    ],
+    [
+     " खरचा",
+     146.396,
+     146.736
+    ],
+    [
+     " पहले",
+     146.736,
+     147.036
+    ],
+    [
+     " से",
+     147.036,
+     147.176
+    ],
+    [
+     " फिक्स",
+     147.176,
+     147.556
+    ],
+    [
+     " हो,",
+     147.556,
+     147.676
+    ],
+    [
+     " वहां",
+     147.756,
+     147.916
+    ],
+    [
+     " और्डर",
+     147.916,
+     148.176
+    ],
+    [
+     " का",
+     148.176,
+     148.256
+    ],
+    [
+     " रुकना",
+     148.256,
+     148.556
+    ],
+    [
+     " सबसे",
+     148.556,
+     148.836
+    ],
+    [
+     " बड़ा",
+     148.836,
+     149.036
+    ],
+    [
+     " खतरा",
+     149.036,
+     149.316
+    ],
+    [
+     " है।",
+     149.316,
+     149.536
+    ]
+   ]
+  },
+  {
+   "group": "g19",
+   "start": 150.063,
+   "end": 156.885,
+   "words": [
+    [
+     " फिर",
+     149.908,
+     150.268
+    ],
+    [
+     " आई",
+     150.268,
+     150.508
+    ],
+    [
+     " 2023",
+     150.508,
+     151.128
+    ],
+    [
+     " और",
+     151.128,
+     151.528
+    ],
+    [
+     " 2024",
+     151.528,
+     151.848
+    ],
+    [
+     " की",
+     151.848,
+     152.068
+    ],
+    [
+     " Hollywood",
+     152.068,
+     152.488
+    ],
+    [
+     " Strike",
+     152.488,
+     152.868
+    ],
+    [
+     " राइटर्स",
+     152.868,
+     153.608
+    ],
+    [
+     " और",
+     153.608,
+     153.708
+    ],
+    [
+     " एक्टर्स",
+     153.708,
+     154.228
+    ],
+    [
+     " दोनों",
+     154.228,
+     154.588
+    ],
+    [
+     " शूटिंग",
+     154.588,
+     154.908
+    ],
+    [
+     " रुकी",
+     154.908,
+     155.308
+    ],
+    [
+     " तो",
+     155.308,
+     155.568
+    ],
+    [
+     " पोस्ट",
+     155.568,
+     155.948
+    ],
+    [
+     " प्रोडक्षण",
+     155.948,
+     156.308
+    ],
+    [
+     " भी",
+     156.308,
+     156.428
+    ],
+    [
+     " रुग",
+     156.428,
+     156.668
+    ],
+    [
+     " गया",
+     156.668,
+     156.848
+    ]
+   ]
+  },
+  {
+   "group": "g20",
+   "start": 157.435,
+   "end": 166.223,
+   "words": [
+    [
+     " रेवेन्यू",
+     157.279,
+     157.939
+    ],
+    [
+     " लगभाग",
+     157.939,
+     158.359
+    ],
+    [
+     " 4",
+     158.359,
+     158.719
+    ],
+    [
+     ",600",
+     158.719,
+     159.159
+    ],
+    [
+     " करोड",
+     159.159,
+     159.479
+    ],
+    [
+     " से",
+     159.479,
+     159.639
+    ],
+    [
+     " गिरकर",
+     159.639,
+     160.059
+    ],
+    [
+     " 3",
+     160.059,
+     160.419
+    ],
+    [
+     ",950",
+     160.419,
+     161.239
+    ],
+    [
+     " के",
+     161.239,
+     161.419
+    ],
+    [
+     " आस्पास",
+     161.419,
+     161.819
+    ],
+    [
+     " आया",
+     161.819,
+     162.239
+    ],
+    [
+     " और",
+     162.239,
+     162.519
+    ],
+    [
+     " घाटा",
+     162.519,
+     162.939
+    ],
+    [
+     " अलग",
+     162.939,
+     163.199
+    ],
+    [
+     "-लग",
+     163.199,
+     163.339
+    ],
+    [
+     " रेपोट्स",
+     163.339,
+     163.739
+    ],
+    [
+     " के",
+     163.739,
+     163.819
+    ],
+    [
+     " हिसाब",
+     163.819,
+     164.119
+    ],
+    [
+     " से",
+     164.119,
+     164.259
+    ],
+    [
+     " 450",
+     164.259,
+     164.799
+    ],
+    [
+     " से",
+     164.799,
+     165.079
+    ],
+    [
+     " 500",
+     165.079,
+     165.439
+    ],
+    [
+     " करोड",
+     165.439,
+     165.739
+    ],
+    [
+     " के",
+     165.739,
+     165.879
+    ],
+    [
+     " भीच",
+     165.879,
+     166.179
+    ]
+   ]
+  },
+  {
+   "group": "g21",
+   "start": 166.773,
+   "end": 172.381,
+   "words": [
+    [
+     " और",
+     166.617,
+     167.077
+    ],
+    [
+     " तिस",
+     167.077,
+     167.257
+    ],
+    [
+     " बेंज",
+     167.257,
+     167.537
+    ],
+    [
+     " पर",
+     167.537,
+     167.817
+    ],
+    [
+     " सॉफ्ट्वेर",
+     167.817,
+     168.337
+    ],
+    [
+     " के",
+     168.337,
+     168.437
+    ],
+    [
+     " लाइसेन्स",
+     168.437,
+     168.857
+    ],
+    [
+     " चालू",
+     168.857,
+     169.177
+    ],
+    [
+     " स्टूडियो",
+     169.177,
+     169.657
+    ],
+    [
+     " का",
+     169.657,
+     169.757
+    ],
+    [
+     " किराया",
+     169.757,
+     170.137
+    ],
+    [
+     " चालू",
+     170.137,
+     170.557
+    ],
+    [
+     " कार्खाना",
+     170.557,
+     171.077
+    ],
+    [
+     " खाली",
+     171.077,
+     171.357
+    ],
+    [
+     " पर",
+     171.357,
+     171.497
+    ],
+    [
+     " मीटर",
+     171.497,
+     171.797
+    ],
+    [
+     " चलता",
+     171.797,
+     172.097
+    ],
+    [
+     " रहा",
+     172.097,
+     172.297
+    ]
+   ]
+  },
+  {
+   "group": "g22",
+   "start": 172.931,
+   "end": 184.812,
+   "words": [
+    [
+     " फिर",
+     172.75,
+     173.17
+    ],
+    [
+     " 2025",
+     173.17,
+     173.75
+    ],
+    [
+     " में",
+     173.75,
+     174.07
+    ],
+    [
+     " Hollywood",
+     174.07,
+     174.45
+    ],
+    [
+     " का",
+     174.45,
+     174.69
+    ],
+    [
+     " pipeline",
+     174.69,
+     175.07
+    ],
+    [
+     " दोबारा",
+     175.07,
+     175.53
+    ],
+    [
+     " खुला।",
+     175.53,
+     175.99
+    ],
+    [
+     " FinShots",
+     175.99,
+     176.45
+    ],
+    [
+     " के",
+     176.45,
+     176.59
+    ],
+    [
+     " इसाप",
+     176.59,
+     176.91
+    ],
+    [
+     " से",
+     176.91,
+     177.09
+    ],
+    [
+     " पहली",
+     177.09,
+     177.51
+    ],
+    [
+     " तिमाही",
+     177.51,
+     177.91
+    ],
+    [
+     " में",
+     177.91,
+     178.11
+    ],
+    [
+     " revenue",
+     178.11,
+     178.45
+    ],
+    [
+     " 23",
+     178.45,
+     178.77
+    ],
+    [
+     "%",
+     178.77,
+     179.15
+    ],
+    [
+     " बढ़़कर",
+     179.15,
+     179.59
+    ],
+    [
+     " लगभभग",
+     179.59,
+     180.05
+    ],
+    [
+     " 976",
+     180.05,
+     180.69
+    ],
+    [
+     " करोड",
+     180.69,
+     180.91
+    ],
+    [
+     " हुआ।",
+     180.91,
+     181.61
+    ],
+    [
+     " पिछले",
+     181.61,
+     181.97
+    ],
+    [
+     " साल",
+     181.97,
+     182.17
+    ],
+    [
+     " के",
+     182.17,
+     182.27
+    ],
+    [
+     " घाते",
+     182.27,
+     182.61
+    ],
+    [
+     " की",
+     182.61,
+     182.69
+    ],
+    [
+     " जगा",
+     182.69,
+     182.93
+    ],
+    [
+     " लगभभग",
+     182.93,
+     183.29
+    ],
+    [
+     " 110",
+     183.29,
+     183.67
+    ],
+    [
+     " करोड",
+     183.67,
+     184.03
+    ],
+    [
+     " का",
+     184.03,
+     184.17
+    ],
+    [
+     " मुनाफा",
+     184.17,
+     184.53
+    ],
+    [
+     " आया।",
+     184.53,
+     184.85
+    ]
+   ]
+  },
+  {
+   "group": "g23",
+   "start": 185.362,
+   "end": 191.485,
+   "words": [
+    [
+     " पुरे",
+     185.205,
+     185.665
+    ],
+    [
+     " साल",
+     185.665,
+     185.865
+    ],
+    [
+     " में",
+     185.865,
+     186.005
+    ],
+    [
+     " कम्पनी",
+     186.005,
+     186.325
+    ],
+    [
+     " ने",
+     186.325,
+     186.465
+    ],
+    [
+     " लगबक",
+     186.465,
+     186.825
+    ],
+    [
+     " 301",
+     186.825,
+     187.345
+    ],
+    [
+     " करोड",
+     187.345,
+     187.585
+    ],
+    [
+     " का",
+     187.585,
+     187.725
+    ],
+    [
+     " मुनाफा",
+     187.725,
+     188.085
+    ],
+    [
+     " दिखाया",
+     188.085,
+     188.625
+    ],
+    [
+     " वही",
+     188.625,
+     188.945
+    ],
+    [
+     " बैंज",
+     188.945,
+     189.205
+    ],
+    [
+     " जो",
+     189.205,
+     189.345
+    ],
+    [
+     " पहले",
+     189.345,
+     189.605
+    ],
+    [
+     " धकेल",
+     189.605,
+     190.005
+    ],
+    [
+     " रहे",
+     190.005,
+     190.165
+    ],
+    [
+     " थे",
+     190.165,
+     190.325
+    ],
+    [
+     " अब",
+     190.325,
+     190.485
+    ],
+    [
+     " मार्जिन",
+     190.485,
+     190.865
+    ],
+    [
+     " बढ़ाने",
+     190.865,
+     191.205
+    ],
+    [
+     " लगे",
+     191.205,
+     191.445
+    ]
+   ]
+  },
+  {
+   "group": "g24",
+   "start": 192.035,
+   "end": 201.464,
+   "words": [
+    [
+     " ऐसे",
+     191.878,
+     192.378
+    ],
+    [
+     " वक्ट",
+     192.378,
+     192.598
+    ],
+    [
+     " में",
+     192.598,
+     192.758
+    ],
+    [
+     " ज्यादातर",
+     192.758,
+     193.198
+    ],
+    [
+     " कम्तनी",
+     193.198,
+     193.558
+    ],
+    [
+     " खर्चा",
+     193.558,
+     193.838
+    ],
+    [
+     " घटाती",
+     193.838,
+     194.258
+    ],
+    [
+     " है।",
+     194.258,
+     194.698
+    ],
+    [
+     " प्राइम",
+     194.698,
+     195.018
+    ],
+    [
+     " फोकस",
+     195.018,
+     195.278
+    ],
+    [
+     " ने",
+     195.278,
+     195.458
+    ],
+    [
+     " दूसरा",
+     195.458,
+     195.818
+    ],
+    [
+     " रास्ता",
+     195.818,
+     196.158
+    ],
+    [
+     " चुना",
+     196.158,
+     196.418
+    ],
+    [
+     " दूहाँजार",
+     196.418,
+     196.838
+    ],
+    [
+     " चोबीस",
+     196.838,
+     197.198
+    ],
+    [
+     " के",
+     197.198,
+     197.318
+    ],
+    [
+     " जुलाई",
+     197.318,
+     197.618
+    ],
+    [
+     " में।",
+     197.618,
+     197.978
+    ],
+    [
+     " दबल",
+     197.978,
+     198.238
+    ],
+    [
+     " नेगेटिव",
+     198.238,
+     198.598
+    ],
+    [
+     " ने",
+     198.598,
+     198.758
+    ],
+    [
+     " प्राइम",
+     198.758,
+     199.078
+    ],
+    [
+     " फोकस",
+     199.078,
+     199.298
+    ],
+    [
+     " टेक्नोजीस",
+     199.298,
+     199.938
+    ],
+    [
+     " लगभक",
+     199.938,
+     200.318
+    ],
+    [
+     " 700",
+     200.318,
+     200.598
+    ],
+    [
+     " करोड",
+     200.598,
+     200.878
+    ],
+    [
+     " में",
+     200.878,
+     201.038
+    ],
+    [
+     " खरी",
+     201.038,
+     201.278
+    ],
+    [
+     " दी।",
+     201.278,
+     201.438
+    ]
+   ]
+  },
+  {
+   "group": "g25",
+   "start": 202.014,
+   "end": 212.274,
+   "words": [
+    [
+     " मतलब",
+     201.859,
+     202.559
+    ],
+    [
+     " स्टूडियोस",
+     202.559,
+     203.119
+    ],
+    [
+     " आप",
+     203.119,
+     203.219
+    ],
+    [
+     " अलग",
+     203.219,
+     203.519
+    ],
+    [
+     "-अलग",
+     203.519,
+     203.639
+    ],
+    [
+     " वेंडर",
+     203.639,
+     203.979
+    ],
+    [
+     " नहीं",
+     203.979,
+     204.199
+    ],
+    [
+     " चाहते",
+     204.199,
+     204.579
+    ],
+    [
+     " जो",
+     204.579,
+     205.059
+    ],
+    [
+     " एक",
+     205.059,
+     205.359
+    ],
+    [
+     " ही",
+     205.359,
+     205.419
+    ],
+    [
+     " जगा",
+     205.419,
+     205.739
+    ],
+    [
+     " इफैक्स",
+     205.739,
+     206.139
+    ],
+    [
+     " भी",
+     206.139,
+     206.259
+    ],
+    [
+     " बिणाए",
+     206.259,
+     206.599
+    ],
+    [
+     " और",
+     206.599,
+     206.779
+    ],
+    [
+     " कुंटेंट",
+     206.779,
+     207.219
+    ],
+    [
+     " को",
+     207.219,
+     207.339
+    ],
+    [
+     " स्ट्रीमिंग",
+     207.339,
+     207.759
+    ],
+    [
+     " के",
+     207.759,
+     207.859
+    ],
+    [
+     " लिए",
+     207.859,
+     207.979
+    ],
+    [
+     " तयार",
+     207.979,
+     208.399
+    ],
+    [
+     " भी",
+     208.399,
+     208.519
+    ],
+    [
+     " करे",
+     208.519,
+     208.739
+    ],
+    [
+     " उसकी",
+     208.739,
+     209.079
+    ],
+    [
+     " कीमत",
+     209.079,
+     209.419
+    ],
+    [
+     " बढ़ती",
+     209.419,
+     209.759
+    ],
+    [
+     " है",
+     209.759,
+     209.879
+    ],
+    [
+     " और",
+     209.879,
+     210.219
+    ],
+    [
+     " फिर",
+     210.219,
+     210.379
+    ],
+    [
+     " एक",
+     210.379,
+     210.599
+    ],
+    [
+     " और",
+     210.599,
+     210.759
+    ],
+    [
+     " दाव",
+     210.759,
+     211.279
+    ],
+    [
+     " अपनी",
+     211.279,
+     211.539
+    ],
+    [
+     " खुद",
+     211.539,
+     211.799
+    ],
+    [
+     " की",
+     211.799,
+     211.919
+    ],
+    [
+     " फिल्म",
+     211.919,
+     212.259
+    ]
+   ]
+  },
+  {
+   "group": "g26",
+   "start": 212.824,
+   "end": 219.381,
+   "words": [
+    [
+     " यही",
+     212.67,
+     213.11
+    ],
+    [
+     " ही",
+     213.11,
+     213.17
+    ],
+    [
+     " है",
+     213.17,
+     213.25
+    ],
+    [
+     " रामार्ण,",
+     213.25,
+     213.61
+    ],
+    [
+     " अपतक",
+     213.67,
+     213.99
+    ],
+    [
+     " यह",
+     213.99,
+     214.15
+    ],
+    [
+     " कम्त्नी",
+     214.15,
+     214.51
+    ],
+    [
+     " दूसरों",
+     214.51,
+     214.93
+    ],
+    [
+     " की",
+     214.93,
+     215.01
+    ],
+    [
+     " फिल्मों",
+     215.01,
+     215.45
+    ],
+    [
+     " के",
+     215.45,
+     215.53
+    ],
+    [
+     " इफेक्ट्स",
+     215.53,
+     215.99
+    ],
+    [
+     " बनाती",
+     215.99,
+     216.37
+    ],
+    [
+     " थी",
+     216.37,
+     216.49
+    ],
+    [
+     " यानी",
+     216.49,
+     216.77
+    ],
+    [
+     " किराय",
+     216.77,
+     217.13
+    ],
+    [
+     " का",
+     217.13,
+     217.27
+    ],
+    [
+     " काम",
+     217.27,
+     217.53
+    ],
+    [
+     " अब",
+     217.53,
+     217.73
+    ],
+    [
+     " वो",
+     217.73,
+     217.89
+    ],
+    [
+     " मकान",
+     217.89,
+     218.29
+    ],
+    [
+     " मालिक",
+     218.29,
+     218.51
+    ],
+    [
+     " भी",
+     218.51,
+     218.63
+    ],
+    [
+     " बनना",
+     218.63,
+     218.93
+    ],
+    [
+     " चाती",
+     218.93,
+     219.21
+    ],
+    [
+     " है।",
+     219.21,
+     219.41
+    ]
+   ]
+  },
+  {
+   "group": "g27",
+   "start": 219.931,
+   "end": 231.638,
+   "words": [
+    [
+     " मेकर्स",
+     219.773,
+     220.413
+    ],
+    [
+     " के",
+     220.413,
+     220.513
+    ],
+    [
+     " हिसाब",
+     220.513,
+     220.813
+    ],
+    [
+     " से",
+     220.813,
+     220.953
+    ],
+    [
+     " दो",
+     220.953,
+     221.113
+    ],
+    [
+     " हिस्सों",
+     221.113,
+     221.413
+    ],
+    [
+     " का",
+     221.413,
+     221.473
+    ],
+    [
+     " बज़त",
+     221.473,
+     221.773
+    ],
+    [
+     " लगभक",
+     221.773,
+     222.113
+    ],
+    [
+     " 4000",
+     222.113,
+     222.433
+    ],
+    [
+     " करोड",
+     222.433,
+     223.053
+    ],
+    [
+     " अलग",
+     223.053,
+     223.433
+    ],
+    [
+     " trade",
+     223.433,
+     223.673
+    ],
+    [
+     " reports",
+     223.673,
+     224.013
+    ],
+    [
+     " part",
+     224.013,
+     224.333
+    ],
+    [
+     " 1",
+     224.333,
+     224.553
+    ],
+    [
+     " के",
+     224.553,
+     224.753
+    ],
+    [
+     " लिए",
+     224.753,
+     224.933
+    ],
+    [
+     " 1600",
+     224.933,
+     225.253
+    ],
+    [
+     " से",
+     225.253,
+     225.553
+    ],
+    [
+     " 2000",
+     225.553,
+     225.893
+    ],
+    [
+     " करोड",
+     225.893,
+     226.173
+    ],
+    [
+     " का",
+     226.173,
+     226.333
+    ],
+    [
+     " अंदाजा",
+     226.333,
+     226.693
+    ],
+    [
+     " देती",
+     226.693,
+     226.993
+    ],
+    [
+     " है",
+     226.993,
+     227.153
+    ],
+    [
+     " और",
+     227.153,
+     227.593
+    ],
+    [
+     " एक",
+     227.593,
+     227.713
+    ],
+    [
+     " शुर्वाती",
+     227.713,
+     228.133
+    ],
+    [
+     " report",
+     228.133,
+     228.413
+    ],
+    [
+     " 835",
+     228.413,
+     229.153
+    ],
+    [
+     " से",
+     229.153,
+     229.393
+    ],
+    [
+     " 900",
+     229.393,
+     229.833
+    ],
+    [
+     " बज़त",
+     229.833,
+     230.313
+    ],
+    [
+     " का",
+     230.313,
+     230.413
+    ],
+    [
+     " नम्बर",
+     230.413,
+     230.673
+    ],
+    [
+     " खुद",
+     230.673,
+     230.933
+    ],
+    [
+     " एक",
+     230.933,
+     231.133
+    ],
+    [
+     " पहली",
+     231.133,
+     231.453
+    ],
+    [
+     " है",
+     231.453,
+     231.533
+    ]
+   ]
+  },
+  {
+   "group": "g28",
+   "start": 232.188,
+   "end": 245.05,
+   "words": [
+    [
+     " किराए",
+     232.034,
+     232.514
+    ],
+    [
+     " पर",
+     232.514,
+     232.654
+    ],
+    [
+     " काम",
+     232.654,
+     232.954
+    ],
+    [
+     " करने",
+     232.954,
+     233.254
+    ],
+    [
+     " वाले",
+     233.254,
+     233.414
+    ],
+    [
+     " की",
+     233.414,
+     233.514
+    ],
+    [
+     " कमाई",
+     233.514,
+     233.854
+    ],
+    [
+     " तब",
+     233.854,
+     234.134
+    ],
+    [
+     " तक",
+     234.134,
+     234.294
+    ],
+    [
+     " जब",
+     234.294,
+     234.494
+    ],
+    [
+     " तक",
+     234.494,
+     234.634
+    ],
+    [
+     " ओडर",
+     234.634,
+     234.894
+    ],
+    [
+     " आता",
+     234.894,
+     235.154
+    ],
+    [
+     " है",
+     235.154,
+     235.474
+    ],
+    [
+     " मकान",
+     235.474,
+     236.014
+    ],
+    [
+     " मालिक",
+     236.014,
+     236.294
+    ],
+    [
+     " की",
+     236.294,
+     236.394
+    ],
+    [
+     " कमाई",
+     236.394,
+     236.754
+    ],
+    [
+     " फिल्म",
+     236.754,
+     236.974
+    ],
+    [
+     " के",
+     236.974,
+     237.134
+    ],
+    [
+     " साथ",
+     237.134,
+     237.394
+    ],
+    [
+     " सालो",
+     237.394,
+     237.654
+    ],
+    [
+     " तक",
+     237.654,
+     237.794
+    ],
+    [
+     " चल",
+     237.794,
+     238.014
+    ],
+    [
+     " सकती",
+     238.014,
+     238.334
+    ],
+    [
+     " है",
+     238.334,
+     238.554
+    ],
+    [
+     " तियेटर,",
+     238.554,
+     239.054
+    ],
+    [
+     " OTT,",
+     239.114,
+     239.494
+    ],
+    [
+     " Music",
+     239.774,
+     239.894
+    ],
+    [
+     " और",
+     239.894,
+     240.094
+    ],
+    [
+     " पार्ट",
+     240.094,
+     240.314
+    ],
+    [
+     " 2",
+     240.314,
+     240.694
+    ],
+    [
+     " पर",
+     240.694,
+     240.954
+    ],
+    [
+     " मकान",
+     240.954,
+     241.334
+    ],
+    [
+     " बनाने",
+     241.334,
+     241.734
+    ],
+    [
+     " का",
+     241.734,
+     241.814
+    ],
+    [
+     " खर्चा",
+     241.814,
+     242.154
+    ],
+    [
+     " पहले",
+     242.154,
+     242.374
+    ],
+    [
+     " देना",
+     242.374,
+     242.594
+    ],
+    [
+     " परता",
+     242.594,
+     242.894
+    ],
+    [
+     " है",
+     242.894,
+     243.034
+    ],
+    [
+     " और",
+     243.034,
+     243.294
+    ],
+    [
+     " वही",
+     243.294,
+     243.494
+    ],
+    [
+     " कर्जे",
+     243.494,
+     243.854
+    ],
+    [
+     " का",
+     243.854,
+     243.994
+    ],
+    [
+     " सवाल",
+     243.994,
+     244.294
+    ],
+    [
+     " वापस",
+     244.294,
+     244.574
+    ],
+    [
+     " लाता",
+     244.574,
+     244.854
+    ],
+    [
+     " है",
+     244.854,
+     245.014
+    ]
+   ]
+  },
+  {
+   "group": "g29",
+   "start": 245.6,
+   "end": 257.981,
+   "words": [
+    [
+     " ये",
+     245.442,
+     245.842
+    ],
+    [
+     " दाव",
+     245.842,
+     246.042
+    ],
+    [
+     " पहले",
+     246.042,
+     246.382
+    ],
+    [
+     " भी",
+     246.382,
+     246.462
+    ],
+    [
+     " लग",
+     246.462,
+     246.662
+    ],
+    [
+     " चुका",
+     246.662,
+     246.942
+    ],
+    [
+     " है।",
+     246.942,
+     247.242
+    ],
+    [
+     " 2023",
+     247.242,
+     247.842
+    ],
+    [
+     " में",
+     247.842,
+     248.122
+    ],
+    [
+     " आदिपूरूश",
+     248.122,
+     248.582
+    ],
+    [
+     " रेपोट्स",
+     248.582,
+     248.982
+    ],
+    [
+     " के",
+     248.982,
+     249.102
+    ],
+    [
+     " हिसाब",
+     249.102,
+     249.422
+    ],
+    [
+     " से",
+     249.422,
+     249.662
+    ],
+    [
+     " बज़ेट",
+     249.662,
+     250.062
+    ],
+    [
+     " 5",
+     250.062,
+     250.262
+    ],
+    [
+     "-700",
+     250.262,
+     250.682
+    ],
+    [
+     " करोड,",
+     250.682,
+     251.222
+    ],
+    [
+     " VFX",
+     251.302,
+     251.782
+    ],
+    [
+     " पर",
+     251.782,
+     252.062
+    ],
+    [
+     " आउनलाइन",
+     252.062,
+     252.462
+    ],
+    [
+     " आलोचना",
+     252.462,
+     252.882
+    ],
+    [
+     " मैकर्स",
+     252.882,
+     253.282
+    ],
+    [
+     " ने",
+     253.282,
+     253.402
+    ],
+    [
+     " काम",
+     253.402,
+     253.622
+    ],
+    [
+     " दोबारा",
+     253.622,
+     254.022
+    ],
+    [
+     " किया",
+     254.022,
+     254.502
+    ],
+    [
+     " और",
+     254.502,
+     254.702
+    ],
+    [
+     " एक",
+     254.702,
+     254.922
+    ],
+    [
+     " trade",
+     254.922,
+     255.102
+    ],
+    [
+     " estimate",
+     255.102,
+     255.462
+    ],
+    [
+     " के",
+     255.462,
+     255.622
+    ],
+    [
+     " मुताबिक",
+     255.622,
+     256.062
+    ],
+    [
+     " लगभग",
+     256.062,
+     256.462
+    ],
+    [
+     " 225",
+     256.462,
+     257.162
+    ],
+    [
+     " करोड",
+     257.162,
+     257.422
+    ],
+    [
+     " का",
+     257.422,
+     257.522
+    ],
+    [
+     " घाटा।",
+     257.522,
+     258.002
+    ]
+   ]
+  },
+  {
+   "group": "g30",
+   "start": 258.531,
+   "end": 263.86,
+   "words": [
+    [
+     " ये",
+     258.376,
+     258.756
+    ],
+    [
+     " किसी",
+     258.756,
+     259.036
+    ],
+    [
+     " फिल्म",
+     259.036,
+     259.276
+    ],
+    [
+     " का",
+     259.276,
+     259.416
+    ],
+    [
+     " मजाक",
+     259.416,
+     259.776
+    ],
+    [
+     " नहीं",
+     259.776,
+     260.136
+    ],
+    [
+     " बस",
+     260.136,
+     260.336
+    ],
+    [
+     " ये",
+     260.336,
+     260.456
+    ],
+    [
+     " दिखाना",
+     260.456,
+     260.836
+    ],
+    [
+     " है",
+     260.836,
+     260.936
+    ],
+    [
+     " कि",
+     260.936,
+     261.056
+    ],
+    [
+     " इस",
+     261.056,
+     261.156
+    ],
+    [
+     " जमीन",
+     261.156,
+     261.476
+    ],
+    [
+     " पर",
+     261.476,
+     261.556
+    ],
+    [
+     " वीए",
+     261.556,
+     261.876
+    ],
+    [
+     " फैक्स",
+     261.876,
+     262.096
+    ],
+    [
+     " का",
+     262.096,
+     262.196
+    ],
+    [
+     " दाउ",
+     262.196,
+     262.456
+    ],
+    [
+     " कितना",
+     262.456,
+     262.816
+    ],
+    [
+     " जोखिम",
+     262.816,
+     263.156
+    ],
+    [
+     " भरा",
+     263.156,
+     263.456
+    ],
+    [
+     " होता",
+     263.456,
+     263.696
+    ],
+    [
+     " है",
+     263.696,
+     263.796
+    ]
+   ]
+  },
+  {
+   "group": "g31",
+   "start": 264.41,
+   "end": 273.049,
+   "words": [
+    [
+     " इस",
+     264.25,
+     264.69
+    ],
+    [
+     " बार",
+     264.69,
+     264.85
+    ],
+    [
+     " तेख",
+     264.85,
+     265.07
+    ],
+    [
+     " पर",
+     265.07,
+     265.25
+    ],
+    [
+     " पूरा",
+     265.25,
+     265.55
+    ],
+    [
+     " जोर,",
+     265.55,
+     265.79
+    ],
+    [
+     " फिल्मड",
+     265.83,
+     266.25
+    ],
+    [
+     " फोर",
+     266.25,
+     266.41
+    ],
+    [
+     " ऐमैक्स,",
+     266.41,
+     267.03
+    ],
+    [
+     " सिनेमाटोग्राफर",
+     267.11,
+     267.93
+    ],
+    [
+     " के",
+     267.93,
+     268.07
+    ],
+    [
+     " मुताबिक",
+     268.07,
+     268.61
+    ],
+    [
+     " मोशन",
+     268.61,
+     268.99
+    ],
+    [
+     " कैप्चर",
+     268.99,
+     269.41
+    ],
+    [
+     " फ्लोर",
+     269.41,
+     269.63
+    ],
+    [
+     " पर",
+     269.63,
+     269.81
+    ],
+    [
+     " लगभग,",
+     269.81,
+     270.29
+    ],
+    [
+     " ब्यालिस",
+     270.33,
+     270.71
+    ],
+    [
+     " इंफरारेट",
+     270.71,
+     271.15
+    ],
+    [
+     " कैमरे",
+     271.15,
+     271.57
+    ],
+    [
+     " और",
+     271.57,
+     271.75
+    ],
+    [
+     " जटायू",
+     271.75,
+     272.21
+    ],
+    [
+     " पूरी",
+     272.21,
+     272.45
+    ],
+    [
+     " तरह",
+     272.45,
+     272.75
+    ],
+    [
+     " सी",
+     272.75,
+     272.89
+    ],
+    [
+     " जी.",
+     272.89,
+     272.95
+    ]
+   ]
+  },
+  {
+   "group": "g32",
+   "start": 273.599,
+   "end": 289.085,
+   "words": [
+    [
+     " ट्रेलर",
+     273.443,
+     273.983
+    ],
+    [
+     " कही",
+     273.983,
+     274.123
+    ],
+    [
+     " डिले",
+     274.123,
+     274.343
+    ],
+    [
+     " के",
+     274.343,
+     274.463
+    ],
+    [
+     " बाद",
+     274.463,
+     274.703
+    ],
+    [
+     " 30",
+     274.703,
+     274.923
+    ],
+    [
+     " जुलाई",
+     274.923,
+     275.303
+    ],
+    [
+     " 2026",
+     275.303,
+     275.983
+    ],
+    [
+     " को",
+     275.983,
+     276.143
+    ],
+    [
+     " आया",
+     276.143,
+     276.563
+    ],
+    [
+     " प्लान",
+     276.563,
+     276.943
+    ],
+    [
+     " था",
+     276.943,
+     277.343
+    ],
+    [
+     " पाट",
+     277.343,
+     277.603
+    ],
+    [
+     " वन",
+     277.603,
+     277.763
+    ],
+    [
+     " दिवाली",
+     277.763,
+     278.143
+    ],
+    [
+     " 2026,",
+     278.143,
+     278.843
+    ],
+    [
+     " पाट",
+     278.983,
+     279.183
+    ],
+    [
+     " टू",
+     279.183,
+     279.343
+    ],
+    [
+     " दिवाली",
+     279.343,
+     279.683
+    ],
+    [
+     " 2027",
+     279.683,
+     280.643
+    ],
+    [
+     " दो",
+     280.643,
+     281.003
+    ],
+    [
+     " हिस्सो",
+     281.003,
+     281.283
+    ],
+    [
+     " में",
+     281.283,
+     281.383
+    ],
+    [
+     " बनाने",
+     281.383,
+     281.763
+    ],
+    [
+     " का",
+     281.763,
+     281.863
+    ],
+    [
+     " फाइदा,",
+     281.863,
+     282.303
+    ],
+    [
+     " सेट्स,",
+     282.423,
+     282.783
+    ],
+    [
+     " असेट्स",
+     282.803,
+     283.203
+    ],
+    [
+     " और",
+     283.203,
+     283.243
+    ],
+    [
+     " टेकनोजी",
+     283.243,
+     283.843
+    ],
+    [
+     " एक",
+     283.843,
+     284.103
+    ],
+    [
+     " बार",
+     284.103,
+     284.283
+    ],
+    [
+     " बनकर",
+     284.283,
+     284.543
+    ],
+    [
+     " दोनों",
+     284.543,
+     284.883
+    ],
+    [
+     " में",
+     284.883,
+     284.923
+    ],
+    [
+     " चलते",
+     284.923,
+     285.283
+    ],
+    [
+     " हैं",
+     285.283,
+     285.703
+    ],
+    [
+     " और",
+     285.703,
+     285.843
+    ],
+    [
+     " रिसक",
+     285.843,
+     286.183
+    ],
+    [
+     " भी",
+     286.183,
+     286.283
+    ],
+    [
+     " बड़ा",
+     286.283,
+     286.603
+    ],
+    [
+     " पार्ट",
+     286.603,
+     286.903
+    ],
+    [
+     " वन",
+     286.903,
+     287.083
+    ],
+    [
+     " की",
+     287.083,
+     287.223
+    ],
+    [
+     " कमाई",
+     287.223,
+     287.543
+    ],
+    [
+     " से",
+     287.543,
+     287.723
+    ],
+    [
+     " पार्ट",
+     287.723,
+     288.043
+    ],
+    [
+     " तू",
+     288.043,
+     288.143
+    ],
+    [
+     " का",
+     288.143,
+     288.263
+    ],
+    [
+     " भहरोसा",
+     288.263,
+     288.603
+    ],
+    [
+     " जुडता",
+     288.603,
+     288.883
+    ],
+    [
+     " है।",
+     288.883,
+     289.103
+    ]
+   ]
+  },
+  {
+   "group": "g33",
+   "start": 289.635,
+   "end": 290.843,
+   "words": [
+    [
+     " अब",
+     289.481,
+     289.921
+    ],
+    [
+     " द्यान",
+     289.921,
+     290.241
+    ],
+    [
+     " से",
+     290.241,
+     290.361
+    ],
+    [
+     " सुनना",
+     290.361,
+     290.741
+    ]
+   ]
+  },
+  {
+   "group": "g34",
+   "start": 291.943,
+   "end": 304.779,
+   "words": [
+    [
+     " पहला",
+     291.784,
+     292.304
+    ],
+    [
+     " नम्बर",
+     292.304,
+     292.744
+    ],
+    [
+     " पंदरा",
+     292.744,
+     293.144
+    ],
+    [
+     " दिन",
+     293.144,
+     293.324
+    ],
+    [
+     " में",
+     293.324,
+     293.484
+    ],
+    [
+     " सैक्निल",
+     293.484,
+     293.944
+    ],
+    [
+     " के",
+     293.944,
+     294.024
+    ],
+    [
+     " अस्टिमेट",
+     294.024,
+     294.424
+    ],
+    [
+     " के",
+     294.424,
+     294.524
+    ],
+    [
+     " मुताबिक",
+     294.524,
+     295.004
+    ],
+    [
+     " दुनिया",
+     295.004,
+     295.384
+    ],
+    [
+     " बर",
+     295.384,
+     295.524
+    ],
+    [
+     " का",
+     295.524,
+     295.684
+    ],
+    [
+     " ग्रॉस",
+     295.684,
+     295.964
+    ],
+    [
+     " लगभभग",
+     295.964,
+     296.364
+    ],
+    [
+     " पंदर",
+     296.364,
+     296.684
+    ],
+    [
+     " सो",
+     296.684,
+     296.784
+    ],
+    [
+     " सैन्तालीस",
+     296.784,
+     297.264
+    ],
+    [
+     " करोड",
+     297.264,
+     297.744
+    ],
+    [
+     " दूसरा",
+     297.744,
+     298.384
+    ],
+    [
+     " पार्ट",
+     298.384,
+     298.664
+    ],
+    [
+     " वन",
+     298.664,
+     298.844
+    ],
+    [
+     " का",
+     298.844,
+     298.964
+    ],
+    [
+     " बज़ट",
+     298.964,
+     299.304
+    ],
+    [
+     " अन्दाजे",
+     299.304,
+     299.804
+    ],
+    [
+     " से",
+     299.804,
+     299.944
+    ],
+    [
+     " सोला",
+     299.944,
+     300.324
+    ],
+    [
+     " सो",
+     300.324,
+     300.484
+    ],
+    [
+     " से",
+     300.484,
+     300.644
+    ],
+    [
+     " दो",
+     300.644,
+     300.884
+    ],
+    [
+     " हसार",
+     300.884,
+     301.124
+    ],
+    [
+     " करोड",
+     301.124,
+     301.604
+    ],
+    [
+     " तीसरा",
+     301.604,
+     302.104
+    ],
+    [
+     " प्राइम",
+     302.104,
+     302.364
+    ],
+    [
+     " फोकस",
+     302.364,
+     302.644
+    ],
+    [
+     " का",
+     302.644,
+     302.824
+    ],
+    [
+     " ग्रॉस",
+     302.824,
+     303.104
+    ],
+    [
+     " कर्जा",
+     303.104,
+     303.444
+    ],
+    [
+     " लगभभग",
+     303.444,
+     303.884
+    ],
+    [
+     " पांच",
+     303.884,
+     304.204
+    ],
+    [
+     " हाजार",
+     304.204,
+     304.444
+    ],
+    [
+     " करोड",
+     304.444,
+     304.724
+    ]
+   ]
+  },
+  {
+   "group": "g35",
+   "start": 305.329,
+   "end": 318.635,
+   "words": [
+    [
+     " पर",
+     305.171,
+     305.551
+    ],
+    [
+     " ग्रौस",
+     305.551,
+     305.831
+    ],
+    [
+     " वो",
+     305.831,
+     306.011
+    ],
+    [
+     " पैसा",
+     306.011,
+     306.371
+    ],
+    [
+     " है",
+     306.371,
+     306.551
+    ],
+    [
+     " जो",
+     306.551,
+     306.751
+    ],
+    [
+     " टिकट",
+     306.751,
+     307.031
+    ],
+    [
+     " पर",
+     307.031,
+     307.211
+    ],
+    [
+     " कटा",
+     307.211,
+     307.651
+    ],
+    [
+     " उसमेसे",
+     307.651,
+     308.271
+    ],
+    [
+     " टैक्स,",
+     308.271,
+     308.691
+    ],
+    [
+     " थियेटर",
+     308.711,
+     309.151
+    ],
+    [
+     " का",
+     309.151,
+     309.271
+    ],
+    [
+     " हिस्सा",
+     309.271,
+     309.731
+    ],
+    [
+     " और",
+     309.731,
+     309.871
+    ],
+    [
+     " दिस्ट्रीबुटर",
+     309.871,
+     310.471
+    ],
+    [
+     " का",
+     310.471,
+     310.611
+    ],
+    [
+     " हिस्सा",
+     310.611,
+     310.871
+    ],
+    [
+     " निकलता",
+     310.871,
+     311.311
+    ],
+    [
+     " है",
+     311.311,
+     311.611
+    ],
+    [
+     " प्रोडूसर",
+     311.611,
+     312.171
+    ],
+    [
+     " तक",
+     312.171,
+     312.331
+    ],
+    [
+     " किन्ना",
+     312.331,
+     312.631
+    ],
+    [
+     " पहुछता",
+     312.631,
+     313.111
+    ],
+    [
+     " है?",
+     313.111,
+     313.271
+    ],
+    [
+     " ये",
+     313.331,
+     313.511
+    ],
+    [
+     " एग्जैक्ट",
+     313.511,
+     313.971
+    ],
+    [
+     " सप्लिट",
+     313.971,
+     314.191
+    ],
+    [
+     " पब्लिक",
+     314.191,
+     314.511
+    ],
+    [
+     " नहीं",
+     314.511,
+     314.801
+    ],
+    [
+     " इसलिए",
+     314.801,
+     315.161
+    ],
+    [
+     " पंदरसो",
+     315.161,
+     315.721
+    ],
+    [
+     " करोड",
+     315.721,
+     316.081
+    ],
+    [
+     " को",
+     316.081,
+     316.281
+    ],
+    [
+     " कमाई",
+     316.281,
+     316.621
+    ],
+    [
+     " कहना",
+     316.621,
+     316.921
+    ],
+    [
+     " गलत",
+     316.921,
+     317.221
+    ],
+    [
+     " होगा,",
+     317.221,
+     317.461
+    ],
+    [
+     " ये",
+     317.561,
+     317.661
+    ],
+    [
+     " टिकट",
+     317.661,
+     317.961
+    ],
+    [
+     " की",
+     317.961,
+     318.141
+    ],
+    [
+     " कीमत",
+     318.141,
+     318.441
+    ],
+    [
+     " है।",
+     318.441,
+     318.661
+    ]
+   ]
+  },
+  {
+   "group": "g36",
+   "start": 319.185,
+   "end": 332.067,
+   "words": [
+    [
+     " अब",
+     319.025,
+     319.385
+    ],
+    [
+     " तीनों",
+     319.385,
+     319.745
+    ],
+    [
+     " को",
+     319.745,
+     319.845
+    ],
+    [
+     " साथ",
+     319.845,
+     320.125
+    ],
+    [
+     " रखते",
+     320.125,
+     320.445
+    ],
+    [
+     " हैं,",
+     320.445,
+     320.825
+    ],
+    [
+     " अगर",
+     320.845,
+     321.045
+    ],
+    [
+     " बज़ेट",
+     321.045,
+     321.345
+    ],
+    [
+     " 1600",
+     321.345,
+     321.785
+    ],
+    [
+     " से",
+     321.785,
+     321.925
+    ],
+    [
+     " 2000",
+     321.925,
+     322.345
+    ],
+    [
+     " करोड",
+     322.345,
+     322.625
+    ],
+    [
+     " के",
+     322.625,
+     322.745
+    ],
+    [
+     " भीच",
+     322.745,
+     322.965
+    ],
+    [
+     " है,",
+     322.965,
+     323.165
+    ],
+    [
+     " तो",
+     323.425,
+     323.525
+    ],
+    [
+     " ग्रॉस",
+     323.525,
+     323.785
+    ],
+    [
+     " ने",
+     323.785,
+     323.945
+    ],
+    [
+     " 15",
+     323.945,
+     324.265
+    ],
+    [
+     " दिन",
+     324.265,
+     324.465
+    ],
+    [
+     " में",
+     324.465,
+     324.545
+    ],
+    [
+     " बज़ेट",
+     324.545,
+     324.865
+    ],
+    [
+     " के",
+     324.865,
+     324.985
+    ],
+    [
+     " लगभाग",
+     324.985,
+     325.305
+    ],
+    [
+     " बराबर",
+     325.305,
+     325.645
+    ],
+    [
+     " का",
+     325.645,
+     325.745
+    ],
+    [
+     " नम्बर",
+     325.745,
+     326.005
+    ],
+    [
+     " चू",
+     326.005,
+     326.225
+    ],
+    [
+     " लिया,",
+     326.225,
+     326.585
+    ],
+    [
+     " पर",
+     326.725,
+     326.825
+    ],
+    [
+     " उस",
+     326.825,
+     326.945
+    ],
+    [
+     " ग्रॉस",
+     326.945,
+     327.285
+    ],
+    [
+     " का",
+     327.285,
+     327.425
+    ],
+    [
+     " सिर्फ",
+     327.425,
+     327.685
+    ],
+    [
+     " एक",
+     327.685,
+     327.865
+    ],
+    [
+     " हिस्सा",
+     327.865,
+     328.185
+    ],
+    [
+     " प्रोडूसर",
+     328.185,
+     328.645
+    ],
+    [
+     " तक",
+     328.645,
+     328.785
+    ],
+    [
+     " जाता",
+     328.785,
+     329.125
+    ],
+    [
+     " है,",
+     329.125,
+     329.265
+    ],
+    [
+     " और",
+     329.445,
+     329.605
+    ],
+    [
+     " कर्जे",
+     329.605,
+     329.985
+    ],
+    [
+     " का",
+     329.985,
+     330.105
+    ],
+    [
+     " स्क्कॉर",
+     330.105,
+     330.605
+    ],
+    [
+     " वो",
+     330.605,
+     330.905
+    ],
+    [
+     " अभी",
+     330.905,
+     331.245
+    ],
+    [
+     " भी",
+     331.245,
+     331.365
+    ],
+    [
+     " सबसे",
+     331.365,
+     331.625
+    ],
+    [
+     " बढ़ा",
+     331.625,
+     331.865
+    ],
+    [
+     " है",
+     331.865,
+     331.965
+    ]
+   ]
+  },
+  {
+   "group": "g37",
+   "start": 332.617,
+   "end": 336.756,
+   "words": [
+    [
+     " हिंदी",
+     332.462,
+     332.962
+    ],
+    [
+     " वर्जन",
+     332.962,
+     333.302
+    ],
+    [
+     " अकेला",
+     333.302,
+     333.622
+    ],
+    [
+     " दवीग",
+     333.622,
+     333.942
+    ],
+    [
+     " के",
+     333.942,
+     334.062
+    ],
+    [
+     " मुताबिक",
+     334.062,
+     334.562
+    ],
+    [
+     " लगभभक",
+     334.562,
+     334.962
+    ],
+    [
+     " 650",
+     334.962,
+     335.462
+    ],
+    [
+     " करोड",
+     335.462,
+     335.982
+    ],
+    [
+     " नेट",
+     335.982,
+     336.162
+    ],
+    [
+     " पर",
+     336.162,
+     336.322
+    ],
+    [
+     " पहूँचा।",
+     336.322,
+     336.802
+    ]
+   ]
+  },
+  {
+   "group": "g38",
+   "start": 337.306,
+   "end": 347.277,
+   "words": [
+    [
+     " अब",
+     337.153,
+     337.533
+    ],
+    [
+     " एक",
+     337.533,
+     337.733
+    ],
+    [
+     " और",
+     337.733,
+     337.853
+    ],
+    [
+     " परत,",
+     337.853,
+     338.333
+    ],
+    [
+     " फिन",
+     338.433,
+     338.693
+    ],
+    [
+     " शॉर्ट्स",
+     338.693,
+     338.993
+    ],
+    [
+     " के",
+     338.993,
+     339.073
+    ],
+    [
+     " मुताबिक",
+     339.073,
+     339.593
+    ],
+    [
+     " रनबीर",
+     339.593,
+     340.013
+    ],
+    [
+     " कपूर",
+     340.013,
+     340.313
+    ],
+    [
+     " ने",
+     340.313,
+     340.473
+    ],
+    [
+     " प्राइम",
+     340.473,
+     340.833
+    ],
+    [
+     " फोकस",
+     340.833,
+     341.133
+    ],
+    [
+     " में",
+     341.133,
+     341.313
+    ],
+    [
+     " 15",
+     341.313,
+     341.673
+    ],
+    [
+     " करोड",
+     341.673,
+     341.953
+    ],
+    [
+     " रूपे",
+     341.953,
+     342.233
+    ],
+    [
+     " खुद",
+     342.233,
+     342.493
+    ],
+    [
+     " लगाए",
+     342.493,
+     342.993
+    ],
+    [
+     " मतलब",
+     342.993,
+     343.453
+    ],
+    [
+     " फिल्म",
+     343.453,
+     343.753
+    ],
+    [
+     " में",
+     343.753,
+     343.893
+    ],
+    [
+     " एक",
+     343.893,
+     344.033
+    ],
+    [
+     " आदमी",
+     344.033,
+     344.353
+    ],
+    [
+     " दो",
+     344.353,
+     344.553
+    ],
+    [
+     " जगा",
+     344.553,
+     344.813
+    ],
+    [
+     " बैठा",
+     344.813,
+     345.133
+    ],
+    [
+     " है",
+     345.133,
+     345.333
+    ],
+    [
+     " परदे",
+     345.333,
+     345.873
+    ],
+    [
+     " पर",
+     345.873,
+     346.033
+    ],
+    [
+     " और",
+     346.033,
+     346.153
+    ],
+    [
+     " शेर",
+     346.153,
+     346.433
+    ],
+    [
+     " हूलडर",
+     346.433,
+     346.773
+    ],
+    [
+     " के",
+     346.773,
+     346.873
+    ],
+    [
+     " रूप",
+     346.873,
+     347.053
+    ],
+    [
+     " में",
+     347.053,
+     347.293
+    ]
+   ]
+  },
+  {
+   "group": "g39",
+   "start": 347.827,
+   "end": 355.013,
+   "words": [
+    [
+     " 2025",
+     347.681,
+     348.601
+    ],
+    [
+     " के",
+     348.601,
+     348.861
+    ],
+    [
+     " सितम्बर",
+     348.861,
+     349.341
+    ],
+    [
+     " में",
+     349.341,
+     349.481
+    ],
+    [
+     " मदुसूदन",
+     349.481,
+     350.041
+    ],
+    [
+     " केला",
+     350.041,
+     350.361
+    ],
+    [
+     " और",
+     350.361,
+     350.461
+    ],
+    [
+     " उत्पल",
+     350.461,
+     350.901
+    ],
+    [
+     " शेथ",
+     350.901,
+     351.121
+    ],
+    [
+     " जैसे",
+     351.121,
+     351.401
+    ],
+    [
+     " निवेश",
+     351.401,
+     351.741
+    ],
+    [
+     " कोने",
+     351.741,
+     351.981
+    ],
+    [
+     " मिलकर",
+     351.981,
+     352.441
+    ],
+    [
+     " लगभाग",
+     352.441,
+     352.941
+    ],
+    [
+     " 3",
+     352.941,
+     353.161
+    ],
+    [
+     " दश्मलव",
+     353.161,
+     353.681
+    ],
+    [
+     " 3",
+     353.681,
+     353.941
+    ],
+    [
+     "%",
+     353.941,
+     354.321
+    ],
+    [
+     " हिस्सा",
+     354.321,
+     354.601
+    ],
+    [
+     " खरीदा।",
+     354.601,
+     355.021
+    ]
+   ]
+  },
+  {
+   "group": "g40",
+   "start": 355.563,
+   "end": 366.326,
+   "words": [
+    [
+     " शेरबाजार",
+     355.4,
+     356.2
+    ],
+    [
+     " ने",
+     356.2,
+     356.32
+    ],
+    [
+     " दावों",
+     356.32,
+     356.64
+    ],
+    [
+     " को",
+     356.64,
+     356.74
+    ],
+    [
+     " पहले",
+     356.74,
+     357.02
+    ],
+    [
+     " ही",
+     357.02,
+     357.12
+    ],
+    [
+     " दाम",
+     357.12,
+     357.34
+    ],
+    [
+     " में",
+     357.34,
+     357.46
+    ],
+    [
+     " डाल",
+     357.46,
+     357.7
+    ],
+    [
+     " दिया",
+     357.7,
+     358.08
+    ],
+    [
+     " ट्रेलर",
+     358.08,
+     358.58
+    ],
+    [
+     " के",
+     358.58,
+     358.66
+    ],
+    [
+     " महिने",
+     358.66,
+     358.98
+    ],
+    [
+     " में",
+     358.98,
+     359.1
+    ],
+    [
+     " 35",
+     359.1,
+     359.44
+    ],
+    [
+     "%",
+     359.44,
+     359.92
+    ],
+    [
+     " और",
+     359.92,
+     360.14
+    ],
+    [
+     " एक",
+     360.14,
+     360.32
+    ],
+    [
+     " साल",
+     360.32,
+     360.48
+    ],
+    [
+     " में",
+     360.48,
+     360.62
+    ],
+    [
+     " लगभाग",
+     360.62,
+     361.46
+    ],
+    [
+     " 98",
+     361.46,
+     361.46
+    ],
+    [
+     "%",
+     361.46,
+     361.82
+    ],
+    [
+     " की",
+     361.82,
+     361.9
+    ],
+    [
+     " बढ़त",
+     361.9,
+     362.44
+    ],
+    [
+     " जब",
+     362.44,
+     362.7
+    ],
+    [
+     " उम्मीदे",
+     362.7,
+     363.1
+    ],
+    [
+     " पहले",
+     363.1,
+     363.38
+    ],
+    [
+     " से",
+     363.38,
+     363.54
+    ],
+    [
+     " दाम",
+     363.54,
+     363.78
+    ],
+    [
+     " में",
+     363.78,
+     363.92
+    ],
+    [
+     " हों",
+     363.92,
+     364.08
+    ],
+    [
+     " तो",
+     364.08,
+     364.22
+    ],
+    [
+     " कभी",
+     364.22,
+     364.52
+    ],
+    [
+     "-कभी",
+     364.52,
+     364.7
+    ],
+    [
+     " बढ़ी",
+     364.7,
+     364.92
+    ],
+    [
+     " सफलता",
+     364.92,
+     365.38
+    ],
+    [
+     " भी",
+     365.38,
+     365.52
+    ],
+    [
+     " काफी",
+     365.52,
+     365.76
+    ],
+    [
+     " नहीं",
+     365.76,
+     365.92
+    ],
+    [
+     " लगती",
+     365.92,
+     366.22
+    ]
+   ]
+  },
+  {
+   "group": "g41",
+   "start": 366.876,
+   "end": 375.15,
+   "words": [
+    [
+     " ये",
+     366.72,
+     367.1
+    ],
+    [
+     " मेरा",
+     367.1,
+     367.38
+    ],
+    [
+     " अनालिसिस",
+     367.38,
+     367.92
+    ],
+    [
+     " है",
+     367.92,
+     368.06
+    ],
+    [
+     " इन्वेस्टमेंट",
+     368.06,
+     368.68
+    ],
+    [
+     " सलाह",
+     368.68,
+     368.96
+    ],
+    [
+     " नहीं",
+     368.96,
+     369.46
+    ],
+    [
+     " एक",
+     369.46,
+     369.72
+    ],
+    [
+     " आलोचक",
+     369.72,
+     370.1
+    ],
+    [
+     " का",
+     370.1,
+     370.22
+    ],
+    [
+     " मानदा",
+     370.22,
+     370.54
+    ],
+    [
+     " ये",
+     370.54,
+     370.7
+    ],
+    [
+     " भी",
+     370.7,
+     370.82
+    ],
+    [
+     " है",
+     370.82,
+     371.0
+    ],
+    [
+     " कि",
+     371.0,
+     371.12
+    ],
+    [
+     " मार्केटिंग",
+     371.12,
+     371.64
+    ],
+    [
+     " फिल्म",
+     371.64,
+     371.86
+    ],
+    [
+     " से",
+     371.86,
+     372.06
+    ],
+    [
+     " ज्यादा",
+     372.06,
+     372.32
+    ],
+    [
+     " स्टूडियो",
+     372.32,
+     372.66
+    ],
+    [
+     " को",
+     372.66,
+     372.76
+    ],
+    [
+     " बेच",
+     372.76,
+     373.0
+    ],
+    [
+     " रही",
+     373.0,
+     373.24
+    ],
+    [
+     " है",
+     373.24,
+     373.44
+    ],
+    [
+     " देखना",
+     373.44,
+     373.92
+    ],
+    [
+     " यह",
+     373.92,
+     374.02
+    ],
+    [
+     " है",
+     374.02,
+     374.12
+    ],
+    [
+     " कि",
+     374.12,
+     374.24
+    ],
+    [
+     " सच",
+     374.24,
+     374.46
+    ],
+    [
+     " क्या",
+     374.46,
+     374.6
+    ],
+    [
+     " निकलता",
+     374.6,
+     374.98
+    ],
+    [
+     " है",
+     374.98,
+     375.08
+    ]
+   ]
+  },
+  {
+   "group": "g42",
+   "start": 375.7,
+   "end": 385.987,
+   "words": [
+    [
+     " उन्निस्सो",
+     375.549,
+     376.189
+    ],
+    [
+     " पचानवे",
+     376.189,
+     376.709
+    ],
+    [
+     " में",
+     376.709,
+     376.849
+    ],
+    [
+     " बैंक",
+     376.849,
+     377.189
+    ],
+    [
+     " लोन",
+     377.189,
+     377.349
+    ],
+    [
+     " से",
+     377.349,
+     377.489
+    ],
+    [
+     " ख़रीदे",
+     377.489,
+     377.809
+    ],
+    [
+     " कम्पूटर",
+     377.809,
+     378.369
+    ],
+    [
+     " दोहाँजार",
+     378.369,
+     378.889
+    ],
+    [
+     " छब्वीस",
+     378.889,
+     379.329
+    ],
+    [
+     " में",
+     379.329,
+     379.609
+    ],
+    [
+     " एक",
+     379.609,
+     379.829
+    ],
+    [
+     " फिल्म",
+     379.829,
+     380.129
+    ],
+    [
+     " जो",
+     380.129,
+     380.269
+    ],
+    [
+     " ऐमैक्स",
+     380.269,
+     380.769
+    ],
+    [
+     " के",
+     380.769,
+     380.869
+    ],
+    [
+     " लिए",
+     380.869,
+     380.969
+    ],
+    [
+     " शूट",
+     380.969,
+     381.229
+    ],
+    [
+     " हुई",
+     381.229,
+     381.669
+    ],
+    [
+     " दाव",
+     381.669,
+     382.029
+    ],
+    [
+     " का",
+     382.029,
+     382.149
+    ],
+    [
+     " साइस",
+     382.149,
+     382.389
+    ],
+    [
+     " बदला",
+     382.389,
+     382.729
+    ],
+    [
+     " पर",
+     382.729,
+     382.869
+    ],
+    [
+     " सवाल",
+     382.869,
+     383.169
+    ],
+    [
+     " वही",
+     383.169,
+     383.449
+    ],
+    [
+     " जब",
+     383.449,
+     383.649
+    ],
+    [
+     " औरडर",
+     383.649,
+     383.949
+    ],
+    [
+     " रुके",
+     383.949,
+     384.329
+    ],
+    [
+     " तब",
+     384.329,
+     384.649
+    ],
+    [
+     " भी",
+     384.649,
+     384.769
+    ],
+    [
+     " क्या",
+     384.769,
+     384.909
+    ],
+    [
+     " कार्खाना",
+     384.909,
+     385.349
+    ],
+    [
+     " चलता",
+     385.349,
+     385.629
+    ],
+    [
+     " रहेगा",
+     385.629,
+     385.889
+    ]
+   ]
+  },
+  {
+   "group": "g43",
+   "start": 386.537,
+   "end": 394.843,
+   "words": [
+    [
+     " और",
+     386.38,
+     386.76
+    ],
+    [
+     " ये",
+     386.76,
+     386.86
+    ],
+    [
+     " कहानी",
+     386.86,
+     387.22
+    ],
+    [
+     " सिर्फ",
+     387.22,
+     387.52
+    ],
+    [
+     " एक",
+     387.52,
+     387.68
+    ],
+    [
+     " कम्पनी",
+     387.68,
+     387.96
+    ],
+    [
+     " की",
+     387.96,
+     388.08
+    ],
+    [
+     " नहीं",
+     388.08,
+     388.24
+    ],
+    [
+     " एक",
+     388.24,
+     388.42
+    ],
+    [
+     " तरीके",
+     388.42,
+     388.84
+    ],
+    [
+     " की",
+     388.84,
+     388.96
+    ],
+    [
+     " हैं",
+     388.96,
+     389.34
+    ],
+    [
+     " जो",
+     389.34,
+     389.5
+    ],
+    [
+     " काम",
+     389.5,
+     389.8
+    ],
+    [
+     " किराय",
+     389.8,
+     390.08
+    ],
+    [
+     " पर",
+     390.08,
+     390.26
+    ],
+    [
+     " करता",
+     390.26,
+     390.58
+    ],
+    [
+     " है",
+     390.58,
+     390.68
+    ],
+    [
+     " वो",
+     390.68,
+     390.78
+    ],
+    [
+     " दिरे",
+     390.78,
+     391.1
+    ],
+    [
+     " दिरे",
+     391.1,
+     391.28
+    ],
+    [
+     " मकान",
+     391.28,
+     391.64
+    ],
+    [
+     " बनाने",
+     391.64,
+     392.06
+    ],
+    [
+     " की",
+     392.06,
+     392.12
+    ],
+    [
+     " तरफ",
+     392.12,
+     392.34
+    ],
+    [
+     " बढ़ता",
+     392.34,
+     392.74
+    ],
+    [
+     " है",
+     392.74,
+     392.88
+    ],
+    [
+     " इसमें",
+     392.88,
+     393.18
+    ],
+    [
+     " जीद",
+     393.18,
+     393.46
+    ],
+    [
+     " भी",
+     393.46,
+     393.54
+    ],
+    [
+     " बढ़ी",
+     393.54,
+     393.8
+    ],
+    [
+     " होती",
+     393.8,
+     394.04
+    ],
+    [
+     " है",
+     394.04,
+     394.14
+    ],
+    [
+     " और",
+     394.14,
+     394.28
+    ],
+    [
+     " गिरना",
+     394.28,
+     394.64
+    ],
+    [
+     " भी",
+     394.64,
+     394.78
+    ]
+   ]
+  },
+  {
+   "group": "g44",
+   "start": 395.393,
+   "end": 407.205,
+   "words": [
+    [
+     " पार्ट",
+     395.24,
+     395.74
+    ],
+    [
+     " टू",
+     395.74,
+     395.82
+    ],
+    [
+     " के",
+     395.82,
+     395.98
+    ],
+    [
+     " लिए",
+     395.98,
+     396.08
+    ],
+    [
+     " तीन",
+     396.08,
+     396.36
+    ],
+    [
+     " चीजे",
+     396.36,
+     396.64
+    ],
+    [
+     " देखना",
+     396.64,
+     397.1
+    ],
+    [
+     " एक",
+     397.1,
+     397.3
+    ],
+    [
+     " कंपनी",
+     397.3,
+     397.66
+    ],
+    [
+     " के",
+     397.66,
+     397.74
+    ],
+    [
+     " रिसेल्ट्स",
+     397.74,
+     398.14
+    ],
+    [
+     " में",
+     398.14,
+     398.3
+    ],
+    [
+     " फिल्म",
+     398.3,
+     398.56
+    ],
+    [
+     " की",
+     398.56,
+     398.7
+    ],
+    [
+     " कमाई",
+     398.7,
+     399.02
+    ],
+    [
+     " कब",
+     399.02,
+     399.22
+    ],
+    [
+     " और",
+     399.22,
+     399.34
+    ],
+    [
+     " कितनी",
+     399.34,
+     399.58
+    ],
+    [
+     " दिखती",
+     399.58,
+     399.94
+    ],
+    [
+     " है",
+     399.94,
+     400.1
+    ],
+    [
+     " दो",
+     400.1,
+     400.56
+    ],
+    [
+     " कर्जे",
+     400.56,
+     400.9
+    ],
+    [
+     " का",
+     400.9,
+     400.96
+    ],
+    [
+     " नम्बर",
+     400.96,
+     401.26
+    ],
+    [
+     " कितना",
+     401.26,
+     401.52
+    ],
+    [
+     " घट्ता",
+     401.52,
+     401.84
+    ],
+    [
+     " है",
+     401.84,
+     402.12
+    ],
+    [
+     " तीन",
+     402.12,
+     402.5
+    ],
+    [
+     " हौलीवौट",
+     402.5,
+     402.96
+    ],
+    [
+     " के",
+     402.96,
+     403.02
+    ],
+    [
+     " अटर",
+     403.02,
+     403.26
+    ],
+    [
+     " कितने",
+     403.26,
+     403.5
+    ],
+    [
+     " आते",
+     403.5,
+     403.74
+    ],
+    [
+     " हैं",
+     403.74,
+     404.28
+    ],
+    [
+     " रिपोट्स",
+     404.28,
+     404.74
+    ],
+    [
+     " के",
+     404.74,
+     404.8
+    ],
+    [
+     " हिसाब",
+     404.8,
+     405.12
+    ],
+    [
+     " से",
+     405.12,
+     405.26
+    ],
+    [
+     " पार्ट",
+     405.26,
+     405.56
+    ],
+    [
+     " टू",
+     405.56,
+     405.64
+    ],
+    [
+     " दिवाली",
+     405.64,
+     406.02
+    ],
+    [
+     " 2027",
+     406.02,
+     406.76
+    ],
+    [
+     " में",
+     406.76,
+     406.96
+    ],
+    [
+     " है",
+     406.96,
+     407.08
+    ]
+   ]
+  },
+  {
+   "group": "g45",
+   "start": 407.755,
+   "end": 416.79,
+   "words": [
+    [
+     " अगर",
+     407.597,
+     408.037
+    ],
+    [
+     " बिस्नेस",
+     408.037,
+     408.437
+    ],
+    [
+     " को",
+     408.437,
+     408.557
+    ],
+    [
+     " इस",
+     408.557,
+     408.757
+    ],
+    [
+     " तरह",
+     408.757,
+     408.917
+    ],
+    [
+     " देखना",
+     408.917,
+     409.357
+    ],
+    [
+     " पसंद",
+     409.357,
+     409.737
+    ],
+    [
+     " आया",
+     409.737,
+     410.037
+    ],
+    [
+     " तो",
+     410.037,
+     410.157
+    ],
+    [
+     " लाइक",
+     410.157,
+     410.617
+    ],
+    [
+     " शेर",
+     410.617,
+     410.797
+    ],
+    [
+     " और",
+     410.797,
+     410.937
+    ],
+    [
+     " सब्स्क्राइब",
+     410.937,
+     411.377
+    ],
+    [
+     " करे",
+     411.377,
+     411.637
+    ],
+    [
+     " नर्ड",
+     411.637,
+     411.997
+    ],
+    [
+     " लोजिक",
+     411.997,
+     412.237
+    ],
+    [
+     " डौट",
+     412.237,
+     412.517
+    ],
+    [
+     " सी",
+     412.517,
+     412.637
+    ],
+    [
+     " ओ",
+     412.637,
+     412.797
+    ],
+    [
+     " को",
+     412.797,
+     413.137
+    ],
+    [
+     " और",
+     413.137,
+     413.497
+    ],
+    [
+     " ये",
+     413.497,
+     413.617
+    ],
+    [
+     " वीडियो",
+     413.617,
+     413.997
+    ],
+    [
+     " उस",
+     413.997,
+     414.157
+    ],
+    [
+     " दोस्त",
+     414.157,
+     414.497
+    ],
+    [
+     " को",
+     414.497,
+     414.637
+    ],
+    [
+     " भेजिये",
+     414.637,
+     415.137
+    ],
+    [
+     " जो",
+     415.137,
+     415.277
+    ],
+    [
+     " ग्रौस",
+     415.277,
+     415.617
+    ],
+    [
+     " को",
+     415.617,
+     415.777
+    ],
+    [
+     " ही",
+     415.777,
+     415.877
+    ],
+    [
+     " कमाई",
+     415.877,
+     416.177
+    ],
+    [
+     " समझता",
+     416.177,
+     416.617
+    ],
+    [
+     " है",
+     416.617,
+     416.697
+    ]
+   ]
+  }
+ ]
+}
