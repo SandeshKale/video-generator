@@ -103,7 +103,7 @@ ev('pro_shimmer_m2', G['g1']['w0'], K(.2))
 tE = G['g11']['start'] + .3; ev('logo_sting_soft_bloom', tE, K(.30)); ev('fit_bell_small_bell', tE + .5, K(.20), .2)
 tp = tE + 1.5
 while tp < DUR - .3: ev('pro_tap_soft', tp, K(.18), 0.0); tp += 1.5
-ev('fit_bell_small_bell', 58.6, K(.34), -.1); ev('logo_sting_soft_bloom', 58.6, K(.22)); ev('pro_sub_drop_soft', 58.6, K(.30))
+ev('fit_bell_small_bell', 57.6, K(.5), -.1); ev('logo_sting_soft_bloom', 57.6, K(.5)); ev('pro_sub_drop_soft', 57.6, K(.6)); ev('mallet_marimba', 58.4, K(.3), .2, 1.5); ev('fit_bell_small_bell', 58.9, K(.45), .1)
 
 # ---------- duck + carve music under the voice ----------
 duck = 1 - .65 * vad   # ~ -9 dB
