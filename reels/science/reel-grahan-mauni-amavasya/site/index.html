@@ -305,7 +305,7 @@ G.forEach(function (g) {
   for (var k = out.length - 1; k > 0; k--) if (out[k].length <= 2 && len(out[k - 1]) + len(out[k]) <= 36) { var m = out[k - 1].concat(out[k]); out.splice(k - 1, 2, m); }
   out.forEach(function (c) { CH.push({ g: g.id, w: c, t0: c[0][1] }); });
 });
-CH.forEach(function (c, i) { var n = CH[i + 1]; c.t1 = n ? Math.min(n.t0, c.w[c.w.length - 1][2] + .9) : DUR; if (n && n.t0 - c.t1 < .35) c.t1 = n.t0; });
+CH.forEach(function (c, i) { var n = CH[i + 1]; c.t1 = n ? Math.min(n.t0, c.w[c.w.length - 1][2] + .9) : Math.min(DUR, c.w[c.w.length - 1][2] + 1.0); if (n && n.t0 - c.t1 < .35) c.t1 = n.t0; });
 var capKey = '';
 function drawCap(t) {
   var c = null; for (var i = 0; i < CH.length; i++) if (t >= CH[i].t0 - .06 && t < CH[i].t1) c = CH[i];

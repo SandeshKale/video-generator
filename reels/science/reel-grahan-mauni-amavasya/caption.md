@@ -2,22 +2,22 @@
 
 Series: standalone science explainer. Build-only: nothing here has been posted. Plan: publish Fri 5 Feb 2027 (evening IST), about the event on Sat 6 Feb 2027. Dates are fixed in the copy ("कल" / "Tomorrow" only works if posted on 5 Feb: change it to "आज/Today" or "6 फ़रवरी" if posted later).
 
-## 1. Hindi caption (Instagram), 594 characters
+## 1. Hindi caption (Instagram)
 कल (6 फ़रवरी) मौनी अमावस्या के दिन सूरज "आग का छल्ला" बनेगा, पर भारत से यह वलयाकार सूर्य ग्रहण नहीं दिखेगा। 👇
 छल्ला चिली, अर्जेंटीना से घाना, नाइजीरिया तक दिखेगा; सबसे लंबा 7 मिनट 51 सेकंड का।
 पंचांग साइटों के अनुसार भारत में सूतक नहीं (परंपराएँ अलग हो सकती हैं)।
 कहीं भी बिना ISO 12312-2 फ़िल्टर के सूरज को मत देखिए; साधारण धूप का चश्मा सुरक्षित नहीं।
-उस दोस्त को भेजिए जो छत पर चढ़ने वाला है। कमेंट करें: आप क्या करेंगे?
+अगला वलयाकार ग्रहण: 26 जनवरी 2028। उस दोस्त को भेजिए जो ग्रहण देखने जाएगा। कमेंट करें: आप क्या करेंगे?
 🤖 AI आवाज़; फ़ुटेज AI-जनित/सामान्य है, असली 2027 ग्रहण का नहीं।
 स्रोत: Wikipedia/NASA-Espenak, AAS, Drik Panchang
 #सूर्यग्रहण #मौनीअमावस्या #वलयाकार #RingOfFire #nerdlogic
 
-## 2. English caption (Instagram, second language / pinned translation), 619 characters
+## 2. English caption (Instagram, second language / pinned translation)
 Tomorrow (6 Feb, Mauni Amavasya) the Sun becomes a "ring of fire" in an annular solar eclipse, but it is NOT visible from India. 👇
 Seen from Chile and Argentina to Ghana and Nigeria; the longest ring lasts 7 min 51 s.
 Panchang sites say no sutak in India (traditions vary).
 Never look at the Sun without an ISO 12312-2 filter; ordinary sunglasses are not safe.
-Send this to the friend climbing the roof. Like, share, subscribe.
+Next annular eclipse: 26 Jan 2028. Send this to the friend who is going to watch the eclipse. Like, share, subscribe.
 🤖 AI voice; footage is AI-generated/generic, not the real 2027 eclipse.
 Sources: Wikipedia/NASA-Espenak, AAS, Drik Panchang
 #SolarEclipse #AnnularEclipse #MauniAmavasya #RingOfFire #nerdlogic
@@ -46,7 +46,7 @@ English caption (5): #SolarEclipse #AnnularEclipse #MauniAmavasya #RingOfFire #n
 (Instagram allows at most 5 hashtags; the hashtag lines are inside the captions above. The English caption is for a translation comment or a bilingual repost: do not paste both captions into the same post.)
 
 ## 4. Calls to action
-- Instagram: comment CTA is the closing question in line 5 (Hindi) plus "send this to a friend". The spoken CTA is "लाइक, शेयर और सब्सक्राइब करिए, नर्डलॉजिक डॉट सी ओ को" (Hindi reel also goes to YouTube).
+- Instagram: comment CTA is the closing question in the last content line (Hindi) plus "send this to a friend". The spoken CTA is "लाइक, शेयर और सब्सक्राइब करिए, नर्डलॉजिक डॉट सी ओ को" (Hindi reel also goes to YouTube).
 - On-screen end card: nerdlogic logo ring, LIKE / SHARE / SUBSCRIBE (verified separately; not this file's job).
 
 ## 5. Disclosures
