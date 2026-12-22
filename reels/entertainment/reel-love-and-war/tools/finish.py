@@ -45,6 +45,7 @@ for si in range(len(ORDER)):
     tt = s0; step = 0; arp = [0, 1, 2, 1, 2, 0, 1, 2]
     while tt < s1 - .05:
         f = ch[arp[step % 8]] * (2 if step % 8 >= 4 else 1); put(music, pluck(f, 1.2, .26 if step % 4 == 0 else .14), tt); tt += beat / 2; step += 1
+put(music, strings(110.0, DUR + 1.0, .5), 0, .22); put(music, strings(164.8, DUR + 1.0, .3), 0, .12)   # steady drone: no hole between group chords
 music[:int(.3 * SR)] *= np.linspace(0, 1, int(.3 * SR))
 tail = strings(110.0, 3.2, .6) + strings(220.0, 3.2, .35); put(music, tail, G[ORDER[-1]]['end'] + .1, 1.0); put(music, pluck(440.0, 2.5, .5), G[ORDER[-1]]['end'] + .1)
 WAR0, WAR1 = G['g4']['start'], G['g8']['end']   # war drums: in under the cast/trailer/budget stretch, heartbeat double-thump in g1 and g8
@@ -58,7 +59,7 @@ sfx = np.zeros(N, 'float32')
 SLOT = 2.5
 for i in range(1, 24): put(sfx, fx['pro_tap_soft'], i * SLOT - .01, .35); put(sfx, fx['whoosh_fast_crisp'], i * SLOT - .28, .16)   # every 2.5 s picture cut
 put(sfx, fx['cut_hit_rumble'], .05, .35)                                             # hook title lands
-put(sfx, fx['pro_whoosh_big_windy'], 2.45, .5)                                       # jet takeoff (slot 1)
+put(sfx, fx['pro_whoosh_big_windy'], 2.45, .12)                                       # jet takeoff (slot 1)
 put(sfx, fx['pro_whoosh_big_windy'], 9 * SLOT - .05, .35)                            # aerial shot (slot 9)
 for i in (0, 1, 3): put(sfx, fx['hover_tick_mid'], wt('g4', i) - .03, .35)          # cast names light up on the marquee
 put(sfx, fx['reverse_swell_short'], wt('g5', 13) - .45, .3)                         # "दोस्ती या प्यार?"
@@ -73,6 +74,14 @@ m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .72 * m_act; bed = (mus
 sfx_d = sfx * (1 - .97 * uniform_filter1d(act, int(.12 * SR))); sfx_d[int((G['g9']['end'] + .2) * SR):] = sfx[int((G['g9']['end'] + .2) * SR):]
 d = int(.012 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
 mixL = voice + .22 * (.6 * bed + .4 * bR) + .55 * sfx_d; mixR = voice + .22 * (.4 * bed + .6 * bR) + .55 * sfx_d
+# sidechain safety limiter: wherever the voice is speaking, the non-voice bus is held >= 17 dB under it (fast attack, short release)
+from scipy.ndimage import minimum_filter1d
+def _rms(x, w): return np.sqrt(np.maximum(0, uniform_filter1d(x.astype('float64') ** 2, int(w * SR))))
+_ev = _rms(voice, .06); _vt = .3 * float(np.median(_ev[_ev > _ev.max() * .05])); _va = _ev > _vt
+_restL = mixL - voice; _restR = mixR - voice; _er = _rms((_restL + _restR) / 2, .06) + 1e-9
+_g = np.where(_va, np.minimum(1.0, _ev * 10 ** (-17 / 20) / _er), 1.0)
+_g = uniform_filter1d(minimum_filter1d(_g, int(.16 * SR)), int(.05 * SR)).astype('float32')
+mixL = voice + _restL * _g; mixR = voice + _restR * _g
 # voice-over-rest report on 250 ms windows inside spoken words
 oth = (mixL + mixR) / 2 - voice; rat = []; rat_t = []; raw = []
 for k in G:
