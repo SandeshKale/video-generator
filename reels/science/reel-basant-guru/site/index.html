@@ -45,7 +45,7 @@ html,body{width:1080px;height:1920px;background:#070B1F;overflow:hidden}
 #cap .rb b.on{color:var(--night);background:var(--yel)}
 #cap .rb b.done{color:var(--cream)}
 #hud{left:150px;top:160px;width:768px;height:60px}
-#aitag{left:470px;top:236px;width:448px;text-align:right}
+#aitag{left:470px;top:232px;width:448px;text-align:right}
 #aitag span{display:inline-block;font-family:GM,monospace;font-weight:500;font-size:19px;letter-spacing:.07em;color:var(--ice);border:2px solid rgba(191,217,255,.55);padding:4px 10px;background:rgba(7,11,31,.72);white-space:nowrap}
 #brk{inset:0;pointer-events:none}
 #grain{inset:-40px;opacity:.07;mix-blend-mode:screen;pointer-events:none}
@@ -151,8 +151,8 @@ seq([   // absolute times from the real voice timing (groups: g1 0, g2 3.92, g3 
   { f: 's12', at: g('g4', 0), off: 1.0, sc: 1.2, org: '50% 52%', tint: 'rgba(7,11,31,.25)' },
   { f: 's01', at: g('g4', 3.15), off: 3.0, flip: true, tint: 'rgba(7,11,31,.2)' },
   { f: 's12', at: g('g5', 0), off: 0.2, sc: 1.0, org: '50% 52%', tint: 'rgba(7,11,31,.55)', drift: .06 },
-  { f: 's17', at: g('g6', 0), off: 0.2 },
-  { f: 's14', at: g('g6', 2.85), off: 0.2 },
+  { f: 's22', at: g('g6', 0), off: 0.3, sc: 1.15, tint: 'rgba(7,11,31,.2)' },
+  { f: 's01', at: g('g6', 2.85), off: 1.2, flip: true, sc: 1.2 },
   { f: 's15', at: g('g7', 0), off: 2.6, flip: true },
   { f: 's22', at: g('g7', 2.0), off: 2.8, flip: true },
   { f: 's09', at: g('g8', 0), off: 1.0, sc: 1.3, flip: true, org: '50% 40%', tint: 'rgba(7,11,31,.18)' },
@@ -322,7 +322,7 @@ function updHud(t) { $('hud').__mk.style.left = (clamp(t / DUR, 0, 1) * 756) + '
   var w1 = tw.querySelector('#w1'), w2 = tw.querySelector('#w2');
   ovEl(a, c, p, function (t, e) {
     pop(e, t, a, .4, 30); exitF(e, t, c);
-    var x = eo(u(t, t0, t0 + .8)), y = eo(u(t, t0 + .5, t0 + 1.5)); bs.style.width = (700 * x / 2.6) + 'px'; bj.style.width = (700 * y) + 'px'; ls.style.opacity = clamp((700 * x / 2.6 - 250) / 60, 0, 1); lj.style.opacity = clamp((700 * y - 250) / 60, 0, 1);
+    var x = eo(u(t, t0, t0 + .8)), y = eo(u(t, t0 + .5, t0 + 1.5)); bs.style.width = (700 * x / 2.6) + 'px'; bj.style.width = (700 * y) + 'px'; ls.style.opacity = clamp((700 * x / 2.6 - 90) / 40, 0, 1); lj.style.opacity = clamp((700 * y - 250) / 60, 0, 1);
     var d1 = 'M 150 412', d2 = 'M 150 540'; for (var i = 0; i <= 60; i++) { var X = 150 + i * 8.6, jt = (hash(i * 3.1 + Math.floor(t * 14)) - .5) * 40 * (1 - .3 * Math.sin(i / 7)); d1 += ' L ' + X + ' ' + (412 + jt); d2 += ' L ' + X + ' ' + (540 + 2 * Math.sin(i / 5 + t * 2)); }
     w1.setAttribute('d', d1); w2.setAttribute('d', d2);
   });
