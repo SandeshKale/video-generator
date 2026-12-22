@@ -98,8 +98,8 @@ thr = 0.3 * float(np.median([r[1] for r in raw])); [(rat_t.append(t_), rat.appen
 os.makedirs(R + '/out', exist_ok=True); st = np.stack([mixL, mixR], 1); sf.write(R + '/out/mix-pre.wav', st / (np.abs(st).max() + 1e-9) * .9, SR)
 m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', R + '/out/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-2.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 js = json.loads(m1[m1.rindex('{'):m1.rindex('}') + 1])
-_gain = -14.0 - float(js['input_i'])      # ONE constant gain to -14 LUFS (loudnorm's own pass can run dynamically and change the voice/bed ratio), then a peak limiter at -2.2 dBTP
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', R + '/out/mix-pre.wav', '-af', f"volume={_gain:.3f}dB,alimiter=limit=0.776:attack=3:release=60:level=disabled", '-ar', '48000', '-ac', '2', A + '/final.wav'], check=True)
+_gain = -14.0 + .45 - float(js['input_i'])      # ONE constant gain to -14 LUFS (loudnorm's own pass can run dynamically and change the voice/bed ratio), then a peak limiter at -2.2 dBTP
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', R + '/out/mix-pre.wav', '-af', f"volume={_gain:.3f}dB,alimiter=limit=0.776:attack=5:release=90:level=disabled", '-ar', '48000', '-ac', '2', A + '/final.wav'], check=True)
 m2 = subprocess.run(['ffmpeg', '-hide_banner', '-i', A + '/final.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 lufs = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m2)[-1]); tp = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', m2)[-1])
 rep = dict(lufs=lufs, true_peak=tp, has_voice=bool(voice.any()), voice_over_rest_db=(dict(median=round(float(np.median(rat)), 1), p10=round(float(np.percentile(rat, 10)), 1), min=round(float(np.min(rat)), 1), n=len(rat)) if voice.any() else None), lowest=[(rat_t[i], round(float(rat[i]), 1)) for i in np.argsort(rat)[:14]], auditioned=False)
