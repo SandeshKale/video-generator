@@ -14,11 +14,11 @@ html,body{margin:0}#c{position:relative;width:1080px;height:1920px;overflow:hidd
 .spec{position:absolute;left:420px;top:285px;width:560px;height:150px;transform:rotate(10deg);transform-origin:left center;background:linear-gradient(180deg,#6a4cff 0 14%,#0a63d1 14% 28%,#19b6e3 28% 42%,#2fb36a 42% 57%,#f2c230 57% 71%,#ff8a1f 71% 86%,#e0362c 86% 100%);clip-path:polygon(0 38%,100% 0,100% 100%,0 62%);opacity:.95}
 .prism{position:absolute;left:372px;top:262px;width:0;height:0;border-left:62px solid transparent;border-right:62px solid transparent;border-bottom:108px solid rgba(255,255,255,.88);filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));transform:rotate(18deg)}
 .mk{position:absolute;width:56px;height:56px;border:7px solid #0a63d1}
-.t1{position:absolute;left:0;right:0;top:1110px;text-align:center;font:400 190px/1 Anton;color:#0f1b2d;letter-spacing:-2px}
-.t1 b{background:#0a63d1;color:#f4f8fb;padding:0 28px;display:inline-block;font-weight:400}
-.t2{position:absolute;left:0;right:0;top:1330px;text-align:center;font:400 150px/1 Anton;color:#0f1b2d}
+.t1{position:absolute;left:0;right:0;top:1085px;text-align:center;font:400 190px/1 Anton;color:#0f1b2d;letter-spacing:-2px}
+.t2 b{background:#0a63d1;color:#f4f8fb;padding:0 24px;display:inline-block;font-weight:400}
+.t2{position:absolute;left:0;right:0;top:1290px;text-align:center;font:400 150px/1 Anton;color:#0f1b2d}
 .tag{position:absolute;left:110px;top:1000px;background:#ff8a1f;color:#0f1b2d;font:700 38px Chivo,monospace;padding:12px 24px;letter-spacing:2px}
-.chip{position:absolute;left:780px;top:1470px;width:160px;height:160px;border-radius:50%;border:10px solid #b4f000;outline:7px solid #0f1b2d;background:url(${prof}) center/cover}
+.chip{position:absolute;left:790px;top:1500px;width:150px;height:150px;x:0;border-radius:50%;border:10px solid #b4f000;outline:7px solid #0f1b2d;background:url(${prof}) center/cover}
 </style></head><body><div id="c"><div class="grid"></div>
 <div class="slide"><div class="sun"></div><div class="beam"></div><div class="spec"></div><div class="prism"></div></div>
 <div class="mk" style="left:100px;top:270px;border-right:0;border-bottom:0"></div><div class="mk" style="left:924px;top:270px;border-left:0;border-bottom:0"></div><div class="mk" style="left:100px;top:1040px;border-right:0;border-top:0"></div><div class="mk" style="left:924px;top:1040px;border-left:0;border-top:0"></div>
