@@ -209,17 +209,17 @@ def soft(bus, x, t, g, pan=0.0, win=.45): tt = quiet_near(t, win); put2(bus, x, 
 # g1 hook: radar sweeps -> red dot -> 'nahi' strike -> LOCK on 'mangal'
 t_b1 = gs('g1') + .12; hard(FX, blip(1250, 900, .6, 1.0), t_b1, .5, -.4); ev('g1-blip1', 'g1', 'group start', t_b1, 'radar blip (soft)', 'rooftop sky scan / the dot is a faint hint')
 t_b2 = wk('g1', 'बिंदु|बिन्दु|bindu'); hard(FX, blip(1700, 1250, .6, 1.0), t_b2, .6, .3); ev('g1-blip2', 'g1', 'बिंदु', t_b2, 'radar blip', 'the red dot becomes visible in the slit')
-t_no = wk('g1', 'नहीं'); hard(FX, thump(.3, 140, 60, 1.0), t_no, .55, 0); ev('g1-nahi', 'g1', 'नहीं', t_no, 'low strike', '"तारा" struck out / star label crossed')
+t_no = wk('g1', 'नहीं'); hard(FX, thump(.3, 140, 60, 1.0), t_no, .55, 0); ev('g1-nahi', 'g1', 'नहीं', t_no, 'low strike', '"सितारा नहीं": the star label is crossed out')
 t_lock = wk('g1', 'मंगल'); hard(FX, click(.05, 2500, 9000, 1.0), t_lock - .02, .8, 0); hard(FX, blip(2200, 1500, .9, 1.0), t_lock, .8, 0)
 for i, f in enumerate((1174.7, 1568.0, 2349.3)): hard(FXR, bell(f, 1.8, 1.0), t_lock + .05 + i * .07, .42 - .06 * i, (-.3, .3, 0)[i])
 hard(FX, boom(1.4, 100, 38, 1.0), t_lock, .7, 0); ev('g1-lock', 'g1', 'मंगल', t_lock, 'LOCK: click + rising bell + radar ping + sub swell', 'lock ring snaps onto the red dot (spring), headline "तारा नहीं. मंगल."')
 # g2 line-up: three pieces on their words, snap on "seedh", sunrise rise, "saari raat"
-for nm, sub_, f, pan in (('धरती', 'धरती', 587.33, -.5), ('सूरज', 'सूरज', 880.0, .0), ('मंगल', 'मंगल', 698.46, .5)):
-    t_ = wk('g2', sub_); hard(FXR, glass(f, 1.6, 1.0), t_, .45, pan); ev('g2-' + nm, 'g2', nm, t_, 'glass note (piece appears)', {'धरती': 'Earth disc appears on the diagram', 'सूरज': 'Sun disc appears', 'मंगल': 'Mars disc appears (rust)'}[nm])
+for nm, sub_, f, pan in (('सूर्य', 'सूर्य|सूरज', 880.0, .0), ('पृथ्वी', 'पृथ्वी|धरती', 587.33, -.5), ('मंगल', 'मंगल', 698.46, .5)):
+    t_ = wk('g2', sub_); hard(FXR, glass(f, 1.6, 1.0), t_, .45, pan); ev('g2-' + nm, 'g2', nm, t_, 'glass note (piece appears)', {'पृथ्वी': 'Earth disc appears on the diagram', 'सूर्य': 'Sun disc appears', 'मंगल': 'Mars disc appears (rust)'}[nm])
 t_fe = wk('g2', '19'); hard(FX, tick(1500, 1.0), t_fe, .55, .2); ev('g2-19', 'g2', '19', t_fe, 'date tick', '"19 फ़रवरी" date stamp lands')
 t_sd = wk('g2', 'सीध'); hard(FX, click(.04, 1800, 6500, 1.0), t_sd, .6, 0); hard(FX, glass(1174.7, 1.2, 1.0), t_sd + .02, .3, 0); ev('g2-seedh', 'g2', 'सीध', t_sd, 'snap click + glass', 'the three bodies lock onto one straight line')
 t_ug = wk('g2', 'उगेगा'); tt = soft(FX, riser(.9, 300, 1400, 1.0, .25), t_ug - .45, .35, .5); ev('g2-uge', 'g2', 'उगेगा', tt + .9, 'soft rising swell (ends at the rise)', 'Mars rise marker climbs at the ENE horizon (18:05 IST)')
-t_sr = wk('g2', 'रात', -1); hard(FXR, glass(440.0, 2.2, 1.0), t_sr, .3, 0); ev('g2-raat', 'g2', 'सारी रात', t_sr, 'low glass note', 'sky arc sweeps through the night / star-trail sweep')
+t_sr = wk('g2', 'रात', -1); hard(FXR, glass(440.0, 2.2, 1.0), t_sr, .3, 0); ev('g2-raat', 'g2', 'रातभर', t_sr, 'low glass note', 'sky arc sweeps through the night / star-trail sweep')
 # g3 distance question + odometer roll to 10,14,15,244 km
 t_sv = wk('g3', 'सवाल'); hard(FXR, glass(587.33, 1.6, 1.0), t_sv, .3, -.3); hard(FXR, glass(659.25, 1.8, 1.0), t_sv + .28, .3, .3); ev('g3-sawaal', 'g3', 'सवाल', t_sv, 'two-note question (unresolved)', 'question headline "कितनी दूर?" appears')
 t_dr = wk('g3', 'दूर'); tt = soft(FX, whoosh_st(.8, 500, 2200, 1000, -.6, .6, .5), t_dr - .15, .5, 0); ev('g3-door', 'g3', 'दूर', tt, 'stretch whoosh (soft)', 'Earth→Mars true-length lane draws across')
@@ -230,17 +230,17 @@ hard(FX, bell(1568.0, 1.2, 1.0), tb, .4, 0); ev('g3-odo', 'g3', 'लगभग �
 for i in range(10): soft(FX, tick(1900 + 60 * i, 1.0), we('g3', 'किलोमीटर|किलोमिटर|km') + .1 + i * .07, .22, .4, .6)
 ev('g3-moon', 'g3', 'after "किलोमीटर"', we('g3', 'किलोमीटर|किलोमिटर|km') + .1, 'quiet 10-tick row (soft)', '264 Moon-distance tick row runs along the lane')
 # g4 bike: engine from "bike" until the odometer starts in g5
-t_bk = wk('g4', 'बाइक|bike'); t_eng_a = bar_t(t_bk - .35); t_eng_b = gs('g5') + .9
+t_bk = wk('g4', 'मोटरसाइकिल|मोटर|बाइक|bike'); t_eng_a = bar_t(t_bk - .35); t_eng_b = gs('g5') + .35
 eng = engine(t_eng_b - t_eng_a + .2, 1.0, 1.0) * np.minimum(1, T(t_eng_b - t_eng_a + .2) / .5) * np.clip((t_eng_b - t_eng_a + .2 - T(t_eng_b - t_eng_a + .2)) / 1.1, 0, 1)
-put2(ENG, eng, t_eng_a, .6, -.1); ev('g4-engine', 'g4', 'बाइक', t_eng_a, 'bike engine pulse (16ths @ 72 bpm), rev-up then steady, fades out through g5 start', f'bike appears on the road at "बाइक"; engine fully gone by t={t_eng_b:.2f}')
+put2(ENG, eng, t_eng_a, .6, -.1); ev('g4-engine', 'g4', 'मोटरसाइकिल', t_eng_a, 'bike engine pulse (16ths @ 72 bpm), rev-up then steady, fades out through g5 start', f'motorcycle appears on the road at "मोटरसाइकिल"; engine fully gone by t={t_eng_b:.2f}')
 hard(FX, riser(.5, 90, 260, 1.0, .1), t_bk - .3, .35, .0)
 t_60 = wk('g4', '60'); hard(FX, tick(1400, 1.0), t_60, .55, .3); ev('g4-60', 'g4', '60', t_60, 'speed-tag tick', '"60 km/h" speed tag pops')
 t_mg = wk('g4', 'मंगल'); tt = soft(FX, whoosh_st(.6, 800, 2600, 1400, -.7, .7, .4), t_mg - .15, .4, 0); ev('g4-mars', 'g4', 'मंगल की ओर', tt, 'forward whoosh (soft)', 'arrow / road points toward Mars')
 # g5 odometer
-t_od0 = wk('g5', 'लगभग'); t_193 = we('g5', '193|तिरानवे|सौ'); n_ = 22
+t_od0 = wk('g5', 'तक़रीबन|तकरीबन|लगभग'); t_193 = we('g5', '193|तिरानवे|सौ'); n_ = 22
 for i in range(n_):
     u = i / (n_ - 1); tt = t_od0 + (t_193 - t_od0 - .05) * (u ** 1.1); hard(FX, tick(1350 + 700 * u, 1.0), tt, .5 * (.55 + .45 * np.sin(np.pi * min(1, u * 1.15))), .0)
-hard(FX, bell(932.33, 1.6, 1.0), t_193, .42, 0); hard(FX, thump(.4, 100, 46, 1.0), t_193, .5, 0); ev('g5-193', 'g5', 'लगभग … 193', t_od0, 'tick roll ends on bell+thump at the end of "193"', f'year odometer 2027→2220 rolls; "193" lands at t={t_193:.2f}')
+hard(FX, bell(932.33, 1.6, 1.0), t_193, .42, 0); hard(FX, thump(.4, 100, 46, 1.0), t_193, .5, 0); ev('g5-193', 'g5', 'तक़रीबन … 193', t_od0, 'tick roll ends on bell+thump at the end of "193"', f'year odometer 2027→2220 rolls; "193" lands at t={t_193:.2f}')
 t_y0 = wk('g5', 'साल', -1); t_y1 = we('g5', '2220|दो हज़ार|हजार', -1)
 if t_y1 - t_y0 < .8: t_y0 = t_y1 - .9
 for i in range(9): u = i / 8; hard(FX, tick(1800 - 500 * u, 1.0), t_y0 + (t_y1 - t_y0 - .05) * u, .38, .2)
@@ -254,7 +254,7 @@ ev('g6-impact', 'g6', 'end of "सेकंड"', I_IMPACT, 'single clean impact
 ev('g6-hole', 'g6', 'before impact', I_IMPACT - T_HOLE, '0.4 s silence in bed and sweep', 'dot is in its last stretch before Mars; page keeps motion going')
 t_pu = wk('g6', 'पुराना|पुराणा|purana', -1); tt = soft(FX, np.ascontiguousarray(glass(1318.5, 1.1, 1.0)[::-1]), t_pu - .6, .3, .3, .5); ev('g6-purana', 'g6', 'पुराना', tt + 1.1, 'reversed glass swell (soft)', 'Mars appears 5 minutes old: `−5:38` tag')
 # g7 honest beat: bars grow
-t_im = wk('g7', 'ईमानदारी|इमानदारी|imandari'); hard(FXR, marimba(146.83, 1.0, 1.0), t_im, .4, 0); ev('g7-honest', 'g7', 'ईमानदारी', t_im, 'low marimba note', 'tone shifts to the honest caveat; bar chart frame appears')
+t_im = wk('g7', 'यह|कोई'); hard(FXR, marimba(146.83, 1.0, 1.0), t_im, .4, 0); ev('g7-honest', 'g7', 'यह (sentence start)', t_im, 'low marimba note', 'tone shifts to the honest caveat; bar chart frame appears')
 BARS = [('2018', 'रिकॉर्ड|रिकार्ड', 392.0, 8), ('2025', 'नज़दीकी|नजदीकी|नजदिकी', 440.0, 8), ('2027', 'नहीं', 493.88, 8), ('2003', '2003', 329.63, 4)]
 for i, (yr, sub_, f, nt) in enumerate(BARS):
     tw = wk('g7', sub_)
@@ -271,7 +271,7 @@ t_10 = wk('g8', '10|दस');
 for i in range(3): hard(FX, tick(1500 - 120 * i, 1.0), t_10 + i * .11, .3, .3)
 ev('g8-10m', 'g8', '10 महीने', t_10, 'three clock ticks', '"10 months" tag on the path')
 # g9 where to look
-t_pu9 = wk('g9', 'पूरब'); hard(FXR, glass(440.0, 2.0, 1.0), t_pu9, .4, -.7); ev('g9-east', 'g9', 'पूरब', t_pu9, 'compass glass note (left)', 'sky chart: east horizon marker')
+t_pu9 = wk('g9', 'पूर्व|पूरब'); hard(FXR, glass(440.0, 2.0, 1.0), t_pu9, .4, -.7); ev('g9-east', 'g9', 'पूर्व', t_pu9, 'compass glass note (left)', 'sky chart: east horizon marker')
 t_br = wk('g9', 'बृहस्पति|ब्रहस्पति|बृहस्पती'); hard(FXR, bell(392.0, 2.4, 1.0), t_br, .38, .3); ev('g9-jupiter', 'g9', 'बृहस्पति', t_br, 'warm low bell', 'Jupiter (brighter dot) highlighted on the chart')
 t_nr = wk('g9', 'नारंगी|नारंगि|narangi'); hard(FX, blip(1500, 1050, .6, 1.0), t_nr, .5, .2); ev('g9-orange', 'g9', 'नारंगी', t_nr, 'radar blip', 'orange dot highlighted')
 t_m9 = wk('g9', 'मंगल', -1); hard(FX, click(.05, 2500, 9000, 1.0), t_m9 - .02, .7, 0); hard(FX, blip(2200, 1500, .9, 1.0), t_m9, .7, 0)
