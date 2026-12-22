@@ -1,7 +1,12 @@
 {
- "lufs": -14.3,
- "true_peak": -1.1,
- "has_voice": false,
- "voice_over_rest_db": null,
+ "lufs": -14.1,
+ "true_peak": -1.9,
+ "has_voice": true,
+ "voice_over_rest_db": {
+  "median": 26.5,
+  "p10": 17.5,
+  "min": 10.2,
+  "n": 183
+ },
  "auditioned": false
 }

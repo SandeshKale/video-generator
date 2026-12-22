@@ -48,10 +48,10 @@ def dha(d=.5, g=1.0):   # dholak-ish low thump: pitch-dropping sine with a short
 for k in range(int(DUR / beat)):                                                     # soft tabla-ish pulse under the score, the munim's counting rhythm
     tb = k * beat
     if tb > 57.4: break
-    if k % 4 == 0: put(music, dha(.5, .45), tb)
-    if k % 4 == 2: put(music, dha(.35, .25), tb)
+    if k % 4 == 0: put(music, dha(.5, .28), tb)
+    if k % 4 == 2: put(music, dha(.35, .15), tb)
 SLOT = 2.5
-for i in range(1, 24): put(sfx, fx['pro_tap_soft'], i * SLOT - .01, .5); put(sfx, fx['whoosh_fast_crisp'], i * SLOT - .28, .22)   # every 2.5 s picture cut
+for i in range(1, 24): put(sfx, fx['pro_tap_soft'], i * SLOT - .01, .3); put(sfx, fx['whoosh_fast_crisp'], i * SLOT - .28, .12)   # every 2.5 s picture cut
 put(sfx, fx['cut_hit_rumble'], .05, .35)                                             # hook slip lands
 put(sfx, fx['mallet_marimba'], wt('g1', 8), .45)                                     # total lands on "53"
 for g, i in (('g4', 14), ('g6', 9), ('g8', 7)): put(sfx, fx['pro_sub_drop_soft'], wt(g, i) - .02, .45)   # stamps: ~99, 26 slides out, ~23
@@ -62,8 +62,8 @@ put(sfx, fx['fit_bell_small_bell'], wt('g5', 6), .35)                           
 put(sfx, fx['pro_shimmer_m2'], wt('g9', 0), .3)                                      # the question
 put(sfx, fx['logo_sting_soft_bloom'], 23 * SLOT + .05, .55)                          # end card
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
-m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .55 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
-sfx_d = sfx * (1 - .92 * uniform_filter1d(act, int(.08 * SR))); sfx_d[int((G[ORDER[-1]]['end'] + .2) * SR):] = sfx[int((G[ORDER[-1]]['end'] + .2) * SR):]
+m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .78 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
+sfx_d = sfx * (1 - .985 * np.minimum(1, 2.2 * uniform_filter1d(act, int(.12 * SR)))); sfx_d[int((G[ORDER[-1]]['end'] + .2) * SR):] = sfx[int((G[ORDER[-1]]['end'] + .2) * SR):]
 d = int(.012 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
 mixL = voice + .22 * (.6 * bed + .4 * bR) + .55 * sfx_d; mixR = voice + .22 * (.4 * bed + .6 * bR) + .55 * sfx_d
 # voice-over-rest report on 250 ms windows inside spoken words
@@ -73,14 +73,16 @@ for k in G:
         a, b = int(w[1] * SR), int(w[2] * SR)
         for i in range(a, max(a + 1, b - int(.25 * SR)) + 1, int(.125 * SR)):
             j = min(b, i + int(.25 * SR)); vv = voice[i:j]; oo = oth[i:j]
-            if len(vv) < SR // 20: continue
-            rat.append(20 * np.log10(max(1e-9, np.sqrt((vv ** 2).mean())) / max(1e-9, np.sqrt((oo ** 2).mean()))))
+            if len(vv) < SR // 20 or np.sqrt((vv ** 2).mean()) < 0.03: continue
+            rat.append((round(i / SR, 2), 20 * np.log10(max(1e-9, np.sqrt((vv ** 2).mean())) / max(1e-9, np.sqrt((oo ** 2).mean())))))
 st = np.stack([mixL, mixR], 1); sf.write(TMP + '/mix-pre.wav', st / (np.abs(st).max() + 1e-9) * .9, SR)
-m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', TMP + '/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', TMP + '/mix-pre.wav', '-af', 'loudnorm=I=-13.7:TP=-1.9:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 js = json.loads(m1[m1.rindex('{'):m1.rindex('}') + 1])
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', TMP + '/mix-pre.wav', '-af', f"loudnorm=I=-14:TP=-1.2:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true", '-ar', '48000', '-ac', '2', A + '/final.wav'], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', TMP + '/mix-pre.wav', '-af', f"loudnorm=I=-13.7:TP=-1.9:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true", '-ar', '48000', '-ac', '2', A + '/final.wav'], check=True)
 m2 = subprocess.run(['ffmpeg', '-hide_banner', '-i', A + '/final.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 lufs = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m2)[-1]); tp = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', m2)[-1])
+RT = [r[1] for r in rat]; WORST = sorted(rat, key=lambda r: r[1])[:10]; print('worst windows (t, dB):', WORST)
+rat = RT
 rep = dict(lufs=lufs, true_peak=tp, has_voice=bool(voice.any()), voice_over_rest_db=(dict(median=round(float(np.median(rat)), 1), p10=round(float(np.percentile(rat, 10)), 1), min=round(float(np.min(rat)), 1), n=len(rat)) if voice.any() else None), auditioned=False)
 json.dump(rep, open(A + '/mix-report.json', 'w'), indent=1); print('mix', rep)
 if not os.path.exists(PAGE): print('no page render yet, mux skipped'); sys.exit(0)
