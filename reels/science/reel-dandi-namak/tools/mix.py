@@ -90,13 +90,13 @@ for tt_, kd in PE:
     elif kd == 'stamp' and once('stamp', tt_, .5): ev('pro_sub_drop_soft', tt_, K(.34)); ev('pro_pop_in_round', tt_, K(.22), pan)
     elif kd == 'tick' and once('tick', tt_, .4): ev('hover_tick_mid', tt_, K(.12), pan)
 # bespoke object sounds (aligned with the page's own parameters)
-d0, d1 = hw('g2', 'अठहत्तर', .6) - .1, hw('g2', 'अठहत्तर', .6) + .9
+d0, d1 = hw('g2', '78', .6) - .1, hw('g2', '78', .6) + .9
 for k_ in range(0, 14): ev('hover_tick_mid', d0 + (d1 - d0) * k_ / 13, K(.06), -.3 + .045 * k_)                    # the 78 dots
 r0, r1 = G['g3']['w0'] + (G['g3']['w1'] - G['g3']['w0']) * .12, G['g3']['w0'] + (G['g3']['w1'] - G['g3']['w0']) * .92
 for k_ in range(0, 16): ev('hover_tick_mid', r0 + (r1 - r0) * k_ / 15, K(.06), .4 - .05 * k_)                         # the km odometer
 ev('fit_bell_small_bell', r1, K(.22), .2)
 for k_ in range(0, 12): ev('hover_tick_mid', G['g6']['start'] + .4 + .22 * k_, K(.05), (-1) ** k_ * .3)                # salt grains landing
-e0, e1 = hw('g8', 'देश', .3), hw('g8', 'हज़ार', .9)
+e0, e1 = hw('g8', 'देश', .3), hw('g8', 'हाथार', .9)
 for k_ in range(0, 14): ev('hover_tick_mid', e0 + max(.8, e1 - e0) * k_ / 13, K(.06), -.4 + .06 * k_)                  # the 60,000 grid
 ev('mallet_marimba', G['g10']['start'] + .3, K(.16), -.2); ev('mallet_marimba', G['g10']['start'] + 1.2, K(.16), .2, 1.26); ev('mallet_marimba', G['g10']['start'] + 2.0, K(.18), 0, 1.5)
 ev('pro_shimmer_m2', G['g1']['w0'], K(.2))
@@ -116,7 +116,7 @@ MUS = float(os.environ.get('MUS', '.16')); L *= float(os.environ.get('AMB', '.30
 # sub weight under the reveals (thin sub band in the last review): a short 49 Hz swell on the question, the tonnage, the tower count, the payoff
 def subhit(g=1.0, d=1.2):
     n = int(d * SR); tt = np.arange(n) / SR; y = np.sin(2 * np.pi * 49 * tt) * np.minimum(1, tt / .03) * np.exp(-tt / .45); return (y * g).astype('float32')
-for tt0 in (hw('g7', 'उठा', .8), hw('g8', 'हज़ार', .9)):
+for tt0 in (hw('g7', 'उठा', .8), hw('g8', 'हाथार', .9)):
     x = subhit(.22); put(x, tt0, 1, 0, MB)
 # voice protect: music + rain + SFX held >= 16 dB under the voice on every 100 ms of speech (house rule: min >= 13 dB on the report)
 mL *= MUS; mR *= MUS
@@ -165,7 +165,7 @@ for i in range(0, N - win, win):
         a = np.sqrt((vv[i:i + win] ** 2).mean()); b = np.sqrt((rest[i:i + win] ** 2).mean()) + 1e-9; vals.append(20 * np.log10(a / b + 1e-9)); WT.append(i / SR)
 p2 = subprocess.run(['ffmpeg', '-hide_banner', '-i', A + '/final.wav', '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; j2 = json.loads(p2[p2.rfind('{'):p2.rfind('}') + 1])
 worst = sorted(zip(vals, WT))[:6]; print('worst windows', [(round(a, 1), round(b, 2)) for a, b in worst])
-rep = dict(lufs=float(j2['input_i']), true_peak=float(j2['input_tp']), voice_over_rest_db=dict(median=round(float(np.median(vals)), 1), p10=round(float(np.percentile(vals, 10)), 1), min=round(float(np.min(vals)), 1), n=len(vals)), sfx_events=len(EV), music='one continuous synth score (low drone chord, ticking night-clock, glassy bell arpeggio in A minor pentatonic)', auditioned=False)
+rep = dict(lufs=float(j2['input_i']), true_peak=float(j2['input_tp']), voice_over_rest_db=dict(median=round(float(np.median(vals)), 1), p10=round(float(np.percentile(vals, 10)), 1), min=round(float(np.min(vals)), 1), n=len(vals)), sfx_events=len(EV), music='one continuous synth score (low drone chord, footstep pulse at 72 BPM, glassy bell arpeggio in A minor pentatonic)', auditioned=False)
 json.dump(rep, open(A + '/mix-report.json', 'w'), indent=1); json.dump(EV, open(A + '/events.json', 'w')); print(json.dumps(rep, ensure_ascii=False))
 if len(sys.argv) > 2:
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', sys.argv[1], '-i', A + '/final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-t', str(DUR), '-movflags', '+faststart', sys.argv[2]], check=True); print('muxed', sys.argv[2])

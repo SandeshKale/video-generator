@@ -1,0 +1,13 @@
+{
+ "lufs": -13.99,
+ "true_peak": -2.13,
+ "voice_over_rest_db": {
+  "median": 22.6,
+  "p10": 19.4,
+  "min": 13.0,
+  "n": 170
+ },
+ "sfx_events": 108,
+ "music": "one continuous synth score (low drone chord, ticking night-clock, glassy bell arpeggio in A minor pentatonic)",
+ "auditioned": false
+}

@@ -168,9 +168,9 @@ function updHud(t) {
   var t0 = 0, t1 = GE('g1') + .5;
   var hl = H('div', 'fr', 'A PINCH<br>OF SALT.', 'left:150px;top:290px;width:768px;font-size:150px;line-height:.98;color:var(--salt);text-shadow:0 6px 0 var(--ink),0 8px 30px rgba(0,0,0,.8)');
   ovEl(t0, t1, hl, function (t, e) { var x = u(t, -.45, .25), k = eb(x); e.style.opacity = clamp(x * 4, 0, 1); e.style.transform = 'translateY(' + ((1 - k) * 40) + 'px)'; exitF(e, t, t1); }, false);
-  var C = [['60', 'YEARS OLD', HW('g1', 'साठ', .05)], ['24', 'DAYS ON FOOT', HW('g1', 'चौबीस', .3)], ['1', 'PINCH', HW('g1', 'चुटकी', .65)]];
+  var C = [['60', 'YEARS OLD', HW('g1', '60', .05)], ['24', 'DAYS ON FOOT', HW('g1', '24', .3)], ['1', 'PINCH', HW('g1', 'चुट्की', .65)]];
   C.forEach(function (c, i) {
-    var el = H('div', 'pp pn', null, 'left:' + (150 + i * 262) + 'px;top:1040px;width:244px;height:200px;box-shadow:6px 6px 0 rgba(0,0,0,.45)');
+    var el = H('div', 'pp pn', null, 'left:' + (156 + i * 254) + 'px;top:1040px;width:236px;height:200px;box-shadow:6px 6px 0 rgba(0,0,0,.45)');
     H('div', 'fr', c[0], 'left:0;top:26px;width:100%;text-align:center;font-size:96px;color:var(--ink)', el); H('div', 'se', c[1], 'left:0;top:140px;width:100%;text-align:center;font-size:21px;color:var(--ink)', el);
     ovEl(Math.max(0.15, c[2] - .1), t1, el, function (t, e) { pop(e, t, Math.max(0.15, c[2] - .1), .4, 30); e.style.transform += ' rotate(' + ((i - 1) * 1.6) + 'deg)'; exitF(e, t, t1); });
   });
@@ -184,7 +184,7 @@ function updHud(t) {
   H('div', 'se', '12', 'left:0;top:52px;width:100%;text-align:center;font-size:110px;color:var(--brick);line-height:1', pm); H('div', 'se', 'MARCH', 'left:0;top:176px;width:100%;text-align:center;font-size:44px;color:var(--brick)', pm); H('div', 'se', '1930', 'left:0;top:232px;width:100%;text-align:center;font-size:48px;color:var(--brick)', pm);
   var dots = []; for (var i = 0; i < 78; i++) { var cx = 392 + (i % 8) * 40, cy = 100 + Math.floor(i / 8) * 40; dots.push(H('div', null, null, 'left:' + cx + 'px;top:' + cy + 'px;width:26px;height:26px;border-radius:50%;background:var(--indigo);opacity:0', p)); }
   H('div', 'fr', '78', 'left:392px;top:420px;font-size:92px;color:var(--ink)', p); H('div', 'se', 'COMPANIONS', 'left:520px;top:452px;font-size:28px;color:var(--ink)', p); H('div', 'se', 'SET OUT WITH GANDHI · WIKIPEDIA', 'left:34px;top:530px;font-size:18px;color:rgba(29,23,18,.7)', p);
-  var tW = HW('g2', 'अठहत्तर', .6);
+  var tW = HW('g2', '78', .6);
   ovEl(a, c, p, function (t, e) {
     pop(e, t, a, .4, 40); exitF(e, t, c);
     var k = u(t, tW - .1, tW + .9) * 78; dots.forEach(function (d, i) { d.style.opacity = k > i ? 1 : 0; });
@@ -239,7 +239,7 @@ function updHud(t) {
   H('div', 'fr', '“', 'left:30px;top:60px;font-size:180px;color:var(--brick);line-height:1', p);
   var q = H('div', 'fr', 'I regard this tax to be the most iniquitous of all from the <span class="hl" id="hlq">poor man’s standpoint.</span>', 'left:46px;top:200px;width:676px;font-size:52px;line-height:1.14;font-style:italic;color:var(--ink)', p);
   H('div', 'se', 'GANDHI’S LETTER TO LORD IRWIN · VIA WIKIPEDIA', 'left:34px;top:560px;font-size:19px;color:rgba(29,23,18,.75);white-space:nowrap', p);
-  var tw = HW('g5', 'ग़रीब', .4), hlq = null;
+  var tw = HW('g5', 'गरीप', .4), hlq = null;
   ovEl(a, c, p, function (t, e) { pop(e, t, a, .4, 40); exitF(e, t, c); if (!hlq) hlq = e.querySelector('#hlq'); hlq.style.backgroundSize = (u(t, tw, tw + .6) * 100) + '% 100%'; hlq.style.backgroundRepeat = 'no-repeat'; hlq.style.backgroundImage = 'linear-gradient(transparent 52%,rgba(227,169,59,.9) 52% 92%,transparent 92%)'; hlq.style.background = hlq.style.backgroundImage + ' no-repeat 0 0 / ' + (u(t, tw, tw + .6) * 100) + '% 100%'; });
 })();
 
@@ -283,7 +283,7 @@ function updHud(t) {
   H('div', 'se', 'JAILED · REPORTED · 1 SQUARE = 1,000', 'left:34px;top:196px;font-size:23px;color:var(--ink);white-space:nowrap', p);
   var sq = []; for (var i = 0; i < 60; i++) sq.push(H('div', null, null, 'left:' + (34 + (i % 12) * 58) + 'px;top:' + (250 + Math.floor(i / 12) * 62) + 'px;width:48px;height:48px;background:var(--indigo);opacity:.12', p));
   H('div', 'se', 'SALT-LAW PROTESTS ACROSS INDIA · SOURCE: WIKIPEDIA (TIER B)', 'left:34px;top:572px;font-size:17px;color:rgba(29,23,18,.75);white-space:nowrap', p);
-  var T0 = HW('g8', 'देश', .3), T1 = HE('g8', 'हज़ार', .9);
+  var T0 = HW('g8', 'देश', .3), T1 = HE('g8', 'हाथार', .9);
   ovEl(a, c, p, function (t, e) { pop(e, t, a, .4, 40); exitF(e, t, c); var q = eio(u(t, T0, Math.max(T0 + .8, T1))); big.textContent = (Math.round(60000 * q)).toLocaleString('en-US') + (q >= 1 ? '+' : ''); sq.forEach(function (s, i) { s.style.opacity = q * 60 > i ? 1 : .12; }); });
 })();
 
@@ -304,9 +304,9 @@ function updHud(t) {
 /* ---------- S10 (g10): one pinch, no violence ---------- */
 (function () {
   var a = GS('g10') - .05, c = GE('g10') + .35;
-  var h = H('div', 'fr', 'NO WEAPONS.<br><span style="color:var(--gold)">ONE PINCH.</span>', 'left:150px;top:300px;width:768px;font-size:112px;line-height:1.0;color:var(--salt);text-shadow:0 6px 0 var(--ink),0 8px 30px rgba(0,0,0,.8)');
+  var h = H('div', 'fr', 'NO WEAPONS.<br><span style="display:inline-block;background:var(--brick);color:var(--salt);padding:0 22px;margin-top:6px;box-shadow:8px 8px 0 var(--ink);text-shadow:none">ONE PINCH.</span>', 'left:150px;top:300px;width:768px;font-size:112px;line-height:1.0;color:var(--salt);text-shadow:0 6px 0 var(--ink),0 8px 30px rgba(0,0,0,.8)');
   ovEl(a, c, h, function (t, e) { pop(e, t, a, .45, 40); exitF(e, t, c); });
-  var S = [['WALK', FR('g10', .1)], ['PICK UP SALT', FR('g10', .4)], ['SAY NO', HW('g10', 'चुनौती', .8)]];
+  var S = [['WALK', FR('g10', .1)], ['PICK UP SALT', FR('g10', .4)], ['SAY NO', HW('g10', 'चुनाउती', .8)]];
   S.forEach(function (s, i) {
     var el = H('div', 'pp pn', null, 'left:' + (150 + i * 262) + 'px;top:1080px;width:244px;height:130px;box-shadow:6px 6px 0 rgba(0,0,0,.45)');
     H('div', 'se', (i + 1) + '', 'left:16px;top:10px;font-size:24px;color:var(--brick)', el); H('div', 'se', s[0], 'left:0;top:52px;width:100%;text-align:center;font-size:' + (i === 1 ? 26 : 34) + 'px;color:var(--ink);white-space:nowrap', el);
