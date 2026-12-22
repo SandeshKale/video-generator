@@ -58,7 +58,7 @@ for g, i in (('g4', 14), ('g6', 9), ('g8', 7)): put(sfx, fx['pro_sub_drop_soft']
 for g, i in (('g3', 0), ('g7', 3)): put(sfx, fx['hover_tick_mid'], wt(g, i) + .1, .3)   # counters start
 put(sfx, fx['pro_pop_in_round'], wt('g6', 3) + .1, .2)                                   # Rs 100 strip appears
 put(sfx, fx['reverse_swell_short'], wt('g6', 0) - .6, .14)                           # "asli twist"
-put(sfx, fx['fit_bell_small_bell'], wt('g5', 6), .35)                                # "nakad nahin"
+put(sfx, fx['fit_bell_small_bell'], wt('g5', 5), .35)                                # "nakad nahin"
 put(sfx, fx['pro_shimmer_m2'], wt('g9', 0), .3)                                      # the question
 put(sfx, fx['logo_sting_soft_bloom'], 23 * SLOT + .05, .55)                          # end card
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))

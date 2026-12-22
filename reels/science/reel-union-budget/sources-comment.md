@@ -62,30 +62,29 @@ Use this version if posting **before** the speech. If posting after it, add the 
 
 ```
 Sources (checked Dec 2026)
-FY2026-27 Budget Estimates, total spending ₹53,47,315 crore and interest ₹14,03,972 crore (26.3%): PRS Legislative Research https://prsindia.org/files/budget/budget_parliament/2026/Union_Budget_Analysis-2026-27.pdf ; capex ₹12,21,821 crore: Budget at a Glance 2026-27, Business Today.
+FY2026-27 Budget Estimates, total spending ₹53,47,315 crore and interest ₹14,03,972 crore (26.3%): PRS Legislative Research https://prsindia.org/files/budget/budget_parliament/2026/Union_Budget_Analysis-2026-27.pdf ; capex ₹12,21,821 crore (all central capital spending, defence included): same PRS analysis.
 Population ~147.7 crore: UN World Population Prospects 2024 (estimate).
 Budget 2027-28 expected 1 Feb 2027, 11 AM, reported, not yet official (Economic Times https://economictimes.indiatimes.com/news/budget-faqs/union-budget-2027-28-date-and-time-when-will-the-finance-minister-present-the-budget-key-details-to-know/articleshow/136633052.cms ).
 ₹99 / ₹26 / ₹23 a day is our own division, for illustration only. Nobody gets this as cash, and state budgets are separate.
 ये हिसाब समझने के लिए है, निवेश सलाह नहीं।
 
-🤖 All 11 video clips are AI-generated (Grok Imagine image-to-video), cropped and animated. Three come from AI images (ledger, calculator, coins). Illustrative, not real footage. The ₹23 a day is all central capital spending (roads, rail, defence and more), not roads alone. Voice: AI clone of my own voice.
+🤖 All 10 video clips are AI-generated (Grok Imagine image-to-video), cropped and animated. Three come from AI images (ledger, calculator, coins). Illustrative, not real footage. The ₹23 a day is all central capital spending (roads, rail, defence and more), not roads alone. Voice: AI clone of my own voice.
 
 Clips adapted from:
 1. "New Parliament House, New Delhi" by Ashwin Kumar, CC BY-SA 2.0 (Flickr) https://www.flickr.com/photos/34501870@N00/53400940009
 2. "Busy New Delhi railway station" by David Lisbona, CC BY 2.0 (Flickr) https://www.flickr.com/photos/72356975@N00/50692479
 3. "Stall in Pink" by Meena Kadri, CC BY 2.0 (Flickr) https://www.flickr.com/photos/56252733@N00/2176627371
-4. "Tower and building of Reserve Bank of India, Mumbai 03" by Pinakpani, CC BY-SA 4.0 (Wikimedia Commons) https://commons.wikimedia.org/w/index.php?curid=111133337
-5. "National highway india" by Imjha1, CC0 (Wikimedia Commons) https://commons.wikimedia.org/w/index.php?curid=157257601
-6. "Indian Railways" by Bhavishya Goel, CC BY 2.0 (Flickr) https://www.flickr.com/photos/103799582@N02/16272240279
-7. "Roadside, tea stall.. [India]" by Sourabh Massey, CC BY-SA 2.0 (Flickr) https://www.flickr.com/photos/29367605@N02/4033842585
+4. "National highway india" by Imjha1, CC0 (Wikimedia Commons) https://commons.wikimedia.org/w/index.php?curid=157257601
+5. "Indian Railways" by Bhavishya Goel, CC BY 2.0 (Flickr) https://www.flickr.com/photos/103799582@N02/16272240279
+6. "Roadside, tea stall.. [India]" by Sourabh Massey, CC BY-SA 2.0 (Flickr) https://www.flickr.com/photos/29367605@N02/4033842585
 Adapted clips from CC BY-SA images are shared under the same licence.
 ```
 
-The block is 2,120 characters (counted by script), under Instagram's 2,200-character comment limit.
+The block is 1,979 characters (counted by script), under Instagram's 2,200-character comment limit.
 
 ## 6. Alt text (from `caption.md` on the branch, 944 characters, limit 1,000)
 
-A 60-second vertical Hindi explainer in a red account-book style: ruled cream ledger slips, rubber stamps and stitched tags over AI video of India. Over the Parliament emblem at night a counter rolls up to ₹53 लाख करोड़, last year's Budget spending, and asks how much is yours each day. A red ledger opens on "पिछले साल का हिसाब"; over a calculator and coins the total is divided by about 148 crore people: about ₹36,200 a year, and a stamp "लगभग ₹99 रोज़" over a chai stall. At a kirana shop the ₹99 is struck out with a "नकद नहीं" stamp. Near the RBI tower a ₹100 strip splits and ₹26 slides out as interest, ₹14 lakh crore a year. Over a highway and a train, capital spending gets about ₹23 a day, and slips say "सिर्फ़ केंद्र का ख़र्च". It ends on the nerdlogic.co logo with Like, Share, Subscribe. A label says the scenes are AI and illustrative.
+A 60-second vertical Hindi explainer in a red account-book style: ruled cream ledger slips, rubber stamps and stitched tags over AI video of India. Over a golden Parliament emblem at night a counter rolls up to ₹53 लाख करोड़, last year's Budget spending, and asks how much is yours each day. A slip says "पिछले साल का हिसाब" over a station crowd; over a calculator and coins the total is divided by about 148 crore people: about ₹36,200 a year, and a stamp "लगभग ₹99 रोज़" over a chai stall. At a shop the ₹99 is struck out with a "नकद नहीं" stamp. A ₹100 strip splits over the golden emblem and ₹26 slides out as interest, ₹14 lakh crore a year. Over a highway and a train, capital spending gets about ₹23 a day, and slips say "सिर्फ़ केंद्र का ख़र्च". It ends on the nerdlogic.co logo with Like, Share, Subscribe. A label says the scenes are AI and illustrative.
 
 (Copied from the staged `caption.md`; nothing has been rendered. Fix it to match the delivered reel, and add the FY28 figures if it is posted after the speech.)
 

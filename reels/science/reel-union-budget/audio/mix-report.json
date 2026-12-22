@@ -4,9 +4,9 @@
  "has_voice": true,
  "voice_over_rest_db": {
   "median": 25.2,
-  "p10": 17.3,
+  "p10": 17.2,
   "min": 6.8,
-  "n": 176
+  "n": 177
  },
  "auditioned": false
 }
