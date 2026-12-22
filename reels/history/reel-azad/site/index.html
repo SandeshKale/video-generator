@@ -61,7 +61,7 @@ var born = D('card', 'left:150px;top:250px;width:768px', '<div class="lab">ज�
 var nm = D('card', 'left:150px;top:260px;width:768px;text-align:center;border-left:none;border-top:8px solid #F59A23', '<div class="lab">वह नाम जो देश की ज़ुबान पर चढ़ा</div><div class="big" style="font-size:210px;margin-top:10px"><span class="blk">आज़ाद</span></div>');
 var dd = D('card', 'left:150px;top:250px;width:768px', '<div class="lab">शहादत</div><div class="big" style="font-size:150px">27 FEB <span class="blk">1931</span></div><div class="sm" style="margin-top:12px">अल्फ़्रेड पार्क · प्रयागराज</div>');
 var park = D('card', 'left:150px;top:260px;width:768px', '<div class="lab">आज, उसी जगह</div><div class="hd" style="margin-top:10px"><span class="blk">चंद्रशेखर आज़ाद</span> पार्क</div>');
-var yr = D('card', 'left:150px;top:250px;width:768px', '<div class="lab">पुण्यतिथि · 27 FEB 2027</div><div class="big" style="font-size:200px"><span id="yn">0</span><span style="font-size:70px">वीं</span></div><div class="sm">1931 से 2027 · छियानवे साल</div>');
+var yr = D('card', 'left:150px;top:250px;width:768px', '<div class="lab">27 FEB 2027 · बलिदान दिवस</div><div class="big" style="font-size:200px"><span id="yn">0</span><span style="font-size:70px"> साल</span></div><div class="sm">1931 से 2027</div>');
 var q = D('card', 'left:150px;top:640px;width:768px', '<div class="hd" style="font-size:64px">15 साल की उम्र में,<br>आप क्या कर रहे थे?</div>');
 var endc = D('', 'left:150px;top:620px;width:768px;text-align:center;display:none', '<img src="profile.jpg" style="width:260px;height:260px;border-radius:50%;border:8px solid #B4F000;box-shadow:0 0 40px rgba(180,240,0,.45)"><div style="font:800 76px/1.1 Mukta;color:#F3EEE2;margin-top:22px;text-shadow:0 4px 18px rgba(0,0,0,.8)">nerdlogic.co</div><div style="margin-top:26px"><span class="pill" style="background:#B4F000">LIKE</span><span class="pill" style="background:#F59A23">SHARE</span><span class="pill" style="background:#F3EEE2">SUBSCRIBE</span></div>');
 var endShade = D('', 'inset:0;background:rgba(7,9,13,.62);display:none', '');
@@ -76,13 +76,13 @@ function render(t) {
   at(tally, t, gs('g3'), ge('g3a') + .5); var ts = WS('g3', 'पंद्रह', 0), te = ge('g3a') - .3; ticks.forEach(function (k, i) { k.style.display = t >= ts + (te - ts) * i / 15 ? 'block' : 'none'; });
   at(stu, t, gs('g3b'), ge('g3b') + .5);
   at(born, t, gs('g4'), ge('g4') + .5);
-  at(nm, t, WS('g5', 'आज़ाद'), ge('g5') + .5);
+  at(nm, t, WS('g5', 'आज़ाद') - .2, ge('g5') + .5);
   at(frd, t, gs('g5b'), ge('g5b') + .5);
   at(vow, t, gs('g5c'), ge('g5c') + .5);
   at(dd, t, gs('g6'), ge('g6') + .5);
   at(park, t, gs('g7'), ge('g7') + .5);
-  var py = at(yr, t, gs('g8'), ge('g8') + .6); document.getElementById('yn').textContent = Math.round(96 * eo(u(t, WS('g8', 'छियानवीं'), 1.1)));
-  at(q, t, WS('g8', 'सोचिए') - .1, ge('g8') + .6);
+  var py = at(yr, t, gs('g8'), ge('g8b') + .6); document.getElementById('yn').textContent = Math.round(96 * eo(u(t, WS('g8', 'छियानवे'), 1.1)));
+  at(q, t, gs('g8b'), ge('g8b') + .6);
   var e0 = WS('g9', 'लाइक') - .2; var on = t >= e0; show(endc, on); show(endShade, on); if (on) { var p = u(t, e0, .5); endc.style.opacity = p; endShade.style.opacity = p; endc.style.transform = 'translateY(' + ((1 - eo(p)) * 30) + 'px)'; endc.querySelectorAll('.pill').forEach(function (pl, i) { var pp = u(t, WS('g9', ['लाइक', 'शेयर', 'सब्सक्राइब'][i]) - .1, .3); pl.style.opacity = pp; pl.style.transform = 'scale(' + (.8 + .2 * back(pp)) + ')'; }); }
   show(strap, !on); 
   var cw = g.words, hi = -1; for (var j = 0; j < cw.length; j++) if (t >= cw[j][1] - .02) hi = j;
