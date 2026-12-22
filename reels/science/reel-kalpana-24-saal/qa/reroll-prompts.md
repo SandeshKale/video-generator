@@ -15,3 +15,11 @@ Fallback if the model keeps rendering a soft sphere: "Ultrarealistic video, a wh
 "Ultrarealistic video, one glowing paper sky lantern rising slowly into a dark starry sky, steady slow push-in from below, it stays the only lantern in frame for the whole 6 s, embers drift upward, warm light on the paper seams, film grain. No cut, no dissolve, no text."
 
 Drive upload: see the note in `scorecard.md` (the folder may not allow this connector to add files; this file is the in-repo copy).
+
+## Added 23 Dec 2026 (from the independent review): replacements for the two shots now covered by reused footage
+Style header as above. Drop each new clip into `clips/`, run `tools/prep_clips.sh`, then point slot 13 / slots 14-15 in `site/index.html` back at the new files, re-render and re-mix.
+
+1. **Shot 14 (foam, replaces the mirrored wing reuse at 32.5-35 s).** "Ultrarealistic documentary video, bright blue sky, a rigid chunk of pale orange-tan closed-cell insulating foam, hard-edged and dry like cork or polystyrene, about the size of a suitcase, falling and tumbling end over end away from the camera, shedding small crumbs that fall with gravity, strong sun with a hard moving shadow on the foam, slight motion blur, 24 mm lens, handheld micro-vibration, film grain. No cream, no liquid, no food, no glossy surfaces, no text, no people, no spacecraft, no flames."
+2. **Shot 15 (contact-lost sky, replaces the mirrored Earth reuse at 35-40 s).** "Ultrarealistic video, calm golden-hour sky seen from the ground, two or three perfectly straight, parallel white jet contrails slowly spreading and fading, soft warm clouds drifting, no smoke, no jagged or branching trails, no fire, no glow, gentle slow tilt up, film grain. No text, no people."
+3. **Shot 07 (launch, optional).** Keep the prompt above and add: "the smoke trail rises in one straight, slightly wind-bent line; it never loops or curls".
+4. **Shot 12 (station, optional).** "Ultrarealistic video, a gloved hand in a white pressurised suit resting on a handrail outside a space station module, Earth curving slowly below, steady camera with gentle drift, no wide-angle distortion, sharp 4K detail, sunlit side with hard shadows. No text, no logos, no face visible."
