@@ -16,9 +16,9 @@ Compiled 22 Dec 2026 (read-only research, nothing outside this folder touched).
 
 | Figure | Value | Method / formula | Source URL | Tier | Status |
 |---|---|---|---|---|---|
-| Mars opposition (ecl. longitude diff = 180 deg) | **Fri 19 Feb 2027, 15:44 UTC = 21:14 IST** (geometric; with light-time 15:40 UTC = 21:10 IST) | DE421 bisection; PyEphem gives 15:39 UTC | computed; EarthSky and a web-search snippet of ALPO give "Feb 19" (ALPO: 15:45 UT) | A-derived (JPL DE421) + B | VERIFIED |
+| Mars opposition (ecl. longitude diff = 180 deg) | **Fri 19 Feb 2027, 15:44 UTC = 21:13 IST** (geometric; with light-time 15:40 UTC = 21:10 IST) | DE421 bisection; PyEphem gives 15:39 UTC | computed; EarthSky and a web-search snippet of ALPO give "Feb 19" (ALPO: 15:45 UT) | A-derived (JPL DE421) + B | VERIFIED |
 | Opposition by right ascension | Sat 20 Feb 20:49 UTC (a convention that differs by about a day) | DE421, RA(Mars)-RA(Sun)=180 deg | computed | A-derived | NOTE: same event, different definition. Say "19 फ़रवरी" |
-| Closest approach (minimum distance) | **Sat 20 Feb 2027, 00:14 UTC = 05:44 IST** | DE421 minimum, geometric. Light-time-corrected minimum: 00:10 UTC | computed; EarthSky "February 20"; ALPO snippet "00:14 UT" | A-derived + B | VERIFIED |
+| Closest approach (minimum distance) | **Sat 20 Feb 2027, 00:14 UTC = 05:43 IST** | DE421 minimum, geometric. Light-time-corrected minimum: 00:10 UTC | computed; EarthSky "February 20"; ALPO snippet "00:14 UT" | A-derived + B | VERIFIED |
 | Distance at closest approach | **101,415,244 km = 10.14 crore km = 0.6779 AU** | DE421 minimum | computed; ALPO snippet says 101,415,244 km, 0.6779 AU (identical to the km); EarthSky says "101.41 million km" and "63 million miles" | A-derived + B | VERIFIED |
 | Distance at opposition (19 Feb 15:44 UTC) | 101,417,363 km (0.67793 AU) | DE421 | computed | A-derived | VERIFIED. Differs from the minimum by 2,000 km |
 | Distance 18 / 19 / 20 / 21 Feb at 00:00 UTC | 10.148 / 10.143 / 10.142 / 10.143 crore km | DE421 | computed | A-derived | VERIFIED. Flat for days, so "this week" is honest |
@@ -136,7 +136,7 @@ Source: https://en.wikipedia.org/wiki/Mars_Orbiter_Mission (tier B, cites ISRO p
 
 ## 7. Caveats a careful reviewer would raise
 
-1. **Opposition and closest approach are different events (about 8.5 hours apart this year).** Opposition is the Sun-Earth-Mars alignment (Fri 19 Feb 21:14 IST). Closest approach is minimum distance (Sat 20 Feb 05:44 IST). Between them the distance changes by only 2,000 km out of 101 million (0.002%) — a non-event for viewers.
+1. **Opposition and closest approach are different events (about 8.5 hours apart this year).** Opposition is the Sun-Earth-Mars alignment (Fri 19 Feb 21:13 IST). Closest approach is minimum distance (Sat 20 Feb 05:43 IST). Between them the distance changes by only 2,000 km out of 101 million (0.002%) — a non-event for viewers.
 2. **Not a close opposition.** It is an "aphelic" opposition: 1.82 times farther than the 2003 record, 1.76 times farther than 2018, 1.06 times farther than 2025, and the farthest opposition between 2003 and 2037. Mars looks smaller and dimmer than in 2025 (EarthSky). **Do not say "Mars is very close", "closest in years", or "huge".** Safe wording: "सबसे पास आने की रात, पर इस बार का दौर दूर वाला है".
 3. **Jupiter is brighter (-2.4) and 10 deg from Mars; the Moon is 97% lit and 18 deg from Mars.** The viewer may mistake Jupiter for Mars. Mars is the orange one, lower and left of Jupiter, left of Regulus.
 4. **"Red dot, not a star"**: Mars is a planet. It looks orange-red, with iron-oxide dust on the surface. Its light is steady rather than twinkling, though near the horizon it can flicker. It is more orange than red.
@@ -157,7 +157,7 @@ Source: https://en.wikipedia.org/wiki/Mars_Orbiter_Mission (tier B, cites ISRO p
 
 ## 9. RE-CHECK IN PUBLISH WEEK (18 Feb 2027)
 
-- [ ] Re-run the DE421 and PyEphem scripts. Check the opposition time (19 Feb about 21:14 IST) and the closest approach (20 Feb about 05:44 IST).
+- [ ] Re-run the DE421 and PyEphem scripts. Check the opposition time (19 Feb about 21:13 IST) and the closest approach (20 Feb about 05:43 IST).
 - [ ] Open a live planetarium or timeanddate/in-the-sky page for 19 Feb 2027 in Delhi and compare rise, azimuth and altitude (blocked in this sandbox).
 - [ ] Check JPL Horizons for the distance (101,415,244 km expected) and apparent magnitude (V, about -1.2).
 - [ ] Moon phase on the night of 19 Feb: about 97%, Full Moon on 21 Feb 04:53 IST.
@@ -167,3 +167,8 @@ Source: https://en.wikipedia.org/wiki/Mars_Orbiter_Mission (tier B, cites ISRO p
 - [ ] Re-check the Parker Solar Probe record (any newer record) and New Horizons figures.
 - [ ] Confirm the Moon distance (384,400 km) from a NASA fact sheet.
 - [ ] Re-check the "farthest opposition 2003-2037" claim by re-running `hist2.py`.
+
+## Correction after the second engine pass (22 Dec 2026, `research/sky_check.py`)
+- Opposition is **15:43 UTC = 21:13 IST** and closest approach **00:13 UTC = 05:43 IST** (the first pass read DE421's TDB as UTC, one minute off). Distances unchanged (101,415,244 km).
+- The 2018 closest approach was **31 July** (57.59 M km), opposition day 27 July (57.74 M km).
+- At 21:00 IST, 19 Feb, Delhi: Mars alt 37.4 / az 92.1, mag about -1.3; Jupiter alt 47.0 / az 97.9, mag -2.55 (10.4 deg from Mars); Moon alt 54.8, 97.5 % lit, 18.2 deg from Mars; Regulus 4.0 deg from Mars (mag 1.36, fainter than Mars). Engines agree to 0.001 deg (positions) and 0.16 mag (magnitude formulas).

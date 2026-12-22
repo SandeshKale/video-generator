@@ -8,7 +8,7 @@ Publish target: Thu 18 Feb 2027 (evening). Hindi voice-over, English-free on scr
 - **One scale question:** "वो कितनी दूर है?" (how far is the red dot).
 - **One verified calculation, assumptions shown:** 101,415,244 km ÷ 60 km/h ÷ 8,766 h/yr = 192.8 yr (constant 60 km/h, straight line, Mars frozen at its closest distance). Light: 101,415,244 km ÷ 299,792.458 km/s = 338.3 s = 5 min 38 s.
 - **One concrete visual comparison:** the bike on a village road vs a light dot on the same true-scale lane (when light arrives the bike has gone 5.6 km).
-- **Honest caveats preserved:** not a record year (2003: 5.58 crore km, ~1.8x closer), opposition and closest approach are two events (19 Feb 21:14 IST vs 20 Feb 05:44 IST), Jupiter is brighter than Mars that night, the Moon is ~97 % lit, rover clip is illustrative and Mangalyaan was an orbiter.
+- **Honest caveats preserved:** not a record year (2003: 5.58 crore km, ~1.8x closer), opposition and closest approach are two events (19 Feb 21:13 IST vs 20 Feb 05:43 IST), Jupiter is brighter than Mars that night, the Moon is ~97 % lit, rover clip is illustrative and Mangalyaan was an orbiter.
 - Every figure and its tier is in `research/sources.md` (DE421 computation, cross-checked with EarthSky and the ALPO snippet; ISRO / NASA pages unreachable from this sandbox, so they are tier-B and flagged). Publish-week re-check list is at the bottom of that file.
 
 ## Benchmark to beat
