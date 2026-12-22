@@ -57,7 +57,7 @@ EV.append((.05, 'hit'))                                                         
 for j in range(4): EV.append((.35+j*.22, 'tick'))                                     # spectrum rail lighting up
 for n in range(2, NSH): EV += [(S[n-1]+.35, 'pop')]                                   # headline block pops on each slide
 EV.append((SEN['g3b']['toks'][2][1]-.05, 'stamp'))                                    # the doubt stamp "शक?"
-EV.append((SEN['g1b']['toks'][3][1], 'chime'))                                        # Nobel
+EV.append((SEN['g1b']['toks'][6][1], 'hit')); EV.append((SEN['g1b']['toks'][6][1]+.05, 'chime'))                                        # Nobel
 EV += [(SEN['g5a']['a']+.08+.1*i, 'tick') for i in range(8)]                          # eight molecules appear
 EV.append((SEN['g7a']['a']+1.0, 'pop'))                                               # flask enters
 EV.append((SEN['g7b']['a']-.05, 'stamp')); EV.append((SEN['g7b']['a']+.1, 'chime'))   # THIS IS CALLED: Raman effect

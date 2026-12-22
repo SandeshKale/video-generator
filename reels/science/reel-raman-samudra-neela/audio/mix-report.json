@@ -5,5 +5,5 @@
   "min": 13.8,
   "n": 128
  },
- "ebur128": "Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.5 LUFS\n\n  Loudness range:\n    LRA:         3.1 LU\n    Threshold: -34.4 LUFS\n    LRA low:   -16.2 LUFS\n    LRA high:  -13.1 LUFS\n\n  True peak:\n    Peak:       -1.5 dBFS"
+ "ebur128": "Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.5 LUFS\n\n  Loudness range:\n    LRA:         3.2 LU\n    Threshold: -34.4 LUFS\n    LRA low:   -16.3 LUFS\n    LRA high:  -13.1 LUFS\n\n  True peak:\n    Peak:       -1.5 dBFS"
 }

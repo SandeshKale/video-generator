@@ -17,12 +17,13 @@ for i in range(NS):
     if str(n) in CL:
         c=CL[str(n)]; f=c['clip']; ss=c['in']; cy=c.get('cy',127); pp=c.get('pingpong',False)
         vf=GRADE.format(cy=cy)
+        if c.get('sepia'): vf+=',colorchannelmixer=.50:.52:.14:0:.40:.50:.12:0:.28:.40:.10,eq=contrast=1.06:brightness=0.02'
         src=R+f'clips/src/raman-shot{f}.mp4'
         if pp:  # play forward then backward (water/sky only) to cover a long scene without a freeze
             tmp=R+f'build/seg/pp{n:02d}.mp4'
             subprocess.run(['ffmpeg','-v','error','-y','-ss',str(ss),'-t',str(c['len']),'-i',src,'-an','-filter_complex',f"[0:v]{vf},split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0[o]",'-map','[o]','-c:v','libx264','-crf','12','-pix_fmt','yuv420p',tmp],check=True)
             src=tmp; ss=0
-        fc=f"[1:v]{vf if not pp else 'setpts=PTS-STARTPTS'}[v];[0:v][v]overlay=150:300:shortest=1,format=yuv420p"
+        fc=f"[1:v]{vf if not pp else 'setpts=PTS-STARTPTS'}[v];[0:v][v]overlay=150:314:shortest=1,format=yuv420p"
         cmd=['ffmpeg','-v','error','-y','-loop','1','-framerate','30','-i',R+'build/table.png','-ss',str(ss),'-i',src,'-an','-filter_complex',fc,'-frames:v',str(N),'-r','30','-c:v','libx264','-crf','12','-preset','fast','-pix_fmt','yuv420p',out]
     else:
         cmd=['ffmpeg','-v','error','-y','-loop','1','-framerate','30','-i',R+'build/table.png','-frames:v',str(N),'-c:v','libx264','-crf','12','-preset','fast','-pix_fmt','yuv420p',out]
