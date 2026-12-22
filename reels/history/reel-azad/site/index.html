@@ -1,0 +1,102 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Mera naam Azad</title><style>
+@font-face{font-family:'Yatra';font-weight:400;src:url(fonts/yatra-one-devanagari-400-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'Yatra';font-weight:400;src:url(fonts/yatra-one-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2192;font-display:block}
+@font-face{font-family:'JB';font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2022,U+2026,U+2192;font-display:block}
+@font-face{font-family:'Mukta';font-weight:800;src:url(fonts/mukta-devanagari-800-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'Mukta';font-weight:700;src:url(fonts/mukta-devanagari-700-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'Mukta';font-weight:800;src:url(fonts/mukta-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2192;font-display:block}
+@font-face{font-family:'Mukta';font-weight:700;src:url(fonts/mukta-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2192;font-display:block}
+*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#07090d}
+#stage{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#07090d}
+.clip{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;display:none}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,13,.62) 0,rgba(7,9,13,.12) 22%,rgba(7,9,13,0) 45%,rgba(7,9,13,.18) 66%,rgba(7,9,13,.78) 100%)}
+#ov{position:absolute;inset:0}#cap{position:absolute;left:150px;width:768px;top:1356px;text-align:center;font:700 40px/1.4 Mukta;color:#F3EEE2;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.9)}
+#cap .on{color:#FFB347}#cap span{display:inline-block;margin:0 5px}
+.strap{position:absolute;left:150px;top:150px;font:700 26px/1 JB;letter-spacing:.16em;color:#07090d;background:#F59A23;padding:12px 18px}
+.ai{position:absolute;right:162px;top:150px;font:700 22px/1 JB;letter-spacing:.06em;color:#F3EEE2;border:2px solid rgba(243,238,226,.7);padding:10px 14px;background:rgba(7,9,13,.55)}
+.card{position:absolute;background:rgba(7,9,13,.74);border-left:8px solid #F59A23;padding:22px 28px;color:#F3EEE2}
+.lab{font:700 24px/1 JB;letter-spacing:.14em;color:#F59A23}
+.big{font:400 150px/1 Yatra;color:#F3EEE2;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.hd{font:400 76px/1.15 Yatra;color:#F3EEE2}
+.sm{font:700 34px/1.3 Mukta;color:#F3EEE2}
+.blk{display:inline-block;background:#F59A23;color:#07090d;padding:0 16px}
+.row{display:flex;gap:18px;align-items:baseline;margin:10px 0}.row .k{font:700 30px/1 Mukta;color:#9fb0a0;width:250px}.row .v{font:400 72px/1.1 Yatra;color:#F3EEE2}
+.tick{position:absolute;width:10px;height:84px;background:#F3EEE2;border-radius:3px}
+.pill{display:inline-block;font:800 34px/1 Mukta;padding:14px 26px;border-radius:40px;margin:0 8px;color:#07090d}
+</style></head><body><div id="stage"><div id="shade"></div><div id="ov"></div><div id="cap"></div></div>
+<script src="timing.js"></script><script src="clips.js"></script>
+<script>
+(function () {
+var T = window.TIMING, G = T.groups, DUR = T.dur; window.__reelDurationSec = DUR; window.__ready = false;
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function u(t, t0, d) { return clamp((t - t0) / d, 0, 1); }
+function eo(x) { return 1 - Math.pow(1 - x, 3); }
+function back(x) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+var Gm = {}; G.forEach(function (g) { Gm[g.id] = g; });
+function gs(id) { return Gm[id].start; } function ge(id) { return Gm[id].end; }
+function WS(id, sub, k) { var w = Gm[id].words, n = 0; for (var i = 0; i < w.length; i++) if (w[i][0].indexOf(sub) >= 0) { if (n === (k || 0)) return w[i][1]; n++; } window.__ws = (window.__ws || []).concat([id + ':' + sub]); return Gm[id].start; }
+var stage = document.getElementById('stage'), ov = document.getElementById('ov'), cap = document.getElementById('cap');
+function D(cls, css, html) { var e = document.createElement('div'); e.className = cls; e.style.cssText = css || ''; e.innerHTML = html || ''; ov.appendChild(e); e.__d = e.style.display; return e; }
+function show(e, v) { e.style.display = v ? (e.__d || '') : 'none'; }
+function at(e, t, t0, t1, o) { o = o || {}; var on = t >= t0 && t < t1; show(e, on); if (!on) return 0; var p = u(t, t0, o.d || .42), q = back(p), fo = t1 - t < .25 ? (t1 - t) / .25 : 1; e.style.opacity = Math.min(1, p * 3) * fo; e.style.transform = 'translate(0px,' + ((1 - q) * (o.dy == null ? 30 : o.dy)) + 'px)'; return p; }
+// ---------------- footage ----------------
+var VID = {}; Object.keys(window.CLIPS).forEach(function (n) { var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = window.CLIPS[n]; v.className = 'clip'; stage.insertBefore(v, document.getElementById('shade')); VID[n] = v; });
+function whenReady(v) { return new Promise(function (res) { if (v.readyState >= 1) return res(); v.addEventListener('loadedmetadata', function () { res(); }, { once: true }); setTimeout(res, 8000); }); }
+function seekVid(v, tt) { return new Promise(function (res) { var done = false; function f() { if (done) return; done = true; v.removeEventListener('seeked', f); requestAnimationFrame(function () { requestAnimationFrame(res); }); } if (Math.abs(v.currentTime - tt) < 0.002 && v.readyState >= 2) return f(); v.addEventListener('seeked', f); v.currentTime = tt; setTimeout(f, 2500); }); }
+var SC_ = null;
+function SCHED() { // each clip plays forward at 1x from its own start, no scaling; cuts on spoken boundaries
+  var b = function (id) { return gs(id) - .12; };
+  var L = window.PLAN(b, WS, G, DUR); return L; }
+function clipFor(t) { var L = SC_; for (var i = 0; i < L.length; i++) if (t >= L[i][1] && t < L[i][2]) { var e = L[i]; return { n: e[0], tt: (e[3] || 0) + (t - e[1]), a: u(t, e[1], .22) * (i === L.length - 1 ? 1 : clamp((e[2] - t) / .22, 0, 1)) }; } var e2 = L[L.length - 1]; return { n: e2[0], tt: (e2[3] || 0) + (t - e2[1]), a: 1 }; }
+// ---------------- graphics ----------------
+var strap = D('strap', '', 'मेरा नाम आज़ाद'), ai = D('ai', '', 'AI VIDEO · प्रतीकात्मक');
+var c1 = D('card', 'left:150px;top:260px;width:560px', '<div class="lab">1921 · कहानी मशहूर है</div><div class="big" style="font-size:210px">15 <span style="font-size:80px">साल</span></div>');
+var led = D('card', 'left:150px;top:250px;width:768px', '<div class="lab">अदालत में तीन जवाब</div><div class="row"><span class="k">नाम</span><span class="v" id="r1" style="color:#FFB347">आज़ाद</span></div><div class="row"><span class="k">पिता का नाम</span><span class="v" id="r2" style="color:#FFB347">स्वतंत्रता</span></div><div class="row"><span class="k">घर का पता</span><span class="v" id="r3" style="color:#FFB347">जेल</span></div>');
+var tally = D('card', 'left:150px;top:250px;width:768px;height:330px', '<div class="lab">सज़ा · कहा जाता है कि हर कोड़े पर जय</div><div class="hd" style="margin-top:12px">पंद्रह कोड़े</div><div id="tk" style="position:relative;height:90px;margin-top:26px"></div>');
+var ticks = []; for (var ti = 0; ti < 15; ti++) { var tk = document.createElement('div'); tk.className = 'tick'; tk.style.left = (ti * 44 + (ti >= 5 ? 14 : 0) + (ti >= 10 ? 14 : 0)) + 'px'; tk.style.top = '0px'; tk.style.display = 'none'; tally.querySelector('#tk').appendChild(tk); ticks.push(tk); }
+var stu = D('card', 'left:150px;top:250px;width:768px', '<div class="lab">1921 · असहयोग आंदोलन</div><div class="hd" style="margin-top:10px">बनारस का <span class="blk">छात्र</span></div><div class="sm" style="margin-top:12px">संस्कृत कॉलेज · उम्र 15 साल</div>');
+var frd = D('card', 'left:150px;top:250px;width:768px', '<div class="lab">क्रांति की राह</div><div class="hd" style="margin-top:10px">भगत सिंह जैसे <span class="blk">साथी</span></div>');
+var vow = D('card', 'left:150px;top:250px;width:768px', '<div class="lab">कहा जाता है · कसम</div><div class="hd" style="margin-top:10px">कभी <span class="blk">ज़िंदा</span> नहीं पकड़ा जाऊँगा</div>');
+var born = D('card', 'left:150px;top:250px;width:768px', '<div class="lab">जन्म · चंद्रशेखर तिवारी</div><div class="big" style="font-size:130px">23 JUL <span class="blk">1906</span></div><div class="sm" style="margin-top:12px">भाबरा गाँव · मध्य प्रदेश</div>');
+var nm = D('card', 'left:150px;top:260px;width:768px;text-align:center;border-left:none;border-top:8px solid #F59A23', '<div class="lab">वह नाम जो देश की ज़ुबान पर चढ़ा</div><div class="big" style="font-size:210px;margin-top:10px"><span class="blk">आज़ाद</span></div>');
+var dd = D('card', 'left:150px;top:250px;width:768px', '<div class="lab">शहादत</div><div class="big" style="font-size:150px">27 FEB <span class="blk">1931</span></div><div class="sm" style="margin-top:12px">अल्फ़्रेड पार्क · प्रयागराज</div>');
+var park = D('card', 'left:150px;top:260px;width:768px', '<div class="lab">आज, उसी जगह</div><div class="hd" style="margin-top:10px"><span class="blk">चंद्रशेखर आज़ाद</span> पार्क</div>');
+var yr = D('card', 'left:150px;top:250px;width:768px', '<div class="lab">पुण्यतिथि · 27 FEB 2027</div><div class="big" style="font-size:200px"><span id="yn">0</span><span style="font-size:70px">वीं</span></div><div class="sm">1931 से 2027 · छियानवे साल</div>');
+var q = D('card', 'left:150px;top:640px;width:768px', '<div class="hd" style="font-size:64px">15 साल की उम्र में,<br>आप क्या कर रहे थे?</div>');
+var endc = D('', 'left:150px;top:620px;width:768px;text-align:center;display:none', '<img src="profile.jpg" style="width:260px;height:260px;border-radius:50%;border:8px solid #B4F000;box-shadow:0 0 40px rgba(180,240,0,.45)"><div style="font:800 76px/1.1 Mukta;color:#F3EEE2;margin-top:22px;text-shadow:0 4px 18px rgba(0,0,0,.8)">nerdlogic.co</div><div style="margin-top:26px"><span class="pill" style="background:#B4F000">LIKE</span><span class="pill" style="background:#F59A23">SHARE</span><span class="pill" style="background:#F3EEE2">SUBSCRIBE</span></div>');
+var endShade = D('', 'inset:0;background:rgba(7,9,13,.62);display:none', '');
+ov.insertBefore(endShade, ov.firstChild);
+function pagesOf(g) { var n = Gm[g].words.length, out = [], i = 0; while (i < n) { var k = Math.min(6, n - i); if (n - i - k === 1) k = n - i; out.push([i, i + k]); i += k; } return out; }
+function render(t) {
+  var gId = G[0].id; G.forEach(function (g) { if (t >= g.start - .05) gId = g.id; }); var g = Gm[gId];
+  show(strap, true); show(ai, true);
+  at(c1, t, 0, WE_('g1') + .2); 
+  at(led, t, gs('g2'), ge('g2') + .5);
+  ['r1', 'r2', 'r3'].forEach(function (id, i) { var key = ['आज़ाद', 'स्वतंत्रता', 'जेल'][i], el = document.getElementById(id).parentNode; var s0 = WS('g2', key); el.style.opacity = t >= s0 - .05 ? 1 : .12; el.style.transform = 'translateX(' + ((1 - eo(u(t, s0 - .05, .35))) * 40) + 'px)'; });
+  at(tally, t, gs('g3'), ge('g3a') + .5); var ts = WS('g3', 'पंद्रह', 0), te = ge('g3a') - .3; ticks.forEach(function (k, i) { k.style.display = t >= ts + (te - ts) * i / 15 ? 'block' : 'none'; });
+  at(stu, t, gs('g3b'), ge('g3b') + .5);
+  at(born, t, gs('g4'), ge('g4') + .5);
+  at(nm, t, WS('g5', 'आज़ाद'), ge('g5') + .5);
+  at(frd, t, gs('g5b'), ge('g5b') + .5);
+  at(vow, t, gs('g5c'), ge('g5c') + .5);
+  at(dd, t, gs('g6'), ge('g6') + .5);
+  at(park, t, gs('g7'), ge('g7') + .5);
+  var py = at(yr, t, gs('g8'), ge('g8') + .6); document.getElementById('yn').textContent = Math.round(96 * eo(u(t, WS('g8', 'छियानवीं'), 1.1)));
+  at(q, t, WS('g8', 'सोचिए') - .1, ge('g8') + .6);
+  var e0 = WS('g9', 'लाइक') - .2; var on = t >= e0; show(endc, on); show(endShade, on); if (on) { var p = u(t, e0, .5); endc.style.opacity = p; endShade.style.opacity = p; endc.style.transform = 'translateY(' + ((1 - eo(p)) * 30) + 'px)'; endc.querySelectorAll('.pill').forEach(function (pl, i) { var pp = u(t, WS('g9', ['लाइक', 'शेयर', 'सब्सक्राइब'][i]) - .1, .3); pl.style.opacity = pp; pl.style.transform = 'scale(' + (.8 + .2 * back(pp)) + ')'; }); }
+  show(strap, !on); 
+  var cw = g.words, hi = -1; for (var j = 0; j < cw.length; j++) if (t >= cw[j][1] - .02) hi = j;
+  var showc = t >= g.start - .05 && t <= g.end + .35; cap.style.opacity = showc ? 1 : 0;
+  var pg = pagesOf(gId), pi = 0; for (var q2 = 0; q2 < pg.length; q2++) if (hi >= pg[q2][0]) pi = q2;
+  var key = gId + ':' + pi + ':' + hi; if (cap.__k !== key) { cap.__k = key; cap.innerHTML = cw.map(function (w, i) { return (i >= pg[pi][0] && i < pg[pi][1]) ? '<span class="' + (i === hi ? 'on' : '') + '">' + w[0] + '</span>' : ''; }).join(' '); }
+}
+function WE_(id) { return Gm[id].words[Gm[id].words.length - 1][2]; }
+window.__seek = function (t) {
+  if (!SC_) SC_ = SCHED(); render(t); var cf = clipFor(t);
+  Object.keys(VID).forEach(function (n) { VID[n].style.display = (cf.n === n) ? 'block' : 'none'; });
+  var v = VID[cf.n]; v.style.opacity = cf.a;
+  return whenReady(v).then(function () { return seekVid(v, Math.min(Math.max(0, cf.tt), (v.duration || 6) - .05)); });
+};
+Promise.all(['800 44px Mukta', '700 30px Mukta', '120px Yatra', '700 26px JB'].map(function (f) { return document.fonts.load(f, 'आज़ाद स्वतंत्रता 23 JUL 1906 27 FEB nerdlogic.co 0123 LIKE → ·'); })).then(function () { Promise.all(Object.keys(VID).map(function (n) { return whenReady(VID[n]); })).then(function () { window.__ready = true; window.__seek(0); }); }).catch(function () { window.__ready = true; render(0); });
+})();
+</script></body></html>
