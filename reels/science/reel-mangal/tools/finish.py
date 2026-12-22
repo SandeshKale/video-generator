@@ -183,12 +183,13 @@ for i, (t0, ch, gain, tag) in enumerate(secs):
         for ch_i, det in ((0, .0013), (1, -.0013)): put2(BED, bowed(f, d, .20 * g_ * gain, det), t0, 1.0, -1.0 + 2.0 * ch_i)
     put2(REV, bowed(top, d, .06 * gain, 0), t0, 1.0, (-.4 if i % 2 else .4))
 # outro: resolved D major pad swelling after the last word, plus the bright motif
-put2(BED, bowed(146.83, 2.6, .13), T_OUT, 1.0, -.8); put2(BED, bowed(220.0, 2.6, .11), T_OUT, 1.0, .8)
-put2(BED, bowed(293.66, 2.6, .10), T_OUT, 1.0, -.4); put2(BED, bowed(370.0, 2.6, .09), T_OUT, 1.0, .4)
+_od = max(2.6, DUR - T_OUT + .3)      # the end card can hold for several seconds after the last word: sustain the resolved chord to the end
+put2(BED, bowed(146.83, _od, .13), T_OUT, 1.0, -.8); put2(BED, bowed(220.0, _od, .11), T_OUT, 1.0, .8)
+put2(BED, bowed(293.66, _od, .10), T_OUT, 1.0, -.4); put2(BED, bowed(370.0, _od, .09), T_OUT, 1.0, .4)
 # sub drone D1 + A1, breathing, from frame 0 (a hole is cut into it before the impact)
 sub = subtone(36.71, DUR + 1, .8) + subtone(55.0, DUR + 1, .22) * (1 + .3 * np.sin(2 * np.pi * .09 * T(DUR + 1))); put2(BED, sub[:N], 0, 1.0, 0)
 # soft heartbeat pulse (not while the bike runs or the light travels)
-PULSE = [(0.0, gs('g4') - .3, .55), (gs('g7'), ge('g9') + .2, .35), (gs('g10'), T_OUT, .4), (I_IMPACT + .05, gs('g7') - .3, .45)]
+PULSE = [(0.0, gs('g4') - .3, .55), (gs('g7'), ge('g9') + .2, .35), (gs('g10'), T_OUT, .4), (T_OUT + .8, DUR - .8, .3), (I_IMPACT + .05, gs('g7') - .3, .45)]
 bt = 0.0; k = 0
 while bt < DUR - .5:
     for (a, b, lvl) in PULSE:
@@ -246,7 +247,7 @@ if t_y1 - t_y0 < .8: t_y0 = t_y1 - .9
 for i in range(9): u = i / 8; hard(FX, tick(1800 - 500 * u, 1.0), t_y0 + (t_y1 - t_y0 - .05) * u, .38, .2)
 hard(FXR, bell(466.16, 2.4, 1.0), t_y1, .4, 0); ev('g5-2220', 'g5', 'साल 2220', t_y1, 'short roll + low bell', '"2220" year lands on the odometer')
 # g6 light: sweep, bell on first "5", rewind on "purana", hole, impact
-T_HOLE = .4; T_SWEEP = 3.38; t_sw0 = max(gs('g6') - .8, I_IMPACT - T_SWEEP); t_sw1 = I_IMPACT - T_HOLE
+T_HOLE = .4; T_SWEEP = 3.38; t_sw0 = max(t_y1 - .3, I_IMPACT - T_SWEEP); t_sw1 = I_IMPACT - T_HOLE
 hard(FX, riser(t_sw1 - t_sw0, 220, 5200, 1.0, .9), t_sw0, .55, 0); ev('g6-sweep', 'g6', 'light dot departs', t_sw0, 'light-speed rising sweep', f'light dot leaves Earth on the true-scale lane (×100 time compression), arrives at t={I_IMPACT:.2f} ({I_IMPACT - t_sw0:.2f} s run)')
 t_5 = wk('g6', '5'); hard(FXR, bell(2093.0, 1.5, 1.0), t_5, .4, .2); ev('g6-5min', 'g6', '5 मिनट 38 सेकंड', t_5, 'bright bell', 'clock 5:38 starts / "5 मिनट 38 सेकंड" readout')
 hard(FX, thump(.3, 140, 70, 1.0), I_IMPACT, .75, 0); hard(FX, clang(1.0, 1.0), I_IMPACT, .75, 0); hard(FXR, glass(1760.0, 2.2, 1.0), I_IMPACT + .02, .4, 0)
@@ -290,7 +291,10 @@ for i, (nm, sub_, f) in enumerate((('LIKE', 'लाइक|लाईक|like', 11
 t_nl = wk('g11', 'nerdlogic|नर्डलॉजिक'); ev('g11-handle', 'g11', 'nerdlogic.co', t_nl, '(no cue; the motif waits for the last word)', 'handle chip is already on the end card')
 # outro motif after the very last word: D F# A D6 F# A bright arpeggio + bell + a last boom
 for i, f in enumerate((293.66, 440.0, 587.33, 739.99, 880.0, 1174.7)): hard(FXR, glass(f, 2.8, 1.0), T_OUT + .02 + i * .11, .30 - .01 * i, -.5 + .2 * i)
-hard(FXR, bell(1174.7, 2.6, 1.0), T_OUT + .7, .26, 0); hard(FX, boom(1.4, 90, 36, 1.0), T_OUT, .5, 0); ev('g11-outro', 'g11', 'after last word', T_OUT, 'bright resolved outro motif (D major) + sub', 'end card holds; last visual pulse; page may fade the loop-echo here')
+hard(FXR, bell(1174.7, 2.6, 1.0), T_OUT + .7, .26, 0);
+if DUR - T_OUT > 5.0:
+    for i, f in enumerate((587.33, 880.0, 1174.7)): hard(FXR, glass(f, 2.4, 1.0), T_OUT + 3.1 + i * .16, .16, .3 - .3 * i)
+hard(FX, boom(1.4, 90, 36, 1.0), T_OUT, .5, 0); ev('g11-outro', 'g11', 'after last word', T_OUT, 'bright resolved outro motif (D major) + sub', 'end card holds; last visual pulse; page may fade the loop-echo here')
 # soft tap + airy swish on every picture cut (page cuts, if audio/cuts.json exists)
 CUTS = json.load(open(A + '/cuts.json')) if os.path.exists(A + '/cuts.json') else []
 for c in CUTS: hard(FX, click(.04, 2000, 7000, 1.0), c, .3, 0); hard(FX, lp(sweepnoise(.4, lambda u: 1500 + 2500 * u, .5), 3500) * np.sin(np.pi * np.linspace(0, 1, int(.4 * SR))) ** 2, c - .22, .12, 0)
@@ -300,14 +304,14 @@ t_all = np.arange(N) / SR
 hole = np.ones(N, 'float32'); hs = int((I_IMPACT - T_HOLE) * SR); he = int(I_IMPACT * SR); hole[hs:he] = 0; hole = uniform_filter1d(hole, int(.03 * SR)).astype('float32')
 act_d = np.maximum.reduce([act, _sh(act, int(.12 * SR)), _sh(act, int(.25 * SR)), _sh(act, -int(.12 * SR))]); act_d[int(LAST_END * SR):int((LAST_END + .2) * SR)] = 1
 m_act = uniform_filter1d(act_d, int(.14 * SR)); m_slow = uniform_filter1d(m_act, int(.3 * SR))
-DUCK = float(os.environ.get('DUCK', '.88')); duck = 1 - DUCK * m_act
+DUCK = float(os.environ.get('DUCK', '.78')); duck = 1 - DUCK * m_act
 side_rev = revverb(REV[0], REV[1], 2.6, 1.0); fx_rev = revverb(FXR[0], FXR[1], 2.2, 1.0)
 def mid(x): return band(x, 1200, 4500)
 bedL = BED[0] + .7 * side_rev[0] + .35 * REV[0]; bedR = BED[1] + .7 * side_rev[1] + .35 * REV[1]
 def split_duck(x):
     lo = lp(x, 130, 2); hi = x - lo; hi = hi - .75 * mid(hi) * m_act
     return (lo * (1 - DUCK_LO * m_act) + hi * duck) * hole
-DUCK_LO = float(os.environ.get('DUCK_LO', '.9'))
+DUCK_LO = float(os.environ.get('DUCK_LO', '.88'))
 bedL = split_duck(bedL); bedR = split_duck(bedR)
 _bm = (bedL + bedR) / 2; _k = int(.017 * SR); _side = np.concatenate([np.zeros(_k, 'float32'), _bm[:-_k]]); _side = hp(_side, 400)      # earshot: nearly mono -> decorrelated side on the bed
 bedL = bedL + .6 * _side; bedR = bedR - .6 * _side
@@ -315,7 +319,7 @@ engL = lp(ENG[0], 320) * (1 - .62 * m_act); engR = lp(ENG[1], 320) * (1 - .62 * 
 fxduck = 1 - .55 * uniform_filter1d(act_d, int(.06 * SR))                    # anchored hits keep ~45%; the cap below protects the ratio
 fxL = (FX[0] + .8 * fx_rev[0] + .3 * FXR[0]) * fxduck; fxR = (FX[1] + .8 * fx_rev[1] + .3 * FXR[1]) * fxduck
 # the sweep is part of FX; the hole cuts everything except the impact itself (which starts at I_IMPACT)
-G_BED = float(os.environ.get('BED', '.24')); G_FX = float(os.environ.get('FX', '.36')); G_ENG = float(os.environ.get('ENG', '.3'))
+G_BED = float(os.environ.get('BED', '.34')); G_FX = float(os.environ.get('FX', '.36')); G_ENG = float(os.environ.get('ENG', '.3'))
 mixL = G_BED * bedL + G_ENG * engL + G_FX * fxL; mixR = G_BED * bedR + G_ENG * engR + G_FX * fxR
 # fade the bed's final 0.25 s so the file ends clean (exactly 60.00 s)
 endf = np.ones(N, 'float32'); endf[-int(.3 * SR):] = np.linspace(1, 0, int(.3 * SR)); mixL *= endf; mixR *= endf
@@ -325,11 +329,11 @@ if os.environ.get('DEBUG'):
     sp = act > .5; rr = lambda x: 20 * np.log10(np.sqrt((x[sp] ** 2).mean()) + 1e-9)
     print('speech-frame rms dBFS: voice %.1f bed %.1f eng %.1f fx %.1f | gap-frame bed %.1f' % (rr(voice), rr(G_BED * (bedL + bedR) / 2), rr(G_ENG * (engL + engR) / 2), rr(G_FX * (fxL + fxR) / 2), 20 * np.log10(np.sqrt(((G_BED * bedL)[~sp] ** 2).mean()) + 1e-9)))
 # measured cap: others (music+SFX) never exceed voice - TCAP dB in a 125 ms window while the voice is speaking
-TCAP = float(os.environ.get('TCAP', '18.5')); WC = int(.25 * SR); HC = int(.02 * SR)
+TCAP = float(os.environ.get('TCAP', '17')); WC = int(.25 * SR); HC = int(.02 * SR)
 def cap_pass(mL, mR, target):
     """slide the SAME 250 ms windows the report uses; wherever the voice is present and music+SFX are closer than `target` dB, pull them down over the whole window"""
     oth_ = (mL + mR) / 2; ev_ = np.sqrt(uniform_filter1d(voice ** 2, WC) + 1e-14)[::HC]; eo_ = np.sqrt(uniform_filter1d(oth_ ** 2, WC) + 1e-14)[::HC]
-    need = np.where(ev_ >= .25 * V50, np.minimum(1.0, ev_ * 10 ** (-target / 20) / eo_), 1.0)
+    need = np.where(ev_ >= float(os.environ.get('CAPTH', '.15')) * V50, np.minimum(1.0, ev_ * 10 ** (-target / 20) / eo_), 1.0)
     need = minimum_filter1d(need, int((.25 + .14) / .02) | 1); g = np.interp(np.arange(N), np.arange(len(need)) * HC, need).astype('float32')
     g = uniform_filter1d(g, int(.05 * SR)).astype('float32'); return mL * g, mR * g
 vr_win = np.sqrt(uniform_filter1d(voice ** 2, WC) + 1e-14); V50 = float(np.median(vr_win[::int(.125 * SR)][vr_win[::int(.125 * SR)] > .05 * vr_win.max()]))
