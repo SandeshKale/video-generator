@@ -35,3 +35,13 @@ Global: star dots + star-trail arcs (rotation = f(t)), 10-tick progress, shutter
 - clip02: checked at 1:1 over its whole window: only a blank pale curved sticker shape on the mount, no readable characters; no ink patch added. clip17 only used 0-2.55 s. All clips tagged "AI वीडियो".
 - Mono tags raised to 24-26 px (slit tags, plate tags, source line, chart degrees 22). Instrument Serif has no Devanagari (fallback Khand). Moon on the chart is enlarged (labelled by the legend, not to scale).
 - Frame 0 composed (headline, ring, slit, caption). End card holds >= 2.5 s fully built if the last group ends near 57+ s.
+
+## Reviewer-fix pass (hook / moon / rover / layout)
+- Scene 1: full headline "सितारा नहीं. / मंगल." from t=0 (no "?"); brighter glowing red dot + steady pulsing ring (r 72, dashed r 92) at t=0; lock at 3.61 s only tightens the ring, pulses the dot and the headline (accent, not first appearance).
+- Scene 9 Moon: Sun position computed in JS from the date/time (alt -37.0, az 277.7); bright-limb angle toward the Sun in chart coords = 83.5 deg (almost straight up, since Sun and Moon are in nearly the same vertical circle); 97.5 % lit from SKY.moon.fraction, with a shaded far limb (the true dark crescent is ~1.5 px).
+- Scene 8: rover clip17 removed; clip03 window 3.0-5.8 s, tag "मंगल की सतह · AI वीडियो (प्रतीकात्मक)". Scene 3 now uses clip03 at 0-2.7 s (different window).
+- Scene 6 Mars slit: disk scaled to .50-.54 inside the slit on a black field, tag "दूरबीन से (प्रतीकात्मक) · AI वीडियो" above the -5:38 bar.
+- Scene 11: slit window moved to clip22 rows 240-680 (no person visible, dot clear of the roundel).
+- Layout: headlines of scenes 3, 7, 9, 10 moved ~20 px down; "257 x चंद्रमा तक की दूरी" moved clear of the slit arch; "NOT TO SCALE / पैमाना नहीं" on one line; slit hairline flush with x 150-918; mono SVG labels 24 px, tags 26 px.
+- Year odometer is linear in time; label "1 सेकंड ≈ 92 साल" is exact.
+- overlay-lint 0.25 s: 0 findings. Lane x200 sync unchanged (26.39 -> 28.04 s).

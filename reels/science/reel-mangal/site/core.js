@@ -60,7 +60,7 @@ function vseek(o, x) {
 // ---- the Dome Slit: arch-top footage window, chalk hairline, declination ruler, reticle ticks ----
 // o: {x,y,w,h,n,ry,ox,oy,tag,tag2}   upd(t, clipTime, y0, scale)  (y0 = clip row at slit top, scale about (ox,oy) in clip px)
 function slit(par, o) {
-  var w = o.w || 768, h = o.h, ry = o.ry || 120, g = 10, c = D('slit', 'left:' + (o.x == null ? 150 : o.x) + 'px;top:' + o.y + 'px;width:' + w + 'px;height:' + h + 'px', '', par, 1);
+  var w = o.w || 768, h = o.h, ry = o.ry || 120, g = 0, c = D('slit', 'left:' + (o.x == null ? 150 : o.x) + 'px;top:' + o.y + 'px;width:' + w + 'px;height:' + h + 'px', '', par, 1);
   var win = D('sl-win', 'width:' + w + 'px;height:' + h + 'px;border-radius:' + (w / 2) + 'px ' + (w / 2) + 'px 0 0 / ' + ry + 'px ' + ry + 'px 0 0', '', c, 1);
   var v = document.createElement('video'); v.muted = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = 'clips/shot' + o.n + '.webm'; v.style.cssText = 'position:absolute;left:0;top:0;width:768px;height:1366px;transform-origin:' + (o.ox || 384) + 'px ' + (o.oy || 683) + 'px'; win.appendChild(v); VIDS.push(v);
   var vo = { v: v, last: -1 };
@@ -91,16 +91,16 @@ function plate(par, x, y, w, h, tag, o) {
 function eyebrow(par, txt) { return D('eb', '', '<b></b>' + txt, par); }
 function head(par, top, html, sz, col, left) { return D('hd', 'left:' + (left == null ? 150 : left) + 'px;top:' + top + 'px;font-size:' + (sz || 100) + 'px;color:' + (col || C.chalk), html, par); }
 // lock ring: wanders (dashed, searching), then springs onto the target at tLock; returns {set(t,cx,cy)}
-function lockRing(par, tLock, R0, Rl) {
+function lockRing(par, tLock, R0, Rl, still) {
   var g = S('g', {}, par), a = S('circle', { r: 20, fill: 'none', stroke: C.rust, 'stroke-width': 4 }, g), b = S('circle', { r: 30, fill: 'none', stroke: C.rust, 'stroke-width': 3, 'stroke-dasharray': '10 9' }, g), ticks = [];
   for (var i = 0; i < 4; i++) ticks.push(S('line', { stroke: C.rust, 'stroke-width': 4, 'stroke-linecap': 'round' }, g));
   return {
     g: g, set: function (t, cx, cy, tIn) {
       var s = u(t, tLock, .5), k = t < tLock ? 0 : back(s), vis = tIn == null ? 1 : u(t, tIn, .3);
-      var wob = t < tLock ? 1 : 0, ex = wob * (Math.sin(t * 2.3) * 46 + Math.sin(t * 5.1) * 14), ey = wob * (Math.cos(t * 1.9) * 40 + Math.sin(t * 4.3) * 12);
-      var r = t < tLock ? R0 * (.86 + .14 * Math.sin(t * 3.2)) : lerp(R0, Rl, clamp(k, 0, 1.4)), x = cx + ex, y = cy + ey;
+      var wob = (t < tLock && !still) ? 1 : 0, ex = wob * (Math.sin(t * 2.3) * 46 + Math.sin(t * 5.1) * 14), ey = wob * (Math.cos(t * 1.9) * 40 + Math.sin(t * 4.3) * 12);
+      var r = t < tLock ? R0 * (still ? .92 + .08 * Math.sin(t * 4.2) : .86 + .14 * Math.sin(t * 3.2)) : lerp(R0, Rl, clamp(k, 0, 1.4)), x = cx + ex, y = cy + ey;
       set(g, { transform: 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')', opacity: vis });
-      set(a, { r: r.toFixed(1), 'stroke-opacity': t < tLock ? .0 : 1 }); set(b, { r: (r + 20 + (t < tLock ? 0 : 0)).toFixed(1), transform: 'rotate(' + (t * (t < tLock ? 40 : -26)).toFixed(1) + ')', 'stroke-opacity': t < tLock ? .55 : 1 });
+      set(a, { r: r.toFixed(1), 'stroke-opacity': t < tLock ? (still ? .7 : 0) : 1 }); set(b, { r: (r + 20 + (t < tLock ? 0 : 0)).toFixed(1), transform: 'rotate(' + (t * (t < tLock ? 40 : -26)).toFixed(1) + ')', 'stroke-opacity': t < tLock ? (still ? .9 : .55) : 1 });
       for (var i = 0; i < 4; i++) { var an = i * Math.PI / 2 + (t < tLock ? t * .8 : 0), r1 = r + 6, r2 = r + (t < tLock ? 16 : 30 * (1 - .4 * clamp(1 - s * 2, 0, 1))); set(ticks[i], { x1: (Math.cos(an) * r1).toFixed(1), y1: (Math.sin(an) * r1).toFixed(1), x2: (Math.cos(an) * r2).toFixed(1), y2: (Math.sin(an) * r2).toFixed(1) }); }
     }
   };
