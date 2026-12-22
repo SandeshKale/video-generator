@@ -51,9 +51,9 @@ Previous reel `reel-grahan-mauni-amavasya` (Eclipse): independent review H7 S8 M
 | C g3 | 9.9-14.1 | AI video clip (shot03) | strike-out + stamp type objects |
 | D g4 | 14.1-19.5 | AI video clip (shot10) | SVG boom-gate, note card |
 | E g5 | 19.5-23.5 | AI video clip (shot12) | faith chips, dashed orbit |
-| F g6 | 23.5-28.3 | AI video clip (shot07, cropped to the shrine) | question card, countdown ring |
+| F g6 | 23.5-28.3 | AI video clip (shot11, glacier and cairns; shot07 dropped because of garbled script on the cloth) | question card, countdown ring |
 | H g7 | 28.3-33.9 | AI video clip (shot05) | river flow lines (SVG) |
-| I g8 | 33.9-40.5 | AI video clip (shot06 then shot11) | SVG kora loop + odometer |
+| I g8 | 33.9-40.5 | AI video clip (shot06, slow push) | SVG kora loop + odometer |
 | J g9 | 40.5-44.0 | AI video clip (shot01, slow push) | choice panels, counter |
 | K g10 | 44.0-49.1 | AI video clip (shot08, cropped) | date card, chat bubbles |
 | L g11 | 49.1-60 | nerdlogic logo end card over dimmed shot01 | recap rows, buttons |

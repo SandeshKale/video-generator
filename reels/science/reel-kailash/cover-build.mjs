@@ -32,7 +32,7 @@ const polyK = peak(kX, yK, 285, [10, -6, 12, -4]);   // Kailash: cleaner pyramid
 const contours = [0.2, 0.4, 0.6, 0.8].map(f => `<path d="M0 ${BASE - 480 * f} Q 270 ${BASE - 480 * f - 30} 540 ${BASE - 480 * f} T 1080 ${BASE - 480 * f}" fill="none" stroke="#EAF4F8" stroke-opacity=".07" stroke-width="2"/>`).join('');
 
 const html = `<!doctype html><meta charset=utf-8><style>
-@font-face{font-family:'Tk';font-weight:700;src:url(site/fonts/teko-devanagari-700-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'Tk';font-weight:700;src:url(site/fonts/noto-sans-devanagari-devanagari-700-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
 @font-face{font-family:'Tk';font-weight:700;src:url(site/fonts/teko-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2212;font-display:block}
 :root{--ink:#0C1722;--ice:#EAF4F8;--sa:#F6A21E;--cy:#3CC4E8;--rd:#E2452B}
 *{margin:0;padding:0;box-sizing:border-box}
