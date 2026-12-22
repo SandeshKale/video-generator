@@ -57,7 +57,10 @@ for t0 in (G['g1']['start'] + 1.6, G['g8']['start'], G['g8']['start'] + 1.3):
 fx = {k: n1(load(f'{A}/sfx/{k}.wav')) for k in ('cut_hit_rumble', 'fit_bell_small_bell', 'hover_tick_mid', 'logo_sting_soft_bloom', 'mallet_marimba', 'pro_pop_in_round', 'pro_shimmer_m2', 'pro_sub_drop_soft', 'pro_tap_soft', 'pro_whoosh_big_windy', 'reverse_swell_short', 'whoosh_fast_crisp')}
 sfx = np.zeros(N, 'float32')
 SLOT = 2.5
-for i in range(1, 24): put(sfx, fx['pro_tap_soft'], i * SLOT - .01, .35); put(sfx, fx['whoosh_fast_crisp'], i * SLOT - .28, .16)   # every 2.5 s picture cut
+def _spoken(t0, t1): return any(w[1] - .05 < t1 and w[2] + .05 > t0 for k in G for w in G[k]['words'])
+for i in range(1, 24):
+    if not _spoken(i * SLOT - .03, i * SLOT + .1): put(sfx, fx['pro_tap_soft'], i * SLOT - .01, .35)
+    if not _spoken(i * SLOT - .3, i * SLOT - .1): put(sfx, fx['whoosh_fast_crisp'], i * SLOT - .28, .16)   # cut-grid sounds never sit on a spoken word   # every 2.5 s picture cut
 put(sfx, fx['cut_hit_rumble'], .05, .35)                                             # hook title lands
 put(sfx, fx['pro_whoosh_big_windy'], 2.45, .12)                                       # jet takeoff (slot 1)
 put(sfx, fx['pro_whoosh_big_windy'], 9 * SLOT - .05, .35)                            # aerial shot (slot 9)
