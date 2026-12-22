@@ -11,14 +11,13 @@ ${font('BD', FD + '/baloo-2/baloo-2-devanagari-800-normal.woff2', 800)}${font('B
 *{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;background:#B5452B;overflow:hidden}
 #c{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#C9573A 0,#B5452B 55%,#8F3420 100%);overflow:hidden}
 canvas{position:absolute;left:0;top:0}
-.t1{position:absolute;left:0;width:1080px;top:380px;text-align:center;font-family:BD,BL;font-weight:800;font-size:232px;line-height:1.05;color:#FBF8F0;text-shadow:0 10px 0 #1D1712,0 14px 40px rgba(0,0,0,.45)}
+.t1{position:absolute;left:0;width:1080px;top:440px;text-align:center;font-family:BD,BL;font-weight:800;font-size:232px;line-height:1.05;color:#FBF8F0;text-shadow:0 10px 0 #1D1712,0 14px 40px rgba(0,0,0,.45)}
 .t1 span{display:inline-block;background:#E3A93B;color:#1D1712;padding:0 34px;margin-top:8px;text-shadow:none;transform:rotate(-2deg);box-shadow:10px 10px 0 #1D1712}
 .dt{position:absolute;left:0;width:1080px;top:1325px;text-align:center;font-family:SE;font-size:50px;letter-spacing:.08em;color:#FBF8F0;text-shadow:0 4px 0 #1D1712}
-.chip{position:absolute;left:790px;top:1420px;width:170px;height:170px;border-radius:50%;border:10px solid #E3A93B;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5);background:#1D1712}
+.chip{position:absolute;left:760px;top:1380px;width:200px;height:200px;border-radius:50%;border:10px solid #E3A93B;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5);background:#1D1712}
 .chip img{width:100%;height:100%;object-fit:cover}
 </style></head><body><div id=c><canvas id=cv width=1080 height=1920></canvas>
 <div class=t1>एक चुटकी<br><span>नमक</span></div>
-<div class=dt>12 MAR 1930 · 24 DAYS</div>
 <div class=chip><img src="${prof}"></div></div>
 <script>
 const cv=document.getElementById('cv'),g=cv.getContext('2d');
