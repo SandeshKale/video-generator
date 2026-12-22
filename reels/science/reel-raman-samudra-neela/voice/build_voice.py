@@ -50,7 +50,7 @@ def sim(u, v): return float(torch.nn.functional.cosine_similarity(u, v, dim=0))
 m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32)
 wh = WhisperModel('medium', device='cpu', compute_type='int8', cpu_threads=4)
 _tok = wh.hf_tokenizer; SUP = [-1] + [i for i in range(_tok.get_vocab_size()) if re.search(r'[0-9०-९]', _tok.decode([i]))]
-LAT = [('nobel','नोबेल'),('nature','नेचर'),('prism','प्रिज़्म'),('spectroscope','स्पेक्ट्रोस्कोप'),('nerdlogic','नर्ड लॉजिक'),('nerd logic','नर्ड लॉजिक'),('like','लाइक'),('share','शेयर'),('subscribe','सब्सक्राइब'),('boring','बोरिंग'),('c v','सी वी'),('cv','सी वी')]
+LAT = [(r'\.co','डॉट सी ओ'),('nobel','नोबेल'),('nature','नेचर'),('prism','प्रिज़्म'),('spectroscope','स्पेक्ट्रोस्कोप'),('nerdlogic','नर्ड लॉजिक'),('nerd logic','नर्ड लॉजिक'),('like','लाइक'),('share','शेयर'),('subscribe','सब्सक्राइब'),('boring','बोरिंग'),('c v','सी वी'),('cv','सी वी')]
 def norm_heard(t):
     for k, v in LAT: t = re.sub(k, ' ' + v + ' ', t, flags=re.I)
     return t

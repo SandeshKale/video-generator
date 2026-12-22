@@ -7,7 +7,7 @@ S=json.load(open(R+'build/S.json'))['S']; NS=len(S)-1
 # scene -> (clip file, in-point s, crop y in the 480x854 source for the 4:5 window, speed)
 CL=json.load(open(R+'tools/clipmap.json'))
 os.makedirs(R+'build/seg',exist_ok=True)
-GRADE="crop=480:600:0:{cy},scale=800:1000:flags=lanczos,unsharp=5:5:0.4:3:3:0.0,eq=contrast=1.03:saturation=0.98,fps=30"
+GRADE="setpts=PTS-STARTPTS,crop=480:600:0:{cy},scale=800:1000:flags=lanczos,unsharp=5:5:0.4:3:3:0.0,eq=contrast=1.03:saturation=0.98,fps=30"
 FR=lambda t:round(t*30)
 segs=[]
 for i in range(NS):
@@ -22,7 +22,7 @@ for i in range(NS):
             tmp=R+f'build/seg/pp{n:02d}.mp4'
             subprocess.run(['ffmpeg','-v','error','-y','-ss',str(ss),'-t',str(c['len']),'-i',src,'-an','-filter_complex',f"[0:v]{vf},split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0[o]",'-map','[o]','-c:v','libx264','-crf','12','-pix_fmt','yuv420p',tmp],check=True)
             src=tmp; ss=0
-        fc=f"[1:v]{vf if not pp else 'null'}[v];[0:v][v]overlay=140:300:shortest=1,format=yuv420p"
+        fc=f"[1:v]{vf if not pp else 'setpts=PTS-STARTPTS'}[v];[0:v][v]overlay=140:300:shortest=1,format=yuv420p"
         cmd=['ffmpeg','-v','error','-y','-loop','1','-framerate','30','-i',R+'build/table.png','-ss',str(ss),'-i',src,'-an','-filter_complex',fc,'-frames:v',str(N),'-r','30','-c:v','libx264','-crf','12','-preset','fast','-pix_fmt','yuv420p',out]
     else:
         cmd=['ffmpeg','-v','error','-y','-loop','1','-framerate','30','-i',R+'build/table.png','-frames:v',str(N),'-c:v','libx264','-crf','12','-preset','fast','-pix_fmt','yuv420p',out]
