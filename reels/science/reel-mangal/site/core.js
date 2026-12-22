@@ -98,7 +98,7 @@ function lockRing(par, tLock, R0, Rl, still) {
     g: g, set: function (t, cx, cy, tIn) {
       var s = u(t, tLock, .5), k = t < tLock ? 0 : back(s), vis = tIn == null ? 1 : u(t, tIn, .3);
       var wob = (t < tLock && !still) ? 1 : 0, ex = wob * (Math.sin(t * 2.3) * 46 + Math.sin(t * 5.1) * 14), ey = wob * (Math.cos(t * 1.9) * 40 + Math.sin(t * 4.3) * 12);
-      var r = t < tLock ? R0 * (still ? .92 + .08 * Math.sin(t * 4.2) : .86 + .14 * Math.sin(t * 3.2)) : lerp(R0, Rl, clamp(k, 0, 1.4)), x = cx + ex, y = cy + ey;
+      var r = t < tLock ? (still && t < 1.5 ? lerp(R0 * 2.1, R0, eo(clamp(t / 1.5, 0, 1))) : R0 * (still ? .92 + .08 * Math.sin(t * 4.2) : .86 + .14 * Math.sin(t * 3.2))) : lerp(R0, Rl, clamp(k, 0, 1.4)), x = cx + ex, y = cy + ey;
       set(g, { transform: 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')', opacity: vis });
       set(a, { r: r.toFixed(1), 'stroke-opacity': t < tLock ? (still ? .7 : 0) : 1 }); set(b, { r: (r + 20 + (t < tLock ? 0 : 0)).toFixed(1), transform: 'rotate(' + (t * (t < tLock ? 40 : -26)).toFixed(1) + ')', 'stroke-opacity': t < tLock ? (still ? .9 : .55) : 1 });
       for (var i = 0; i < 4; i++) { var an = i * Math.PI / 2 + (t < tLock ? t * .8 : 0), r1 = r + 6, r2 = r + (t < tLock ? 16 : 30 * (1 - .4 * clamp(1 - s * 2, 0, 1))); set(ticks[i], { x1: (Math.cos(an) * r1).toFixed(1), y1: (Math.sin(an) * r1).toFixed(1), x2: (Math.cos(an) * r2).toFixed(1), y2: (Math.sin(an) * r2).toFixed(1) }); }
@@ -121,6 +121,7 @@ T.groups.forEach(function (g) {
     var pun = /[,।?!:]$/.test(w[0]) && len > 16, last = i === ws.length - 1, nxt = ws[i + 1] ? stripP(ws[i + 1][0]) : '', brk = pun || (len > 36 && !POST[nxt]) || len > 50 || last;
     if (brk) { var carry = []; if (!pun && !last) while (cur.length > 2 && FW[stripP(cur[cur.length - 1][0])]) carry.unshift(cur.pop()); CH.push({ w: cur, a: cur[0][1], g: g.id, len: cur.reduce(function (q, x) { return q + x[0].length + 1; }, 0) }); cur = carry; len = carry.reduce(function (q, x) { return q + x[0].length + 1; }, 0); }
   });
+  var gcs = CH.filter(function (q) { return q.g === g.id; }); if (gcs.length > 1) { var ll = gcs[gcs.length - 1], pp = gcs[gcs.length - 2]; if (ll.w.length <= 2 && pp.len + ll.len <= 52) { pp.w = pp.w.concat(ll.w); pp.len += ll.len; CH.splice(CH.indexOf(ll), 1); } }
 });
 CH[0].a = Math.min(CH[0].a, 0);   // caption is on screen at t = 0
 CH.forEach(function (c, i) { var nx = CH[i + 1]; c.b = nx ? Math.min(nx.a, c.w[c.w.length - 1][2] + .9) : DUR; });

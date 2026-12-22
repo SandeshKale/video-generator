@@ -28,7 +28,7 @@ Score: low sub drone D1/A1 from frame 0; bowed open-fifth pad changing per group
 | 19.85 | g4 | मंगल की ओर | forward whoosh (soft) | arrow / road points toward Mars |
 | 21.25 | g5 | तक़रीबन … 193 | tick roll ends on bell+thump at the end of "193" | year odometer 2027→2220 rolls; "193" lands at t=22.43 |
 | 24.73 | g5 | साल 2220 | short roll + low bell | "2220" year lands on the odometer |
-| 26.39 | g6 | light dot departs | light-speed rising sweep | light dot leaves Earth on the true-scale lane at "रोशनी" (printed ×204 time compression), arrives at t=28.04 (1.66 s run) |
+| 26.39 | g6 | light dot departs | light-speed rising sweep | light dot leaves Earth on the true-scale lane at "रोशनी" (printed ×200 (338.3 s ÷ 200 = 1.69 s) time compression), arrives at t=28.04 (1.66 s run) |
 | 26.70 | g6 | 5 मिनट 38 सेकंड | bright bell | clock 5:38 starts / "5 मिनट 38 सेकंड" readout |
 | 27.64 | g6 | before impact | 0.4 s silence in bed and sweep | dot is in its last stretch before Mars; page keeps motion going |
 | 28.04 | g6 | end of "सेकंड" | single clean impact (after a 0.4 s hole in the whole bed) | light dot reaches Mars (flash), clock reads 5:38 |

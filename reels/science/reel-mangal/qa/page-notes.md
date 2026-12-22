@@ -45,3 +45,12 @@ Global: star dots + star-trail arcs (rotation = f(t)), 10-tick progress, shutter
 - Layout: headlines of scenes 3, 7, 9, 10 moved ~20 px down; "257 x चंद्रमा तक की दूरी" moved clear of the slit arch; "NOT TO SCALE / पैमाना नहीं" on one line; slit hairline flush with x 150-918; mono SVG labels 24 px, tags 26 px.
 - Year odometer is linear in time; label "1 सेकंड ≈ 92 साल" is exact.
 - overlay-lint 0.25 s: 0 findings. Lane x200 sync unchanged (26.39 -> 28.04 s).
+
+## Second-review fix pass (render 994c06dd)
+- S1 hook: glow core now a radial-gradient halo (r≈26 px, pulsing) + bright 4 px core; designed move in 0.1–1.8 s: a rust reticle line + crosshair sweeps from the headline's "मंगल." down to the dot (pure f(t)), while the ring contracts from 2.1×R0 (≈150 px) to lock size by 1.5 s; lock snap at 3.61 s unchanged.
+- S2: compass reduced to 4 ticks + single 'पू' label (no 'उ'/'द'/'प' letters, so no collision with 'सूर्य' or 'पूर्व से ज़रा उत्तर'); Sun/line appear by A+0.25 s.
+- S9: horizon label 'क्षितिज', rust east marker and compass ticks arrive at A+0.15–0.3 s; a cyan altitude hairline sweeps the chart continuously (plus the existing azimuth scan).
+- S6: lower slit placeholder is live from scene start (cyan scan hairline, pulsing dashed border, tag '12 · दूरबीन से मंगल') until Mars opens on 'यानी'.
+- 'पूरब' → 'पूर्व' on the end-card recap; no 'पूरब' remains.
+- Caption chunker: a trailing chunk of ≤2 words (e.g. 'पर था।') is merged into the previous chunk when total ≤52 chars.
+- overlay-lint 0.25 s: 0 findings (240 samples). `__miss` empty. timing.js/audio untouched.
