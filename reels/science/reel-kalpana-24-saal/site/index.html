@@ -193,7 +193,7 @@ ovEl(0, DUR + .1, life, function (t, e) {
 (function () {
   var t1 = sb(1) - .3;
   var w = H('div', null, null, 'left:150px;top:900px;width:768px');
-  H('div', 'serif', 'दो बार<br>अंतरिक्ष गई।', 'font-size:104px;color:#eef1f8;text-shadow:0 6px 24px rgba(0,0,0,.85);line-height:1.1', w);
+  H('div', 'serif', 'दो बार<br>अंतरिक्ष गयीं।', 'font-size:104px;color:#eef1f8;text-shadow:0 6px 24px rgba(0,0,0,.85);line-height:1.1', w);
   H('div', 'serif', '<span style="color:#ffb347">लौटीं सिर्फ़ एक बार।</span>', 'font-size:60px;margin-top:14px;text-shadow:0 4px 18px rgba(0,0,0,.9)', w);
   ovEl(0, t1, w, function (t, e) { e.style.opacity = 1; fadeOut(e, t, t1, .3); e.style.transform = 'translateY(' + (-6 * u(t, 0, t1)) + 'px)'; });
   var rs = H('div', null, null, 'left:641px;top:322px;width:660px;height:300px;transform-origin:0 0;transform:scale(.42)');
@@ -201,7 +201,7 @@ ovEl(0, DUR + .1, life, function (t, e) {
   function ring(cx, closed) { var C = 2 * Math.PI * 110; var back = SV('circle', { cx: cx, cy: 150, r: 110, fill: 'none', stroke: 'rgba(238,241,248,.18)', 'stroke-width': 3 }, svg); var arc = SV('circle', { cx: cx, cy: 150, r: 110, fill: 'none', stroke: closed ? '#7fd8f5' : '#ffb347', 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-dasharray': C, 'stroke-dashoffset': C, transform: 'rotate(-90 ' + cx + ' 150)' }, svg); return [arc, C]; }
   var r1 = ring(170, true), r2 = ring(490, false);
   var n1 = H('div', 'serif', '1', 'position:absolute;left:110px;top:92px;width:120px;text-align:center;font-size:96px', rs), n2 = H('div', 'serif', '2', 'position:absolute;left:430px;top:92px;width:120px;text-align:center;font-size:96px;color:#ffb347', rs);
-  var l1 = H('div', 'mono', 'लौटीं', 'position:absolute;left:90px;top:282px;width:160px;text-align:center;font-size:22px;color:#7fd8f5;letter-spacing:.06em', rs); l1.style.fontFamily = 'ND,sans-serif';
+  var l1 = H('div', 'mono', 'लौटीं', 'position:absolute;left:70px;top:286px;width:200px;text-align:center;font-size:46px;color:#7fd8f5;letter-spacing:.06em', rs); l1.style.fontFamily = 'ND,sans-serif';
   var dot = SV('circle', { cx: 490, cy: 40, r: 9, fill: '#ffd89a' }, svg);
   ovEl(0, t1, rs, function (t, e) {
     e.style.opacity = 1; fadeOut(e, t, t1, .3);
@@ -419,7 +419,7 @@ window.__seek = function (t) {
   return updPlacements(t);
 };
 var faces = ['700 40px SD', '700 40px SL', '600 40px SD', '700 40px ND', '600 40px ND', '600 40px IN', '500 40px JM', '700 40px JM'];
-var txt = 'कल्पना चावला करनाल अंतरिक्ष गईं लौटीं सिर्फ़ बार चंडीगढ़ पंजाब इंजीनियरिंग टेक्सास आर्लिंगटन कोलोराडो पीएच.डी. पायलट रोबोटिक कोलंबिया नवंबर जनवरी फ़रवरी प्रयोग क्रू क्षुद्रग्रह मेडिकल कॉलेज गवर्नमेंट साल लाइक शेयर सब्सक्राइब विज्ञान टेक कहानियाँ 0123456789 STS-107 Kalpanachawla nerdlogic.co KALPANA CHAWLA Rick Husband William McCool Michael Anderson Ilan Ramon David Brown Laurel Clark °→+·';
+var txt = 'कल्पना चावला करनाल अंतरिक्ष गयीं पायीं लौटीं सिर्फ़ बार चंडीगढ़ पंजाब इंजीनियरिंग टेक्सास आर्लिंगटन कोलोराडो पीएच.डी. पायलट रोबोटिक कोलंबिया नवंबर जनवरी फ़रवरी प्रयोग क्रू क्षुद्रग्रह मेडिकल कॉलेज गवर्नमेंट साल लाइक शेयर सब्सक्राइब विज्ञान टेक कहानियाँ 0123456789 STS-107 Kalpanachawla nerdlogic.co KALPANA CHAWLA Rick Husband William McCool Michael Anderson Ilan Ramon David Brown Laurel Clark °→+·';
 Promise.all(faces.map(function (f) { return document.fonts.load(f, txt); })).catch(function () { }).then(function () { return document.fonts.ready; })
   .then(function () { return Promise.all(PL.map(function (p) { return new Promise(function (r) { if (p.v.readyState >= 1) r(); else p.v.addEventListener('loadedmetadata', r, { once: true }); setTimeout(r, 15000); }); }).concat([new Promise(function (r) { var im = document.querySelector('img'); if (!im || im.complete) r(); else { im.onload = r; im.onerror = r; } })])); })
   .then(function () { return window.__seek(0); }).then(function () { window.__ready = true; });
