@@ -297,7 +297,7 @@ function line(n, k) { return H('div', null, null, 'height:1.5px;width:' + n + 'p
 // 12-14: budget card. "रिपोर्ट्स के मुताबिक" is INSIDE the card and shows before the figure, always.
 (function () {
   var t0 = WS('g6', 0) - .1, t1 = sb(14) + .05;
-  var body = '<div class="mt" style="font-size:36px;color:#7FA3B8">रिपोर्ट्स के मुताबिक</div><div id="bn" class="rz" style="font-size:72px;margin-top:4px">₹350–425 करोड़</div><div class="ms" style="font-size:32px;color:#D4A24C">बजट</div><div id="bo" class="ms" style="font-size:32px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(212,162,76,.4)">मेकर्स: ऑफ़िशियल आँकड़ा नहीं</div>';
+  var body = '<div class="mt" style="font-size:36px;color:#7FA3B8">रिपोर्ट्स के मुताबिक</div><div id="bn" class="rz" style="font-size:72px;margin-top:4px">₹350–425 करोड़</div><div class="ms" style="font-size:32px;color:#D4A24C">अनुमानित, पक्का नहीं</div><div id="bo" class="ms" style="font-size:32px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(212,162,76,.4)">मेकर्स: ऑफ़िशियल आँकड़ा नहीं</div>';
   var w = plate('बजट', body, 'left:150px;top:215px;width:780px');
   ovEl(t0, t1, w, function (t, e) {
     unfold(e, t, t0);
