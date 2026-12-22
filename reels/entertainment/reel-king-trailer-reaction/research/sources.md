@@ -19,6 +19,7 @@ Tiers: A = official / verbatim from the official page or handle; B = single repu
 | 10 | Languages: Hindi original; Tamil and Telugu releases planned | "हिंदी, तमिल और तेलुगु में" (hedge: "planned") | B | Wikipedia |
 | 11 | Reportedly inspired by Léon: The Professional (1994) | Skip or "रिपोर्ट्स के मुताबिक़ Léon से प्रेरित" | B (reported) | Wikipedia |
 | 12 | Early fan/press reaction: Suhana Khan drew much attention; some found trailer crowded; Atlee, Karan Johar praised it | Only as "सोशल मीडिया पर रिएक्शन बँटे हुए हैं" | B | India.com, Daily Jagran, Particle (search summaries), 17 Dec 2026 |
+| 14 | Genre: Indian Hindi-language action thriller (Wikipedia lead sentence and categories "Hindi-language action thriller films"; read 22 Dec 2026 via the Wikipedia raw page) | "रिपोर्ट्स के मुताबिक़ यह एक एक्शन थ्रिलर है" | B | en.wikipedia.org/wiki/King_(2026_film), 22 Dec 2026 |
 | 13 | Title reveal + first look came 2 Nov 2025 (SRK's 60th birthday) | Optional context | B | Wikipedia, Onmanorama via search |
 
 ## 2. What the trailer itself shows (confirmable only partly)

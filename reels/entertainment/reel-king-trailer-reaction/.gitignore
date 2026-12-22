@@ -14,3 +14,4 @@ voice/*.log
 voice/pid
 qa/frames/
 build/slices2
+build/slice_*.mp4

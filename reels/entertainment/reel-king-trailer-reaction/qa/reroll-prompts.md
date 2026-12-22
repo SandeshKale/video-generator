@@ -1,0 +1,11 @@
+# King trailer reaction — Grok re-roll prompts (for the Drive folder "King - trailer reaction")
+
+The two weakest axes (Realism 6, and Hook/Story 7) are limited by the 12 Grok clips, not by the edit.
+Format for every re-roll: 9:16, 6 s, 24 fps, no audio, no on-screen text, no logos, no real brand names.
+House rule: ultrarealistic live-action footage, handheld/cinema camera, natural skin with pores and uneven sheen (no airbrushed or glossy look), correct gravity, hands and feet in real contact with surfaces.
+
+1. **Shot 14 (jeep, clip 12) — rubbery flip.** "A dark SUV drives fast along a night dock road, brakes hard and slides sideways in a controlled drift, headlights sweeping across containers, sparks off the tarmac, real vehicle weight and suspension, tyres staying on the ground, no flipping, no morphing, handheld chase camera, rain-wet asphalt."
+2. **Shot 12/15 (clip 20, fans) — face warping at ~5.5 s.** "Four young Indian friends outside a lit cinema at night, cheering and one raising a phone, held on a locked-off medium shot for the whole 6 seconds, faces stay stable and in focus, natural skin, no face morphing, genuine laughter, shallow depth of field, real hand and phone contact."
+3. **Hook shot 1/2 (clip 01 and 22) — airbrushed, bloody close-up.** "Handheld medium shot of a rugged man in a dark leather coat walking toward camera through smoke and sparks in a dim warehouse, rim light from the left, natural matte skin with pores, no gloss, no blood, footsteps planted correctly on the floor, subtle camera push-in." (Keep cast anonymous if rights are a concern.)
+4. **Close-ups of named actors (clips 02, 03, 09, 15).** Rights/likeness risk: replace with non-identifiable cinema-style close-ups (silhouettes, hands, eyes in shadow, posters from behind) if the creator does not hold permission to animate those real people's likenesses. Prompt pattern: "Slow push-in on a woman's hands tying a scarf in a dim backstage corridor, natural skin texture, soft practical lights, no face visible."
+5. **Shot 11 (harbour wall, clip 17) — weakest motion.** "Waves hit a stone harbour wall at dusk, spray rising and falling, a lone figure far away on the wall, handheld wide shot with slight natural sway, real water physics."

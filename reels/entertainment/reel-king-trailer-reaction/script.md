@@ -31,7 +31,7 @@ Previous reel (Dune stillsuit): footage + canvas overlay, 20 shots, 7-axis 8/8/8
 | 7 Synth score + SFX (code-made), cloned voice | whole |
 
 ## Script (168 words) — see `script.json`
-g1 hook (SRK/rose) · g2 dates + director (cinema) · g3 assassin/protégé (silhouettes) · g4 first pairing + genre (neon) · g5 Abhishek reported villain · g6 cast · g7 music + languages · g8 reactions split (fans) · g9 AI disclosure · g10 vote question · g11 like/share/subscribe.
+g1 hook (SRK/rose; 22 Dec rework: "…पर इसमें पक्का क्या है, और सिर्फ़ रिपोर्टेड क्या?" so the hook asks the question the ledger answers) · g2 dates + director (cinema) · g3 assassin/protégé (silhouettes) · g4 first pairing + genre (neon) · g5 Abhishek reported villain · g6 cast · g7 music + languages · g8 reactions split (fans) · g9 AI disclosure · g10 vote question · g11 like/share/subscribe.
 
 ## Audio brief
 Cue-switching code-made score: tense groove (hook), brass-less stab pad for the cast beats, a "hole" before the vote, bright resolve on the end card; SFX on each slam, ticket-punch ticks, clock ticks. Mix target: voice over bed median ≥ 17 dB, min ≥ 13 dB; −14 LUFS. Not auditioned by ear.

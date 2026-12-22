@@ -21,7 +21,7 @@ MERGE = {'ट':'त','ठ':'थ','ड':'द','ढ':'ध','ष':'स','श':'स'
 def skel(t):
     t = re.sub(r'[़्ँंःा-ौ॑-॔।,.?!\'"’‘ \-—]', '', t); return ''.join(MERGE.get(c, c) for c in t)
 # key words that must be heard (spoken forms): repo, EMI, the three amounts, floating, fixed, RBI, FD, subscribe, brand
-TERMS = {'g1': ['किंग|किन्ग|किंघ|king', 'शाहरुख|शाहरूख|शाहरुक|शाह रुख', 'सुहाना|सुहाना|सुहान', 'अभिषेक|अभिशेक|अभिषेख|अबिशेक|अभीशेक|अबिषेक|अभिसेक|अभीषेक', 'बच्चन|बचन|बच्छन|बच्चान|बच्चं|बच्चण'],
+TERMS = {'g1': ['किंग|किन्ग|किंघ|king', 'पक्का|पक्का|पका|पक्क', 'रिपोर्टेड|रिपोर्टड|रिपोर्ट'],
          'g2': ['पंद्रह|पन्द्रह|पंदरह|15|पंद्रा|पंद्राइ|पंदल|पन्द्रा|पंद्र', 'चौबीस|चौबिस|24', 'दिसंबर|दिसम्बर|डिसेंबर', 'सिद्धार्थ|सिद्धार्त|सिधार्थ|सिद्धार्थान|सिधार्थान|सिद्धार्तान', 'आनंद|आनन्द|आनन|आनंद'],
          'g3': ['असैसिन|असासिन|असैसीन|असेसिन|असेसीन|एसेसिन', 'शागिर्द|शगिर्द|शागिर्ध|शागिरद', 'रिपोर्ट'],
          'g4': ['एक्शन|ऐक्शन|एक्सन', 'थ्रिलर|ट्रिलर|थ्रीलर', 'पहली बार'],
@@ -50,7 +50,7 @@ def sim(u, v): return float(torch.nn.functional.cosine_similarity(u, v, dim=0))
 m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32)
 wh = WhisperModel('medium', device='cpu', compute_type='int8', cpu_threads=4)
 _tok = wh.hf_tokenizer; SUP = [-1] + [i for i in range(_tok.get_vocab_size()) if re.search(r'[0-9०-९]', _tok.decode([i]))]
-LAT = [('vote','वोट'),('hit','हिट'),('miss','मिस'),('comment','कमेंट'),('trailer','ट्रेलर'),('illustration','इलस्ट्रेशन'),('video','वीडियो'),('videos','वीडियो'),('thriller','थ्रिलर'),('social media','सोशल मीडिया'),('reaction','रिएक्शन'),('reactions','रिएक्शन'),('music','म्यूजिक'),('film','फिल्म'),('king','किंग'),('like','लाइक'),('share','शेयर'),('subscribe','सब्सक्राइब'),('nerd logic','नर्ड लॉजिक'),('nerdlogic','नर्ड लॉजिक'),('thriller','थ्रिलर'),('action','एक्शन'),('ai','एआई')]
+LAT = [('reported','रिपोर्टेड'),('vote','वोट'),('hit','हिट'),('miss','मिस'),('comment','कमेंट'),('trailer','ट्रेलर'),('illustration','इलस्ट्रेशन'),('video','वीडियो'),('videos','वीडियो'),('thriller','थ्रिलर'),('social media','सोशल मीडिया'),('reaction','रिएक्शन'),('reactions','रिएक्शन'),('music','म्यूजिक'),('film','फिल्म'),('king','किंग'),('like','लाइक'),('share','शेयर'),('subscribe','सब्सक्राइब'),('nerd logic','नर्ड लॉजिक'),('nerdlogic','नर्ड लॉजिक'),('thriller','थ्रिलर'),('action','एक्शन'),('ai','एआई')]
 def norm_heard(t):
     for k, v in LAT: t = re.sub(k, ' ' + v + ' ', t, flags=re.I)
     return t

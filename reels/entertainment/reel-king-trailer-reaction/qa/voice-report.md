@@ -23,3 +23,7 @@ Notes (honest):
 - Pause gaps between groups are 0.3-0.5 s (the brief's 0.55-0.95 s would push the voice past 60 s: 53.0 s of raw speech + 4.7 s of injected pauses ends at 59.4 s). Silence 31 %, a stop >= 0.4 s every 2.7 s.
 - The end card sits over the last sentence (the CTA is spoken while the card is on screen, ~5.9 s).
 - **Not auditioned by ear** (no audio playback here): one human listen needed for g2 (dates), g3 (असैसिन), g6 (cast names), g7 (म्यूज़िक सचिन-जिगर) and g11 (brand).
+
+
+## 22 Dec 2026 rework — g1 re-rolled
+Hook line g1b changed to "पर इसमें पक्का क्या है, और सिर्फ़ रिपोर्टेड क्या?" (the hook now asks the question the ledger answers). g1 re-recorded from the same accepted opening take (speed 1.0): Whisper coverage 1.00, 2.73 words/s, similarity 0.971. Pauses re-injected (13, +4.7 s), mix re-run: voice over bed median 19.0 dB, p10 16.2, min 14.3 dB (target 13); -14.0 LUFS, -1.5 dBTP on the mix. Whisper heard 'पस पक्का' and 'रिपोटेड' (spelling noise; all script words present). **Not auditioned by ear.** Human listen still needed: g1 (पक्का/रिपोर्टेड), g2 dates, g3 असैसिन, g6 cast names, g7 सचिन-जिगर, g11 brand.
