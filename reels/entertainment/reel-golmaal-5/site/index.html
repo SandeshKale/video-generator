@@ -82,15 +82,15 @@ var SHOTS = [
  { f: 's09', off: 3.4, tint: '#a898d0', sc: 1.12, drift: .04, dark: .18 },          // 1  villain teaser, darkened silhouette
  { f: 's02', off: 0.3, tint: '#ffe0d0', sc: 1.04, drift: .05 },                     // 2  old cinema, projector beam
  { f: 's20', off: 0.3, tint: '#fff0dc', sc: 1.04, drift: .04 },                     // 3  audience laughing
- { f: 's05', off: 0.2, tint: '#ffeedd', sc: 1.06, drift: .03 },                     // 4  car chaos
+ { f: 's05', off: 1.0, tint: '#ffeedd', sc: 1.06, drift: .03 },                     // 4  car chaos (grounded window 1.0-3.4 s; the car is airborne at 0-0.5 s and from 3.5 s)
  { f: 's03', off: 0.3, tint: '#fff2e4', sc: 1.04, drift: .04 },                     // 5  mansion slapstick
  { f: 's07', off: 0.0, tint: '#fff0e0', sc: 1.04, drift: .04 },                     // 6  homecoming hug
  { f: 's15', off: 0.2, tint: '#f6f0e6', sc: 1.05, drift: .04 },                     // 7  jeep road trip
  { f: 's14', off: 0.2, tint: '#ffe8cf', sc: 1.04, drift: .05 },                     // 8  bungalow, no people
  { f: 's07', off: 3.0, tint: '#ffe6d6', sc: 1.16, flip: true, drift: .03 },         // 9  hug, mirrored punch-in
- { f: 's09', off: 0.3, tint: '#ece0ff', sc: 1.04, drift: .04 },                     // 10 villain placeholder walks in
- { f: 's09', off: 2.9, tint: '#ffd6ea', sc: 1.32, flip: true, oy: 60, drift: .04 }, // 11 villain placeholder punch-in
- { f: 's05', off: 1.8, tint: '#ffe9d2', sc: 1.08, flip: true, drift: .03 },         // 12 car lands, dust
+ { f: 's09', off: 0.3, tint: '#ece0ff', sc: 1.04, drift: .04, dark: .5 },                     // 10 villain placeholder walks in
+ { f: 's09', off: 2.9, tint: '#ffd6ea', sc: 1.32, flip: true, oy: 60, drift: .04, dark: .5 }, // 11 villain placeholder punch-in
+ { f: 's05', off: 1.0, tint: '#ffe9d2', sc: 1.16, flip: true, drift: .02 },         // 12 car chaos, mirrored punch-in (grounded window 1.0-3.4 s)
  { f: 's12', off: 0.2, tint: '#fff0e2', sc: 1.04, drift: .04 },                     // 13 three lookalikes pointing
  { f: 's17', off: 0.2, tint: '#fff0de', sc: 1.04, drift: .04 },                     // 14 dinner chaos
  { f: 's03', off: 3.0, tint: '#ffe4ea', sc: 1.14, flip: true, drift: .03 },         // 15 slapstick, mirrored
@@ -126,7 +126,7 @@ SHOTS.forEach(function (o, i) {
   if (o.dark) H('div', null, null, 'position:absolute;inset:0;background:#1B0F1F;opacity:' + o.dark, d);
   PL.push({ d: d, v: v, o: o });
 });
-var FADE = .14;
+var FADE = .05;
 function seekVid(v, tt) { return new Promise(function (res) { if (!v.duration) { res(); return; } tt = Math.min(Math.max(tt, 0), v.duration - .06); if (Math.abs(v.currentTime - tt) < 1e-3) { res(); return; } var f = function () { v.removeEventListener('seeked', f); res(); }; v.addEventListener('seeked', f); v.currentTime = tt; }); }
 function updPlacements(t) {
   var jobs = [];
@@ -184,7 +184,7 @@ function ticketIn(el, t, a, t1) { pop(el, t, a); exitF(el, t, t1); }
 // 1: villain teaser
 (function () {
   var a = cue(1, WS('g1', 12)), t1 = sb(1) + .05;
-  var b = burst('mg', '<div class="yd" style="font-size:62px;line-height:1.1">नया<br>विलेन?</div>', 380, 380, 'left:170px;top:760px');
+  var b = burst('mg', '<div class="yd" style="font-size:62px;line-height:1.1">रहस्यमयी<br>एंट्री?</div>', 380, 380, 'left:170px;top:760px');
   ovEl(sa(1), t1, b, function (t, e) { spin(e, t, a, -7); exitF(e, t, t1); });
 })();
 // 2: title ticket + date chip
@@ -260,25 +260,25 @@ function ticketIn(el, t, a, t1) { pop(el, t, a); exitF(el, t, t1); }
 // 10: Akshay Kumar name card, with the placeholder disclaimer
 (function () {
   var t1 = sb(10) + .05;
-  var w = tkt('dk', '<div class="lab" style="color:#FF2E88">गैंग के सामने</div><div class="yd" style="font-size:80px">अक्षय कुमार</div>', null, 'left:150px;top:300px');
-  ovEl(sa(10), t1, w, function (t, e) { ticketIn(e, t, cue(10, WS('g5', 6)), t1); });
+  var w = tkt('dk', '<div class="lab" style="color:#FF2E88">ट्रेलर में नहीं दिखे</div><div class="yd" style="font-size:80px">अक्षय कुमार</div>', null, 'left:150px;top:300px');
+  ovEl(sa(10), t1, w, function (t, e) { ticketIn(e, t, cue(10, WS('g5', 3)), t1); });
   var d = H('div', 'kd', 'प्रतीकात्मक AI दृश्य · असली लुक नहीं', 'left:150px;top:560px;font-size:30px;font-weight:600;color:#FFF4E0;background:rgba(27,15,31,.78);padding:6px 14px 2px;border-radius:8px;border:2px solid rgba(255,46,136,.7);white-space:nowrap');
-  ovEl(sa(10), t1, d, function (t, e) { ticketIn(e, t, cue(10, WS('g5', 6)) + .15, t1); });
+  ovEl(sa(10), t1, d, function (t, e) { ticketIn(e, t, cue(10, WS('g5', 3)) + .15, t1); });
 })();
 // 11: reportedly a comic villain
 (function () {
   var t1 = sb(11) + .05;
-  var b = burst('', '<div class="kd" style="font-size:34px;line-height:1.05">रिपोर्ट्स के<br>मुताबिक</div>', 270, 270, 'left:612px;top:250px');
-  ovEl(sa(11), t1, b, function (t, e) { spin(e, t, cue(11, WS('g5', 8)), -6); exitF(e, t, t1); });
-  var w = tkt('mg', '<div class="yd" style="font-size:80px">कॉमिक विलेन?</div>', null, 'left:150px;top:900px');
-  ovEl(sa(11), t1, w, function (t, e) { ticketIn(e, t, cue(11, WS('g5', 12)), t1); });
+  var b = burst('', '<div class="kd" style="font-size:34px;line-height:1.05">मेकर्स ने<br>छुपा रखा</div>', 270, 270, 'left:612px;top:250px');
+  ovEl(sa(11), t1, b, function (t, e) { spin(e, t, cue(11, WS('g5', 9)), -6); exitF(e, t, t1); });
+  var w = tkt('mg', '<div class="yd" style="font-size:80px">ट्रेलर में नहीं!</div>', null, 'left:150px;top:900px');
+  ovEl(sa(11), t1, w, function (t, e) { ticketIn(e, t, cue(11, WS('g5', 6)), t1); });
   var d = H('div', 'kd', 'प्रतीकात्मक AI दृश्य · असली लुक नहीं', 'left:150px;top:1070px;font-size:30px;font-weight:600;color:#FFF4E0;background:rgba(27,15,31,.78);padding:6px 14px 2px;border-radius:8px;border:2px solid rgba(255,46,136,.7);white-space:nowrap');
   ovEl(sa(11), t1, d, function (t, e) { e.style.opacity = eo(u(t, sa(11), sa(11) + .2)); exitF(e, t, t1); });
 })();
 // 12: gang vs villain
 (function () {
   var t1 = sb(12) + .05;
-  var w = tkt('', '<div class="yd" style="font-size:78px">गैंग <span style="color:#FF2E88">बनाम</span> विलेन?</div>', null, 'left:150px;top:300px');
+  var w = tkt('', '<div class="yd" style="font-size:78px">अक्षय <span style="color:#FF2E88">कहाँ</span> हैं?</div>', null, 'left:150px;top:300px');
   ovEl(sa(12), t1, w, function (t, e) { ticketIn(e, t, sa(12) + .15, t1); });
 })();
 // 13: three Laxmans together
@@ -306,13 +306,13 @@ function ticketIn(el, t, a, t1) { pop(el, t, a); exitF(el, t, t1); }
 // 16: tomorrow in cinemas
 (function () {
   var t1 = sb(16) + .05;
-  var w = tkt('mg', '<div class="lab" style="color:#FFD23F">कल से</div><div class="yd" style="font-size:72px">सिनेमाघरों में</div>', '<div class="bg" style="font-size:22px">JAN</div><div class="bg" style="font-size:56px;margin-top:4px">08</div>', 'left:150px;top:300px');
+  var w = tkt('mg', '<div class="lab" style="color:#FFD23F">ट्रेलर आ गया</div><div class="yd" style="font-size:72px">अक्षय गायब!</div>', '<div class="bg" style="font-size:22px">JAN</div><div class="bg" style="font-size:56px;margin-top:4px">08</div>', 'left:150px;top:300px');
   ovEl(sa(16), t1, w, function (t, e) { ticketIn(e, t, cue(16, WS('g7', 0)), t1); });
 })();
 // 17: friend, foe or the biggest golmaal
 (function () {
   var t1 = sb(17) + .05;
-  var O = [['दोस्त?', '', 6, 150, 300], ['दुश्मन?', 'mg', 8, 420, 420], ['या गोलमाल?', 'dk', 13, 220, 560]];
+  var O = [['दोस्त?', '', 5, 150, 300], ['दुश्मन?', 'mg', 6, 420, 420], ['या गोलमाल?', 'dk', 7, 220, 560]];
   O.forEach(function (o) {
     var w = tkt(o[1], '<div class="yd" style="font-size:60px">' + o[0] + '</div>', null, 'left:' + o[3] + 'px;top:' + o[4] + 'px');
     ovEl(sa(17), t1, w, function (t, e) { ticketIn(e, t, cue(17, WS('g7', o[2])), t1); });
@@ -321,20 +321,20 @@ function ticketIn(el, t, a, t1) { pop(el, t, a); exitF(el, t, t1); }
 // 18: the question
 (function () {
   var t1 = sb(18) + .05;
-  var w = tkt('', '<div class="yd" style="font-size:66px;width:585px;line-height:1.15">अक्षय गैंग को <span style="color:#d0145f">हरा पाएँगे?</span></div>', '<div class="bg" style="font-size:80px">?</div>', 'left:150px;top:300px');
-  ovEl(sa(18), t1, w, function (t, e) { ticketIn(e, t, cue(18, WS('g8', 0)), t1); });
+  var w = tkt('', '<div class="yd" style="font-size:66px;width:585px;line-height:1.15">अक्षय को ट्रेलर से <span style="color:#d0145f">क्यों छुपाया?</span></div>', '<div class="bg" style="font-size:80px">?</div>', 'left:150px;top:300px');
+  ovEl(sa(18), t1, w, function (t, e) { ticketIn(e, t, cue(18, WS('g8', 4)), t1); });
 })();
 // 19: comment
 (function () {
   var t1 = sb(19) + .05;
   var b = burst('', '<div class="kd" style="font-size:44px;line-height:1.05">कमेंट में<br>बताओ</div>', 340, 340, 'left:370px;top:330px');
-  ovEl(sa(19), t1, b, function (t, e) { spin(e, t, cue(19, WS('g8', 9)), -6); exitF(e, t, t1); });
+  ovEl(sa(19), t1, b, function (t, e) { spin(e, t, cue(19, WS('g8', 11)), -6); exitF(e, t, t1); });
 })();
 // 20: send to a friend
 (function () {
   var t1 = sb(20) + .05;
   var w = tkt('mg', '<div class="yd" style="font-size:66px">दोस्त को भेजो</div><div class="kd" style="font-size:38px;color:#FFD23F">जो गोलमाल का फ़ैन है</div>', '<div class="bg" style="font-size:60px">&gt;</div>', 'left:150px;top:300px');
-  ovEl(sa(20), t1, w, function (t, e) { ticketIn(e, t, cue(20, WS('g8', 12)), t1); });
+  ovEl(sa(20), t1, w, function (t, e) { ticketIn(e, t, cue(20, WS('g8', 14)), t1); });
 })();
 // 21: loop echo, release date stamp
 (function () {
@@ -346,7 +346,7 @@ function ticketIn(el, t, a, t1) { pop(el, t, a); exitF(el, t, t1); }
 (function () {
   var t1 = sb(22) + .1;
   var row = H('div', null, null, 'left:150px;top:330px;width:780px;display:flex;gap:22px'); row.dataset.d = 'flex';
-  var B = [['लाइक', 22, 200], ['शेयर', 23, 200], ['सब्सक्राइब', 25, 310]];
+  var B = [['लाइक', 24, 200], ['शेयर', 25, 200], ['सब्सक्राइब', 27, 310]];
   var els = B.map(function (b) { return H('div', 'kd', b[0], 'width:' + b[2] + 'px;height:104px;border-radius:52px;background:#FFF4E0;color:#1B0F1F;font-size:44px;display:flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:0 10px 20px rgba(0,0,0,.5)', row); });
   ovEl(sa(22), t1, row, function (t, e) {
     e.style.opacity = eo(u(t, sa(22), sa(22) + .2));

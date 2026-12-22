@@ -50,7 +50,11 @@ for k in range(int(DUR / beat)):                                                
     if k % 4 == 0 or k % 4 == 2: put(music, dha(.5, .5), tb)
     if k % 4 == 1: put(music, dha(.35, .3), tb + beat / 2)
 SLOT = 2.5
-for i in range(1, 24): put(sfx, fx['pro_tap_soft'], i * SLOT - .01, .5); put(sfx, fx['whoosh_fast_crisp'], i * SLOT - .28, .22)   # every 2.5 s picture cut
+_TL = json.load(open(A + '/timeline.json'))['sentences']; _WS = [(w[1], w[2]) for g in _TL for w in g['words']]
+def _on_word(t0, t1): return any(w0 < t1 and w1 > t0 for w0, w1 in _WS)
+for i in range(1, 24):       # every 2.5 s picture cut: soft effects only in the gaps between spoken words (voice over rest stays >= 13 dB)
+    if not _on_word(i * SLOT - .06, i * SLOT + .12): put(sfx, fx['pro_tap_soft'], i * SLOT - .01, .5)
+    if not _on_word(i * SLOT - .30, i * SLOT - .08): put(sfx, fx['whoosh_fast_crisp'], i * SLOT - .28, .22)
 put(sfx, fx['cut_hit_rumble'], .05, .35)                                             # hook ticket lands
 put(sfx, fx['reverse_swell_short'], 2.5 - .45, .3); put(sfx, fx['pro_sub_drop_soft'], 2.6, .45)      # villain teaser
 for i in (2, 6, 10, 16): put(sfx, fx['pro_pop_in_round'], i * SLOT + .15, .35)      # title / big news / name / release tickets

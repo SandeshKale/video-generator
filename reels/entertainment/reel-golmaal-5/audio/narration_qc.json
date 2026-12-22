@@ -1,0 +1,157 @@
+{
+ "generated": "22 Dec 2026",
+ "engine": "OmniVoice k2-fsa/OmniVoice, speed 1.0 for every take (no speed-up, no slow-down), cloned from audio/takes/ref.wav (the liked opening take)",
+ "asr": "faster-whisper medium (Hindi, 16 kHz) + English-forced second opinion",
+ "pause_injection": "scripts/pause_inject.py (room tone matched to each take floor, 15 ms fades); pause_tok {\"में।\": 0.95}",
+ "groups": {
+  "g1": {
+   "text": "बीस साल बाद, वही गैंग वापस! और इस बार, चर्चा है एक रहस्यमयी एंट्री की।",
+   "words": 15,
+   "delivered_span_s": 4.26,
+   "delivered_words_per_s": 3.52,
+   "gate_le_3_6": "PASS",
+   "raw_take_dur_s": 4.28,
+   "f0_hz": 137,
+   "speaker_sim": 0.948,
+   "whisper_coverage": 1.0,
+   "pronunciation_english_forced": "20 years later, the same gang is back, and this time the topic is a mysterious entry.",
+   "slot": [
+    0.0,
+    5.0
+   ],
+   "start": 0.0,
+   "end": 4.023
+  },
+  "g2": {
+   "text": "गोलमाल पाँच, आठ जनवरी को सिनेमाघरों में। रोहित शेट्टी की वही कॉमेडी, जो दो हज़ार छह में शुरू हुई थी।",
+   "words": 20,
+   "delivered_span_s": 5.49,
+   "delivered_words_per_s": 3.64,
+   "gate_le_3_6": "FAIL (3.64)",
+   "raw_take_dur_s": 5.32,
+   "f0_hz": 136,
+   "speaker_sim": 0.975,
+   "whisper_coverage": 1.0,
+   "pronunciation_english_forced": "On 8th January, Rohit Shetty's comedy, which started in 2006, started in the cinemas of Golmaal 5.",
+   "slot": [
+    5.0,
+    10.0
+   ],
+   "start": 5.1,
+   "end": 10.427
+  },
+  "g3": {
+   "text": "अजय, अरशद, तुषार, श्रेयस और कुणाल, पूरी गैंग फिर एक साथ। और सबसे बड़ी खबर? शरमन जोशी वापस!",
+   "words": 18,
+   "delivered_span_s": 6.04,
+   "delivered_words_per_s": 2.98,
+   "gate_le_3_6": "PASS",
+   "raw_take_dur_s": 5.73,
+   "f0_hz": 149,
+   "speaker_sim": 0.947,
+   "whisper_coverage": 0.979,
+   "pronunciation_english_forced": "Ajay, Arshad, Tushar, Shreyas and Kunal, Puri Gang are back and the biggest news is back from Sharman Joshi.",
+   "slot": [
+    11.0,
+    17.0
+   ],
+   "start": 11.1,
+   "end": 17.076
+  },
+  "g4": {
+   "text": "शरमन पहली गोलमाल में लक्ष्मण थे। फिर तीन फ़िल्मों तक गायब। अब बीस साल बाद, वही पुराना दोस्त फिर गैंग में है।",
+   "words": 22,
+   "delivered_span_s": 7.3,
+   "delivered_words_per_s": 3.02,
+   "gate_le_3_6": "PASS",
+   "raw_take_dur_s": 6.2,
+   "f0_hz": 147,
+   "speaker_sim": 0.969,
+   "whisper_coverage": 1.0,
+   "pronunciation_english_forced": "Sharman was first in Golmaal in Laxman, then disappeared for three films. Now 20 years later, the same old friend is back in the gang.",
+   "slot": [
+    18.0,
+    24.5
+   ],
+   "start": 18.1,
+   "end": 25.224
+  },
+  "g5": {
+   "text": "ट्रेलर आया, पर अक्षय कुमार उसमें दिखे ही नहीं। मेकर्स ने उन्हें छुपा रखा है।",
+   "words": 15,
+   "delivered_span_s": 4.99,
+   "delivered_words_per_s": 3.01,
+   "gate_le_3_6": "PASS",
+   "raw_take_dur_s": 4.3,
+   "f0_hz": 147,
+   "speaker_sim": 0.899,
+   "whisper_coverage": 0.972,
+   "pronunciation_english_forced": "The trailer came but Akshay Kumar was not seen in it. Mackers has hidden them.",
+   "slot": [
+    25.2,
+    31.0
+   ],
+   "start": 25.524,
+   "end": 30.423
+  },
+  "g6": {
+   "text": "गोलमाल के तीनों लक्ष्मण, पहली बार एक साथ। ऊपर से रोहित शेट्टी का वही पागलपन। कहानी अभी छुपी है, पर हंगामा पक्का है।",
+   "words": 23,
+   "delivered_span_s": 8.44,
+   "delivered_words_per_s": 2.73,
+   "gate_le_3_6": "PASS",
+   "raw_take_dur_s": 7.04,
+   "f0_hz": 136,
+   "speaker_sim": 0.938,
+   "whisper_coverage": 1.0,
+   "pronunciation_english_forced": "Golmaal ke tino laxman pehli baar ek saath, upar se Rohit Shetty ka wahi pagalpan, kahaani abhi chhupi hai par hangama pakka hai.",
+   "slot": [
+    32.5,
+    39.0
+   ],
+   "start": 32.6,
+   "end": 40.95
+  },
+  "g7": {
+   "text": "ट्रेलर आ गया, अक्षय गायब! दोस्त, दुश्मन, या सबसे बड़ा गोलमाल?",
+   "words": 11,
+   "delivered_span_s": 3.44,
+   "delivered_words_per_s": 3.2,
+   "gate_le_3_6": "PASS",
+   "raw_take_dur_s": 3.59,
+   "f0_hz": 137,
+   "speaker_sim": 0.96,
+   "whisper_coverage": 1.0,
+   "pronunciation_english_forced": "Trailer aagaya, Akshay gaayab, Dost, dushman ya sabse bada golmaal",
+   "slot": [
+    40.0,
+    44.5
+   ],
+   "start": 41.25,
+   "end": 44.607
+  },
+  "g8": {
+   "text": "आपको क्या लगता है, अक्षय को ट्रेलर से क्यों छुपाया गया? कमेंट में बताओ। ये उस दोस्त को भेजो, जो गोलमाल का फ़ैन है। लाइक, शेयर और सब्सक्राइब करिए, नर्डलॉजिक डॉट सी ओ को।",
+   "words": 34,
+   "delivered_span_s": 10.68,
+   "delivered_words_per_s": 3.18,
+   "gate_le_3_6": "PASS",
+   "raw_take_dur_s": 9.33,
+   "f0_hz": 138,
+   "speaker_sim": 0.976,
+   "whisper_coverage": 0.963,
+   "pronunciation_english_forced": "What do you think, why Akshay was hidden from the trailer? Tell me in the comments. Send this to that friend who is a fan of Golmaal. Like, share and subscribe to nerdlogic.co",
+   "slot": [
+    45.0,
+    57.3
+   ],
+   "start": 45.1,
+   "end": 55.731
+  }
+ },
+ "notes": [
+  "Re-voiced 22 Dec: g1, g5, g7, g8 (new lines). g2, g3, g4, g6 takes are unchanged from the earlier cut.",
+  "g2 delivered 3.64 words/s is 0.04 over the 3.6 cap: its raw take has no silent gap to place a pause in and four re-rolls came out faster (3.9-4.1 words/s raw); kept and reported as the one rate-gate miss.",
+  "Whisper medium Hindi coverage 0.963-1.0 on all eight takes; pronunciation gate is automated only (English-forced Whisper heard Ajay, Arshad, Tushar, Shreyas, Kunal, Sharman Joshi, Rohit Shetty, Akshay Kumar, 2006, 8 January and nerdlogic.co correctly; \"मेकर्स\" heard as \"Mackers\"). Nobody has listened: a Hindi speaker must hear g1, g5, g7, g8 and the closing \"नर्डलॉजिक डॉट सी ओ\"."
+ ]
+}
