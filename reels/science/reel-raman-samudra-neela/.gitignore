@@ -1,0 +1,10 @@
+clips/
+build/seg
+build/slices
+build/base.mp4
+build/slice_*.mp4
+*.log
+audio/takes_raw
+audio/qc3_raw.json
+qa/frames
+qa/rev
