@@ -6,7 +6,7 @@
    "B": "आज रात का सबसे चमकीला तारा, असल में तारा है ही नहीं।",
    "cap": "Tonight's brightest 'star' is not a star at all.",
    "en": "Tonight's brightest 'star' is not a star at all.",
-   "pause_after": 0.55,
+   "pause_after": 0.7,
    "speed": 1.0
   },
   {
@@ -15,7 +15,7 @@
    "B": "वो गुरु है, यानी बृहस्पति। और कल, ग्यारह फ़रवरी को, बसंत पंचमी है।",
    "cap": "It is Guru, Jupiter. And tomorrow, 11 February, is Basant Panchami.",
    "en": "It is Guru, Jupiter. And tomorrow, 11 February, is Basant Panchami.",
-   "pause_after": 0.6,
+   "pause_after": 0.8,
    "speed": 1.0
   },
   {
@@ -24,7 +24,7 @@
    "B": "दस और ग्यारह फ़रवरी की रात, धरती सूरज और गुरु के बीच आ जाती है, यानी गुरु हमारे सबसे क़रीब।",
    "cap": "On the night of 10 to 11 February Earth sits between the Sun and Jupiter, so Jupiter is closest to us.",
    "en": "On the night of 10 to 11 February Earth sits between the Sun and Jupiter, so Jupiter is closest to us.",
-   "pause_after": 0.6,
+   "pause_after": 0.8,
    "speed": 1.0
   },
   {
@@ -33,7 +33,7 @@
    "B": "दूरी? क़रीब पैंसठ करोड़ बीस लाख किलोमीटर।",
    "cap": "The distance? About 65.2 crore kilometres.",
    "en": "The distance? About 65.2 crore kilometres.",
-   "pause_after": 0.4,
+   "pause_after": 0.8,
    "speed": 1.0
   },
   {
@@ -42,7 +42,7 @@
    "B": "जो रोशनी आप देखेंगे, वो छत्तीस मिनट पहले गुरु से चली थी।",
    "cap": "The light you see left Jupiter 36 minutes ago.",
    "en": "The light you see left Jupiter 36 minutes ago.",
-   "pause_after": 0.6,
+   "pause_after": 0.5,
    "speed": 1.0
   },
   {
@@ -51,7 +51,7 @@
    "B": "और आकार? पृथ्वी से ग्यारह गुना चौड़ा।",
    "cap": "And the size? About 11 times wider than Earth.",
    "en": "And the size? About 11 times wider than Earth.",
-   "pause_after": 0.4,
+   "pause_after": 0.8,
    "speed": 1.0
   },
   {
@@ -60,7 +60,7 @@
    "B": "इसके अंदर लगभग तेरह सौ पृथ्वियाँ समा जाएँ।",
    "cap": "Around 1,300 Earths would fit inside it.",
    "en": "Around 1,300 Earths would fit inside it.",
-   "pause_after": 0.6,
+   "pause_after": 0.7,
    "speed": 1.0
   },
   {
@@ -69,7 +69,7 @@
    "B": "सूरज ढलते ही वो पूरब में उगता है, आधी रात को सबसे ऊपर।",
    "cap": "It rises in the east at sunset and stands highest around midnight.",
    "en": "It rises in the east at sunset and stands highest around midnight.",
-   "pause_after": 0.6,
+   "pause_after": 0.8,
    "speed": 1.0
   },
   {
@@ -78,7 +78,7 @@
    "B": "जो सबसे चमकीला है और टिमटिमाता नहीं, वही गुरु है।",
    "cap": "The brightest one that does not twinkle is Jupiter.",
    "en": "The brightest one that does not twinkle is Jupiter.",
-   "pause_after": 0.6,
+   "pause_after": 0.8,
    "speed": 1.0
   },
   {
@@ -87,7 +87,7 @@
    "B": "बाइनोक्युलर से उसकी चार बड़ी चाँद दिख सकती हैं, जिन्हें गैलीलियो ने देखा था।",
    "cap": "With binoculars you may see its four big moons, the ones Galileo saw.",
    "en": "With binoculars you may see its four big moons, the ones Galileo saw.",
-   "pause_after": 0.6,
+   "pause_after": 0.8,
    "speed": 1.0
   },
   {
@@ -96,7 +96,7 @@
    "B": "ज्योतिष में गुरु को ज्ञान का कारक माना जाता है, और बसंत पंचमी ज्ञान की पूजा का दिन।",
    "cap": "In astrology Guru is considered the giver of knowledge, and Basant Panchami is the day of knowledge.",
    "en": "In astrology Guru is considered the giver of knowledge, and Basant Panchami is the day of knowledge.",
-   "pause_after": 0.6,
+   "pause_after": 0.8,
    "speed": 1.0
   },
   {
@@ -105,7 +105,7 @@
    "B": "तो आज रात छत पर चाय लेकर जाइए, और ऊपर देखिए।",
    "cap": "So tonight, take your chai to the roof and look up.",
    "en": "So tonight, take your chai to the roof and look up.",
-   "pause_after": 0.7,
+   "pause_after": 1.2,
    "speed": 1.0
   },
   {
