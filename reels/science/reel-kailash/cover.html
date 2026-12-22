@@ -1,0 +1,37 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:'Tk';font-weight:700;src:url(site/fonts/teko-devanagari-700-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'Tk';font-weight:700;src:url(site/fonts/teko-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2212;font-display:block}
+:root{--ink:#0C1722;--ice:#EAF4F8;--sa:#F6A21E;--cy:#3CC4E8;--rd:#E2452B}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-family:'Tk',sans-serif;color:var(--ice)}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;
+ background:radial-gradient(900px 700px at 330px 1000px,rgba(246,162,30,.38),transparent 70%),radial-gradient(800px 600px at 760px 900px,rgba(60,196,232,.22),transparent 70%),linear-gradient(180deg,#14283b 0%,#0C1722 55%,#08111a 100%)}
+svg{position:absolute;left:0;top:0}
+.title{position:absolute;left:90px;top:410px;width:900px;font-weight:700;font-size:230px;line-height:1.02;letter-spacing:-2px;color:#FFE3A6;text-shadow:0 8px 28px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.8)}
+.badge{position:absolute;left:90px;top:895px;height:96px;padding:0 30px;display:flex;align-items:center;background:var(--rd);color:#FFF3EC;font-weight:700;font-size:78px;letter-spacing:.5px;border-radius:10px;box-shadow:0 6px 0 #8f2412,0 14px 30px rgba(0,0,0,.5);transform:rotate(-2deg);transform-origin:left center}
+.logo{position:absolute;left:810px;top:1330px;width:160px;height:160px;border-radius:50%;border:6px solid var(--ice);overflow:hidden;box-shadow:0 0 0 6px var(--sa),0 12px 30px rgba(0,0,0,.6)}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+</style><div id=c>
+<svg width=1080 height=1920 viewBox="0 0 1080 1920">
+ <defs>
+  <linearGradient id=gE x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#8fe3f7"/><stop offset=.5 stop-color="#3CC4E8"/><stop offset=1 stop-color="#17728d"/></linearGradient>
+  <linearGradient id=gK x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#FFD58A"/><stop offset=.45 stop-color="#F6A21E"/><stop offset=1 stop-color="#a45d08"/></linearGradient>
+ </defs>
+ <path d="M0 1424 Q 270 1394 540 1424 T 1080 1424" fill="none" stroke="#EAF4F8" stroke-opacity=".07" stroke-width="2"/><path d="M0 1328 Q 270 1298 540 1328 T 1080 1328" fill="none" stroke="#EAF4F8" stroke-opacity=".07" stroke-width="2"/><path d="M0 1232 Q 270 1202 540 1232 T 1080 1232" fill="none" stroke="#EAF4F8" stroke-opacity=".07" stroke-width="2"/><path d="M0 1136 Q 270 1106 540 1136 T 1080 1136" fill="none" stroke="#EAF4F8" stroke-opacity=".07" stroke-width="2"/>
+ <polygon points="370.0,1520.0 417.1,1469.4 464.3,1372.9 511.4,1336.3 558.6,1237.7 605.7,1191.1 652.9,1102.6 700.0,1040.0 766.9,1094.2 814.1,1185.1 861.2,1228.1 908.4,1320.7 955.5,1371.7 1002.7,1456.2 1049.8,1520.0" fill="url(#gE)"/>
+ <polygon points="45.0,1520.0 102.0,1458.0 159.0,1370.0 216.0,1316.0 273.0,1228.0 330.0,1160.0 404.1,1224.0 461.1,1308.8 518.1,1366.4 575.1,1451.2 632.1,1520.0" fill="url(#gK)" stroke="#FFE3A6" stroke-width="3" stroke-linejoin="round"/>
+ <!-- snow caps -->
+ <polygon points="630,1130 700,1040 766,1124 730,1110 700,1145 666,1112" fill="#EAF4F8" opacity=".92"/>
+ <polygon points="268,1242 330,1160 390,1240 358,1226 330,1258 300,1226" fill="#FFF8EA" opacity=".95"/>
+ <rect x="0" y="1520" width="1080" height="300" fill="#08111a"/>
+ <!-- gap: dashed level line from Everest summit, red bracket over Kailash summit -->
+ <line x1="330" y1="1040" x2="692" y2="1040" stroke="#E2452B" stroke-width="6" stroke-dasharray="22 14"/>
+ <line x1="338" y1="1046" x2="338" y2="1154" stroke="#E2452B" stroke-width="8"/>
+ <polygon points="338,1044 324,1070 352,1070" fill="#E2452B"/>
+ <polygon points="338,1156 324,1130 352,1130" fill="#E2452B"/>
+ <circle cx="330" cy="1160" r="12" fill="#FFF3EC" stroke="#E2452B" stroke-width="5"/>
+</svg>
+<div class=title>अछूता<br>कैलाश</div>
+<div class=badge>2,200 मीटर छोटा</div>
+<div class=logo><img src="site/img/nerd.jpg"></div>
+</div>

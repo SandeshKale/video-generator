@@ -128,7 +128,7 @@ def place(k):
     out = []; prev_end = 0.0; prev_pause = 0.0
     for gid, ids in GROUPS:
         a, W = takes[gid]; s0 = S[ids[0]]; want = prev_end + prev_pause * k
-        if 'slot' in s0: want = max(want, s0['slot'][0] + (0.0 if s0['slot'][0] == 0 else 0.1))
+        if s0.get('slot'): want = max(want, s0['slot'][0] + (0.0 if s0['slot'][0] == 0 else 0.1))
         out.append((gid, ids, want, a, W)); prev_end = want + len(a)/SR; prev_pause = s0.get('pause_after', .3)
     return out, prev_end
 k = 1.0; pl, last = place(k)
@@ -139,7 +139,7 @@ for gid, ids, start, a, W in pl:
     s0 = S[ids[0]]; end = start + len(a)/SR
     words = [(w[0], round(start + w[1], 3), round(start + w[2], 3)) for w in W]
     timeline.append(dict(id=ids[0], group=gid, slot=s0.get('slot'), start=round(start, 3), end=round(end, 3), cap=s0['cap'], words=words)); pos.append((int(start*SR), a))
-    if 'slot' in s0 and start > s0['slot'][0] + .6: over.append((gid, round(start - s0['slot'][0], 2)))
+    if s0.get('slot') and start > s0['slot'][0] + .6: over.append((gid, round(start - s0['slot'][0], 2)))
 print('lines starting late vs their slot (s):', over, flush=True)
 n = int(TOTAL*SR); wave = np.zeros(max(n, int((last+.3)*SR)), dtype='float32')
 for s0_, a in pos: wave[s0_:s0_+len(a)] += a
