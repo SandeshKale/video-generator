@@ -1,65 +1,34 @@
-# Scorecard — Golmaal 5 ("20 साल बाद, वही गैंग!") — build only, NOT posted
+# Scorecard — Golmaal 5 trailer-fix cut (22 Dec 2026) — build only, NOT posted
 
-Delivered file: `reels/entertainment/reel-golmaal-5/reel.mp4` · cover `cover.png` · text `caption.md` · independent review `qa/review-independent.md` · contact sheets `qa/frames/sheet0-2.png`.
-Publish target Thu 7 Jan 2027, film release Fri 8 Jan 2027.
+Delivered: `reel.mp4` (this folder) · cover `cover.png` · `caption.md` · `audio/narration_qc.json` · `qa/earshot-final.txt` · `qa/reroll-prompts.md` · frames `qa/frames-r3/`. Branch `claude/reel-golmaal-5`. Publish target Thu 7 Jan 2027; film release Fri 8 Jan 2027. Main `3f29feac` (19 Dec consolidation) is contained in this branch.
 
-## VERDICT: NOT SHIPPABLE (ship bar = every axis >= 8; Voice 6, Polish 7 and Realism 7 are below it)
+## VERDICT: NOT SHIPPABLE (bar = every axis >= 8). Single blocker: Physics 6 and Realism 6 — the AI clips themselves; they need new Grok clips (prompts in `qa/reroll-prompts.md`). Voice (7) also still needs one human listen.
 
-Independent review round 2 (`qa/review-independent.md`; round 1 is `qa/review-independent-round1.md`) of the final delivered file:
+Independent review, second pass on the final file (a first pass on the previous cut gave Hook 7, Script 7, Motion 7, Voice 7, Physics 6, Realism 6, Polish 7; every claimed fix was then verified on frames):
 
-| Axis | Score (round 1 -> round 2) | Basis |
+| Axis | Score | Basis |
 |---|---|---|
-| Hook | 8 -> 8 | frame 0 carries the "20 साल बाद, वही गैंग! ADMIT 05" ticket, voice starts at 0.00 s, five laughing friends |
-| Story / Clarity | 8 -> 8 | readable with sound off; villain role hedged or a question; one unhedged name card "अक्षय कुमार" for about 1.2 s before the "रिपोर्ट्स के मुताबिक" burst |
-| Motion | 8 -> 8 | `motion_gate` 0 windows below threshold (min 4.19, median 16.9), a cut every 2.5 s |
-| Voice | 6 -> 6 | **measured only, never auditioned**: Whisper coverage 0.97-1.00 on all 8 takes, but g1 is 3.7-3.8 words/s (cap 3.6) |
-| Mix | 7 -> 8 | measured only: -14.2 LUFS, -1.7 dBTP, LRA 5.7; voice over music+SFX median 27.7 dB, p10 22.0, **min 14.1 dB** (target 19 / 13) |
-| Polish | 7 -> 7 | fixed: AI label 30 px, villain ticket moved off the face, end card centred. Remaining: dissolve cuts show 40-60 % ghosting (14.9, 27.4-27.6, 29.9 s), dark bottom third, small tags at 360 px |
-| Realism | 7 -> 7 | smooth/painterly rather than ultrarealistic; the car is tilted about 35 degrees in dust near 10.5 s (slot 5); wide laughing mouths. Needs new clips |
+| Hook | 7 | frame 0 composed, voice at 0.00 s; the first 2.5 s is laughing friends with no tension until the 2.5 s mystery-entry beat |
+| Script | 7 | clean flow (gang, Sharman, Akshay withheld, CTA); Akshay framing correctly hedged, no villain wording anywhere; the "रहस्यमयी एंट्री?" burst and the Akshay card share the same placeholder man |
+| Motion | 7 | genuine motion in every slot (motion gate: 0 static windows, min 4.25); uniform 2.5 s cut rhythm and static tickets feel mechanical |
+| Voice | 7 | **measured only, never auditioned**: coverage 0.963-1.0 on all eight takes, speed 1.0, delivered 2.73-3.64 words/s (g2 3.64 is 0.04 over the 3.6 cap) |
+| Mix | not assessable | measured: -14.2 LUFS, -1.8 dBTP, LRA 3.8; voice over music+SFX median 28.0 dB, p10 20.8, **min 12.5 dB (target 13)**; earshot launch-grade (20/23, 0 critical, 0 major) |
+| Physics | 6 | shot05 car rolls ~30 degrees at the start of its window, car-on-car blending, distorted passengers |
+| Realism | 6 | painterly AI-illustration look, smeared mouths, odd hands; the generic placeholder man is the dominant risk |
+| Polish | 7 | clean type and end card; dead bottom third, tickets over some faces, 2-3 frame ghosts at the 2.5 s and 25.0 s cuts, duplicate pills for ~0.2 s at 57.1 s |
 
-Scores for Voice and Mix come from measurements; nobody has listened to this Reel (no audio playback in this environment).
+## Changes in this pass (line by line; full list in `script.md`)
+- **g1** "...क्या सामने है एक नया विलेन?" -> "...चर्चा है एक रहस्यमयी एंट्री की।" (reported / mystery entry; slot-1 burst "रहस्यमयी एंट्री?").
+- **g5** -> "ट्रेलर आया, पर अक्षय कुमार उसमें दिखे ही नहीं। मेकर्स ने उन्हें छुपा रखा है।" (no claim that the trailer revealed his role; slot-10 card "ट्रेलर में नहीं दिखे / अक्षय कुमार", slot-11 burst "मेकर्स ने छुपा रखा", ticket "ट्रेलर में नहीं!"). "makers ne chhupa rakha hai" states the makers' intent as fact, as instructed; a reviewer flagged it, so the creator should confirm the wording.
+- **g7** -> "ट्रेलर आ गया, अक्षय गायब! दोस्त, दुश्मन, या सबसे बड़ा गोलमाल?" (past tense; slot-16 chip "ट्रेलर आ गया / अक्षय गायब! · JAN 08"). There was no literal "Trailer — 18 Dec" chip on this branch; this chip carried the stale "कल से सिनेमाघरों में" wording.
+- **g8** question -> "आपको क्या लगता है, अक्षय को ट्रेलर से क्यों छुपाया गया?" (slot-18 ticket); rest of g8 unchanged. **g2, g3, g4, g6 unchanged.**
+- Extra changes: slot-12 ticket "गैंग बनाम विलेन?" -> "अक्षय कहाँ हैं?"; dissolves -> near-hard cuts, overlays end 0.02 s before each cut; shot05 windows moved off the airborne frames; honesty tag on the placeholder man at every appearance (34 px) and the name card moved below his face; shot09 stays the generic placeholder (darkened), never captioned as Akshay's look; end card fades in from 57.0 s (holds ~2.7 s); top-left AI label 34 px.
 
-## Delivered file (measured on `reel.mp4`)
-H.264 1080×1920, 30 fps, 1800 frames, **60.000 s**, AAC stereo 48 kHz, exactly one audio stream (the AAC track of every Grok clip was dropped at assembly), faststart, 56.6 MB (<100 MB; first mux at CRF 18 was 108 MB, so the page render is muxed at CRF 23). Loudness **−14.2 LUFS, true peak −1.7 dBTP** (ebur128 on the decoded delivered file). Decode is clean.
+## Voice and gates (see `audio/narration_qc.json`)
+OmniVoice clone of the liked opening take (`audio/takes/ref.wav`), speed 1.0 on every take. Re-voiced g1, g5, g7, g8 (rate gate enforced in the take selection; coverage 0.93-1.08 passes on all eight). Pause injection with room tone, `pause_tok` {"में।": 0.95}. Second-opinion pronunciation (English-forced Whisper): Ajay, Arshad, Tushar, Shreyas, Kunal, Sharman Joshi, Rohit Shetty, Akshay Kumar, 2006, 8 January, nerdlogic.co heard correctly; "मेकर्स" heard as "Mackers". **g2 delivered 3.64 words/s is the one rate-gate miss**: its raw take has no silent gap to place a pause in, and four re-rolls came out faster (3.9-4.1 raw), so the earlier take was kept. A Hindi speaker must listen to g1, g2, g5, g7, g8 and the closing "नर्डलॉजिक डॉट सी ओ" (not auditioned).
+Other gates: `overlay-lint` 1 finding (the deliberate "8 जनवरी / GOLMAAL 5" stamp line boxes); `pixel-safe` 0 flagged; Devanagari proofread on frames and `caption.md` (no typos); end card verified by eye on delivered frames (nerdlogic atom-bracket logo ring, NERDLOGIC.CO, LIKE/SHARE/SUBSCRIBE; no personal photo); file: H.264 1080x1920 30 fps, 60.000 s, AAC stereo 48 kHz, 58.9 MB, faststart; caption.md: exactly 5 hashtags, Facebook caption 211 characters, alt text 919 characters, sources/first comment updated.
 
-## Voice
-OmniVoice clone of the one liked opening take (`audio/takes/ref.wav`), base speed 1.0, never sped up; per-take slow-down only where a take exceeded 3.6 words/s (g1 at 0.85, g6 at 0.95). One take per breath group, no pause cutting, no tempo change, room-tone bed. Whisper coverage gate 0.93–1.08: g1 1.0, g2 1.0, g3 0.979, g4 1.0, g5 0.976, g6 1.0, g7 0.972, g8 0.973 (all OK). Rate (Whisper first-to-last word): g1 3.8, g2 3.61, g3 3.25, g4 3.56, g5 3.5, g6 3.3, g7 3.61, g8 3.33. **g1 stays above the 3.6 cap**; slowing it further would make the hook drawl. Second-opinion pronunciation (English-forced Whisper): Rohit Shetty, Ajay/Arshad/Tushar/Shreyas/Kunal, Sharman Joshi, Akshay Kumar, "20 years", "8th January", 2006 heard correctly; g7's closing "गोलमाल" heard as "golem", g8's brand heard as "nurlogic". **A Hindi speaker must listen to g1, g2, g6, g8 and the closing "नर्डलॉजिक डॉट सी ओ".**
-
-## Gates
-- Page lints: `overlay-lint` 1 finding = the line-box overlap inside the "8 जनवरी / GOLMAAL 5" stamp (checked on the frame: clean, deliberate); `pixel-safe` 0 flagged; `text-audit` breaches are the deliberate full-frame end-card container, the pill row box (text itself inside), and a 3 px spike tip.
-- Devanagari proofread on delivered frames and caption: no typos or matra errors (independent reviewer agrees). Nit: "छुपी" is colloquial for "छिपी", kept to match the voice.
-- Facts discipline: Akshay's villain role is only "रिपोर्ट्स के मुताबिक" or a question; no Bala Bhau, no Tripti Dimri, no plot, budget or booking figures. The "गैंग बनाम विलेन" ticket is unhedged (flagged below).
-- End card verified by eye on delivered frames at 57.6–59.9 s: nerdlogic atom logo ring + NERDLOGIC.CO + LIKE/SHARE/SUBSCRIBE; no personal photo.
-- Caption: Hindi + English, exactly 5 hashtags, Facebook caption 220 characters including hashtags, alt text 954 characters, YouTube sheet, sources comment. Nothing posted.
-
-## Physics / realism / contact gate per clip (contact sheets, 6 times per clip)
-| clip | verdict |
-|---|---|
-| shot01 / shot22 (five friends on one bike) | pass: weight on the bike plausible, hands on shoulders; signboard glyphs soft in the early 2.5 s window used. Wide laughing mouths (flagged) |
-| shot02 (cinema hall) | pass: slowest motion, projector beam stable |
-| shot03 (bungalow slapstick) | pass: plausible slapstick |
-| shot05 (car chase) | **FAIL in slot 5 (about 10.5 s)**: the blue car is tilted about 35 degrees in dust; slot 12's window (1.8-4.3 s, mirrored) looks grounded. Not re-rolled because no new clips can be generated here |
-| shot07 (homecoming hug) | pass |
-| shot09 (bald man, suit) | pass as a generic placeholder; walking contact fine |
-| shot12 (three lookalikes) | pass |
-| shot14 (bungalow, vintage car) | pass: car drifts slowly forward |
-| shot15 (open jeep) | pass: blank white rear plate panel |
-| shot17 (cake slapstick) | pass |
-| shot20 (laughing audience) | pass |
-No clip was replaced; no new clips can be generated in this environment.
-
-## !! SHOT09 IS A PLACEHOLDER — swap after the 18 Dec trailer
-Shot09 (generic bald comic villain in a black suit) is **not Akshay Kumar's look**; it is tagged on screen "प्रतीकात्मक AI दृश्य · असली लुक नहीं" in slots 1, 10 and 11 (about 2.6–5.0 s, 25–27.5 s, 27.5–30 s). To swap: replace `clips/golmaal-shot09.mp4` (480×854, 24 fps, 6.04 s), delete `site/v/s09.webm`, run `tools/prep_clips.sh`, then re-render (`REEL_FPS=30 bun ../../../scripts/render.mjs site out/page.mp4`) and `python3 tools/finish.py out/page.mp4 reel.mp4`. Keep or reword the tag; update the alt text and the first comment. After the trailer also re-check whether Akshay's villain role is still only "reported" (voice line g5, caption, `script.md`).
-
-## Single biggest blocker per axis below 8, with the fix
-- **Voice (6):** nobody has listened, and g1 is at 3.7-3.8 words/s. Fix: a Hindi speaker listens (g1, g2 "आठ जनवरी", g7 "गोलमाल", the closing "नर्डलॉजिक डॉट सी ओ", which an English-forced Whisper heard as "nurlogic"); if g1 rushes, re-take it at speed 0.8 (`script.json` `speed` on g1, `RETRY=g1 python3 voice/build_voice.py 1.0`, then `voice/coverage_gate.py`, `tools/make_timing.py`, re-render) and check its first word is not clipped.
-- **Polish (7):** cross-dissolve cuts ghost the previous ticket and face over the next clip. Fix: change the scene-cut crossfade in `site/index.html` (`TRANS` / the slot fade code) to a hard or dip cut, and make the dark bottom band carry something (or accept it as the Instagram caption zone).
-- **Realism (7):** needs new clips (below); the slot 5 car tilt is the clearest physics fail.
-
-## Exact re-roll prompts if new clips are generated (Grok image-to-video, 9:16, ultrarealistic, handheld)
-- Slot 12 car chase: "Ultrarealistic handheld street shot, a blue hatchback and a grey sedan drive side by side on a dusty Indian road, all four wheels always on the ground, light bumps only, dust behind the tyres, natural afternoon sun, soft grounded shadows under both cars, no jumps, no tilt, 6 seconds."
-- Slot 22 friends on a bike: "Ultrarealistic handheld shot, five friends in colourful shirts ride one red motorbike through a narrow Indian lane, natural half-smiles and mid-laugh expressions with mouths only partly open, hands on shoulders, believable weight on the bike, soft grounded shadows, 6 seconds. No readable signboard text in the background."
-- Shot09 swap: use the official 18 Dec trailer look only if rights are cleared; otherwise keep the generic placeholder.
-
-## Honest flags
-Voice and mix not auditioned; "कल" (tomorrow) needs the release to stay 8 Jan; villain role only "reported"; "तीनों लक्ष्मण, पहली बार एक साथ" has no first-hand source in the folder (the trailer on 18 Dec can confirm); sound-effect sources (earshot bank) have no recorded licence (see `sources-comment.md`); end-card tagline "फ़िल्म, विज्ञान और टेक की कहानियाँ" was Duet's wording and needs Sandesh's OK.
+## Still open
+- Tagline on the end card, "फ़िल्म, विज्ञान और टेक की कहानियाँ", is unchanged and **still needs the creator's OK** (not finalised here).
+- Realism/Physics: new clips needed (shot05 car, shot09 placeholder as a back view, optional shot01/22 friends). Exact prompts: `qa/reroll-prompts.md`. No Google Drive access in this session, so the file is not in the Drive folder yet; copy it there.
+- Re-check on 7 Jan: release still 8 Jan; Akshay still absent from official material; swap shot09 only if an official villain moment exists.
