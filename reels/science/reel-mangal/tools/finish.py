@@ -163,7 +163,7 @@ def quiet_near(t, win=.45, need=.10, lead=.05):
     return t if best is None else best
 
 # ------------------------------------------------------------------ timing / cue table
-BPM = 72; beat = 60 / BPM; BED = mkbus(); REV = mkbus(); FXR = mkbus(); ENG = mkbus(); FX = mkbus(); EV = []
+BPM = 72; beat = 60 / BPM; BED = mkbus(); AIR = mkbus(); REV = mkbus(); FXR = mkbus(); ENG = mkbus(); FX = mkbus(); EV = []
 def ev(id_, g, anchor, t, kind, what): EV.append(dict(id=id_, group=g, anchor=anchor, t=round(float(t), 3), kind=kind, page=what))
 def bar_t(t): return np.ceil((t - 1e-6) / beat) * beat         # next beat on the 72 bpm grid
 
@@ -184,17 +184,39 @@ for i, (t0, ch, gain, tag) in enumerate(secs):
     put2(REV, bowed(top, d, .06 * gain, 0), t0, 1.0, (-.4 if i % 2 else .4))
 # outro: resolved D major pad swelling after the last word, plus the bright motif
 _od = max(2.6, DUR - T_OUT + .3)      # the end card can hold for several seconds after the last word: sustain the resolved chord to the end
-put2(BED, bowed(146.83, _od, .13), T_OUT, 1.0, -.8); put2(BED, bowed(220.0, _od, .11), T_OUT, 1.0, .8)
-put2(BED, bowed(293.66, _od, .10), T_OUT, 1.0, -.4); put2(BED, bowed(370.0, _od, .09), T_OUT, 1.0, .4)
+put2(BED, bowed(146.83, _od, .30), T_OUT, 1.0, -.8); put2(BED, bowed(220.0, _od, .26), T_OUT, 1.0, .8)
+put2(BED, bowed(293.66, _od, .22), T_OUT, 1.0, -.4); put2(BED, bowed(370.0, _od, .20), T_OUT, 1.0, .4)
 # sub drone D1 + A1, breathing, from frame 0 (a hole is cut into it before the impact)
-sub = subtone(36.71, DUR + 1, .8) + subtone(55.0, DUR + 1, .22) * (1 + .3 * np.sin(2 * np.pi * .09 * T(DUR + 1))); put2(BED, sub[:N], 0, 1.0, 0)
+SUBG = float(os.environ.get('SUBG', '.15')); PULG = float(os.environ.get('PULG', '.12')); ARPG = float(os.environ.get('ARPG', '1.1'))
+sub = subtone(36.71, DUR + 1, SUBG) + subtone(55.0, DUR + 1, SUBG * .28) * (1 + .3 * np.sin(2 * np.pi * .09 * T(DUR + 1))); put2(BED, sub[:N], 0, 1.0, 0)
 # soft heartbeat pulse (not while the bike runs or the light travels)
-PULSE = [(0.0, gs('g4') - .3, .55), (gs('g7'), ge('g9') + .2, .35), (gs('g10'), T_OUT, .4), (T_OUT + .8, DUR - .8, .3), (I_IMPACT + .05, gs('g7') - .3, .45)]
+PULSE = [(0.0, DUR - .8, 1.0)]                                   # one continuous soft pulse under the whole film (the cap + duck keep it under the voice)
 bt = 0.0; k = 0
 while bt < DUR - .5:
     for (a, b, lvl) in PULSE:
-        if a <= bt < b and k % 4 in (0, 2): put2(BED, boom(.6, 90, 40, .55 * lvl * (1.0 if k % 4 == 0 else .55)), bt, 1.0, 0)
+        if a <= bt < b: put2(BED, boom(.6, 90, 40, PULG * lvl * (1.0 if k % 4 == 0 else (.55 if k % 4 == 2 else .22))), bt, 1.0, 0)
     k += 1; bt += beat
+# continuous 8th-note arpeggio on the current chord (vibraphone, ping-pong pan): the "music" the ear can hold on to, ducked under every word
+ARPN = {'D': [293.66, 349.23, 440.0, 587.33], 'Bb': [233.08, 349.23, 466.16, 587.33], 'Gm': [196.0, 293.66, 392.0, 466.16], 'A': [220.0, 329.63, 440.0, 659.25],
+        'C': [261.63, 392.0, 523.25, 659.25], 'F': [261.63, 349.23, 440.0, 523.25], 'Dsus': [293.66, 440.0, 493.88, 587.33], 'Dmaj': [293.66, 370.0, 440.0, 587.33]}
+ARPP = [0, 2, 1, 3, 2, 1, 3, 1]; arp_secs = [(t0, ch) for (t0, ch, _g, _tag) in secs] + [(T_OUT, 'Dmaj')]
+st8 = beat / 2; ai = 0; at = 0.0
+while at < DUR - .6:
+    ch_ = [c for (t0, c) in arp_secs if t0 <= at + .05][-1] if any(t0 <= at + .05 for (t0, c) in arp_secs) else 'D'
+    f = ARPN[ch_][ARPP[ai % 8]]; put2(BED, vibe(f, 1.1, ARPG * (1.0 if ai % 2 == 0 else .7)), at, 1.0, -.7 + .35 * (ai % 5)); ai += 1; at += st8
+# rhythmic "music" cues placed OUTSIDE the voice band (so they cost little loudness but read as music): a plucked bass line below 150 Hz and a hi-hat / shaker + glass-dust shimmer above 4.8 kHz
+BASSN = {'D': (73.42, 110.0), 'Bb': (58.27, 87.31), 'Gm': (49.0, 73.42), 'A': (55.0, 82.41), 'C': (65.41, 98.0), 'F': (87.31, 130.81), 'Dsus': (73.42, 110.0), 'Dmaj': (73.42, 110.0)}
+def bassp(f, d=.5, g=1.0):
+    t = T(d); y = (np.sin(2 * np.pi * f * t) + .45 * np.sin(4 * np.pi * f * t) * np.exp(-t / .2) + .2 * np.sin(6 * np.pi * f * t) * np.exp(-t / .1)) * np.exp(-t / (d * .4)); return fade(y.astype('float32') * g, .004, .06)
+def hat(d=.09, g=1.0):
+    n = int(d * SR); return fade((hp(rng.standard_normal(n).astype('float32'), 5200, 3) * np.exp(-np.arange(n) / SR / .018)).astype('float32') * g, .0005, .01)
+BP = [0, None, 1, None, 0, None, 1, 0]; ai = 0; at = 0.0
+while at < DUR - .6:
+    ch_ = [c for (t0, c) in arp_secs if t0 <= at + .05][-1] if any(t0 <= at + .05 for (t0, c) in arp_secs) else 'D'
+    if BP[ai % 8] is not None: put2(BED, bassp(BASSN[ch_][BP[ai % 8]], .55, .55 * (1.0 if ai % 8 == 0 else .7)), at, 1.0, 0)
+    put2(AIR, hat(.09 if ai % 2 else .14, (.35 if ai % 2 else .22) * (1.2 if ai % 4 == 3 else 1.0)), at + (0 if ai % 2 == 0 else .012), 1.0, -.35 + .7 * (ai % 2))
+    ai += 1; at += st8
+for tt_ in np.arange(0, DUR - 1, 4 * beat * 2): put2(AIR, hp(sweepnoise(1.8, lambda u: 6000 + 1500 * np.sin(2 * np.pi * u), .3), 5200) * np.sin(np.pi * np.linspace(0, 1, int(1.8 * SR))) ** 2 * .2, tt_, 1.0, -.6 + 1.2 * ((tt_ / (8 * beat)) % 2))
 # glass motif A5 F5 D5 E5 (and an answering lower one), sparse, on the beat grid
 MOT = [880.0, 698.46, 587.33, 659.25]
 def motif(t0, octv=1.0, g=.26, step=1, n=4, pan0=-.5):
@@ -247,8 +269,9 @@ if t_y1 - t_y0 < .8: t_y0 = t_y1 - .9
 for i in range(9): u = i / 8; hard(FX, tick(1800 - 500 * u, 1.0), t_y0 + (t_y1 - t_y0 - .05) * u, .38, .2)
 hard(FXR, bell(466.16, 2.4, 1.0), t_y1, .4, 0); ev('g5-2220', 'g5', 'साल 2220', t_y1, 'short roll + low bell', '"2220" year lands on the odometer')
 # g6 light: sweep, bell on first "5", rewind on "purana", hole, impact
-T_HOLE = .4; T_SWEEP = 3.38; t_sw0 = max(t_y1 - .3, I_IMPACT - T_SWEEP); t_sw1 = I_IMPACT - T_HOLE
-hard(FX, riser(t_sw1 - t_sw0, 220, 5200, 1.0, .9), t_sw0, .55, 0); ev('g6-sweep', 'g6', 'light dot departs', t_sw0, 'light-speed rising sweep', f'light dot leaves Earth on the true-scale lane (×100 time compression), arrives at t={I_IMPACT:.2f} ({I_IMPACT - t_sw0:.2f} s run)')
+T_HOLE = .4; T_SWEEP = 3.38; t_sw0 = wk('g6', 'रोशनी|रोशिनी|रौशनी|roshni'); t_sw1 = I_IMPACT - T_HOLE
+hard(FX, riser(t_sw1 - t_sw0, 220, 5200, 1.0, .9), t_sw0, .55, 0); ev('g6-sweep', 'g6', 'light dot departs', t_sw0, 'light-speed rising sweep', f'light dot leaves Earth on the true-scale lane at "रोशनी" (printed ×{338 / (I_IMPACT - t_sw0):.0f} time compression), arrives at t={I_IMPACT:.2f} ({I_IMPACT - t_sw0:.2f} s run)')
+for i_, f_ in enumerate((440.0, 523.25, 587.33, 698.46, 880.0, 1046.5, 1174.7, 1396.9, 1760.0)): hard(FXR, glass(f_, .9, 1.0), t_sw0 + (t_sw1 - t_sw0 - .12) * i_ / 8, .22, -.6 + .15 * i_)      # rising glass run on the sweep (tonal, so it reads as music)
 t_5 = wk('g6', '5'); hard(FXR, bell(2093.0, 1.5, 1.0), t_5, .4, .2); ev('g6-5min', 'g6', '5 मिनट 38 सेकंड', t_5, 'bright bell', 'clock 5:38 starts / "5 मिनट 38 सेकंड" readout')
 hard(FX, thump(.3, 140, 70, 1.0), I_IMPACT, .75, 0); hard(FX, clang(1.0, 1.0), I_IMPACT, .75, 0); hard(FXR, glass(1760.0, 2.2, 1.0), I_IMPACT + .02, .4, 0)
 ev('g6-impact', 'g6', 'end of "सेकंड"', I_IMPACT, 'single clean impact (after a 0.4 s hole in the whole bed)', 'light dot reaches Mars (flash), clock reads 5:38')
@@ -292,7 +315,12 @@ t_nl = wk('g11', 'nerdlogic|नर्डलॉजिक'); ev('g11-handle', 'g11
 # outro motif after the very last word: D F# A D6 F# A bright arpeggio + bell + a last boom
 for i, f in enumerate((293.66, 440.0, 587.33, 739.99, 880.0, 1174.7)): hard(FXR, glass(f, 2.8, 1.0), T_OUT + .02 + i * .11, .30 - .01 * i, -.5 + .2 * i)
 hard(FXR, bell(1174.7, 2.6, 1.0), T_OUT + .7, .26, 0);
-if DUR - T_OUT > 5.0:
+T_ST = DUR - 2.6                                              # closing sting: a clear last hit so the film does not fade away (earshot: final moment vs body)
+for f_, g_, p_ in ((73.42, .0, 0), (293.66, .34, -.5), (440.0, .34, .5), (587.33, .3, -.2), (739.99, .28, .2), (880.0, .26, 0), (1174.7, .2, .3)):
+    if g_: hard(FXR, glass(f_, 2.4, 1.0), T_ST, g_, p_)
+hard(FX, boom(2.2, 100, 34, 1.0), T_ST, 1.0, 0); hard(FXR, bell(1174.7, 2.2, 1.0), T_ST + .03, .3, 0)
+ev('g11-sting', 'g11', 'closing sting (60 s − 2.6)', T_ST, 'D-major chord hit + sub boom', 'end card final beat: a last pulse / settle on the end card (any change is optional)')
+if False:
     for i, f in enumerate((587.33, 880.0, 1174.7)): hard(FXR, glass(f, 2.4, 1.0), T_OUT + 3.1 + i * .16, .16, .3 - .3 * i)
 hard(FX, boom(1.4, 90, 36, 1.0), T_OUT, .5, 0); ev('g11-outro', 'g11', 'after last word', T_OUT, 'bright resolved outro motif (D major) + sub', 'end card holds; last visual pulse; page may fade the loop-echo here')
 # soft tap + airy swish on every picture cut (page cuts, if audio/cuts.json exists)
@@ -304,32 +332,48 @@ t_all = np.arange(N) / SR
 hole = np.ones(N, 'float32'); hs = int((I_IMPACT - T_HOLE) * SR); he = int(I_IMPACT * SR); hole[hs:he] = 0; hole = uniform_filter1d(hole, int(.03 * SR)).astype('float32')
 act_d = np.maximum.reduce([act, _sh(act, int(.12 * SR)), _sh(act, int(.25 * SR)), _sh(act, -int(.12 * SR))]); act_d[int(LAST_END * SR):int((LAST_END + .2) * SR)] = 1
 m_act = uniform_filter1d(act_d, int(.14 * SR)); m_slow = uniform_filter1d(m_act, int(.3 * SR))
-DUCK = float(os.environ.get('DUCK', '.78')); duck = 1 - DUCK * m_act
+DUCK = float(os.environ.get('DUCK', '.5')); duck = 1 - DUCK * m_act
+# gap swell: in every real pause (>= .3 s without voice) the bed opens up, so the music is clearly there between sentences; the voiced-frame cap below is unaffected
+SW = float(os.environ.get('SW', '1'))
+_gap = (act < .5).astype('float32'); _gr = np.zeros(N, 'float32'); _i = 0
+while _i < N:
+    if _gap[_i]:
+        _j = _i
+        while _j < N and _gap[_j]: _j += 1
+        if (_j - _i) >= int(.25 * SR): _gr[_i + int(.08 * SR):min(_j - int(.1 * SR), _i + int(1.0 * SR))] = 1
+        _i = _j
+    else: _i += 1
+swell = 1 + SW * uniform_filter1d(uniform_filter1d(_gr, int(.12 * SR)), int(.12 * SR)).astype('float32')
 side_rev = revverb(REV[0], REV[1], 2.6, 1.0); fx_rev = revverb(FXR[0], FXR[1], 2.2, 1.0)
 def mid(x): return band(x, 1200, 4500)
 bedL = BED[0] + .7 * side_rev[0] + .35 * REV[0]; bedR = BED[1] + .7 * side_rev[1] + .35 * REV[1]
 def split_duck(x):
     lo = lp(x, 130, 2); hi = x - lo; hi = hi - .75 * mid(hi) * m_act
-    return (lo * (1 - DUCK_LO * m_act) + hi * duck) * hole
-DUCK_LO = float(os.environ.get('DUCK_LO', '.88'))
+    return (lo * (1 - DUCK_LO * m_act) + hi * duck) * hole * swell
+SIDEG = float(os.environ.get('SIDEG', '.9'))
+DUCK_LO = float(os.environ.get('DUCK_LO', '.6'))
 bedL = split_duck(bedL); bedR = split_duck(bedR)
 _bm = (bedL + bedR) / 2; _k = int(.017 * SR); _side = np.concatenate([np.zeros(_k, 'float32'), _bm[:-_k]]); _side = hp(_side, 400)      # earshot: nearly mono -> decorrelated side on the bed
-bedL = bedL + .6 * _side; bedR = bedR - .6 * _side
+bedL = bedL + SIDEG * _side; bedR = bedR - SIDEG * _side
+DUCK_AIR = float(os.environ.get('DUCK_AIR', '.2')); AIRG = float(os.environ.get('AIRG', '3'))
+airL = hp(AIR[0], 4800) * (1 - DUCK_AIR * m_act) * hole * AIRG * swell; airR = hp(AIR[1], 4800) * (1 - DUCK_AIR * m_act) * hole * AIRG * swell
 engL = lp(ENG[0], 320) * (1 - .62 * m_act); engR = lp(ENG[1], 320) * (1 - .62 * m_act)
 fxduck = 1 - .55 * uniform_filter1d(act_d, int(.06 * SR))                    # anchored hits keep ~45%; the cap below protects the ratio
 fxL = (FX[0] + .8 * fx_rev[0] + .3 * FXR[0]) * fxduck; fxR = (FX[1] + .8 * fx_rev[1] + .3 * FXR[1]) * fxduck
 # the sweep is part of FX; the hole cuts everything except the impact itself (which starts at I_IMPACT)
-G_BED = float(os.environ.get('BED', '.34')); G_FX = float(os.environ.get('FX', '.36')); G_ENG = float(os.environ.get('ENG', '.3'))
-mixL = G_BED * bedL + G_ENG * engL + G_FX * fxL; mixR = G_BED * bedR + G_ENG * engR + G_FX * fxR
+G_BED = float(os.environ.get('BED', '.12')); G_FX = float(os.environ.get('FX', '.36')); G_ENG = float(os.environ.get('ENG', '.3'))
+mixL = G_BED * bedL + G_BED * airL + G_ENG * engL + G_FX * fxL; mixR = G_BED * bedR + G_BED * airR + G_ENG * engR + G_FX * fxR
 # fade the bed's final 0.25 s so the file ends clean (exactly 60.00 s)
-endf = np.ones(N, 'float32'); endf[-int(.3 * SR):] = np.linspace(1, 0, int(.3 * SR)); mixL *= endf; mixR *= endf
+endf = np.ones(N, 'float32'); endf[-int(.2 * SR):] = np.linspace(1, 0, int(.2 * SR)); mixL *= endf; mixR *= endf
 
 if os.environ.get('DEBUG'):
     sf.write(WORK + '/others.wav', np.stack([mixL, mixR], 1) * 3, SR)
     sp = act > .5; rr = lambda x: 20 * np.log10(np.sqrt((x[sp] ** 2).mean()) + 1e-9)
     print('speech-frame rms dBFS: voice %.1f bed %.1f eng %.1f fx %.1f | gap-frame bed %.1f' % (rr(voice), rr(G_BED * (bedL + bedR) / 2), rr(G_ENG * (engL + engR) / 2), rr(G_FX * (fxL + fxR) / 2), 20 * np.log10(np.sqrt(((G_BED * bedL)[~sp] ** 2).mean()) + 1e-9)))
+if os.environ.get('DEBUG'):
+    for nm_, x_ in (('voice', voice), ('bedL', bedL), ('airL', airL), ('engL', engL), ('fxL', fxL), ('mixL pre-cap', mixL)): print('peak', nm_, round(float(np.abs(x_).max()), 3), round(float(np.argmax(np.abs(x_)) / SR), 2), 'rms', round(float(np.sqrt((x_ ** 2).mean())), 4))
 # measured cap: others (music+SFX) never exceed voice - TCAP dB in a 125 ms window while the voice is speaking
-TCAP = float(os.environ.get('TCAP', '17')); WC = int(.25 * SR); HC = int(.02 * SR)
+TCAP = float(os.environ.get('TCAP', '17.5')); WC = int(.25 * SR); HC = int(.02 * SR)
 def cap_pass(mL, mR, target):
     """slide the SAME 250 ms windows the report uses; wherever the voice is present and music+SFX are closer than `target` dB, pull them down over the whole window"""
     oth_ = (mL + mR) / 2; ev_ = np.sqrt(uniform_filter1d(voice ** 2, WC) + 1e-14)[::HC]; eo_ = np.sqrt(uniform_filter1d(oth_ ** 2, WC) + 1e-14)[::HC]
@@ -351,10 +395,18 @@ for j in np.argsort(rat)[:5]:
     i0 = int(RT[j] * SR); i1 = i0 + W; rm = lambda x: 20 * np.log10(np.sqrt((x[i0:i1] ** 2).mean()) + 1e-9)
     print('worst %.2f s  voice %.1f dBFS  others %.1f dBFS  ratio %.1f dB' % (RT[j], rm(voice), rm(oth), rat[j]))
 st = np.stack([voice + mixL, voice + mixR], 1); sf.write(WORK + '/mix-pre.wav', st / (np.abs(st).max() + 1e-9) * .9, SR)
-LN = 'loudnorm=I=-14:TP=-1.3:LRA=11'
-m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', WORK + '/mix-pre.wav', '-af', LN + ':print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
-js = json.loads(m1[m1.rindex('{'):m1.rindex('}') + 1])
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', WORK + '/mix-pre.wav', '-af', LN + f":measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true,atrim=0:60,apad=whole_dur=60", '-ar', '48000', '-ac', '2', '-t', '60', OUTA + '/final.wav'], check=True)
+def _meas(p):
+    m = subprocess.run(['ffmpeg', '-hide_banner', '-i', p, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m)[-1]), float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', m)[-1])
+# master: linear gain to -14 LUFS, a brickwall true-peak limiter at -1.5 dBFS, re-trim and repeat until -14.0 LUFS and TP <= -1.2 (no loudnorm: its dynamic fallback ignores the target)
+_x, _ = sf.read(WORK + '/mix-pre.wav'); _x = _x.astype('float64'); _g = 10 ** ((-14.0 - _meas(WORK + '/mix-pre.wav')[0]) / 20)
+for _it in range(6):
+    sf.write(WORK + '/mg.wav', np.clip(_x * _g, -4, 4), SR, subtype='FLOAT')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', WORK + '/mg.wav', '-af', 'alimiter=limit=0.80:attack=5:release=60:level=0,atrim=0:60,apad=whole_dur=60', '-ar', '48000', '-ac', '2', '-t', '60', '-c:a', 'pcm_f32le', WORK + '/mo.wav'], check=True)
+    _I, _TP = _meas(WORK + '/mo.wav'); print('master it', _it, _I, _TP)
+    if abs(_I + 14) < .04 and _TP <= -1.15: break
+    _g *= 10 ** ((-14.0 - _I) / 20)
+_y, _ = sf.read(WORK + '/mo.wav'); sf.write(OUTA + '/final.wav', _y.astype('float32'), SR, subtype='PCM_24')
 m2 = subprocess.run(['ffmpeg', '-hide_banner', '-i', OUTA + '/final.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 def _meas(p):
     m = subprocess.run(['ffmpeg', '-hide_banner', '-i', p, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
@@ -380,7 +432,7 @@ lines = ['# Audio events spec — reel-mangal ("Observatory Night" score)', '',
          'Score: low sub drone D1/A1 from frame 0; bowed open-fifth pad changing per group (D, Bb, Gm, D, Bb, A → D at the impact, Gm, C, Dsus2, F, D; 72 bpm grid); glass/vibraphone motif A5 F5 D5 E5 sparse in g2, g3, g7, g9; soft heartbeat on the grid except g4–g6; bike-engine pulse under g4 only; music ducked ~19 dB under every word, held until the last word of g11 ends; 1.2–4.5 kHz carve; a 0.4 s hole in the whole bed before the g6 impact; outro motif after the last word.', '',
          '| t (s) | group | anchor word | sound | the page should show at this moment |', '|---|---|---|---|---|']
 for e in sorted(EV, key=lambda e: e['t']): lines.append(f"| {e['t']:.2f} | {e['group']} | {e['anchor']} | {e['kind']} | {e['page']} |")
-lines += ['', f'Key sync points for the page builder: LOCK (red dot ring snaps) at t={t_lock:.2f}; light dot must ARRIVE at Mars at t={I_IMPACT:.2f} (end of "सेकंड"; it departs at t={t_sw0:.2f}, {I_IMPACT - t_sw0:.2f} s earlier; 338 s ÷ 100 = 3.38 s is the true-scale run); bed hole {I_IMPACT - T_HOLE:.2f}–{I_IMPACT:.2f}; year/km odometer landings at t={t_193:.2f} ("193") and t={tb:.2f} ("किलोमीटर"); bike engine audible from t={t_eng_a:.2f} to t={t_eng_b:.2f}; end card buttons LIKE/SHARE/SUBSCRIBE on the three words in g11; outro motif at t={T_OUT:.2f}.']
+lines += ['', f'Key sync points for the page builder: LOCK (red dot ring snaps) at t={t_lock:.2f}; light dot must ARRIVE at Mars at t={I_IMPACT:.2f} (end of "सेकंड"; it departs at the word "रोशनी", t={t_sw0:.2f}, {I_IMPACT - t_sw0:.2f} s run = 338 s ÷ {338 / (I_IMPACT - t_sw0):.0f}); bed hole {I_IMPACT - T_HOLE:.2f}–{I_IMPACT:.2f}; year/km odometer landings at t={t_193:.2f} ("193") and t={tb:.2f} ("किलोमीटर"); bike engine audible from t={t_eng_a:.2f} to t={t_eng_b:.2f}; end card buttons LIKE/SHARE/SUBSCRIBE on the three words in g11; outro motif at t={T_OUT:.2f}.']
 os.makedirs(os.path.dirname(SPEC), exist_ok=True); open(SPEC, 'w').write('\n'.join(lines) + '\n'); print('spec', SPEC, 'missed anchors:', MISS)
 if PAGE != '-':
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', PAGE, '-i', OUTA + '/final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-ac', '2', '-t', '60', '-movflags', '+faststart', OUT], check=True); print('done', OUT)

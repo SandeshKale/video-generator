@@ -25,35 +25,36 @@ Score: low sub drone D1/A1 from frame 0; bowed open-fifth pad changing per group
 | 15.38 | g3 | after "किलोमीटर" | quiet 10-tick row (soft) | 264 Moon-distance tick row runs along the lane |
 | 16.67 | g4 | मोटरसाइकिल | bike engine pulse (16ths @ 72 bpm), rev-up then steady, fades out through g5 start | motorcycle appears on the road at "मोटरसाइकिल"; engine fully gone by t=21.55 |
 | 17.35 | g4 | 60 | speed-tag tick | "60 km/h" speed tag pops |
-| 19.84 | g4 | मंगल की ओर | forward whoosh (soft) | arrow / road points toward Mars |
-| 21.25 | g5 | तक़रीबन … 193 | tick roll ends on bell+thump at the end of "193" | year odometer 2027→2220 rolls; "193" lands at t=22.32 |
-| 24.01 | g6 | light dot departs | light-speed rising sweep | light dot leaves Earth on the true-scale lane (×100 time compression), arrives at t=27.38 (3.38 s run) |
-| 24.31 | g5 | साल 2220 | short roll + low bell | "2220" year lands on the odometer |
-| 26.04 | g6 | 5 मिनट 38 सेकंड | bright bell | clock 5:38 starts / "5 मिनट 38 सेकंड" readout |
-| 26.98 | g6 | before impact | 0.4 s silence in bed and sweep | dot is in its last stretch before Mars; page keeps motion going |
-| 27.38 | g6 | end of "सेकंड" | single clean impact (after a 0.4 s hole in the whole bed) | light dot reaches Mars (flash), clock reads 5:38 |
-| 29.21 | g6 | पुराना | reversed glass swell (soft) | Mars appears 5 minutes old: `−5:38` tag |
-| 30.62 | g7 | यह (sentence start) | low marimba note | tone shifts to the honest caveat; bar chart frame appears |
-| 30.97 | g7 | रिकॉर्ड | bar-grow tick set (8 ticks) | bar 2018 grows on this word |
-| 31.36 | g7 | नज़दीकी | bar-grow tick set (8 ticks) | bar 2025 grows on this word |
-| 31.76 | g7 | नहीं | bar-grow tick set (8 ticks) | bar 2027 grows on this word |
-| 32.31 | g7 | 2003 | bar-grow tick set (4 ticks) | bar 2003 grows on this word (2003 = about half the others) |
-| 33.95 | g7 | आधी | descending two-note | ratio mark (≈1.8× closer) on the 2003 bar |
-| 35.87 | g8 | सीधे | thin tick | straight dashed line to Mars drawn |
-| 36.39 | g8 | घुमावदार | curved-path whoosh (soft, L→R, 1.3 s) | real transfer path curves out and in |
-| 37.90 | g8 | मंगलयान | three-note chime | Mangalyaan label + dates 5 Nov 2013 → 24 Sep 2014 on the path |
-| 38.44 | g8 | 10 महीने | three clock ticks | "10 months" tag on the path |
-| 41.40 | g9 | पूर्व | compass glass note (left) | sky chart: east horizon marker |
-| 42.41 | g9 | बृहस्पति | warm low bell | Jupiter (brighter dot) highlighted on the chart |
-| 43.20 | g9 | नारंगी | radar blip | orange dot highlighted |
-| 44.09 | g9 | वही मंगल है (मंगल) | LOCK again (callback to g1) | reticle locks on Mars in the sky chart |
-| 45.64 | g10 | छत | warm kalimba motif D F A D | chai clip / rooftop; warm tone for the family on the roof |
-| 46.71 | g10 | कमेंट | pop tick | comment prompt chip pops in |
-| 48.93 | g10 | भेजिए | send whoosh (soft, rising) | prompt chip flies off / share arrow |
-| 50.23 | g11 | लाइक | click + glass ping (LIKE) | LIKE button pops on the end card |
-| 50.73 | g11 | शेयर | click + glass ping (SHARE) | SHARE button pops on the end card |
-| 51.14 | g11 | सब्सक्राइब | click + glass ping (SUBSCRIBE) | SUBSCRIBE button pops on the end card |
-| 52.01 | g11 | nerdlogic.co | (no cue; the motif waits for the last word) | handle chip is already on the end card |
-| 53.53 | g11 | after last word | bright resolved outro motif (D major) + sub | end card holds; last visual pulse; page may fade the loop-echo here |
+| 19.85 | g4 | मंगल की ओर | forward whoosh (soft) | arrow / road points toward Mars |
+| 21.25 | g5 | तक़रीबन … 193 | tick roll ends on bell+thump at the end of "193" | year odometer 2027→2220 rolls; "193" lands at t=22.43 |
+| 24.73 | g5 | साल 2220 | short roll + low bell | "2220" year lands on the odometer |
+| 26.39 | g6 | light dot departs | light-speed rising sweep | light dot leaves Earth on the true-scale lane at "रोशनी" (printed ×204 time compression), arrives at t=28.04 (1.66 s run) |
+| 26.70 | g6 | 5 मिनट 38 सेकंड | bright bell | clock 5:38 starts / "5 मिनट 38 सेकंड" readout |
+| 27.64 | g6 | before impact | 0.4 s silence in bed and sweep | dot is in its last stretch before Mars; page keeps motion going |
+| 28.04 | g6 | end of "सेकंड" | single clean impact (after a 0.4 s hole in the whole bed) | light dot reaches Mars (flash), clock reads 5:38 |
+| 29.87 | g6 | पुराना | reversed glass swell (soft) | Mars appears 5 minutes old: `−5:38` tag |
+| 31.28 | g7 | यह (sentence start) | low marimba note | tone shifts to the honest caveat; bar chart frame appears |
+| 31.63 | g7 | रिकॉर्ड | bar-grow tick set (8 ticks) | bar 2018 grows on this word |
+| 32.02 | g7 | नज़दीकी | bar-grow tick set (8 ticks) | bar 2025 grows on this word |
+| 32.42 | g7 | नहीं | bar-grow tick set (8 ticks) | bar 2027 grows on this word |
+| 32.98 | g7 | 2003 | bar-grow tick set (4 ticks) | bar 2003 grows on this word (2003 = about half the others) |
+| 34.61 | g7 | आधी | descending two-note | ratio mark (≈1.8× closer) on the 2003 bar |
+| 36.53 | g8 | सीधे | thin tick | straight dashed line to Mars drawn |
+| 37.05 | g8 | घुमावदार | curved-path whoosh (soft, L→R, 1.3 s) | real transfer path curves out and in |
+| 38.56 | g8 | मंगलयान | three-note chime | Mangalyaan label + dates 5 Nov 2013 → 24 Sep 2014 on the path |
+| 39.10 | g8 | 10 महीने | three clock ticks | "10 months" tag on the path |
+| 42.09 | g9 | पूर्व | compass glass note (left) | sky chart: east horizon marker |
+| 43.01 | g9 | बृहस्पति | warm low bell | Jupiter (brighter dot) highlighted on the chart |
+| 43.82 | g9 | नारंगी | radar blip | orange dot highlighted |
+| 44.74 | g9 | वही मंगल है (मंगल) | LOCK again (callback to g1) | reticle locks on Mars in the sky chart |
+| 46.30 | g10 | छत | warm kalimba motif D F A D | chai clip / rooftop; warm tone for the family on the roof |
+| 47.65 | g10 | कमेंट | pop tick | comment prompt chip pops in |
+| 50.55 | g10 | भेजिए | send whoosh (soft, rising) | prompt chip flies off / share arrow |
+| 51.85 | g11 | लाइक | click + glass ping (LIKE) | LIKE button pops on the end card |
+| 52.34 | g11 | शेयर | click + glass ping (SHARE) | SHARE button pops on the end card |
+| 52.72 | g11 | सब्सक्राइब | click + glass ping (SUBSCRIBE) | SUBSCRIBE button pops on the end card |
+| 53.54 | g11 | nerdlogic.co | (no cue; the motif waits for the last word) | handle chip is already on the end card |
+| 55.15 | g11 | after last word | bright resolved outro motif (D major) + sub | end card holds; last visual pulse; page may fade the loop-echo here |
+| 57.40 | g11 | closing sting (60 s − 2.6) | D-major chord hit + sub boom | end card final beat: a last pulse / settle on the end card (any change is optional) |
 
-Key sync points for the page builder: LOCK (red dot ring snaps) at t=3.61; light dot must ARRIVE at Mars at t=27.38 (end of "सेकंड"; it departs at t=24.01, 3.38 s earlier; 338 s ÷ 100 = 3.38 s is the true-scale run); bed hole 26.98–27.38; year/km odometer landings at t=22.32 ("193") and t=14.81 ("किलोमीटर"); bike engine audible from t=16.67 to t=21.55; end card buttons LIKE/SHARE/SUBSCRIBE on the three words in g11; outro motif at t=53.53.
+Key sync points for the page builder: LOCK (red dot ring snaps) at t=3.61; light dot must ARRIVE at Mars at t=28.04 (end of "सेकंड"; it departs at the word "रोशनी", t=26.39, 1.66 s run = 338 s ÷ 204); bed hole 27.64–28.04; year/km odometer landings at t=22.43 ("193") and t=14.81 ("किलोमीटर"); bike engine audible from t=16.67 to t=21.55; end card buttons LIKE/SHARE/SUBSCRIBE on the three words in g11; outro motif at t=55.15.

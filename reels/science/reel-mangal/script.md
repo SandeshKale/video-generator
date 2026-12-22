@@ -14,7 +14,7 @@ Publish target: Thu 18 Feb 2027 (evening). Hindi voice-over, English-free on scr
 ## Benchmark to beat
 Previous reel on this machine: `reel-makar-sankranti` (scorecard H8 S8 M8 V7 Mix8 P8 R8; voice not heard by a human). Concrete ceiling: 12 AI clips full-bleed under an almanac layer, date ribbon through-line, every number computed with a labelled source spread, recap card + roundel end card, change-cadence 0 stretches, mix −14 LUFS with voice over music median 23 dB.
 This reel does three things Makar did not:
-1. **A true-scale race lane** (Earth to Mars drawn to one scale, light dot at a printed ×100 time compression, the bike frozen at a printed 5.6 km): the single scale idea is a picture, not a sentence.
+1. **A true-scale race lane** (Earth to Mars drawn to one scale, light dot at a printed ×200 time compression (338 s ÷ 200 = 1.69 s on screen), the bike frozen at a printed 5.6 km): the single scale idea is a picture, not a sentence.
 2. **A real-data sky chart** (JPL DE421 positions of Mars, Jupiter, Regulus and the Moon at 21:00 IST from Delhi), so "which dot is Mars" is answered with computed azimuth/altitude and the Jupiter + Moon caveats are drawn, not just stated.
 3. **A new footage device — the Dome Slit:** every clip plays inside an observatory-dome arch window with a declination ruler and a registration reticle (instead of full-bleed), which also hides the 480p softness and lets graphics overlap the window edge.
 
@@ -44,7 +44,7 @@ CTA: Hindi reel → YouTube too, so the voice says like, share and subscribe; en
 | 3 | g3 | "कितनी दूर?" true-length lane Earth→Mars, counter rolls to 10,14,15,244 km; 264 Moon-distances tick row | shot03 (Mars end inset) | footage, SVG lane, Instrument Serif counter |
 | 4 | g4 | bike on the road, speed tag 60 km/h, km odometer running | shot07 | footage, icons, odometer |
 | 5 | g5 | year odometer 2027→2220 beside the lane; bike dot crawling; "193" | (graphic) | data object, kinetic numerals |
-| 6 | g6 | race lane at "×100 time": light dot arrives in 3.4 s, bike dot at 5.6 km (invisible); clock 5:38; then Mars 5 min old with `−5:38` tag | shot09 → shot12 | footage, race lane (new), clock |
+| 6 | g6 | race lane at "×200 time": light dot arrives in 1.7 s, bike dot at 5.6 km (invisible); clock 5:38; then Mars 5 min old with `−5:38` tag | shot09 → shot12 | footage, race lane (new), clock |
 | 7 | g7 | four true-scale bars (2003, 2018, 2025, 2027) with the ratio 1.8× | (graphic) + shot17 not here | data bars |
 | 8 | g8 | straight line vs curved transfer path, dates 5 Nov 2013 → 24 Sep 2014, ~78 crore km path; rover labelled illustrative | shot17 (trim ≤2.6 s) | footage, SVG path |
 | 9 | g9 | computed sky chart at 21:00 IST Delhi (Jupiter, Mars, Regulus, Moon 97 %) | shot14 → shot15 | footage, real-data chart |

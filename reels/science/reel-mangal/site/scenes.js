@@ -120,7 +120,7 @@ shot(function () { return gs('g4'); }, function () { return gs('g5'); }, functio
     pop(hd, t, A + .02, 18, .3); sl.open(eo(u(t, A + .1, .5))); var p = u(t, A, 5); sl.upd(t, .4 + (t - A) * .95, 250 - 40 * p, 1 + .07 * p);
     popS(c1, t, tB - .1, 0, .35); popS(c2, t, tSd - .1, 0, .35);
     var k = u(t, t60 - .05, .6), v = 60 * (1 - Math.pow(1 - k, 3)) * (1 + (k >= 1 ? .018 * Math.sin(t * 11) : 0)); var ang = (180 + clamp(v, 0, 120) * 1.5) * Math.PI / 180;
-    set(nd, { x2: dcx + Math.cos(ang) * (dr - 22), y2: dcy + Math.sin(ang) * (dr - 22) }); set(dfill, { d: v > 1 ? describeArc2(dcx, dcy, dr, 180, 180 + clamp(v, 1, 120) * 1.5) : '' }); ptr(dial, u(t, tBk - .1, .3)); pop(spd, t, t60 - .05, 12); pop(spu, t, t60 + .1, 8);
+    set(nd, { x2: dcx + Math.cos(ang) * (dr - 22), y2: dcy + Math.sin(ang) * (dr - 22) }); set(dfill, { d: v > 1 ? describeArc2(dcx, dcy, dr, 180, 180 + clamp(v, 1, 120) * 1.5) : '' }); ptr(dial, u(t, Math.min(tBk - .1, A + .5), .3)); pop(spd, t, t60 - .05, 12); pop(spu, t, t60 + .1, 8);
     pop(od, t, t60 - .05, 14); var km = Math.max(0, (t - t60)) * 60; setCells(odv, inr(km), .5);
     var q = u(t, tMn - .1, .4); ptr(lg, q); var pr = clamp((t - t60) / 4.5, 0, 1) * .045; set(bl, { x2: 190 + 688 * pr }); set(bd, { cx: 190 + 688 * pr }); ptr(lq, u(t, tMn, .3));
   };
@@ -159,21 +159,21 @@ shot(function () { return gs('g6'); }, function () { return gs('g7'); }, functio
   S('line', { x1: LXa, y1: LYa, x2: LXb, y2: LYa, stroke: C.line, 'stroke-width': 6, 'stroke-linecap': 'round' }, ov); var trail = S('line', { x1: LXa, y1: LYa, x2: LXa, y2: LYa, stroke: C.cyan, 'stroke-width': 5, 'stroke-linecap': 'round' }, ov);
   halo(ov, LXa, LYa, 50, 64); ball(ov, LXa, LYa, 34, C.earth, C.earthd); halo(ov, LXb, LYa, 34, 46); ball(ov, LXb, LYa, 24, C.rust, C.rustd); var ldot = S('g', {}, ov); S('circle', { r: 26, fill: C.ink3 }, ldot); S('circle', { r: 17, fill: C.cyand }, ldot); S('circle', { r: 11, fill: C.cyan }, ldot);
   var ckp = plate(sa.el, 36, 30, 250, 128, 'घड़ी'), ck = D('sc', 'position:absolute;left:24px;top:36px;font-size:76px;line-height:1.1;color:' + C.cyan, '', ckp);
-  var xp = plate(sa.el, 470, 30, 262, 100, 'समय की रफ़्तार'), xv = D('', 'position:absolute;left:28px;top:46px;display:flex;align-items:center;gap:14px;color:' + C.chalk, ico('watch', 36, C.cyan) + '<span class="sc" style="font-size:52px;line-height:1">×100</span>', xp);
+  var xp = plate(sa.el, 470, 30, 262, 100, 'समय की रफ़्तार'), xv = D('', 'position:absolute;left:28px;top:46px;display:flex;align-items:center;gap:14px;color:' + C.chalk, ico('watch', 36, C.cyan) + '<span class="sc" style="font-size:52px;line-height:1">×200</span>', xp);
   var bk = plate(sa.el, 36, 330, 330, 96, 'मोटरसाइकिल'), bkv = D('sc', 'position:absolute;left:26px;top:30px;font-size:60px;line-height:1.1;color:' + C.amber, '<span>5.6</span><span class="mn" style="font-size:26px;color:' + C.mist + '"> km</span>', bk);
   var bar = S('polyline', { points: (LXa + 30) + ',' + (LYa + 38) + ' ' + (LXa + 30) + ',330', fill: 'none', stroke: C.amber, 'stroke-width': 3, 'stroke-dasharray': '6 6' }, ov), bt = S('rect', { x: LXa + 24, y: LYa - 14, width: 6, height: 14, fill: C.amber }, ov);
   var ar = D('kh', 'position:absolute;left:36px;top:446px;font-size:54px;line-height:1.1;color:' + C.cyan + ';white-space:nowrap', '5 मिनट 38 सेकंड', sa.el);
   var sb = plate(el, 150, 780, 768, 250, 'दौड़ का नतीजा'), r1 = D('', 'position:absolute;left:30px;top:64px;width:708px', '', sb), r2 = D('', 'position:absolute;left:30px;top:150px;width:708px', '', sb);
   r1.innerHTML = '<div class="mn" style="color:' + C.cyan + '">रोशनी · 338 सेकंड</div><div style="height:22px;background:' + C.ink3 + ';margin-top:8px"><div class="b1" style="height:22px;width:0;background:' + C.cyan + '"></div></div>';
   r2.innerHTML = '<div class="mn" style="color:' + C.amber + '">मोटरसाइकिल · 5.6 km</div><div style="height:22px;background:' + C.ink3 + ';margin-top:8px"><div class="b2" style="height:22px;width:3px;background:' + C.amber + '"></div></div>';
-  var b1 = r1.querySelector('.b1'), sbn = D('mn', 'position:absolute;right:26px;top:14px;color:' + C.mist, '1 सेकंड = 100 सेकंड', sb);
+  var b1 = r1.querySelector('.b1'), sbn = D('mn', 'position:absolute;right:26px;top:14px;color:' + C.mist, '1 सेकंड = 200 सेकंड', sb);
   var sbB = slit(el, { y: 800, h: 540, n: '12', ry: 110, ox: 384, oy: 640, tag2: '' });
   var sbs = D('', 'position:absolute;left:0;bottom:0;width:768px;height:84px;background:' + C.ink + ';display:flex;align-items:center;gap:22px;padding:0 140px 0 24px;box-sizing:border-box', '<span class="sc" style="font-size:60px;color:' + C.rust + ';line-height:1">−5:38</span><span class="kh" style="font-size:32px;color:' + C.chalk + ';line-height:1.1;white-space:nowrap">मंगल का 5 मिनट पुराना रूप</span>', sbB.win, 1);
   var phd = D('', 'position:absolute;left:150px;top:1070px;width:768px;height:270px;box-sizing:border-box;border:3px dashed ' + C.line + ';border-radius:384px 384px 0 0 / 110px 110px 0 0', '<div class="mn" style="position:absolute;left:24px;bottom:18px;color:' + C.mist + '">12 · मंगल</div>', el);
-  var A = shotA(s), tArr = we('g6', 'सेकंड'), tStart = Math.max(A + .15, tArr - 3.38), tEnd = tStart + 3.38, tY = wk('g6', 'यानी');
+  var A = shotA(s), tArr = we('g6', 'सेकंड'), tStart = tArr - 1.69, tEnd = tArr, tY = wk('g6', 'यानी');
   return function (t) {
     sa.open(eo(u(t, A + .08, .45))); var p = u(t, A, 6); sa.upd(t, (t - A) * .8, 330 - 24 * p, 1 + .05 * p);
-    var f = clamp((t - tStart) / 3.38, 0, 1), x = LXa + LL * f; set(ldot, { transform: 'translate(' + x + ',' + LYa + ')', opacity: t >= tStart - .2 ? 1 : 0 }); set(trail, { x2: x }); ldot.firstChild.setAttribute('r', 26 + 5 * Math.sin(t * 9));
+    var f = clamp((t - tStart) / 1.69, 0, 1), x = LXa + LL * f; set(ldot, { transform: 'translate(' + x + ',' + LYa + ')', opacity: t >= tStart - .2 ? 1 : 0 }); set(trail, { x2: x }); ldot.firstChild.setAttribute('r', 26 + 5 * Math.sin(t * 9));
     var sec = f * 338; setCells(ck, Math.floor(sec / 60) + ':' + ('0' + Math.floor(sec % 60)).slice(-2), .5); pop(ckp, t, A + .1, 12); pop(xp, t, A + .15, 12); ptr(bk, u(t, tStart + .4, .3)); ptr(bar, u(t, tStart + .4, .3)); ptr(bt, u(t, tStart + .4, .3));
     pop(ar, t, tEnd - .1, 14); set(b1, { style: 'width:' + (f * 100) + '%;height:22px;background:' + C.cyan }); b1.style.width = (f * 100) + '%';
     var sbv = 1 - u(t, tY - .12, .12); pop(sb, t, A + .25, 14); sb.style.display = t >= tY - .1 ? 'none' : 'block';
@@ -222,7 +222,7 @@ shot(function () { return gs('g8'); }, function () { return gs('g9'); }, functio
   var ea = ball(dg, e0[0], e0[1], 22, C.earth, C.earthd), ma = ball(dg, 0, 0, 17, C.rust, C.rustd), ghost = S('circle', { r: 17, fill: 'none', stroke: C.rust, 'stroke-width': 3, 'stroke-dasharray': '5 5' }, dg), sc = S('g', {}, dg); S('circle', { r: 13, fill: C.ink3 }, sc); S('circle', { r: 7.5, fill: C.chalk }, sc); var lastp = pt(450, RE + 0);
   lbl(dg, e0[0], e0[1] + 52, 'पृथ्वी', 28, C.earth); var lMars = lbl(dg, 0, 0, 'मंगल', 28, C.rust);
   var P = [['प्रक्षेपण', '5 नवंबर 2013', 332, C.chalk], ['पहुँचा', '24 सितंबर 2014', 450, C.rust], ['रास्ता', '~78 करोड़ km', 568, C.cyan]], pls = P.map(function (q) { var p = plate(el, 150, q[2], 230, 100, q[0], { tc: q[3] }); D('kh', 'position:absolute;left:30px;top:44px;font-size:34px;line-height:1.2;color:' + q[3] + ';white-space:nowrap', q[1], p); return p; });
-  var src = D('mn', 'position:absolute;left:150px;top:690px;width:230px;font-size:20px;line-height:1.35;color:' + C.mist + ';white-space:normal', 'स्रोत: विकिपीडिया / ISRO', el);
+  var src = D('mn', 'position:absolute;left:150px;top:690px;width:230px;font-size:24px;line-height:1.35;color:' + C.mist + ';white-space:normal', 'स्रोत: विकिपीडिया / ISRO', el);
   var lg = plate(el, 150, 880, 768, 460, 'यान की डायरी'), LR = [['सीधी रेखा', 'सूर्य के आर-पार जाती है', C.rust], ['घुमावदार रास्ता', 'यान वहाँ पहुँचता है जहाँ मंगल होगा', C.cyan], ['मंगल रुकता नहीं', 'सफ़र भर अपनी कक्षा में दौड़ता है', C.amber]].map(function (r, i) { return D('', 'position:absolute;left:32px;top:' + (64 + i * 128) + 'px;width:700px', '<div class="kh" style="font-size:52px;line-height:1.1;color:' + r[2] + '">' + r[0] + '</div><div class="kh" style="font-size:36px;line-height:1.3;color:' + C.chalk + ';font-weight:600">' + r[1] + '</div>', lg); });
   var sl = slit(el, { y: 900, h: 440, n: '17', ry: 100, ox: 384, oy: 700, tag2: 'रोवर: प्रतीकात्मक · मंगलयान ऑर्बिटर था' });
   var A = shotA(s), tY = wk('g8', 'यान'), tSd = wk('g8', 'सीधे'), tNo = wk('g8', 'नहीं'), tCv = wk('g8', 'घुमावदार'), tMy = wk('g8', 'मंगलयान'), t10 = wk('g8', '10'), tEnd = shotB(s);
@@ -249,7 +249,7 @@ shot(function () { return gs('g9'); }, function () { return gs('g10'); }, functi
   var SK = window.SKY || null, O = null; if (SK && SK.objects) { O = {}; SK.objects.forEach(function (o) { O[o.id] = o; }); }
   function obj(name, dfl) { if (O && O[name] && O[name].alt != null) return O[name]; return dfl; }
   var mars = obj('mars', { alt: 37.4, az: 92.1 }), jup = obj('jupiter', { alt: 47, az: 98 }), reg = obj('regulus', { alt: 37.6, az: 97 }), moon = obj('moon', { alt: 55, az: 100, lit: .97 });
-  for (var al = 10; al <= 60; al += 10) { S('line', { x1: CHx, y1: Y(al), x2: CHx + CHw, y2: Y(al), stroke: C.ink3, 'stroke-width': 2, 'stroke-dasharray': '4 8' }, g); mlbl(g, CHx + 10, Y(al) - 8, al + '°', 20, C.mist); }
+  for (var al = 10; al <= 60; al += 10) { S('line', { x1: CHx, y1: Y(al), x2: CHx + CHw, y2: Y(al), stroke: C.ink3, 'stroke-width': 2, 'stroke-dasharray': '4 8' }, g); mlbl(g, CHx + 10, Y(al) - 8, al + '°', 22, C.mist); }
   for (var az = 60; az <= 140; az += 10) { S('line', { x1: X(az), y1: CHy, x2: X(az), y2: CHy + CHh, stroke: C.ink3, 'stroke-width': 2, 'stroke-dasharray': '4 8' }, g); }
   S('rect', { x: CHx, y: Y(0) - 3, width: CHw, height: 40, fill: C.ink3 }, g); [[70, 36], [86, 50], [104, 30], [118, 56], [132, 38]].forEach(function (b) { S('rect', { x: X(b[0]) - 22, y: Y(0) - 3 - b[1], width: 44, height: b[1], fill: C.ink3 }, g); });
   S('line', { x1: CHx, y1: Y(0) - 3, x2: CHx + CHw, y2: Y(0) - 3, stroke: C.chalk, 'stroke-width': 3 }, g); var cmp = S('g', {}, dg);
@@ -284,9 +284,9 @@ shot(function () { return gs('g10'); }, function () { return gs('g11'); }, funct
   var hd = head(el, 196, 'आपकी छत से?', 104, C.chalk);
   var sl = slit(el, { y: 330, h: 700, n: '20', ry: 120, ox: 384, oy: 700 });
   var cm = plate(el, 150, 1066, 768, 120, 'कमेंट'), tp = D('kh', 'position:absolute;left:34px;top:52px;font-size:42px;line-height:1.2;color:' + C.chalk + ';white-space:nowrap', '', cm), cic = D('', 'position:absolute;right:26px;top:48px', ico('chat', 46, C.rust), cm);
-  var fr = plate(el, 150, 1220, 768, 112, 'तारे गिनने वाला दोस्त'), strs = []; for (var i = 0; i < 5; i++) strs.push(D('', 'position:absolute;left:' + (34 + i * 62) + 'px;top:50px', ico('star', 44, C.line, 1.5), fr));
+  var fr = plate(el, 150, 1220, 768, 112, 'तारे देखने वाला दोस्त'), strs = []; for (var i = 0; i < 5; i++) strs.push(D('', 'position:absolute;left:' + (34 + i * 62) + 'px;top:50px', ico('star', 44, C.line, 1.5), fr));
   var snd = D('', 'position:absolute;left:0;top:0;width:90px;height:90px;display:flex;align-items:center;justify-content:center;background:' + C.rust + ';color:' + C.ink + ';z-index:3', ico('send', 52, C.ink, 2.4), el);
-  var A = shotA(s), tCm = wk('g10', 'कमेंट'), tBt = wk('g10', 'बताइए'), tSt = wk('g10', 'तारे'), tSd = wk('g10', 'भेजिए'), tDo = wk('g10', 'दोस्त'), txt = 'मंगल कैसा दिखा?';
+  var A = shotA(s), tCm = wk('g10', 'कमेंट'), tBt = wk('g10', 'बताइए'), tSt = wk('g10', 'तारे'), tSd = wk('g10', 'भेजिए'), tDo = wk('g10', 'दोस्त'), txt = 'मंगल कैसा दिखाई दिया?';
   return function (t) {
     pop(hd, t, A + .02, 18, .3); sl.open(eo(u(t, A + .1, .5))); var p = u(t, A, 6); sl.upd(t, .3 + (t - A) * .9, 400 - 30 * p, 1 + .07 * p);
     pop(cm, t, A + .3, 16, .35); var n = Math.floor(txt.length * u(t, tCm + .1, (tBt - tCm) + .5)), caret = Math.floor(t * 2.6) % 2 ? '' : '|'; tp.innerHTML = txt.slice(0, n) + '<span style="color:' + C.rust + '">' + caret + '</span>';
@@ -318,7 +318,7 @@ shot(function () { return gs('g11'); }, function () { return DUR + 1; }, functio
 });
 // ambient scan hairline (observing-log reticle sweep): a pure function of t, crosses the content area every 2.1 s
 (function () {
-  var sc = D('', 'position:absolute;left:0;top:150px;width:46px;height:1190px;z-index:6;pointer-events:none;background:linear-gradient(90deg,rgba(143,227,255,0),rgba(143,227,255,.10) 70%,rgba(143,227,255,.42) 98%,rgba(143,227,255,.85) 100%)', '', root, 1);
+  var sc = D('', 'position:absolute;left:0;top:150px;width:2px;height:1190px;z-index:0;pointer-events:none;background:rgba(143,227,255,.16)', '', root, 1); root.insertBefore(sc, root.firstChild);
   var prev = window.__seek;
   window.__seek = function (t) { var f = (t / 2.1) % 1; sc.style.transform = 'translateX(' + (150 + f * 768) + 'px)'; sc.style.opacity = f < .06 ? f / .06 : (f > .94 ? (1 - f) / .06 : 1); return prev(t); };
 })();

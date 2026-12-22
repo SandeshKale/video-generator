@@ -131,7 +131,7 @@
   "id": "g4-60",
   "group": "g4",
   "anchor": "60",
-  "t": 17.352,
+  "t": 17.349,
   "kind": "speed-tag tick",
   "page": "\"60 km/h\" speed tag pops"
  },
@@ -139,7 +139,7 @@
   "id": "g4-mars",
   "group": "g4",
   "anchor": "मंगल की ओर",
-  "t": 19.845,
+  "t": 19.846,
   "kind": "forward whoosh (soft)",
   "page": "arrow / road points toward Mars"
  },
@@ -149,29 +149,29 @@
   "anchor": "तक़रीबन … 193",
   "t": 21.25,
   "kind": "tick roll ends on bell+thump at the end of \"193\"",
-  "page": "year odometer 2027→2220 rolls; \"193\" lands at t=22.32"
- },
- {
-  "id": "g6-sweep",
-  "group": "g6",
-  "anchor": "light dot departs",
-  "t": 24.006,
-  "kind": "light-speed rising sweep",
-  "page": "light dot leaves Earth on the true-scale lane (×100 time compression), arrives at t=27.38 (3.38 s run)"
+  "page": "year odometer 2027→2220 rolls; \"193\" lands at t=22.43"
  },
  {
   "id": "g5-2220",
   "group": "g5",
   "anchor": "साल 2220",
-  "t": 24.306,
+  "t": 24.725,
   "kind": "short roll + low bell",
   "page": "\"2220\" year lands on the odometer"
+ },
+ {
+  "id": "g6-sweep",
+  "group": "g6",
+  "anchor": "light dot departs",
+  "t": 26.386,
+  "kind": "light-speed rising sweep",
+  "page": "light dot leaves Earth on the true-scale lane at \"रोशनी\" (printed ×204 time compression), arrives at t=28.04 (1.66 s run)"
  },
  {
   "id": "g6-5min",
   "group": "g6",
   "anchor": "5 मिनट 38 सेकंड",
-  "t": 26.044,
+  "t": 26.704,
   "kind": "bright bell",
   "page": "clock 5:38 starts / \"5 मिनट 38 सेकंड\" readout"
  },
@@ -179,7 +179,7 @@
   "id": "g6-hole",
   "group": "g6",
   "anchor": "before impact",
-  "t": 26.982,
+  "t": 27.642,
   "kind": "0.4 s silence in bed and sweep",
   "page": "dot is in its last stretch before Mars; page keeps motion going"
  },
@@ -187,7 +187,7 @@
   "id": "g6-impact",
   "group": "g6",
   "anchor": "end of \"सेकंड\"",
-  "t": 27.382,
+  "t": 28.042,
   "kind": "single clean impact (after a 0.4 s hole in the whole bed)",
   "page": "light dot reaches Mars (flash), clock reads 5:38"
  },
@@ -195,7 +195,7 @@
   "id": "g6-purana",
   "group": "g6",
   "anchor": "पुराना",
-  "t": 29.212,
+  "t": 29.872,
   "kind": "reversed glass swell (soft)",
   "page": "Mars appears 5 minutes old: `−5:38` tag"
  },
@@ -203,7 +203,7 @@
   "id": "g7-honest",
   "group": "g7",
   "anchor": "यह (sentence start)",
-  "t": 30.62,
+  "t": 31.28,
   "kind": "low marimba note",
   "page": "tone shifts to the honest caveat; bar chart frame appears"
  },
@@ -211,7 +211,7 @@
   "id": "g7-bar2018",
   "group": "g7",
   "anchor": "रिकॉर्ड",
-  "t": 30.966,
+  "t": 31.626,
   "kind": "bar-grow tick set (8 ticks)",
   "page": "bar 2018 grows on this word"
  },
@@ -219,7 +219,7 @@
   "id": "g7-bar2025",
   "group": "g7",
   "anchor": "नज़दीकी",
-  "t": 31.362,
+  "t": 32.022,
   "kind": "bar-grow tick set (8 ticks)",
   "page": "bar 2025 grows on this word"
  },
@@ -227,7 +227,7 @@
   "id": "g7-bar2027",
   "group": "g7",
   "anchor": "नहीं",
-  "t": 31.758,
+  "t": 32.418,
   "kind": "bar-grow tick set (8 ticks)",
   "page": "bar 2027 grows on this word"
  },
@@ -235,7 +235,7 @@
   "id": "g7-bar2003",
   "group": "g7",
   "anchor": "2003",
-  "t": 32.315,
+  "t": 32.975,
   "kind": "bar-grow tick set (4 ticks)",
   "page": "bar 2003 grows on this word (2003 = about half the others)"
  },
@@ -243,7 +243,7 @@
   "id": "g7-half",
   "group": "g7",
   "anchor": "आधी",
-  "t": 33.948,
+  "t": 34.608,
   "kind": "descending two-note",
   "page": "ratio mark (≈1.8× closer) on the 2003 bar"
  },
@@ -251,7 +251,7 @@
   "id": "g8-straight",
   "group": "g8",
   "anchor": "सीधे",
-  "t": 35.867,
+  "t": 36.527,
   "kind": "thin tick",
   "page": "straight dashed line to Mars drawn"
  },
@@ -259,7 +259,7 @@
   "id": "g8-curve",
   "group": "g8",
   "anchor": "घुमावदार",
-  "t": 36.393,
+  "t": 37.053,
   "kind": "curved-path whoosh (soft, L→R, 1.3 s)",
   "page": "real transfer path curves out and in"
  },
@@ -267,7 +267,7 @@
   "id": "g8-yaan",
   "group": "g8",
   "anchor": "मंगलयान",
-  "t": 37.904,
+  "t": 38.564,
   "kind": "three-note chime",
   "page": "Mangalyaan label + dates 5 Nov 2013 → 24 Sep 2014 on the path"
  },
@@ -275,7 +275,7 @@
   "id": "g8-10m",
   "group": "g8",
   "anchor": "10 महीने",
-  "t": 38.437,
+  "t": 39.097,
   "kind": "three clock ticks",
   "page": "\"10 months\" tag on the path"
  },
@@ -283,7 +283,7 @@
   "id": "g9-east",
   "group": "g9",
   "anchor": "पूर्व",
-  "t": 41.4,
+  "t": 42.09,
   "kind": "compass glass note (left)",
   "page": "sky chart: east horizon marker"
  },
@@ -291,7 +291,7 @@
   "id": "g9-jupiter",
   "group": "g9",
   "anchor": "बृहस्पति",
-  "t": 42.411,
+  "t": 43.008,
   "kind": "warm low bell",
   "page": "Jupiter (brighter dot) highlighted on the chart"
  },
@@ -299,7 +299,7 @@
   "id": "g9-orange",
   "group": "g9",
   "anchor": "नारंगी",
-  "t": 43.203,
+  "t": 43.823,
   "kind": "radar blip",
   "page": "orange dot highlighted"
  },
@@ -307,7 +307,7 @@
   "id": "g9-lock",
   "group": "g9",
   "anchor": "वही मंगल है (मंगल)",
-  "t": 44.094,
+  "t": 44.741,
   "kind": "LOCK again (callback to g1)",
   "page": "reticle locks on Mars in the sky chart"
  },
@@ -315,7 +315,7 @@
   "id": "g10-roof",
   "group": "g10",
   "anchor": "छत",
-  "t": 45.643,
+  "t": 46.301,
   "kind": "warm kalimba motif D F A D",
   "page": "chai clip / rooftop; warm tone for the family on the roof"
  },
@@ -323,7 +323,7 @@
   "id": "g10-comment",
   "group": "g10",
   "anchor": "कमेंट",
-  "t": 46.712,
+  "t": 47.648,
   "kind": "pop tick",
   "page": "comment prompt chip pops in"
  },
@@ -331,7 +331,7 @@
   "id": "g10-send",
   "group": "g10",
   "anchor": "भेजिए",
-  "t": 48.93,
+  "t": 50.553,
   "kind": "send whoosh (soft, rising)",
   "page": "prompt chip flies off / share arrow"
  },
@@ -339,7 +339,7 @@
   "id": "g11-like",
   "group": "g11",
   "anchor": "लाइक",
-  "t": 50.23,
+  "t": 51.85,
   "kind": "click + glass ping (LIKE)",
   "page": "LIKE button pops on the end card"
  },
@@ -347,7 +347,7 @@
   "id": "g11-share",
   "group": "g11",
   "anchor": "शेयर",
-  "t": 50.728,
+  "t": 52.338,
   "kind": "click + glass ping (SHARE)",
   "page": "SHARE button pops on the end card"
  },
@@ -355,7 +355,7 @@
   "id": "g11-subscribe",
   "group": "g11",
   "anchor": "सब्सक्राइब",
-  "t": 51.138,
+  "t": 52.721,
   "kind": "click + glass ping (SUBSCRIBE)",
   "page": "SUBSCRIBE button pops on the end card"
  },
@@ -363,7 +363,7 @@
   "id": "g11-handle",
   "group": "g11",
   "anchor": "nerdlogic.co",
-  "t": 52.01,
+  "t": 53.537,
   "kind": "(no cue; the motif waits for the last word)",
   "page": "handle chip is already on the end card"
  },
@@ -371,8 +371,16 @@
   "id": "g11-outro",
   "group": "g11",
   "anchor": "after last word",
-  "t": 53.53,
+  "t": 55.153,
   "kind": "bright resolved outro motif (D major) + sub",
   "page": "end card holds; last visual pulse; page may fade the loop-echo here"
+ },
+ {
+  "id": "g11-sting",
+  "group": "g11",
+  "anchor": "closing sting (60 s − 2.6)",
+  "t": 57.4,
+  "kind": "D-major chord hit + sub boom",
+  "page": "end card final beat: a last pulse / settle on the end card (any change is optional)"
  }
 ]
