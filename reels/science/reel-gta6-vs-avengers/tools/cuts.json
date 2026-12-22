@@ -1,0 +1,60 @@
+[
+ {
+  "clip": "01.mp4",
+  "src_in": 1.8,
+  "src_out": 4.6,
+  "dst_in": 0.0,
+  "dst_out": 4.825,
+  "zoom": 0.07,
+  "why": "hook: frame 0 already shows gold light in the opening door; ends before the controller rises out of the coins"
+ },
+ {
+  "clip": "02.mp4",
+  "src_in": 0.0,
+  "src_out": 7.5,
+  "dst_in": 4.825,
+  "dst_out": 13.354,
+  "zoom": -0.06,
+  "xf": 0.03333333333333333,
+  "pre": "split[m][s];[s]crop=330:250:374:0,boxblur=22:2,format=yuva420p,geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='255*min(1,min(X/50,(H-Y)/50))'[s2];[m][s2]overlay=374:0",
+  "why": "stakes L2-L4: queue (warped hands after 7.5 s cut); generated GYRE sign blurred; hard cut with the hook headline"
+ },
+ {
+  "clip": "03.mp4",
+  "src_in": 0.0,
+  "src_out": 10.0,
+  "dst_in": 13.354,
+  "dst_out": 22.676,
+  "zoom": 0.06,
+  "why": "beat a L5-L7: vault opens on the day-one number"
+ },
+ {
+  "clip": "04.mp4",
+  "src_in": 0.0,
+  "src_out": 10.0,
+  "dst_in": 22.676,
+  "dst_out": 42.192,
+  "zoom": 0.04,
+  "xf": 0.03333333333333333,
+  "why": "beat b L8-L11: background only under the scrim + opaque to-scale panel (stacks ~1.9:1, not 1.29:1)"
+ },
+ {
+  "clip": "05.mp4",
+  "src_in": 2.5,
+  "src_out": 7.5,
+  "dst_in": 42.192,
+  "dst_out": 46.834,
+  "zoom": 0.06,
+  "xf": 0.03333333333333333,
+  "why": "beat c L12-L13: cinema screen (materialises before 2 s; sun shows through the screen after ~8 s); hard cut as the panel ends"
+ },
+ {
+  "clip": "06.mp4",
+  "src_in": 0.0,
+  "src_out": 10.0,
+  "dst_in": 46.834,
+  "dst_out": 60.0,
+  "zoom": -0.05,
+  "why": "payoff L14-L16 + end card: friends share the phone"
+ }
+]
