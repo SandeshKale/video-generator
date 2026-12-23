@@ -1,0 +1,15 @@
+5.39 s busy, 5.9 onsets/s (attack 41 ms, decays in 1114 ms). Sounds most like: a phone vibration buzz (z +3.2), a chat message pop (z +3.0), a busy cafe (z +2.6) [clear reading]. Other readings: a sub bass drop (impacts, z +1.8). Unvalidated hint: a voice-over narration (z +3.7). AudioSet: Speech 0.85, Speech synthesizer 0.23, Male speech, man speaking 0.08. peak -3.8 dBFS, -18.5 LUFS, brightness 1.2 kHz, bandwidth 12.9 kHz, noise floor -63 dBFS, mono.
+
+top tags (z calibrated: >= 3 clear, 2.5-3 plausible, 2-2.5 weak, < 2 tentative):
+   +3.2  a phone vibration buzz  [ui]  cos 0.142
+   +3.0  a chat message pop  [ui]  cos 0.235
+   +2.6  a busy cafe  [ambience]  cos 0.010
+   +2.4  an error buzz  [ui]  cos 0.105
+   +2.4  a digital glitch  [ui]  cos 0.153
+   +2.1  people talking in the background  [ambience]  cos -0.035
+   +2.0  an office ambience  [ambience]  cos 0.029
+   +1.8  a sub bass drop  [impacts]  cos 0.074
+unvalidated hints (music genre / mood, instruments, voice): a voice-over narration (+3.7), a man speaking (+3.7), a woman speaking (+2.9), a crowd talking (+2.8), funk music (+2.2)
+best per category: transitions: a stutter glitch transition (+1.3); impacts: a sub bass drop (+1.8); ui: a phone vibration buzz (+3.2); keyboard: a single mechanical keyboard key press (+1.0); foley: a small object dropping on a table (+0.9); water: a liquid bloop (+0.7); nature: an apple falling on grass (+1.4); chimes: a sustained glass harp tone (+0.6); ambience: a busy cafe (+2.6); everyday: a motorcycle revving (+1.7); music_genre: funk music (+2.2); music_mood: playful and quirky music (+1.3); instruments: a vocal chop (+2.1); voice: a voice-over narration (+3.7); quality: a boomy sound (+1.2); production: a computer-generated electronic tone (+2.2)
+audioset: Speech 0.85, Speech synthesizer 0.23, Male speech, man speaking 0.08, Narration, monologue 0.08
+measurements: duration 5.39, peak_dbfs -3.8, true_peak_dbtp -3.8, rms_dbfs -21.5, lufs -18.5, attack_ms 41.0, decay_ms 1114.0, brightness_hz 1193, bandwidth_hz 12901, noise_floor_dbfs -63.4, flatness 0.0, harmonic_ratio 0.433, onset_count 32, onsets_per_s 5.94, width mono, digital_silence_frac 0.045

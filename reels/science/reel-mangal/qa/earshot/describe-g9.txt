@@ -1,0 +1,15 @@
+4.53 s busy, 6.4 onsets/s (attack 244 ms, decays in 52 ms). Sounds most like: a chat message pop (z +2.8), a busy cafe (z +2.6), a phone vibration buzz (z +2.3) [plausible reading]. Other readings: a fast whoosh (transitions, z +1.7). Unvalidated hint: a voice-over narration (z +4.3). AudioSet: Speech 0.86, Speech synthesizer 0.21, Male speech, man speaking 0.07. peak -2.5 dBFS, -17.6 LUFS, brightness 1.1 kHz, bandwidth 12.9 kHz, noise floor -58 dBFS, mono.
+
+top tags (z calibrated: >= 3 clear, 2.5-3 plausible, 2-2.5 weak, < 2 tentative):
+   +2.8  a chat message pop  [ui]  cos 0.179
+   +2.6  a busy cafe  [ambience]  cos -0.035
+   +2.3  a phone vibration buzz  [ui]  cos 0.039
+   +2.0  people talking in the background  [ambience]  cos -0.086
+   +1.9  a digital glitch  [ui]  cos 0.076
+   +1.8  an office ambience  [ambience]  cos -0.031
+   +1.7  a fast whoosh  [transitions]  cos 0.022
+   +1.7  a soft air whoosh  [transitions]  cos 0.010
+unvalidated hints (music genre / mood, instruments, voice): a voice-over narration (+4.3), a man speaking (+3.9), a woman speaking (+2.7), funk music (+2.7), a crowd talking (+2.7)
+best per category: transitions: a fast whoosh (+1.7); impacts: a sub bass drop (+1.7); ui: a chat message pop (+2.8); keyboard: a keyboard typing fast (+0.5); foley: a squishy wet squelch (+1.4); water: bubbles underwater (+0.7); nature: a bee flying by (+0.8); chimes: a sustained glass harp tone (+1.5); ambience: a busy cafe (+2.6); everyday: a microwave beep (+1.2); music_genre: funk music (+2.7); music_mood: playful and quirky music (+1.5); instruments: a vocal chop (+2.4); voice: a voice-over narration (+4.3); quality: a boomy sound (+1.2); production: a low bitrate mp3 with artifacts (+1.9)
+audioset: Speech 0.86, Speech synthesizer 0.21, Male speech, man speaking 0.07, Narration, monologue 0.05
+measurements: duration 4.53, peak_dbfs -2.5, true_peak_dbtp -2.5, rms_dbfs -20.4, lufs -17.6, attack_ms 244.0, decay_ms 52.0, brightness_hz 1133, bandwidth_hz 12901, noise_floor_dbfs -58.2, flatness 0.0, harmonic_ratio 0.443, onset_count 29, onsets_per_s 6.4, width mono, digital_silence_frac 0.0501
