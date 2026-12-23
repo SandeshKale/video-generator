@@ -1,0 +1,160 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-23T10:09:00Z",
+ "out_dir": "qa/semantic-qc-final2",
+ "summary": {
+  "clips": 2,
+  "PASS": 0,
+  "RE-ROLL": 0,
+  "PENDING_REVIEW": 2
+ },
+ "results": [
+  {
+   "clip": "final_scene9_slit_41-46.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/mangal/derivedfinal2/final_scene9_slit_41-46.mp4",
+   "sha256": "be7d4ffb2b6bec2308acbbda9e48a89f0f4aa587330df1045a75b51b1dc63ae0",
+   "duration_s": 5.0,
+   "fps": 30.0,
+   "width": 770,
+   "height": 310,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "770x310, 30.00 fps, 5.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 2.76/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 2.76,
+    "median_diff": 1.99,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 5.11
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc-final2/final_scene9_slit_41-46/start.png",
+    "mid": "qa/semantic-qc-final2/final_scene9_slit_41-46/mid.png",
+    "end": "qa/semantic-qc-final2/final_scene9_slit_41-46/end.png",
+    "fast": [
+     "qa/semantic-qc-final2/final_scene9_slit_41-46/fast_1.png",
+     "qa/semantic-qc-final2/final_scene9_slit_41-46/fast_2.png",
+     "qa/semantic-qc-final2/final_scene9_slit_41-46/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc-final2/final_scene9_slit_41-46/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc-final2/final_scene9_slit_41-46/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "final_selfie_slit_46-51.8.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/mangal/derivedfinal2/final_selfie_slit_46-51.8.mp4",
+   "sha256": "285102345ef2ac2a18343100cbfa1855364b2c217fb25abaad28444a74f39492",
+   "duration_s": 5.8,
+   "fps": 30.0,
+   "width": 770,
+   "height": 690,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "770x690, 30.00 fps, 5.80 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 7.37/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "hard_jump",
+     "level": "warn",
+     "ok": false,
+     "detail": "abrupt frame jump(s) at 5.75 s: possible cut or morph inside the clip, inspect START/MID/END"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 7.37,
+    "median_diff": 5.75,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 10.54
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": [
+     {
+      "t_s": 5.75,
+      "diff": 60.4
+     }
+    ]
+   },
+   "frames": {
+    "start": "qa/semantic-qc-final2/final_selfie_slit_46-51.8/start.png",
+    "mid": "qa/semantic-qc-final2/final_selfie_slit_46-51.8/mid.png",
+    "end": "qa/semantic-qc-final2/final_selfie_slit_46-51.8/end.png",
+    "fast": [
+     "qa/semantic-qc-final2/final_selfie_slit_46-51.8/fast_1.png",
+     "qa/semantic-qc-final2/final_selfie_slit_46-51.8/fast_2.png",
+     "qa/semantic-qc-final2/final_selfie_slit_46-51.8/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc-final2/final_selfie_slit_46-51.8/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc-final2/final_selfie_slit_46-51.8/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  }
+ ]
+}
