@@ -1,0 +1,1 @@
+earshot critique: error: earshot critique needs torch, transformers, librosa, which the base install of earshot leaves out: pip install "torch>=2.6" "transformers>=4.40" "librosa>=0.10" (the listen extra; or: pip install "earshot[listen] @ git+https://github.com/Leonxlnx/earshot")

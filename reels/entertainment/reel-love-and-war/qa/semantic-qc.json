@@ -1,0 +1,794 @@
+{
+ "method": "ffmpeg 12 fps frames of each source clip (480x854); frame-difference fastest second located with numpy; labelled full-clip sheet (every 0.5 s) and 6-frame fastest-second strip viewed per clip, plus native-size frames at the used start/mid/end; crop simulation for s03 slot 12 and s05 fallback. Frames/sheets in /tmp/lw/sqc. No scripts/semantic_clip_qc.* exists in the repo or origin/main.",
+ "slot_formula": "slot k covers 2.5k..2.5k+2.5 s; src = off + rate*(t - 2.5k), frame-snapped to 1/30 s, capped at 5.95 s; each slot also shows a 0.14 s cross-fade tail",
+ "fastest_second_src_start": {
+  "01": 2.83,
+  "02": 2.75,
+  "03": 0.92,
+  "05": 4.92,
+  "07": 2.25,
+  "09": 3.92,
+  "12": 3.42,
+  "14": 2.92,
+  "15": 1.67,
+  "17": 5.0,
+  "20": 5.0,
+  "22": 4.92
+ },
+ "clips": {
+  "01": {
+   "used": [
+    {
+     "slot": 0,
+     "reel_t0": 0,
+     "reel_t1": 2.5,
+     "src_t0": 0.0,
+     "src_t1": 2.5
+    },
+    {
+     "slot": 13,
+     "reel_t0": 32.5,
+     "reel_t1": 35.0,
+     "src_t0": 3.2,
+     "src_t1": 5.7
+    },
+    {
+     "slot": 23,
+     "reel_t0": 57.5,
+     "reel_t1": 60.0,
+     "src_t0": 0.2,
+     "src_t1": 2.7
+    }
+   ],
+   "verdict": "PASS",
+   "checks": {
+    "faces": {
+     "ok": true,
+     "note": "pilots seen from behind in 0-2.8 s (no faces to warp); performer face stable 3.2-5.9, smooth/glam. Lips read slightly blue-purple at ~3.2 s."
+    },
+    "hands": {
+     "ok": true,
+     "note": "Mostly fine. Performer hand at ~4.5 s and the boa-wrapped hand at ~5.5 s go soft/mushy (no fingers readable); minor at zoom 1.2."
+    },
+    "feet_contact": {
+     "ok": true,
+     "note": "Performer stands at mic stand on stage; planted. Pilots seated."
+    },
+    "physics": {
+     "ok": true,
+     "note": "Smoke, boa and cigarette smoke behave. Camera dolly + zoom smooth."
+    },
+    "likeness": {
+     "ok": true,
+     "note": "Generic stylised glam singer; no strong real-person match by eye."
+    },
+    "text_logos": {
+     "ok": true,
+     "note": "None legible. Whisky glasses, ashtray, lighter blank."
+    },
+    "ultrarealism": {
+     "ok": false,
+     "note": "Glossy, over-smooth \"AI glamour\" look (plastic skin, hyper-clean satin); reads as stylised CGI/painterly rather than camera footage. Acceptable for a 1971 cabaret fantasy but the least photoreal of the set."
+    },
+    "temporal": {
+     "ok": true,
+     "note": "No flicker/jump; slow push-in only."
+    }
+   },
+   "reasons": [
+    "0.0-2.5 s: clean, pilots from behind.",
+    "3.2-5.7 s: face stable; hand softness at src ~4.5 and ~5.5 (reel ~34.0 and ~35.0 is cropped by sc 1.2 so mostly out of frame)."
+   ],
+   "rest_of_clip_safe": "Yes, whole 0-5.9 s is usable; only caveat is the soft hands at src 4.4-5.6 and plastic skin. Pilots leave frame after ~3.5 s."
+  },
+  "02": {
+   "used": [
+    {
+     "slot": 3,
+     "reel_t0": 7.5,
+     "reel_t1": 10.0,
+     "src_t0": 0.3,
+     "src_t1": 2.8
+    },
+    {
+     "slot": 16,
+     "reel_t0": 40.0,
+     "reel_t1": 42.5,
+     "src_t0": 3.2,
+     "src_t1": 5.7
+    }
+   ],
+   "verdict": "PASS",
+   "checks": {
+    "faces": {
+     "ok": true,
+     "note": "Face stable and expressive for all 6 s; no swap. Mild asymmetry in the mouth when singing, within normal range."
+    },
+    "hands": {
+     "ok": true,
+     "note": "Fingers on mic read correctly; raised hand at ~4.3-4.5 s has slightly long fingers/nails but countable (5). Lower hand near hip at ~2.9-3.3 s is blurry."
+    },
+    "feet_contact": {
+     "ok": true,
+     "note": "Close-up, no feet. Mic cable behaves."
+    },
+    "physics": {
+     "ok": true,
+     "note": "Mic and cable consistent; no morphing."
+    },
+    "likeness": {
+     "ok": false,
+     "note": "Moderate resemblance to a real, well-known Hindi film actress by eye (not named). Keep the on-screen AI label; consider a different crop/face if this is sent to a rights check."
+    },
+    "text_logos": {
+     "ok": true,
+     "note": "None. Orchestra background unreadable."
+    },
+    "ultrarealism": {
+     "ok": true,
+     "note": "Strong photoreal skin and glitter detail; slightly glossy. Background musicians mushy but defocused."
+    },
+    "temporal": {
+     "ok": true,
+     "note": "Smooth; only slow dolly."
+    }
+   },
+   "reasons": [
+    "Whole clip clean.",
+    "Different woman (older, gold kurta) than the red-dress cabaret performer in s01/s12/s22: character continuity, not a QC defect."
+   ],
+   "rest_of_clip_safe": "Yes, entire 0-5.9 s is safe."
+  },
+  "03": {
+   "used": [
+    {
+     "slot": 2,
+     "reel_t0": 5.0,
+     "reel_t1": 7.5,
+     "src_t0": 0.2,
+     "src_t1": 2.7
+    },
+    {
+     "slot": 12,
+     "reel_t0": 30.0,
+     "reel_t1": 32.5,
+     "src_t0": 3.2,
+     "src_t1": 5.7
+    }
+   ],
+   "verdict": "PASS",
+   "checks": {
+    "faces": {
+     "ok": true,
+     "note": "Both pilots stable and distinct 0-5.9 s; laughing teeth fine."
+    },
+    "hands": {
+     "ok": true,
+     "note": "Hand/arm choreography at src 1.0-1.8 s is busy (open hands, arm over shoulder, watch) but counts are right; at ~1.75 s a hand enters from the second pilot side that reads slightly extra."
+    },
+    "feet_contact": {
+     "ok": true,
+     "note": "Standing on dirt, planted; sandy shadows present."
+    },
+    "physics": {
+     "ok": true,
+     "note": "Jet parked in background keeps its shape 0-3.0 s."
+    },
+    "likeness": {
+     "ok": true,
+     "note": "Generic."
+    },
+    "text_logos": {
+     "ok": false,
+     "note": "A US-style white star-and-bar roundel appears on the background jet fuselage at the right frame edge from ~3.4 s (clear by 5.5-5.9 s); a red/white bar edge visible ~2.8 s. In slot 12 (flip, sc 1.12+drift) it is cropped out (checked by simulation); in slot 2 (0.2-2.7) only a tiny red/white edge at 2.7. Do NOT show 3.4+ s with less zoom or unflipped."
+    },
+    "ultrarealism": {
+     "ok": true,
+     "note": "Very photoreal, warm backlight, real skin texture."
+    },
+    "temporal": {
+     "ok": true,
+     "note": "No flicker."
+    }
+   },
+   "reasons": [
+    "Slot 2 window clean except sub-pixel marking at the end edge.",
+    "Slot 12 window: roundel exists in the source but is outside the visible crop; fragile if sc or flip changes."
+   ],
+   "rest_of_clip_safe": "0-3.0 s safe. 3.4-5.9 s safe ONLY with the roundel cropped (zoom >= 1.15 centred or mirrored crop as now)."
+  },
+  "05": {
+   "used": [
+    {
+     "slot": 4,
+     "reel_t0": 10.0,
+     "reel_t1": 12.5,
+     "src_t0": 0.2,
+     "src_t1": 2.7
+    },
+    {
+     "slot": 7,
+     "reel_t0": 17.5,
+     "reel_t1": 20.0,
+     "src_t0": 3.3,
+     "src_t1": 5.8
+    }
+   ],
+   "verdict": "PASS",
+   "checks": {
+    "faces": {
+     "ok": true,
+     "note": "Pedestrians small/backlit; no visible warping. Woman in saree seen from behind."
+    },
+    "hands": {
+     "ok": true,
+     "note": "Umbrella holders and bag straps correct; no close hands."
+    },
+    "feet_contact": {
+     "ok": true,
+     "note": "Feet on wet road with reflections and splash; contact reads correctly (checked 3.3, 5.0, 5.4 s)."
+    },
+    "physics": {
+     "ok": true,
+     "note": "Trams, Ambassador-type cars and rickshaws move consistently; tram passes camera-left and stays one tram; rain and reflections coherent."
+    },
+    "likeness": {
+     "ok": true,
+     "note": "No faces."
+    },
+    "text_logos": {
+     "ok": true,
+     "note": "Tram destination board, shop signs, number plates all unreadable/blank."
+    },
+    "ultrarealism": {
+     "ok": true,
+     "note": "Best-looking clip: reads like real night rain footage; slight Kolkata-not-Bombay feel (known)."
+    },
+    "temporal": {
+     "ok": true,
+     "note": "Smooth."
+    }
+   },
+   "reasons": [
+    "Entire clip clean; no morphs found."
+   ],
+   "rest_of_clip_safe": "Yes, whole 0-5.95 s is safe (this is the safest clip in the set)."
+  },
+  "07": {
+   "used": [
+    {
+     "slot": 1,
+     "reel_t0": 2.5,
+     "reel_t1": 5.0,
+     "src_t0": 0.0,
+     "src_t1": 1.75
+    },
+    {
+     "slot": 8,
+     "reel_t0": 20.0,
+     "reel_t1": 22.5,
+     "src_t0": 0.15,
+     "src_t1": 1.9
+    }
+   ],
+   "verdict": "PASS",
+   "checks": {
+    "faces": {
+     "ok": true,
+     "note": "Pilot tiny in cockpit; no face detail."
+    },
+    "hands": {
+     "ok": true,
+     "note": "n/a"
+    },
+    "feet_contact": {
+     "ok": true,
+     "note": "Aircraft airborne with gear down; shadow/dust below. Dust cloud lags correctly after lift-off."
+    },
+    "physics": {
+     "ok": false,
+     "note": "Soft concerns in the used window: (a) a dense dust \"bomb-burst\" billows from the ground behind the jet at src 0.75-1.9 s while the jet is already airborne and flying away, reading like an explosion not jet-blast; (b) fin and fuselage drift between 0 s and 1.9 s (tail fin grows taller, wing sweep changes slightly); (c) flame appears from the belly/underside area at 0-0.8 s. Slowing to 0.7x stretches the dust billow."
+    },
+    "likeness": {
+     "ok": true,
+     "note": "n/a"
+    },
+    "text_logos": {
+     "ok": true,
+     "note": "No legible marks in 0-2.0 s.  From ~3.2 s white US-style star roundels appear on both wings (outside the used window)."
+    },
+    "ultrarealism": {
+     "ok": true,
+     "note": "Strong golden-hour realism; dust looks real."
+    },
+    "temporal": {
+     "ok": true,
+     "note": "No flicker in 0-2.0 s; airframe morph starts ~2.0-2.2 s and is complete by 3.0 s."
+    }
+   },
+   "reasons": [
+    "Used windows (src 0-1.9) are acceptable.",
+    "Airframe changes wing planform src 2.0-3.0 s (delta/straight-wing with nozzle visible) and from 3.2 s shows twin-tail US-star roundels: unusable."
+   ],
+   "rest_of_clip_safe": "NO beyond ~2.0 s: wing/fuselage morph 2.0-3.0, US star roundels 3.2-6.0 s."
+  },
+  "09": {
+   "used": [
+    {
+     "slot": 11,
+     "reel_t0": 27.5,
+     "reel_t1": 30.0,
+     "src_t0": 0.0,
+     "src_t1": 2.5
+    },
+    {
+     "slot": 18,
+     "reel_t0": 45.0,
+     "reel_t1": 47.5,
+     "src_t0": 0.0,
+     "src_t1": 2.5
+    }
+   ],
+   "verdict": "PASS",
+   "checks": {
+    "faces": {
+     "ok": true,
+     "note": "Eyes seen through tinted visor only; no warping. Helmet/mask consistent in 0-2.2 s."
+    },
+    "hands": {
+     "ok": true,
+     "note": "n/a"
+    },
+    "feet_contact": {
+     "ok": true,
+     "note": "n/a close-up"
+    },
+    "physics": {
+     "ok": true,
+     "note": "Oxygen hose, visor reflection (cloud sky) behave; slight head turn."
+    },
+    "likeness": {
+     "ok": true,
+     "note": "Masked, not identifiable."
+    },
+    "text_logos": {
+     "ok": true,
+     "note": "No letters. Cockpit dials blurred. Small rivets/buckle appear at left helmet edge from ~2.25 s and a proper buckle by ~2.8 s (cropped in slot 18 at sc 1.3; edge-visible in slot 11 at the very end)."
+    },
+    "ultrarealism": {
+     "ok": true,
+     "note": "Excellent realism; visor reflection convincing. At sc 1.3 (slot 18) upscaling is soft but acceptable."
+    },
+    "temporal": {
+     "ok": false,
+     "note": "Minor: buckle/rivets pop in at ~2.25-2.8 s on the helmet side; head turns and the mask re-seats after 2.8 s."
+    }
+   },
+   "reasons": [
+    "Window 0-2.5 s is clean; stop before 2.25 s if the left-edge rivets matter."
+   ],
+   "rest_of_clip_safe": "3.0-5.9 s is a consistent second state (buckle visible, head turned) and is clean in itself, but cutting from 0-2.5 into it would jump."
+  },
+  "12": {
+   "used": [
+    {
+     "slot": 5,
+     "reel_t0": 12.5,
+     "reel_t1": 15.0,
+     "src_t0": 0.0,
+     "src_t1": 2.5
+    },
+    {
+     "slot": 22,
+     "reel_t0": 55.0,
+     "reel_t1": 57.5,
+     "src_t0": 0.0,
+     "src_t1": 2.5
+    }
+   ],
+   "verdict": "RE-ROLL",
+   "checks": {
+    "faces": {
+     "ok": false,
+     "note": "Dancer face changes between src ~1.4 s and ~1.7 s (heavier, wider eyes and jaw after the camera jump); settles again after ~3.4 s. Pilot faces fine."
+    },
+    "hands": {
+     "ok": true,
+     "note": "Arms outstretched; no obvious finger defects in 0-2.5 s."
+    },
+    "feet_contact": {
+     "ok": false,
+     "note": "src 0.6-1.8 s: dancer descends from the stage with legs dangling in front of the stage face and no visible foot contact with steps or floor; at 1.3 s a foot trails in the air below the stage edge. She \"floats\" down. Reads as levitation, then lands on the carpet at ~1.7 s."
+    },
+    "physics": {
+     "ok": false,
+     "note": "Camera also tilts/pushes between 1.3 and 1.7 s so the stage geometry and her scale jump (stage looks lower, pilots larger). Smoke puff appears above her head from ~2.8 s with no source (outside the used window)."
+    },
+    "likeness": {
+     "ok": false,
+     "note": "Moderate resemblance to a real, well-known Hindi film actress by eye (not named). Keep AI label."
+    },
+    "text_logos": {
+     "ok": true,
+     "note": "None legible."
+    },
+    "ultrarealism": {
+     "ok": true,
+     "note": "Good lighting and fabric detail; sequins read as real."
+    },
+    "temporal": {
+     "ok": false,
+     "note": "Spatial jump at src ~1.4-1.7 s (framing and scale change within 4 frames)."
+    }
+   },
+   "reasons": [
+    "Previous gate called 0-2.64 clean; on re-inspection src 0.6-1.8 s has the levitating step-down and a framing/face jump (reel 13.1-14.3 s in slot 5; 55.6-56.8 s in slot 22).",
+    "Hard to hide because the whole 2.5 s window is used at rate 1."
+   ],
+   "rest_of_clip_safe": "src 1.7-2.7 (she walks to the table, feet on carpet) and 4.8-5.9 are OK; 2.8-4.7 has a floating smoke puff above her head. First 0-0.5 s (dance on stage) is OK. Best use: src 1.7-4.2 would still carry the smoke puff from 2.8, so prefer 1.7-2.7 only or re-roll."
+  },
+  "14": {
+   "used": [
+    {
+     "slot": 9,
+     "reel_t0": 22.5,
+     "reel_t1": 25.0,
+     "src_t0": 0.0,
+     "src_t1": 1.5
+    }
+   ],
+   "verdict": "RE-ROLL",
+   "checks": {
+    "faces": {
+     "ok": true,
+     "note": "No people."
+    },
+    "hands": {
+     "ok": true,
+     "note": "n/a"
+    },
+    "feet_contact": {
+     "ok": true,
+     "note": "n/a airborne"
+    },
+    "physics": {
+     "ok": false,
+     "note": "See shot14 block: jets morph to propeller planes, smoke trails cross in an X and knot, planes tip to vertical, trail detaches from plane."
+    },
+    "likeness": {
+     "ok": true,
+     "note": "No people."
+    },
+    "text_logos": {
+     "ok": false,
+     "note": "Star-and-bar US-style roundels on the planes from ~2.0 s (readable 2.5-3.6 s); outside the 0-1.58 s window but the aircraft type is already wrong inside it."
+    },
+    "ultrarealism": {
+     "ok": true,
+     "note": "Sky and clouds are very realistic; the aircraft and smoke are CGI-like."
+    },
+    "temporal": {
+     "ok": false,
+     "note": "Aircraft identity changes during 0.4-0.9 s (see physics)."
+    }
+   },
+   "reasons": [
+    "Wrong aircraft/insignia for 1971 IAF; unphysical contrails; morphing mid-window."
+   ],
+   "rest_of_clip_safe": "NO. Only src 0.00-0.40 s (two swept-wing jets) is clean, with an X of crossing smoke trails behind them; nothing after 0.4 s is safe."
+  },
+  "15": {
+   "used": [
+    {
+     "slot": 10,
+     "reel_t0": 25.0,
+     "reel_t1": 27.5,
+     "src_t0": 3.2,
+     "src_t1": 5.7
+    },
+    {
+     "slot": 15,
+     "reel_t0": 37.5,
+     "reel_t1": 40.0,
+     "src_t0": 0.2,
+     "src_t1": 2.7
+    }
+   ],
+   "verdict": "PASS",
+   "checks": {
+    "faces": {
+     "ok": true,
+     "note": "Driver: sunglasses and moustache stable 0-3.5 s. From ~4.5 s the head turns away, hair and windscreen overlap so the face is partly ghosted through the glass (5.0-5.9 s)."
+    },
+    "hands": {
+     "ok": true,
+     "note": "Hands on the wheel read correctly (visible ~1.0-3.6 s)."
+    },
+    "feet_contact": {
+     "ok": true,
+     "note": "Car wheels on road, motion blur on tarmac; driver seated."
+    },
+    "physics": {
+     "ok": false,
+     "note": "Minor: the brown jacket tail/scarf stretches into a long flat horizontal ribbon at src 3.2-5.9 s (cloth stays straight and thin, more like a banner than a jacket), plus a second brown flap at 0-2.5 s. Believable as wind, but the detached look is the weak point."
+    },
+    "likeness": {
+     "ok": false,
+     "note": "Moderate possible resemblance to a real, well-known 1970s-styled Hindi film actor (moustache, sunglasses, scarf), by eye only; not named. Keep AI label."
+    },
+    "text_logos": {
+     "ok": true,
+     "note": "Number plate blank white; no marks. Coastal California-looking scenery, not Indian (setting flag, not a QC defect)."
+    },
+    "ultrarealism": {
+     "ok": true,
+     "note": "High realism; car paint and reflections convincing."
+    },
+    "temporal": {
+     "ok": true,
+     "note": "Smooth."
+    }
+   },
+   "reasons": [
+    "Both windows are acceptable.",
+    "Reel 26.3-27.5 s (src 4.5-5.7) has the ghosted face behind the windscreen: still fine at phone size."
+   ],
+   "rest_of_clip_safe": "Yes. 0-4.4 s is cleanest; 4.5-5.9 s has the ghosted face and long ribbon."
+  },
+  "17": {
+   "used": [
+    {
+     "slot": 17,
+     "reel_t0": 42.5,
+     "reel_t1": 45.0,
+     "src_t0": 0.2,
+     "src_t1": 2.7
+    },
+    {
+     "slot": 19,
+     "reel_t0": 47.5,
+     "reel_t1": 50.0,
+     "src_t0": 3.3,
+     "src_t1": 5.8
+    }
+   ],
+   "verdict": "PASS",
+   "checks": {
+    "faces": {
+     "ok": true,
+     "note": "Patient and visitor stable 0-5.9 s; the smile/eyes-shut at ~5.0-5.9 s is clean. Visitor mostly in silhouette."
+    },
+    "hands": {
+     "ok": true,
+     "note": "Patient hands and bandaged arm read correctly. Visitor hand on blanket at 2.9-3.5 s and 5.5-5.9 s is slightly soft/merged with the blanket but plausible."
+    },
+    "feet_contact": {
+     "ok": true,
+     "note": "Lying on bed; visitor standing (feet out of frame)."
+    },
+    "physics": {
+     "ok": true,
+     "note": "Dust rays in light shafts drift; blanket folds consistent. Visitor torso is long and leaning, a little stretched, but plausible."
+    },
+    "likeness": {
+     "ok": false,
+     "note": "Patient face reads as a possible close resemblance to a real, well-known Hindi film actor by eye (not named). Keep AI label."
+    },
+    "text_logos": {
+     "ok": true,
+     "note": "No text."
+    },
+    "ultrarealism": {
+     "ok": true,
+     "note": "Very photoreal, strong cinematic light."
+    },
+    "temporal": {
+     "ok": true,
+     "note": "Smooth; camera slowly pushes in."
+    }
+   },
+   "reasons": [
+    "Whole clip clean."
+   ],
+   "rest_of_clip_safe": "Yes, entire 0-5.95 s."
+  },
+  "20": {
+   "used": [
+    {
+     "slot": 6,
+     "reel_t0": 15.0,
+     "reel_t1": 17.5,
+     "src_t0": 3.2,
+     "src_t1": 5.7
+    },
+    {
+     "slot": 20,
+     "reel_t0": 50.0,
+     "reel_t1": 52.5,
+     "src_t0": 0.3,
+     "src_t1": 2.8
+    }
+   ],
+   "verdict": "PASS",
+   "checks": {
+    "faces": {
+     "ok": true,
+     "note": "Foreground faces fine at 3.2-5.9 s; at 2.9 s the old woman in the foreground is smeared/blurred (depth of field). Many background faces are mushy but defocused."
+    },
+    "hands": {
+     "ok": true,
+     "note": "Hands visible only at 1.2-1.6 s (gesturing) and fine."
+    },
+    "feet_contact": {
+     "ok": true,
+     "note": "Crowd standing on dirt road; planted."
+    },
+    "physics": {
+     "ok": true,
+     "note": "Steam from tea cart, crowd drifts, marquee bulbs stable."
+    },
+    "likeness": {
+     "ok": true,
+     "note": "Generic."
+    },
+    "text_logos": {
+     "ok": false,
+     "note": "Marquee board blank (good). Small poster by the door at right edge shows pseudo-text blobs, illegible; slot 6 (sc 1.28, oy 220) crops it. A cart/car at the left edge is unclear."
+    },
+    "ultrarealism": {
+     "ok": true,
+     "note": "Good, warm dusk look; crowd slightly uniform in expression (all grinning)."
+    },
+    "temporal": {
+     "ok": true,
+     "note": "Smooth."
+    }
+   },
+   "reasons": [
+    "Both windows fine; the poster pseudo-text is illegible at 480 px."
+   ],
+   "rest_of_clip_safe": "Yes, entire clip."
+  },
+  "22": {
+   "used": [
+    {
+     "slot": 14,
+     "reel_t0": 35.0,
+     "reel_t1": 37.5,
+     "src_t0": 3.2,
+     "src_t1": 5.7
+    },
+    {
+     "slot": 21,
+     "reel_t0": 52.5,
+     "reel_t1": 55.0,
+     "src_t0": 0.0,
+     "src_t1": 2.5
+    }
+   ],
+   "verdict": "PASS",
+   "checks": {
+    "faces": {
+     "ok": true,
+     "note": "Pilots from behind throughout; singer tiny and stable."
+    },
+    "hands": {
+     "ok": true,
+     "note": "Singer raised arm at 3.5-4.2 s fine."
+    },
+    "feet_contact": {
+     "ok": true,
+     "note": "Singer on stage; no contact problems."
+    },
+    "physics": {
+     "ok": true,
+     "note": "Smoke and haze behave; light cones consistent."
+    },
+    "likeness": {
+     "ok": true,
+     "note": "Generic."
+    },
+    "text_logos": {
+     "ok": true,
+     "note": "None."
+    },
+    "ultrarealism": {
+     "ok": true,
+     "note": "Stylised/glossy like s01 but good depth; pilots photoreal."
+    },
+    "temporal": {
+     "ok": true,
+     "note": "Smooth dolly right; identical reference to s01 as loop echo."
+    }
+   },
+   "reasons": [
+    "Whole clip clean; cigarette smoke continues from ashtrays with no visible cigarette in a few frames (negligible)."
+   ],
+   "rest_of_clip_safe": "Yes, entire clip."
+  }
+ },
+ "shot14": {
+  "slot": 9,
+  "reel_t0": 22.5,
+  "reel_t1": 25.0,
+  "mode": "orig",
+  "entry": "{ f:'s14', off:0.0, rate:.6, sc:1.06 }",
+  "src_window_as_built": [
+   0.0,
+   1.5
+  ],
+  "src_window_with_fade_tail": [
+   0.0,
+   1.58
+  ],
+  "formula": "src = 0 + 0.6*(t-22.5): reel 22.5 -> 0.0 s, 23.3 -> 0.48, 24.0 -> 0.90, 24.5 -> 1.2, 25.0 -> 1.5",
+  "timeline": [
+   {
+    "src": "0.00-0.40",
+    "reel": "22.5-23.2",
+    "what": "Two swept-wing twin-tail jets (Gnat/Su-7-like) climb up-left; trails already cross in an X. Cleanest part."
+   },
+   {
+    "src": "0.40-0.90",
+    "reel": "23.2-24.0",
+    "what": "Both aircraft MORPH into straight-wing propeller aircraft (spinner and nose cone appear at ~0.83 s; wings become long and thin; canopy changes). This is the worst moment in the window and it is slowed to .6x."
+   },
+   {
+    "src": "0.90-1.58",
+    "reel": "24.0-25.1",
+    "what": "Both planes tip over to near-vertical, wings edge-on and nose-up; the left plane trail detaches from the aircraft (visible gap at 1.58 s). Smoke ribbons keep their X crossing and a smoke knot at the right."
+   },
+   {
+    "src": "2.0-3.6",
+    "reel": "not shown",
+    "what": "P-51-like planes with yellow cowl and white US-style star-and-bar roundels fill the frame; a plane tipping to vertical and diving at the camera. Unusable."
+   },
+   {
+    "src": "3.6-6.0",
+    "reel": "not shown",
+    "what": "Planes exit right; smoke loops and rings form knots; a tiny prop plane tips nose-down, vertical, trailing a spiral at 5.0-6.0 s."
+   }
+  ],
+  "problems": [
+   "Wrong aircraft types and (from 2.0 s) US star roundels for a 1971 IAF story.",
+   "Aircraft morph jet -> propeller inside the shown window.",
+   "Smoke trails cross in an X, ends curl into knots, one trail detaches from its plane; planes tip to vertical.",
+   "Rate .6 slows the already slow flight into a floaty look and stretches the morph over 0.8 s of reel time."
+  ],
+  "least_bad_option_in_clip": "There is no 2.5 s window of s14 that is clean. src 0.00-0.40 s (jets only) is the only clean stretch and is too short without freeze/slow-mo (would be ~5 fps). A crop that hides every aircraft needs src >= 4.8 s and a region below y~460 (cloud sea) at >= 2.1x extra zoom (about 4.7x upscale of 480 px source): soft, no motion except slow drift, and the left-over smoke knots; only usable as a heavily blurred/graded bed under the reunion plate, not recommended.",
+  "recommended_replacement": {
+   "primary": "SHOT14_MODE='fallback': clip s05 (Bombay tram street in rain) src 1.2-3.7 s, sc 1.4, ox -110 (already coded). Clean, photoreal, no aircraft, no faces; I viewed 1.2/2.4/3.4/4.6 s under that crop and the street, trams, umbrellas and wet-road contact are good.",
+   "primary_caveat": "Third use of the s05 street (slots 4 and 7 already use it); to reduce overlap use src 2.9-5.4 instead (off 2.9, rate 1), which is the part of the footage that least overlaps slot 4 (0.2-2.7).",
+   "alternates": [
+    "s20 src 0.8-3.3 s, sc 1.04, unflipped (cinema crowd, clean) - but already used at slot 20; thematic fit weak.",
+    "s02 src 1.0-3.5 s at sc 1.5 on the orchestra and gold curtains (Bhansali-style opulence) - but the singer face is on screen and reused from slots 3 and 16.",
+    "s22 src 3.6-6.0 s unflipped - reused from slot 14 (flipped, zoom)."
+   ],
+   "not_recommended": [
+    "s07 any new window (airframe morphs from 2.0 s, US roundels 3.2+).",
+    "s12 0.6-1.8 s (floating step-down).",
+    "s03 3.4+ s unmasked (US star-and-bar on the jet)."
+   ],
+   "note": "Slot 9 carries only the reunion plate, the caption pill and the whoosh SFX at 22.45 s; nothing keys off the picture, so any clean 2.5 s window works. Fixing only the aircraft problem also removes a third aircraft shot in a row (slots 8, 9)."
+  }
+ },
+ "summary": {
+  "pass": [
+   "01",
+   "02",
+   "03",
+   "05",
+   "07",
+   "09",
+   "15",
+   "17",
+   "20",
+   "22"
+  ],
+  "reroll": [
+   "12",
+   "14"
+  ],
+  "notes": "Strict reading: s14 (known) and s12 (new finding: levitating step-down + framing/face jump at src 0.6-1.8 s, used in slots 5 and 22) need a re-roll or a window change. s07 is PASS for src 0-1.9 only (dust burst and fin drift are soft flags). s03 holds a US star-and-bar roundel from src ~3.4 s that is cropped out of slot 12 only by the sc 1.12 mirror crop. Possible real-actor resemblance flags (not named): s02 performer, s12 dancer, s15 driver, s17 patient; all footage is labelled AI on screen. Audio was not assessed. Likeness and realism judgements are by eye from 480x854 sources."
+ }
+}

@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """audio/timeline.json + script.json -> site/timing.js. Each caption token is ALIGNED to the words Whisper actually heard (DP on Devanagari skeletons, a token may take 0-3 heard words, e.g. '350' = three words); unmatched tokens are spread by character count between their matched neighbours. So caption highlights follow the real voice, also across designed pauses."""
 import json, os, re, sys
+try:
+    import numpy as np, soundfile as sf
+    _v, VSR = sf.read(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'audio/voice.wav')); VOICE = _v if _v.ndim == 1 else _v.mean(1)
+except Exception: VOICE = None; VSR = 24000
 from difflib import SequenceMatcher
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, R + '/voice')
 MERGE = {'ट':'त','ठ':'थ','ड':'द','ढ':'ध','ष':'स','श':'स','ण':'न','ञ':'न','ङ':'न','ज़':'ज','फ़':'फ','क़':'क','ख़':'ख','ग़':'ग','ड़':'र','ढ़':'र','ऩ':'न','ऱ':'र','ऴ':'ल','ळ':'ल','व':'ब','ी':'','ू':''}
@@ -37,7 +41,12 @@ for s in json.load(open(R + '/script.json'))['sentences']: SC[s['g']].append(s)
 G = []
 for t in TL:
     txt = ' '.join(s['cap'] for s in SC[t['group']]); toks = txt.split(); hw = t['words']
-    w0 = hw[0][1]; w1 = hw[-1][2]; ch = [len(re.sub(r'[,।?!:]', '', x)) + 1 for x in toks]
+    w0 = hw[0][1]; w1 = hw[-1][2]
+    if VOICE is not None:      # Whisper puts a group's first word at the start of the take; use the real voice onset instead (captions were leading by ~0.2 s)
+        a0 = max(0, int((w0 - .25) * VSR)); a1 = int((w0 + 1.0) * VSR); seg = VOICE[a0:a1]; k = int(.01 * VSR); n = len(seg) // k
+        if n > 3:
+            env = np.sqrt((seg[:n * k].reshape(n, k) ** 2).mean(1)); hit = np.where(env > .07 * env.max())[0]
+            if len(hit): w0 = max(w0, round((a0 + hit[0] * k) / VSR, 3)); hw = [[hw[0][0], w0, max(w0 + .05, hw[0][2])]] + hw[1:]; ch = [len(re.sub(r'[,।?!:]', '', x)) + 1 for x in toks]
     al = align(toks, hw); st = [None] * len(toks); en = [None] * len(toks)
     for i, r in enumerate(al):
         if r: st[i] = hw[r[0]][1]; en[i] = hw[r[1] - 1][2]

@@ -96,6 +96,7 @@ for k in G:
             rms_v = float(np.sqrt((vv ** 2).mean())); rms_o = float(np.sqrt((oo ** 2).mean())); raw.append((round(i / SR, 2), rms_v, rms_o))
 thr = 0.3 * float(np.median([r[1] for r in raw])); [(rat_t.append(t_), rat.append(20 * np.log10(max(1e-9, a_) / max(1e-9, b_)))) for t_, a_, b_ in raw if a_ >= thr]
 os.makedirs(R + '/out', exist_ok=True); st = np.stack([mixL, mixR], 1); sf.write(R + '/out/mix-pre.wav', st / (np.abs(st).max() + 1e-9) * .9, SR)
+_k = .9 / (np.abs(st).max() + 1e-9); sf.write(R + '/out/stem_voice.wav', (voice * _k).astype('float32'), SR); sf.write(R + '/out/stem_rest.wav', (((mixL + mixR) / 2 - voice) * _k).astype('float32'), SR)   # exact stems at the mix-pre scale, for tools/mix_stem_check.py
 m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', R + '/out/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-2.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 js = json.loads(m1[m1.rindex('{'):m1.rindex('}') + 1])
 _gain = -14.0 + .45 - float(js['input_i'])      # ONE constant gain to -14 LUFS (loudnorm's own pass can run dynamically and change the voice/bed ratio), then a peak limiter at -2.2 dBTP

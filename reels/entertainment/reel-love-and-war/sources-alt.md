@@ -32,7 +32,7 @@ Never voiced or shown: profit-share, non-theatrical recoveries, advance booking,
 | Voice | OmniVoice clone of the creator's own voice (`audio/takes/ref.wav`), speed 1.0, final script in `script.json` | AI voice, disclosed |
 | Music and SFX | Score synthesised in code (`tools/finish.py`); 12 SFX files in `audio/sfx/` | SFX source and licence **to verify** (not recorded in the repo) |
 | Fonts (Rozha One, Martel, Bodoni Moda, Noto Sans Devanagari, Special Elite) | `site/fonts/` | Licences **to verify** (see `sources-comment.md` section 8) |
-| End-card logo | `site/nerdlogic-logo.jpg`, the nerdlogic atom logo (end card shows nerdlogic.co, @sandeshexplains, LIKE / SHARE / SUBSCRIBE), never the personal photo | Own brand mark |
+| End-card logo | `site/nerdlogic-logo.jpg`, the nerdlogic atom logo (end card shows nerdlogic.co only, plus LIKE / SHARE / SUBSCRIBE), never the personal photo | Own brand mark |
 
 ## 3. AI disclosure
 
@@ -55,13 +55,13 @@ All scenes are AI-generated (not film or trailer footage, not the real cast). Vo
 
 **Cover** (521 characters):
 
-Cover image of a Hindi Instagram Reel about the film Love & War, in a dark red and gold art-deco style. A dim AI-generated cabaret scene sits behind a gold-framed plate that reads "दो पायलट, एक लड़की" (two pilots, one girl), with "1971" in gold above it. A small label says the scene is AI and not the real cast. कवर इमेज: गहरे लाल और सुनहरे आर्ट-डेको अंदाज़ में, पीछे AI से बना धुंधला कैबरे का दृश्य। सुनहरी पट्टी पर लिखा है "दो पायलट, एक लड़की" और ऊपर "1971"। छोटा लेबल बताता है कि दृश्य AI से बना है, असली कलाकार नहीं।
+Cover image of a Hindi Instagram Reel about the film Love & War, in a dark red and gold art-deco style. A dim AI-generated cabaret scene sits behind a gold-framed plate that reads "LOVE & WAR", with the question "दोस्ती या प्यार?" (friendship or love?) in gold above it. A small label says the scene is AI and not the real cast. कवर इमेज: गहरे लाल और सुनहरे आर्ट-डेको अंदाज़ में, पीछे AI से बना धुंधला कैबरे का दृश्य। सुनहरी पट्टी पर "LOVE & WAR" और ऊपर "दोस्ती या प्यार?"। छोटा लेबल बताता है कि दृश्य AI से बना है, असली कलाकार नहीं।
 
 **Video** (848 characters):
 
-60-second Hindi reel in a dark red and gold art-deco style about the film Love & War. All footage is AI-generated, not film or trailer footage. Scenes: two generic pilots at a 1970s cabaret table with a singer in spotlight; a jet taking off at sunset; pilot friends by a jet; a tram street at dusk; a pilot helmet; distant planes above clouds; a convertible on a coastal road; an injured pilot; a crowd outside a cinema. On-screen Hindi text: two pilots, one girl, the 1971 war; budget 350 to 425 crore rupees according to reports, makers gave no official figure; postponed twice, now 21 January; Samar or Karam? Ends with the nerdlogic logo, nerdlogic.co, like, share, subscribe. 60 सेकंड की हिंदी रील: सारे दृश्य AI से बने हैं, फ़िल्म या ट्रेलर के नहीं। बजट रिपोर्ट्स के मुताबिक 350 से 425 करोड़, मेकर्स का ऑफ़िशियल आँकड़ा नहीं। सवाल: समर या करम?
+60-second Hindi reel in a dark red and gold art-deco style about the film Love & War. All footage is AI-generated, not film or trailer footage. Scenes: two generic pilots at a 1970s cabaret table with a singer in spotlight; a jet taking off at sunset; pilot friends by a jet; a tram street at dusk; a pilot helmet; a rainy street with trams; a convertible on a coastal road; an injured pilot; a crowd outside a cinema. On-screen Hindi text: two pilots, one girl, the 1971 war; budget 350 to 425 crore rupees according to reports, makers gave no official figure; postponed twice, now 21 January; Samar or Karam? Ends with the nerdlogic logo, nerdlogic.co, like, share, subscribe. 60 सेकंड की हिंदी रील: सारे दृश्य AI से बने हैं, फ़िल्म या ट्रेलर के नहीं। बजट रिपोर्ट्स के मुताबिक 350 से 425 करोड़, मेकर्स का ऑफ़िशियल आँकड़ा नहीं। सवाल: समर या करम?
 
-Check both against the delivered `reel.mp4` and the rendered cover before posting: if shot 14 is swapped (see `SHOT14-SWAP.md`) the "distant planes above clouds" phrase still holds; if the cover frame changes, rewrite the cover alt text.
+Check both against the delivered `reel.mp4` and the rendered cover before posting: if shot 14 is swapped (see `SHOT14-SWAP.md`) slot 9 is now a rainy tram street (SHOT14_MODE fallback), so the video alt says so; when the real re-roll is swapped back in, change that phrase to "distant jets above clouds"; if the cover frame changes, rewrite the cover alt text.
 
 ## 6. Open items (nothing blocks the build; all are publish-day or finishing-session checks)
 

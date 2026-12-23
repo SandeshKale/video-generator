@@ -12,7 +12,7 @@ Rules kept in every text below: the budget figure is **reported only** (every me
 
 रिपोर्ट्स के मुताबिक बजट ₹350–425 करोड़; मेकर्स ने ऑफ़िशियल आँकड़ा नहीं दिया। फ़िल्म दो बार टली और अब कल, 21 जनवरी को। असली लड़ाई सिनेमा के पर्दे पर है, या दिलों के अंदर?
 
-👍 लाइक, शेयर और सब्सक्राइब करें। @sandeshexplains · nerdlogic.co
+👍 लाइक, शेयर और सब्सक्राइब करें। nerdlogic.co
 
 🎞️ सारे दृश्य AI से बने और सांकेतिक हैं; असली फ़िल्म या ट्रेलर फ़ुटेज नहीं, असली कलाकार नहीं। 🤖 आवाज़ मेरी AI-क्लोन है। स्क्रिप्ट और एडिट मेरे; Claude की मदद ली है।
 
@@ -26,7 +26,7 @@ Two pilots, one girl, a 1971 war. Samar and Karam, Air Force best friends, both 
 
 Reportedly the budget is ₹350–425 crore; the makers have not confirmed an official figure. Postponed twice, now in cinemas tomorrow, 21 January. Is the real fight on the cinema screen, or inside the heart?
 
-👍 Like, share and subscribe. @sandeshexplains · nerdlogic.co
+👍 Like, share and subscribe. nerdlogic.co
 
 🎞️ All scenes are AI-generated, not film or trailer footage, not the real cast. 🤖 Voice: AI clone of my own. Script and edit are mine, built with Claude.
 
@@ -76,7 +76,7 @@ Sources are in `sources-alt.md`, section 4, paste-ready. Short version: release,
 
 ## 7. Alt text and cover
 
-Alt text (cover and video) is in `sources-alt.md` section 5. Cover: "दो पायलट, एक लड़की" + "1971" (5 tokens). `cover.html` / `cover-build.mjs`, frame from shot01 at 0.8 s (`cover.png` is rendered; eyes-on check of the final PNG belongs to the review pass).
+Alt text (cover and video) is in `sources-alt.md` section 5. Cover: "LOVE & WAR" + "दोस्ती या प्यार?" (5 tokens). `cover.html` / `cover-build.mjs`, frame from shot01 at 0.8 s (`cover.png` is rendered; eyes-on check of the final PNG belongs to the review pass).
 
 ## Publish-day re-checks (20 Jan 2027)
 
