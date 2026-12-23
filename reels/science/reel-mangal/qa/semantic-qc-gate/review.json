@@ -1,0 +1,442 @@
+{
+ "01_S1_shot01_0.0-5.2.mp4": {
+  "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "Back-view silhouette, arm and pointing hand read cleanly at 3.3/3.75/4.2 s; no faces visible."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "Boy is cropped at the waist by the frame; water tank and rooftop skyline stay grounded in the dolly."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Silhouette against twilight horizon glow; light direction consistent start/mid/end."
+   },
+   "physics": {
+    "ok": false,
+    "na": false,
+    "note": "Red dot grows from ~3 px (0.1 s) to ~20x24 px glowing orb with halo (5.0 s), ~40x in area, while neighbouring stars stay constant. A growing glowing orb rather than a star-sized point."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "No text, logo or recognisable person."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Reads as a night photo; Milky Way is dense/pristine vs 97% lit Moon (mild astronomy mismatch, page haze veil covers it); faint lattice pattern visible in the dark sky at 1:1."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "Same boy, tank, skyline across start/mid/end; only the dot's size/glow changes (logged under physics)."
+   }
+  }
+ },
+ "02_S2_shot02_1.2-4.8.mp4": {
+  "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "No people; equatorial mount with counterweights in silhouette, geometry stays rigid across 0.7/1.2/1.6/3.5 s."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "Tripod legs grounded; counterweights hang on their shaft; no hovering."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Pure silhouettes against dusk gradient, warm glow low on horizon, consistent."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "Counterweight swings/pans coherently with the camera move; no passing through solids."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "No legible text or logos on the mount."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Silhouette hides texture; edge detail and soft dusk gradient read as real footage (slightly soft at 1:1)."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "Mount, second scope on the right and counterweights persist; no morph."
+   }
+  }
+ },
+ "03_S2_shot05_0.3-1.7.mp4": {
+  "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "No people or animals."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "Vegetation mat and far shoreline stay put; gentle camera glide."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Warm backlight from low sun at the horizon; glints on leaves agree with it."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "Leaf glints twinkle plausibly; no impossible motion in 1.4 s."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "None."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Water-hyacinth mat is slightly soft/painterly at 1:1 but passes as low-res dusk footage at phone size."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "Clouds and horizon identical across start/mid/end; no flicker."
+   }
+  }
+ },
+ "04_S3_shot03_0.0-3.0.mp4": {
+  "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "No people."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "Rocks sit on the regolith with correct parallax during the move; a dark stick-like rock at lower left is stable."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Rocks carry shadows consistent with high side light; hill shading matches."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "Pure camera parallax; faint dust wisp near the horizon at 1.5 s is plausible."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "No text or marks."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Mars-surface look is convincing, minor softness/compression on rock edges at 1:1."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "Rock layout shifts only by parallax; nothing appears or vanishes."
+   }
+  }
+ },
+ "05_S4_shot07_0.4-5.4.mp4": {
+  "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "Rider seen from behind in helmet; arms and handlebar mirrors keep consistent shape at 4.05/4.5/4.9 s."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "Bike rear is cropped just above the tyre contact patch, so grounding cannot be judged; road/headlight pool agree with the bike height, no hovering visible."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Headlight pool on the road and warm window light agree; tail light glow correct."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "Bike holds frame centre as the lane scrolls (follow-cam); poles, house and trees pass with consistent parallax."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Number plate is a blank white rectangle, no legible digits; no logos."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Convincing night village lane; mild painterly foliage at 1:1; dense Milky Way (mild mismatch, page haze covers)."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "Same rider, bike, pole, house and tree across the whole clip; parked scooter appears only because the camera moves."
+   }
+  }
+ },
+ "06_S6_shot09_0.0-1.3.mp4": {
+  "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "No people."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "Sky only."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "Sky only; no lit objects."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "Milky Way band drifts as a rigid sky pan, stars keep relative positions; no growing or moving dot."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "None."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Reads like a long-exposure DSLR star photo with grain; dense star field and visible Milky Way is a mild astronomy mismatch with a 97% Moon, not a fail."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "Star pattern persistent, only sensor-noise twinkle; no morph."
+   }
+  }
+ },
+ "07_S6_shot12_0.1-3.1.mp4": {
+  "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "No people."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "Planet disc."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Terminator/limb darkening and bright south polar cap consistent from 0.1 to 2.84 s."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "Albedo features travel left to right as Mars rotates west to east, disc size constant; telescope-like shot, which is the only place a disc is allowed."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "No text. Black bar noted by gate at right edge is just space, not a border."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Looks like a Hubble/telescope dusty-Mars image; soft but appropriate to the optics."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "Features rotate smoothly with seeing-like shimmer; dust-storm structure is continuous, no cut."
+   }
+  }
+ },
+ "08_S9_shot14_0.0-1.0.mp4": {
+  "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "No people."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "Sky only."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Salmon cloud streaks lit from below horizon, consistent."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "Red dot is star-sized (~3 px) and constant across 0.08/0.5/0.88 s; no growth or glow."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "None."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Plausible twilight sky. Note: nearly static (mean frame diff 0.14, ~0.9 s hold) so it reads close to a still; keep it short and do not add Ken-Burns."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "Stable; only micro noise."
+   }
+  }
+ },
+ "09_S9_shot15_4.2-5.8.mp4": {
+  "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "No people."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "Sky only."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Horizon glow lower-left consistent."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "Bright yellow-orange point tracks upward with the pan at constant size (~2 px core, small halo); star-sized, not an orb."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "None."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Convincing noisy star photo; the point is more yellow than red (colour note only)."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "Star field coherent across the 1.6 s; no flicker."
+   }
+  }
+ },
+ "10_S10_shot20_0.3-3.3.mp4": {
+  "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "Two faces stay symmetric with stable eyes/teeth at 1.97/2.42/2.84 s; the hand and phone at lower right (mid frame 1.5 s) are smeared but not wrong in finger count. Faces-only crop hides most hands."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "Faces-only crop; rooftop parapet and water tank are grounded."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Warm doorway light from left, blue dusk sky behind; face lighting agrees."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "Camera pushes in smoothly; parapet, pole and tank keep consistent parallax."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "No text, logos or phone brand marks; two generic young men, not recognisable real persons (label AI)."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Borderline: skin is smooth with a mild AI polish and little pore detail at 1:1, but hair, stubble and eyes are convincing at phone size; accepted."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "Same two men, clothes and rooftop throughout; expressions change naturally."
+   }
+  }
+ },
+ "11_S11_shot01_0.1-5.7.mp4": {
+  "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "No people."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "Sky only."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "Sky only."
+   },
+   "physics": {
+    "ok": false,
+    "na": false,
+    "note": "Red dot grows from ~2x2 px (0.1 s) to ~20x22 px glowing orb with halo and blue companion (5.0 s), area ~80x, while stars stay fixed: a growing glowing orb, not a star-sized point."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "None."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Dense pristine Milky Way (mild mismatch; page haze covers); faint lattice pattern in the dark sky at 1:1."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "Sky persistent apart from the dot's growth (see physics)."
+   }
+  }
+ }
+}
