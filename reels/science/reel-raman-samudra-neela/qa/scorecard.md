@@ -16,6 +16,21 @@ Branch `claude/reel-raman`. Final file `reel.mp4`: 1080×1920, 30 fps, exactly 6
 
 **Verdict at R4: NOT SHIPPABLE.** The R4 fixes below were made after that review and are NOT yet re-scored (see "Round 5" if present).
 
+## Round 5 (fresh reviewer, same day, on the cut after the R4 fixes) — latest scored
+| Axis | R5 |
+|---|---|
+| Hook | 6 |
+| Script / Story | 8 |
+| Motion | 6 |
+| Voice (metrics + earshot; nobody has listened) | 8 |
+| Mix | 7 |
+| Polish | 7 |
+| Physics | 7 |
+| Realism | 7 |
+
+**SHIPPABLE: NO.** **Single blocker: Hook + Motion (6/6).** The film is 15 slides in one framed window with a slide counter; frame 0 is a calm sea and nothing moves in the first 3 s except the opening wipe; scenes 5 and 9 are near-static diagrams. Fixing that needs a re-designed opening (a different layout, not a regrade) and a motion pass over the diagram scenes, or fresh footage — not a patch.
+Fixed after R5 (re-rendered, motion audit PASS, 60.000 s, −14.0 LUFS, decode clean; NOT re-scored): incident beam now ends exactly at the scatter point where the pink shifted ray and the unchanged rays start (R5 found a ~70 px gap); gold sparks no longer cover the portrait's face (they fountain from the lower edge); portrait highlights pulled down (turban was blown out, scenes 2 and 11); "इंग्लैंड" / "बंबई" labels moved below the route so the ship glyph no longer collides; the slide counter is dropped from slide 1.
+
 ## Semantic clip QC (23 Dec 2026, `scripts/semantic_clip_qc.py`, reviewer = Claude from contact sheets + 1:1 frames)
 8 PASS (01, 03, 05, 09, 12, 14, 20, 22), 4 RE-ROLL (02 listing/morphing steamer, 07 legible "F" + 1960s lab, 15 blank airbrushed medal, 17 melted hands + jagged spectrum notch). Only PASS clips are in the cut (shot 15 and 17 were replaced by windows of 09 and 03; 02 and 07 were already out). Per-clip detail: `qa/semantic-qc.json`, `qa/semantic-qc/`. Re-roll prompts: `qa/reroll-prompts.md`.
 

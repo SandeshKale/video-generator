@@ -8,7 +8,8 @@
  "2": {
   "clip": "09",
   "in": 0.2,
-  "cy": 0
+  "cy": 0,
+  "tone": true
  },
  "3": {
   "clip": "22",
@@ -43,7 +44,8 @@
   "in": 2.6,
   "cy": 0,
   "pingpong": true,
-  "len": 3.3
+  "len": 3.3,
+  "tone": true
  },
  "12": {
   "clip": "03",

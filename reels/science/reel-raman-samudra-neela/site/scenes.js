@@ -43,7 +43,7 @@ k.sweepBand=sweepBand;
 function eyebrow(t,n){
   if(n===NS) return;
   var bl=((t*1.2)%1)<.6; ctx.fillStyle=C.blue; ctx.beginPath(); ctx.arc(162,168,8,0,7); ctx.fill(); if(bl){ ctx.strokeStyle=C.blue; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(162,168,15,0,7); ctx.stroke(); }
-  T('स्लाइड '+(n<10?'0':'')+n+' / 14',186,168,{f:'Hind',w:600,s:30,c:C.ink2,mw:300});
+  if(n>1) T('स्लाइड '+(n<10?'0':'')+n+' / 14',186,168,{f:'Hind',w:600,s:30,c:C.ink2,mw:300});
   T('nerdlogic.co',918,168,{f:'Chivo',w:700,s:28,c:C.slate,a:'right',mw:260});
 }
 k.eyebrow=eyebrow;
@@ -69,7 +69,7 @@ SC[2]=function(t,l){ setRail([.3,.4,.3,.3,1,1,.3]);
   k.head([[{t:'एक भारतीय,'},{t:'एक नोबेल',k:1,c:C.amberS,sh:'#8a4304'}]],t,A('g1b')-.1+.05,{y:246,s:70});
   slide(t,l,2,{tag:'AI-ANIMATED PORTRAIT · ILLUSTRATIVE'});
   var tn=TKN('g1b',6); // gold burst + flash on the word "नोबेल" (physics: ballistic sparks, gravity)
-  var bu=t-tn; if(bu>0&&bu<1.4){ var bx=SX+SW/2,by=SY+470; ctx.save(); ctx.beginPath(); ctx.rect(SX,SY,SW,SH); ctx.clip(); for(var q=0;q<90;q++){ var an=q/90*6.2832+(q%3)*.3, sp=300+((q*53)%320), px=bx+Math.cos(an)*sp*bu, py=by+Math.sin(an)*sp*bu+520*bu*bu; ctx.globalAlpha=Math.max(0,1-bu/1.4); ctx.fillStyle=q%2?'#ffd25a':'#ffffff'; ctx.beginPath(); ctx.arc(px,py,7+(q%7),0,7); ctx.fill(); } ctx.globalAlpha=Math.max(0,.9*(1-bu/.3)); ctx.strokeStyle='#ffd25a'; ctx.lineWidth=14; ctx.beginPath(); ctx.arc(bx,by,40+bu*900,0,7); ctx.stroke(); ctx.globalAlpha=Math.max(0,.8*(1-bu/.3)); ctx.fillStyle='#fff'; ctx.fillRect(SX,SY,SW,SH); ctx.restore(); }
+  var bu=t-tn; if(bu>0&&bu<1.4){ var bx=SX+SW/2,by=SY+SH-170; ctx.save(); ctx.beginPath(); ctx.rect(SX,SY,SW,SH); ctx.clip(); for(var q=0;q<70;q++){ var an=-2.7+q/70*2.24+(q%3)*.04, sp=330+((q*53)%330), px=bx+Math.cos(an)*sp*bu*1.5, py=by+Math.sin(an)*sp*bu+520*bu*bu; ctx.globalAlpha=Math.max(0,1-bu/1.4); ctx.fillStyle=q%2?'#ffd25a':'#ffffff'; ctx.beginPath(); ctx.arc(px,py,7+(q%7),0,7); ctx.fill(); } ctx.globalAlpha=Math.max(0,.9*(1-bu/.3)); ctx.strokeStyle='#ffd25a'; ctx.lineWidth=14; ctx.beginPath(); ctx.arc(bx,by,40+bu*900,0,7); ctx.stroke(); ctx.globalAlpha=Math.max(0,.8*(1-bu/.3)); ctx.fillStyle='#fff'; ctx.fillRect(SX,SY,SW,SH); ctx.restore(); }
   var a=pop(t,TKN('g1b',1)-.05,.3); X(150,1190,a.s,0,a.a,function(){ chip('सी वी रमन · 1930 का नोबेल',150,1160,{s:32,fill:C.ink2,shade:C.ink,mw:700}); });
 };
 // ---------------------------------------------------------------- 3 the 1921 voyage
@@ -82,7 +82,7 @@ SC[3]=function(t,l){ setRail([.3,.5,.4,.3,.3,.3,.3]);
     ctx.fillStyle=C.white; ctx.beginPath(); ctx.arc(xa,y,10,0,7); ctx.fill(); ctx.beginPath(); ctx.arc(xb,y,10,0,7); ctx.fill(); var sx=xa+(xb-xa)*p, bob=3*Math.sin(t*3); ctx.save(); ctx.translate(sx,y-14+bob); ctx.fillStyle=C.white; ctx.shadowColor='rgba(6,12,24,.8)'; ctx.shadowBlur=8;
       ctx.beginPath(); ctx.moveTo(-30,0); ctx.lineTo(30,0); ctx.lineTo(22,16); ctx.lineTo(-22,16); ctx.closePath(); ctx.fill(); ctx.fillRect(-14,-12,26,12); ctx.fillStyle=C.amber; ctx.fillRect(2,-24,10,14);
       for(var sm=0;sm<4;sm++){ var ph=((t*1.3+sm*.25)%1); ctx.globalAlpha=(1-ph)*.7; ctx.fillStyle='#e8eef3'; ctx.beginPath(); ctx.arc(8-ph*26,-28-ph*30,5+ph*9,0,7); ctx.fill(); } ctx.restore(); ctx.restore();
-    T('इंग्लैंड',xa-10,y-42,{f:'Hind',w:600,s:28,c:C.white,sh:1}); T('बंबई',xb+10,y-42,{f:'Hind',w:600,s:28,c:C.white,sh:1,a:'right'}); });
+    T('इंग्लैंड',xa-10,y+24,{f:'Hind',w:600,s:28,c:C.white,sh:1}); T('बंबई',xb+10,y+24,{f:'Hind',w:600,s:28,c:C.white,sh:1,a:'right'}); });
 };
 // ---------------------------------------------------------------- 4 deck, the colour of the sea
 SC[4]=function(t,l){ setRail([.3,1,1,.3,.3,.3,.3]);
@@ -160,8 +160,8 @@ SC[9]=function(t,l){ setRail([.3,.4,.5,.3,.3,1,.3]);
   X(fx+fw/2,fy+fh/2,pf.s,0,pf.a,function(){ ctx.fillStyle='rgba(120,190,235,.35)'; pcut(fx,fy,fw,fh,60); ctx.fill(); ctx.lineWidth=5; ctx.strokeStyle=C.ink2; pcut(fx,fy,fw,fh,60); ctx.stroke(); T('तरल',fx+fw/2,fy+fh-40,{f:'Hind',w:600,s:32,c:C.ink2,a:'center'}); });
   var rp=((t*.8)%1); if(pc.a>.5){ ctx.save(); ctx.globalAlpha=(1-rp)*.55; ctx.strokeStyle=C.red; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(cx0+130,cy0+118,64+rp*46,0,7); ctx.stroke(); ctx.restore(); }
   if(pf.a>.5){ ctx.save(); ctx.beginPath(); ctx.rect(fx+8,fy+fh*.45,fw-16,fh*.5); ctx.clip(); ctx.strokeStyle='rgba(255,255,255,.7)'; ctx.lineWidth=4; for(var q=0;q<3;q++){ ctx.beginPath(); for(var xx=0;xx<=fw;xx+=10){ var yy=fy+fh*.5+q*24+5*Math.sin(xx/22+t*3+q); if(xx===0) ctx.moveTo(fx+xx,yy); else ctx.lineTo(fx+xx,yy); } ctx.stroke(); } ctx.restore(); }
-  var pbm=eio(u(t,A('g7a')+.3,.7)); ctx.save(); ctx.strokeStyle='#e8a317'; ctx.lineWidth=9; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(SX+50,fy+fh*.5); ctx.lineTo(SX+50+(fx-SX-50+60)*pbm,fy+fh*.5); ctx.stroke(); ctx.restore();
-  if(pbm>.98) photons([[SX+50,fy+fh*.5],[fx+fw*.72,fy+fh*.5]],t,260,5,'#ffe28a',8,1);
+  var pbm=eio(u(t,A('g7a')+.3,.7)); ctx.save(); ctx.strokeStyle='#e8a317'; ctx.lineWidth=9; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(SX+50,fy+fh*.5); ctx.lineTo(SX+50+(fx+fw*.7-SX-50)*pbm,fy+fh*.5); ctx.stroke(); ctx.restore();
+  if(pbm>.98) photons([[SX+50,fy+fh*.5],[fx+fw*.7,fy+fh*.5]],t,260,5,'#ffe28a',8,1);
   var ps=clamp(u(t,TKN('g7a',10),.5)); if(ps>0){ // many unchanged rays (same colour), fading
     for(var i=0;i<6;i++){ var ang=[-.7,-.35,.0,.35,.7,1.0][i]*1.2+.2, d=ps*(150+i*8); ctx.save(); ctx.globalAlpha=.85; ctx.strokeStyle='#e8a317'; ctx.lineWidth=5; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(fx+fw*.7,fy+fh*.5); ctx.lineTo(fx+fw*.7+Math.cos(ang)*d,fy+fh*.5+Math.sin(ang)*d); ctx.stroke(); ctx.restore(); } }
   var pn=eio(u(t,TKN('g7a',11),.8)); if(pn>0){ ctx.save(); ctx.strokeStyle='#ff2e93'; ctx.lineWidth=11; ctx.lineCap='round'; ctx.shadowColor='rgba(255,46,147,.8)'; ctx.shadowBlur=18; ctx.beginPath(); ctx.moveTo(fx+fw*.7,fy+fh*.5); ctx.lineTo(fx+fw*.7+170*pn,fy+fh*.5-250*pn); ctx.stroke(); ctx.restore(); if(pn>.98) photons([[fx+fw*.7,fy+fh*.5],[fx+fw*.7+170,fy+fh*.5-250]],t,200,2,'#fff',8,1); }
