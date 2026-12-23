@@ -1,0 +1,1266 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-23T09:24:54Z",
+ "out_dir": "qa/semantic-qc",
+ "summary": {
+  "clips": 12,
+  "PASS": 5,
+  "RE-ROLL": 7,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "loveandwar-shot01.mp4",
+   "path": "clips/loveandwar-shot01.mp4",
+   "sha256": "80c202b856295d4397a714bd093aba5ccb1ca1e9e787332ad78d0a8105fa4667",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 14.81/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 14.81,
+    "median_diff": 15.56,
+    "fastest_second": {
+     "start_s": 2.83,
+     "end_s": 3.83,
+     "mean_diff": 19.29
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/loveandwar-shot01/start.png",
+    "mid": "qa/semantic-qc/loveandwar-shot01/mid.png",
+    "end": "qa/semantic-qc/loveandwar-shot01/end.png",
+    "fast": [
+     "qa/semantic-qc/loveandwar-shot01/fast_1.png",
+     "qa/semantic-qc/loveandwar-shot01/fast_2.png",
+     "qa/semantic-qc/loveandwar-shot01/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.83,
+     3.83
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/loveandwar-shot01/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/loveandwar-shot01/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent QC reviewer)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Performer face/hands stable in all six frames; hand on mic at 5.92 s has five fingers and a ring; pilots seen from behind. USED WINDOWS: slot 0 (src 0-2.5, wide hook) clean; slot 13 (src 3.2-5.7) clean for hands/face shape."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "Performer stands on the stage floor; pilots seated, glasses on table. Her feet are hidden by the stage lip in most frames."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Spotlight, smoke and stage light agree in start/mid/end; glasses/ashtray sit on the table with shading."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Smoke, cigarette wisps and feather boa follow motion plausibly."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "No legible text, logo or watermark. Face resembles a film actress type but is an AI character, labelled in the reel."
+     },
+     "ultrarealism": {
+      "ok": false,
+      "na": false,
+      "note": "5.0-5.92 s (and the end frame): close-up face and satin dress are airbrushed / waxy, glossy 'AI beauty' skin with no pores, plasticky highlights on the dress. The wide shots at 0.08-3.0 s read as a polished CG painting rather than filmed footage. USED WINDOW: slot 13 (src 3.2-5.7, zoom 1.2) reaches the waxy close-up from ~5.0 s, so the used window is NOT clean on this item; slot 0 (0-2.5 s) is acceptable."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Same performer, dress, pilots and set from start to end; the camera pushes in continuously, no cut or morph."
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: 5.0-5.92 s (and the end frame): close-up face and satin dress are airbrushed / waxy, glossy 'AI beauty' skin with no pores, plasticky highlights on the dress. The wide shots at 0.08-3.0 s read as a polished CG painting rather than filmed footage. USED WINDOW: slot 13 (src 3.2-5.7, zoom 1.2) reaches the waxy close-up from ~5.0 s, so the used window is NOT clean on this item; slot 0 (0-2.5 s) is acceptable."
+   ]
+  },
+  {
+   "clip": "loveandwar-shot02.mp4",
+   "path": "clips/loveandwar-shot02.mp4",
+   "sha256": "d0acd0900a224957bd54f18fe9533c8f59e122a378445a353994ca8771827b92",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 14.09/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 14.09,
+    "median_diff": 15.1,
+    "fastest_second": {
+     "start_s": 2.75,
+     "end_s": 3.75,
+     "mean_diff": 20.1
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/loveandwar-shot02/start.png",
+    "mid": "qa/semantic-qc/loveandwar-shot02/mid.png",
+    "end": "qa/semantic-qc/loveandwar-shot02/end.png",
+    "fast": [
+     "qa/semantic-qc/loveandwar-shot02/fast_1.png",
+     "qa/semantic-qc/loveandwar-shot02/fast_2.png",
+     "qa/semantic-qc/loveandwar-shot02/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.75,
+     3.75
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/loveandwar-shot02/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/loveandwar-shot02/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent QC reviewer)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Face symmetric and stable (earrings, teeth, eyes) in all frames; mic hand has four fingers plus thumb; raised hand at the right edge at 3.67-5.9 s is slightly soft but countable. USED WINDOWS: slot 3 (src 0.3-2.8) and slot 16 (src 3.2-5.7) clean."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "Waist-up shot, no feet visible."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Spotlight from above-left matches face shading and sleeve highlights in all frames."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Sleeve and curls move naturally; mic cable hangs straight down."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "No text or logo. The face may resemble a real singer (not named, not labelled with a name); the reel labels every shot as AI. Flag only: do not add a name beside this face."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Skin pores, sheen on embroidery and lens depth of field are believable at 1:1; one of the more convincing clips. Slightly glossy but not waxy."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Same woman, dress and set from start to end (orchestra behind her stays consistent); camera push-in only."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "loveandwar-shot03.mp4",
+   "path": "clips/loveandwar-shot03.mp4",
+   "sha256": "4ff0903583db841ef0f7ff1186ac727cfad6ef92cc92dd09d5777db652264b44",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 10.05/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 10.05,
+    "median_diff": 9.24,
+    "fastest_second": {
+     "start_s": 0.92,
+     "end_s": 1.92,
+     "mean_diff": 14.5
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/loveandwar-shot03/start.png",
+    "mid": "qa/semantic-qc/loveandwar-shot03/mid.png",
+    "end": "qa/semantic-qc/loveandwar-shot03/end.png",
+    "fast": [
+     "qa/semantic-qc/loveandwar-shot03/fast_1.png",
+     "qa/semantic-qc/loveandwar-shot03/fast_2.png",
+     "qa/semantic-qc/loveandwar-shot03/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.92,
+     1.92
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/loveandwar-shot03/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/loveandwar-shot03/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent QC reviewer)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Both pilots' faces and teeth stable; open hands at 0.97-1.84 s show five fingers; hand on shoulder at 5.92 s fine. USED WINDOWS: slot 2 (src 0.2-2.7) and slot 12 (src 3.2-5.7) clean."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "Both men stand on the dirt, the jet's wheels touch the apron."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Low sun from the right edge lights faces and the jet consistently; contact shadows under the men and wheels."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Gesturing and arm contact plausible."
+     },
+     "likeness_logo_text": {
+      "ok": false,
+      "na": false,
+      "note": "From ~3.4 s to 5.92 s a white star-and-bar roundel (US-style national marking) appears on the background jet's fuselage (visible at 5.92 s, right edge, x~460/480). Wrong for an Indian-air-force setting and a recognisable national insignia. USED WINDOW: slot 0.2-2.7 is clean; slot 12 (src 3.2-5.7, flipped, zoom 1.12) crops most of it but a ~15 px sliver of the red/white roundel remains at the left edge at src ~5.0-5.7 s (checked on a simulated crop). So the file fails; the used window is almost clean but not provably."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Skin texture, stubble, fabric creases and golden-hour haze look like filmed footage; the best close-up faces in the set."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Same two men and flight suits throughout; no cut."
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: From ~3.4 s to 5.92 s a white star-and-bar roundel (US-style national marking) appears on the background jet's fuselage (visible at 5.92 s, right edge, x~460/480). Wrong for an Indian-air-force setting and a recognisable national insignia. USED WINDOW: slot 0.2-2.7 is clean; slot 12 (src 3.2-5.7, flipped, zoom 1.12) crops most of it but a ~15 px sliver of the red/white roundel remains at the left edge at src ~5.0-5.7 s (checked on a simulated crop). So the file fails; the used window is almost clean but not provably."
+   ]
+  },
+  {
+   "clip": "loveandwar-shot05.mp4",
+   "path": "clips/loveandwar-shot05.mp4",
+   "sha256": "1d935c4a31a631d42b4cd08011f39d3b612a66cb62026a5e67fce8378cebc233",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 7.51/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 7.51,
+    "median_diff": 7.14,
+    "fastest_second": {
+     "start_s": 4.92,
+     "end_s": 5.92,
+     "mean_diff": 9.24
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/loveandwar-shot05/start.png",
+    "mid": "qa/semantic-qc/loveandwar-shot05/mid.png",
+    "end": "qa/semantic-qc/loveandwar-shot05/end.png",
+    "fast": [
+     "qa/semantic-qc/loveandwar-shot05/fast_1.png",
+     "qa/semantic-qc/loveandwar-shot05/fast_2.png",
+     "qa/semantic-qc/loveandwar-shot05/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.92,
+     5.92
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/loveandwar-shot05/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/loveandwar-shot05/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent QC reviewer)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Pedestrians are small; the woman with the umbrella at 4.97-5.84 s has a normal body and hand on the bag strap; no melted faces. USED WINDOWS: slot 4 (src 0.2-2.7), slot 7 (src 3.3-5.8) and slot 9 fallback (src 1.2-3.7 at zoom 1.4) clean."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "Pedestrians' feet touch the wet road with matching reflections; tram on rails; cars and rickshaw on the road."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Reflections of street lights and shop windows agree with the lit street; each figure has a reflection below it."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Rain, splashes and reflections behave; trams and cars move consistently."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "No legible signage or logos; shop fascias are blank/blurred."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Photoreal: wet-asphalt reflections, haze, fine lamp bokeh. The most convincing clip."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Camera moves forward; tram and pedestrians keep identity; no cut. Note: the tram appears 'larger' at mid because of the camera approach, still consistent."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "loveandwar-shot07.mp4",
+   "path": "clips/loveandwar-shot07.mp4",
+   "sha256": "2ba42beff018234f7c16181003776e39618ca0476ea259ed5fe20673cd173677",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.07/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.07,
+    "median_diff": 8.75,
+    "fastest_second": {
+     "start_s": 2.17,
+     "end_s": 3.17,
+     "mean_diff": 9.65
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/loveandwar-shot07/start.png",
+    "mid": "qa/semantic-qc/loveandwar-shot07/mid.png",
+    "end": "qa/semantic-qc/loveandwar-shot07/end.png",
+    "fast": [
+     "qa/semantic-qc/loveandwar-shot07/fast_1.png",
+     "qa/semantic-qc/loveandwar-shot07/fast_2.png",
+     "qa/semantic-qc/loveandwar-shot07/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.17,
+     3.17
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/loveandwar-shot07/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/loveandwar-shot07/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent QC reviewer)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Pilot in cockpit is tiny and stable; no hands visible. Used windows clean."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "A jet in a climb-out with gear still down is airborne by design; no ground contact required."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Sun is behind the jet in all frames, silhouetting the airframe; dust cloud is lit from the same sun."
+     },
+     "physics": {
+      "ok": false,
+      "na": false,
+      "note": "From ~1.0 s a dust cloud ignites on the runway BEHIND/below the already airborne jet and billows like an explosion (clearly bigger at 2.2-3.1 s) with no cause (no blast of the jet at ground level). At 5.92 s the exhaust plume turns into a tumbling dark smoke column unrelated to the engine. USED WINDOWS: slot 1 (src 0-1.75 at rate .7) and slot 8 (src .15-1.9, flipped) both include the detached dust puff from ~1.0 s, so the used window is NOT clean on physics."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "No text, roundel or logo in src 0-3.0 s. (An earlier pass noted US roundels from ~3.2 s; the 5.92 s frame shows none legible, so not failed here.)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Sky, dust and metal read as filmed at phone size; slightly CG-glossy fuselage but acceptable."
+     },
+     "temporal_morphing": {
+      "ok": false,
+      "na": false,
+      "note": "The airframe changes: start (0.08 s) the swept-wing jet banks left; by 2.2 s (fast_1) wing planform and fin are different; at 3.02 s and 5.92 s the jet has become a rear-facing twin-engine fighter with a different wing and a different nose-to-tail geometry. Between start and mid the aspect angle rotates ~120 degrees without a camera orbit. USED WINDOW: src 0-1.9 s is mostly consistent (fin drifts slightly), so the used window is borderline clean; the file as a whole fails."
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Physics: gravity, momentum, optics: From ~1.0 s a dust cloud ignites on the runway BEHIND/below the already airborne jet and billows like an explosion (clearly bigger at 2.2-3.1 s) with no cause (no blast of the jet at ground level). At 5.92 s the exhaust plume turns into a tumbling dark smoke column unrelated to the engine. USED WINDOWS: slot 1 (src 0-1.75 at rate .7) and slot 8 (src .15-1.9, flipped) both include the detached dust puff from ~1.0 s, so the used window is NOT clean on physics.",
+    "review item Temporal consistency / morphing: The airframe changes: start (0.08 s) the swept-wing jet banks left; by 2.2 s (fast_1) wing planform and fin are different; at 3.02 s and 5.92 s the jet has become a rear-facing twin-engine fighter with a different wing and a different nose-to-tail geometry. Between start and mid the aspect angle rotates ~120 degrees without a camera orbit. USED WINDOW: src 0-1.9 s is mostly consistent (fin drifts slightly), so the used window is borderline clean; the file as a whole fails."
+   ]
+  },
+  {
+   "clip": "loveandwar-shot09.mp4",
+   "path": "clips/loveandwar-shot09.mp4",
+   "sha256": "33ff41c62d4bc8aca63396d44ff3f9f156f9d90d31a3f4ea0739c371a030ae9f",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 9.01/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 9.01,
+    "median_diff": 7.27,
+    "fastest_second": {
+     "start_s": 3.92,
+     "end_s": 4.92,
+     "mean_diff": 17.01
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/loveandwar-shot09/start.png",
+    "mid": "qa/semantic-qc/loveandwar-shot09/mid.png",
+    "end": "qa/semantic-qc/loveandwar-shot09/end.png",
+    "fast": [
+     "qa/semantic-qc/loveandwar-shot09/fast_1.png",
+     "qa/semantic-qc/loveandwar-shot09/fast_2.png",
+     "qa/semantic-qc/loveandwar-shot09/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.92,
+     4.92
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/loveandwar-shot09/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/loveandwar-shot09/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent QC reviewer)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Eyes behind the visor are symmetric and stable at 3.97-5.92 s (blink at 3.97 s fine); mask, straps and hose are well formed; no hands. USED WINDOW (src 0-2.5) clean."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "Face close-up only."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Visor reflection, hose and mask cast believable shadows on the neck and collar in all frames."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Hose and straps follow the slight head turn."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "No readable text/logo; the cockpit gauges behind are soft; a tiny silhouette in the visor reflection at the left is unreadable."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Best close-up in the set: pores, stubble, scuffed leather helmet, metal buckle and glass reflection look filmed."
+     },
+     "temporal_morphing": {
+      "ok": false,
+      "na": false,
+      "note": "The helmet side rivets/buckle and a second thin cable appear from ~2.2 s and the hose changes from a ribbed hose to hose plus a thin cable by 5.92 s while the head also swivels from three-quarter to frontal. USED WINDOW: slot 11 (src 0-2.5) is clean until ~2.1 s and then shows the first rivet at the left edge for ~0.4 s (reel 29.6-30.0 s); slot 18 (zoom 1.3, flipped, src 0-2.5) crops it out. Minor, but strictly a pop-in."
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Temporal consistency / morphing: The helmet side rivets/buckle and a second thin cable appear from ~2.2 s and the hose changes from a ribbed hose to hose plus a thin cable by 5.92 s while the head also swivels from three-quarter to frontal. USED WINDOW: slot 11 (src 0-2.5) is clean until ~2.1 s and then shows the first rivet at the left edge for ~0.4 s (reel 29.6-30.0 s); slot 18 (zoom 1.3, flipped, src 0-2.5) crops it out. Minor, but strictly a pop-in."
+   ]
+  },
+  {
+   "clip": "loveandwar-shot12.mp4",
+   "path": "clips/loveandwar-shot12.mp4",
+   "sha256": "02913550b92f073e9f72b5473d937e49caf9d7f2e4a2834733b52a8b435fbfaf",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 13.45/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 13.45,
+    "median_diff": 14.23,
+    "fastest_second": {
+     "start_s": 3.42,
+     "end_s": 4.42,
+     "mean_diff": 18.08
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/loveandwar-shot12/start.png",
+    "mid": "qa/semantic-qc/loveandwar-shot12/mid.png",
+    "end": "qa/semantic-qc/loveandwar-shot12/end.png",
+    "fast": [
+     "qa/semantic-qc/loveandwar-shot12/fast_1.png",
+     "qa/semantic-qc/loveandwar-shot12/fast_2.png",
+     "qa/semantic-qc/loveandwar-shot12/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.42,
+     4.42
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/loveandwar-shot12/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/loveandwar-shot12/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent QC reviewer)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Dancer's face is stable inside each stretch; hands on the pilot's sleeve/table at 4.34-5.92 s have correct finger count; the pilots' arms are slightly merged at 3.9 s (left pilot's sleeve and wristband blend). USED WINDOWS (src 0-.55, 1.7-2.7, 4.8-5.75) are clean for hands."
+     },
+     "floating_feet": {
+      "ok": false,
+      "na": false,
+      "note": "0.6-1.7 s: the dancer 'floats' off the stage in a skipping step, both feet off the floor at ~1.4 s (fast frames show her airborne with legs dangling) and then steps down with no ground contact until ~1.75 s. USED WINDOWS: slots 5 and 22 cut this out (segs skip src 0.55-1.7), so the USED windows are clean on this item; the file is not."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Warm key and spot lights agree; she casts a contact shadow on the stage and carpet."
+     },
+     "physics": {
+      "ok": false,
+      "na": false,
+      "note": "A white smoke puff hovers directly above her head and travels with her from ~2.8 s to 5.9 s (3.47-4.34 s frames) with no visible source (no cigarette near it). USED WINDOW: slot 5/22 src 4.8-5.75 shows only thin wisps, so mostly acceptable there; the file fails."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "No readable text or logo. Face resembles a real actress type; not named, reel labels AI. Flag: do not name."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Skin and fabric glossy but acceptable at phone size; the beaded costume is detailed."
+     },
+     "temporal_morphing": {
+      "ok": false,
+      "na": false,
+      "note": "1.4-1.7 s: hard framing/scale jump (wide stage shot to waist-up) and the dancer's face and body proportions change; the dancer in the wide frames (0.08-1.0 s) does not match the close-up woman. USED WINDOWS: the reel joins three segments with hard cuts inside the slot, so the face difference between the wide first segment (0-.55) and the close segments is visible as a cut; not fixable without a re-roll."
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Floating feet / grounding: 0.6-1.7 s: the dancer 'floats' off the stage in a skipping step, both feet off the floor at ~1.4 s (fast frames show her airborne with legs dangling) and then steps down with no ground contact until ~1.75 s. USED WINDOWS: slots 5 and 22 cut this out (segs skip src 0.55-1.7), so the USED windows are clean on this item; the file is not.",
+    "review item Physics: gravity, momentum, optics: A white smoke puff hovers directly above her head and travels with her from ~2.8 s to 5.9 s (3.47-4.34 s frames) with no visible source (no cigarette near it). USED WINDOW: slot 5/22 src 4.8-5.75 shows only thin wisps, so mostly acceptable there; the file fails.",
+    "review item Temporal consistency / morphing: 1.4-1.7 s: hard framing/scale jump (wide stage shot to waist-up) and the dancer's face and body proportions change; the dancer in the wide frames (0.08-1.0 s) does not match the close-up woman. USED WINDOWS: the reel joins three segments with hard cuts inside the slot, so the face difference between the wide first segment (0-.55) and the close segments is visible as a cut; not fixable without a re-roll."
+   ]
+  },
+  {
+   "clip": "loveandwar-shot14.mp4",
+   "path": "clips/loveandwar-shot14.mp4",
+   "sha256": "b38e7c3571d04025012dd51e3bc56799361ca5986e67b5b4e9a8ff6806bfbdd6",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 5.80/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 5.8,
+    "median_diff": 4.84,
+    "fastest_second": {
+     "start_s": 2.92,
+     "end_s": 3.92,
+     "mean_diff": 10.57
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/loveandwar-shot14/start.png",
+    "mid": "qa/semantic-qc/loveandwar-shot14/mid.png",
+    "end": "qa/semantic-qc/loveandwar-shot14/end.png",
+    "fast": [
+     "qa/semantic-qc/loveandwar-shot14/fast_1.png",
+     "qa/semantic-qc/loveandwar-shot14/fast_2.png",
+     "qa/semantic-qc/loveandwar-shot14/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.92,
+     3.92
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/loveandwar-shot14/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/loveandwar-shot14/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent QC reviewer)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "Aircraft only, no people."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "Aircraft in flight, nothing to ground."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Sun from the horizon lights cloud tops and aircraft consistently."
+     },
+     "physics": {
+      "ok": false,
+      "na": false,
+      "note": "0.9-1.58 s: both aircraft tip to near-vertical, the left plane's smoke trail detaches from it; 3.6-6.0 s smoke loops tie into knots and rings that do not follow a flight path (see 5.92 s end frame); a plane dives at the camera with a vertical-tail trail that stops dead. Trails cross in an X from 0.08 s."
+     },
+     "likeness_logo_text": {
+      "ok": false,
+      "na": false,
+      "note": "From 2.0 s (3.02, 3.42, 3.84 s frames) white star-and-bar US-style roundels with yellow cowl markings on a P-51-like plane; a small marking appears on the left wing at 2.97 s."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Cloudscape is photographic, aircraft are small and credible when far away."
+     },
+     "temporal_morphing": {
+      "ok": false,
+      "na": false,
+      "note": "0.40-0.90 s: the two swept-wing jets morph into straight-wing propeller planes (spinner visible ~0.83 s); the count of aircraft changes from two to one by 3.02 s. USED WINDOW: slot 9 no longer uses this clip (SHOT14_MODE='fallback' plays s05 instead); if SHOT14_MODE were switched to 'orig' the used window src 0-1.5 s would include the morph."
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Physics: gravity, momentum, optics: 0.9-1.58 s: both aircraft tip to near-vertical, the left plane's smoke trail detaches from it; 3.6-6.0 s smoke loops tie into knots and rings that do not follow a flight path (see 5.92 s end frame); a plane dives at the camera with a vertical-tail trail that stops dead. Trails cross in an X from 0.08 s.",
+    "review item Likeness, logo and text errors: From 2.0 s (3.02, 3.42, 3.84 s frames) white star-and-bar US-style roundels with yellow cowl markings on a P-51-like plane; a small marking appears on the left wing at 2.97 s.",
+    "review item Temporal consistency / morphing: 0.40-0.90 s: the two swept-wing jets morph into straight-wing propeller planes (spinner visible ~0.83 s); the count of aircraft changes from two to one by 3.02 s. USED WINDOW: slot 9 no longer uses this clip (SHOT14_MODE='fallback' plays s05 instead); if SHOT14_MODE were switched to 'orig' the used window src 0-1.5 s would include the morph."
+   ]
+  },
+  {
+   "clip": "loveandwar-shot15.mp4",
+   "path": "clips/loveandwar-shot15.mp4",
+   "sha256": "76882a0d7feabe68f0d648b34c0967beb5de02a99a0eeab5f412f40b53666410",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 16.82/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 16.82,
+    "median_diff": 16.25,
+    "fastest_second": {
+     "start_s": 1.67,
+     "end_s": 2.67,
+     "mean_diff": 21.12
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/loveandwar-shot15/start.png",
+    "mid": "qa/semantic-qc/loveandwar-shot15/mid.png",
+    "end": "qa/semantic-qc/loveandwar-shot15/end.png",
+    "fast": [
+     "qa/semantic-qc/loveandwar-shot15/fast_1.png",
+     "qa/semantic-qc/loveandwar-shot15/fast_2.png",
+     "qa/semantic-qc/loveandwar-shot15/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.67,
+     2.67
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/loveandwar-shot15/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/loveandwar-shot15/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent QC reviewer)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Driver's face, moustache, sunglasses and hands on the wheel stable at 1.72-2.59 s; later frames show the face turned away behind the windscreen (slightly ghosted 5.0+ s). USED WINDOWS: slot 15 (src 0.2-2.7) clean; slot 10 (src 3.2-5.7, flipped) face ghosts through the windscreen from ~5.0 s but not warped."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "Car on the road, wheels touch; the driver sits in the seat."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Low sun from the right lights the chrome and paint; reflection on the bonnet agrees."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Jacket tail streams as a long flat ribbon (3.2-5.9 s) which is a bit stiff, hair blows with the wind; acceptable but watch it. Driver appears to sit far back over the rear axle in later frames (4.5-5.9 s), car length is generous but not impossible."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "Number plate is blank white; no readable text. Face resembles a real film actor type; not named, reel labels AI."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Convincing coastal photography look; paint reflections and motion blur on the road are real-looking."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Car, driver, road and sea stay consistent while the camera orbits from front-side to rear three-quarter; no cut."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "loveandwar-shot17.mp4",
+   "path": "clips/loveandwar-shot17.mp4",
+   "sha256": "6f1dd1873f7f33457510b5377eb2b26c490ec354f2ba5d227150f3207dec4a77",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.31/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.31,
+    "median_diff": 8.54,
+    "fastest_second": {
+     "start_s": 5.0,
+     "end_s": 6.0,
+     "mean_diff": 9.79
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/loveandwar-shot17/start.png",
+    "mid": "qa/semantic-qc/loveandwar-shot17/mid.png",
+    "end": "qa/semantic-qc/loveandwar-shot17/end.png",
+    "fast": [
+     "qa/semantic-qc/loveandwar-shot17/fast_1.png",
+     "qa/semantic-qc/loveandwar-shot17/fast_2.png",
+     "qa/semantic-qc/loveandwar-shot17/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.0,
+     6.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/loveandwar-shot17/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/loveandwar-shot17/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent QC reviewer)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Patient's and visitor's faces stable; patient's two hands visible with five fingers each; visitor's hand resting on the patient's blanket at 5.05-5.92 s is a little soft but countable. USED WINDOWS: slot 17 (src 0.2-2.7) and slot 19 (src 3.3-5.8) clean."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "Visitor stands on the floor; the patient lies on the bed; the mug sits on the side table."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Light shafts from the window agree across the room; faces and the bandage catch the same light; contact shadows under the table and bed."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Dust motes and light shafts behave; arm sling and blanket sag correctly."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "No readable text or logos."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Strong cinematic look: dirty plaster walls, bandage fabric, stubble and skin texture all believable at 1:1."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Same two men and room from start to end; the visitor walks into frame, the camera pushes in; no cut."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "loveandwar-shot20.mp4",
+   "path": "clips/loveandwar-shot20.mp4",
+   "sha256": "b8a5f76c7673134101a1b270ab3fd084374ecd2dc4435eeacce7e7f2b1cdb2d2",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 15.78/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 15.78,
+    "median_diff": 19.43,
+    "fastest_second": {
+     "start_s": 5.0,
+     "end_s": 6.0,
+     "mean_diff": 23.08
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/loveandwar-shot20/start.png",
+    "mid": "qa/semantic-qc/loveandwar-shot20/mid.png",
+    "end": "qa/semantic-qc/loveandwar-shot20/end.png",
+    "fast": [
+     "qa/semantic-qc/loveandwar-shot20/fast_1.png",
+     "qa/semantic-qc/loveandwar-shot20/fast_2.png",
+     "qa/semantic-qc/loveandwar-shot20/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.0,
+     6.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/loveandwar-shot20/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/loveandwar-shot20/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent QC reviewer)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Foreground faces smile naturally; a woman's face at the lower-left at ~2.9 s is smeared by motion/DOF (blurry but not warped); hands visible at 1.5 s (boy, man) have plausible fingers. USED WINDOWS: slot 20 (src 0.3-2.8) and slot 6 (src 3.2-5.7, punch-in) clean."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "Crowd cropped at the torso; no feet visible."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Marquee bulbs light the faces warmly from above; bulb glow and face light agree."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Crowd moves with the camera; scarves and shawls hang correctly."
+     },
+     "likeness_logo_text": {
+      "ok": false,
+      "na": false,
+      "note": "The posters at the theatre door (right edge from 2.9 s, left at 5.0 s) carry a blurred title line of pseudo-text and a figure; at 1:1 they read as a real poster with gibberish lettering (4x crop at 5.05 s shows two lines of title-like text). The marquee itself is blank (good). USED WINDOWS: slot 20 (src 0.3-2.8) shows the right-edge poster; slot 6 (punch-in sc 1.28, oy 220) may crop it. Fix by crop or dim, or re-roll."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Photoreal crowd: skin texture, knitwear and shawl weave; shallow DOF looks like cinema glass."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Camera pushes into the crowd; some people walk out of frame and new ones enter, which is plausible; the marquee and door stay the same; no cut."
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: The posters at the theatre door (right edge from 2.9 s, left at 5.0 s) carry a blurred title line of pseudo-text and a figure; at 1:1 they read as a real poster with gibberish lettering (4x crop at 5.05 s shows two lines of title-like text). The marquee itself is blank (good). USED WINDOWS: slot 20 (src 0.3-2.8) shows the right-edge poster; slot 6 (punch-in sc 1.28, oy 220) may crop it. Fix by crop or dim, or re-roll."
+   ]
+  },
+  {
+   "clip": "loveandwar-shot22.mp4",
+   "path": "clips/loveandwar-shot22.mp4",
+   "sha256": "40f8fa876dfef3cc77bddc8ef2e20fe313b5e42ae521df6cd6a8f2d57aed51a0",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 11.65/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 11.65,
+    "median_diff": 11.68,
+    "fastest_second": {
+     "start_s": 4.92,
+     "end_s": 5.92,
+     "mean_diff": 16.44
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/loveandwar-shot22/start.png",
+    "mid": "qa/semantic-qc/loveandwar-shot22/mid.png",
+    "end": "qa/semantic-qc/loveandwar-shot22/end.png",
+    "fast": [
+     "qa/semantic-qc/loveandwar-shot22/fast_1.png",
+     "qa/semantic-qc/loveandwar-shot22/fast_2.png",
+     "qa/semantic-qc/loveandwar-shot22/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.92,
+     5.92
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/loveandwar-shot22/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/loveandwar-shot22/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent QC reviewer)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Pilots shown from behind; the singer is small and stable at all times; no hands readable. Used windows clean."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "Pilots sit on chairs at the table; the singer stands on stage."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Spotlight and smoke agree; table, glasses and ashtray have shadows and gold edge light."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Cigarette smoke, stage smoke and the boa move plausibly."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "No readable text or logo."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Highly polished and slightly painterly (very smooth, warm CG-like lighting) but no faces in detail; acceptable at phone size. Flag: weakest realism of the 'clean' clips."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Camera dollies in to ~3.5 s and eases back out to almost the start framing at 5.9 s; pilots and table stay consistent; no cut."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+# Semantic clip QC summary: reel-love-and-war (fresh independent pass)
+
+Tool: `tools/semantic_clip_qc.py clips --out qa/semantic-qc --review qa/semantic-qc/review.json` (verdicts in `semantic_qc.json`, answers in `review.json`, frames and contact sheets in `loveandwar-shotNN/`).
+This pass is separate from the older hand pass in `qa/semantic-qc.md` / `qa/semantic-qc.json` (different file names; those were not touched).
+Method: contact sheet plus start / mid / end / fast_1..3 frames at 1:1 for every clip, extra frame strips for the windows the reel uses, 4x crops for the s20 poster and a simulated crop of s03 slot 12. Audio not assessed. Tool quirk: it only counts an item as answered when `ok` is a boolean, so "na" items carry `ok:true, na:true`.
+
+Reel times: slot k = 2.5k to 2.5k+2.5 s (SLOT = 2.5 in `site/index.html`). Slot 9 currently runs `SHOT14_MODE='fallback'` (s05, src 1.2-3.7, zoom 1.4), so s14 is not in the reel at all.
+
+| Clip | Verdict | Failing items (timestamps in clip) | Used in slots (reel s) | Is the USED window clean? | Recommendation |
+|---|---|---|---|---|---|
+| s01 | RE-ROLL | ultrarealism: waxy, airbrushed close-up face and satin dress 5.0-5.92 s | 0 (0-2.5, src 0-2.5); 13 (32.5-35, src 3.2-5.7, zoom 1.2); 23 end-card backdrop (blurred) | Slots 0 and 23 yes. Slot 13: NO, the waxy close-up starts ~5.0 s | Crop: re-time slot 13 to an earlier 2.5 s window that ends by src ~4.6 s (e.g. src 2.1-4.6), or re-roll for a less glossy close-up |
+| s02 | PASS | none | 3 (7.5-10, src 0.3-2.8); 16 (40-42.5, src 3.2-5.7, flip) | Yes. Flag only: face may resemble a real singer, keep unnamed | Keep |
+| s03 | RE-ROLL | likeness_logo_text: US-style star-and-bar roundel on background jet ~3.4-5.92 s | 2 (5-7.5, src 0.2-2.7); 12 (30-32.5, src 3.2-5.7, flip, zoom 1.12) | Slot 2 yes. Slot 12 almost: a ~15 px sliver of the roundel stays at the left edge, src ~5.0-5.7 | Crop: end slot 12 at src 4.8 or zoom to 1.2 so the edge sliver is gone; or keep only src 0.2-2.7 |
+| s05 | PASS | none | 4 (10-12.5, src 0.2-2.7); 7 (17.5-20, src 3.3-5.8, flip); 9 (22.5-25, src 1.2-3.7, zoom 1.4 fallback) | Yes, all three | Keep (best clip; used three times, watch repetition) |
+| s07 | RE-ROLL | physics: dust cloud erupts behind/below an already airborne jet from ~1.0 s, explosion-like, no cause (2.2-3.1 s); temporal_morphing: airframe and aspect angle change by 2.2 s, jet is rear-facing by 3.0 s | 1 (2.5-5, src 0-1.75, rate .7); 8 (20-22.5, src .15-1.9, flip, rate .7) | Borderline. Airframe is consistent to ~1.9 s, but the detached dust puff is in both used windows from ~1.0 s | Crop to src 0-0.9 s only (not 2.5 s) or re-roll |
+| s09 | RE-ROLL | temporal_morphing: helmet rivets/buckle and a second cable pop in from ~2.2 s; head turns 3/4 to frontal | 11 (27.5-30, src 0-2.5); 18 (45-47.5, src 0-2.5, flip, zoom 1.3) | Slot 18 yes (cropped). Slot 11 clean to ~2.1 s then a rivet appears at the left edge for ~0.4 s (reel 29.6-30.0) | Crop: end slot 11 at src 2.1 s (or zoom 1.3 like slot 18). Very strong realism otherwise |
+| s12 | RE-ROLL | floating_feet: dancer airborne, both feet off the stage 0.6-1.7 s; physics: smoke puff hovers above her head 2.8-5.9 s; temporal_morphing: scale/face jump at 1.4-1.7 s | 5 (12.5-15) and 22 (55-57.5, flip, zoom 1.2): segments src 0-.55, 1.7-2.7, 4.8-5.75 | Floating step is cut out, so the used pieces are clean on that item. But the joins are hard cuts between wide and close shots with a changing face | Re-roll (needed): a stitched three-piece slot is a workaround, not a pass |
+| s14 | RE-ROLL | temporal_morphing: jets become prop planes 0.4-0.9 s; physics: trails detach and knot, 0.9-1.58 s and 3.6-6.0 s; likeness_logo_text: US roundels from ~2.0 s | none (slot 9 uses the s05 fallback) | Not applicable. If `SHOT14_MODE='orig'` the used window src 0-1.5 s would contain the morph | Re-roll (still owed; prompts in `SHOT14-SWAP.md`) |
+| s15 | PASS | none (notes: long flat jacket ribbon 3.2-5.9 s is stiff; driver's face ghosts behind the windscreen from ~5.0 s; face may resemble a real actor, keep unnamed) | 10 (25-27.5, src 3.2-5.7, flip); 15 (37.5-40, src 0.2-2.7) | Yes | Keep |
+| s17 | PASS | none | 17 (42.5-45, src 0.2-2.7); 19 (47.5-50, src 3.3-5.8, flip) | Yes | Keep |
+| s20 | RE-ROLL | likeness_logo_text: poster at the door (right edge from ~2.9 s, left ~5.0 s) carries a blurred title line of gibberish lettering | 6 (15-17.5, src 3.2-5.7, punch-in zoom 1.28, oy 220); 20 (50-52.5, src 0.3-2.8) | Slot 20 shows the poster at the right edge: NO. Slot 6: probably cropped by the punch-in, not verified frame by frame | Crop: darken or crop the poster area, or re-roll. Marquee itself is blank (good) |
+| s22 | PASS | none (note: the most painterly, CG-smooth of the "clean" clips; no faces in detail) | 14 (35-37.5, src 3.2-5.7, flip, zoom 1.2); 21 (52.5-55, src 0-2.5) | Yes | Keep |
+
+Totals: 5 PASS (s02, s05, s15, s17, s22), 7 RE-ROLL (s01, s03, s07, s09, s12, s14, s20), 0 pending.
+
+## Honest read against "only PASS clips enter assembly"
+Seven of the twelve source clips are RE-ROLL under the tool's own rules, and six of them are used in the reel (s01, s03, s07, s09, s12, s20: 13 of the 24 slots: 0, 1, 2, 5, 6, 8, 11, 12, 13, 18, 20, 22 and the end-card backdrop slot 23). So the reel as built cannot ship under that rule. Five of those six have a clean cropped window (s03, s09, s01 slots 0/23, s07 first ~0.9 s, s20 slot 6 unverified) that a small crop or re-time might make defensible, but a defensible crop is not a PASS file. s12 and s07 are the real structural problems; s14 is blocked from the reel only because its slot was swapped for the s05 fallback.
+
+## Single clip most in need of a re-roll
+**s12** (dance rivalry): three failed items, used twice (slots 5 and 22), and the reel already hides its floating step with a three-piece cut list whose wide and close pieces show a different face. Next: **s07** (jet takeoff: dust that erupts without cause plus the airframe change, used twice at slowed rate).
