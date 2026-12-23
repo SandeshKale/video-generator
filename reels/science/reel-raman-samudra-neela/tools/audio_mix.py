@@ -91,8 +91,8 @@ while t < DUR:
     s16 = i % 16; bar = i//16; sec_ = section(t); root = ROOTS[bar % 4]
     kick = sec_ in ('tense','main') or False
     if kick and s16 in ((0,4,8,12) if sec_ in ('tense','build') else (0,8)): put(music, sm(tone(60, .28, f1=42, dec=.09)*.9, noise(.02, 200, 1200)*dn(.02, .008)*.25), t)
-    if sec_ in ('tense','main') and s16 in (4,12): put(music, noise(.08, 1500, 7000)*dn(.08, .022)*.2, t)
-    if sec_ != 'calm' and s16 % 2 == 0: put(music, noise(.02, 6000, 12000)*dn(.02, .006)*.07, t)
+    if sec_ in ('tense','main') and s16 in (4,12): put(music, noise(.08, 1500, 7000)*dn(.08, .022)*.12, t)
+    if sec_ != 'calm' and s16 % 2 == 0: put(music, noise(.02, 6000, 12000)*dn(.02, .006)*.045, t)
     if s16 % 2 == 0 and sec_ != 'end': put(music, lp(tone(root, step*1.8, 'saw', dec=.14), 700)*.16, t)
     if sec_ in ('main','calm','build') and s16 in (2,6,10,14): put(music, mallet(root*4*2**([0,4,7,12][(s16//4) % 4]/12), .3)*.11, t)
     if sec_ == 'calm' and s16 in (0,8): put(music, mallet(root*2, .6)*.1, t)
@@ -114,7 +114,7 @@ carve = sosfiltfilt(butter(2, [1200/(SR/2), 4500/(SR/2)], btype='band', output='
 mus = music - carve*.5*duck
 MUS_GAIN = .74; DUCK = .62   # raised bed (was .6 / .88: voice over bed median 29.5 dB, too quiet); a limiter below keeps it >= BED_MIN dB under the voice
 mus = mus*MUS_GAIN*(1-DUCK*duck)
-sfx_g = .55*(1-.8*duck)
+sfx_g = .42*(1-.8*duck)   # earshot: salient-hit density was 1.93/s (ceiling 1.86): soften the SFX layer
 BED_MIN = 17.5
 def rms_env(x, w=.25): return np.sqrt(np.maximum(0, uniform_filter1d(x.astype('float64')**2, sec(w)))).astype('float32')
 rv_ = rms_env(voice); rb_ = rms_env(mus + sfx*sfx_g)
@@ -123,6 +123,10 @@ lim = np.clip(10**((ratio_db - BED_MIN)/20), 0, 1)
 lim = np.where(rv_ > .006, lim, 1.0).astype('float32'); lim = uniform_filter1d(np.minimum(lim, np.roll(lim, sec(.05))), sec(.12)).astype('float32')
 mus = mus*lim; sfx_g = sfx_g*lim
 mix_pre = voice + mus + sfx*sfx_g
+# gentle stereo: voice + SFX stay centred, the music bed is decorrelated (9 ms Haas offset, +-1.5 dB) for width (earshot: mix was dual-mono)
+_lo = sosfiltfilt(butter(2, 220/(SR/2), btype='low', output='sos'), mus).astype('float32'); _hi = mus - _lo   # bass stays centred (a delay would cancel it in a mono sum)
+_d = sec(.009); _mr = _lo + np.concatenate([np.zeros(_d, 'float32'), _hi[:-_d]]); _ml = mus
+mix_L = voice + sfx*sfx_g + _ml*1.19; mix_R = voice + sfx*sfx_g + _mr*.84
 # report: voice over (music+sfx) on VOICED samples only (voice envelope > .006), 250 ms windows inside words, voiced share >= 60 %
 rep = []; bad = []; bed = mus + sfx*sfx_g; vm = env > .006
 for a, b in WORDS:
@@ -132,7 +136,7 @@ for a, b in WORDS:
         rv = np.sqrt(np.mean(voice[x][m]**2)+1e-12); rb = np.sqrt(np.mean(bed[x][m]**2)+1e-12); r = 20*np.log10(rv/rb); rep.append(r)
         if r < 13: bad.append((round(float(s0),2), round(float(r),1)))
 print('LOW', bad); rep = np.array(rep)
-sf.write(A + '/mix_pre.wav', np.stack([mix_pre, mix_pre], 1).astype('float32'), SR, subtype='FLOAT')
+sf.write(A + '/mix_pre.wav', np.stack([mix_L, mix_R], 1).astype('float32'), SR, subtype='FLOAT')
 def ln(inp, outp, args=''):
     p = subprocess.run(['ffmpeg','-hide_banner','-y','-i',inp,'-af','loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json','-f','null','-'], capture_output=True, text=True).stderr
     j = json.loads(p[p.rfind('{'):p.rfind('}')+1])
