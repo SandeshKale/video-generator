@@ -109,7 +109,7 @@ var SHOT14 = {
   orig:     { f: 's14', off: 0.0, rate: .6, tint: '#e2e8ee', sc: 1.06, drift: .04 },                       // clip 0.00-1.58 s, planes tiny
   fallback: { f: 's22', off: 3.4, tint: '#e6ecf0', sc: 1.1, drift: .03 }                           // tram street, centred on the lit street (clean 0.2-5.9)
 }[SHOT14_MODE];
-var SLOT = 2.5;
+var SLOT = 2.5, END0 = 57.2;   // END0: the end card starts 0.3 s early so the logo + nerdlogic.co hold 2.8 s (slot 22 is shortened to match); must be defined before the SHOTS loop uses sa()/sb()
 var SHOTS = [
  { f: 's01', off: 0.0, tint: '#fff0e0', sc: 1.04, drift: .05, fd: .1 },               // 0  hook: two pilots + performer, cabaret
  { f: 's07', off: 0.0, rate: .7, tint: '#e6eef4', sc: 1.06, drift: .05 },              // 1  jet takeoff, slowed to .7 so only source 0-1.9 s shows (the airframe morphs from ~2.2 s)
@@ -208,7 +208,6 @@ function ovEl(t0, t1, el, upd) { ov.appendChild(el); ACT.push({ el: el, t0: t0, 
 function plate(kick, body, st) { var w = H('div', 'pw', null, st); var p = H('div', 'plate', null, null, w); var r = H('div', 'rule', null, null, H('div', 'in', null, null, p)); if (kick) H('div', 'kick', '<s></s><span class="' + (/[\u0900-\u097F]/.test(kick) ? 'ms' : 'se') + '" style="font-size:' + (/[\u0900-\u097F]/.test(kick) ? 28 : 22) + 'px">' + kick + '</span><s></s>', null, r); H('div', null, body, null, r); return w; }
 function tape(hd, body, st) { var w = H('div', 'pw', null, st); var k = H('div', 'tg', null, null, w); H('div', 'hd' + (/[\u0900-\u097F]/.test(hd) ? ' dv' : ''), hd, null, k); H('div', null, body, null, k); return w; }
 function chip(html, cls, st) { var w = H('div', 'pw', null, st); H('div', 'chip ' + (cls || ''), '<i></i>' + html, null, w); return w; }
-var END0 = 57.2;   // the end card starts 0.3 s early so the logo + nerdlogic.co hold 2.8 s (slot 22 is shortened to match)
 function sa(i) { return i === 23 ? END0 : i * SLOT; } function sb(i) { return i === 22 ? END0 : (i + 1) * SLOT; }
 function cue(i, w) { return clamp(w == null ? sa(i) + .2 : w - .1, sa(i) + .05, sb(i) - .9); }
 function rise(el, t, a, d) { var x = u(t, a, a + (d || .4)), e = eo(x); el.style.opacity = clamp(x * 2.5, 0, 1); el.style.transform = 'translateY(' + ((1 - e) * 26) + 'px)'; return x; }
