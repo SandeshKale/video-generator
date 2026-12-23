@@ -62,7 +62,7 @@ Sources are in `sources-alt.md`, section 4, paste-ready. Short version: release,
 |---|---|
 | Title (≤100; hook first) | दो पायलट, एक लड़की और 1971 की जंग: Love & War की कहानी |
 | Description line 1 | दो पायलट। एक लड़की। और बीच में, 1971 की जंग। संजय लीला भंसाली की Love & War में रणबीर, आलिया और विक्की पहली बार एक साथ। |
-| Description body | Use the Hindi caption (section 1) without the Instagram line 1 "कमेंट… 👇" CTA sentence about sending the reel; replace it with "कमेंट में बताओ: समर या करम?" and keep the like/share/subscribe line as "लाइक, शेयर और सब्सक्राइब करें, Sandesh Explains।". Keep the budget sentence, the AI disclosure line and the sources. |
+| Description body | Use the Hindi caption (section 1) without the Instagram line 1 "कमेंट… 👇" CTA sentence about sending the reel; replace it with "कमेंट में बताओ: समर या करम?" and keep the like/share/subscribe line as "लाइक, शेयर और सब्सक्राइब करें, nerdlogic.co।". Keep the budget sentence, the AI disclosure line and the sources. |
 | Description hashtags | the first three tags of the Hashtags section (no new tags) |
 | Tags (hidden, ≤500 chars) | Love & War, Love and War, लव एंड वॉर, Sanjay Leela Bhansali, संजय लीला भंसाली, Ranbir Kapoor, Alia Bhatt, Vicky Kaushal, Bollywood trailer, Love and War trailer, Love and War release date, Hindi film news, nerdlogic |
 | Visibility | Scheduled; same day as Instagram, evening 7–9 pm IST |

@@ -59,8 +59,9 @@ sfx = np.zeros(N, 'float32')
 SLOT = 2.5
 def _spoken(t0, t1): return any(w[1] - .05 < t1 and w[2] + .05 > t0 for k in G for w in G[k]['words'])
 for i in range(1, 24):
-    if not _spoken(i * SLOT - .03, i * SLOT + .1): put(sfx, fx['pro_tap_soft'], i * SLOT - .01, .35)
-    if not _spoken(i * SLOT - .3, i * SLOT - .1): put(sfx, fx['whoosh_fast_crisp'], i * SLOT - .28, .16)   # cut-grid sounds never sit on a spoken word   # every 2.5 s picture cut
+    _T = 57.2 if i == 23 else i * SLOT
+    if not _spoken(_T - .03, _T + .1): put(sfx, fx['pro_tap_soft'], _T - .01, .35)
+    if not _spoken(_T - .3, _T - .1): put(sfx, fx['whoosh_fast_crisp'], _T - .28, .16)   # cut-grid sounds never sit on a spoken word   # every 2.5 s picture cut
 put(sfx, fx['cut_hit_rumble'], .05, .35)                                             # hook title lands
 put(sfx, fx['pro_whoosh_big_windy'], 2.45, .12)                                       # jet takeoff (slot 1)
 put(sfx, fx['pro_whoosh_big_windy'], 9 * SLOT - .05, .35)                            # aerial shot (slot 9)
@@ -71,7 +72,7 @@ for i in (5, 7): put(sfx, fx['hover_tick_mid'], wt('g7', i), .35)               
 put(sfx, fx['fit_bell_small_bell'], wt('g7', 11), .4)                               # 21 January
 put(sfx, fx['pro_shimmer_m2'], 18 * SLOT + .1, .3)                                   # trailer-line quote card
 put(sfx, fx['reverse_swell_short'], 21 * SLOT - .45, .3)                             # loop echo
-put(sfx, fx['logo_sting_soft_bloom'], 23 * SLOT + .05, .55)                          # end card
+put(sfx, fx['logo_sting_soft_bloom'], 57.2 + .05, .55)                          # end card
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.28 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
 m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .72 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
 sfx_d = sfx * (1 - .97 * uniform_filter1d(act, int(.12 * SR))); sfx_d[int((G['g9']['end'] + .2) * SR):] = sfx[int((G['g9']['end'] + .2) * SR):]

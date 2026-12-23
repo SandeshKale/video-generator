@@ -26,3 +26,6 @@ No hard cuts in any clip (ratios 1.1–3.8). Highest: s09 3.8 at 4.21 s and s14 
 | s22 | PASS | Loop echo of s01; drinks/cigarettes (known flag). | 0.0–2.64, 3.2–5.84 |
 
 Recommended re-rolls: **s14** (required), **s07** worth re-rolling too so the full 6 s is usable. s09 and s12 are fine with the short windows.
+
+## Superseded (23 Dec 2026)
+The 13 Dec hand gate above is superseded by the strict tool pass in `qa/semantic-qc/` (`tools/semantic_clip_qc.py`, summary in `qa/semantic-qc/SUMMARY.md`): **5 PASS (s02, s05, s15, s17, s22), 7 RE-ROLL (s01, s03, s07, s09, s12, s14, s20)**. The delivered page uses clean windows where possible (see the SHOTS table in `site/index.html`) but six RE-ROLL clips still fill 12 of 24 slots; re-roll prompts for all seven are in `REROLL-PROMPTS-ALL.md` and in Drive "Love and War".

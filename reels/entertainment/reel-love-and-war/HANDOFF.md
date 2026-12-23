@@ -21,7 +21,7 @@ This staging session couldn't reach huggingface.co (voice models) and has no bro
    - Budget card (slots 12–14) sits above s01/s22 close-ups (`oy 140`); make sure it doesn't cover a face, and that "रिपोर्ट्स के मुताबिक" is visible every time the figure is.
    - Slot 22 stamp over s12: check it clears faces.
    - A scene change on every 2.5 s cut; physics and contact in each clip; small text.
-5. **End-card eye-check.** Slot 23 (57.5–60 s) must show `site/nerdlogic-logo.jpg`, the nerdlogic atom profile logo, **never Sandesh's personal photo**. Verify on a frame taken from the delivered `reel.mp4`. The tagline "फ़िल्म, विज्ञान और टेक की कहानियाँ" is reused from earlier reels; keep it only if Sandesh is happy with it.
+5. **End-card eye-check.** Slot 23 (57.2–60 s) must show `site/nerdlogic-logo.jpg`, the nerdlogic atom profile logo, **never Sandesh's personal photo**. Verify on a frame taken from the delivered `reel.mp4`. The tagline "फ़िल्म, विज्ञान और टेक की कहानियाँ" is reused from earlier reels; keep it only if Sandesh is happy with it.
 6. **Cover.** `bun cover-build.mjs` → `cover.png` (frame from shot01 at 0.8 s). "दो पायलट, एक लड़की" + "1971" = 5 tokens. Never rendered; check the 1080×1440 grid crop and keep the bottom-left and top-right clear.
 7. **Scorecard.** Write an independent 7-axis score (Hook, Story, Motion, Voice, Mix, Polish, Realism) in `qa/scorecard.md` from the final MP4. It is blank on purpose.
 8. **Ear-check flags** (listen for these on the final mix):

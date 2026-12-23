@@ -6,7 +6,7 @@ Staged on 13 Dec 2026; the voice was built in the finishing session and the scri
 
 ## 1. Script
 
-Voice text lives in `script.json` (`B` = what OmniVoice reads, `cap` = what the caption shows). Nine breath groups, about 150 words, speed 1.0. The end card (nerdlogic logo, nerdlogic.co, @sandeshexplains, LIKE / SHARE / SUBSCRIBE) closes the reel; g9 says "नर्डलॉजिक डॉट सी ओ" over it.
+Voice text lives in `script.json` (`B` = what OmniVoice reads, `cap` = what the caption shows). Nine breath groups, about 150 words, speed 1.0. The end card (nerdlogic logo, nerdlogic.co only, LIKE / SHARE / SUBSCRIBE) closes the reel; g9 says "नर्डलॉजिक डॉट सी ओ" over it.
 
 | Group | Slot window (s) | Voice (B) | Caption differs |
 |---|---|---|---|
