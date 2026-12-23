@@ -64,7 +64,7 @@ put(sfx, fx['pro_shimmer_m2'], wt('g6', 0), .3)
 put(sfx, fx['mallet_marimba'], 21 * SLOT + .2, .5)                                   # 8 Jan stamp
 put(sfx, fx['logo_sting_soft_bloom'], 23 * SLOT + .05, .55)                          # end card
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
-m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .74 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
+m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .80 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
 sfx_d = sfx * (1 - .97 * uniform_filter1d(act, int(.2 * SR))); sfx_d[int((G['g8']['end'] + .2) * SR):] = sfx[int((G['g8']['end'] + .2) * SR):]
 d = int(.012 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
 mixL = voice + .15 * (.6 * bed + .4 * bR) + .42 * sfx_d; mixR = voice + .15 * (.4 * bed + .6 * bR) + .42 * sfx_d

@@ -1,0 +1,135 @@
+{
+  "_method": "Manual semantic QC from ffmpeg frames: 8-frame strips, fastest-second strips, extra native-res frames and 2.5-3x lanczos crops on faces, hands, feet, signage and car contact points. scripts/semantic_clip_qc.* was not used (none exists for this reel). Clips are 480x854, so some softness is source resolution, not a defect.",
+  "shot01": {
+    "verdict": "PASS",
+    "usable_windows_s": [[0.0, 2.5]],
+    "issues": [
+      "0.0-2.5 s: five riders, faces readable and consistent, hands on shoulders and bars have correct finger counts. Skin is smooth/slightly airbrushed (mild painterly look) but not warped.",
+      "2.5-3.6 s: mouths of all five riders are wide-stretched; at 3.5 s the purple-shirt rider's right eye is smeared/dark and the lips of the cap rider are drawn out. Confirmed earlier finding.",
+      "4.5-5.0 s: shop board on the right shows pseudo-Indic glyph gibberish (soft, unreadable letters). Confirmed; signs are small before 2.5 s so the first window is clean.",
+      "Stacking of five on one bike is comedic-plausible: top row has no seat and rides on the others' shoulders; riders' sandals/feet only partly visible. Bike tank wing emblem is an invented glyph, no real logo.",
+      "Motion is genuine (camera tracking, bike moving, 25-31 motion units every second); no gravity or contact errors found."
+    ],
+    "reroll_prompt": null
+  },
+  "shot02": {
+    "verdict": "PASS",
+    "usable_windows_s": [[0.0, 6.04]],
+    "issues": [
+      "Empty single-screen theatre, projector light shafts, genuine slow dolly/crane push (seat rows and balcony shift clearly between 0.0 s and 5.8 s). Photographic, no warping.",
+      "Four tiny seated figures far back (about 2.4 s onward) are small, stable and not distorted. No text, no logos.",
+      "Motion is low (4-6 units per second) but real; if a more energetic cut is needed use it as a calm establishing shot only."
+    ],
+    "reroll_prompt": null
+  },
+  "shot03": {
+    "verdict": "PASS",
+    "usable_windows_s": [[0.0, 6.04]],
+    "issues": [
+      "Friend flips backwards off the sofa while four friends point and laugh. Faces photographic, mouths natural, pointing fingers correct (5 digits, fine at 2.0 s and 4.5 s zoom).",
+      "Gravity and momentum are believable: legs up at 0.5-1.5 s, rotation over the sofa back 1.5-2.5 s, lands seated against the sofa by 3.0 s. Chip bowl lies spilled consistently across all frames, glass splash at 0.0 s.",
+      "Minor: at 2.0-2.5 s a dark-denim leg near the sofa arm merges ambiguously with the falling man's olive trousers (about 6 frames). Not visible at caption size.",
+      "No text or logos. Best 2.5 s windows: 0.0-2.5 (fall) or 3.0-5.5 (settled laugh)."
+    ],
+    "reroll_prompt": null
+  },
+  "shot05": {
+    "verdict": "RE-ROLL",
+    "usable_windows_s": [[1.1, 3.2], [5.2, 6.04]],
+    "issues": [
+      "Confirmed. 0.0-0.9 s: blue car is on two wheels / rolled about 30-45 degrees on the embankment, front-left wheels off the ground. 0.8 s still rolled about 25 degrees.",
+      "Level and grounded only about 1.1-3.2 s (2.1 s, shorter than the 2.5 s window). At 1.1 s the front wheels still look light on the dust.",
+      "3.3-4.8 s: blue car lifts its right-side wheels at 3.3 s and by 4.0-4.8 s is rolled 45-70 degrees, balanced on two wheels and hovering over the grey sedan's roofline with no contact or support, which breaks gravity and momentum. It lands on the road by 5.2 s.",
+      "Model morph: the blue car is a compact hatchback at 0.0-1.2 s (short rear, hatch front) and a notched sedan with a boot from 2.4 s on, so the vehicle changes shape inside the only clean window.",
+      "Dust on road at 5.2-6.0 s is good and both cars are grounded, but that window is only 0.8 s. Plates are blank white (no readable text). Driver faces are small and acceptable."
+    ],
+    "reroll_prompt": "Image-to-video, 9:16 vertical, ultrarealistic, photographic, 6 seconds, handheld-feeling chase camera. Keep the exact blue sedan and beige sedan from the source image. Two ordinary Indian family sedans race side by side down a dry hillside dirt road with a long dust cloud behind them, the beige car slightly in front and nearer to camera, the blue car just behind and wider, both drivers wide-eyed and laughing. IMPORTANT PHYSICS: all four wheels of both cars stay on the ground for the whole clip, both cars stay level and upright (body roll never more than 5 degrees), no jumping, no wheelies, no two-wheel balancing, no flipping, no rolling, no airborne frames. Wheels spin, suspension compresses slightly over bumps, tyres kick up dust and gravel, contact shadows stay under every tyre. Cars keep a constant shape and colour (same blue notchback sedan throughout, never changing model), cars never intersect each other, small safe gap between them. Camera tracks alongside at a steady speed with mild vibration. Warm afternoon sun, dry hills in the background. No text, no logos, no readable number plates (plain blank plates), no subtitles, no watermark."
+  },
+  "shot07": {
+    "verdict": "PASS",
+    "usable_windows_s": [[0.0, 6.04]],
+    "issues": [
+      "Man in navy blazer arrives with a suitcase and is hugged by three friends at a sunset veranda. Faces photographic and warm; no smeared mouths.",
+      "Suitcase: handle held by his hand at 0.0-2.1 s, then lowered to the ground by about 2.8 s (contact consistent). At 0.0 s it sits partly behind a pot plant, acceptable.",
+      "Hands: hugging hands have correct finger counts at 4.2 s and 5.9 s zoom; the grey-sleeve man's hand at 5.9 s on the pink-shirt woman is slightly soft with ambiguous finger edges (about 6 frames, motion blur).",
+      "Feet and ground contact acceptable (sandals on veranda steps at 0.7 s). No text/logos. Motion strong and natural (14-22 units per second)."
+    ],
+    "reroll_prompt": null
+  },
+  "shot09": {
+    "verdict": "PASS",
+    "usable_windows_s": [[0.0, 5.0]],
+    "issues": [
+      "Likeness: bald man, dark wayfarer sunglasses, light stubble, black suit and shirt. Reads as a generic placeholder; hairless, strong jaw and sunglasses hide the eyes, no resemblance to Akshay Kumar found at 0.0, 1.2, 2.4, 3.6, 4.8 or 5.9 s. Keep the sunglasses on in any edit; do not caption him as the actor.",
+      "Quality: lit manor steps with lion statues, photographic. Identity of the man is stable across the clip.",
+      "5.2-6.04 s: push-in close-up shows a glossy, slightly waxy forehead with painterly vein-like skin texture and an odd warm reflection in the left sunglass lens. Avoid this tail.",
+      "0.0 s: clenched hand with a ring is slightly soft; later hands relaxed and fine. His feet are cropped so floating-feet cannot be assessed, but steps and fog are consistent and no sliding is visible.",
+      "No text or logos."
+    ],
+    "reroll_prompt": null
+  },
+  "shot12": {
+    "verdict": "PASS",
+    "usable_windows_s": [[0.0, 6.04]],
+    "issues": [
+      "Three men in identical blue dotted shirts point at the middle man who reacts with wide eyes; tight faces are photographic with natural skin and stubble.",
+      "Hands: both pointing hands at 5.9 s zoom have correct finger counts and joint shape; the third man's index/fist at lower right is slightly soft but valid.",
+      "1.2 s: the left man's eyes are half closed in a blink frame, not a defect. 4.8 s: the two outer men are partly cropped at frame edges, faces stay undistorted.",
+      "Identical shirts will read as intentional (gag) but are a continuity risk if the script treats them as different characters. No text or logos."
+    ],
+    "reroll_prompt": null
+  },
+  "shot14": {
+    "verdict": "PASS",
+    "usable_windows_s": [[0.0, 6.04]],
+    "issues": [
+      "Colonial two-storey house at sunset with a parked olive Ambassador-style car; genuine camera dolly/tilt reveals the balcony and bougainvillea. Photographic.",
+      "Car is parked: wheels have contact shadows on gravel at 0.0 s and 5.9 s zoom, nothing slides or floats; plate is a blank white plate (no readable text), badge is soft but not a legible logo.",
+      "No people, no hands or faces. Motion 9-16 units per second (camera only). Good establishing clip."
+    ],
+    "reroll_prompt": null
+  },
+  "shot15": {
+    "verdict": "PASS",
+    "usable_windows_s": [[0.0, 6.04]],
+    "issues": [
+      "Three friends laughing in an open olive jeep on a misty tea-estate road; hair blowing, road and trees drift, so the vehicle motion reads. Faces photographic; the jean-jacket woman's raised arm at 4.8-5.9 s has correct hand and five fingers.",
+      "Logic notes: nobody is driving and the three face rearward toward the camera with the windscreen frame behind them and the tailgate in front; steering wheel is seen empty at 4.8 s. Reads as comedy, but is a minor physics/logic flag if the narration implies a driver.",
+      "At 2.4 s the middle man's open mouth shows a slightly irregular teeth row (single frame run). Rear plate is blank, no text/logos."
+    ],
+    "reroll_prompt": null
+  },
+  "shot17": {
+    "verdict": "PASS",
+    "usable_windows_s": [[0.0, 5.0]],
+    "issues": [
+      "Family dinner, man with a cake-smeared face, relatives laughing; faces and the cream on beard are convincing at 2.4 s and 4.8 s zoom. Food, plates and glasses on table are stable and consistent.",
+      "2.4 s: the woman's pointing hand at right is soft with a blob finger shape (about 5 frames).",
+      "5.2-6.04 s: the camera moves in on a new framing and the clapping hands on the right fuse into a cluster of overlapping, smeared fingers; the cake-covered mouth also becomes a melted-looking cone shape. Avoid this tail.",
+      "No text or logos."
+    ],
+    "reroll_prompt": null
+  },
+  "shot20": {
+    "verdict": "PASS",
+    "usable_windows_s": [[0.0, 6.04]],
+    "issues": [
+      "Four friends laughing in a dark cinema with popcorn tubs; side camera move. Mouths wide but anatomically correct, teeth rows regular.",
+      "Skin is smoothed and slightly painterly at native zoom (1.2 s, 4.8 s), acceptable at caption size.",
+      "Hands grip the popcorn buckets correctly (fingers wrap around the rim); popcorn tubs have a plain red/white stripe design, no brand logo or text. Screen is unlit blur, no text.",
+      "Seat contact fine; no floating objects. Motion 10-21 units per second."
+    ],
+    "reroll_prompt": null
+  },
+  "shot22": {
+    "verdict": "PASS",
+    "usable_windows_s": [[3.4, 6.04]],
+    "issues": [
+      "Same five-on-one-bike scene as shot01 (identical start frame). 0.0-1.2 s faces are fine, but at 2.4 s all five mouths are drawn into pursed 'O' shapes and the cap rider's lips and beard are smeared. Confirmed stretched-mouth finding.",
+      "3.2 s: the cap rider's raised hand is motion-smeared. From 3.4 s on, faces are clean (4.0 s zoom), raised hands show five fingers, bike drives toward camera with contact shadows on the road at 4.8-5.8 s, wheels and sandals consistent.",
+      "3.4-3.8 s: the headlamp lens shows a smudged pasted-looking highlight; at 5.8 s the bike is smaller and the headlight is acceptable.",
+      "Shop board text is not legible in this clip (no glyph gibberish found), so the soft-sign finding applies to shot01 only. Five riders stacked on one bike: top three have no seat support, comedic."
+    ],
+    "reroll_prompt": null
+  }
+}

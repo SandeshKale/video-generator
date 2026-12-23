@@ -1,0 +1,1263 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-23T09:47:33Z",
+ "out_dir": "qa/semantic-qc",
+ "summary": {
+  "clips": 12,
+  "PASS": 11,
+  "RE-ROLL": 1,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "golmaal-shot01.mp4",
+   "path": "clips/golmaal-shot01.mp4",
+   "sha256": "5e959dd5b0040e4bb867e0404d03d9390fbf62d4c1574cc31d0a20c84acda449",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 24.94/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 24.94,
+    "median_diff": 24.64,
+    "fastest_second": {
+     "start_s": 3.0,
+     "end_s": 4.0,
+     "mean_diff": 27.63
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/golmaal-shot01/start.png",
+    "mid": "qa/semantic-qc/golmaal-shot01/mid.png",
+    "end": "qa/semantic-qc/golmaal-shot01/end.png",
+    "fast": [
+     "qa/semantic-qc/golmaal-shot01/fast_1.png",
+     "qa/semantic-qc/golmaal-shot01/fast_2.png",
+     "qa/semantic-qc/golmaal-shot01/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.0,
+     4.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/golmaal-shot01/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/golmaal-shot01/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (subagent frame review at native size + zooms; contact sheets of 05 and 09 re-checked by the main session), 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "reviewed; page uses only windows [[0.0, 2.5]]; 0.0-2.5 s: five riders, faces readable and consistent, hands on shoulders and bars have correct finger counts. Skin is smooth/slightly airbrushed (mild painterly look) but not warped.; 2.5-3.6 s: mouths of all five riders are wide-stretched; at 3.5 s the purple-shirt rider's right eye is smeared/dark and the lips of the cap rider are drawn out. Confirmed earlier finding.; 4.5-5.0 s: shop board on "
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "golmaal-shot02.mp4",
+   "path": "clips/golmaal-shot02.mp4",
+   "sha256": "d2af18823f407efdfb4118fdcb58470bf1a6a75911d851a2425f3cc9b3467777",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.09/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.09,
+    "median_diff": 4.12,
+    "fastest_second": {
+     "start_s": 5.0,
+     "end_s": 6.0,
+     "mean_diff": 4.66
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/golmaal-shot02/start.png",
+    "mid": "qa/semantic-qc/golmaal-shot02/mid.png",
+    "end": "qa/semantic-qc/golmaal-shot02/end.png",
+    "fast": [
+     "qa/semantic-qc/golmaal-shot02/fast_1.png",
+     "qa/semantic-qc/golmaal-shot02/fast_2.png",
+     "qa/semantic-qc/golmaal-shot02/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.0,
+     6.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/golmaal-shot02/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/golmaal-shot02/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (subagent frame review at native size + zooms; contact sheets of 05 and 09 re-checked by the main session), 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "reviewed; page uses only windows [[0.0, 6.04]]; Empty single-screen theatre, projector light shafts, genuine slow dolly/crane push (seat rows and balcony shift clearly between 0.0 s and 5.8 s). Photographic, no warping.; Four tiny seated figures far back (about 2.4 s onward) are small, stable and not distorted. No text, no logos.; Motion is low (4-6 units per second) but real; if a more energetic cut is needed use it as a calm establishing shot"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "golmaal-shot03.mp4",
+   "path": "clips/golmaal-shot03.mp4",
+   "sha256": "c9f31629e1cf50fa11e22bcf00646f696a0be3d6a6a1e5949ecd1c27ac94361e",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 15.25/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 15.25,
+    "median_diff": 13.15,
+    "fastest_second": {
+     "start_s": 2.17,
+     "end_s": 3.17,
+     "mean_diff": 25.7
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/golmaal-shot03/start.png",
+    "mid": "qa/semantic-qc/golmaal-shot03/mid.png",
+    "end": "qa/semantic-qc/golmaal-shot03/end.png",
+    "fast": [
+     "qa/semantic-qc/golmaal-shot03/fast_1.png",
+     "qa/semantic-qc/golmaal-shot03/fast_2.png",
+     "qa/semantic-qc/golmaal-shot03/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.17,
+     3.17
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/golmaal-shot03/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/golmaal-shot03/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (subagent frame review at native size + zooms; contact sheets of 05 and 09 re-checked by the main session), 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "reviewed; page uses only windows [[0.0, 6.04]]; Friend flips backwards off the sofa while four friends point and laugh. Faces photographic, mouths natural, pointing fingers correct (5 digits, fine at 2.0 s and 4.5 s zoom).; Gravity and momentum are believable: legs up at 0.5-1.5 s, rotation over the sofa back 1.5-2.5 s, lands seated against the sofa by 3.0 s. Chip bowl lies spilled consistently across all frames, glass splash at 0.0 s.; Minor: "
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "golmaal-shot05.mp4",
+   "path": "clips/golmaal-shot05.mp4",
+   "sha256": "6f3c434dfc007ef222658fecc30320fad8959a0665bd7789a2aba9ba059503b5",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 25.06/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 25.06,
+    "median_diff": 25.1,
+    "fastest_second": {
+     "start_s": 0.17,
+     "end_s": 1.17,
+     "mean_diff": 30.65
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/golmaal-shot05/start.png",
+    "mid": "qa/semantic-qc/golmaal-shot05/mid.png",
+    "end": "qa/semantic-qc/golmaal-shot05/end.png",
+    "fast": [
+     "qa/semantic-qc/golmaal-shot05/fast_1.png",
+     "qa/semantic-qc/golmaal-shot05/fast_2.png",
+     "qa/semantic-qc/golmaal-shot05/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.17,
+     1.17
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/golmaal-shot05/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/golmaal-shot05/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (subagent frame review at native size + zooms; contact sheets of 05 and 09 re-checked by the main session), 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": false,
+      "na": false,
+      "note": "car hovers over the grey sedan with no contact at 4.0-4.8 s; two-wheel balancing at 0.0-0.9 s"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": false,
+      "na": false,
+      "note": "Confirmed. 0.0-0.9 s: blue car is on two wheels / rolled about 30-45 degrees on the embankment, front-left wheels off the ground. 0.8 s still rolled about 25 degrees.; Level and grounded only about 1.1-3.2 s (2.1 s, shorter than the 2.5 s window). At 1.1 s the front wheels still look light on the dust.; 3.3-4.8 s: blue car lifts its right-side wheels at 3.3 s and by 4.0-4.8 s is rolled 45-70 degrees, balanced on two wheels and hovering over the grey sedan's roofline with no contact or support, which breaks gravity and momentum. It lands on the road by 5.2 s.; Model morph: the blue car is a compact hatchback at 0.0-1.2 s (short rear, hatch front) and a notched sedan with a boot from 2.4 s on,"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": false,
+      "na": false,
+      "note": "blue car changes from hatchback (0-1.2 s) to notchback sedan (from 2.4 s)"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Floating feet / grounding: car hovers over the grey sedan with no contact at 4.0-4.8 s; two-wheel balancing at 0.0-0.9 s",
+    "review item Physics: gravity, momentum, optics: Confirmed. 0.0-0.9 s: blue car is on two wheels / rolled about 30-45 degrees on the embankment, front-left wheels off the ground. 0.8 s still rolled about 25 degrees.; Level and grounded only about 1.1-3.2 s (2.1 s, shorter than the 2.5 s window). At 1.1 s the front wheels still look light on the dust.; 3.3-4.8 s: blue car lifts its right-side wheels at 3.3 s and by 4.0-4.8 s is rolled 45-70 degrees, balanced on two wheels and hovering over the grey sedan's roofline with no contact or support, which breaks gravity and momentum. It lands on the road by 5.2 s.; Model morph: the blue car is a compact hatchback at 0.0-1.2 s (short rear, hatch front) and a notched sedan with a boot from 2.4 s on,",
+    "review item Temporal consistency / morphing: blue car changes from hatchback (0-1.2 s) to notchback sedan (from 2.4 s)"
+   ]
+  },
+  {
+   "clip": "golmaal-shot07.mp4",
+   "path": "clips/golmaal-shot07.mp4",
+   "sha256": "5188e25e4264497ce6586aec1777e9b8d98555c1a17ddbc87f1f2552b5745715",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 15.63/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 15.63,
+    "median_diff": 16.29,
+    "fastest_second": {
+     "start_s": 1.83,
+     "end_s": 2.83,
+     "mean_diff": 18.42
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/golmaal-shot07/start.png",
+    "mid": "qa/semantic-qc/golmaal-shot07/mid.png",
+    "end": "qa/semantic-qc/golmaal-shot07/end.png",
+    "fast": [
+     "qa/semantic-qc/golmaal-shot07/fast_1.png",
+     "qa/semantic-qc/golmaal-shot07/fast_2.png",
+     "qa/semantic-qc/golmaal-shot07/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.83,
+     2.83
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/golmaal-shot07/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/golmaal-shot07/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (subagent frame review at native size + zooms; contact sheets of 05 and 09 re-checked by the main session), 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "reviewed; page uses only windows [[0.0, 6.04]]; Man in navy blazer arrives with a suitcase and is hugged by three friends at a sunset veranda. Faces photographic and warm; no smeared mouths.; Suitcase: handle held by his hand at 0.0-2.1 s, then lowered to the ground by about 2.8 s (contact consistent). At 0.0 s it sits partly behind a pot plant, acceptable.; Hands: hugging hands have correct finger counts at 4.2 s and 5.9 s zoom; the grey-sleev"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "golmaal-shot09.mp4",
+   "path": "clips/golmaal-shot09.mp4",
+   "sha256": "b5a3aa79408f3df56e348dba6e5bfdc7b8cee06ef909da2e2dd6d9bbc4aafaa7",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 9.29/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 9.29,
+    "median_diff": 9.57,
+    "fastest_second": {
+     "start_s": 1.92,
+     "end_s": 2.92,
+     "mean_diff": 10.89
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/golmaal-shot09/start.png",
+    "mid": "qa/semantic-qc/golmaal-shot09/mid.png",
+    "end": "qa/semantic-qc/golmaal-shot09/end.png",
+    "fast": [
+     "qa/semantic-qc/golmaal-shot09/fast_1.png",
+     "qa/semantic-qc/golmaal-shot09/fast_2.png",
+     "qa/semantic-qc/golmaal-shot09/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.92,
+     2.92
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/golmaal-shot09/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/golmaal-shot09/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (subagent frame review at native size + zooms; contact sheets of 05 and 09 re-checked by the main session), 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "reviewed; page uses only windows [[0.0, 5.0]]; Likeness: bald man, dark wayfarer sunglasses, light stubble, black suit and shirt. Reads as a generic placeholder; hairless, strong jaw and sunglasses hide the eyes, no resemblance to Akshay Kumar found at 0.0, 1.2, 2.4, 3.6, 4.8 or 5.9 s. Keep the sunglasses on in any edit; do not caption him as the actor.; Quality: lit manor steps with lion statues, photographic. Identity of the man is stable ac"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "golmaal-shot12.mp4",
+   "path": "clips/golmaal-shot12.mp4",
+   "sha256": "19276be674ea01239a5d94686515dcf81ee3cb25260c8e76aa8c574368e42da0",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.09/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.09,
+    "median_diff": 5.64,
+    "fastest_second": {
+     "start_s": 3.58,
+     "end_s": 4.58,
+     "mean_diff": 9.88
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/golmaal-shot12/start.png",
+    "mid": "qa/semantic-qc/golmaal-shot12/mid.png",
+    "end": "qa/semantic-qc/golmaal-shot12/end.png",
+    "fast": [
+     "qa/semantic-qc/golmaal-shot12/fast_1.png",
+     "qa/semantic-qc/golmaal-shot12/fast_2.png",
+     "qa/semantic-qc/golmaal-shot12/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.58,
+     4.58
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/golmaal-shot12/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/golmaal-shot12/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (subagent frame review at native size + zooms; contact sheets of 05 and 09 re-checked by the main session), 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "reviewed; page uses only windows [[0.0, 6.04]]; Three men in identical blue dotted shirts point at the middle man who reacts with wide eyes; tight faces are photographic with natural skin and stubble.; Hands: both pointing hands at 5.9 s zoom have correct finger counts and joint shape; the third man's index/fist at lower right is slightly soft but valid.; 1.2 s: the left man's eyes are half closed in a blink frame, not a defect. 4.8 s: the two "
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "golmaal-shot14.mp4",
+   "path": "clips/golmaal-shot14.mp4",
+   "sha256": "af07b2220823d2199785bf9f4328a18cfaec18d901ed9a34c922cc2087f0823d",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 11.17/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 11.17,
+    "median_diff": 11.09,
+    "fastest_second": {
+     "start_s": 5.0,
+     "end_s": 6.0,
+     "mean_diff": 13.99
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/golmaal-shot14/start.png",
+    "mid": "qa/semantic-qc/golmaal-shot14/mid.png",
+    "end": "qa/semantic-qc/golmaal-shot14/end.png",
+    "fast": [
+     "qa/semantic-qc/golmaal-shot14/fast_1.png",
+     "qa/semantic-qc/golmaal-shot14/fast_2.png",
+     "qa/semantic-qc/golmaal-shot14/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.0,
+     6.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/golmaal-shot14/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/golmaal-shot14/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (subagent frame review at native size + zooms; contact sheets of 05 and 09 re-checked by the main session), 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "reviewed; page uses only windows [[0.0, 6.04]]; Colonial two-storey house at sunset with a parked olive Ambassador-style car; genuine camera dolly/tilt reveals the balcony and bougainvillea. Photographic.; Car is parked: wheels have contact shadows on gravel at 0.0 s and 5.9 s zoom, nothing slides or floats; plate is a blank white plate (no readable text), badge is soft but not a legible logo.; No people, no hands or faces. Motion 9-16 units pe"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "golmaal-shot15.mp4",
+   "path": "clips/golmaal-shot15.mp4",
+   "sha256": "732ece9ed05ca2a23971fa4ff715149b7c7d42b2afe5564bdf30342b425d87c3",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 10.17/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 10.17,
+    "median_diff": 9.65,
+    "fastest_second": {
+     "start_s": 3.25,
+     "end_s": 4.25,
+     "mean_diff": 11.62
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/golmaal-shot15/start.png",
+    "mid": "qa/semantic-qc/golmaal-shot15/mid.png",
+    "end": "qa/semantic-qc/golmaal-shot15/end.png",
+    "fast": [
+     "qa/semantic-qc/golmaal-shot15/fast_1.png",
+     "qa/semantic-qc/golmaal-shot15/fast_2.png",
+     "qa/semantic-qc/golmaal-shot15/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.25,
+     4.25
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/golmaal-shot15/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/golmaal-shot15/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (subagent frame review at native size + zooms; contact sheets of 05 and 09 re-checked by the main session), 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "reviewed; page uses only windows [[0.0, 6.04]]; Three friends laughing in an open olive jeep on a misty tea-estate road; hair blowing, road and trees drift, so the vehicle motion reads. Faces photographic; the jean-jacket woman's raised arm at 4.8-5.9 s has correct hand and five fingers.; Logic notes: nobody is driving and the three face rearward toward the camera with the windscreen frame behind them and the tailgate in front; steering wheel i"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "golmaal-shot17.mp4",
+   "path": "clips/golmaal-shot17.mp4",
+   "sha256": "bc36341f0d8d7774c5fd921bf23a33c011205675b906661234cc115d52a774c4",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 18.30/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 18.3,
+    "median_diff": 20.14,
+    "fastest_second": {
+     "start_s": 5.0,
+     "end_s": 6.0,
+     "mean_diff": 24.12
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/golmaal-shot17/start.png",
+    "mid": "qa/semantic-qc/golmaal-shot17/mid.png",
+    "end": "qa/semantic-qc/golmaal-shot17/end.png",
+    "fast": [
+     "qa/semantic-qc/golmaal-shot17/fast_1.png",
+     "qa/semantic-qc/golmaal-shot17/fast_2.png",
+     "qa/semantic-qc/golmaal-shot17/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.0,
+     6.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/golmaal-shot17/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/golmaal-shot17/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (subagent frame review at native size + zooms; contact sheets of 05 and 09 re-checked by the main session), 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "reviewed; page uses only windows [[0.0, 5.0]]; Family dinner, man with a cake-smeared face, relatives laughing; faces and the cream on beard are convincing at 2.4 s and 4.8 s zoom. Food, plates and glasses on table are stable and consistent.; 2.4 s: the woman's pointing hand at right is soft with a blob finger shape (about 5 frames).; 5.2-6.04 s: the camera moves in on a new framing and the clapping hands on the right fuse into a cluster of ov"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "golmaal-shot20.mp4",
+   "path": "clips/golmaal-shot20.mp4",
+   "sha256": "122cef4b749b6c291c951bcf689d6893b3431d4372bd9b51c76121062c33fb51",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 15.02/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 15.02,
+    "median_diff": 15.95,
+    "fastest_second": {
+     "start_s": 3.42,
+     "end_s": 4.42,
+     "mean_diff": 19.05
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/golmaal-shot20/start.png",
+    "mid": "qa/semantic-qc/golmaal-shot20/mid.png",
+    "end": "qa/semantic-qc/golmaal-shot20/end.png",
+    "fast": [
+     "qa/semantic-qc/golmaal-shot20/fast_1.png",
+     "qa/semantic-qc/golmaal-shot20/fast_2.png",
+     "qa/semantic-qc/golmaal-shot20/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.42,
+     4.42
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/golmaal-shot20/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/golmaal-shot20/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (subagent frame review at native size + zooms; contact sheets of 05 and 09 re-checked by the main session), 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "reviewed; page uses only windows [[0.0, 6.04]]; Four friends laughing in a dark cinema with popcorn tubs; side camera move. Mouths wide but anatomically correct, teeth rows regular.; Skin is smoothed and slightly painterly at native zoom (1.2 s, 4.8 s), acceptable at caption size.; Hands grip the popcorn buckets correctly (fingers wrap around the rim); popcorn tubs have a plain red/white stripe design, no brand logo or text. Screen is unlit blu"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "golmaal-shot22.mp4",
+   "path": "clips/golmaal-shot22.mp4",
+   "sha256": "723f41e0b940f125ed2c0b37357415b27634ded2bf2cb191f49aeb3e63213f2e",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 25.32/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 25.32,
+    "median_diff": 25.73,
+    "fastest_second": {
+     "start_s": 2.75,
+     "end_s": 3.75,
+     "mean_diff": 31.71
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/golmaal-shot22/start.png",
+    "mid": "qa/semantic-qc/golmaal-shot22/mid.png",
+    "end": "qa/semantic-qc/golmaal-shot22/end.png",
+    "fast": [
+     "qa/semantic-qc/golmaal-shot22/fast_1.png",
+     "qa/semantic-qc/golmaal-shot22/fast_2.png",
+     "qa/semantic-qc/golmaal-shot22/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.75,
+     3.75
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/golmaal-shot22/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/golmaal-shot22/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (subagent frame review at native size + zooms; contact sheets of 05 and 09 re-checked by the main session), 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "reviewed; page uses only windows [[3.4, 6.04]]; Same five-on-one-bike scene as shot01 (identical start frame). 0.0-1.2 s faces are fine, but at 2.4 s all five mouths are drawn into pursed 'O' shapes and the cap rider's lips and beard are smeared. Confirmed stretched-mouth finding.; 3.2 s: the cap rider's raised hand is motion-smeared. From 3.4 s on, faces are clean (4.0 s zoom), raised hands show five fingers, bike drives toward camera with con"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}
