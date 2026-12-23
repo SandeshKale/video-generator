@@ -23,7 +23,7 @@ Comment below: how did Mars look from your roof? 🔴
 The orange dot in the east on the night of 19 Feb 2027 is not a star, it is Mars. Earth, Sun and Mars line up (opposition) at about 21:13 IST on 19 Feb; closest approach follows at about 05:43 IST on 20 Feb. Mars rises around 18:05 in Delhi and is about 37° up at 9 pm.
 The distance is about 101.4 million km (10.14 crore km). A bike at a steady 60 km/h, in a straight line without stopping, would need about 193 years (the thought experiment freezes Mars at that distance). Light takes 5 min 38 s, so you see Mars as it was about five minutes ago.
 Honest part: this is not a record year. In 2003 Mars came to about 55.8 million km, roughly half of this distance. Real spacecraft fly curved paths: India's Mangalyaan (an orbiter, 5 Nov 2013 to 24 Sep 2014) took more than 10 months.
-How to spot it: Jupiter (about −2.4) is brighter and whiter, about 10° from Mars; the Moon is about 97% lit; Mars (about −1.2) is the orange point, near the star Regulus. Positions are computed (JPL DE421) for Delhi; other cities differ by minutes and a few degrees.
+How to spot it: Jupiter (about −2.5) is brighter and whiter, about 10° from Mars; the Moon is about 97% lit; Mars (about −1.3) is the orange point, near the star Regulus. Positions are computed (JPL DE421) for Delhi; other cities differ by minutes and a few degrees.
 The video clips are AI-generated, not real footage. Like, share and subscribe: nerdlogic.co
 <!--/EN-->
 
@@ -41,10 +41,12 @@ Exactly 5, one per role (method: `insights/hashtag-research.md`). **Post counts 
 One line to paste: `#Mars #Stargazing #Astronomy #MarsOpposition #nerdlogic`
 
 ## Sources (tier-labelled; read 22 Dec 2026; full ledger: `research/sources.md`)
-- **Positions, times, distance, light time, sky table (Delhi):** JPL DE421 ephemeris computed locally (PyPI `de421` + `jplephem`), cross-checked with PyEphem and Astropy. Opposition 19 Feb 2027 15:43 UTC = 21:13 IST; closest approach 20 Feb 00:13 UTC = 05:43 IST; 101,415,244 km. Tier A-derived (primary kernel, own computation).
+- **Positions, times, distance, light time, sky table (Delhi):** **Tier A:** JPL Horizons API (DE441), read 22–23 Dec 2026, plus JPL DE421/405/406 computed locally, cross-checked with Astropy (PyEphem is the outlier for closest approach). Opposition 19 Feb 2027 15:43 UTC = 21:13 IST; closest approach 20 Feb 00:13 UTC = 05:43 IST; 101,415,244 km. Tier A-derived (primary kernel, own computation).
 - EarthSky, "Mars closest to Earth" and "Why is Mars sometimes bright and sometimes faint": opposition date, 101.41 million km, the 2003 figure of 55.76 million km. Tier B.
-- ALPO 2027 Mars page (search snippet only; page not reachable): opposition 15:45 UT, closest 00:14 UT, 101,415,244 km. Tier B.
-- Wikipedia "Mars_Orbiter_Mission" (cites ISRO): launch 5 Nov 2013, orbit insertion 24 Sep 2014. Tier B. **ISRO, NASA and JPL Horizons pages were not reachable from this sandbox, so every figure above is tier B or derived until re-read in publish week.**
+- ALPO 2027 Mars page (search snippet only): opposition 15:45 UT, closest 00:14 UT (a TDB reading), 101,415,244 km. Tier B; JPL Horizons gives 00:13 UT.
+- **NASA (tier A):** 2003 closest approach 55,757,930 km on 27 Aug 2003 (Hubble release); 2018 closest approach 31 Jul at 57.6 million km.
+- **ISRO (tier A):** Mars Orbiter Mission launched 5 Nov 2013 (PSLV-C25), orbit insertion 24 Sep 2014 (323 days; ISRO's own wording "300 days of interplanetary journey"), cost Rs 450 crore, orbiter only, contact lost after a long eclipse in April 2022, path about 666 million km.
+- Wikipedia "Mars_Orbiter_Mission": background only (tier B); its 780 million km path is not ISRO's figure and is not used. PIB pages were not reachable (www.pib.gov.in refused). Full table: `research/tierA-check.md`.
 - Own arithmetic: 193 years = 101,415,244 km ÷ 60 km/h ÷ 8,766 h/yr (192.8); light 338.3 s. Assumptions: straight line, constant speed, no stops, Mars frozen at closest distance.
 
 ## First comment

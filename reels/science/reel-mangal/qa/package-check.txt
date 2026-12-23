@@ -1,6 +1,6 @@
 Hindi Instagram caption: 663 chars (limit 300-700) OK
   hashtags in it: 5 (must be 5) OK: ['#Mars', '#Stargazing', '#Astronomy', '#MarsOpposition', '#nerdlogic']
-English caption: 1305 chars (no limit; Instagram max 2200) OK
+English caption: 1192 chars (no limit; Instagram max 2200) OK
 Facebook caption: 224 chars incl. hashtags (limit < 250) OK; hashtags ['#Mars', '#nerdlogic']
 YouTube title: 62 chars (limit <= 70) OK
 YouTube description: 900 chars (limit 5000); hashtags 3 (3 wanted) OK
