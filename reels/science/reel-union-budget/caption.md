@@ -28,10 +28,10 @@ Before the new Budget, last year's maths: the Centre planned to spend ₹53 lakh
 | #UnionBudget | the event people search on the day |
 | #Budget2027 | dated search, the year it is presented |
 | #IndianEconomy | topic and intent |
-| #ShastraYaScience | the series |
+| #BudgetExplained | intent: the explainer format (the Shastra ya Science tag belongs to the myth series, not this reel) |
 | #nerdlogic | brand |
 
-Paste line: `#UnionBudget #Budget2027 #IndianEconomy #ShastraYaScience #nerdlogic`
+Paste line: `#UnionBudget #Budget2027 #IndianEconomy #BudgetExplained #nerdlogic`
 
 ## Facebook caption (< 250 characters including hashtags)
 बजट से पहले हिसाब: पिछले साल के बजट में केंद्र का अनुमानित ख़र्च ₹53 लाख करोड़, यानी हर इंसान के हिस्से लगभग ₹99 रोज़ (सांकेतिक, नकद नहीं)। हर ₹100 में ₹26 कर्ज़ के ब्याज में! आपको उतना मिलता है? #UnionBudget nerdlogic.co
@@ -41,7 +41,7 @@ Paste line: `#UnionBudget #Budget2027 #IndianEconomy #ShastraYaScience #nerdlogi
 ```
 Sources (checked Dec 2026)
 FY2026-27 Budget Estimates, total spending ₹53,47,315 crore and interest ₹14,03,972 crore (26.3%): PRS Legislative Research https://prsindia.org/files/budget/budget_parliament/2026/Union_Budget_Analysis-2026-27.pdf ; capex ₹12,21,821 crore (all central capital spending, defence included): same PRS analysis.
-Population ~147.7 crore: UN World Population Prospects 2024 (estimate).
+Population ~147.7 crore: UN World Population Prospects 2024 (estimate) https://population.un.org/wpp/
 Budget 2027-28 expected 1 Feb 2027, 11 AM, reported, not yet official (Economic Times https://economictimes.indiatimes.com/news/budget-faqs/union-budget-2027-28-date-and-time-when-will-the-finance-minister-present-the-budget-key-details-to-know/articleshow/136633052.cms ).
 ₹99 / ₹26 / ₹23 a day is our own division, for illustration only. Nobody gets this as cash, and state budgets are separate.
 ये हिसाब समझने के लिए है, निवेश सलाह नहीं।

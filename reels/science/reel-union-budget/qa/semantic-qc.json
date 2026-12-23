@@ -43,12 +43,9 @@
   "shot03": {
    "verdict": "PASS",
    "slots": [
-    4,
-    7,
-    10,
-    21
+    4
    ],
-   "reasons": "Hands on a calculator: five fingers each, knuckles and nails coherent, finger presses move over the keys, soft shadow under the hand; no brand on the calculator, no readable keys. Window and framing vary per slot (wide, mirrored, tight).",
+   "reasons": "Hands on a calculator: five fingers each, knuckles and nails coherent, finger presses move over the keys, soft shadow under the hand; no brand on the calculator, no readable keys. Window and framing vary per slot (wide, mirrored, tight). Round-2 review (23 Dec): after about 1.5 s the second hand bunches in and fingers fuse when cropped tight (slots 10 and 21 before the change), so only the clean first window (single index finger pressing, clip time 0.0-2.5 s) is used, in slot 4 once.",
    "motion": {
     "fastest_second_block_diff": 20.6
    },
@@ -62,10 +59,12 @@
    "slots": [
     0,
     5,
+    7,
     12,
+    15,
     18
    ],
-   "reasons": "Hands sorting coins: coins keep their size and sit on the table with contact shadows, hand motion is natural. Mild: the right hand's fingers briefly merge near the end of the clip; windows used avoid the last second (off 0.2 to 3.3).",
+   "reasons": "Hands sorting coins: coins keep their size and sit on the table with contact shadows, hand motion is natural. Mild: the right hand's fingers briefly merge near the end of the clip; windows used avoid the last second (off 0.2 to 3.3). The hook uses window 3.2-5.7 s because a hand turns translucent near clip time 2.0 s in the 0.2-2.7 s window.",
    "motion": {
     "fastest_second_block_diff": 15.2
    },
@@ -79,6 +78,7 @@
    "slots": [
     1,
     6,
+    10,
     13,
     22
    ],
@@ -122,8 +122,10 @@
    "verdict": "PASS (note)",
    "slots": [
     2,
+    9,
     16,
-    20
+    20,
+    21
    ],
    "reasons": "Empty highway from a moving viewpoint: parallax and road perspective are correct. A dark band crosses the road in the fastest second (a shadow from the camera vehicle or an overhead structure); it is plausible and not at a window the reel uses for long.",
    "motion": {
@@ -182,7 +184,7 @@
  },
  "usable_clips": 8,
  "usable_unique_windows": "each usable clip has two non-overlapping 2.5 s windows (about 0.2-2.7 s and 3.0-5.5 s); slots reuse a clip with a different window and framing (wide, mirrored, tight crop); no clip fills two adjacent slots",
- "summary": "PASS (7): shot02 (end-card backdrop only), 03, 05, 07, 14, 15 (window 3.2-5.7 s only), 20. RE-ROLL (5): shot01 and shot22 (AI State Emblem: Emblem Act, lion heads morph), shot09 (identifiable real woman and legible shelf packaging), shot12 (near-static, a tilted still), shot17 (cow intrusion, distorted children). The reel uses PASS clips only.",
+ "summary": "PASS (7): shot02 (end-card backdrop only), 03, 05, 07, 14, 15 (window 3.2-5.7 s only), 20. RE-ROLL (5): shot01 and shot22 (AI State Emblem: Emblem Act, lion heads morph), shot09 (identifiable real woman and legible shelf packaging), shot12 (near-static, a tilted still), shot17 (cow intrusion, distorted children). The reel uses PASS clips only. Slot assignment after the round-2 review: shot03 only in slot 4 (clean window 0.0-2.5 s); shot05 slots 0,5,7,12,15,18; shot07 slots 1,6,10,13,22; shot14 slots 2,9,16,20,21; shot15 slots 11,17; shot20 slots 3,8,14,19; shot02 blurred end-card backdrop (slot 23).",
  "gate_summary": {
   "clips": 12,
   "PASS": 7,

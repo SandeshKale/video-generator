@@ -18,13 +18,13 @@ FY2027-28 (Budget day): fill only from Budget at a Glance 2027-28 (https://www.i
 ## Photo credits (all scenes are AI video adaptations of these)
 | Clip | Photo | Author | Licence | Link |
 |---|---|---|---|---|
-| shot01, shot22 | New Parliament House, New Delhi | Ashwin Kumar | CC BY-SA 2.0 | https://www.flickr.com/photos/34501870@N00/53400940009 |
+| shot01, shot22 (NOT USED in the delivered reel, 23 Dec) | New Parliament House, New Delhi | Ashwin Kumar | CC BY-SA 2.0 | https://www.flickr.com/photos/34501870@N00/53400940009 |
 | shot07 | Busy New Delhi railway station | dlisbona | CC BY 2.0 | https://www.flickr.com/photos/72356975@N00/50692479 |
-| shot09 | Stall in Pink | Meanest Indian | CC BY 2.0 | https://www.flickr.com/photos/56252733@N00/2176627371 |
-| shot12 | Tower and building of Reserve Bank of India, Mumbai 03 | Pinakpani | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=111133337 |
+| shot09 (NOT USED in the delivered reel, 23 Dec) | Stall in Pink | Meanest Indian | CC BY 2.0 | https://www.flickr.com/photos/56252733@N00/2176627371 |
+| shot12 (NOT USED in the delivered reel, 23 Dec) | Tower and building of Reserve Bank of India, Mumbai 03 | Pinakpani | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=111133337 |
 | shot14 | National highway india | Imjha1 | CC0 1.0 | https://commons.wikimedia.org/w/index.php?curid=157257601 |
 | shot15 | Indian Railways | Bhavishya Goel | CC BY 2.0 | https://www.flickr.com/photos/103799582@N02/16272240279 |
-| shot17 | Inde India ecole ecoliers enfants | etrenard | CC BY-SA 2.0 | https://www.flickr.com/photos/9059498@N06/568029104 |
+| shot17 (NOT USED in the delivered reel, 23 Dec) | Inde India ecole ecoliers enfants | etrenard | CC BY-SA 2.0 | https://www.flickr.com/photos/9059498@N06/568029104 |
 | shot20 | Roadside, tea stall.. [India] | sourabhmassey | CC BY-SA 2.0 | https://www.flickr.com/photos/29367605@N02/4033842585 |
 | shot02, shot03, shot05 | Ledger, calculator hands, coins | AI-generated stills | n/a | n/a |
 
@@ -33,3 +33,6 @@ Fonts: Martel, Kalam, Noto Sans Devanagari (SIL OFL 1.1; licences in `site/fonts
 
 ## Sound effects (licence record)
 The 12 files in `audio/sfx/` come from the earshot bank (`earshot make`, Leonxlnx/earshot, MIT): code-synthesised sounds, no model and no recorded third-party samples, so no attribution or licence conflict (see `docs/AUDIO-EARSHOT-OPENVERSE.md`). The score is synthesised in `tools/finish.py`. Voice: AI clone of the creator's voice (OmniVoice).
+
+
+Note (23 Dec): the delivered reel uses seven clips: AI-derived ledger (shot02, blurred end-card backdrop), calculator (shot03) and coins (shot05), plus photo-derived shot07 (Lisbona), shot14 (Imjha1), shot15 (Goel) and shot20 (Massey). Rows marked NOT USED need no credit. SFX: earshot bank (MIT, code-made).

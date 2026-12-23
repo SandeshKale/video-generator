@@ -6,7 +6,7 @@ Credits and sources sheet, written 13 Dec 2026 in Claude Duet from Sandesh's bri
 
 ## 1. Video clips (12) and the stills they were made from
 
-Every clip is an AI-generated image-to-video clip made with Grok Imagine from the still in the same row (clip check: 480×854, 24 fps, 6.04 s; no clip needs a re-roll, shot09 has a minor flag). Who ran the generation and the Grok Imagine terms for the output are not recorded: **unknown**.
+Every clip is an AI-generated image-to-video clip made with Grok Imagine from the still in the same row (clip check: 480×854, 24 fps, 6.04 s; 23 Dec: only the 7 clips that PASS the semantic gate are used; see qa/semantic-qc.json). Who ran the generation and the Grok Imagine terms for the output are not recorded: **unknown**.
 
 | clip | still | author | licence | source page | status |
 |---|---|---|---|---|---|
@@ -16,10 +16,10 @@ Every clip is an AI-generated image-to-video clip made with Grok Imagine from th
 | shot05 | hands counting coins and folded notes | AI still (Muse) | AI-generated; tool terms not recorded | none | Brief only |
 | shot07 | "Busy New Delhi railway station" | David Lisbona (dlisbona) | CC BY 2.0 | https://www.flickr.com/photos/72356975@N00/50692479 | Read 13 Dec (the brief had the handle only) |
 | shot09 (not used) | "Stall in Pink" | Meena Kadri ("Meanest Indian") | CC BY 2.0 | https://www.flickr.com/photos/56252733@N00/2176627371 | Read 13 Dec |
-| shot12 | "Tower and building of Reserve Bank of India, Mumbai 03" | Pinakpani | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=111133337 | Brief only |
+| shot12 (not used) | "Tower and building of Reserve Bank of India, Mumbai 03" | Pinakpani | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=111133337 | Brief only |
 | shot14 | "National highway india" | Imjha1 | CC0 1.0 (no attribution required) | https://commons.wikimedia.org/w/index.php?curid=157257601 | Brief only |
 | shot15 | "Indian Railways" | Bhavishya Goel | CC BY 2.0 | https://www.flickr.com/photos/103799582@N02/16272240279 | Read 13 Dec |
-| shot17 | "Inde India ecole ecoliers enfants" | etrenard | CC BY-SA 2.0 | https://www.flickr.com/photos/9059498@N06/568029104 | Read 13 Dec |
+| shot17 (not used) | "Inde India ecole ecoliers enfants" | etrenard | CC BY-SA 2.0 | https://www.flickr.com/photos/9059498@N06/568029104 | Read 13 Dec |
 | shot20 | "Roadside, tea stall.. [India]" | Sourabh Massey (sourabhmassey) | CC BY-SA 2.0 | https://www.flickr.com/photos/29367605@N02/4033842585 | Read 13 Dec (the brief had the handle only) |
 
 Four of the eight photos are CC BY-SA (share-alike); see handoff item 3.
@@ -31,7 +31,7 @@ Four of the eight photos are CC BY-SA (share-alike); see handoff item 3.
 | Counters, division graphic, ₹100 strip (byaaj / capex / baaki sab), ledger slips, stamps, caveat, question and comment cards | Made in this repo (`site/index.html`, red account-book design) | Own work | On branch, never rendered |
 | Fonts | `site/fonts/`: Martel 800/900, Kalam 700, Noto Sans Devanagari 700 | SIL OFL 1.1; licence files are on the branch (`LICENSE-Martel-OFL.txt`, `LICENSE-Kalam-OFL.txt`, `LICENSE-NotoSansDevanagari-OFL.txt`) | On branch |
 | End-card logo | `site/nerdlogic-logo.jpg`, the same file as the Quadrantids `site/profile.jpg` (nerdlogic atom, never the personal photo) | nerdlogic's own mark; artwork maker not recorded | On branch |
-| Voice | OmniVoice clone of Sandesh's own voice from `audio/takes/ref.wav` | AI voice clone; needs disclosure | **Not voiced yet** |
+| Voice | OmniVoice clone of Sandesh's own voice from `audio/takes/ref.wav` | AI voice clone; needs disclosure | Voiced: 9 breath-group takes, speed 1.0, Whisper coverage 0.951-1.0 (qa/coverage.json) |
 | Music | Synth marimba score made in code by `tools/finish.py` | Made in the repo, no outside source | On branch, never heard |
 | SFX | 12 files in `audio/sfx/` ("earshot-bank foley" per `tools/finish.py`); none of them is in main's CC0 `assets/sfx` folders | Earshot bank (`earshot make`, MIT, code-synthesised, no third-party samples): licence-clean. Recorded 23 Dec | On branch |
 
@@ -63,7 +63,7 @@ Use this version if posting **before** the speech. If posting after it, add the 
 ```
 Sources (checked Dec 2026)
 FY2026-27 Budget Estimates, total spending ₹53,47,315 crore and interest ₹14,03,972 crore (26.3%): PRS Legislative Research https://prsindia.org/files/budget/budget_parliament/2026/Union_Budget_Analysis-2026-27.pdf ; capex ₹12,21,821 crore (all central capital spending, defence included): same PRS analysis.
-Population ~147.7 crore: UN World Population Prospects 2024 (estimate).
+Population ~147.7 crore: UN World Population Prospects 2024 (estimate) https://population.un.org/wpp/
 Budget 2027-28 expected 1 Feb 2027, 11 AM, reported, not yet official (Economic Times https://economictimes.indiatimes.com/news/budget-faqs/union-budget-2027-28-date-and-time-when-will-the-finance-minister-present-the-budget-key-details-to-know/articleshow/136633052.cms ).
 ₹99 / ₹26 / ₹23 a day is our own division, for illustration only. Nobody gets this as cash, and state budgets are separate.
 ये हिसाब समझने के लिए है, निवेश सलाह नहीं।
@@ -90,7 +90,7 @@ A 60-second vertical Hindi explainer in a red account-book style: ruled cream le
 - **Read on 13 Dec:** six Flickr photo credits and licences (shot01/22, 07, 09, 15, 17, 20). Two author names are fuller than the brief's handles (David Lisbona, Sourabh Massey), and "Meanest Indian" is Meena Kadri.
 - **On the branch (read 13 Dec):** fonts with their OFL licence files, logo (same file as the other reels), synth score in code, 12 SFX files, voice reference, captions and alt text.
 - **From the brief only:** shot12 (Pinakpani, CC BY-SA 4.0) and shot14 (Imjha1, CC0), as Commons pages would not load here; shot02, 03 and 05 are AI stills.
-- **Unknown:** the SFX source and licence; the AI tools' output terms and who ran each generation; logo artwork maker.
+- **Unknown:** the AI tools' output terms and who ran each generation; logo artwork maker.
 - **Not yet known by design:** the Budget 2027-28 date (expected only) and any FY28 figure.
 
 ## 8. For the finishing Claude Code session (handoff items)
@@ -98,7 +98,7 @@ A 60-second vertical Hindi explainer in a red account-book style: ruled cream le
 2. If posting after the speech: add the FY28 figures and their source (Budget at a Glance 2027-28) to the comment, keep FY27 labelled as last year's, and re-check the date line. If posting before it, put no FY28 figure anywhere.
 3. Share-alike: CC BY-SA asks that adaptations be shared under the same licence. The comment's last line says so. Sandesh decides whether to keep that line or swap those four clips for ones made from CC BY or CC0 images. This is a reading of the licence terms, not legal advice.
 4. Add addresses for Budget at a Glance and UN WPP if Sandesh wants links for every source; copy them from the official pages, not from search snippets.
-5. Find the source and licence of the 12 files in `audio/sfx/`, or swap the cues for the CC0 sounds in main's `assets/sfx/uisfx` or `assets/sfx/kenney`. Never ship a cue whose source is unknown.
+5. (Done 23 Dec) The 12 files in `audio/sfx/` come from the earshot bank (MIT, code-synthesised).
 6. Keep the voice sentence in sections 4 and 5 only if the voice is the OmniVoice clone.
 7. Rewrite the alt text from frames of the delivered `reel.mp4`.
 8. Publish-day re-checks from the brief (31 Jan / 1 Feb): official Budget date, population estimate, no figure shown as actuals.

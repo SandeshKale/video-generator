@@ -54,17 +54,17 @@ html,body{width:1080px;height:1920px;background:#140f0c;overflow:hidden}
 .tag:before{content:'';position:absolute;inset:7px;border:3px dashed rgba(227,162,26,.95);border-radius:7px}
 .tag.hl{background:var(--haldi);color:var(--syahi);box-shadow:inset 0 0 0 9px var(--haldi)}
 .tag.hl:before{border-color:rgba(142,27,27,.9)}
-.src{font-family:MD,ML,sans-serif;font-weight:800;font-size:28px;color:var(--kagaz);background:rgba(20,15,12,.78);border-radius:6px;padding:5px 12px 1px;white-space:nowrap}
+.src{font-family:MD,ML,sans-serif;font-weight:800;font-size:32px;color:var(--kagaz);background:rgba(20,15,12,.78);border-radius:6px;padding:5px 12px 1px;white-space:nowrap}
 .ph{color:#fff;background:#d01010;outline:3px dashed #fff;padding:0 6px}
 /* ₹100 strip */
 .bar{position:relative;width:780px;height:132px;background:var(--kagaz);border-radius:8px;overflow:visible}
 .seg{position:absolute;top:0;height:132px;display:flex;align-items:center;justify-content:center;flex-direction:column;border-right:4px dotted rgba(20,15,12,.55);overflow:hidden}
 #cap{left:150px;width:768px;top:1344px;height:132px;display:flex;align-items:center;justify-content:center}
-#cap .pill{background:rgba(28,37,65,.92);border-left:8px solid var(--bahi2);border-radius:10px;padding:12px 26px 8px;text-align:center;font-family:ND,NL,sans-serif;font-weight:700;font-size:46px;line-height:1.3;color:var(--kagaz)}
+#cap .pill{background:none;border:0;padding:0;text-align:center;font-family:ND,NL,sans-serif;font-weight:700;font-size:42px;line-height:1.3;color:#f1ead6;text-shadow:0 3px 14px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.9)}
 #cap .pill b{font-weight:700}
 #cap .pill b.on{color:var(--haldi)}
 #cap .pill b.done{color:#e3d9c0}
-#cap .acc{height:5px;background:var(--haldi);border-radius:3px;margin-top:8px}
+#cap .acc{display:none}
 #ai{left:150px;top:156px}
 #ai span{display:block;font-family:MD,ML,sans-serif;font-weight:800;font-size:27px;white-space:nowrap;color:var(--kagaz);border:2px solid rgba(227,162,26,.75);border-radius:6px;padding:4px 12px 0;background:rgba(20,15,12,.62)}
 </style></head>
@@ -95,17 +95,17 @@ var BUDGET = { mode: 'eve', fy28_total_lakh_cr: null, fy28_per_day: null, fy28_i
    pseudo-text shelf packets. s01 starts at 0.1 s (first-frame flash). */
 var SLOT = 2.5;
 var SHOTS = [
- { f: 's05', off: 0.2, tint: '#fff0dc', sc: 1.5, oy: -150, drift: .04, fd: .1 },  // 0  hook: coin macro (frame 0 is already moving money)
+ { f: 's05', off: 3.2, tint: '#fff0dc', sc: 1.5, oy: -150, drift: .04, fd: .1 }, // 0  hook: coin macro (frame 0 is already moving money)
  { f: 's07', off: 0.3, tint: '#fff0de', sc: 1.04, drift: .04 },                   // 1  station crowd: "aapke hisse"
  { f: 's14', off: 3.0, tint: '#ffe9d6', sc: 1.04, drift: .04 },                   // 2  road ahead: new Budget soon
  { f: 's20', off: 0.3, tint: '#fff0dc', sc: 1.04, drift: .04 },                   // 3  tea pour: last year's accounts
- { f: 's03', off: 0.3, tint: '#fff2e4', sc: 1.05, drift: .04 },                   // 4  calculator hands: total counter
+ { f: 's03', off: 0.0, tint: '#fff2e4', sc: 1.05, drift: .04 }, // 4  calculator hands: total counter
  { f: 's05', off: 0.3, tint: '#fff0dc', sc: 1.04, drift: .04 },                   // 5  coins: / 148 crore
  { f: 's07', off: 3.2, tint: '#ffe8d4', sc: 1.3, flip: true, drift: .03 },        // 6  crowd mirrored, tighter: equation
- { f: 's03', off: 2.6, tint: '#ffeedd', sc: 1.12, flip: true, drift: .03 },       // 7  calculator mirrored: 36,200 / year
+ { f: 's05', off: 2.0, tint: '#ffeedd', sc: 1.15, flip: true, drift: .03 }, // 7  calculator mirrored: 36,200 / year
  { f: 's20', off: 1.5, tint: '#fff0dc', sc: 1.04, drift: .04 },                   // 8  chai pour: ~99 a day
  { f: 's14', off: 2.8, tint: '#ffeedd', sc: 1.3, flip: true, oy: -60, drift: .03 }, // 9  road, mirrored + tighter (kirana clip dropped: real face + brand packets): no cash
- { f: 's03', off: 3.5, tint: '#ffe6d2', sc: 1.4, ox: 60, drift: .03 },            // 10 calculator tight: only arithmetic
+ { f: 's07', off: 0.0, tint: '#ffe6d2', sc: 1.25, ox: 40, drift: .03 }, // 10 calculator tight: only arithmetic
  { f: 's15', off: 3.2, tint: '#ece6ee', sc: 1.25, flip: true, drift: .03 },       // 11 night train, mirrored + tighter (window 3.2-5.7 only: loco lettering earlier): the twist
  { f: 's05', off: 3.0, tint: '#ffe4d0', sc: 1.12, flip: true, drift: .03 },       // 12 coins mirrored: Rs 26 slides out
  { f: 's07', off: 2.0, tint: '#ffe4d4', sc: 1.5, ox: -40, oy: -60, drift: .03 },  // 13 crowd tight on the load carriers: old debt
@@ -113,10 +113,10 @@ var SHOTS = [
  { f: 's05', off: 1.0, tint: '#f1e8e0', sc: 1.45, ox: -30, oy: -100, flip: true, drift: .03 }, // 15 coins tight mirrored: price of old borrowing
  { f: 's14', off: 2.0, tint: '#fff2e0', sc: 1.04, drift: .05 },                   // 16 highway push-in: capex
  { f: 's15', off: 3.2, tint: '#f6efe6', sc: 1.06, drift: .04 },                   // 17 train at night: ~23 a day, full strip
- { f: 's05', off: 3.0, tint: '#fff0dc', sc: 1.5, ox: 40, oy: -120, drift: .03 },  // 18 coins tight: Centre only
+ { f: 's05', off: 3.5, tint: '#fff0dc', sc: 1.5, ox: 40, oy: -120, drift: .03 }, // 18 coins tight: Centre only
  { f: 's20', off: 1.0, tint: '#ffe6d6', sc: 1.35, flip: true, ox: 30, oy: -40, drift: .03 }, // 19 tea pour tight (kirana clip dropped): the question
  { f: 's14', off: 0.3, tint: '#ffe8d4', sc: 1.12, flip: true, drift: .03 },       // 20 highway mirrored: comment
- { f: 's03', off: 1.2, tint: '#ffe6d2', sc: 1.5, flip: true, oy: -60, drift: .03 }, // 21 calculator tight: ~99 re-stamps
+ { f: 's14', off: 3.3, tint: '#ffe6d2', sc: 1.25, oy: -40, drift: .03 }, // 21 calculator tight: ~99 re-stamps
  { f: 's07', off: 0.8, tint: '#ffeedd', sc: 1.08, drift: .03 },                   // 22 crowd: like/share/subscribe
  { f: 's02', off: 0.2, tint: '#d9b8a8', sc: 1.1, blur: 16, dark: .5, last: true } // 23 end card backdrop, blurred ledger
 ];
@@ -311,7 +311,7 @@ function drift(el, t) { el.style.marginTop = (4 * Math.sin(t * 1.3)) + 'px'; }
     e.style.opacity = eo(u(t, aB, aB + .3)); exitF(e, t, t1);
     bar.style.transform = 'scaleX(' + (.6 + .4 * eb(u(t, aB, aB + .4))) + ')'; bar.style.transformOrigin = '0 50%';
     var split = eo(u(t, aS - .2, aS + .25));
-    nm.style.opacity = 1 - split; sI.style.opacity = split; sR.style.opacity = split;
+    var split2 = eo(u(t, aS + .05, aS + .3)); nm.style.opacity = 1 - eo(u(t, aS - .2, aS + .05)); sI.style.opacity = split2; sR.style.opacity = split2;
     sI.style.transform = 'translate(' + (-10 * split) + 'px,' + (36 * eo(u(t, aS + .25, aS + .6))) + 'px) rotate(' + (-4 * eo(u(t, aS + .25, aS + .6))) + 'deg)';
     slam(oldDebt, t, aD, -5);
   });
