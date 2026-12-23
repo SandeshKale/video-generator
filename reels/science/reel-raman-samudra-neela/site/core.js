@@ -58,6 +58,7 @@ function head(lines,t,t0,o){
   o=o||{}; var S=o.s||84,y0=o.y||236,cx=o.cx||CX,mw=o.mw||768; var gap=S*.22,pad=16;
   var wd=lines.map(function(l){var s=0;l.forEach(function(g,i){s+=measure(g.t,'Yatra',400,S)+(g.k?pad*2:0)+(i?gap:0)});return s;});
   var mx=Math.max.apply(0,wd), sc=Math.min(1,mw/mx);
+  if(o.ink){ var gs=ctx.createLinearGradient(0,0,0,520); gs.addColorStop(0,'rgba(4,10,22,.72)'); gs.addColorStop(1,'rgba(4,10,22,0)'); ctx.fillStyle=gs; ctx.fillRect(0,0,1080,520); }
   lines.forEach(function(l,i){
     var p=ob(u(t,t0+i*.09,.3)),a=clamp(u(t,t0+i*.09,.12)); if(p<=0) return;
     var yy=y0+i*S*1.08*sc, x=cx-wd[i]*sc/2;

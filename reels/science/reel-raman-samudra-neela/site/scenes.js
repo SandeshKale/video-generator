@@ -10,8 +10,16 @@ var SX=150,SY=314,SW=768,SH=1000, SC={};
 var RL=[.5,.5,.5,.5,.5,.5,.5]; // spectrum rail brightness per colour (the through-line), set by each scene
 function setRail(a){ for(var i=0;i<7;i++) RL[i]=a[i]; }
 // ---- chrome shared by footage scenes: table shadow, bezel, loupe corner marks, glass sheen, scrims, labels ----
+var FULLS={1:1,3:1,4:1,6:1,8:1,10:1,12:1,13:1,14:1}; k.FULLS=FULLS;
 function slide(t,loc,n,o){
   o=o||{};
+  if(FULLS[n]){ // full-bleed footage scene: footage fills the top 1290 px; bottom scrim, blue baseline, AI tag and source line over the picture
+    var gb=ctx.createLinearGradient(0,1010,0,1290); gb.addColorStop(0,'rgba(4,10,22,0)'); gb.addColorStop(1,'rgba(4,10,22,.6)'); ctx.fillStyle=gb; ctx.fillRect(0,1010,1080,280);
+    ctx.fillStyle=C.blue; ctx.fillRect(0,1290,1080,10);
+    var pw=((t/3.4)%1.5)-.25, cw=-200+1480*pw; ctx.save(); ctx.beginPath(); ctx.rect(0,0,1080,1290); ctx.clip(); var sw=ctx.createLinearGradient(cw-90,0,cw+90,0); sw.addColorStop(0,'rgba(255,255,255,0)'); sw.addColorStop(.5,'rgba(255,255,255,.09)'); sw.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=sw; ctx.beginPath(); ctx.moveTo(cw-90,0); ctx.lineTo(cw+250,0); ctx.lineTo(cw+90,1290); ctx.lineTo(cw-250,1290); ctx.closePath(); ctx.fill(); ctx.restore();
+    T(o.tag||'AI VIDEO · ILLUSTRATIVE',150,1274,{f:'Chivo',w:700,s:24,c:'#f4f8fc',ls:1.5,mw:560,sh:1});
+    if(o.src){ var a0=clamp(u(loc,.4,.4)); X(CX,1244,1,0,a0,function(){ T(o.src,150,1244,{f:'Hind',w:600,s:26,c:'#f4f8fc',sh:1,mw:768}); }); }
+    return; }
   ctx.save(); ctx.beginPath(); ctx.rect(0,0,1080,1920); ctx.rect(SX,SY,SW,SH); ctx.clip('evenodd'); ctx.shadowColor='rgba(15,27,45,.38)'; ctx.shadowBlur=34; ctx.shadowOffsetY=14; ctx.fillStyle='#0b1424'; ctx.fillRect(SX,SY,SW,SH); ctx.restore();
   ctx.save(); ctx.lineWidth=12; ctx.strokeStyle='#0b1424'; ctx.strokeRect(SX+6,SY+6,SW-12,SH-12); ctx.restore();
   var g=ctx.createLinearGradient(0,SY,0,SY+230); g.addColorStop(0,'rgba(6,12,24,.55)'); g.addColorStop(1,'rgba(6,12,24,0)'); ctx.fillStyle=g; ctx.fillRect(SX,SY,SW,230);
@@ -42,8 +50,8 @@ function sweepBand(t){ // ambient: a soft light band crossing the whole table
 k.sweepBand=sweepBand;
 function eyebrow(t,n){
   if(n===NS) return;
-  var bl=((t*1.2)%1)<.6; ctx.fillStyle=(n===1)?'#f4f8fc':C.blue; ctx.beginPath(); ctx.arc(162,168,8,0,7); ctx.fill(); if(bl){ ctx.strokeStyle=(n===1)?'#f4f8fc':C.blue; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(162,168,15,0,7); ctx.stroke(); }
-  T('nerdlogic.co',918,168,{f:'Chivo',w:700,s:28,c:(n===1)?'#f4f8fc':C.slate,a:'right',mw:260,sh:(n===1)?1:0});
+  var bl=((t*1.2)%1)<.6; ctx.fillStyle=FULLS[n]?'#f4f8fc':C.blue; ctx.beginPath(); ctx.arc(162,168,8,0,7); ctx.fill(); if(bl){ ctx.strokeStyle=FULLS[n]?'#f4f8fc':C.blue; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(162,168,15,0,7); ctx.stroke(); }
+  T('nerdlogic.co',918,168,{f:'Chivo',w:700,s:28,c:FULLS[n]?'#f4f8fc':C.slate,a:'right',mw:260,sh:FULLS[n]?1:0});
 }
 k.eyebrow=eyebrow;
 function rail(t){ // spectrum rail (through-line): violet to red under the slide
@@ -58,11 +66,8 @@ function stamp(txt,cx,cy,t,t0,rot,col,sz,f){
 }
 // ---------------------------------------------------------------- 1 hook: sea
 SC[1]=function(t,l){ setRail([.3,1,.45,.3,.3,.3,.3]);
-  var g1=ctx.createLinearGradient(0,0,0,520); g1.addColorStop(0,'rgba(4,10,22,.72)'); g1.addColorStop(1,'rgba(4,10,22,0)'); ctx.fillStyle=g1; ctx.fillRect(0,0,1080,520);
-  var g2=ctx.createLinearGradient(0,1010,0,1290); g2.addColorStop(0,'rgba(4,10,22,0)'); g2.addColorStop(1,'rgba(4,10,22,.55)'); ctx.fillStyle=g2; ctx.fillRect(0,1010,1080,280);
-  ctx.save(); ctx.fillStyle=C.blue; ctx.fillRect(0,1290,1080,10); ctx.restore();
   k.head([[{t:'समुद्र'},{t:'नीला',k:1},{t:'क्यों?'}]],t,-.4,{y:262,s:104,ink:'#f4f8fc'});
-  T('AI VIDEO · ILLUSTRATIVE',150,1246,{f:'Chivo',w:700,s:24,c:'#f4f8fc',ls:1.5,mw:520,sh:1});
+  slide(t,l,1,{});
   var bn=t-TKN('g1a',1); if(bn>0&&bn<.6){ ctx.save(); ctx.globalAlpha=Math.max(0,.9*(1-bn/.6)); ctx.strokeStyle=C.cyan; ctx.lineWidth=12; ctx.beginPath(); ctx.arc(SX+SW/2,SY+520,60+bn*800,0,7); ctx.stroke(); ctx.restore(); }
   var a=pop(t,.2,.3); X(150,1190,a.s,0,a.a,function(){ chip('इस रंग के पीछे एक खोज है',150,1160,{s:34,fill:C.blue,shade:C.blueS}); });
 };
@@ -76,10 +81,10 @@ SC[2]=function(t,l){ setRail([.3,.4,.3,.3,1,1,.3]);
 };
 // ---------------------------------------------------------------- 3 the 1921 voyage
 SC[3]=function(t,l){ setRail([.3,.5,.4,.3,.3,.3,.3]);
-  k.head([[{t:'साल'},{t:'1921',k:1}]],t,A('g2a')-.05,{y:246,s:92});
+  k.head([[{t:'साल'},{t:'1921',k:1}]],t,A('g2a')-.05,{y:262,s:92,ink:'#f4f8fc'});
   slide(t,l,3,{src:'स्रोत: Wikipedia · सितंबर 1921 की समुद्री यात्रा (टियर B)'});
   // route: England -> Bombay, a ship dot travels along the line while the sentence is spoken
-  var t0=TKN('g2a',5)-.05, p=eio(u(t,t0,B('g2a')-t0)); var y=1190,xa=200,xb=880;
+  var t0=TKN('g2a',5)-.05, p=eio(u(t,t0,B('g2a')-t0)); var y=1130,xa=200,xb=880;
   X(CX,y,1,0,clamp(u(t,A('g2a'),.3)),function(){ ctx.save(); ctx.strokeStyle='rgba(247,250,252,.55)'; ctx.lineWidth=5; ctx.setLineDash([2,14]); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(xa,y); ctx.lineTo(xb,y); ctx.stroke(); ctx.setLineDash([]); ctx.strokeStyle=C.white; ctx.beginPath(); ctx.moveTo(xa,y); ctx.lineTo(xa+(xb-xa)*p,y); ctx.stroke();
     ctx.fillStyle=C.white; ctx.beginPath(); ctx.arc(xa,y,10,0,7); ctx.fill(); ctx.beginPath(); ctx.arc(xb,y,10,0,7); ctx.fill(); var sx=xa+(xb-xa)*p, bob=3*Math.sin(t*3); ctx.save(); ctx.translate(sx,y-14+bob); ctx.fillStyle=C.white; ctx.shadowColor='rgba(6,12,24,.8)'; ctx.shadowBlur=8;
       ctx.beginPath(); ctx.moveTo(-30,0); ctx.lineTo(30,0); ctx.lineTo(22,16); ctx.lineTo(-22,16); ctx.closePath(); ctx.fill(); ctx.fillRect(-14,-12,26,12); ctx.fillStyle=C.amber; ctx.fillRect(2,-24,10,14);
@@ -88,7 +93,7 @@ SC[3]=function(t,l){ setRail([.3,.5,.4,.3,.3,.3,.3]);
 };
 // ---------------------------------------------------------------- 4 deck, the colour of the sea
 SC[4]=function(t,l){ setRail([.3,1,1,.3,.3,.3,.3]);
-  k.head([[{t:'भूमध्य'},{t:'सागर',k:1}]],t,A('g2b')-.05,{y:246,s:90});
+  k.head([[{t:'भूमध्य'},{t:'सागर',k:1}]],t,A('g2b')-.05,{y:262,s:90,ink:'#f4f8fc'});
   slide(t,l,4,{src:'स्रोत: Wikipedia · रमन ने डेक से समुद्र का रंग देखा (टियर B)'});
   var a=pop(t,TKN('g2b',4)-.05,.3); X(150,1190,a.s,0,a.a,function(){ ctx.fillStyle='#0a4a8a'; pcut(150,1148,92,84,16); ctx.fill(); ctx.lineWidth=4; ctx.strokeStyle=C.white; pcut(150,1148,92,84,16); ctx.stroke(); T('गहरा नीला',262,1190,{f:'Hind',w:600,s:42,c:C.white,sh:1}); });
 };
@@ -113,7 +118,7 @@ SC[5]=function(t,l){ setRail([.3,1,.8,.3,.3,.3,.3]);
 };
 // ---------------------------------------------------------------- 6 prism test
 SC[6]=function(t,l){ setRail([1,1,1,1,1,1,1]);
-  k.head([[{t:'प्रिज़्म से'},{t:'जाँच',k:1}]],t,A('g4a')-.05,{y:246,s:90});
+  k.head([[{t:'प्रिज़्म से'},{t:'जाँच',k:1}]],t,A('g4a')-.05,{y:262,s:90,ink:'#f4f8fc'});
   slide(t,l,6,{src:'स्रोत: Wikipedia · जेबी स्पेक्ट्रोस्कोप और निकोल प्रिज़्म (टियर B)'});
   var ta=TKN('g4b',6)-.05; var a=pop(t,ta,.3); X(150,1190,a.s,0,a.a,function(){ var w=chip('सिर्फ़ अक्स नहीं',150,1150,{s:36,fill:C.red,shade:C.redS}); ctx.save(); ctx.strokeStyle=C.white; ctx.lineWidth=7; ctx.lineCap='round'; var cx=150+w+58, cy=1190; ctx.beginPath(); ctx.moveTo(cx-18,cy-18); ctx.lineTo(cx+18,cy+18); ctx.moveTo(cx+18,cy-18); ctx.lineTo(cx-18,cy+18); ctx.stroke(); ctx.restore(); });
 };
@@ -140,13 +145,13 @@ SC[7]=function(t,l){ setRail([.3,1,1,.3,.3,.3,.3]);
 // ---------------------------------------------------------------- 8 underwater: red is absorbed, blue is left
 SC[8]=function(t,l){ var tr=TKN('g5b',3), tb=TKN('g5b',9);
   var redFade=1-u(t,tr,.7), blueHi=u(t,tb-.4,.5); setRail([.4,.4+.6*blueHi,.5+.5*blueHi,.4*(1-.5*u(t,tr,2)),.35*(1-.6*u(t,tr,1.4)),.35*(1-.8*u(t,tr,1)),.15+.85*redFade]);
-  k.head([[{t:'लाल गया,'},{t:'नीला',k:1},{t:'बचा'}]],t,TKN('g5b',1)-.05,{y:246,s:84});
+  k.head([[{t:'लाल गया,'},{t:'नीला',k:1},{t:'बचा'}]],t,TKN('g5b',1)-.05,{y:262,s:84,ink:'#f4f8fc'});
   slide(t,l,8,{src:'स्रोत: Wikipedia · जल में लाल/नारंगी का अवशोषण (टियर B)',tag:'AI VIDEO · ILLUSTRATIVE'});
   // depth gauge on the right edge of the slide: seven bars sinking to different depths (qualitative, not to scale)
-  var bx=SX+44, by=SY+84, bh=300, bw=22;
+  var bx=688, by=900, bh=230, bw=22;
   X(CX,by,1,0,clamp(u(t,TKN('g5b',1),.4)),function(){ ctx.fillStyle='rgba(6,12,24,.45)'; pcut(bx-30,by-30,bw*7+30+bw*.2*7+34,bh+60,18); ctx.fill();
     for(var i=0;i<7;i++){ var reach=[1,.97,.9,.72,.45,.28,.14][i]; var f=i>=3?(1-u(t,tr,.9)*(1-reach)*1.0):1; var hh=bh*(i<3?[.82,.92,1][i]:f); var x=bx+i*(bw+6); ctx.fillStyle=SP[i]; ctx.fillRect(x,by,bw,hh); }
-    T('गहराई',bx-4,by+bh+36,{f:'Hind',w:600,s:30,c:C.white,sh:1}); T('पैमाना नहीं',bx-4,by+bh+76,{f:'Hind',w:500,s:28,c:C.white,sh:1,mw:260}); });
+    T('गहराई',bx-4,by+bh+30,{f:'Hind',w:600,s:30,c:C.white,sh:1}); T('पैमाना नहीं',bx-4,by+bh+62,{f:'Hind',w:500,s:28,c:C.white,sh:1,mw:260}); });
   var a=pop(t,tr,.3); X(150,1190,a.s,0,a.a,function(){ chip('लाल: सबसे पहले सोखा गया',150,1150,{s:34,fill:C.red,shade:C.redS}); });
 };
 // ---------------------------------------------------------------- 9 diagram: 28 Feb 1928, the Raman effect
@@ -177,7 +182,7 @@ SC[9]=function(t,l){ setRail([.3,.4,.5,.3,.3,1,.3]);
 };
 // ---------------------------------------------------------------- 10 one in ten lakh (rice)
 SC[10]=function(t,l){ setRail([.3,.3,.3,.3,.4,1,.3]);
-  k.head([[{t:'लगभग दस लाख में'},{t:'एक',k:1,c:C.amberS,sh:'#8a4304'}]],t,A('g8a')-.05,{y:246,s:90});
+  k.head([[{t:'लगभग दस लाख में'},{t:'एक',k:1,c:C.amberS,sh:'#8a4304'}]],t,A('g8a')-.05,{y:262,s:90,ink:'#f4f8fc'});
   slide(t,l,10,{src:'स्रोत: Wikipedia · "लगभग 10 लाख में एक" (टियर B) · दानों की तुलना हमारी',tag:'AI VIDEO · ILLUSTRATIVE'});
   // dot field: every dot stands for grains (count not to scale); one amber dot lights up on "एक"
   var x0=SX+40,y0=SY+SH-300,cols=40,rows=6,dx=(SW-80)/cols,dy=34; var pa=clamp(u(t,TKN('g8a',4)-.1,.5)); var lit=pop(t,TKN('g8a',9)-.05,.3);
@@ -195,13 +200,13 @@ SC[11]=function(t,l){ setRail([.4,.4,.4,.4,1,1,.4]);
 };
 // ---------------------------------------------------------------- 12 National Science Day
 SC[12]=function(t,l){ setRail([.5,1,.5,.5,.5,.5,.5]);
-  k.head([[{t:'राष्ट्रीय'},{t:'विज्ञान दिवस',k:1}]],t,A('g10a')-.05,{y:246,s:80});
+  k.head([[{t:'राष्ट्रीय'},{t:'विज्ञान दिवस',k:1}]],t,A('g10a')-.05,{y:262,s:80,ink:'#f4f8fc'});
   slide(t,l,12,{src:'स्रोत: Wikipedia · 28 फ़रवरी 1928 की खोज की याद में (टियर B)'});
   var a=pop(t,TKN('g10a',1)-.05,.34); X(150,1130,a.s,0,a.a,function(){ card(150,1066,230,136,{fill:C.paper,shade:C.paperS,edge:C.ink2,bw:3,c:16}); ctx.fillStyle=C.red; ctx.fillRect(153,1069,224,34); T('FEB',265,1086,{f:'Chivo',w:700,s:24,c:C.white,a:'center'}); T('28',265,1155,{f:'Chivo',w:700,s:70,c:C.ink,a:'center'}); ctx.fillStyle='rgba(6,12,24,.7)'; pcut(398,1100,170,66,14); ctx.fill(); T('हर साल',483,1134,{f:'Hind',w:600,s:34,c:C.white,a:'center'}); });
 };
 // ---------------------------------------------------------------- 13 send it to a friend
 SC[13]=function(t,l){ setRail([.4,.4,.4,.8,.8,.4,.4]);
-  k.head([[{t:'किसे'},{t:'भेजेंगे?',k:1}]],t,A('g10b')-.05,{y:246,s:90});
+  k.head([[{t:'किसे'},{t:'भेजेंगे?',k:1}]],t,A('g10b')-.05,{y:262,s:90,ink:'#f4f8fc'});
   slide(t,l,13,{});
   var tb=TKN('g10b',4)-.1, p=eio(u(t,tb,.8)); var a=pop(t,tb,.3);
   X(150,1190,a.s,0,a.a,function(){ chip('दोस्त को भेजिए',150,1150,{s:36,fill:C.green,shade:'#1f7f4a'}); arrow(560,1190,560+190*(.4+.6*p),1190,C.white,9,30); });
@@ -210,7 +215,7 @@ SC[13]=function(t,l){ setRail([.4,.4,.4,.8,.8,.4,.4]);
 };
 // ---------------------------------------------------------------- 14 closing sea (loop echo of the hook)
 SC[14]=function(t,l){ setRail([.3,1,.5,.3,.3,.3,.3]);
-  k.head([[{t:'28 फ़रवरी'},{t:'2027',k:1}]],t,B('g10b')+.12,{y:246,s:88});
+  k.head([[{t:'28 फ़रवरी'},{t:'2027',k:1}]],t,B('g10b')+.12,{y:262,s:88,ink:'#f4f8fc'});
   slide(t,l,14,{});
   var a=pop(t,B('g10b')+.4,.3); X(150,1190,a.s,0,a.a,function(){ chip('राष्ट्रीय विज्ञान दिवस',150,1150,{s:34,fill:C.blue,shade:C.blueS}); });
 };
