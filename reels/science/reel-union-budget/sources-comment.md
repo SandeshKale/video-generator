@@ -6,7 +6,7 @@ Credits and sources sheet, written 13 Dec 2026 in Claude Duet from Sandesh's bri
 
 ## 1. Video clips (12) and the stills they were made from
 
-Every clip is an AI-generated image-to-video clip made with Grok Imagine from the still in the same row (clip check: 480×854, 24 fps, 6.04 s; 23 Dec: only the 7 clips that PASS the semantic gate are used; see qa/semantic-qc.json). Who ran the generation and the Grok Imagine terms for the output are not recorded: **unknown**.
+Every clip is an AI-generated image-to-video clip made with Grok Imagine from the still in the same row (clip check: 480×854, 24 fps, 6.04 s; 23 Dec: only the 6 clips that PASS the semantic gate are used; see qa/semantic-qc.json). Who ran the generation and the Grok Imagine terms for the output are not recorded: **unknown**.
 
 | clip | still | author | licence | source page | status |
 |---|---|---|---|---|---|
@@ -22,7 +22,7 @@ Every clip is an AI-generated image-to-video clip made with Grok Imagine from th
 | shot17 (not used) | "Inde India ecole ecoliers enfants" | etrenard | CC BY-SA 2.0 | https://www.flickr.com/photos/9059498@N06/568029104 | Read 13 Dec |
 | shot20 (not used) | "Roadside, tea stall.. [India]" | Sourabh Massey (sourabhmassey) | CC BY-SA 2.0 | https://www.flickr.com/photos/29367605@N02/4033842585 | Read 13 Dec (the brief had the handle only) |
 
-Four of the eight photos are CC BY-SA (share-alike); see handoff item 3.
+None of the three photos used (Lisbona CC BY, Imjha1 CC0, Goel CC BY) is share-alike; the CC BY-SA photos (tea stall, schoolchildren, RBI tower, Parliament) belong to clips that are no longer used.
 
 ## 2. Everything else on screen or on the soundtrack
 
@@ -78,9 +78,9 @@ Clips adapted from:
 
 The block is 1,637 characters (counted by script), under Instagram's 2,200-character comment limit.
 
-## 6. Alt text (from `caption.md` on the branch, 833 characters, limit 1,000)
+## 6. Alt text (from `caption.md` on the branch, 883 characters, limit 1,000)
 
-A 60-second vertical Hindi explainer in a red account-book style: ruled cream ledger slips, rubber stamps and stitched tags over AI-generated video of India. It opens on hands sorting coins while a counter rolls up to ₹53 लाख करोड़, last year's Budget spending, and asks how much is yours each day. A slip says "पिछले साल का हिसाब" over a station crowd and a road; over a calculator the total is divided by about 148 crore people: about ₹36,200 a year, and a stamp reads "लगभग ₹99 रोज़". The ₹99 is struck out with a "नकद नहीं" stamp. A ₹100 strip splits and ₹26 slides out as interest, ₹14 lakh crore a year. Over a night train and a highway, capital spending gets about ₹23 a day, and slips say "सिर्फ़ केंद्र का ख़र्च". It ends on the nerdlogic.co logo with Like, Share, Subscribe. A label says the scenes are AI and illustrative.
+A 60-second vertical Hindi explainer in a red account-book style: ruled cream ledger slips, rubber stamps and stitched tags over AI-generated video of India. It opens on hands sorting coins while a counter rolls up to ₹53 लाख करोड़, last year's Budget spending, and a slip asks how much is yours each day. A slip says "पिछले साल का हिसाब" over a station crowd; a calculator shows the total, ₹53,47,315 crore; over coins the total is divided by about 148 crore people: about ₹36,200 a year, with ÷365 din, and a stamp reads "लगभग ₹99 रोज़" over a road. The ₹99 is struck out with a "नकद नहीं" stamp. A ₹100 strip splits and ₹26 slides out as interest, ₹14 lakh crore a year. Over a night train, capital spending gets about ₹23 a day, and slips say "सिर्फ़ केंद्र का ख़र्च". It ends on the nerdlogic.co logo with Like, Share, Subscribe. A label says the scenes are AI and illustrative.
 
 (Copied from the staged `caption.md`; nothing has been rendered. Fix it to match the delivered reel, and add the FY28 figures if it is posted after the speech.)
 
@@ -94,7 +94,7 @@ A 60-second vertical Hindi explainer in a red account-book style: ruled cream le
 ## 8. For the finishing Claude Code session (handoff items)
 1. Open the two Commons pages (shot12, shot14) and confirm author and licence before posting.
 2. If posting after the speech: add the FY28 figures and their source (Budget at a Glance 2027-28) to the comment, keep FY27 labelled as last year's, and re-check the date line. If posting before it, put no FY28 figure anywhere.
-3. Share-alike: CC BY-SA asks that adaptations be shared under the same licence. The comment's last line says so. Sandesh decides whether to keep that line or swap those four clips for ones made from CC BY or CC0 images. This is a reading of the licence terms, not legal advice.
+3. Share-alike: no longer relevant (the CC BY-SA clips were removed 23 Dec).
 4. Add addresses for Budget at a Glance and UN WPP if Sandesh wants links for every source; copy them from the official pages, not from search snippets.
 5. (Done 23 Dec) The 12 files in `audio/sfx/` come from the earshot bank (MIT, code-synthesised).
 6. Keep the voice sentence in sections 4 and 5 only if the voice is the OmniVoice clone.
