@@ -84,3 +84,9 @@ Realism / readability fixes after the 4th-render review (Realism 7: dense pristi
 
 ## Fix pass 7 (marker legibility at 360 px)
 - Graphic dot marker enlarged but still star-like: core r 3.5 px (7 px, #FF6A3D) with a 2 px near-white centre, soft glow 24 px diameter (alpha <= .55, no hard edge, no ring > 28 px), breathing <= 5 %. End card: core 6.4 px, glow 22 px. Patch over the footage dot unchanged (radius 60+3*ct covers its glow). Checked hook 0/0.6/1.8/3.7/5.0 s and end card 54/57/59.5 s at 1:1 and 360 px: reads as the brightest point inside the ring, no orb.
+
+## Fix pass 8 (render-7 review)
+- **Scene 9 slit**: shot14 dropped; shot15 plays the whole scene (clip 1.0 -> 5.8 s at 0.96x, no wipe, no ping-pong needed). The window follows the point (tracked line: x = 386+8.6(ct-.8), y = 1076-61.4(ct-.8) clip px), dot kept at slit y 170. Same treatment as the hook: the footage's glowing point is covered by the feathered local-sky patch (colour 52,46,47 sampled after dimming, radius 66+3(ct-.8), light grain .08 so no noisy disc), the constant marker (core 7 px, glow 24 px) is drawn at the tracked position, and the lock ring appears on 'नारंगी' (tOr-.1). Sky dimmed harder than the others (brightness .5, blur 1 px, 7 % moon-haze) because this twilight clip is much brighter than the hook sky. Hill silhouette stays only at the bottom edge at the start and pans out.
+- **Selfie**: bottom edge raised by 10 px for the first second (extra chin/neck); later frames are limited by the phone's top edge (phone top == bottom edge at ct>=1.5), so no more is possible. 'AI वीडियो' tag moved to the top-right of this slit so it no longer covers the right chin. Grain 14 % and unsharp already applied to all slits.
+- **End card marker**: core 8 px, glow 26 px (same soft star-like edge, constant).
+- qa/used-windows.json updated (shot14 removed, shot15 and shot20 entries).

@@ -226,68 +226,37 @@
    ]
   },
   {
-   "scene": "S9 shot14",
-   "clip": "site/clips/shot14.webm",
-   "t0": 0.0,
-   "t1": 0.96,
+   "scene": "S9 shot15 (whole scene-9 slit; shot14 dropped)",
+   "clip": "site/clips/shot15.webm",
+   "t0": 1.0,
+   "t1": 5.8,
    "crop": {
-    "x": 5,
-    "y": 104,
-    "w": 761,
-    "h": 336,
-    "note": "union over the shown window, clip px (768x1366)"
+    "x": 0,
+    "y": 599,
+    "w": 768,
+    "h": 631,
+    "note": "union over the window; camera follows the point, 336 px tall, dot kept at slit y 170"
    },
    "per_frame_crop_start": [
     0,
     768,
-    104,
-    440
+    894,
+    1230
    ],
    "per_frame_crop_end": [
-    5,
-    766,
-    105,
-    438
+    0,
+    768,
+    599,
+    935
    ],
    "ping_pong": false,
    "flip": false,
    "hold": false,
    "scene_page_window": [
     41.03,
-    42.09
-   ]
-  },
-  {
-   "scene": "S9 shot15",
-   "clip": "site/clips/shot15.webm",
-   "t0": 4.2,
-   "t1": 5.77,
-   "crop": {
-    "x": 0,
-    "y": 575,
-    "w": 768,
-    "h": 336,
-    "note": "union over the shown window, clip px (768x1366)"
-   },
-   "per_frame_crop_start": [
-    0,
-    768,
-    575,
-    911
-   ],
-   "per_frame_crop_end": [
-    0,
-    768,
-    575,
-    911
-   ],
-   "ping_pong": false,
-   "flip": false,
-   "hold": false,
-   "scene_page_window": [
-    42.09,
     46.02
-   ]
+   ],
+   "rate": "0.96x (ct = 1.0 + 0.96*(t-A))"
   },
   {
    "scene": "S10 shot20 (faces only)",
@@ -309,9 +278,10 @@
    "flip": false,
    "hold": false,
    "bottom_edge_clip_y": {
-    "ct_0.3": 852,
+    "ct_0.3": 866,
+    "ct_1.3": 810,
     "ct_3.3": 784,
-    "note": "lowest shown clip line shrinks from 852 to 784 as the ping-pong advances (phone top edge sits at ~870 -> ~776)"
+    "note": "early +10 px; later limited by the phone top edge"
    }
   },
   {
