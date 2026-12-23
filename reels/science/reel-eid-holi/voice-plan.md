@@ -1,0 +1,4 @@
+# Voice + earshot plan
+OmniVoice speed 1.0, clone from the one liked opening take (g1 first; accept only after a first-listen-free gate: Whisper 16 kHz coverage 0.93–1.08, every take ≤3.6 w/s, no pause cutting, never speed up). Pronunciation lexicon (docs/HINGLISH-PRONUNCIATION-LEXICON.md): spell every number part ("तीन सौ चौवन"), avoid nukta clusters in risky words, brand spelled "नर्डलॉजिक डॉट सी ओ". Proper nouns/numbers gate: फाल्गुन, पूर्णिमा, अधिक मास, पंचांग, 354, 365, 11, 9, 22.
+Ruling 23 Dec: earshot launch-grade = voice gate passed (no human-listen cap). Run earshot describe/critique on audio/final.wav; record verdict in qa/gates.md.
+Audio brief: soft tabla/harp-pad bed, crescent chime at g1, powder-puff whoosh at holi cuts, green "pop" at adhik maas; duck under voice; −14 LUFS, TP ≤ −1.5 pre-AAC.

@@ -1,0 +1,15 @@
+{ "fps": 30, "duration": 60.0, "size": [1080,1920], "fileDir": "clips", "namePattern": "eid-holi-calendar-shot{NN}.mp4",
+  "slots": [
+   {"n":1,"clip":"01","t0":0,"t1":5,"crop":"center-zoom-ok","cue":"g1"},
+   {"n":2,"clip":"02","t0":5,"t1":10,"cue":"g1"},
+   {"n":3,"clip":"07","t0":10,"t1":15,"cue":"g2"},
+   {"n":4,"clip":"04","t0":15,"t1":20,"crop":"center-zoom-ok","cue":"g2"},
+   {"n":5,"clip":"12","t0":20,"t1":25,"cue":"g3"},
+   {"n":6,"clip":"05","t0":25,"t1":30,"crop":"center-zoom-ok","cue":"g4"},
+   {"n":7,"clip":"03","t0":30,"t1":35,"cue":"g4"},
+   {"n":8,"clip":"09","t0":35,"t1":40,"cue":"g5"},
+   {"n":9,"clip":"08","t0":40,"t1":45,"cue":"g6"},
+   {"n":10,"clip":"11","t0":45,"t1":50,"cue":"g7"},
+   {"n":11,"clip":"06","t0":50,"t1":55,"cue":"g8"},
+   {"n":12,"clip":"10","t0":55,"t1":60,"cue":"g9-g10 + end card"}],
+  "notes": "Slot times are provisional; build_timing derives them from the real voice. A RE-ROLL clip is replaced by its spare: 01<->05 (moon), 02<->06 (holi colour), 03<->09 (mosque/lantern), 10<->06 crop. Only PASS or cropped-to-pass clips enter." }
