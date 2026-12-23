@@ -76,6 +76,15 @@ function slit(par, o) {
     D('', 'position:absolute;left:0;top:0;width:' + w + 'px;height:' + h + 'px;pointer-events:none;background:radial-gradient(ellipse 120% 90% at 12% 0%,rgba(150,190,255,' + (o.sky.veil == null ? .07 : o.sky.veil) + '),rgba(150,190,255,' + ((o.sky.veil == null ? .07 : o.sky.veil) * .35).toFixed(3) + ') 55%,rgba(150,190,255,0) 100%)', '', win, 1);
     sky = { set: function (x, y) { skd.style.setProperty('--dx', x.toFixed(1) + 'px'); skd.style.setProperty('--dy', y.toFixed(1) + 'px'); } };
   }
+  // patch: hides the footage's own (growing) dot. Feathered radial fill of the local sky colour, sits above the dim layers and below the grain so star grain continues over it
+  var patch = null;
+  if (o.patch) {
+    var pc = o.patch.c || '9,20,36', mk = 'radial-gradient(circle at var(--px) var(--py),#000 0,rgba(0,0,0,.97) calc(var(--pr)*.55),rgba(0,0,0,.55) calc(var(--pr)*.8),transparent var(--pr))';
+    var pd = D('', 'position:absolute;left:0;top:0;width:' + w + 'px;height:' + h + 'px;--px:-999px;--py:-999px;--pr:60px;pointer-events:none;overflow:hidden;background:rgb(' + pc + ');-webkit-mask-image:' + mk + ';mask-image:' + mk, '', win, 1);
+    var pg = D('', 'position:absolute;left:-60px;top:-60px;width:' + (w + 120) + 'px;height:' + (h + 120) + 'px;background-image:url(' + grainURL() + ');background-size:160px 160px;mix-blend-mode:overlay;opacity:.3', '', pd, 1);
+    var spk = [[-30, -20, 1.3, .5], [24, -34, 1, .4], [34, 18, 1.2, .45], [-16, 32, 1, .35], [-38, 10, 1.1, .4], [8, -42, 1, .3]].map(function (q) { return D('', 'position:absolute;width:' + q[2] + 'px;height:' + q[2] + 'px;border-radius:50%;background:rgba(190,210,255,' + q[3] + ');pointer-events:none', '', pd, 1); });
+    patch = { set: function (x, y, r, gx, gy) { pd.style.setProperty('--px', x.toFixed(1) + 'px'); pd.style.setProperty('--py', y.toFixed(1) + 'px'); pd.style.setProperty('--pr', r.toFixed(1) + 'px'); pg.style.transform = 'translate(' + (gx || 0) + 'px,' + (gy || 0) + 'px)'; var k = r / 70; spk.forEach(function (e, n) { var q = [[-30, -20], [24, -34], [34, 18], [-16, 32], [-38, 10], [8, -42]][n]; e.style.left = (x + q[0] * k).toFixed(1) + 'px'; e.style.top = (y + q[1] * k).toFixed(1) + 'px'; }); } };
+  }
   var gr = D('', 'position:absolute;left:-60px;top:-60px;width:' + (w + 120) + 'px;height:' + (h + 120) + 'px;background-image:url(' + grainURL() + ');background-size:160px 160px;mix-blend-mode:overlay;opacity:' + (o.grain || .10) + ';pointer-events:none', '', win, 1);
   var vo = { v: v, last: -1 };
   var rs = S('svg', { width: 60, height: h + 130, style: 'position:absolute;left:0;top:0;overflow:visible' }, win), rg = S('g', {}, rs);
@@ -89,9 +98,9 @@ function slit(par, o) {
   var ov = S('svg', { width: w, height: h, style: 'position:absolute;left:0;top:0;overflow:visible' }, c);
   var oc = o.ox || 384, oo = o.oy || 683;
   return {
-    el: c, win: win, v: vo, sky: sky, ov: ov, w: w, h: h, tag: tg, tag2: tg2,
+    el: c, win: win, v: vo, sky: sky, patch: patch, ov: ov, w: w, h: h, tag: tg, tag2: tg2,
     open: function (k) { var q = (1 - clamp(k, 0, 1)) * 50; c.style.clipPath = k >= 1 ? 'none' : 'inset(' + q + '% -20px ' + q + '% -20px)'; c.style.visibility = k <= 0 ? 'hidden' : 'visible'; },
-    upd: function (t, ct, y0, sc) { vseek(vo, ct); var gf = Math.floor(t * 30 + .001), gx = (gf * 53 + (gf % 7) * 19) % 160, gy = (gf * 37 + (gf % 5) * 23) % 160; gr.style.transform = 'translate(' + gx + 'px,' + gy + 'px)'; v.style.transform = 'translate(0px,' + (-y0).toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')'; set(rg, { transform: 'translate(0,' + (-(((y0 * .85) % 60) + 60)).toFixed(1) + ')' }); }
+    upd: function (t, ct, y0, sc) { vseek(vo, ct); var gf = Math.floor(t * 30 + .001), gx = (gf * 53 + (gf % 7) * 19) % 160, gy = (gf * 37 + (gf % 5) * 23) % 160; gr.style.transform = 'translate(' + gx + 'px,' + gy + 'px)'; if (patch) patch.gx = gx, patch.gy = gy; v.style.transform = 'translate(0px,' + (-y0).toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')'; set(rg, { transform: 'translate(0,' + (-(((y0 * .85) % 60) + 60)).toFixed(1) + ')' }); }
   };
 }
 // ---- log plate: 45-degree notch top-left, mono tag ----
