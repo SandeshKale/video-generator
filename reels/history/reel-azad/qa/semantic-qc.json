@@ -1,0 +1,194 @@
+{
+ "shot01": {
+  "verdict": "PASS",
+  "reason": "Empty colonial courtroom, dolly to judge bench. Ceiling/bench stable, no warping. Royal-arms crest is a generic AI crest with no readable text. Contact: furniture grounded, shadows consistent.",
+  "frames": 145,
+  "fast_start_s": 4.25,
+  "fast_diff": 12.85,
+  "min_sec_diff": 5.61,
+  "checks": {
+   "warped_face_hands": "none visible",
+   "floating_feet": "n/a",
+   "contact_shadows": "ok",
+   "physics": "ok",
+   "likeness_logo_text": "none readable",
+   "people_from_behind": "no"
+  }
+ },
+ "shot02": {
+  "verdict": "PASS",
+  "reason": "Empty jail cell, iron cot, light shaft moves slowly; cot legs grounded with cast shadows. Lowest motion of all (diff 2.7/frame-s) but alive (light + parallax).",
+  "frames": 145,
+  "fast_start_s": 3.75,
+  "fast_diff": 3.92,
+  "min_sec_diff": 2.73,
+  "checks": {
+   "warped_face_hands": "none visible",
+   "floating_feet": "n/a",
+   "contact_shadows": "ok",
+   "physics": "ok",
+   "likeness_logo_text": "none readable",
+   "people_from_behind": "no"
+  }
+ },
+ "shot03": {
+  "verdict": "PASS",
+  "reason": "Wood-panelled courtroom, window blind light, quill and candles on table steady. No warped hands/faces (none present). Parallax and camera move throughout.",
+  "frames": 145,
+  "fast_start_s": 1.5,
+  "fast_diff": 12.43,
+  "min_sec_diff": 9.17,
+  "checks": {
+   "warped_face_hands": "none visible",
+   "floating_feet": "n/a",
+   "contact_shadows": "ok",
+   "physics": "ok",
+   "likeness_logo_text": "none readable",
+   "people_from_behind": "no"
+  }
+ },
+ "shot05": {
+  "verdict": "PASS",
+  "reason": "Village field at sunrise, long lens flare, power line and tree. Gravity/light plausible, strong parallax. Sun glare is the only artefact risk, acceptable.",
+  "frames": 145,
+  "fast_start_s": 3.0,
+  "fast_diff": 9.7,
+  "min_sec_diff": 6.63,
+  "checks": {
+   "warped_face_hands": "none visible",
+   "floating_feet": "n/a",
+   "contact_shadows": "ok",
+   "physics": "ok",
+   "likeness_logo_text": "none readable",
+   "people_from_behind": "no"
+  }
+ },
+ "shot07": {
+  "verdict": "PASS",
+  "reason": "Macro pen on lined paper, pen rolls/pans with consistent specular and soft contact shadow on the page. No text.",
+  "frames": 145,
+  "fast_start_s": 2.0,
+  "fast_diff": 4.78,
+  "min_sec_diff": 2.08,
+  "checks": {
+   "warped_face_hands": "none visible",
+   "floating_feet": "n/a",
+   "contact_shadows": "ok",
+   "physics": "ok",
+   "likeness_logo_text": "none readable",
+   "people_from_behind": "no"
+  }
+ },
+ "shot09": {
+  "verdict": "PASS",
+  "reason": "Empty tree-lined path and red cast-iron bench; camera push, leaves and mist move; bench sits on a stone pad with ground contact. No people.",
+  "frames": 145,
+  "fast_start_s": 3.5,
+  "fast_diff": 7.6,
+  "min_sec_diff": 5.31,
+  "checks": {
+   "warped_face_hands": "none visible",
+   "floating_feet": "n/a",
+   "contact_shadows": "ok",
+   "physics": "ok",
+   "likeness_logo_text": "none readable",
+   "people_from_behind": "no"
+  }
+ },
+ "shot12": {
+  "verdict": "PASS",
+  "reason": "Marigold garland close-up, petals sway; dense natural texture, no faces/text. Low information but continuous motion.",
+  "frames": 145,
+  "fast_start_s": 2.25,
+  "fast_diff": 5.81,
+  "min_sec_diff": 3.37,
+  "checks": {
+   "warped_face_hands": "none visible",
+   "floating_feet": "n/a",
+   "contact_shadows": "ok",
+   "physics": "ok",
+   "likeness_logo_text": "none readable",
+   "people_from_behind": "no"
+  }
+ },
+ "shot14": {
+  "verdict": "PASS",
+  "reason": "Tricolour on tall pole, cloth physics natural (folds, wind), correct stripe order and Ashoka chakra drawn with 24 spokes, no text. Fastest clip (21/frame-s at 5 s).",
+  "frames": 145,
+  "fast_start_s": 5.0,
+  "fast_diff": 21.19,
+  "min_sec_diff": 7.17,
+  "checks": {
+   "warped_face_hands": "none visible",
+   "floating_feet": "n/a",
+   "contact_shadows": "ok",
+   "physics": "ok",
+   "likeness_logo_text": "none readable",
+   "people_from_behind": "no"
+  }
+ },
+ "shot15": {
+  "verdict": "PASS",
+  "reason": "Stone college-style building, tilt/crane reveal; architecture stable, no melting. Generic (not a specific landmark), used with neutral voice lines.",
+  "frames": 145,
+  "fast_start_s": 5.0,
+  "fast_diff": 6.91,
+  "min_sec_diff": 5.18,
+  "checks": {
+   "warped_face_hands": "none visible",
+   "floating_feet": "n/a",
+   "contact_shadows": "ok",
+   "physics": "ok",
+   "likeness_logo_text": "none readable",
+   "people_from_behind": "no"
+  }
+ },
+ "shot17": {
+  "verdict": "PASS",
+  "reason": "Lit clay diya, flame flickers with correct buoyancy (rises, sways), glow on rim and jewels; no hands. Realistic.",
+  "frames": 145,
+  "fast_start_s": 0.0,
+  "fast_diff": 9.39,
+  "min_sec_diff": 2.15,
+  "checks": {
+   "warped_face_hands": "none visible",
+   "floating_feet": "n/a",
+   "contact_shadows": "ok",
+   "physics": "ok",
+   "likeness_logo_text": "none readable",
+   "people_from_behind": "no"
+  }
+ },
+ "shot20": {
+  "verdict": "RE-ROLL",
+  "reason": "Students walk away from camera: 8+ people visible from behind, a person with a hand to the face at the left edge in the first 1.7 s, dense small figures (face/hand warping risk at 480p). Conflicts with the no-people brief. REPLACED in the cut by shot 09 reversed+mirrored (empty path). Re-roll prompt in qa/reroll-prompts.md.",
+  "frames": 145,
+  "fast_start_s": 1.25,
+  "fast_diff": 8.49,
+  "min_sec_diff": 6.2,
+  "checks": {
+   "warped_face_hands": "risk",
+   "floating_feet": "feet grounded",
+   "contact_shadows": "ok",
+   "physics": "ok",
+   "likeness_logo_text": "none readable",
+   "people_from_behind": "yes"
+  }
+ },
+ "shot22": {
+  "verdict": "PASS (window 1.7-6.0 s)",
+  "reason": "Courtroom aisle dolly toward the bench. Morph/ghosting only in 0.5-1.6 s, so the cut starts at 1.7 s. After that stable: benches, crest and ceiling consistent.",
+  "frames": 145,
+  "fast_start_s": 3.0,
+  "fast_diff": 8.57,
+  "min_sec_diff": 6.38,
+  "checks": {
+   "warped_face_hands": "none visible",
+   "floating_feet": "n/a",
+   "contact_shadows": "ok",
+   "physics": "ok",
+   "likeness_logo_text": "none readable",
+   "people_from_behind": "no"
+  }
+ }
+}

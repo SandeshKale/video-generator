@@ -46,7 +46,7 @@ ORDER = sorted(G, key=lambda k: G[k]['start']); starts = [G[k]['start'] for k in
 roots = [196.0, 196.0, 174.61, 174.61, 164.81, 164.81, 196.0, 220.0, 196.0, 174.61, 174.61, 196.0, 196.0, 196.0]
 for si in range(len(ORDER)):
     s0, s1 = starts[si], starts[si + 1]; tt = s0; step = 0; root = roots[si % len(roots)]; pat = [0, 2, 4, 2, 7, 4, 2, 4]
-    put(music, pad(root / 2, s1 - s0 + 1.6, .3), s0 - .8, .75); put(music, pad(root, s1 - s0 + 1.6, .3), s0 - .8, .35)
+    put(music, pad(root / 2, s1 - s0 + 1.6, .3), s0 - .8, 1.0); put(music, pad(root, s1 - s0 + 1.6, .3), s0 - .8, .55); put(music, pad(root * 2, s1 - s0 + 1.6, .3), s0 - .8, .22)
     while tt < s1 - .05:
         k = pat[step % 8] + (5 if step % 16 >= 8 else 0); put(music, mar(pent(k, root / 2), 1.0, .17 if step % 4 == 0 else .10), tt); tt += beat; step += 1
 
@@ -59,10 +59,10 @@ def shaker():
 sh = shaker(); tt = .0; k = 0
 while tt < DUR - .2:
     si = max(i for i in range(len(ORDER)) if starts[i] <= tt + 1e-6); root = roots[si % len(roots)]
-    put(music, bassn(root / 4, beat * .95), tt, .22); put(music, sh, tt + beat / 2, .05); tt += beat; k += 1
+    put(music, bassn(root / 4, beat * .95), tt, .5); put(music, sh, tt + beat / 2, .05); tt += beat; k += 1
 music[:int(.3 * SR)] *= np.linspace(0, 1, int(.3 * SR))
 # end: let the last chord ring out over the end card, no hard stop
-tail = mar(261.63, 3.0, .6) + mar(329.63, 3.0, .45) + mar(392.0, 3.0, .4) + mar(130.81, 3.0, .7); put(music, tail, G[ORDER[-1]]['end'] + .3, 2.2)
+tail = mar(261.63, 2.2, .6) + mar(329.63, 2.2, .45) + mar(392.0, 2.2, .4) + mar(130.81, 2.2, .7) + bassn(65.41, 2.2) * 1.2; put(music, tail, G[ORDER[-1]]['end'] + .3, 3.4)
 fx = {k: n1(load(f'{A}/sfx/{k}.wav')) for k in ('tick_glass', 'tick_metal', 'kick_deep', 'gong_hit', 'slice', 'coins', 'tap', 'whoosh_airy', 'timpani_hit')}
 sfx = np.zeros(N, 'float32')
 def WSf(g, sub, k=0):
@@ -81,7 +81,7 @@ def WEf(g, sub, k=0):
     return G[g]['end']
 gs_ = lambda g: G[g]['start']
 def plan(Gl, DURr):   # same clip schedule as site/clips.js (cut times only)
-    order = 12; MAXD = {10: 4.2, 11: 4.3}; cuts = [g['start'] - .12 for g in Gl[1:]]; out = []; t = 0.0; tl = DURr - 4.3
+    order = 12; MAXD = {11: 4.3}; cuts = [g['start'] - .12 for g in Gl[1:]]; out = []; t = 0.0; tl = DURr - 4.3
     for i in range(order):
         left = order - i - 1; mx = MAXD.get(i, 5.9)
         if left == 0: break
@@ -93,7 +93,7 @@ def plan(Gl, DURr):   # same clip schedule as site/clips.js (cut times only)
 CUTS = plan([G[k] for k in ORDER], DUR)
 for c in CUTS:
     put(sfx, fx['whoosh_airy'], c - .25, .22)          # soft air under each fade-through cut, no hit
-put(sfx, fx['tick_metal'], .15, .35)
+put(sfx, fx['kick_deep'], .02, .55); put(sfx, fx['timpani_hit'], .02, .4); put(sfx, fx['slice'], .08, .3)   # hook jolt: flash + count-up land on the first beat
 # bespoke-object sounds land on their words
 put(sfx, fx['tick_glass'], WSf('g1', 'पंद्रह'), .4)
 for key, sfxn in (('आज़ाद', 'tick_metal'), ('स्वतंत्रता', 'tick_metal'), ('जेल', 'kick_deep')): put(sfx, fx[sfxn], WSf('g2', key) - .05, .45)
@@ -108,12 +108,15 @@ c0 = WSf('g8', 'छियानवे'); c1 = c0 + 1.1
 for i in range(8): put(sfx, fx['tick_glass'], c0 + (c1 - c0) * i / 7, .22)
 put(sfx, fx['tick_glass'], gs_('g8b') + .1, .35)
 e0 = WSf('g9', 'लाइक') - .2; put(sfx, fx['gong_hit'], e0, .4)
+END = G['g9']['end'] + .35; put(sfx, fx['gong_hit'], END, 1.6); put(sfx, fx['timpani_hit'], END, 1.2); put(sfx, fx['kick_deep'], END, 1.4)   # logo sting on the last event
 for key in ('लाइक', 'शेयर', 'सब्सक्राइब'): put(sfx, fx['tap'], WSf('g9', key) - .1, .4)
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
-m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .72 * m_act; bed = (music - .75 * band(music, 1200, 4500) * m_act) * duck
-sfx_d = sfx * (1 - .97 * uniform_filter1d(act, int(.08 * SR))); sfx_d[int((G['g9']['end'] + .2) * SR):] = sfx[int((G['g9']['end'] + .2) * SR):]
-d = int(.024 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
-mixL = voice + .18 * (.75 * bed + .25 * bR) + .30 * sfx_d; mixR = voice + .18 * (.25 * bed + .75 * bR) + .30 * sfx_d
+from scipy.ndimage import maximum_filter1d
+act_h = maximum_filter1d(act, int(float(__import__('os').environ.get('HOLD', '.3')) * SR)); m_act = uniform_filter1d(act_h, int(.12 * SR)); DK = float(__import__('os').environ.get('DUCKD', '.6')); duck = 1 - DK * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
+sfx_d = sfx * (1 - .97 * uniform_filter1d(act_h, int(.08 * SR))); sfx_d[int((G['g9']['end'] + .2) * SR):] = sfx[int((G['g9']['end'] + .2) * SR):]
+d = int(.040 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
+MG = float(__import__('os').environ.get('MUSG', '.26')); WD = float(__import__('os').environ.get('WIDE', '0'))
+mixL = voice + MG * ((1 - .5 * WD * .5) * bed + .25 * WD * bR) + .30 * sfx_d; mixR = voice + MG * (.25 * WD * bed + (1 - .5 * WD * .5) * bR) + .30 * sfx_d
 # voice-over-rest report on 250 ms windows inside spoken words
 oth = (mixL + mixR) / 2 - voice; rat = []; vmax = np.sqrt((voice ** 2).mean())
 for i in range(0, N - int(.25 * SR), int(.125 * SR)):
