@@ -1,12 +1,12 @@
 {
  "schema": "semantic_clip_qc/1",
- "generated_utc": "2026-12-23T10:09:00Z",
- "out_dir": "qa/semantic-qc-final2",
+ "generated_utc": "2026-12-23T10:10:10Z",
+ "out_dir": "reels/science/reel-mangal/qa/semantic-qc-final2",
  "summary": {
   "clips": 2,
-  "PASS": 0,
+  "PASS": 2,
   "RE-ROLL": 0,
-  "PENDING_REVIEW": 2
+  "PENDING_REVIEW": 0
  },
  "results": [
   {
@@ -52,29 +52,65 @@
     "hard_jumps": []
    },
    "frames": {
-    "start": "qa/semantic-qc-final2/final_scene9_slit_41-46/start.png",
-    "mid": "qa/semantic-qc-final2/final_scene9_slit_41-46/mid.png",
-    "end": "qa/semantic-qc-final2/final_scene9_slit_41-46/end.png",
+    "start": "reels/science/reel-mangal/qa/semantic-qc-final2/final_scene9_slit_41-46/start.png",
+    "mid": "reels/science/reel-mangal/qa/semantic-qc-final2/final_scene9_slit_41-46/mid.png",
+    "end": "reels/science/reel-mangal/qa/semantic-qc-final2/final_scene9_slit_41-46/end.png",
     "fast": [
-     "qa/semantic-qc-final2/final_scene9_slit_41-46/fast_1.png",
-     "qa/semantic-qc-final2/final_scene9_slit_41-46/fast_2.png",
-     "qa/semantic-qc-final2/final_scene9_slit_41-46/fast_3.png"
+     "reels/science/reel-mangal/qa/semantic-qc-final2/final_scene9_slit_41-46/fast_1.png",
+     "reels/science/reel-mangal/qa/semantic-qc-final2/final_scene9_slit_41-46/fast_2.png",
+     "reels/science/reel-mangal/qa/semantic-qc-final2/final_scene9_slit_41-46/fast_3.png"
     ],
     "fast_window_s": [
      0.0,
      1.0
     ]
    },
-   "contact_sheet": "qa/semantic-qc-final2/final_scene9_slit_41-46/contact-sheet.png",
-   "review_prompt": "qa/semantic-qc-final2/final_scene9_slit_41-46/review-prompt.md",
+   "contact_sheet": "reels/science/reel-mangal/qa/semantic-qc-final2/final_scene9_slit_41-46/contact-sheet.png",
+   "review_prompt": "reels/science/reel-mangal/qa/semantic-qc-final2/final_scene9_slit_41-46/review-prompt.md",
    "vision_review": {
-    "status": "missing",
-    "reviewer": null,
-    "items": {}
+    "status": "complete",
+    "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "No people in frame."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "No people/vehicles; the dark hill silhouette sits on the bottom edge consistently at 2.50/4.88 s."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "Single sky/dusk light; hill is a flat dark silhouette, nothing needs a contact shadow."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Marker is a single constant ~5 px red-orange core with a soft glow at 0.5/2.5/4.88 s and in 30 sampled frames (6 fps tile): no growth, no second point, no orb pulsing; stars drift slowly; the lock ring added at the end is page graphic."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "Only our own 'AI वीडियो' tag and slit ruler/frame HUD chrome; no generator mark or readable text in the sky."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "At 1:1 the marker reads as a bright red star on a grainy night sky, not pasted; around it a faintly smoother disc (masked-blur hole, r~40 px) is only visible when pixel-peeping, no seam or blob. Sky is still fairly star-dense for a 97 % Moon (mild, dimmed) and soft 480p-origin."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Sky, hill and marker consistent from 0.5 s to 4.88 s; the first 0.2 s is the slit opening (page curtain), not a clip morph; no cut inside the clip."
+     }
+    }
    },
-   "verdict": "PENDING_REVIEW",
+   "verdict": "PASS",
    "reasons": [
-    "vision review not recorded for this file"
+    "all objective checks passed and all 7 review items answered ok"
    ]
   },
   {
@@ -131,29 +167,65 @@
     ]
    },
    "frames": {
-    "start": "qa/semantic-qc-final2/final_selfie_slit_46-51.8/start.png",
-    "mid": "qa/semantic-qc-final2/final_selfie_slit_46-51.8/mid.png",
-    "end": "qa/semantic-qc-final2/final_selfie_slit_46-51.8/end.png",
+    "start": "reels/science/reel-mangal/qa/semantic-qc-final2/final_selfie_slit_46-51.8/start.png",
+    "mid": "reels/science/reel-mangal/qa/semantic-qc-final2/final_selfie_slit_46-51.8/mid.png",
+    "end": "reels/science/reel-mangal/qa/semantic-qc-final2/final_selfie_slit_46-51.8/end.png",
     "fast": [
-     "qa/semantic-qc-final2/final_selfie_slit_46-51.8/fast_1.png",
-     "qa/semantic-qc-final2/final_selfie_slit_46-51.8/fast_2.png",
-     "qa/semantic-qc-final2/final_selfie_slit_46-51.8/fast_3.png"
+     "reels/science/reel-mangal/qa/semantic-qc-final2/final_selfie_slit_46-51.8/fast_1.png",
+     "reels/science/reel-mangal/qa/semantic-qc-final2/final_selfie_slit_46-51.8/fast_2.png",
+     "reels/science/reel-mangal/qa/semantic-qc-final2/final_selfie_slit_46-51.8/fast_3.png"
     ],
     "fast_window_s": [
      0.0,
      1.0
     ]
    },
-   "contact_sheet": "qa/semantic-qc-final2/final_selfie_slit_46-51.8/contact-sheet.png",
-   "review_prompt": "qa/semantic-qc-final2/final_selfie_slit_46-51.8/review-prompt.md",
+   "contact_sheet": "reels/science/reel-mangal/qa/semantic-qc-final2/final_selfie_slit_46-51.8/contact-sheet.png",
+   "review_prompt": "reels/science/reel-mangal/qa/semantic-qc-final2/final_selfie_slit_46-51.8/review-prompt.md",
    "vision_review": {
-    "status": "missing",
-    "reviewer": null,
-    "items": {}
+    "status": "complete",
+    "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Two faces stable across the 0.3-3.3 s ping-pong (0.05/0.5/0.92/2.9/4.0/5.68 s): eyes, teeth, ears symmetric, no doubling. At ~4.0 s a blurred thumb/phone-edge sliver touches the bottom edge (no fingers resolvable) and the right man's chin is cut by the window; reads as normal selfie framing."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "Feet not in crop; both men sit behind the parapet wall consistently."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Warm dusk/sodium light from left, tank, plants and wall agree; the men are lit from the same side at start/mid/end."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Handheld sway and head dips look natural forward and in reverse (laughing/head motion has no directional cue); no reversed-motion giveaway such as falling objects or cloth/hair settling; tank, pole and wires stay rigid."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "Generic AI faces, no logo or readable text; only our 'AI वीडियो' tag and slit ruler HUD. No generator mark in crop."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "At phone size passes as a dusk selfie; at 1:1 skin is soft and slightly smoothed (480p-origin, borderline plastic on the left face) but pores/stubble/hair texture present; accepted as borderline."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Identity, clothes, plants, tank and layout identical at start/mid/end; no cut or pop at the ping-pong turnaround (checked 2.5 fps tile)."
+     }
+    }
    },
-   "verdict": "PENDING_REVIEW",
+   "verdict": "PASS",
    "reasons": [
-    "vision review not recorded for this file"
+    "all objective checks passed and all 7 review items answered ok"
    ]
   }
  ]

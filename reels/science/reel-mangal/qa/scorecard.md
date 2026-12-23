@@ -1,26 +1,46 @@
 # Scorecard — reel-mangal ("Kal raat jo laal bindu dikhega, wo taara nahi, Mangal hai")
 
-Branch `claude/reel-mangal`. Build only; nothing was posted or uploaded anywhere. Voice and mix have **not been heard by a human**.
+Branch `claude/reel-mangal`. Build only: nothing was posted, scheduled, published or uploaded. Delivered file `reel.mp4` (eighth render): 60.000 s, 1080×1920, 30 fps, h264 + aac stereo, 25.7 MB, −14.0 LUFS, −1.2 dBTP (reviewer's ebur128: −14.0 LUFS, −1.6 dBFS true peak). overlay-lint 0 findings (240 samples at 0.25 s).
 
-## Independent review (second review, on render `994c06dd`; first review on `897334e8`-era render)
-| Axis | Review 1 | Review 2 | Basis |
-|---|---|---|---|
-| Hook | 7 | 7 | dot still ~4 px at 360 px wide; quiet first 5 s (frame diff 2.0); "मंगल" word lands 3.6 s |
-| Script | 8 | 8 | one scale question, verified numbers, assumptions on screen, honest caveats |
-| Motion | 8 | 8 | footage windows 9–16 frame diff in scenes 2/3/4/10; dead stretches at 41–43 s, 26–29 s, 5–6 s |
-| Voice (proxy) | 7 | 7 | every take ≤ 3.6 words/s but at the ceiling; "2220" and the brand needed a prompted ASR pass; no human listen |
-| Mix (proxy) | 8 | 8 | −14.0 LUFS, −1.2 dBTP, voice over music median 20.1 dB, strict min 14.2 dB; earshot launch-grade |
-| Physics | 7 | 8 | Moon ≈97.5 % lit, limb direction recomputed and matching; bars proportional; ×200 exact |
-| Realism | 7 | 7 | AI clips at 480p softness; all labelled; selfie faces smooth |
+## Independent scores (last review, render 8, an agent that did not build it; earlier renders reviewed 7 times)
+| Axis | Score | Basis |
+|---|---|---|
+| Hook | 8 | full headline + large lock ring from frame 0, voice starts at 0.0 s, marker snap at 1.75 s and lock at 3.6 s; the dot is only ~2 px at 360 px width, the ring carries it |
+| Script | 8 | one scale question, verified chain (10.14 crore km → 193 yr at 60 km/h → 5 min 38 s), assumptions on screen, honest caveats (2003, Jupiter, Moon, curved path, orbiter-only) |
+| Motion | 8 | every footage window moves (frame diff 1.3–17.6); each scene has its own moving data layer; end card and scene 8 are the quietest (0.3–0.4) |
+| Voice | 8 | earshot launch-grade on the final mix (21/23 metrics, 0 critical, 0 major); takes read as real (p_real 0.77–0.88, g11 at the 0.77 threshold); every take ≤ 3.58 words/s, Whisper coverage 0.94–1.07, speaker similarity 0.94–0.98; cloned at speed 1.0 from the opening take, never sped up. Scored from earshot under the 23 Dec ruling; no human has listened |
+| Mix | 8 | voice over music+SFX median 20.1 dB, strict min 14.2 dB; −14.0 LUFS; earshot minors: thin sub bass, code-made score (realness 0.57), 3 of 22 visual events silent |
+| Physics | 8 | scene-8 transfer geometry recomputed (Earth 43°, Mars 130.6° → 287°, 323 days); lane ×200 exact; bars proportional; Moon 97.5 % with limb toward the Sun; markers constant-size |
+| Realism | **7** | 480p-soft AI clips, beauty-smoothed selfie faces (borderline plastic, one chin clipped by the window), star-dense skies under a 97 %-lit Moon (dimmed and veiled but still dense) |
 
-## Fixes made after review 2 (render `ea086dc3`+, NOT re-reviewed)
-Larger pulsing dot glow, reticle line from the headline to the dot, ring contracting to the lock size by 1.5 s; scene-2 compass labels separated; chart grid, horizon and lane placeholder live from scene start; "पूरब" unified to "पूर्व"; alt text says ×200; events note says ×200. These target the Hook and Motion findings; their effect has been viewed on frames (0 / 0.6 / 1.5 / 3.7 s, scene 6 and 9) but has no independent score, so Hook and Motion are expected to be 7–8, not proven.
+**Shippable? No.** One axis is below 8: **Realism 7**. It cannot be raised further in the page: the remaining causes are in the AI clips themselves (the selfie clip, and the dense-Milky-Way sky clips). Fix = re-roll shot20 and a bright-Moon sky clip (exact prompts in `qa/reroll-prompts.md`, items 5 and 6; these need new Grok clips, which were not authorised), then re-composite and re-review. Everything else is ≥ 8.
 
-## Delivered file (final render)
-60.000 s, 1080×1920, 30 fps, h264 + aac stereo, 12.8 MB, −14.0 LUFS, −1.2 dBTP. overlay-lint 0 findings at 0.25 s. Voice gates: `qa/voice-gates.md`. Clip gates: `qa/clips.md`. Packaging: `qa/package-check.txt` (5 hashtags, Facebook 224 chars, alt text 793, cover 5 words). End card verified by eye on frames: nerdlogic roundel (logo), @nerdlogic.co, LIKE/SHARE/SUBSCRIBE, recap rows readable > 2.5 s, no person in the slit.
+## Semantic clip gate (scripts/semantic_clip_qc.py, commit 3649ace6) — per used window
+Run on the exact crops/windows that enter the film (derived clips). Records: `qa/semantic-qc-gate/` (9 windows + 2 shot01 windows), `qa/semantic-qc-final/` (final hook and end-card slits), `qa/semantic-qc-final2/` (final scene-9 and selfie slits), plus the earlier clip-by-clip study `qa/semantic-qc.md`.
+| Window | Verdict | Note |
+|---|---|---|
+| shot02 (scene 2) | PASS | rigid, grounded, brand lettering cropped out |
+| shot05 (scene 2) | PASS | graded darker/cooler |
+| shot03 (scenes 3) | PASS | labelled "प्रतीकात्मक": it reads like rover imagery |
+| shot07 (scene 4) | PASS | bike/rider coherent; crop bottom ≤ y590 |
+| shot09 (scene 6) | PASS | window ends 3.8 s (a red star enters after) |
+| shot12 (scene 6) | PASS | Mars disk, "बड़ी दूरबीन जैसा दृश्य (प्रतीकात्मक)" |
+| shot14 | dropped | near-static, twilight clouds under the "नारंगी बिंदु" line |
+| shot15 (scene 9) | PASS as composite | its own point bloomed to ~20 px: replaced by a constant star-sized marker; sky dimmed |
+| shot01 hook (scene 1) | RE-ROLL as raw clip → PASS as composite | clip's own dot grew from 3 px to a 20×24 px orb; the page suppresses it and draws a constant marker (disclosed in page-notes) |
+| shot01 end-card echo | RE-ROLL raw → PASS composite | same fix; the second red orb of shot22 is gone |
+| shot20 (scene 10) | RE-ROLL raw → borderline PASS (faces-only crop, 0.3–3.3 s ping-pong) | the hand/phone smear at 3.4–4.7 s and logo-like shirt prints are cropped out; skin still smooth |
+| shot17, shot22 | not used | rover morphs / second orb grows |
+Honest labels: every footage slit carries "AI वीडियो"; the red dot in the hook, scene 9 and end card is a **graphic marker drawn over AI footage**, said so in `qa/page-notes.md`.
 
-## Shippable? **No — not on the bar "all axes ≥ 8".**
-Single biggest blocker: **no human has heard the voice-over** (g3 "दस करोड़ चौदह लाख", g5 "एक सौ तिरानवे / दो हज़ार दो सौ बीस", g9 "बृहस्पति", g11 "नर्डलॉजिक डॉट सी ओ"); Voice cannot honestly be scored ≥ 8 until then. Secondary: Hook (7) and Realism (7) need the re-roll prompts in `qa/reroll-prompts.md` and a re-review.
+## Source verification (tier A, 23 Dec 2026; `research/tierA-check.md`)
+JPL Horizons (DE441), NASA and ISRO pages: opposition 19 Feb 2027 21:13 IST, closest approach 20 Feb 05:43 IST at 101,415,244 km, light time 338.3 s, magnitudes, separations, 2003/2018 distances, Mangalyaan dates, cost and orbiter-only status all MATCH. **Changed:** the path length is ISRO's ~666 million km (≈ 67 crore km), not Wikipedia's 780 million (on-screen figure and sources fixed). The spoken "दस महीने से ज़्यादा" is true for launch to insertion (323 days); ISRO's own wording is ~300 days; the screen shows both. The false "straight line passes through the Sun" panel of the first renders was replaced by the true geometry.
+
+## Earshot voice gate (`qa/earshot/SUMMARY.md`)
+Final mix: launch-grade, 0 critical, 0 major. Per-take realness g1 0.85, g3 0.88, g5 0.80, g9 0.88, g10 0.84, g11 0.772. Earshot does not read words: the number/brand evidence is the Whisper coverage gate and a prompted-ASR pass (`qa/voice-gates.md`).
+
+## Packaging
+Cover 5 words (`cover.png`, grid mock checked); caption.md: exactly 5 hashtags, Facebook 224 characters incl. hashtags, alt text 793, YouTube Shorts sheet with like/share/subscribe, AI-video and cloned-voice disclosure, tier-A sources; `qa/package-check.txt` 0 FAIL. End card verified by eye on frames: nerdlogic atom-bracket roundel (never a personal photo), @nerdlogic.co, LIKE/SHARE/SUBSCRIBE, recap rows held ≥ 2.5 s.
 
 ## Publish-week re-checks (by 13–17 Feb 2027)
-Opposition 19 Feb 21:13 IST; closest approach "around 05:30 IST ±20 min" (engines differ; the video never states it); Moon phase; Jupiter 10° from Mars; ISRO/NASA primary pages for Mangalyaan dates and the ~78 crore km path (tier B now).
+Opposition 19 Feb 21:13 IST and closest approach 20 Feb 05:43 IST (Horizons), Moon phase, Jupiter 10° from Mars, PIB pages (unreachable here) for any official Mangalyaan wording.

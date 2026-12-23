@@ -22,7 +22,7 @@ The reel says "कल रात" (tomorrow night); the captions name the date (1
 Comment below: how did Mars look from your roof? 🔴
 The orange dot in the east on the night of 19 Feb 2027 is not a star, it is Mars. Earth, Sun and Mars line up (opposition) at about 21:13 IST on 19 Feb; closest approach follows at about 05:43 IST on 20 Feb. Mars rises around 18:05 in Delhi and is about 37° up at 9 pm.
 The distance is about 101.4 million km (10.14 crore km). A bike at a steady 60 km/h, in a straight line without stopping, would need about 193 years (the thought experiment freezes Mars at that distance). Light takes 5 min 38 s, so you see Mars as it was about five minutes ago.
-Honest part: this is not a record year. In 2003 Mars came to about 55.8 million km, roughly half of this distance. Real spacecraft fly curved paths: India's Mangalyaan (an orbiter, 5 Nov 2013 to 24 Sep 2014) took more than 10 months.
+Honest part: this is not a record year. In 2003 Mars came to about 55.8 million km, roughly half of this distance. Real spacecraft fly curved paths: India's Mangalyaan (an orbiter, 5 Nov 2013 to 24 Sep 2014) took more than 10 months (323 days from launch; ISRO counts about 300 days).
 How to spot it: Jupiter (about −2.5) is brighter and whiter, about 10° from Mars; the Moon is about 97% lit; Mars (about −1.3) is the orange point, near the star Regulus. Positions are computed (JPL DE421) for Delhi; other cities differ by minutes and a few degrees.
 The video clips are AI-generated, not real footage. Like, share and subscribe: nerdlogic.co
 <!--/EN-->
@@ -104,7 +104,7 @@ Hindi explainer in an observing-log style: dark navy night ground, rust-orange M
 Run **RE-CHECK IN PUBLISH WEEK** (`research/sources.md` section 9). In short:
 - (a) Re-run DE421/PyEphem: opposition about 19 Feb 21:13 IST, closest approach 20 Feb 05:43 IST (JPL Horizons), 101,415,244 km, light time 5 min 38 s. All four captions repeat these numbers.
 - (b) Moon phase on 19 Feb (about 97%) and Jupiter (about −2.4, about 10° from Mars, brighter), checked on a live planetarium or timeanddate page (blocked here).
-- (c) Re-read the ISRO Mars Orbiter Mission page (launch 5 Nov 2013, insertion 24 Sep 2014, "more than 10 months") and the Parker/Moon-distance constants only if you add them to a caption.
+- (c) Re-read the ISRO Mars Orbiter Mission page (launch 5 Nov 2013, insertion 24 Sep 2014, "more than 10 months" from launch = 323 days; ISRO says ~300 days of journey) and the Parker/Moon-distance constants only if you add them to a caption.
 - (d) Weather and the Delhi east horizon on 18–19 Feb; no news of a new "closest" claim.
 - (e) Confirm each hashtag's post count and top posts on your phone (see the Hashtags section).
 - (f) The captions say "19 फ़रवरी की रात" rather than "कल रात" on purpose; if you publish on 19 Feb or later, no text edits are needed.
