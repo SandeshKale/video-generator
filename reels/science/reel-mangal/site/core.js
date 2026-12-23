@@ -65,7 +65,7 @@ function slit(par, o) {
   var w = o.w || 768, h = o.h, ry = o.ry || 120, g = 0, c = D('slit', 'left:' + (o.x == null ? 150 : o.x) + 'px;top:' + o.y + 'px;width:' + w + 'px;height:' + h + 'px', '', par, 1);
   var win = D('sl-win', 'width:' + w + 'px;height:' + h + 'px;border-radius:' + (w / 2) + 'px ' + (w / 2) + 'px 0 0 / ' + ry + 'px ' + ry + 'px 0 0', '', c, 1);
   // video lives in a window-sized wrapper that carries the unifying unsharp (+ per-clip grade); tint and grain sit above it
-  var vw = D('', 'position:absolute;left:0;top:0;width:' + w + 'px;height:' + h + 'px;overflow:hidden;filter:url(#kSharp)' + (o.fl ? ' ' + o.fl : ''), '', win, 1);
+  var vw = D('', 'position:absolute;left:0;top:0;width:' + w + 'px;height:' + h + 'px;overflow:hidden;filter:url(#' + (o.sharp || 'kSharp') + ')' + (o.fl ? ' ' + o.fl : ''), '', win, 1);
   var v = document.createElement('video'); v.muted = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = 'clips/shot' + o.n + '.webm'; v.style.cssText = 'position:absolute;left:0;top:0;width:768px;height:1366px;transform-origin:' + (o.ox || 384) + 'px ' + (o.oy || 683) + 'px'; vw.appendChild(v); VIDS.push(v);
   if (o.tint) D('', 'position:absolute;left:0;top:0;width:' + w + 'px;height:' + h + 'px;background:' + o.tint + ';mix-blend-mode:multiply;opacity:' + (o.ta == null ? .5 : o.ta), '', win, 1);
   // sky windows: mild blur + dimming of the star field (gradient-masked: the dot hole and, optionally, the horizon/people stay untouched) + a faint cool moon-haze veil
@@ -85,6 +85,7 @@ function slit(par, o) {
     var spk = [[-30, -20, 1.3, .5], [24, -34, 1, .4], [34, 18, 1.2, .45], [-16, 32, 1, .35], [-38, 10, 1.1, .4], [8, -42, 1, .3]].map(function (q) { return D('', 'position:absolute;width:' + q[2] + 'px;height:' + q[2] + 'px;border-radius:50%;background:rgba(190,210,255,' + q[3] + ');pointer-events:none', '', pd, 1); });
     patch = { set: function (x, y, r, gx, gy) { pd.style.setProperty('--px', x.toFixed(1) + 'px'); pd.style.setProperty('--py', y.toFixed(1) + 'px'); pd.style.setProperty('--pr', r.toFixed(1) + 'px'); pg.style.transform = 'translate(' + (gx || 0) + 'px,' + (gy || 0) + 'px)'; var k = r / 70; spk.forEach(function (e, n) { var q = [[-30, -20], [24, -34], [34, 18], [-16, 32], [-38, 10], [8, -42]][n]; e.style.left = (x + q[0] * k).toFixed(1) + 'px'; e.style.top = (y + q[1] * k).toFixed(1) + 'px'; }); } };
   }
+  if (o.vig) D('', 'position:absolute;left:0;top:0;width:' + w + 'px;height:' + h + 'px;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 46%,rgba(0,0,0,0) 55%,rgba(0,0,0,' + o.vig + ') 100%)', '', win, 1);
   var gr = D('', 'position:absolute;left:-60px;top:-60px;width:' + (w + 120) + 'px;height:' + (h + 120) + 'px;background-image:url(' + grainURL() + ');background-size:160px 160px;mix-blend-mode:overlay;opacity:' + (o.grain || .10) + ';pointer-events:none', '', win, 1);
   var vo = { v: v, last: -1 };
   var rs = S('svg', { width: 60, height: h + 130, style: 'position:absolute;left:0;top:0;overflow:visible' }, win), rg = S('g', {}, rs);

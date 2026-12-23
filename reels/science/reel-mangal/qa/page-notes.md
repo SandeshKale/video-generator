@@ -90,3 +90,9 @@ Realism / readability fixes after the 4th-render review (Realism 7: dense pristi
 - **Selfie**: bottom edge raised by 10 px for the first second (extra chin/neck); later frames are limited by the phone's top edge (phone top == bottom edge at ct>=1.5), so no more is possible. 'AI वीडियो' tag moved to the top-right of this slit so it no longer covers the right chin. Grain 14 % and unsharp already applied to all slits.
 - **End card marker**: core 8 px, glow 26 px (same soft star-like edge, constant).
 - qa/used-windows.json updated (shot14 removed, shot15 and shot20 entries).
+
+## Fix pass 9 (page-only realism polish; windows unchanged, used-windows.json unchanged)
+- Selfie (shot20): grain 18 %, saturate .92 (skin ~8 % less saturated), stronger unsharp (`kSharp2`, centre 4.2 / -0.8, this slit only), subtle photographic vignette (`vig` .22, radial, inside the slit). Crop unchanged (no hand/phone/prints).
+- Scene-9 sky: brightness .45, moon-haze 10 %; end-card sky: brightness .6 (from .7), haze 9 %. Marker untouched. Patch colours re-sampled for the new dimming (S9 48,42,43; end card 7,17,30); no seam at 1:1.
+- Hook marker: core 8 px, glow 26 px (same soft edge, constant). End card already 8/26.
+- Mono recap sub-labels on the end card 22 -> 24 px (fit without overlap); scene-5 labels were already >= 24 px (plate tag 26 px, 'साल का मीटर' 24 px, rows 50 px).
