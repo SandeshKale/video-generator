@@ -31,6 +31,21 @@ Branch `claude/reel-raman`. Final file `reel.mp4`: 1080×1920, 30 fps, exactly 6
 **SHIPPABLE: NO.** **Single blocker: Hook + Motion (6/6).** The film is 15 slides in one framed window with a slide counter; frame 0 is a calm sea and nothing moves in the first 3 s except the opening wipe; scenes 5 and 9 are near-static diagrams. Fixing that needs a re-designed opening (a different layout, not a regrade) and a motion pass over the diagram scenes, or fresh footage — not a patch.
 Fixed after R5 (re-rendered, motion audit PASS, 60.000 s, −14.0 LUFS, decode clean; NOT re-scored): incident beam now ends exactly at the scatter point where the pink shifted ray and the unchanged rays start (R5 found a ~70 px gap); gold sparks no longer cover the portrait's face (they fountain from the lower edge); portrait highlights pulled down (turban was blown out, scenes 2 and 11); "इंग्लैंड" / "बंबई" labels moved below the route so the ship glyph no longer collides; the slide counter is dropped from slide 1.
 
+## Round 6 (fresh reviewer, 23 Dec, on the full-bleed-hook cut) — latest scored
+| Axis | R6 |
+|---|---|
+| Hook | 6 |
+| Script / Story | 8 |
+| Motion | 6 |
+| Voice (metrics + earshot; nobody has listened) | 8 |
+| Mix | 7 |
+| Polish | 6 |
+| Physics | 7 |
+| Realism | 7 |
+
+**SHIPPABLE: NO. Single blocker: the layout.** One framed window on a slide template, an empty lower third in every scene, and no visual event in the first ~1.3 s keep Hook, Motion and Polish at 6 whatever is patched. The next step is a real re-layout (larger window or full-bleed footage in every scene, no template frame, a designed lower third) and a re-render — about a day of work, no new clip needed for the layout itself. Beyond that: 480p AI footage caps Realism at 7, and Mix stays at 7 until the code-made end chime and hit density are reworked.
+Done in this round (re-rendered after R6's review began, not re-scored): full-bleed blue-sea hook with a white headline and a slow push-in (frame 0 was a framed grey sea); a slow push-in on every footage window; ambient motion in scenes 5 (ripples) and 9 (bubbles, pulse ring, photons on the scattered rays); slide counter removed; hook chip now enters at 0.2 s.
+
 ## Semantic clip QC (23 Dec 2026, `scripts/semantic_clip_qc.py`, reviewer = Claude from contact sheets + 1:1 frames)
 8 PASS (01, 03, 05, 09, 12, 14, 20, 22), 4 RE-ROLL (02 listing/morphing steamer, 07 legible "F" + 1960s lab, 15 blank airbrushed medal, 17 melted hands + jagged spectrum notch). Only PASS clips are in the cut (shot 15 and 17 were replaced by windows of 09 and 03; 02 and 07 were already out). Per-clip detail: `qa/semantic-qc.json`, `qa/semantic-qc/`. Re-roll prompts: `qa/reroll-prompts.md`.
 

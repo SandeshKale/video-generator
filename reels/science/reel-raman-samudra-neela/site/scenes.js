@@ -43,7 +43,6 @@ k.sweepBand=sweepBand;
 function eyebrow(t,n){
   if(n===NS) return;
   var bl=((t*1.2)%1)<.6; ctx.fillStyle=(n===1)?'#f4f8fc':C.blue; ctx.beginPath(); ctx.arc(162,168,8,0,7); ctx.fill(); if(bl){ ctx.strokeStyle=(n===1)?'#f4f8fc':C.blue; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(162,168,15,0,7); ctx.stroke(); }
-  if(n>1) T('स्लाइड '+(n<10?'0':'')+n+' / 14',186,168,{f:'Hind',w:600,s:30,c:C.ink2,mw:300});
   T('nerdlogic.co',918,168,{f:'Chivo',w:700,s:28,c:(n===1)?'#f4f8fc':C.slate,a:'right',mw:260,sh:(n===1)?1:0});
 }
 k.eyebrow=eyebrow;
@@ -65,7 +64,7 @@ SC[1]=function(t,l){ setRail([.3,1,.45,.3,.3,.3,.3]);
   k.head([[{t:'समुद्र'},{t:'नीला',k:1},{t:'क्यों?'}]],t,-.4,{y:262,s:104,ink:'#f4f8fc'});
   T('AI VIDEO · ILLUSTRATIVE',150,1246,{f:'Chivo',w:700,s:24,c:'#f4f8fc',ls:1.5,mw:520,sh:1});
   var bn=t-TKN('g1a',1); if(bn>0&&bn<.6){ ctx.save(); ctx.globalAlpha=Math.max(0,.9*(1-bn/.6)); ctx.strokeStyle=C.cyan; ctx.lineWidth=12; ctx.beginPath(); ctx.arc(SX+SW/2,SY+520,60+bn*800,0,7); ctx.stroke(); ctx.restore(); }
-  var a=pop(t,TKN('g1a',1)-.05,.3); X(150,1190,a.s,0,a.a,function(){ chip('इस रंग के पीछे एक खोज है',150,1160,{s:34,fill:C.blue,shade:C.blueS}); });
+  var a=pop(t,.2,.3); X(150,1190,a.s,0,a.a,function(){ chip('इस रंग के पीछे एक खोज है',150,1160,{s:34,fill:C.blue,shade:C.blueS}); });
 };
 // ---------------------------------------------------------------- 2 the Nobel payoff, previewed
 SC[2]=function(t,l){ setRail([.3,.4,.3,.3,1,1,.3]);
