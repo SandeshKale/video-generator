@@ -51,7 +51,11 @@ for k in range(int(DUR / beat)):                                                
     if k % 4 == 0: put(music, dha(.5, .28), tb)
     if k % 4 == 2: put(music, dha(.35, .15), tb)
 SLOT = 2.5
-for i in range(1, 24): put(sfx, fx['pro_tap_soft'], i * SLOT - .01, .3); put(sfx, fx['whoosh_fast_crisp'], i * SLOT - .28, .12)   # every 2.5 s picture cut
+_ve = np.abs(voice); _av = uniform_filter1d(_ve, int(.05 * SR)) > _ve.max() * .012   # voice-active mask for placing cut sounds
+for i in range(1, 24):
+    t_c = i * SLOT; seg = _av[int((t_c - .35) * SR):int((t_c + .15) * SR)]; busy = seg.mean() > .25
+    put(sfx, fx['pro_tap_soft'], t_c - .01, .12 if busy else .3)
+    if not busy: put(sfx, fx['whoosh_fast_crisp'], t_c - .28, .12)   # every 2.5 s picture cut
 put(sfx, fx['cut_hit_rumble'], .05, .35)                                             # hook slip lands
 put(sfx, fx['mallet_marimba'], wt('g1', 8), .45)                                     # total lands on "53"
 for g, i in (('g4', 14), ('g6', 9), ('g8', 7)): put(sfx, fx['pro_sub_drop_soft'], wt(g, i) + .12, .2)   # stamps: ~99, 26 slides out, ~23
@@ -61,11 +65,14 @@ put(sfx, fx['reverse_swell_short'], wt('g6', 0) - .6, .14)                      
 put(sfx, fx['fit_bell_small_bell'], wt('g5', 5), .35)                                # "nakad nahin"
 put(sfx, fx['pro_shimmer_m2'], wt('g9', 0), .3)                                      # the question
 put(sfx, fx['logo_sting_soft_bloom'], 23 * SLOT + .05, .55)                          # end card
-ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
+ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .012).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
 m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .78 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
 sfx_d = sfx * (1 - .985 * np.minimum(1, 2.2 * uniform_filter1d(act, int(.12 * SR)))); sfx_d[int((G[ORDER[-1]]['end'] + .2) * SR):] = sfx[int((G[ORDER[-1]]['end'] + .2) * SR):]
 d = int(.012 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
-mixL = voice + .22 * (.6 * bed + .4 * bR) + .55 * sfx_d; mixR = voice + .22 * (.4 * bed + .6 * bR) + .55 * sfx_d
+mixL = voice + .19 * (.6 * bed + .4 * bR) + .55 * sfx_d; mixR = voice + .19 * (.4 * bed + .6 * bR) + .55 * sfx_d
+oth_b=(.19*(.6*bed+.4*bR)); 
+if os.environ.get('DBG'):
+    a,b=int(29.8*SR),int(30.1*SR); r=lambda x:20*np.log10(np.sqrt((x[a:b]**2).mean())+1e-9); print('DBG voice',r(voice),'bed',r(oth_b),'sfx',r(.55*sfx_d),'music_raw',r(music),'duck',float(duck[a:b].mean()),'m_act',float(m_act[a:b].mean()))
 # voice-over-rest report on 250 ms windows inside spoken words
 oth = (mixL + mixR) / 2 - voice; rat = []
 for k in G:

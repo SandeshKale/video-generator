@@ -1,0 +1,1275 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-23T09:21:01Z",
+ "out_dir": "qa/semantic-qc",
+ "summary": {
+  "clips": 12,
+  "PASS": 7,
+  "RE-ROLL": 5,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "budget-shot01.mp4",
+   "path": "clips/budget-shot01.mp4",
+   "sha256": "8bb815f6f366facda161f574340048bf145dcfd0997e2a72a6bca7d6578700f1",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.67/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "black_bars",
+     "level": "warn",
+     "ok": false,
+     "detail": "uniform dark edge band(s): top (letterbox / pillarbox or burned border), crop at assembly"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.67,
+    "median_diff": 9.0,
+    "fastest_second": {
+     "start_s": 5.0,
+     "end_s": 6.0,
+     "mean_diff": 11.76
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/budget-shot01/start.png",
+    "mid": "qa/semantic-qc/budget-shot01/mid.png",
+    "end": "qa/semantic-qc/budget-shot01/end.png",
+    "fast": [
+     "qa/semantic-qc/budget-shot01/fast_1.png",
+     "qa/semantic-qc/budget-shot01/fast_2.png",
+     "qa/semantic-qc/budget-shot01/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.0,
+     6.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/budget-shot01/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/budget-shot01/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no face or hand in the clip"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no feet or standing person in the clip"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "statue sits on a plinth with a rim light, no floating"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": false,
+      "na": false,
+      "note": "AI rendering of the State Emblem of India (Lion Capital): the State Emblem Act restricts commercial use; removed from the reel on policy grounds, the image itself is coherent."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: AI rendering of the State Emblem of India (Lion Capital): the State Emblem Act restricts commercial use; removed from the reel on policy grounds, the image itself is coherent."
+   ]
+  },
+  {
+   "clip": "budget-shot02.mp4",
+   "path": "clips/budget-shot02.mp4",
+   "sha256": "1af364d81e3beb5a4ef5b3cd01cd8e3518f8d783d0a27db705a450111ee6af92",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 2.87/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 2.87,
+    "median_diff": 3.03,
+    "fastest_second": {
+     "start_s": 4.42,
+     "end_s": 5.42,
+     "mean_diff": 3.32
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/budget-shot02/start.png",
+    "mid": "qa/semantic-qc/budget-shot02/mid.png",
+    "end": "qa/semantic-qc/budget-shot02/end.png",
+    "fast": [
+     "qa/semantic-qc/budget-shot02/fast_1.png",
+     "qa/semantic-qc/budget-shot02/fast_2.png",
+     "qa/semantic-qc/budget-shot02/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.42,
+     5.42
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/budget-shot02/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/budget-shot02/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no face or hand in the clip"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no feet or standing person in the clip"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no person, logo or text in the clip"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "ledger, cloth cover and pen read as real; motion is a slow camera push, so the reel uses it only blurred behind the end card"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "budget-shot03.mp4",
+   "path": "clips/budget-shot03.mp4",
+   "sha256": "8c12a4b65dba0e89a0967d25813e253beddf21506c383a63e3bfd872ef5ad29f",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 10.81/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 10.81,
+    "median_diff": 10.85,
+    "fastest_second": {
+     "start_s": 5.0,
+     "end_s": 6.0,
+     "mean_diff": 14.63
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/budget-shot03/start.png",
+    "mid": "qa/semantic-qc/budget-shot03/mid.png",
+    "end": "qa/semantic-qc/budget-shot03/end.png",
+    "fast": [
+     "qa/semantic-qc/budget-shot03/fast_1.png",
+     "qa/semantic-qc/budget-shot03/fast_2.png",
+     "qa/semantic-qc/budget-shot03/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.0,
+     6.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/budget-shot03/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/budget-shot03/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "five fingers per hand, knuckles and nails coherent in start, mid, end and the fastest second; fingers press keys"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no feet or standing person in the clip"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "hands and calculator cast soft shadows on the wood"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no brand and no legible key labels"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "budget-shot05.mp4",
+   "path": "clips/budget-shot05.mp4",
+   "sha256": "8a88b0fefaf1e2a7ff4a2ef72d907c0d3a6a943769016ef5dca3a6e7fc424d28",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 7.92/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 7.92,
+    "median_diff": 7.9,
+    "fastest_second": {
+     "start_s": 3.92,
+     "end_s": 4.92,
+     "mean_diff": 10.22
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/budget-shot05/start.png",
+    "mid": "qa/semantic-qc/budget-shot05/mid.png",
+    "end": "qa/semantic-qc/budget-shot05/end.png",
+    "fast": [
+     "qa/semantic-qc/budget-shot05/fast_1.png",
+     "qa/semantic-qc/budget-shot05/fast_2.png",
+     "qa/semantic-qc/budget-shot05/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.92,
+     4.92
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/budget-shot05/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/budget-shot05/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "hands coherent; the right hand overlaps a coin near 5.9 s, so the reel uses windows 0.2-2.7 s and 3.0-5.5 s only"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no feet or standing person in the clip"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "coins and notes cast contact shadows, stacks keep size"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "coins slide and stack without floating"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no person, logo or text in the clip"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "budget-shot07.mp4",
+   "path": "clips/budget-shot07.mp4",
+   "sha256": "579d144eb5a16c64db1674615ceb110e62c71aff7e05397c5256499704c10cc0",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 17.22/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 17.22,
+    "median_diff": 16.97,
+    "fastest_second": {
+     "start_s": 1.17,
+     "end_s": 2.17,
+     "mean_diff": 20.56
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/budget-shot07/start.png",
+    "mid": "qa/semantic-qc/budget-shot07/mid.png",
+    "end": "qa/semantic-qc/budget-shot07/end.png",
+    "fast": [
+     "qa/semantic-qc/budget-shot07/fast_1.png",
+     "qa/semantic-qc/budget-shot07/fast_2.png",
+     "qa/semantic-qc/budget-shot07/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.17,
+     2.17
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/budget-shot07/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/budget-shot07/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "faces are small and unremarkable; the man carrying the bale has plausible arms and hands"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no feet or standing person in the clip"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "bale weight carried over the shoulder, crowd moves with momentum"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no legible signage or logos"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "budget-shot09.mp4",
+   "path": "clips/budget-shot09.mp4",
+   "sha256": "f6c46be558b276bfc0524c2d93f360f052678aeb35d17b2d74f10bb2bc83b6e9",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 11.44/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 11.44,
+    "median_diff": 11.79,
+    "fastest_second": {
+     "start_s": 1.42,
+     "end_s": 2.42,
+     "mean_diff": 12.6
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/budget-shot09/start.png",
+    "mid": "qa/semantic-qc/budget-shot09/mid.png",
+    "end": "qa/semantic-qc/budget-shot09/end.png",
+    "fast": [
+     "qa/semantic-qc/budget-shot09/fast_1.png",
+     "qa/semantic-qc/budget-shot09/fast_2.png",
+     "qa/semantic-qc/budget-shot09/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.42,
+     2.42
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/budget-shot09/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/budget-shot09/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "interlaced hands plausible"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no feet or standing person in the clip"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": false,
+      "na": false,
+      "note": "an identifiable real woman (animated from a photo of her) faces the camera, and the shelf packets carry legible brand-style print; a below-the-face crop would hide both but only whole-file PASS clips enter the assembly, so it is out"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: an identifiable real woman (animated from a photo of her) faces the camera, and the shelf packets carry legible brand-style print; a below-the-face crop would hide both but only whole-file PASS clips enter the assembly, so it is out"
+   ]
+  },
+  {
+   "clip": "budget-shot12.mp4",
+   "path": "clips/budget-shot12.mp4",
+   "sha256": "5941f601418474819e73f803053cb0141a376a58154ade2c86066806639791ae",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 2.43/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 2.43,
+    "median_diff": 2.51,
+    "fastest_second": {
+     "start_s": 0.83,
+     "end_s": 1.83,
+     "mean_diff": 3.7
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/budget-shot12/start.png",
+    "mid": "qa/semantic-qc/budget-shot12/mid.png",
+    "end": "qa/semantic-qc/budget-shot12/end.png",
+    "fast": [
+     "qa/semantic-qc/budget-shot12/fast_1.png",
+     "qa/semantic-qc/budget-shot12/fast_2.png",
+     "qa/semantic-qc/budget-shot12/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.83,
+     1.83
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/budget-shot12/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/budget-shot12/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no face or hand in the clip"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no feet or standing person in the clip"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no person, logo or text in the clip"
+     },
+     "ultrarealism": {
+      "ok": false,
+      "na": false,
+      "note": "reads as a still photograph with a slow tilt (fastest second 3.7): effectively a Ken Burns move, which the reel forbids; re-roll for real motion"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: reads as a still photograph with a slow tilt (fastest second 3.7): effectively a Ken Burns move, which the reel forbids; re-roll for real motion"
+   ]
+  },
+  {
+   "clip": "budget-shot14.mp4",
+   "path": "clips/budget-shot14.mp4",
+   "sha256": "85b25ac93bf74a4108871a5f399990a0c340aee1bb0c5494e994a539768a249c",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.09/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.09,
+    "median_diff": 5.71,
+    "fastest_second": {
+     "start_s": 1.33,
+     "end_s": 2.33,
+     "mean_diff": 7.62
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/budget-shot14/start.png",
+    "mid": "qa/semantic-qc/budget-shot14/mid.png",
+    "end": "qa/semantic-qc/budget-shot14/end.png",
+    "fast": [
+     "qa/semantic-qc/budget-shot14/fast_1.png",
+     "qa/semantic-qc/budget-shot14/fast_2.png",
+     "qa/semantic-qc/budget-shot14/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.33,
+     2.33
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/budget-shot14/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/budget-shot14/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no face or hand in the clip"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no feet or standing person in the clip"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "road, trees and haystack ground correctly"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "forward travel along the road with correct parallax; a dark band crosses the road in the fastest second (shadow of the camera vehicle or an overhead structure), plausible"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no person, logo or text in the clip"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "budget-shot15.mp4",
+   "path": "clips/budget-shot15.mp4",
+   "sha256": "5cfc956968f71159231530571b0a576956905e747e880f893fd012dbceb738d3",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 10.36/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 10.36,
+    "median_diff": 10.32,
+    "fastest_second": {
+     "start_s": 4.42,
+     "end_s": 5.42,
+     "mean_diff": 12.68
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/budget-shot15/start.png",
+    "mid": "qa/semantic-qc/budget-shot15/mid.png",
+    "end": "qa/semantic-qc/budget-shot15/end.png",
+    "fast": [
+     "qa/semantic-qc/budget-shot15/fast_1.png",
+     "qa/semantic-qc/budget-shot15/fast_2.png",
+     "qa/semantic-qc/budget-shot15/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.42,
+     5.42
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/budget-shot15/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/budget-shot15/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "a distant figure walks along the platform"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "figure walks with plausible gait, feet contact the platform"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "steam drifts and rises"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "loco lettering is visible in the first 3 s, so only the window 3.2-5.7 s is used; no logos"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "budget-shot17.mp4",
+   "path": "clips/budget-shot17.mp4",
+   "sha256": "8ab89c76177d9c143cc6d2f5266236c3ede5f029c517e09071288c93e6869996",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 7.41/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 7.41,
+    "median_diff": 7.42,
+    "fastest_second": {
+     "start_s": 2.08,
+     "end_s": 3.08,
+     "mean_diff": 9.24
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/budget-shot17/start.png",
+    "mid": "qa/semantic-qc/budget-shot17/mid.png",
+    "end": "qa/semantic-qc/budget-shot17/end.png",
+    "fast": [
+     "qa/semantic-qc/budget-shot17/fast_1.png",
+     "qa/semantic-qc/budget-shot17/fast_2.png",
+     "qa/semantic-qc/budget-shot17/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.08,
+     3.08
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/budget-shot17/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/budget-shot17/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": false,
+      "na": false,
+      "note": "faces of the nearest children distort during the clip"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": false,
+      "na": false,
+      "note": "the cow head intrudes from the right, touches a child and cannot be cropped out"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no person, logo or text in the clip"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Warped face / hands: faces of the nearest children distort during the clip",
+    "review item Physics: gravity, momentum, optics: the cow head intrudes from the right, touches a child and cannot be cropped out"
+   ]
+  },
+  {
+   "clip": "budget-shot20.mp4",
+   "path": "clips/budget-shot20.mp4",
+   "sha256": "75a718750b0181e45c6716eb8bdab042b9628dfbd1a2a9c937ef660c6702ffc5",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 12.32/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 12.32,
+    "median_diff": 11.51,
+    "fastest_second": {
+     "start_s": 4.5,
+     "end_s": 5.5,
+     "mean_diff": 18.63
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/budget-shot20/start.png",
+    "mid": "qa/semantic-qc/budget-shot20/mid.png",
+    "end": "qa/semantic-qc/budget-shot20/end.png",
+    "fast": [
+     "qa/semantic-qc/budget-shot20/fast_1.png",
+     "qa/semantic-qc/budget-shot20/fast_2.png",
+     "qa/semantic-qc/budget-shot20/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.5,
+     5.5
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/budget-shot20/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/budget-shot20/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "forearm, hand and grip on the vessel coherent; face plausible"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no feet or standing person in the clip"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "glasses and vessels sit on the counter with reflections"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "milk falls in a smooth stream into the glass, glass fills, steam rises"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text; animated from a photo of a private person at a tea stall, shown mostly as arms and a pour"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "budget-shot22.mp4",
+   "path": "clips/budget-shot22.mp4",
+   "sha256": "439b0f4a1d83c2941254ce4f3defa34739b93b33bc444a431a9b00d991b38d04",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 7.66/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "black_bars",
+     "level": "warn",
+     "ok": false,
+     "detail": "uniform dark edge band(s): top (letterbox / pillarbox or burned border), crop at assembly"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 7.66,
+    "median_diff": 8.1,
+    "fastest_second": {
+     "start_s": 4.08,
+     "end_s": 5.08,
+     "mean_diff": 9.79
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/budget-shot22/start.png",
+    "mid": "qa/semantic-qc/budget-shot22/mid.png",
+    "end": "qa/semantic-qc/budget-shot22/end.png",
+    "fast": [
+     "qa/semantic-qc/budget-shot22/fast_1.png",
+     "qa/semantic-qc/budget-shot22/fast_2.png",
+     "qa/semantic-qc/budget-shot22/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.08,
+     5.08
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/budget-shot22/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/budget-shot22/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no face or hand in the clip"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable: no feet or standing person in the clip"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": false,
+      "na": false,
+      "note": "same State Emblem of India issue"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": false,
+      "na": false,
+      "note": "lion heads soften and change shape during the push-in (about 0.5 s and 4.5 s)"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: same State Emblem of India issue",
+    "review item Temporal consistency / morphing: lion heads soften and change shape during the push-in (about 0.5 s and 4.5 s)"
+   ]
+  }
+ ]
+}

@@ -95,29 +95,29 @@ var BUDGET = { mode: 'eve', fy28_total_lakh_cr: null, fy28_per_day: null, fy28_i
    pseudo-text shelf packets. s01 starts at 0.1 s (first-frame flash). */
 var SLOT = 2.5;
 var SHOTS = [
- { f: 's01', off: 0.1, tint: '#ffefdc', sc: 1.04, drift: .05, fd: .1 },          // 0  hook: Parliament emblem at night
+ { f: 's05', off: 0.2, tint: '#fff0dc', sc: 1.5, oy: -150, drift: .04, fd: .1 },  // 0  hook: coin macro (frame 0 is already moving money)
  { f: 's07', off: 0.3, tint: '#fff0de', sc: 1.04, drift: .04 },                   // 1  station crowd: "aapke hisse"
- { f: 's22', off: 1.5, tint: '#ffe9d6', sc: 1.04, drift: .04 },                   // 2  emblem: new Budget soon
- { f: 's07', off: 0.5, tint: '#ffe8d4', sc: 1.06, drift: .03 },                   // 3  crowd (ledger clip was near-static): last year's accounts
+ { f: 's14', off: 3.0, tint: '#ffe9d6', sc: 1.04, drift: .04 },                   // 2  road ahead: new Budget soon
+ { f: 's20', off: 0.3, tint: '#fff0dc', sc: 1.04, drift: .04 },                   // 3  tea pour: last year's accounts
  { f: 's03', off: 0.3, tint: '#fff2e4', sc: 1.05, drift: .04 },                   // 4  calculator hands: total counter
  { f: 's05', off: 0.3, tint: '#fff0dc', sc: 1.04, drift: .04 },                   // 5  coins: / 148 crore
- { f: 's07', off: 3.2, tint: '#ffe8d4', sc: 1.12, flip: true, drift: .03 },       // 6  crowd mirrored: equation
+ { f: 's07', off: 3.2, tint: '#ffe8d4', sc: 1.3, flip: true, drift: .03 },        // 6  crowd mirrored, tighter: equation
  { f: 's03', off: 2.6, tint: '#ffeedd', sc: 1.12, flip: true, drift: .03 },       // 7  calculator mirrored: 36,200 / year
  { f: 's20', off: 1.5, tint: '#fff0dc', sc: 1.04, drift: .04 },                   // 8  chai pour: ~99 a day
- { f: 's09', off: 0.3, tint: '#ffeedd', sc: 1.04, drift: .04, band: 820 },        // 9  kirana, shelf band blurred: no cash
- { f: 's03', off: 3.5, tint: '#ffe6d2', sc: 1.06, drift: .03 },       // 10 calculator hands (ledger is a plain camera push): only arithmetic
- { f: 's15', off: 0.2, tint: '#ece6ee', sc: 1.06, drift: .04 },                   // 11 night train (tower clip was near-static): the twist // was RBI tower tilt: the twist, Rs 100 strip
+ { f: 's14', off: 2.8, tint: '#ffeedd', sc: 1.3, flip: true, oy: -60, drift: .03 }, // 9  road, mirrored + tighter (kirana clip dropped: real face + brand packets): no cash
+ { f: 's03', off: 3.5, tint: '#ffe6d2', sc: 1.4, ox: 60, drift: .03 },            // 10 calculator tight: only arithmetic
+ { f: 's15', off: 3.2, tint: '#ece6ee', sc: 1.25, flip: true, drift: .03 },       // 11 night train, mirrored + tighter (window 3.2-5.7 only: loco lettering earlier): the twist
  { f: 's05', off: 3.0, tint: '#ffe4d0', sc: 1.12, flip: true, drift: .03 },       // 12 coins mirrored: Rs 26 slides out
- { f: 's01', off: 3.0, tint: '#ffe4d4', sc: 1.1, drift: .03 }, /* was mirrored RBI tower, near-static */       // 13 RBI mirrored punch-in: old debt
+ { f: 's07', off: 2.0, tint: '#ffe4d4', sc: 1.5, ox: -40, oy: -60, drift: .03 },  // 13 crowd tight on the load carriers: old debt
  { f: 's20', off: 3.0, tint: '#ffe8d2', sc: 1.12, flip: true, drift: .03 },       // 14 chai mirrored: 14 lakh crore counter
- { f: 's22', off: 0.5, tint: '#ffe4d4', sc: 1.12, drift: .03 },       // 15 emblem (not mirrored: asymmetric): price of old borrowing
+ { f: 's05', off: 1.0, tint: '#f1e8e0', sc: 1.45, ox: -30, oy: -100, flip: true, drift: .03 }, // 15 coins tight mirrored: price of old borrowing
  { f: 's14', off: 2.0, tint: '#fff2e0', sc: 1.04, drift: .05 },                   // 16 highway push-in: capex
  { f: 's15', off: 3.2, tint: '#f6efe6', sc: 1.06, drift: .04 },                   // 17 train at night: ~23 a day, full strip
- { f: 's05', off: 3.0, tint: '#fff0dc', sc: 1.05, drift: .03 },                   // 18 coins (s17 children dropped: cow head not croppable): Centre only
- { f: 's14', off: 1.0, tint: '#ffe8d4', sc: 1.06, drift: .03 }, // 19 kirana mirrored: the question
+ { f: 's05', off: 3.0, tint: '#fff0dc', sc: 1.5, ox: 40, oy: -120, drift: .03 },  // 18 coins tight: Centre only
+ { f: 's20', off: 1.0, tint: '#ffe6d6', sc: 1.35, flip: true, ox: 30, oy: -40, drift: .03 }, // 19 tea pour tight (kirana clip dropped): the question
  { f: 's14', off: 0.3, tint: '#ffe8d4', sc: 1.12, flip: true, drift: .03 },       // 20 highway mirrored: comment
- { f: 's01', off: 0.2, tint: '#ffe6d2', sc: 1.1, drift: .04 },                    // 21 loop echo: emblem, ~99 re-stamps
- { f: 's07', off: 0.8, tint: '#ffeedd', sc: 1.08, drift: .03 }, // 22 crowd (s17 dropped): like/share/subscribe
+ { f: 's03', off: 1.2, tint: '#ffe6d2', sc: 1.5, flip: true, oy: -60, drift: .03 }, // 21 calculator tight: ~99 re-stamps
+ { f: 's07', off: 0.8, tint: '#ffeedd', sc: 1.08, drift: .03 },                   // 22 crowd: like/share/subscribe
  { f: 's02', off: 0.2, tint: '#d9b8a8', sc: 1.1, blur: 16, dark: .5, last: true } // 23 end card backdrop, blurred ledger
 ];
 
@@ -199,16 +199,16 @@ function drift(el, t) { el.style.marginTop = (4 * Math.sin(t * 1.3)) + 'px'; }
 (function () {
   var t1 = sb(1) + .05, land = WS('g1', 8);
   var w = slip('', '<div class="hand" style="font-size:44px">पिछले साल का बजट</div><div class="lab" style="color:#8E1B1B;margin-top:2px">केंद्र सरकार · बजट अनुमान 2026-27</div>', 'left:150px;top:250px');
-  ovEl(0, t1, w, function (t, e) { slipIn(e, t, .1, t1, -1.5); });
-  var n = H('div', 'num', '', 'left:150px;top:470px;font-size:118px;color:#E3A21A;text-shadow:0 6px 22px rgba(0,0,0,.8);white-space:nowrap');
+  ovEl(0, t1, w, function (t, e) { slipIn(e, t, -.3, t1, -1.5); });
+  var n = H('div', 'num', '', 'left:164px;top:470px;font-size:118px;color:#E3A21A;text-shadow:0 6px 22px rgba(0,0,0,.8);white-space:nowrap');
   ovEl(0, t1, n, function (t, e) {
-    var k = eo(u(t, .15, land)); e.innerHTML = '₹' + Math.round(53 * k) + '<span class="hd" style="font-size:64px;color:#F4EAD0"> लाख करोड़</span>';
-    e.style.opacity = eo(u(t, .1, .35)); e.style.transform = 'scale(' + (1 + .06 * Math.max(0, 1 - Math.abs(t - land) / .3)) + ')'; exitF(e, t, t1);
+    var k = eo(u(t, 0, land)); e.innerHTML = '₹' + Math.round(41 + 12 * k) + '<span class="hd" style="font-size:64px;color:#F4EAD0"> लाख करोड़</span>';
+    e.style.opacity = 1; e.style.transform = 'scale(' + (1 + .06 * Math.max(0, 1 - Math.abs(t - land) / .3)) + ')'; exitF(e, t, t1);
   });
   var q = slip('dk', '<div class="hand" style="font-size:58px">आपके हिस्से <span style="color:#E3A21A">रोज़</span> कितना?</div>', 'left:150px;top:660px');
   ovEl(sa(1), t1, q, function (t, e) { slipIn(e, t, cue(1, WS('g1', 11)), t1, 1.5); });
   var o = stampEl('', '<div class="num" style="font-size:84px">₹<span id="odo">00</span></div>', 'left:620px;top:850px');
-  ovEl(sa(1), t1, o, function (t, e) { slam(e, t, cue(1, WS('g1', 13)), 7); $('odo').textContent = String(10 + Math.floor(hash(Math.floor(t * 14)) * 89)).padStart(2, '0'); exitF(e, t, t1); });
+  ovEl(sa(1), t1, o, function (t, e) { slam(e, t, cue(1, WS('g1', 13)), 7); $('odo').textContent = '?'; exitF(e, t, t1); });
 })();
 // 2: new Budget tag (mode switch). Post mode shows the FY2027-28 total, or a red placeholder if it is not filled.
 (function () {
@@ -398,7 +398,7 @@ function drift(el, t) { el.style.marginTop = (4 * Math.sin(t * 1.3)) + 'px'; }
 })();
 // 22: like / share / subscribe light up as spoken
 (function () {
-  var t1 = sb(22) + .1;
+  var t1 = sb(22) - .15;
   var row = H('div', null, null, 'left:150px;top:330px;width:780px;display:flex;gap:22px'); row.dataset.d = 'flex';
   var B = [['लाइक', 21, 200], ['शेयर', 22, 200], ['सब्सक्राइब', 23, 310]];
   var els = B.map(function (b) { return H('div', 'hd', b[0], 'width:' + b[2] + 'px;height:104px;border-radius:12px;background:#F4EAD0;color:#1C2541;font-size:44px;display:flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:0 10px 20px rgba(0,0,0,.5);padding-top:8px', row); });
@@ -410,7 +410,7 @@ function drift(el, t) { el.style.marginTop = (4 * Math.sin(t * 1.3)) + 'px'; }
 })();
 // 23: end card (nerdlogic profile logo, never a personal photo), stitched ring
 (function () {
-  var t0 = sa(23), t1 = DUR + .1;
+  var t0 = sa(23) - .15, t1 = DUR + .1;   // logo is fully in by 57.5 s so it holds 2.5 s
   var card = H('div', null, null, 'left:0;top:0;width:1080px;height:1500px');
   var ring = H('div', null, null, 'position:absolute;left:358px;top:330px;width:364px;height:364px;border-radius:50%;background:#140f0c;border:12px solid #8E1B1B;box-shadow:0 0 0 6px #E3A21A,0 0 40px rgba(227,162,26,.4);overflow:hidden', card);
   H('img', null, null, 'width:100%;height:100%;object-fit:cover;display:block', ring).src = 'nerdlogic-logo.jpg';
@@ -419,7 +419,7 @@ function drift(el, t) { el.style.marginTop = (4 * Math.sin(t * 1.3)) + 'px'; }
   var row = H('div', null, null, 'position:absolute;left:150px;top:900px;width:780px;height:100px;display:flex;justify-content:center;gap:24px', card);
   var btns = []; [['लाइक', 190], ['शेयर', 190], ['सब्सक्राइब', 300]].forEach(function (b, i) { btns.push(H('div', 'hd', b[0], 'width:' + b[1] + 'px;height:100px;border-radius:12px;padding-top:8px;background:' + (i === 2 ? '#B8261F' : '#E3A21A') + ';color:' + (i === 2 ? '#F4EAD0' : '#1C2541') + ';font-size:42px;display:flex;align-items:center;justify-content:center', row)); });
   var sheen = H('div', null, null, 'position:absolute;top:300px;left:-300px;width:150px;height:760px;background:linear-gradient(90deg,rgba(255,236,190,0),rgba(255,236,190,.22),rgba(255,236,190,0));transform:rotate(14deg);pointer-events:none', card);
-  ovEl(t0, t1, card, function (t, e) { var x = eo(u(t, t0, t0 + .4)); e.style.opacity = x; ring.style.transform = 'scale(' + (.85 + .15 * eb(u(t, t0, t0 + .45)) + .012 * Math.sin(t * 3)) + ')'; dash.forEach(function (d, k) { d.style.opacity = ((Math.floor(t * 8) + k) % 3 === 0) ? 1 : .35; });
+  ovEl(t0, t1, card, function (t, e) { var x = eo(u(t, t0, t0 + .15)); e.style.opacity = x; ring.style.transform = 'scale(' + (.85 + .15 * eb(u(t, t0, t0 + .45)) + .012 * Math.sin(t * 3)) + ')'; dash.forEach(function (d, k) { d.style.opacity = ((Math.floor(t * 8) + k) % 3 === 0) ? 1 : .35; });
     var ph = ((t - t0) % 1.5) / 1.5; sheen.style.left = (-300 + ph * 1500) + 'px';
     btns.forEach(function (b, k) { var q = ((t - t0) % 1.8) / .6 - k; var p = q >= 0 && q < 1 ? Math.sin(q * Math.PI) : 0; b.style.transform = 'scale(' + (1 + .12 * p) + ')'; b.style.boxShadow = '0 0 ' + (28 * p) + 'px rgba(227,162,26,' + (.8 * p) + ')'; });
   });
@@ -428,7 +428,7 @@ function drift(el, t) { el.style.marginTop = (4 * Math.sin(t * 1.3)) + 'px'; }
 /* ---------- captions ---------- */
 var PAGES = [];
 G.forEach(function (g, gi) { var cur = [], len = 0; g.words.forEach(function (w) { var l = w[0].length + 1; if (len + l > 28 && cur.length) { PAGES.push({ g: gi, ws: cur }); cur = []; len = 0; } cur.push(w); len += l; }); if (cur.length) PAGES.push({ g: gi, ws: cur }); });
-var capEl = $('cap'), capKey = -1, CAP_END = sa(23) - .05;
+var capEl = $('cap'), capKey = -1, CAP_END = sa(23) - .15;
 function updCaps(t) {
   var pg = null, pi = -1;
   if (t < CAP_END) for (var i = 0; i < PAGES.length; i++) { var p = PAGES[i], a = p.ws[0][1], b = p.ws[p.ws.length - 1][2]; var nxt = PAGES[i + 1]; var hold = nxt && nxt.g === p.g ? nxt.ws[0][1] : b + .35; if (t >= a - .05 && t < hold) { pg = p; pi = i; break; } }

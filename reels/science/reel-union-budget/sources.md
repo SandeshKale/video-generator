@@ -29,3 +29,7 @@ FY2027-28 (Budget day): fill only from Budget at a Glance 2027-28 (https://www.i
 | shot02, shot03, shot05 | Ledger, calculator hands, coins | AI-generated stills | n/a | n/a |
 
 Fonts: Martel, Kalam, Noto Sans Devanagari (SIL OFL 1.1; licences in `site/fonts/`).
+
+
+## Sound effects (licence record)
+The 12 files in `audio/sfx/` come from the earshot bank (`earshot make`, Leonxlnx/earshot, MIT): code-synthesised sounds, no model and no recorded third-party samples, so no attribution or licence conflict (see `docs/AUDIO-EARSHOT-OPENVERSE.md`). The score is synthesised in `tools/finish.py`. Voice: AI clone of the creator's voice (OmniVoice).

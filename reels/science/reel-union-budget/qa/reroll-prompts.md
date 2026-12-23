@@ -1,9 +1,11 @@
 # Re-roll prompts for the Union Budget reel (Grok Imagine, vertical 9:16, 6 s, no audio needed)
 
-Why these: the second independent review found the AI Lion Capital close-up (slots 2, 13, 15) has morphing lion heads, and the kirana-woman clip (slots 9 and 19 before the swap, now only slot 9) smears her head and neck. Every other fix was possible without new clips. Name any new file `shotNN` and replace the matching `f:` entry in the `SHOTS` table in `site/index.html`.
+Status 23 Dec: the reel now uses only clips that PASS `tools/semantic_clip_qc.py` (7 of 12; see `qa/semantic-qc.json`). The RE-ROLL clips are NOT in the reel any more: both State Emblem clips (shot01, shot22: Emblem Act and morphing lion heads), the kirana woman (shot09: identifiable real person plus legible shelf packaging), the near-static tower (shot12) and the cow-and-children steps (shot17). Prompts 1, 2, 4 and 5 below are optional replacements to add variety (the 7 usable clips fill 24 slots by re-windowing, mirroring and cropping, so repetition is reduced but not gone). A re-rolled clip must pass the semantic gate again before it goes into the page.
 
-1. Golden Lion Capital close-up (replaces s22 and the s01 close-up in slots 2, 13, 15)
-"Locked-off camera, slow 3-second dolly-in on a golden Lion Capital statue on a dark rooftop at night, warm key light from the left and soft rim light, fine metal surface, three lion heads fully formed and symmetrical, consistent anatomy and fur texture, no morphing, no melting, no shape change, no text, no logos, no people, steady camera, subtle light shimmer only."
+Do NOT re-roll the State Emblem of India (Lion Capital) as an AI image: use a neutral object instead (prompt 1 is changed accordingly). Every other fix was possible without new clips. Name any new file `shotNN` and replace the matching `f:` entry in the `SHOTS` table in `site/index.html`.
+
+1. Neutral "national budget" object instead of the emblem (optional, hook or strip scene)
+"Locked-off camera, slow 3-second dolly-in on a closed red cloth-bound account ledger tied with a cream cloth tape on a dark wooden desk, brass desk lamp casting warm light from the left, gold coins and a brass weighing scale in the soft-focus background, a gentle steam curl from a glass of chai beside it, realistic fabric and wood grain, no text, no logos, no emblem, no people, steady camera, only the light and steam move."
 
 2. Kirana shop (replaces s09)
 "Handheld vertical 9:16 video, soft daylight: an Indian grocery shop counter with glass jars of snacks; the shopkeeper in a blue sari and pink blouse is framed from the chest down so only her hands rest on the counter; she slowly unclasps her hands, picks a steel scoop, fills a paper packet from a jar, and slides it forward while the camera pushes in slightly. Correct hands with five fingers each, no face visible, no text, no logos."

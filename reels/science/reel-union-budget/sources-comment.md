@@ -10,12 +10,12 @@ Every clip is an AI-generated image-to-video clip made with Grok Imagine from th
 
 | clip | still | author | licence | source page | status |
 |---|---|---|---|---|---|
-| shot01, shot22 | "New Parliament House, New Delhi" | Ashwin Kumar | CC BY-SA 2.0 | https://www.flickr.com/photos/34501870@N00/53400940009 | Read 13 Dec |
+| shot01, shot22 | "New Parliament House, New Delhi" | Ashwin Kumar | CC BY-SA 2.0 | (not used: clips removed 23 Dec, State Emblem Act) | no credit needed |
 | shot02 | red bahi-khata ledger | AI still ("Muse media pipeline", 12 Dec 2026) | AI-generated; tool terms not recorded | none | Brief only |
 | shot03 | shopkeeper's hands on a calculator | AI still (Muse) | AI-generated; tool terms not recorded | none | Brief only |
 | shot05 | hands counting coins and folded notes | AI still (Muse) | AI-generated; tool terms not recorded | none | Brief only |
 | shot07 | "Busy New Delhi railway station" | David Lisbona (dlisbona) | CC BY 2.0 | https://www.flickr.com/photos/72356975@N00/50692479 | Read 13 Dec (the brief had the handle only) |
-| shot09 | "Stall in Pink" | Meena Kadri ("Meanest Indian") | CC BY 2.0 | https://www.flickr.com/photos/56252733@N00/2176627371 | Read 13 Dec |
+| shot09 (not used) | "Stall in Pink" | Meena Kadri ("Meanest Indian") | CC BY 2.0 | https://www.flickr.com/photos/56252733@N00/2176627371 | Read 13 Dec |
 | shot12 | "Tower and building of Reserve Bank of India, Mumbai 03" | Pinakpani | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=111133337 | Brief only |
 | shot14 | "National highway india" | Imjha1 | CC0 1.0 (no attribution required) | https://commons.wikimedia.org/w/index.php?curid=157257601 | Brief only |
 | shot15 | "Indian Railways" | Bhavishya Goel | CC BY 2.0 | https://www.flickr.com/photos/103799582@N02/16272240279 | Read 13 Dec |
@@ -33,7 +33,7 @@ Four of the eight photos are CC BY-SA (share-alike); see handoff item 3.
 | End-card logo | `site/nerdlogic-logo.jpg`, the same file as the Quadrantids `site/profile.jpg` (nerdlogic atom, never the personal photo) | nerdlogic's own mark; artwork maker not recorded | On branch |
 | Voice | OmniVoice clone of Sandesh's own voice from `audio/takes/ref.wav` | AI voice clone; needs disclosure | **Not voiced yet** |
 | Music | Synth marimba score made in code by `tools/finish.py` | Made in the repo, no outside source | On branch, never heard |
-| SFX | 12 files in `audio/sfx/` ("earshot-bank foley" per `tools/finish.py`); none of them is in main's CC0 `assets/sfx` folders | **Unknown**: no source or licence recorded anywhere in the repo | On branch |
+| SFX | 12 files in `audio/sfx/` ("earshot-bank foley" per `tools/finish.py`); none of them is in main's CC0 `assets/sfx` folders | Earshot bank (`earshot make`, MIT, code-synthesised, no third-party samples): licence-clean. Recorded 23 Dec | On branch |
 
 ## 3. Fact sources (as the brief gives them, checked there 12 Dec 2026)
 - PRS Legislative Research, Union Budget 2026-27 Analysis (total expenditure ₹53,47,315 crore, interest ₹14,03,972 crore = 26.3%): https://prsindia.org/files/budget/budget_parliament/2026/Union_Budget_Analysis-2026-27.pdf
@@ -68,23 +68,21 @@ Budget 2027-28 expected 1 Feb 2027, 11 AM, reported, not yet official (Economic 
 ₹99 / ₹26 / ₹23 a day is our own division, for illustration only. Nobody gets this as cash, and state budgets are separate.
 ये हिसाब समझने के लिए है, निवेश सलाह नहीं।
 
-🤖 All 10 video clips are AI-generated (Grok Imagine image-to-video), cropped and animated. Three come from AI images (ledger, calculator, coins). Illustrative, not real footage. The ₹23 a day is all central capital spending (roads, rail, defence and more), not roads alone. Voice: AI clone of my own voice.
+🤖 All video clips are AI-generated (Grok Imagine image-to-video), cropped and animated. Seven clips are used; three come from AI images (ledger, calculator, coins) and four from CC-licensed photos (credited below). Illustrative, not real footage. The ₹23 a day is all central capital spending (roads, rail, defence and more), not roads alone. Voice: AI clone of my own voice.
 
 Clips adapted from:
-1. "New Parliament House, New Delhi" by Ashwin Kumar, CC BY-SA 2.0 (Flickr) https://www.flickr.com/photos/34501870@N00/53400940009
-2. "Busy New Delhi railway station" by David Lisbona, CC BY 2.0 (Flickr) https://www.flickr.com/photos/72356975@N00/50692479
-3. "Stall in Pink" by Meena Kadri, CC BY 2.0 (Flickr) https://www.flickr.com/photos/56252733@N00/2176627371
-4. "National highway india" by Imjha1, CC0 (Wikimedia Commons) https://commons.wikimedia.org/w/index.php?curid=157257601
-5. "Indian Railways" by Bhavishya Goel, CC BY 2.0 (Flickr) https://www.flickr.com/photos/103799582@N02/16272240279
-6. "Roadside, tea stall.. [India]" by Sourabh Massey, CC BY-SA 2.0 (Flickr) https://www.flickr.com/photos/29367605@N02/4033842585
+1. "Busy New Delhi railway station" by David Lisbona, CC BY 2.0 (Flickr) https://www.flickr.com/photos/72356975@N00/50692479
+2. "National highway india" by Imjha1, CC0 (Wikimedia Commons) https://commons.wikimedia.org/w/index.php?curid=157257601
+3. "Indian Railways" by Bhavishya Goel, CC BY 2.0 (Flickr) https://www.flickr.com/photos/103799582@N02/16272240279
+4. "Roadside, tea stall.. [India]" by Sourabh Massey, CC BY-SA 2.0 (Flickr) https://www.flickr.com/photos/29367605@N02/4033842585
 Adapted clips from CC BY-SA images are shared under the same licence.
 ```
 
-The block is 1,979 characters (counted by script), under Instagram's 2,200-character comment limit.
+The block is 1,808 characters (counted by script), under Instagram's 2,200-character comment limit.
 
-## 6. Alt text (from `caption.md` on the branch, 944 characters, limit 1,000)
+## 6. Alt text (from `caption.md` on the branch, 846 characters, limit 1,000)
 
-A 60-second vertical Hindi explainer in a red account-book style: ruled cream ledger slips, rubber stamps and stitched tags over AI video of India. Over a golden Parliament emblem at night a counter rolls up to ₹53 लाख करोड़, last year's Budget spending, and asks how much is yours each day. A slip says "पिछले साल का हिसाब" over a station crowd; over a calculator and coins the total is divided by about 148 crore people: about ₹36,200 a year, and a stamp "लगभग ₹99 रोज़" over a chai stall. At a shop the ₹99 is struck out with a "नकद नहीं" stamp. A ₹100 strip splits over the golden emblem and ₹26 slides out as interest, ₹14 lakh crore a year. Over a highway and a train, capital spending gets about ₹23 a day, and slips say "सिर्फ़ केंद्र का ख़र्च". It ends on the nerdlogic.co logo with Like, Share, Subscribe. A label says the scenes are AI and illustrative.
+A 60-second vertical Hindi explainer in a red account-book style: ruled cream ledger slips, rubber stamps and stitched tags over AI-generated video of India. It opens on hands sorting coins while a counter rolls up to ₹53 लाख करोड़, last year's Budget spending, and asks how much is yours each day. A slip says "पिछले साल का हिसाब" over a station crowd, a road and a chai pour; over a calculator the total is divided by about 148 crore people: about ₹36,200 a year, and a stamp reads "लगभग ₹99 रोज़". The ₹99 is struck out with a "नकद नहीं" stamp. A ₹100 strip splits and ₹26 slides out as interest, ₹14 lakh crore a year. Over a night train and a highway, capital spending gets about ₹23 a day, and slips say "सिर्फ़ केंद्र का ख़र्च". It ends on the nerdlogic.co logo with Like, Share, Subscribe. A label says the scenes are AI and illustrative.
 
 (Copied from the staged `caption.md`; nothing has been rendered. Fix it to match the delivered reel, and add the FY28 figures if it is posted after the speech.)
 
@@ -107,3 +105,7 @@ A 60-second vertical Hindi explainer in a red account-book style: ruled cream le
 9. At posting (done elsewhere, not in Duet): turn on the platform's AI-generated label as well as the caption line.
 10. Proofread every Devanagari line in section 4 and on the rendered frames exactly as it will appear.
 11. Pick one first comment: this sheet's section 5 or the one in `caption.md`. If you keep the `caption.md` one, consider the fuller author names from section 1.
+
+
+## Sound effects (licence record)
+The 12 files in `audio/sfx/` come from the earshot bank (`earshot make`, Leonxlnx/earshot, MIT): code-synthesised sounds, no model and no recorded third-party samples, so no attribution or licence conflict (see `docs/AUDIO-EARSHOT-OPENVERSE.md`). The score is synthesised in `tools/finish.py`. Voice: AI clone of the creator's voice (OmniVoice).
