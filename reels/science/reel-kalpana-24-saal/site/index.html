@@ -239,7 +239,7 @@ ovEl(0, DUR + .1, life, function (t, e) {
   var nodes = [];
   P.forEach(function (p, i) {
     var cx = 128 + i * 256, d = SV('circle', { cx: cx, cy: 40, r: 14, fill: '#05081a', stroke: '#ffb347', 'stroke-width': 5 }, svg);
-    var tx = H('div', null, '<div class="mono" style="font-size:24px;color:#7fd8f5">' + p[0] + '</div><div class="serif" style="font-size:46px;line-height:1.15">' + p[1] + '</div><div class="sans" style="font-size:27px;color:#d8ddee;line-height:1.25">' + p[2] + '</div>', 'position:absolute;left:' + (cx - 125) + 'px;top:78px;width:250px;text-align:center;text-shadow:0 3px 12px rgba(0,0,0,.95);background:rgba(5,8,26,.55);padding:8px 4px', box);
+    var tx = H('div', null, '<div class="mono" style="font-size:24px;color:#7fd8f5;margin-bottom:10px">' + p[0] + '</div><div class="serif" style="font-size:46px;line-height:1.15">' + p[1] + '</div><div class="sans" style="font-size:27px;color:#d8ddee;line-height:1.25">' + p[2] + '</div>', 'position:absolute;left:' + (cx - 125) + 'px;top:78px;width:250px;text-align:center;text-shadow:0 3px 12px rgba(0,0,0,.95);background:rgba(5,8,26,.55);padding:8px 4px', box);
     nodes.push([d, tx]);
   });
   ovEl(t0, t1, box, function (t, e) {
@@ -281,21 +281,21 @@ ovEl(0, DUR + .1, life, function (t, e) {
 (function () {
   var t0 = sa(8), t1 = sb(9) + .05, a = Math.max(t0 + .1, WF('g4', 'रोबोटिक', 21) - .4);
   var box = H('div', null, null, 'left:150px;top:600px;width:768px;height:420px');
-  var svg = SV('svg', { width: 768, height: 420, viewBox: '0 0 768 420' }, box); svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
+  var svg = SV('svg', { width: 768, height: 420, viewBox: '0 0 768 420' }, box); svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 0 7px rgba(5,8,26,.95)) drop-shadow(0 0 3px rgba(5,8,26,.9))';
   SV('rect', { x: 0, y: 360, width: 150, height: 14, fill: '#9aa4c7' }, svg);
   var g1 = SV('g', { transform: 'translate(70 360)' }, svg), arm1 = SV('line', { x1: 0, y1: 0, x2: 0, y2: -190, stroke: '#eef1f8', 'stroke-width': 12, 'stroke-linecap': 'round' }, g1);
   var g2 = SV('g', { transform: 'translate(0 -190)' }, g1); SV('circle', { cx: 0, cy: 0, r: 15, fill: '#ffb347' }, g2); SV('line', { x1: 0, y1: 0, x2: 0, y2: -170, stroke: '#eef1f8', 'stroke-width': 10, 'stroke-linecap': 'round' }, g2);
   var g3 = SV('g', { transform: 'translate(0 -170)' }, g2); SV('circle', { cx: 0, cy: 0, r: 12, fill: '#ffb347' }, g3); SV('line', { x1: 0, y1: 0, x2: 0, y2: -84, stroke: '#7fd8f5', 'stroke-width': 8, 'stroke-linecap': 'round' }, g3);
   SV('circle', { cx: 0, cy: 0, r: 5, fill: '#ffd89a' }, g3);
-  var tl = H('div', 'serif', 'रोबोटिक आर्म चलाना<br><span style="color:#ffb347">उन्हीं की ज़िम्मेदारी</span>', 'position:absolute;left:0;top:-250px;width:768px;font-size:56px;text-shadow:0 4px 16px rgba(0,0,0,.85)', box);
+  var tl = H('div', 'serif', 'रोबोटिक आर्म चलाना<br><span style="color:#ffb347">उन्हीं की ज़िम्मेदारी</span>', 'position:absolute;left:0;top:-250px;width:768px;box-sizing:border-box;padding:8px 18px;background:rgba(5,8,26,.66);border-radius:10px;font-size:56px;text-shadow:0 4px 16px rgba(0,0,0,.85)', box);
   var days = H('div', null, null, 'position:absolute;left:260px;top:240px;width:500px', box);
-  H('div', 'lab', 'मिशन के 16 दिन', 'margin-bottom:12px;font-size:30px;color:#ffd89a;background:rgba(5,8,26,.72);display:inline-block;padding:4px 12px;border-radius:6px', days);
-  var row = H('div', null, null, 'display:flex;gap:6px', days), cells = []; for (var d = 0; d < 16; d++) cells.push(H('i', null, null, 'display:block;width:26px;height:34px;border:2px solid rgba(238,241,248,.5);', row));
+  H('div', 'lab', 'मिशन के 16 दिन', 'margin-bottom:12px;font-size:36px;color:#ffd89a;background:rgba(5,8,26,.78);display:inline-block;padding:4px 12px;border-radius:6px', days);
+  var row = H('div', null, null, 'display:flex;gap:6px', days), cells = []; for (var d = 0; d < 16; d++) cells.push(H('i', null, null, 'display:block;width:28px;height:40px;background:rgba(5,8,26,.55);border:2px solid rgba(238,241,248,.75);', row));
   ovEl(t0, t1, box, function (t, e) {
     var x = eo(u(t, a, a + .5)); e.style.opacity = x; fadeOut(e, t, t1, .25);
     var s1 = 32 + 18 * Math.sin((t - a) * .9), s2 = -40 + 34 * Math.sin((t - a) * 1.25 + 1), s3 = 55 * Math.sin((t - a) * 1.7 + 2);
     g1.setAttribute('transform', 'translate(70 360) rotate(' + s1 + ')'); g2.setAttribute('transform', 'translate(0 -190) rotate(' + s2 + ')'); g3.setAttribute('transform', 'translate(0 -170) rotate(' + s3 + ')');
-    var n = Math.floor(16 * eio(u(t, a + .5, a + 4.0)) + 1e-6); cells.forEach(function (c, i) { c.style.background = i < n ? '#ffb347' : 'transparent'; c.style.borderColor = i < n ? '#ffb347' : 'rgba(238,241,248,.5)'; });
+    var n = Math.floor(16 * eio(u(t, a + .5, a + 4.0)) + 1e-6); cells.forEach(function (c, i) { c.style.background = i < n ? '#ffb347' : 'rgba(5,8,26,.55)'; c.style.borderColor = i < n ? '#ffb347' : 'rgba(238,241,248,.75)'; });
   });
 })();
 // 10-12: second flight — 16 Jan 2003, seven crew, 80+ experiments (counter)
@@ -307,7 +307,7 @@ ovEl(0, DUR + .1, life, function (t, e) {
   var box = H('div', null, null, 'left:150px;top:600px;width:768px;height:380px'); var rows = [];
   crew.forEach(function (n, i) { var r = H('div', null, '<span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:' + (i === 4 ? '#ffb347' : '#7fd8f5') + ';margin-right:18px;vertical-align:middle"></span><span class="sans" style="font-size:34px;font-weight:700;color:' + (i === 4 ? '#ffd89a' : '#eef1f8') + '">' + n + '</span>', 'position:absolute;left:-14px;top:' + (i * 50) + 'px;padding:2px 16px 2px 14px;background:rgba(5,8,26,.72);border-radius:6px;text-shadow:0 2px 10px rgba(0,0,0,.95)', box); rows.push(r); });
   var cnt = H('div', null, '<div class="serif" style="font-size:132px;line-height:1;color:#ffb347"><span id="exn" style="display:inline-block;line-height:1">0</span><span style="font-size:70px">+</span></div><div class="sans" style="font-size:40px;color:#ffffff;margin-top:16px;background:rgba(5,8,26,.72);display:inline-block;padding:2px 14px;border-radius:6px">प्रयोग</div>', 'position:absolute;left:520px;top:30px;width:248px;text-align:right;text-shadow:0 4px 16px rgba(0,0,0,.9)', box);
-  var tag = H('div', 'mono', '7 · क्रू', 'position:absolute;left:520px;top:262px;width:248px;text-align:right;font-size:34px;font-weight:700;color:#bfeaff;text-shadow:0 2px 10px rgba(0,0,0,.95)', box); tag.style.fontFamily = 'ND,sans-serif';
+  var tag = H('div', 'mono', '7 · क्रू', 'position:absolute;left:520px;top:256px;width:248px;text-align:right;font-size:42px;font-weight:700;color:#d6f2ff;background:rgba(5,8,26,.7);border-radius:6px;padding:2px 12px;box-sizing:border-box;text-shadow:0 2px 10px rgba(0,0,0,.95)', box); tag.style.fontFamily = 'ND,sans-serif';
   ovEl(t0, t1, box, function (t, e) {
     var x = eo(u(t, a + .2, a + .7)); e.style.opacity = x; fadeOut(e, t, t1, .25);
     rows.forEach(function (r, i) { var k = eo(u(t, a + .4 + i * .28, a + .75 + i * .28)); r.style.opacity = k; r.style.transform = 'translateX(' + ((1 - k) * -18) + 'px)'; });
