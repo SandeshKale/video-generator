@@ -4,3 +4,5 @@ Unblock: share the 12 mp4 "Anyone with the link: Viewer" (or push them to clips/
 Prepared clip-independent: script.md, style.md, assembly.json, overlays.md, caption.md, voice-plan.md, qa/reroll-prompts.md, tools/check_clips.sh, build.sh. Not done: voice, page, render, any QC verdicts, scorecard.
 
 Retry 23 Dec (afternoon): shot01 and shot12 again returned sign-in HTML (920,005 / 919,909 B). Dates re-checked by search (tier B): Eid ~10 Mar 2027, Holi 22 or 23 Mar 2027; script updated to say so. docs/SEMANTIC-CLIP-QC.md exists on claude/semantic-clip-qc; not applied (no clips).
+
+Retry 23 Dec (evening): all 12 fetches again returned sign-in HTML (919,153–920,392 B); no mp4 on the remote branch. Nothing new buildable.
