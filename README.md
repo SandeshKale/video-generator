@@ -145,6 +145,13 @@ Output is always **60fps H.264** (`libx264`, `yuv420p`, `crf 18`, `+faststart`),
 
 ---
 
+### Clip QC gate (mandatory before assembly)
+```bash
+python3 scripts/semantic_clip_qc.py path/to/clips --out qa/semantic-qc                       # frames + contact sheet + review prompt
+python3 scripts/semantic_clip_qc.py path/to/clips --out qa/semantic-qc --review review.json  # PASS / RE-ROLL / PENDING_REVIEW as JSON
+```
+Every clip needs a PASS before it goes into a reel. Details and the JSON schema: [`docs/SEMANTIC-CLIP-QC.md`](docs/SEMANTIC-CLIP-QC.md).
+
 ## 🛠 Building a reel from source
 
 Every generated reel's `reel.html` is a **generated file** — never

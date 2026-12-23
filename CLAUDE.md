@@ -55,6 +55,8 @@ window.__seek = function(t) {
 Full detail and the reasoning behind it is in `assets/ATTRIBUTION.md` under
 "Using `animations/*` with the render pipeline".
 
+**MANDATORY GATE before any assembly (user, 23 Dec 2026): every video clip must have a PASS from `scripts/semantic_clip_qc.py` before it goes into a reel, GIF or video. See "STANDING RULE — semantic clip QC" at the end of this file and `docs/SEMANTIC-CLIP-QC.md`.**
+
 ## Every reel needs its own visual identity — hard, non-negotiable rule
 
 `reel-openai-loop-method` was first built by copying
@@ -1937,3 +1939,15 @@ A 57-line Agent Skill for making a short film from an open brief with custom cod
 - **Deliver what you saw:** verify the delivered file by measurement (clean decode, exact length, A/V sync, headroom) and by eye on frames decoded from that file; report unheard audio as unheard. Useful commands: `ffmpeg -v error -xerror -i film.mp4 -map 0:v:0 -map 0:a:0 -f null -` (silent when clean), `ffmpeg -i film.mp4 -vf "fps=2,scale=480:-1,tile=6x5" -frames:v 1 sheet.png` (frame sheet), and note that **an encoded AAC track can peak higher than the WAV it came from** — measure the delivered file (we already do with earshot/ebur128).
 - **Hardware facts (for a GPU box, not this one):** headless EGL opens the CPU renderer (llvmpipe) unless a vendor JSON for `libEGL_nvidia.so.0` is set via `__EGL_VENDOR_LIBRARY_FILENAMES` and `LD_LIBRARY_PATH=/usr/lib64-nvidia` (0.39 ms vs 66 ms a 1080p frame in their test); a declared-but-unread shader uniform is compiled away and binding it by name fails. Their companion `JamesDimachkie/colab-gpu` rents a Colab GPU for renders (untried here).
 - It leaves look, sound and pacing to the maker; it is not a style template, so it does not replace the Lemo style record or our identity rules.
+
+## STANDING RULE — semantic clip QC is a MANDATORY pre-assembly gate (user, 23 Dec 2026)
+No clip goes into assembly (page, Blender film, ffmpeg concat, GIF) until it has a **PASS** from `scripts/semantic_clip_qc.py`. Full usage, JSON schema and a tested example: `docs/SEMANTIC-CLIP-QC.md`.
+1. **Run it on every clip** (AI-generated, stock, or the creator's own) as soon as the clip arrives: `python3 scripts/semantic_clip_qc.py <clips dir|file> --out reels/<cat>/<reel>/qa/semantic-qc`. It extracts START / MID / END plus the fastest-motion second, builds a labelled contact sheet, runs objective checks (decode, black bars, frozen stretches, jumps) and writes a review prompt.
+2. **Review the pictures** (Claude with the image viewer, at 1:1 as well as the sheet, or a person) against the seven checklist items: warped face/hands, floating feet, contact shadows and light direction, physics (gravity/momentum/optics), likeness/logo/text errors, ultrarealism, temporal morphing. Record every answer in `review.json` (a note naming the timestamp is required whenever an item fails), then run the verifier again with `--review`.
+3. **Verdicts:** `PASS` = admitted. `RE-ROLL` = the clip must be regenerated or replaced, never "fixed in the edit" to hide the defect; the new file needs a new review (reviews are bound to the file's sha256). `PENDING_REVIEW` = not a pass: the clip stays out until reviewed. Exit code `0` means every clip passed; use it as the gate in build scripts.
+4. **Keep the evidence:** commit `qa/semantic-qc/semantic_qc.json` (and the contact sheets when small) with the reel, and quote the PASS count in the delivery message. A reel that used a clip without a PASS is not shippable, whatever the other scores say.
+5. A deliberate hold (a clip meant to be nearly still) is passed with `--allow-static` and named in the reel notes; it does not waive the other checks.
+6. The script only prepares and records: it never looks at pictures itself, and a PASS is only as good as the review behind it. Do not write a review you did not do.
+
+## STANDING RULE — earshot is trusted for voice QC (user, 23 Dec 2026)
+Voice QC by **earshot** is accepted. Do not block a reel on re-auditioning the voice beyond that: run the earshot checks that this environment supports, report their result, and carry on. (Report honestly which earshot commands actually ran; if earshot could not run, say so instead of claiming a result. Voice pronunciation of brand/number lines may still be flagged as a note, but it is not a blocking gate.) This supersedes the older "voice and mix not auditioned, needs a human listen" wording as a *blocker*; keep stating plainly what was and was not measured.
