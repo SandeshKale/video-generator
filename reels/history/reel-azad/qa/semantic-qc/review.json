@@ -1,0 +1,482 @@
+{
+ "azad-shot01.mp4": {
+  "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "generic royal-arms crest, no readable text or real logo"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "azad-shot02.mp4": {
+  "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "azad-shot03.mp4": {
+  "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "azad-shot05.mp4": {
+  "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "azad-shot07.mp4": {
+  "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "azad-shot09.mp4": {
+  "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "azad-shot09r.mp4": {
+  "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "reversed + mirrored empty-path clip: camera pulls back, leaves/mist natural; no people"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "azad-shot12.mp4": {
+  "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "azad-shot14.mp4": {
+  "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Ashoka chakra drawn correctly (24 spokes), no text; a tiny dark speck at the pole-top edge near 3 s, not a defect"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "azad-shot15.mp4": {
+  "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "azad-shot17.mp4": {
+  "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "azad-shot22-trim.mp4": {
+  "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people/hands in frame"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "generic royal-arms crest, no readable text; first 1.7 s (morph) already trimmed away"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ }
+}

@@ -1,0 +1,1261 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-23T09:20:00Z",
+ "out_dir": "reels/history/reel-azad/qa/semantic-qc",
+ "summary": {
+  "clips": 12,
+  "PASS": 12,
+  "RE-ROLL": 0,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "azad-shot01.mp4",
+   "path": "/tmp/az/gate/azad-shot01.mp4",
+   "sha256": "32e1622c72a09f74eb191ff662e47d8c6014d6d4c115ba4dff390e23dc3b2237",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 12.75/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 12.75,
+    "median_diff": 13.82,
+    "fastest_second": {
+     "start_s": 4.17,
+     "end_s": 5.17,
+     "mean_diff": 16.78
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/history/reel-azad/qa/semantic-qc/azad-shot01/start.png",
+    "mid": "reels/history/reel-azad/qa/semantic-qc/azad-shot01/mid.png",
+    "end": "reels/history/reel-azad/qa/semantic-qc/azad-shot01/end.png",
+    "fast": [
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot01/fast_1.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot01/fast_2.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot01/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.17,
+     5.17
+    ]
+   },
+   "contact_sheet": "reels/history/reel-azad/qa/semantic-qc/azad-shot01/contact-sheet.png",
+   "review_prompt": "reels/history/reel-azad/qa/semantic-qc/azad-shot01/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "generic royal-arms crest, no readable text or real logo"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "azad-shot02.mp4",
+   "path": "/tmp/az/gate/azad-shot02.mp4",
+   "sha256": "6c676a524a15885a33653437c693ee43036347d178417e5f474aa24b7e5bbc74",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.91/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.91,
+    "median_diff": 4.91,
+    "fastest_second": {
+     "start_s": 0.83,
+     "end_s": 1.83,
+     "mean_diff": 5.73
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/history/reel-azad/qa/semantic-qc/azad-shot02/start.png",
+    "mid": "reels/history/reel-azad/qa/semantic-qc/azad-shot02/mid.png",
+    "end": "reels/history/reel-azad/qa/semantic-qc/azad-shot02/end.png",
+    "fast": [
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot02/fast_1.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot02/fast_2.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot02/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.83,
+     1.83
+    ]
+   },
+   "contact_sheet": "reels/history/reel-azad/qa/semantic-qc/azad-shot02/contact-sheet.png",
+   "review_prompt": "reels/history/reel-azad/qa/semantic-qc/azad-shot02/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "azad-shot03.mp4",
+   "path": "/tmp/az/gate/azad-shot03.mp4",
+   "sha256": "25da0a00f9306fe38acb7e68538d621255855da0cb3fc8e455b125f4f8e884d7",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 14.94/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 14.94,
+    "median_diff": 15.33,
+    "fastest_second": {
+     "start_s": 1.67,
+     "end_s": 2.67,
+     "mean_diff": 16.53
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/history/reel-azad/qa/semantic-qc/azad-shot03/start.png",
+    "mid": "reels/history/reel-azad/qa/semantic-qc/azad-shot03/mid.png",
+    "end": "reels/history/reel-azad/qa/semantic-qc/azad-shot03/end.png",
+    "fast": [
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot03/fast_1.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot03/fast_2.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot03/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.67,
+     2.67
+    ]
+   },
+   "contact_sheet": "reels/history/reel-azad/qa/semantic-qc/azad-shot03/contact-sheet.png",
+   "review_prompt": "reels/history/reel-azad/qa/semantic-qc/azad-shot03/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "azad-shot05.mp4",
+   "path": "/tmp/az/gate/azad-shot05.mp4",
+   "sha256": "c970423d69afdbeb7926e7f69d06bb8f384853a6583fc82d157f3e4c12dd3672",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.13/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.13,
+    "median_diff": 7.87,
+    "fastest_second": {
+     "start_s": 3.33,
+     "end_s": 4.33,
+     "mean_diff": 9.21
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/history/reel-azad/qa/semantic-qc/azad-shot05/start.png",
+    "mid": "reels/history/reel-azad/qa/semantic-qc/azad-shot05/mid.png",
+    "end": "reels/history/reel-azad/qa/semantic-qc/azad-shot05/end.png",
+    "fast": [
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot05/fast_1.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot05/fast_2.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot05/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.33,
+     4.33
+    ]
+   },
+   "contact_sheet": "reels/history/reel-azad/qa/semantic-qc/azad-shot05/contact-sheet.png",
+   "review_prompt": "reels/history/reel-azad/qa/semantic-qc/azad-shot05/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "azad-shot07.mp4",
+   "path": "/tmp/az/gate/azad-shot07.mp4",
+   "sha256": "d5a25ebe1b9c3846e7d76d72a70273d63e5d39947828a434f4d7b32d1782d1b9",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 5.72/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 5.72,
+    "median_diff": 5.81,
+    "fastest_second": {
+     "start_s": 2.0,
+     "end_s": 3.0,
+     "mean_diff": 8.15
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/history/reel-azad/qa/semantic-qc/azad-shot07/start.png",
+    "mid": "reels/history/reel-azad/qa/semantic-qc/azad-shot07/mid.png",
+    "end": "reels/history/reel-azad/qa/semantic-qc/azad-shot07/end.png",
+    "fast": [
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot07/fast_1.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot07/fast_2.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot07/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.0,
+     3.0
+    ]
+   },
+   "contact_sheet": "reels/history/reel-azad/qa/semantic-qc/azad-shot07/contact-sheet.png",
+   "review_prompt": "reels/history/reel-azad/qa/semantic-qc/azad-shot07/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "azad-shot09.mp4",
+   "path": "/tmp/az/gate/azad-shot09.mp4",
+   "sha256": "b2acfe7edba83d46b912bfe1c02fe6b23d935e91e5819343ddb97d1d25baf075",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 7.73/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 7.73,
+    "median_diff": 7.65,
+    "fastest_second": {
+     "start_s": 3.5,
+     "end_s": 4.5,
+     "mean_diff": 9.3
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/history/reel-azad/qa/semantic-qc/azad-shot09/start.png",
+    "mid": "reels/history/reel-azad/qa/semantic-qc/azad-shot09/mid.png",
+    "end": "reels/history/reel-azad/qa/semantic-qc/azad-shot09/end.png",
+    "fast": [
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot09/fast_1.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot09/fast_2.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot09/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.5,
+     4.5
+    ]
+   },
+   "contact_sheet": "reels/history/reel-azad/qa/semantic-qc/azad-shot09/contact-sheet.png",
+   "review_prompt": "reels/history/reel-azad/qa/semantic-qc/azad-shot09/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "azad-shot09r.mp4",
+   "path": "/tmp/az/gate/azad-shot09r.mp4",
+   "sha256": "2ee935d7bd26846d1afb644750050e8ca64756d0b4f2cdbf5582c54878becd07",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 7.72/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 7.72,
+    "median_diff": 7.64,
+    "fastest_second": {
+     "start_s": 1.5,
+     "end_s": 2.5,
+     "mean_diff": 9.29
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/history/reel-azad/qa/semantic-qc/azad-shot09r/start.png",
+    "mid": "reels/history/reel-azad/qa/semantic-qc/azad-shot09r/mid.png",
+    "end": "reels/history/reel-azad/qa/semantic-qc/azad-shot09r/end.png",
+    "fast": [
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot09r/fast_1.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot09r/fast_2.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot09r/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.5,
+     2.5
+    ]
+   },
+   "contact_sheet": "reels/history/reel-azad/qa/semantic-qc/azad-shot09r/contact-sheet.png",
+   "review_prompt": "reels/history/reel-azad/qa/semantic-qc/azad-shot09r/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "reversed + mirrored empty-path clip: camera pulls back, leaves/mist natural; no people"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "azad-shot12.mp4",
+   "path": "/tmp/az/gate/azad-shot12.mp4",
+   "sha256": "eaa7bc5d3165eac4358cc08cc8ca674113a4a6d7e40824144d113ebfc3f187c8",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 7.84/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 7.84,
+    "median_diff": 7.8,
+    "fastest_second": {
+     "start_s": 2.25,
+     "end_s": 3.25,
+     "mean_diff": 9.74
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/history/reel-azad/qa/semantic-qc/azad-shot12/start.png",
+    "mid": "reels/history/reel-azad/qa/semantic-qc/azad-shot12/mid.png",
+    "end": "reels/history/reel-azad/qa/semantic-qc/azad-shot12/end.png",
+    "fast": [
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot12/fast_1.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot12/fast_2.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot12/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.25,
+     3.25
+    ]
+   },
+   "contact_sheet": "reels/history/reel-azad/qa/semantic-qc/azad-shot12/contact-sheet.png",
+   "review_prompt": "reels/history/reel-azad/qa/semantic-qc/azad-shot12/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "azad-shot14.mp4",
+   "path": "/tmp/az/gate/azad-shot14.mp4",
+   "sha256": "4ba718b9714e9f682856c75e186efda51272713e54c9bc02f09c0c94e607f7ba",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 19.29/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 19.29,
+    "median_diff": 18.24,
+    "fastest_second": {
+     "start_s": 5.0,
+     "end_s": 6.0,
+     "mean_diff": 28.97
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/history/reel-azad/qa/semantic-qc/azad-shot14/start.png",
+    "mid": "reels/history/reel-azad/qa/semantic-qc/azad-shot14/mid.png",
+    "end": "reels/history/reel-azad/qa/semantic-qc/azad-shot14/end.png",
+    "fast": [
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot14/fast_1.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot14/fast_2.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot14/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.0,
+     6.0
+    ]
+   },
+   "contact_sheet": "reels/history/reel-azad/qa/semantic-qc/azad-shot14/contact-sheet.png",
+   "review_prompt": "reels/history/reel-azad/qa/semantic-qc/azad-shot14/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "Ashoka chakra drawn correctly (24 spokes), no text; a tiny dark speck at the pole-top edge near 3 s, not a defect"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "azad-shot15.mp4",
+   "path": "/tmp/az/gate/azad-shot15.mp4",
+   "sha256": "f4e23d6488fad552851670a332a434319287c3361414cef7a91beb8ce86b60a9",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.18/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.18,
+    "median_diff": 8.12,
+    "fastest_second": {
+     "start_s": 5.0,
+     "end_s": 6.0,
+     "mean_diff": 9.56
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/history/reel-azad/qa/semantic-qc/azad-shot15/start.png",
+    "mid": "reels/history/reel-azad/qa/semantic-qc/azad-shot15/mid.png",
+    "end": "reels/history/reel-azad/qa/semantic-qc/azad-shot15/end.png",
+    "fast": [
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot15/fast_1.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot15/fast_2.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot15/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.0,
+     6.0
+    ]
+   },
+   "contact_sheet": "reels/history/reel-azad/qa/semantic-qc/azad-shot15/contact-sheet.png",
+   "review_prompt": "reels/history/reel-azad/qa/semantic-qc/azad-shot15/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "azad-shot17.mp4",
+   "path": "/tmp/az/gate/azad-shot17.mp4",
+   "sha256": "08470c2ac4854c26660bc45228cc6ec2d9720a9592fbc5e08edd4d97680d1b07",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.00/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.0,
+    "median_diff": 4.72,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 12.95
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/history/reel-azad/qa/semantic-qc/azad-shot17/start.png",
+    "mid": "reels/history/reel-azad/qa/semantic-qc/azad-shot17/mid.png",
+    "end": "reels/history/reel-azad/qa/semantic-qc/azad-shot17/end.png",
+    "fast": [
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot17/fast_1.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot17/fast_2.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot17/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "reels/history/reel-azad/qa/semantic-qc/azad-shot17/contact-sheet.png",
+   "review_prompt": "reels/history/reel-azad/qa/semantic-qc/azad-shot17/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "azad-shot22-trim.mp4",
+   "path": "/tmp/az/gate/azad-shot22-trim.mp4",
+   "sha256": "8832d3a98ade00c293c9852b681354bbeccaaa6ef663b09abe70bec8c0444e81",
+   "duration_s": 4.333,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 4.33 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 10.51/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 10.51,
+    "median_diff": 10.73,
+    "fastest_second": {
+     "start_s": 1.17,
+     "end_s": 2.17,
+     "mean_diff": 11.48
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/history/reel-azad/qa/semantic-qc/azad-shot22-trim/start.png",
+    "mid": "reels/history/reel-azad/qa/semantic-qc/azad-shot22-trim/mid.png",
+    "end": "reels/history/reel-azad/qa/semantic-qc/azad-shot22-trim/end.png",
+    "fast": [
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot22-trim/fast_1.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot22-trim/fast_2.png",
+     "reels/history/reel-azad/qa/semantic-qc/azad-shot22-trim/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.17,
+     2.17
+    ]
+   },
+   "contact_sheet": "reels/history/reel-azad/qa/semantic-qc/azad-shot22-trim/contact-sheet.png",
+   "review_prompt": "reels/history/reel-azad/qa/semantic-qc/azad-shot22-trim/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (viewed 1:1 contact sheets, start/mid/end + fastest second)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people/hands in frame"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "generic royal-arms crest, no readable text; first 1.7 s (morph) already trimmed away"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}

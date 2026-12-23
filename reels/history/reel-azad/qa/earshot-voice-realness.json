@@ -1,0 +1,108 @@
+{
+ "path": "audio/voice.wav",
+ "duration": 60.0,
+ "p_real": 0.616,
+ "verdict": "uncertain",
+ "why": "1 of 15 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.5",
+ "evidence": [
+  "evidence below is from the most real-sounding window, 0:00.00-0:04.00 (p_real 0.86)",
+  "CLAP head (decides p_real): score +1.6 (toward real); closest reference prompt 'a cheap synthesized beep' (synth side, cos 0.03; best on the other side 'a real recording made with a microphone', cos -0.01; prompt cosines are weak context, not the decision)"
+ ],
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 4.0,
+   "p_real": 0.86,
+   "verdict": "real or pro-produced"
+  },
+  {
+   "start": 4.0,
+   "end": 8.0,
+   "p_real": 0.644,
+   "verdict": "uncertain"
+  },
+  {
+   "start": 8.0,
+   "end": 12.0,
+   "p_real": 0.7,
+   "verdict": "uncertain"
+  },
+  {
+   "start": 12.0,
+   "end": 16.0,
+   "p_real": 0.787,
+   "verdict": "real or pro-produced"
+  },
+  {
+   "start": 16.0,
+   "end": 20.0,
+   "p_real": 0.633,
+   "verdict": "uncertain"
+  },
+  {
+   "start": 20.0,
+   "end": 24.0,
+   "p_real": 0.531,
+   "verdict": "uncertain"
+  },
+  {
+   "start": 24.0,
+   "end": 28.0,
+   "p_real": 0.51,
+   "verdict": "uncertain"
+  },
+  {
+   "start": 28.0,
+   "end": 32.0,
+   "p_real": 0.579,
+   "verdict": "uncertain"
+  },
+  {
+   "start": 32.0,
+   "end": 36.0,
+   "p_real": 0.636,
+   "verdict": "uncertain"
+  },
+  {
+   "start": 36.0,
+   "end": 40.0,
+   "p_real": 0.594,
+   "verdict": "uncertain"
+  },
+  {
+   "start": 40.0,
+   "end": 44.0,
+   "p_real": 0.814,
+   "verdict": "real or pro-produced"
+  },
+  {
+   "start": 44.0,
+   "end": 48.0,
+   "p_real": 0.613,
+   "verdict": "uncertain"
+  },
+  {
+   "start": 48.0,
+   "end": 52.0,
+   "p_real": 0.733,
+   "verdict": "uncertain"
+  },
+  {
+   "start": 52.0,
+   "end": 56.0,
+   "p_real": 0.562,
+   "verdict": "uncertain"
+  },
+  {
+   "start": 56.0,
+   "end": 60.0,
+   "p_real": 0.04,
+   "verdict": "likely code-synthesized"
+  }
+ ],
+ "synth_windows": 1,
+ "lean_synth_windows": 1,
+ "p_real_min": 0.04,
+ "summary": "voice.wav: uncertain (p_real 0.62, mean of 15 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 1 of 15 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.5. Leaning synthesized: 0:56.00-1:00.00; 1 at or below the 4 s-window threshold 0.17 (code-synthesized): 0:56.00-1:00.00.",
+ "note": "a long file's p_real is the mean of its window probabilities; its verdict uses file-level thresholds lo 0.4 / hi 0.77 read from held-out long files (119 files, only 23 synthesized: weak calibration). Each window is calibrated on held-out 4 s clips (lo 0.17 / hi 0.77). Windows find stretches made entirely of code synthesis; a code-made layer under a louder real mix is usually missed, so judge the source files and stems too. It hears how a sound sounds, not where it came from (clean pro-synthesized UI tones read as code-synthesized): see eval/realness/RESULTS.md"
+}

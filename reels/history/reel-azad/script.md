@@ -42,3 +42,10 @@ Asset families: AI video footage, DOM data objects, kinetic type, typed ledger/t
 
 ## Voice
 OmniVoice, speed 1.0, cloned from the one liked opening take (`reel-quick-commerce-itna-jaldi/audio/takes3/h1_ref.wav`), `RATEMAX=3.55`, Whisper coverage gate 0.93–1.08, pronunciation terms gate, no pause cutting and no tempo change. Not auditioned by a person.
+
+## Revision 23 Dec 2026 (fix round)
+- **Voice:** g1 re-taken with the hedge "कहते हैं," so the voice, the card ("कहानी मशहूर है") and the caption agree that the courtroom exchange and the 15 lashes are a retold account. All 14 groups ≤ 3.53 words/s (OmniVoice speed 1.0, clone of the liked take; some takes lengthened with OmniVoice's own duration control, never sped up). Large-v3 read-back of g1: "कहते हैं 15 साल का लड़का अदालत पहुचा. जज ने पूछा तुम्हारा नाम?".
+- **Footage:** semantic clip gate (scripts/semantic_clip_qc.py, branch claude/semantic-clip-qc 3649ace6): 12 of 12 assembly clips PASS (`qa/semantic-qc/`). Shot 20 (students, people from behind) is no longer in the cut: slot 7 now plays shot 09 reversed + mirrored (empty tree-lined path). Shot 22 enters at 1.7 s (morph trimmed). Clips re-encoded at 1080×1920 (lanczos + unsharp, crf 34) for a visibly crisper image than the earlier 720 p encode.
+- **Hook:** frame 0 is a saffron flash, the video punches in (scale 1.16→1.0 in 0.7 s), a saffron line wipes across and the "15" counts up with a hit sound on the first beat.
+- **End card:** lime orbit dot around the logo ring, 44 rising embers, pulsing LIKE / SHARE / SUBSCRIBE pills, lighter shade so the courtroom dolly stays visible; logo sting at the last word.
+- **Vow card** now reads exactly as spoken: "ज़िंदा कभी गिरफ़्तार नहीं होऊँगा".

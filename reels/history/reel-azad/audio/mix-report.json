@@ -4,7 +4,7 @@
  "voice_over_rest_db": {
   "median": 24.4,
   "p10": 20.2,
-  "min": 12.5,
+  "min": 14.0,
   "n": 350
  },
  "auditioned": false
