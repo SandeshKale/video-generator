@@ -40,7 +40,7 @@ html,body{width:1080px;height:1920px;background:#1D1712;overflow:hidden}
 #cap .rb b.done{color:var(--salt)}
 #hud{left:150px;top:158px;width:768px;height:64px}
 #aitag{left:150px;top:226px;width:768px;text-align:right}
-#aitag span{display:inline-block;font-family:SE,monospace;font-size:18px;letter-spacing:.06em;color:var(--salt);border:2px solid rgba(251,248,240,.6);padding:4px 10px;background:rgba(29,23,18,.7);white-space:nowrap}
+#aitag span{display:inline-block;font-family:SE,monospace;font-size:19px;letter-spacing:.06em;color:var(--salt);border:2px solid rgba(251,248,240,.6);padding:4px 10px;background:rgba(29,23,18,.7);white-space:nowrap}
 #grain{inset:-40px;opacity:.06;mix-blend-mode:screen;pointer-events:none}
 #flick{inset:0;background:#000;pointer-events:none;opacity:0}
 </style></head>
@@ -196,7 +196,7 @@ function updHud(t) {
 /* ---------- S3 (g3): the route (schematic) with day + km odometer ---------- */
 (function () {
   var a = GS('g3') - .05, c = GE('g3') + .3, T0 = FR('g3', .12), T1 = FR('g3', .92);
-  var p = paper(150, 290, 768, 780);
+  var p = paper(150, 264, 768, 780);
   H('div', 'se', 'SABARMATI → DANDI', 'left:34px;top:26px;font-size:30px;color:var(--ink)', p);
   var svg = SV('<rect x="0" y="0" width="150" height="560" fill="#1F7A8C" opacity=".22"/><path d="M150 0 C 120 120, 170 200, 130 300 C 100 380, 150 460, 120 560" stroke="#1F7A8C" stroke-width="5" fill="none" opacity=".6"/>' +
     '<path id="rt0" d="M470 70 C 520 130, 430 190, 470 250 C 510 310, 400 350, 380 410 C 360 470, 300 490, 230 540" stroke="#1D1712" stroke-opacity=".25" stroke-width="8" stroke-dasharray="2 16" stroke-linecap="round" fill="none"/>' +
@@ -206,7 +206,7 @@ function updHud(t) {
   H('div', 'se', 'ARABIAN SEA', 'left:46px;top:200px;font-size:22px;color:var(--sea);transform:rotate(-90deg);transform-origin:0 0;position:absolute;left:58px;top:420px', p);
   H('div', 'se', 'SABARMATI', 'left:520px;top:118px;font-size:22px;color:var(--ink)', p); H('div', 'se', 'DANDI', 'left:260px;top:636px;font-size:24px;color:var(--ink);white-space:nowrap', p);
   var km = H('div', 'fr', '0', 'left:474px;top:420px;font-size:100px;color:var(--brick);text-align:right;width:240px', p); H('div', 'se', 'KM · ABOUT 385', 'left:420px;top:530px;font-size:22px;color:var(--ink);width:294px;text-align:right', p);
-  H('div', 'se', 'SCHEMATIC ROUTE · NOT TO SCALE', 'left:34px;top:738px;font-size:18px;color:rgba(29,23,18,.7)', p);
+  H('div', 'se', 'SCHEMATIC ROUTE · NOT TO SCALE', 'left:34px;top:738px;font-size:20px;color:rgba(29,23,18,.7)', p);
   var rt1 = null, wk = null, len = 0;
   ovEl(a, c, p, function (t, e) {
     pop(e, t, a, .4, 40); exitF(e, t, c);
@@ -214,7 +214,7 @@ function updHud(t) {
     var q = eio(u(t, T0, T1)); rt1.setAttribute('stroke-dashoffset', len * (1 - q)); var pt = rt1.getPointAtLength(len * q); wk.setAttribute('cx', pt.x); wk.setAttribute('cy', pt.y);
     km.textContent = Math.round(385 * q);
   });
-  var tg = tape('4 DISTRICTS · 48 VILLAGES', 'left:174px;top:1030px'); var tg2 = FR('g3', .55);
+  var tg = tape('4 DISTRICTS · 48 VILLAGES', 'left:174px;top:956px'); var tg2 = FR('g3', .55);
   ovEl(tg2, c, tg, function (t, e) { pop(e, t, tg2, .35, 16); exitF(e, t, c); });
 })();
 
@@ -240,7 +240,7 @@ function updHud(t) {
   H('div', 'se', 'TO THE VICEROY · 2 MARCH 1930', 'left:34px;top:30px;font-size:26px;color:var(--ink);white-space:nowrap', p);
   
   var q = H('div', 'fr', '“I regard this tax to be the most iniquitous of all from the <span class="hl" id="hlq">poor man’s standpoint.</span>”', 'left:40px;top:70px;width:690px;font-size:44px;line-height:1.1;font-style:italic;color:var(--ink)', p);
-  H('div', 'se', 'GANDHI’S LETTER TO LORD IRWIN · VIA WIKIPEDIA', 'left:34px;top:290px;font-size:19px;color:rgba(29,23,18,.75);white-space:nowrap', p);
+  H('div', 'se', 'GANDHI’S LETTER TO LORD IRWIN · VIA WIKIPEDIA', 'left:34px;top:290px;font-size:21px;color:rgba(29,23,18,.75);white-space:nowrap', p);
   var tw = HW('g5', 'गरीप', .4), hlq = null;
   ovEl(a, c, p, function (t, e) { pop(e, t, a, .4, 40); exitF(e, t, c); if (!hlq) hlq = e.querySelector('#hlq'); hlq.style.backgroundSize = (u(t, tw, tw + .6) * 100) + '% 100%'; hlq.style.backgroundRepeat = 'no-repeat'; hlq.style.backgroundImage = 'linear-gradient(transparent 52%,rgba(227,169,59,.9) 52% 92%,transparent 92%)'; hlq.style.background = hlq.style.backgroundImage + ' no-repeat 0 0 / ' + (u(t, tw, tw + .6) * 100) + '% 100%'; });
 })();
@@ -255,7 +255,7 @@ function updHud(t) {
   H('div', null, IC2('waves', 'width:76px;height:76px;color:var(--sea)') + '<div class="se" style="font-size:22px;text-align:center">SEA</div>', 'text-align:center', eq); H('div', 'fr', '=', 'font-size:80px', eq);
   H('div', null, '<div style="width:76px;height:76px;display:flex;align-items:flex-end;justify-content:center"><div style="width:0;height:0;border-left:38px solid transparent;border-right:38px solid transparent;border-bottom:56px solid var(--salt);filter:drop-shadow(0 0 0 var(--ink)) drop-shadow(3px 3px 0 rgba(29,23,18,.5))"></div></div><div class="se" style="font-size:22px;text-align:center">SALT</div>', 'text-align:center', eq);
   var cv = H('canvas', null, null, 'left:104px;top:190px;width:560px;height:200px;background:rgba(29,23,18,.06)', p); cv.width = 350; cv.height = 125; var cx = cv.getContext('2d');
-  H('div', 'se', 'FREE · NO MACHINE · NO MINE', 'left:34px;top:408px;font-size:20px;color:rgba(29,23,18,.75);white-space:nowrap', p);
+  H('div', 'se', 'FREE · NO MACHINE · NO MINE', 'left:34px;top:408px;font-size:22px;color:rgba(29,23,18,.75);white-space:nowrap', p);
   var T0 = GS('g6') + .3;
   ovEl(a, c, p, function (t, e) {
     pop(e, t, a, .4, 40); exitF(e, t, c);
@@ -270,10 +270,10 @@ function updHud(t) {
   var p = paper(150, 262, 768, 350);
   var r1 = H('div', 'se', '5 APRIL 1930', 'left:34px;top:24px;font-size:44px;color:var(--ink);white-space:nowrap', p); H('div', 'se', 'REACHES DANDI · DAY 24', 'left:34px;top:84px;font-size:26px;color:var(--ink);white-space:nowrap', p);
   H('div', null, null, 'left:34px;top:136px;width:700px;height:3px;background:var(--ink)', p);
-  var r2 = H('div', 'se', '6 APRIL 1930', 'left:34px;top:160px;font-size:44px;color:var(--ink);white-space:nowrap;opacity:0', p), r3 = H('div', 'se', 'MORNING · A LUMP OF SALT FROM THE SHORE', 'left:34px;top:222px;font-size:22px;color:var(--ink);white-space:nowrap;opacity:0', p);
-  var st = H('div', 'stp', 'SALT LAW<br>BROKEN', 'left:430px;top:262px;font-size:38px;line-height:1.1;text-align:center;opacity:0', p);
+  var r2 = H('div', 'se', '6 APRIL 1930', 'left:34px;top:160px;font-size:44px;color:var(--ink);white-space:nowrap;opacity:.2', p), r3 = H('div', 'se', 'MORNING · A LUMP OF SALT FROM THE SHORE', 'left:34px;top:222px;font-size:22px;color:var(--ink);white-space:nowrap;opacity:.2', p);
+  var st = H('div', 'stp', 'SALT LAW<br>BROKEN', 'left:462px;top:30px;font-size:36px;line-height:1.1;text-align:center;opacity:0', p);
   var t5 = HW('g7', 'अप्रैल', .3), t6 = HW('g7', 'उठा', .8);
-  ovEl(a, c, p, function (t, e) { pop(e, t, a, .4, 40); exitF(e, t, c); var x = u(t, FR('g7', .5), FR('g7', .5) + .3); r2.style.opacity = r3.style.opacity = x; slam(st, t, t6 - .1, -5); });
+  ovEl(a, c, p, function (t, e) { pop(e, t, a, .4, 40); exitF(e, t, c); var x = u(t, FR('g7', .5), FR('g7', .5) + .3); r2.style.opacity = r3.style.opacity = .2 + .8 * x; slam(st, t, t6 - .1, -5); });
   EV.push([t6 - .1, 'stamp']);
 })();
 
@@ -284,7 +284,7 @@ function updHud(t) {
   var big = H('div', 'fr', '0', 'left:34px;top:26px;width:700px;font-size:150px;color:var(--brick);white-space:nowrap', p);
   H('div', 'se', 'JAILED · REPORTED · 1 SQUARE = 1,000', 'left:34px;top:196px;font-size:23px;color:var(--ink);white-space:nowrap', p);
   var sq = []; for (var i = 0; i < 60; i++) sq.push(H('div', null, null, 'left:' + (34 + (i % 12) * 58) + 'px;top:' + (250 + Math.floor(i / 12) * 62) + 'px;width:48px;height:48px;background:var(--indigo);opacity:.12', p));
-  H('div', 'se', 'SALT-LAW PROTESTS ACROSS INDIA · SOURCE: WIKIPEDIA (TIER B)', 'left:34px;top:572px;font-size:17px;color:rgba(29,23,18,.75);white-space:nowrap', p);
+  H('div', 'se', 'SALT-LAW PROTESTS ACROSS INDIA · SOURCE: WIKIPEDIA (TIER B)', 'left:34px;top:572px;font-size:19px;color:rgba(29,23,18,.75);white-space:nowrap', p);
   var T0 = HW('g8', 'देश', .3), T1 = HE('g8', 'हाथार', .9);
   ovEl(a, c, p, function (t, e) { pop(e, t, a, .4, 40); exitF(e, t, c); var q = eio(u(t, T0, Math.max(T0 + .8, T1))); big.textContent = (Math.round(60000 * q)).toLocaleString('en-US') + (q >= 1 ? '+' : ''); sq.forEach(function (s, i) { s.style.opacity = q * 60 > i ? 1 : .12; }); });
 })();
@@ -297,7 +297,7 @@ function updHud(t) {
   var L = [['1930', 'SALT ACT OF 1882', 'IN FORCE', 'var(--brick)', FR('g9', .05)], ['MAR 1931', 'GANDHI–IRWIN PACT', 'COASTAL PEOPLE MAY MAKE SALT', 'var(--sea)', HW('g9', 'अगले', .3)], ['AFTER THE PACT', 'THE SALT LAW', 'NOT REPEALED', 'var(--brick)', HW('g9', 'हटा', .75)]], rows = [];
   L.forEach(function (r, i) {
     var y = 84 + i * 124, row = H('div', null, null, 'left:34px;top:' + y + 'px;width:700px;height:118px;border-top:3px solid var(--ink)', p);
-    H('div', 'se', r[0], 'left:6px;top:8px;font-size:20px;color:rgba(29,23,18,.8)', row); H('div', 'fr', r[1], 'left:6px;top:30px;font-size:38px;color:var(--ink);white-space:nowrap', row);
+    H('div', 'se', r[0], 'left:6px;top:6px;font-size:22px;color:rgba(29,23,18,.8)', row); H('div', 'fr', r[1], 'left:6px;top:30px;font-size:38px;color:var(--ink);white-space:nowrap', row);
     H('div', 'se', r[2], 'left:6px;top:76px;font-size:22px;padding:3px 12px;background:' + r[3] + ';color:var(--salt);white-space:nowrap', row); rows.push([row, r[4]]);
   });
   ovEl(a, c, p, function (t, e) { pop(e, t, a, .4, 40); exitF(e, t, c); rows.forEach(function (r) { var x = u(t, r[1] - .05, r[1] + .3); r[0].style.opacity = x; r[0].style.transform = 'translateX(' + ((1 - eo(x)) * 40) + 'px)'; }); });

@@ -18,10 +18,11 @@ function h(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
 const cx=540,base=1250,W=760,Hh=360;
 g.fillStyle='rgba(29,23,18,.35)';g.beginPath();g.ellipse(cx+20,base+14,W*.62,46,0,0,7);g.fill();
 const pts=[];
-for(let i=0;i<3600;i++){const u=(h(i*1.7)*2-1),vv=h(i*3.1);const top=Math.pow(1-u*u,.55)*Hh;const y=base-vv*top;const x=cx+u*W*.5*(1-.2*vv)+(h(i*5.3)-.5)*20;pts.push([x,y,vv,i])}
+for(let i=0;i<9000;i++){const u=(h(i*1.7)*2-1),vv=h(i*3.1);const top=Math.pow(1-u*u,.55)*Hh;const y=base-vv*top;const x=cx+u*W*.5*(1-.2*vv)+(h(i*5.3)-.5)*20;pts.push([x,y,vv,i])}
 pts.sort((a,b)=>a[1]-b[1]);
-for(const [x,y,v,i] of pts){const s=10+h(i*7.7)*18,rot=h(i*9.1)*3.14;const lit=Math.max(0,Math.min(1,.55+ (cx-x)/W*.35 + (1-v)*.0 + (h(i*2.2)-.5)*.3 + v*.15));
- const c=Math.round(222+33*lit);g.save();g.translate(x,y);g.rotate(rot);g.fillStyle='rgb('+c+','+(c-3)+','+(c-14)+')';g.strokeStyle='rgba(29,23,18,.55)';g.lineWidth=2;g.beginPath();g.rect(-s/2,-s/2*.8,s,s*.8);g.fill();g.stroke();g.restore()}
+for(const [x,y,v,i] of pts){const s=6+h(i*7.7)*11,rot=h(i*9.1)*3.14;const lit=Math.max(0,Math.min(1,.55+ (cx-x)/W*.35 + (1-v)*.0 + (h(i*2.2)-.5)*.3 + v*.15));
+ const c=Math.round(222+33*lit);g.save();g.translate(x,y);g.rotate(rot);g.fillStyle='rgb('+c+','+(c-3)+','+(c-14)+')';g.strokeStyle='rgba(29,23,18,.3)';g.lineWidth=1.1;g.beginPath();g.rect(-s/2,-s/2*.8,s,s*.8);g.fill();g.stroke();g.restore()}
+for(let k=0;k<70;k++){const u=(h(k*8.8)*2-1),vv=.15+h(k*6.6)*.8;const top=Math.pow(1-u*u,.55)*Hh;const x=cx+u*W*.5*(1-.2*vv),y=base-vv*top;g.save();g.translate(x,y);g.fillStyle='#FFFFFF';g.globalAlpha=.95;g.beginPath();const r=3+h(k*3.3)*4;g.moveTo(0,-r*2);g.lineTo(r*.5,-r*.5);g.lineTo(r*2,0);g.lineTo(r*.5,r*.5);g.lineTo(0,r*2);g.lineTo(-r*.5,r*.5);g.lineTo(-r*2,0);g.lineTo(-r*.5,-r*.5);g.closePath();g.fill();g.restore()}
 // a pinch of salt falling from above the mound (gold-edged grains)
 for(let k=0;k<12;k++){const x=cx+(h(k*4.1)-.5)*120+ (k%2?18:-18),y=base-Hh-14-k*7,s=9+h(k*2.9)*8;g.save();g.translate(x,y);g.rotate(h(k)*3);g.fillStyle='#FBF8F0';g.strokeStyle='#1D1712';g.lineWidth=2.5;g.fillRect(-s/2,-s/2,s,s);g.strokeRect(-s/2,-s/2,s,s);g.restore()}
 </script></body></html>

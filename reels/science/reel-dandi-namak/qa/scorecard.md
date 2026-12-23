@@ -32,3 +32,16 @@ Earshot is trusted for voice: an earshot launch-grade verdict = the voice gate p
 2. **Tier A not reached:** every primary host (pib.gov.in, mkgandhi.org, gandhiheritageportal.org, britannica.com, archive.org, ncert.nic.in, nps.gov, wikisource) is outside the environment's network; only Wikipedia (tier B) opens. 78 vs 79, 385-388 km, 24 days and "over 60,000" stay hedged on screen. Details and the host list to allow: `qa/sources-tierA.md`.
 3. Opening still: source and credit unknown; labelled on screen and in the caption.
 4. Cover: the salt pile reads weakly (non-blocking).
+
+---
+# Second fix round (23 Dec 2026, later the same day)
+No re-rolled clips arrived (Drive folder and uploads checked: only the originals and the prompt files are there), so the footage could not change. This round fixed layout and polish only, re-rendered all four slices and re-gated.
+
+**Fresh independent review of the delivered file: Hook 8, Story 8, Motion 7, Voice 8, Mix 8, Polish 7, Realism 6. NOT SHIPPABLE.** Same scores as the round above; the footage is still the limit.
+
+Changes: route card and "4 DISTRICTS" tag moved so the walker's head shows; "SALT LAW BROKEN" stamp moved inside the card, off the boy's head; the 5 April card shows a ghost of the next row from the start (no empty box); small labels raised 2 px (17-20 px to 19-22 px) with the text audit still at 0 breaches of 100 strings; cover pile redrawn as fine crystals with glints.
+
+Gates on the delivered file: 1080x1920, 30 fps, 60.000 s, 58.2 MB, clean decode, -13.9 LUFS / -2.2 dBFS, motion 0 static windows (min diff 2.95), earshot launch-grade (0 critical, 0 major), text audit 0 breaches, 3 slice seams and every scene checked on frames.
+
+Blockers (unchanged, none fixable here): (1) period-correct footage for the second half, with re-rolls 05, 10 (owed), 11/13, 07 and a licensed or identified opening photo; prompts are in `qa/reroll-prompts.md` and in the Drive folder; (2) opening-photo source and credit unknown; (3) tier-A sources unreachable from this environment.
+Reviewer's non-blocking notes not applied: dead lower third (it is Instagram's UI zone by design), large cards covering torsos for ~3 s in three scenes, slow cut rate (0.20 events/s).
