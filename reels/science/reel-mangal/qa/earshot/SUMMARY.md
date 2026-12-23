@@ -23,3 +23,6 @@ All numbers/brand takes of concern (g3 distance, g5 years, g9 Brihaspati, g11 br
 - Earshot hears how a sound sounds; it does not read the words, so the spoken-number evidence is still the Whisper coverage gate and the prompted-ASR check, not earshot.
 - `critique-voice-only.txt` (bare voice track without score) reports 'needs work' only because it has no music, is mono and has a 5 s tail; that file is not the deliverable and is kept for reference.
 - No human has listened. Under the 23 Dec ruling the Voice axis is scored from earshot launch-grade + the gates above, not capped for being unheard.
+
+## Full-narration check (23 Dec 2026, `realness-full-narration.txt`)
+`earshot realness audio/voice.wav --start 0 --end 54.9` (the whole assembled narration, no music): **uncertain, p_real 0.64** (mean of 14 four-second windows; file thresholds lo 0.4 / hi 0.77, weak calibration). One window leans synthesized (0:04–0:08, p_real < 0.5); none is at or below the 4 s-window synthetic threshold of 0.17; the most real-sounding window (0:00–0:04) scores 0.84. Reading: not flagged as synthetic anywhere, but the assembled track as a whole does not reach the 0.77 "real" mark; the per-take scores (0.77–0.88) and the launch-grade verdict on the final mix stand. Candidate re-take if a human listener finds 4–8 s (g2) stilted.
