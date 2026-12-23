@@ -20,3 +20,8 @@ Checked on contact sheets (5 frames per clip at 240 px, then 3 frames of the peo
 **No re-rolls owed.** Standing labels: every clip is AI-generated video and is tagged "AI वीडियो" on screen where it fills the slit, and in the caption. The red dot in all sky clips stays star-small; shot 12 is the only disk, and it is a telescope view.
 
 Open item for the final QA pass: check the frames of 02 (tube lettering) and 17 (rover identity) on the delivered MP4 at 1:1 and at phone size.
+
+## Correction after the semantic QC (23 Dec 2026) — see `qa/semantic-qc.md`
+- **shot22 was wrongly noted "red dot star-small"**: in the used window a second red light grows to ~5x star size. It is replaced by shot01 (ping-pong) behind the end card.
+- **shot17** (rover) morphs and imitates NASA Curiosity: not used in the film; scene 8 is an orbit diagram.
+- **shot20** (selfie): the hand and phone smear at clip 3.4–4.7 s: only clip 0.3–3.3 s is shown (forward then reversed). A re-roll would be cleaner (prompt in `qa/reroll-prompts.md`).

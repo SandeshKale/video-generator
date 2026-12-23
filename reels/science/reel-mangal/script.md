@@ -45,11 +45,11 @@ CTA: Hindi reel → YouTube too, so the voice says like, share and subscribe; en
 | 4 | g4 | bike on the road, speed tag 60 km/h, km odometer running | shot07 | footage, icons, odometer |
 | 5 | g5 | year odometer 2027→2220 beside the lane; bike dot crawling; "193" | (graphic) | data object, kinetic numerals |
 | 6 | g6 | race lane at "×200 time": light dot arrives in 1.7 s, bike dot at 5.6 km (invisible); clock 5:38; then Mars 5 min old with `−5:38` tag | shot09 → shot12 | footage, race lane (new), clock |
-| 7 | g7 | four true-scale bars (2003, 2018, 2025, 2027) with the ratio 1.8× | (graphic) + shot17 not here | data bars |
-| 8 | g8 | straight line vs curved transfer path, dates 5 Nov 2013 → 24 Sep 2014, ~78 crore km path; rover labelled illustrative | shot17 (trim ≤2.6 s) | footage, SVG path |
+| 7 | g7 | four true-scale bars (2003, 2018, 2025, 2027) with the ratio 1.8× | (graphic) | data bars |
+| 8 | g8 | straight line vs curved transfer path, dates 5 Nov 2013 → 24 Sep 2014, ~67 crore km path (ISRO, tier A); surface clip labelled illustrative | orbit diagram (shot17 dropped: rover morphs, not in the film) | footage-free diagram, SVG path |
 | 9 | g9 | computed sky chart at 21:00 IST Delhi (Jupiter, Mars, Regulus, Moon 97 %) | shot14 → shot15 | footage, real-data chart |
 | 10 | g10 | comment ask on the chai clip + prompt chip | shot20 | footage, kinetic type |
-| 11 | g11 | end card: roundel, @nerdlogic.co, LIKE · SHARE · SUBSCRIBE, recap rows (5 key numbers), loop-echo behind | shot22 | brand, footage |
+| 11 | g11 | end card: roundel, @nerdlogic.co, LIKE · SHARE · SUBSCRIBE, recap rows (5 key numbers), loop-echo behind | shot01 (loop echo of the hook; shot22 dropped: second red orb grows) | brand, footage |
 Families used: AI footage, flat SVG data objects, real-data (DE421) chart, kinetic Devanagari type + odometers, brand roundel/end card, icons, rough ring strokes, synth score + SFX, cloned voice = 9 (≥ 6). No scene is footage-only or text-only; every scene has an independent moving data layer.
 
 ## Gates (this reel)
