@@ -475,9 +475,9 @@
     "note": "milk falls in a smooth stream into the glass, glass fills, steam rises"
    },
    "likeness_logo_text": {
-    "ok": true,
+    "ok": false,
     "na": false,
-    "note": "no text; animated from a photo of a private person at a tea stall, shown mostly as arms and a pour"
+    "note": "large AI-animated face of a real elderly vendor (derived from a CC photo of a private person)"
    },
    "ultrarealism": {
     "ok": true,
@@ -485,9 +485,9 @@
     "note": ""
    },
    "temporal_morphing": {
-    "ok": true,
+    "ok": false,
     "na": false,
-    "note": ""
+    "note": "pot lid and handle morph into curling shapes with figure-like blobs near clip time 3.0 s and 5.0 s; reviewer round 3"
    }
   }
  }

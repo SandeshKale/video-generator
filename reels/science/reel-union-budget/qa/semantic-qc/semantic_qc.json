@@ -1,11 +1,11 @@
 {
  "schema": "semantic_clip_qc/1",
- "generated_utc": "2026-12-23T09:21:01Z",
+ "generated_utc": "2026-12-23T14:40:42Z",
  "out_dir": "qa/semantic-qc",
  "summary": {
   "clips": 12,
-  "PASS": 7,
-  "RE-ROLL": 5,
+  "PASS": 6,
+  "RE-ROLL": 6,
   "PENDING_REVIEW": 0
  },
  "results": [
@@ -1139,9 +1139,9 @@
       "note": "milk falls in a smooth stream into the glass, glass fills, steam rises"
      },
      "likeness_logo_text": {
-      "ok": true,
+      "ok": false,
       "na": false,
-      "note": "no text; animated from a photo of a private person at a tea stall, shown mostly as arms and a pour"
+      "note": "large AI-animated face of a real elderly vendor (derived from a CC photo of a private person)"
      },
      "ultrarealism": {
       "ok": true,
@@ -1149,15 +1149,16 @@
       "note": ""
      },
      "temporal_morphing": {
-      "ok": true,
+      "ok": false,
       "na": false,
-      "note": ""
+      "note": "pot lid and handle morph into curling shapes with figure-like blobs near clip time 3.0 s and 5.0 s; reviewer round 3"
      }
     }
    },
-   "verdict": "PASS",
+   "verdict": "RE-ROLL",
    "reasons": [
-    "all objective checks passed and all 7 review items answered ok"
+    "review item Likeness, logo and text errors: large AI-animated face of a real elderly vendor (derived from a CC photo of a private person)",
+    "review item Temporal consistency / morphing: pot lid and handle morph into curling shapes with figure-like blobs near clip time 3.0 s and 5.0 s; reviewer round 3"
    ]
   },
   {

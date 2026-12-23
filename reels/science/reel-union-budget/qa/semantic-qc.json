@@ -166,25 +166,21 @@
    ]
   },
   "shot20": {
-   "verdict": "PASS",
-   "slots": [
-    3,
-    8,
-    14
-   ],
-   "reasons": "Tea-man pouring milk from a vessel into glasses: the milk stream falls with gravity, glasses fill, steam rises, hands are coherent. Sepia grade hides some softness; his face is plausible at the scale used.",
+   "verdict": "RE-ROLL (removed after the round-3 review)",
+   "slots": [],
+   "reasons": "Tea-man pouring milk from a vessel into glasses: the milk stream falls with gravity, glasses fill, steam rises, hands are coherent. Sepia grade hides some softness; his face is plausible at the scale used. ROUND-3 REVIEW (23 Dec): the pot lid and handle morph into curling shapes with small figure-like blobs on the rim (about 21.7, 36.2 and 48.9 s of the earlier cut), there is no visible tea stream at the windows used, and an AI animation of a real elderly vendor's face is large in frame. The gate pass above was too lenient; the clip is no longer used.",
    "motion": {
     "fastest_second_block_diff": 26.1
    },
-   "gate_verdict": "PASS",
+   "gate_verdict": "RE-ROLL (overridden by the review)",
    "gate_reasons": [
     "all objective checks passed and all 7 review items answered ok"
    ]
   }
  },
- "usable_clips": 8,
+ "usable_clips": 6,
  "usable_unique_windows": "each usable clip has two non-overlapping 2.5 s windows (about 0.2-2.7 s and 3.0-5.5 s); slots reuse a clip with a different window and framing (wide, mirrored, tight crop); no clip fills two adjacent slots",
- "summary": "PASS (7): shot02 (end-card backdrop only), 03, 05, 07, 14, 15 (window 3.2-5.7 s only), 20. RE-ROLL (5): shot01 and shot22 (AI State Emblem: Emblem Act, lion heads morph), shot09 (identifiable real woman and legible shelf packaging), shot12 (near-static, a tilted still), shot17 (cow intrusion, distorted children). The reel uses PASS clips only. Slot assignment after the round-2 review: shot03 only in slot 4 (clean window 0.0-2.5 s); shot05 slots 0,5,7,12,15,18; shot07 slots 1,6,10,13,22; shot14 slots 2,9,16,20,21; shot15 slots 11,17; shot20 slots 3,8,14,19; shot02 blurred end-card backdrop (slot 23).",
+ "summary": "PASS and used (5): shot02 (blurred end-card backdrop only), shot03 (slot 4 only, window 0.0-2.5 s), shot05, shot07, shot14, shot15 (window 3.2-5.7 s only). RE-ROLL, not used (6): shot01, shot22 (AI State Emblem, Emblem Act, morphing lion heads), shot09 (identifiable real woman, legible shelf packaging), shot12 (near-static), shot17 (cow intrusion, distorted children), shot20 (pot morphing, large real-vendor face). 6 clips fill 24 slots by re-windowing, mirroring and cropping.",
  "gate_summary": {
   "clips": 12,
   "PASS": 7,
