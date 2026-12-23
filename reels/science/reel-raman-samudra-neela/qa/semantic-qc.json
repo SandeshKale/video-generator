@@ -1,0 +1,199 @@
+{
+ "schema": "semantic_clip_qc/1 (reel summary)",
+ "reel": "reel-raman-samudra-neela",
+ "reviewer": "Claude (Sonnet 5.5, this session) — contact sheets + 1:1 frames, 23 Dec 2026",
+ "summary": {
+  "clips": 12,
+  "PASS": 8,
+  "RE-ROLL": 4,
+  "PENDING_REVIEW": 0
+ },
+ "gate": "every clip IN the final cut has PASS; the 4 RE-ROLL clips are out of the cut",
+ "clips": [
+  {
+   "clip": "raman-shot01.mp4",
+   "sha256": "632680b8efb733c9c4d4f3c25285cdf7cab0ab3d1d543319a55102cb1c595942",
+   "verdict": "PASS",
+   "used_in_cut": "scene 1 (3.3 s on)",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "fastest_second": {
+    "start_s": 2.33,
+    "end_s": 3.33,
+    "mean_diff": 16.25
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot01/contact-sheet.png"
+  },
+  {
+   "clip": "raman-shot02.mp4",
+   "sha256": "b4bc6d14c897f4c7c3e91602be65c54272cd57b21875f598bbdb737a5ca69359",
+   "verdict": "RE-ROLL",
+   "used_in_cut": "not in the cut (replaced earlier by shot 22)",
+   "reasons": [
+    "review item Floating feet / grounding: 0.08-3.0 s: hull lists and the mast leans in the same direction, deck figures stand at inconsistent angles; geometry of the ship does not stay level",
+    "review item Physics: gravity, momentum, optics: 0.08-3.0 s: a listing hull with overlapping decks and a jetty passing through the stern; 5.0-6.0 s a different ship layout (funnel/tarp) than at start",
+    "review item Ultrarealism: sepia AI composition with impossible overlapping ship decks",
+    "review item Temporal consistency / morphing: START shows a long sailing steamer, END a close funnel with a different deck layout: the ship morphs"
+   ],
+   "fastest_second": {
+    "start_s": 5.0,
+    "end_s": 6.0,
+    "mean_diff": 20.25
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot02/contact-sheet.png"
+  },
+  {
+   "clip": "raman-shot03.mp4",
+   "sha256": "c073932dc117efb8dc063d4a85a0305a4c53cfea48fdf120cf6f53ac6be0dffe",
+   "verdict": "PASS",
+   "used_in_cut": "scenes 4 (0.3-2.8 s) and 12 (3.4-6.0 s)",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "fastest_second": {
+    "start_s": 4.5,
+    "end_s": 5.5,
+    "mean_diff": 7.98
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot03/contact-sheet.png"
+  },
+  {
+   "clip": "raman-shot05.mp4",
+   "sha256": "616f6a6b192a09efc97df5abc25213fb773fd853c713052010ea24ce4d00cfcf",
+   "verdict": "PASS",
+   "used_in_cut": "scene 6",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "fastest_second": {
+    "start_s": 0.0,
+    "end_s": 1.0,
+    "mean_diff": 1.95
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot05/contact-sheet.png"
+  },
+  {
+   "clip": "raman-shot07.mp4",
+   "sha256": "06e6552d4a88f789b867400fe19bbd1c8870b5966a32b7dcb0593f9eff87435b",
+   "verdict": "RE-ROLL",
+   "used_in_cut": "not in the cut (scene 9 is a diagram)",
+   "reasons": [
+    "review item Physics: gravity, momentum, optics: lab equipment (fluorescent tube, wall sockets, computer printout) is a 1960s-1970s American lab, not 1920s Kolkata; fluorescent tube leans against a stand",
+    "review item Likeness, logo and text errors: 0.08-6.0 s: a large legible letter \"F\" on a bottle label in every frame; legible text on the lab notebook and printed fan-fold sheet"
+   ],
+   "fastest_second": {
+    "start_s": 3.0,
+    "end_s": 4.0,
+    "mean_diff": 16.51
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot07/contact-sheet.png"
+  },
+  {
+   "clip": "raman-shot09.mp4",
+   "sha256": "1254fbf624d9e5a4731e00af6bd947a93679f8bf40525edccfccd3aac62bbe42",
+   "verdict": "PASS",
+   "used_in_cut": "scenes 2 (0.2-2.8 s) and 11 (2.6-5.9 s), labelled AI-ANIMATED PORTRAIT",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "fastest_second": {
+    "start_s": 2.92,
+    "end_s": 3.92,
+    "mean_diff": 5.1
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot09/contact-sheet.png"
+  },
+  {
+   "clip": "raman-shot12.mp4",
+   "sha256": "a36e8e3d0411a0e8539b5a4069e2fb590230ef7684f84481a5b56d9c5fca0ba0",
+   "verdict": "PASS",
+   "used_in_cut": "scene 10",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "fastest_second": {
+    "start_s": 1.33,
+    "end_s": 2.33,
+    "mean_diff": 7.24
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot12/contact-sheet.png"
+  },
+  {
+   "clip": "raman-shot14.mp4",
+   "sha256": "efb47de4f41efdde2416cb6022ecedbe0ae9020c8a672b3beaf6aa7aa4fcc93c",
+   "verdict": "PASS",
+   "used_in_cut": "scene 8",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "fastest_second": {
+    "start_s": 1.58,
+    "end_s": 2.58,
+    "mean_diff": 9.73
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot14/contact-sheet.png"
+  },
+  {
+   "clip": "raman-shot15.mp4",
+   "sha256": "cdd24c948939a98f0763ae4ce6dedf0f77d65b2dbdd2a5ac4304b966e35d749f",
+   "verdict": "RE-ROLL",
+   "used_in_cut": "REMOVED from the cut (was scene 2; replaced by shot 09 portrait)",
+   "reasons": [
+    "review item Ultrarealism: 0.08-6.0 s: blank, perfectly smooth gold disc with no engraving, scratches or reflections of the room; airbrushed CG look; the camera push-in makes it a flat gradient"
+   ],
+   "fastest_second": {
+    "start_s": 3.33,
+    "end_s": 4.33,
+    "mean_diff": 4.08
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot15/contact-sheet.png"
+  },
+  {
+   "clip": "raman-shot17.mp4",
+   "sha256": "3d637fe0f6178fb75899ba7e6d72f884b8c94f348430dbd799b9bcf1f5774e2c",
+   "verdict": "RE-ROLL",
+   "used_in_cut": "REMOVED from the cut (was scene 12; replaced by a later window of shot 03)",
+   "reasons": [
+    "review item Warped face / hands: 4.3-5.2 s: the girl's gesturing hands have melted, wrong-length fingers and an unreadable palm; END face expression distorted",
+    "review item Physics: gravity, momentum, optics: 1.3-5.2 s: the spectrum on the paper is cut by a jagged polygonal notch that does not match any object in the beam (the pointing finger is above the prism, not between the light and the paper)"
+   ],
+   "fastest_second": {
+    "start_s": 4.25,
+    "end_s": 5.25,
+    "mean_diff": 12.09
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot17/contact-sheet.png"
+  },
+  {
+   "clip": "raman-shot20.mp4",
+   "sha256": "7e4b959fe97c3833291e8aff7363ed38e74f70814bd31058024d4d7e212b6000",
+   "verdict": "PASS",
+   "used_in_cut": "scene 13",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "fastest_second": {
+    "start_s": 4.17,
+    "end_s": 5.17,
+    "mean_diff": 11.33
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot20/contact-sheet.png"
+  },
+  {
+   "clip": "raman-shot22.mp4",
+   "sha256": "d41abd2b3d0196537ac3223b6ca67cdea1d4ced3b4032fed0f80d8b90764e59e",
+   "verdict": "PASS",
+   "used_in_cut": "scenes 3 (sepia, 3.3-6.0 s) and 14 (3.3 s on)",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "fastest_second": {
+    "start_s": 1.08,
+    "end_s": 2.08,
+    "mean_diff": 14.99
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot22/contact-sheet.png"
+  }
+ ]
+}

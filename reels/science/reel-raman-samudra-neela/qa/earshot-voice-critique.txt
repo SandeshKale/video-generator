@@ -1,0 +1,53 @@
+(earshot: downloading the listening model MIT/ast-finetuned-audioset-10-10-0.4593@f826b80 (about 346 MB, once) into /root/.cache/earshot/hf; `earshot doctor --fetch` downloads the models ahead of time)
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  33%|███▎      | 1/3 [00:00<00:00,  2.03it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Fetching 3 files: 100%|██████████| 3/3 [00:03<00:00,  1.30s/it]Fetching 3 files: 100%|██████████| 3/3 [00:03<00:00,  1.22s/it]
+(earshot: downloading the listening model laion/larger_clap_general@16c8cc3 (about 776 MB, once) into /root/.cache/earshot/hf; `earshot doctor --fetch` downloads the models ahead of time)
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/models/laion/larger_clap_general/tree/16c8cc3159a3c8a31e8ff5ef1f66b0d9ab3667db
+Rate limited. Waiting 74.0s before retry [Retry 1/5].
+earshot critique: voice_60s.wav (60.0 s) vs 7 reference films (bundled launch films)
+VERDICT: needs work - 17 of 22 scored metrics in range (weighted 76%), 1 critical and 2 major issues.
+FIX FIRST (most important first):
+  1. [critical] music is heard in only 0% of 5 s windows (refs 67% .. 100%); no music at 0:00.00-1:00.00: run one continuous track under the whole film and duck it under VO instead of stopping it
+  2. [major] 2.9 s of dead air after the sound ends at 0:57.11: trim the picture or let the final sting ring out over the end card (refs 0.02 s .. 1.90 s)
+  3. [major] the loudest 3 s are only 0.6 LU above integrated (refs 1.1 LU .. 3.5 LU): no moment stands out; let the main reveal / logo hit rise 2-3 LU above the body or ease the limiter
+  4. [minor] the mix is mono (identical left and right channels; refs -14.5 dB .. -5.0 dB): use stereo music and ambience, pan SFX with the motion
+  5. [minor] thin bottom: add a sub layer (sub drop or kick) under reveals, or pick music with real low end (-42.1 dB share, refs -16.2 dB .. -4.1 dB)
+  tip: voice detected in 100% of windows: duck music 3-6 dB under the voice and keep SFX out of 1-4 kHz while it speaks
+NOT MEASURED: cuts_with_sound (no picture: pass --video film.mp4)
+SCORECARD                                      value   ok range                        ref median  status
+  loudness integrated loudness             -14.0 LUFS   -16.0 LUFS .. -9.0 LUFS (web)   -14.8 LUFS  ok
+  loudness true peak                        -1.5 dBTP   <= -1.0 dBTP (web)                0.6 dBTP  ok
+  realness realness (p_real)                     0.81   >= 0.77 (realness model)                    ok
+  music    music presence                          0%   >= 62%                                100%  low (critical)
+  sync     onset on visual events +-100ms        n.a.   >= 45%                                 81%  n.a.
+  loudness loudness range                      3.6 LU   0.7 LU .. 13.2 LU                   5.5 LU  ok
+  loudness loudest 3 s above integrated        0.6 LU   0.6 LU .. 4.0 LU                    2.3 LU  low (major)
+  arc      time to first sound                 0.17 s   <= 0.58 s                           0.13 s  ok
+  ending   dead air at the end                 2.89 s   <= 2.15 s                           0.04 s  high (major)
+  arc      longest silent gap inside           0.96 s   <= 1.91 s                           0.02 s  ok
+  ending   final moment vs integrated          4.4 LU   -3.7 LU .. 7.1 LU                   0.2 LU  ok
+  density  onset density                      4.88 /s   2.16 /s .. 8.52 /s                 5.66 /s  ok
+  density  salient hit density                1.73 /s   0.05 /s .. 1.86 /s                 1.25 /s  ok
+  arc      opening level (first 10%)          -1.0 LU   -19.0 LU .. 3.7 LU                 -1.1 LU  ok
+  arc      closing level (last 10%)           -2.6 LU   -15.8 LU .. 1.2 LU                 -3.0 LU  ok
+  ending   final fade / ring-out length        0.00 s   <= 3.04 s                           0.27 s  ok
+  spectrum sub 20-60 Hz share                -42.1 dB   -17.7 dB .. -2.6 dB                -6.6 dB  low (minor)
+  spectrum low 60-250 Hz share                -6.1 dB   -8.2 dB .. -0.6 dB                 -4.2 dB  ok
+  spectrum low-mid 250-1k share               -1.7 dB   -18.3 dB .. -0.2 dB                -5.3 dB  ok
+  spectrum mid 1-4 kHz share                 -11.5 dB   -20.6 dB .. -9.0 dB               -12.4 dB  ok
+  spectrum presence 4-8 kHz share            -26.6 dB   -31.8 dB .. -11.6 dB              -17.8 dB  ok
+  spectrum air 8-16 kHz share                -28.3 dB   -35.7 dB .. -9.7 dB               -23.6 dB  ok
+  stereo   stereo width (side vs mid)        -40.0 dB   -15.5 dB .. -4.0 dB                -8.5 dB  low (minor)
+LOUDNESS ARC (LU vs integrated at 0%, 10% .. 100% of the film; not scored):
+  this film      +0.6   -2.0   -0.3   -0.8   -1.5   -1.5   -1.1   +0.1   -1.0   -0.2  -16.7
+  refs median    -1.3   -0.8   +0.3   -0.3   -0.2   +0.2   +0.0   -0.4   +0.9   -0.3   -7.4
+NOT SCORED (style choices, shown for context):
+  voice / speech presence                                          100%   refs p10-p90 0% .. 100%
+  tempo                                                         129 BPM   refs p10-p90 115 BPM .. 136 BPM
+  position of the loudest 3 s                                      0.03   refs p10-p90 0.10 .. 0.83
+  final hit ring-out                                             1.26 s   refs p10-p90 1.06 s .. 3.58 s
+  stop-downs                                                  21.0 /min   refs p10-p90 0.0 /min .. 9.1 /min
+  brightness (median spectral centroid)                         1113 Hz   refs p10-p90 1183 Hz .. 3030 Hz
+  L/R correlation                                                  1.00   refs p10-p90 0.58 .. 0.86
+realness: voice_60s.wav: real or pro-produced (p_real 0.81, mean of 15 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 0 of 15 windows lean synthesized (p_real < 0.5); mean CLAP head score +1.4. No window leans synthesized (lowest p_real 0.54); that does not rule out a code-made layer under a louder real mix (most are missed): judge the source files and stems.

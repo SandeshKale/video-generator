@@ -33,8 +33,8 @@ function captions(t){
 }
 function openWipe(t){ var p=u(t,.0,.5); if(p>0&&p<1){ var x=-340+1760*p, w=300; ctx.save(); var g=ctx.createLinearGradient(x,0,x+w,0); SP.forEach(function(c,q){ g.addColorStop(q/6,c); }); ctx.globalAlpha=.9; ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(x+90,0); ctx.lineTo(x+w+90,0); ctx.lineTo(x+w-90,H); ctx.lineTo(x-90,H); ctx.closePath(); ctx.fill(); ctx.restore(); } }
 function wipe(t){ // slide change: a spectrum band (violet to red) sweeps once across each cut
-  for(var i=1;i<S.length-1;i++){ var tb=S[i], p=u(t,tb-.06,.22); if(p>0&&p<1){ var x=-340+1760*p, w=300;
-    ctx.save(); var g=ctx.createLinearGradient(x,0,x+w,0); SP.forEach(function(c,q){ g.addColorStop(q/6,c); }); ctx.globalAlpha=.95; ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(x+90,0); ctx.lineTo(x+w+90,0); ctx.lineTo(x+w-90,H); ctx.lineTo(x-90,H); ctx.closePath(); ctx.fill(); ctx.restore(); } }
+  for(var i=1;i<S.length-1;i++){ var tb=S[i], p=u(t,tb-.06,.22); if(p>0&&p<1){ var rev=(i%2===0); var x=rev?1420-1760*p:-340+1760*p, w=300;
+    ctx.save(); var g=ctx.createLinearGradient(x,0,x+w,0); SP.forEach(function(c,q){ g.addColorStop(rev?1-q/6:q/6,c); }); ctx.globalAlpha=.95; ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(x+90,0); ctx.lineTo(x+w+90,0); ctx.lineTo(x+w-90,H); ctx.lineTo(x-90,H); ctx.closePath(); ctx.fill(); ctx.restore(); } }
 }
 window.__seek=function(t){
   k.REC.length=0; k.CUR.rec=!!window.__rec; ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1; ctx.clearRect(0,0,W,H);

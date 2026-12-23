@@ -1,0 +1,1272 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-23T04:33:22Z",
+ "out_dir": "reels/science/reel-raman-samudra-neela/qa/semantic-qc",
+ "summary": {
+  "clips": 12,
+  "PASS": 8,
+  "RE-ROLL": 4,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "raman-shot01.mp4",
+   "path": "reels/science/reel-raman-samudra-neela/clips/src/raman-shot01.mp4",
+   "sha256": "632680b8efb733c9c4d4f3c25285cdf7cab0ab3d1d543319a55102cb1c595942",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 11.16/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 11.16,
+    "median_diff": 11.62,
+    "fastest_second": {
+     "start_s": 2.33,
+     "end_s": 3.33,
+     "mean_diff": 16.25
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot01/start.png",
+    "mid": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot01/mid.png",
+    "end": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot01/end.png",
+    "fast": [
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot01/fast_1.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot01/fast_2.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot01/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.33,
+     3.33
+    ]
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot01/contact-sheet.png",
+   "review_prompt": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot01/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing subjects"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "open sea, no objects"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "swell and spray behave; foam burst at 2.4-3.3 s is real-looking (cut uses 3.3 s onward)"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text, logo or watermark in the 6 frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photographic sea, plausible grade"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "consistent START to END"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "raman-shot02.mp4",
+   "path": "reels/science/reel-raman-samudra-neela/clips/src/raman-shot02.mp4",
+   "sha256": "b4bc6d14c897f4c7c3e91602be65c54272cd57b21875f598bbdb737a5ca69359",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 14.86/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 14.86,
+    "median_diff": 13.36,
+    "fastest_second": {
+     "start_s": 5.0,
+     "end_s": 6.0,
+     "mean_diff": 20.25
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot02/start.png",
+    "mid": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot02/mid.png",
+    "end": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot02/end.png",
+    "fast": [
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot02/fast_1.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot02/fast_2.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot02/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.0,
+     6.0
+    ]
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot02/contact-sheet.png",
+   "review_prompt": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot02/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "figures on deck are tiny and smeared at 1:1"
+     },
+     "floating_feet": {
+      "ok": false,
+      "na": false,
+      "note": "0.08-3.0 s: hull lists and the mast leans in the same direction, deck figures stand at inconsistent angles; geometry of the ship does not stay level"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "ok"
+     },
+     "physics": {
+      "ok": false,
+      "na": false,
+      "note": "0.08-3.0 s: a listing hull with overlapping decks and a jetty passing through the stern; 5.0-6.0 s a different ship layout (funnel/tarp) than at start"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text, logo or watermark in the 6 frames"
+     },
+     "ultrarealism": {
+      "ok": false,
+      "na": false,
+      "note": "sepia AI composition with impossible overlapping ship decks"
+     },
+     "temporal_morphing": {
+      "ok": false,
+      "na": false,
+      "note": "START shows a long sailing steamer, END a close funnel with a different deck layout: the ship morphs"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Floating feet / grounding: 0.08-3.0 s: hull lists and the mast leans in the same direction, deck figures stand at inconsistent angles; geometry of the ship does not stay level",
+    "review item Physics: gravity, momentum, optics: 0.08-3.0 s: a listing hull with overlapping decks and a jetty passing through the stern; 5.0-6.0 s a different ship layout (funnel/tarp) than at start",
+    "review item Ultrarealism: sepia AI composition with impossible overlapping ship decks",
+    "review item Temporal consistency / morphing: START shows a long sailing steamer, END a close funnel with a different deck layout: the ship morphs"
+   ]
+  },
+  {
+   "clip": "raman-shot03.mp4",
+   "path": "reels/science/reel-raman-samudra-neela/clips/src/raman-shot03.mp4",
+   "sha256": "c073932dc117efb8dc063d4a85a0305a4c53cfea48fdf120cf6f53ac6be0dffe",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.61/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.61,
+    "median_diff": 6.97,
+    "fastest_second": {
+     "start_s": 4.5,
+     "end_s": 5.5,
+     "mean_diff": 7.98
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot03/start.png",
+    "mid": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot03/mid.png",
+    "end": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot03/end.png",
+    "fast": [
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot03/fast_1.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot03/fast_2.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot03/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.5,
+     5.5
+    ]
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot03/contact-sheet.png",
+   "review_prompt": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot03/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "back view, no face; hand holding the prism has thumb + four fingers, no fusion"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "feet only in START frame, on the deck"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "fingers grip the prism edge; sleeve shading consistent"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "prism flare, push-in and spray plausible"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "face never shown"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "phone-size photoreal, slightly smooth fabric at 1:1"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "consistent START to END"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "raman-shot05.mp4",
+   "path": "reels/science/reel-raman-samudra-neela/clips/src/raman-shot05.mp4",
+   "sha256": "616f6a6b192a09efc97df5abc25213fb773fd853c713052010ea24ce4d00cfcf",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 1.67/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 1.67,
+    "median_diff": 1.61,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 1.95
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot05/start.png",
+    "mid": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot05/mid.png",
+    "end": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot05/end.png",
+    "fast": [
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot05/fast_1.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot05/fast_2.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot05/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot05/contact-sheet.png",
+   "review_prompt": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot05/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing subjects"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "prism rests on a dark surface"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "beam enters prism and exits as a fan, blue bent more than red"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text, logo or watermark in the 6 frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "macro glass and caustics read as real footage"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "same prism and beam; camera drifts closer"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "raman-shot07.mp4",
+   "path": "reels/science/reel-raman-samudra-neela/clips/src/raman-shot07.mp4",
+   "sha256": "06e6552d4a88f789b867400fe19bbd1c8870b5966a32b7dcb0593f9eff87435b",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 14.34/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 14.34,
+    "median_diff": 14.74,
+    "fastest_second": {
+     "start_s": 3.0,
+     "end_s": 4.0,
+     "mean_diff": 16.51
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot07/start.png",
+    "mid": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot07/mid.png",
+    "end": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot07/end.png",
+    "fast": [
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot07/fast_1.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot07/fast_2.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot07/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.0,
+     4.0
+    ]
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot07/contact-sheet.png",
+   "review_prompt": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot07/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing subjects"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "ok"
+     },
+     "physics": {
+      "ok": false,
+      "na": false,
+      "note": "lab equipment (fluorescent tube, wall sockets, computer printout) is a 1960s-1970s American lab, not 1920s Kolkata; fluorescent tube leans against a stand"
+     },
+     "likeness_logo_text": {
+      "ok": false,
+      "na": false,
+      "note": "0.08-6.0 s: a large legible letter \"F\" on a bottle label in every frame; legible text on the lab notebook and printed fan-fold sheet"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photographic B&W, but anachronistic"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "consistent START to END"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Physics: gravity, momentum, optics: lab equipment (fluorescent tube, wall sockets, computer printout) is a 1960s-1970s American lab, not 1920s Kolkata; fluorescent tube leans against a stand",
+    "review item Likeness, logo and text errors: 0.08-6.0 s: a large legible letter \"F\" on a bottle label in every frame; legible text on the lab notebook and printed fan-fold sheet"
+   ]
+  },
+  {
+   "clip": "raman-shot09.mp4",
+   "path": "reels/science/reel-raman-samudra-neela/clips/src/raman-shot09.mp4",
+   "sha256": "1254fbf624d9e5a4731e00af6bd947a93679f8bf40525edccfccd3aac62bbe42",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.21/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.21,
+    "median_diff": 4.57,
+    "fastest_second": {
+     "start_s": 2.92,
+     "end_s": 3.92,
+     "mean_diff": 5.1
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot09/start.png",
+    "mid": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot09/mid.png",
+    "end": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot09/end.png",
+    "fast": [
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot09/fast_1.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot09/fast_2.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot09/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.92,
+     3.92
+    ]
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot09/contact-sheet.png",
+   "review_prompt": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot09/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "face symmetric and stable in all six frames; hands folded at START are plausible; no teeth/eye distortion"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "portrait, no feet"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "book frame held against the chest, consistent"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "slow push-in only"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "real person: a likeness of C. V. Raman, AI-animated from an archive photo. Acceptable only with the on-screen label AI-ANIMATED PORTRAIT in every scene that uses it (assembly obligation). No legible text on the frame/book."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "restored B&W portrait looks photographic; skin texture natural"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "same face and clothes; a second person is cropped at the right edge in the wide START frame only"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "raman-shot12.mp4",
+   "path": "reels/science/reel-raman-samudra-neela/clips/src/raman-shot12.mp4",
+   "sha256": "a36e8e3d0411a0e8539b5a4069e2fb590230ef7684f84481a5b56d9c5fca0ba0",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.91/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.91,
+    "median_diff": 5.1,
+    "fastest_second": {
+     "start_s": 1.33,
+     "end_s": 2.33,
+     "mean_diff": 7.24
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot12/start.png",
+    "mid": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot12/mid.png",
+    "end": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot12/end.png",
+    "fast": [
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot12/fast_1.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot12/fast_2.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot12/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.33,
+     2.33
+    ]
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot12/contact-sheet.png",
+   "review_prompt": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot12/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing subjects"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "grains rest on the tray with soft shadows"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "grains static, camera slides along the pile"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text, logo or watermark in the 6 frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "macro rice and bamboo weave look photographed"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "consistent START to END"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "raman-shot14.mp4",
+   "path": "reels/science/reel-raman-samudra-neela/clips/src/raman-shot14.mp4",
+   "sha256": "efb47de4f41efdde2416cb6022ecedbe0ae9020c8a672b3beaf6aa7aa4fcc93c",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.69/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.69,
+    "median_diff": 8.61,
+    "fastest_second": {
+     "start_s": 1.58,
+     "end_s": 2.58,
+     "mean_diff": 9.73
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot14/start.png",
+    "mid": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot14/mid.png",
+    "end": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot14/end.png",
+    "fast": [
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot14/fast_1.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot14/fast_2.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot14/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.58,
+     2.58
+    ]
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot14/contact-sheet.png",
+   "review_prompt": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot14/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "fish: head, mouth, fins well formed in all frames"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "underwater"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "open water"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "fish swims against the current with tail motion, rays and caustics move; consistent light from above"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text, logo or watermark in the 6 frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "reads as filmed underwater footage"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "consistent START to END"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "raman-shot15.mp4",
+   "path": "reels/science/reel-raman-samudra-neela/clips/src/raman-shot15.mp4",
+   "sha256": "cdd24c948939a98f0763ae4ce6dedf0f77d65b2dbdd2a5ac4304b966e35d749f",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 2.97/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "black_bars",
+     "level": "warn",
+     "ok": false,
+     "detail": "uniform dark edge band(s): bottom (letterbox / pillarbox or burned border), crop at assembly"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 2.97,
+    "median_diff": 2.86,
+    "fastest_second": {
+     "start_s": 3.33,
+     "end_s": 4.33,
+     "mean_diff": 4.08
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot15/start.png",
+    "mid": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot15/mid.png",
+    "end": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot15/end.png",
+    "fast": [
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot15/fast_1.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot15/fast_2.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot15/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.33,
+     4.33
+    ]
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot15/contact-sheet.png",
+   "review_prompt": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot15/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing subjects"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "medal hangs from a ribbon on dark wood; lit from the left"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "ok"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text, logo or watermark in the 6 frames"
+     },
+     "ultrarealism": {
+      "ok": false,
+      "na": false,
+      "note": "0.08-6.0 s: blank, perfectly smooth gold disc with no engraving, scratches or reflections of the room; airbrushed CG look; the camera push-in makes it a flat gradient"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "same medal, scale grows with the push-in"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: 0.08-6.0 s: blank, perfectly smooth gold disc with no engraving, scratches or reflections of the room; airbrushed CG look; the camera push-in makes it a flat gradient"
+   ]
+  },
+  {
+   "clip": "raman-shot17.mp4",
+   "path": "reels/science/reel-raman-samudra-neela/clips/src/raman-shot17.mp4",
+   "sha256": "3d637fe0f6178fb75899ba7e6d72f884b8c94f348430dbd799b9bcf1f5774e2c",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.98/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.98,
+    "median_diff": 8.25,
+    "fastest_second": {
+     "start_s": 4.25,
+     "end_s": 5.25,
+     "mean_diff": 12.09
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot17/start.png",
+    "mid": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot17/mid.png",
+    "end": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot17/end.png",
+    "fast": [
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot17/fast_1.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot17/fast_2.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot17/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.25,
+     5.25
+    ]
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot17/contact-sheet.png",
+   "review_prompt": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot17/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": false,
+      "na": false,
+      "note": "4.3-5.2 s: the girl's gesturing hands have melted, wrong-length fingers and an unreadable palm; END face expression distorted"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing subjects"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "prism and glassware sit on the table with contact shadows"
+     },
+     "physics": {
+      "ok": false,
+      "na": false,
+      "note": "1.3-5.2 s: the spectrum on the paper is cut by a jagged polygonal notch that does not match any object in the beam (the pointing finger is above the prism, not between the light and the paper)"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text, logo or watermark in the 6 frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "bright, well lit, mostly photographic"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "same two students throughout"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Warped face / hands: 4.3-5.2 s: the girl's gesturing hands have melted, wrong-length fingers and an unreadable palm; END face expression distorted",
+    "review item Physics: gravity, momentum, optics: 1.3-5.2 s: the spectrum on the paper is cut by a jagged polygonal notch that does not match any object in the beam (the pointing finger is above the prism, not between the light and the paper)"
+   ]
+  },
+  {
+   "clip": "raman-shot20.mp4",
+   "path": "reels/science/reel-raman-samudra-neela/clips/src/raman-shot20.mp4",
+   "sha256": "7e4b959fe97c3833291e8aff7363ed38e74f70814bd31058024d4d7e212b6000",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.58/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.58,
+    "median_diff": 9.79,
+    "fastest_second": {
+     "start_s": 4.17,
+     "end_s": 5.17,
+     "mean_diff": 11.33
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot20/start.png",
+    "mid": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot20/mid.png",
+    "end": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot20/end.png",
+    "fast": [
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot20/fast_1.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot20/fast_2.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot20/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.17,
+     5.17
+    ]
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot20/contact-sheet.png",
+   "review_prompt": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot20/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "both faces and hands stable; five fingers on the phone-holding hand; glass held naturally"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "seated; feet not visible; stool and table grounded"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "cups, saucers and plate sit on the table with soft shadows"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "phone passes between hands at a plausible speed; chai steam absent but acceptable"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "phone screens black; no signage text; no real-person likeness"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "phone-size photoreal; slightly polished skin at 1:1"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "consistent START to END"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "raman-shot22.mp4",
+   "path": "reels/science/reel-raman-samudra-neela/clips/src/raman-shot22.mp4",
+   "sha256": "d41abd2b3d0196537ac3223b6ca67cdea1d4ced3b4032fed0f80d8b90764e59e",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 9.69/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 9.69,
+    "median_diff": 8.91,
+    "fastest_second": {
+     "start_s": 1.08,
+     "end_s": 2.08,
+     "mean_diff": 14.99
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot22/start.png",
+    "mid": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot22/mid.png",
+    "end": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot22/end.png",
+    "fast": [
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot22/fast_1.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot22/fast_2.png",
+     "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot22/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.08,
+     2.08
+    ]
+   },
+   "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot22/contact-sheet.png",
+   "review_prompt": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot22/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing subjects"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "open sea"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "breaking waves and spray plausible; the 1.1-2.0 s spray reads as glittery dots (cut uses 3.3 s onward)"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text, logo or watermark in the 6 frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photographic sea"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "consistent START to END"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}

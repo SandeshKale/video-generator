@@ -9,3 +9,9 @@ audio/qc3_raw.json
 qa/frames
 qa/rev
 *.pid
+qa/semantic-qc/*/start.png
+qa/semantic-qc/*/mid.png
+qa/semantic-qc/*/end.png
+qa/semantic-qc/*/fast_*.png
+qa/earshot-*.txt.tmp
+clips/win/

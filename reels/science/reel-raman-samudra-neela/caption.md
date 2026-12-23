@@ -11,7 +11,7 @@
 
 यह उस दोस्त को भेजिए जिसे विज्ञान बोरिंग लगता है।
 
-🤖 सभी दृश्य AI से बने इलस्ट्रेशन हैं (रमन की 1930 वाली छवि एक पुरानी तस्वीर का AI-एनिमेशन है); रमन की कोई असली फ़ुटेज नहीं है। स्क्रिप्ट, रिसर्च और एडिट मेरे हैं; मैं इन्हें बनाने में Claude की मदद लेता हूँ। आवाज़ AI-क्लोन है।
+🤖 सभी दृश्य AI से बने इलस्ट्रेशन हैं (रमन का पोर्ट्रेट एक पुरानी तस्वीर का AI-एनिमेशन है); रमन की कोई असली फ़ुटेज नहीं है। स्क्रिप्ट, रिसर्च और एडिट मेरे हैं; मैं इन्हें बनाने में Claude की मदद लेता हूँ। आवाज़ AI-क्लोन है।
 
 स्रोत (टियर B, Wikipedia: C. V. Raman, Raman scattering, Color of water): तिथियाँ 1921, 28 फ़रवरी 1928, 1930 और "लगभग 10 लाख में 1" का आँकड़ा। प्रकाशन से पहले nobelprize.org और PIB से मिलान होगा।
 
@@ -35,7 +35,7 @@ In 1921 C. V. Raman was sailing home when the deep blue of the Mediterranean mad
 
 Send this to the friend who finds science boring.
 
-🤖 All pictures are AI-generated illustrations (the 1930 portrait is an AI animation of an archive photo); there is no real footage of Raman. Script, research and edit are mine; I use Claude to help build these. Voice is an AI clone.
+🤖 All pictures are AI-generated illustrations (the portrait of Raman is an AI animation of an archive photo); there is no real footage of Raman. Script, research and edit are mine; I use Claude to help build these. Voice is an AI clone.
 
 Sources (tier B: Wikipedia — C. V. Raman, Raman scattering, Color of water). To be checked against nobelprize.org and PIB before posting.
 
@@ -53,9 +53,9 @@ Follow nerdlogic.co for more.
 
 **टैग:** समुद्र नीला क्यों, रमन प्रभाव, सी वी रमन, राष्ट्रीय विज्ञान दिवस, 28 फ़रवरी, नोबेल पुरस्कार, nerdlogic
 
-## Alt text (520 characters)
-समुद्र नीला क्यों है? हल्के नीले-सफ़ेद लाइट-टेबल पर बने 14 स्लाइड जैसे दृश्य: समुद्र की लहरें, पुराना भाप-जहाज़ और डेक पर खड़ा व्यक्ति जो प्रिज़्म से रोशनी देखता है, पानी के अणुओं और बिखरती रोशनी का आरेख, पानी के भीतर नीली रोशनी में तैरती मछली, 28 फ़रवरी 1928 की तारीख़ और रमन प्रभाव का कार्ड, चावल के दानों का मैदान, सी वी रमन की 1930 की श्वेत-श्याम तस्वीर का AI-एनिमेशन, प्रयोगशाला में दो छात्र और अंत में nerdlogic.co का लोगो, लाइक-शेयर-सब्सक्राइब बटन और सवाल: लाल या नीला? सभी वीडियो दृश्य AI-निर्मित इलस्ट्रेशन हैं।
+## Alt text (Hindi)
+समुद्र नीला क्यों है? हल्के नीले-सफ़ेद लाइट-टेबल पर बने 14 स्लाइड जैसे दृश्य: खुला समुद्र, सी वी रमन का श्वेत-श्याम पोर्ट्रेट (AI-एनिमेशन) जिस पर नोबेल बोलते ही सुनहरी चिंगारियाँ फूटती हैं, 1921 की समुद्री यात्रा का रास्ता, जहाज़ के डेक पर प्रिज़्म से रोशनी देखता व्यक्ति, आसमान के आईने वाला आरेख, प्रिज़्म की इंद्रधनुषी किरणें, पानी के अणुओं से बिखरती रोशनी का आरेख, पानी के भीतर नीली रोशनी में तैरती मछली, 28 फ़रवरी 1928 की तारीख़ और रमन प्रभाव का कार्ड, चावल के दानों का मैदान, 1930 का नोबेल, फिर प्रिज़्म वाला व्यक्ति, चाय की टपरी पर दो दोस्त और अंत में nerdlogic.co का लोगो, लाइक-शेयर-सब्सक्राइब बटन और सवाल: लाल या नीला? सभी वीडियो दृश्य AI-निर्मित इलस्ट्रेशन हैं।
 
 ## Sources and checks
 Fact ledger and tiers: `research/sources.md` (all tier B, Wikipedia only; nobelprize.org, PIB, Nature not reachable here). **Re-check on publish morning (28 Feb 2027):** the 1921/1928/1930 dates, "about 1 in a million" and the National Science Day wording against nobelprize.org and PIB.
-Disclosure: every clip is AI-generated ("AI VIDEO · ILLUSTRATIVE" on screen); shot 09 is an AI animation of an archive photo of a real person; the rice comparison is our own estimate. Voice is an AI clone of the creator's voice.
+Disclosure: every clip is AI-generated ("AI VIDEO · ILLUSTRATIVE" on screen); scenes 2 and 11 show an AI animation of an archive photo of a real person (labelled AI-ANIMATED PORTRAIT); the rice comparison is our own estimate. Voice is an AI clone of the creator's voice.

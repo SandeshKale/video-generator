@@ -1,0 +1,494 @@
+{
+ "raman-shot01.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+  "sha256": "632680b8efb733c9c4d4f3c25285cdf7cab0ab3d1d543319a55102cb1c595942",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no standing subjects"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "open sea, no objects"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "swell and spray behave; foam burst at 2.4-3.3 s is real-looking (cut uses 3.3 s onward)"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text, logo or watermark in the 6 frames"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "photographic sea, plausible grade"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "consistent START to END"
+   }
+  }
+ },
+ "raman-shot02.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+  "sha256": "b4bc6d14c897f4c7c3e91602be65c54272cd57b21875f598bbdb737a5ca69359",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "figures on deck are tiny and smeared at 1:1"
+   },
+   "floating_feet": {
+    "ok": false,
+    "na": false,
+    "note": "0.08-3.0 s: hull lists and the mast leans in the same direction, deck figures stand at inconsistent angles; geometry of the ship does not stay level"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "ok"
+   },
+   "physics": {
+    "ok": false,
+    "na": false,
+    "note": "0.08-3.0 s: a listing hull with overlapping decks and a jetty passing through the stern; 5.0-6.0 s a different ship layout (funnel/tarp) than at start"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text, logo or watermark in the 6 frames"
+   },
+   "ultrarealism": {
+    "ok": false,
+    "na": false,
+    "note": "sepia AI composition with impossible overlapping ship decks"
+   },
+   "temporal_morphing": {
+    "ok": false,
+    "na": false,
+    "note": "START shows a long sailing steamer, END a close funnel with a different deck layout: the ship morphs"
+   }
+  }
+ },
+ "raman-shot03.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+  "sha256": "c073932dc117efb8dc063d4a85a0305a4c53cfea48fdf120cf6f53ac6be0dffe",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "back view, no face; hand holding the prism has thumb + four fingers, no fusion"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "feet only in START frame, on the deck"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "fingers grip the prism edge; sleeve shading consistent"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "prism flare, push-in and spray plausible"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "face never shown"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "phone-size photoreal, slightly smooth fabric at 1:1"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "consistent START to END"
+   }
+  }
+ },
+ "raman-shot05.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+  "sha256": "616f6a6b192a09efc97df5abc25213fb773fd853c713052010ea24ce4d00cfcf",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no standing subjects"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "prism rests on a dark surface"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "beam enters prism and exits as a fan, blue bent more than red"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text, logo or watermark in the 6 frames"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "macro glass and caustics read as real footage"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "same prism and beam; camera drifts closer"
+   }
+  }
+ },
+ "raman-shot07.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+  "sha256": "06e6552d4a88f789b867400fe19bbd1c8870b5966a32b7dcb0593f9eff87435b",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no standing subjects"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "ok"
+   },
+   "physics": {
+    "ok": false,
+    "na": false,
+    "note": "lab equipment (fluorescent tube, wall sockets, computer printout) is a 1960s-1970s American lab, not 1920s Kolkata; fluorescent tube leans against a stand"
+   },
+   "likeness_logo_text": {
+    "ok": false,
+    "na": false,
+    "note": "0.08-6.0 s: a large legible letter \"F\" on a bottle label in every frame; legible text on the lab notebook and printed fan-fold sheet"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "photographic B&W, but anachronistic"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "consistent START to END"
+   }
+  }
+ },
+ "raman-shot09.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+  "sha256": "1254fbf624d9e5a4731e00af6bd947a93679f8bf40525edccfccd3aac62bbe42",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "face symmetric and stable in all six frames; hands folded at START are plausible; no teeth/eye distortion"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "portrait, no feet"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "book frame held against the chest, consistent"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "slow push-in only"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "real person: a likeness of C. V. Raman, AI-animated from an archive photo. Acceptable only with the on-screen label AI-ANIMATED PORTRAIT in every scene that uses it (assembly obligation). No legible text on the frame/book."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "restored B&W portrait looks photographic; skin texture natural"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "same face and clothes; a second person is cropped at the right edge in the wide START frame only"
+   }
+  }
+ },
+ "raman-shot12.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+  "sha256": "a36e8e3d0411a0e8539b5a4069e2fb590230ef7684f84481a5b56d9c5fca0ba0",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no standing subjects"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "grains rest on the tray with soft shadows"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "grains static, camera slides along the pile"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text, logo or watermark in the 6 frames"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "macro rice and bamboo weave look photographed"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "consistent START to END"
+   }
+  }
+ },
+ "raman-shot14.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+  "sha256": "efb47de4f41efdde2416cb6022ecedbe0ae9020c8a672b3beaf6aa7aa4fcc93c",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "fish: head, mouth, fins well formed in all frames"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "underwater"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "open water"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "fish swims against the current with tail motion, rays and caustics move; consistent light from above"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text, logo or watermark in the 6 frames"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "reads as filmed underwater footage"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "consistent START to END"
+   }
+  }
+ },
+ "raman-shot15.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+  "sha256": "cdd24c948939a98f0763ae4ce6dedf0f77d65b2dbdd2a5ac4304b966e35d749f",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no standing subjects"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "medal hangs from a ribbon on dark wood; lit from the left"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "ok"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text, logo or watermark in the 6 frames"
+   },
+   "ultrarealism": {
+    "ok": false,
+    "na": false,
+    "note": "0.08-6.0 s: blank, perfectly smooth gold disc with no engraving, scratches or reflections of the room; airbrushed CG look; the camera push-in makes it a flat gradient"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "same medal, scale grows with the push-in"
+   }
+  }
+ },
+ "raman-shot17.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+  "sha256": "3d637fe0f6178fb75899ba7e6d72f884b8c94f348430dbd799b9bcf1f5774e2c",
+  "items": {
+   "warped_face_hands": {
+    "ok": false,
+    "na": false,
+    "note": "4.3-5.2 s: the girl's gesturing hands have melted, wrong-length fingers and an unreadable palm; END face expression distorted"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no standing subjects"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "prism and glassware sit on the table with contact shadows"
+   },
+   "physics": {
+    "ok": false,
+    "na": false,
+    "note": "1.3-5.2 s: the spectrum on the paper is cut by a jagged polygonal notch that does not match any object in the beam (the pointing finger is above the prism, not between the light and the paper)"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text, logo or watermark in the 6 frames"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "bright, well lit, mostly photographic"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "same two students throughout"
+   }
+  }
+ },
+ "raman-shot20.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+  "sha256": "7e4b959fe97c3833291e8aff7363ed38e74f70814bd31058024d4d7e212b6000",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "both faces and hands stable; five fingers on the phone-holding hand; glass held naturally"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "seated; feet not visible; stool and table grounded"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "cups, saucers and plate sit on the table with soft shadows"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "phone passes between hands at a plausible speed; chai steam absent but acceptable"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "phone screens black; no signage text; no real-person likeness"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "phone-size photoreal; slightly polished skin at 1:1"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "consistent START to END"
+   }
+  }
+ },
+ "raman-shot22.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet at full size + 1:1 frames of the used windows, 23 Dec 2026",
+  "sha256": "d41abd2b3d0196537ac3223b6ca67cdea1d4ced3b4032fed0f80d8b90764e59e",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no standing subjects"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "open sea"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "breaking waves and spray plausible; the 1.1-2.0 s spray reads as glittery dots (cut uses 3.3 s onward)"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text, logo or watermark in the 6 frames"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "photographic sea"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "consistent START to END"
+   }
+  }
+ }
+}

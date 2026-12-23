@@ -67,7 +67,7 @@ SC[1]=function(t,l){ setRail([.3,1,.45,.3,.3,.3,.3]);
 // ---------------------------------------------------------------- 2 the Nobel payoff, previewed
 SC[2]=function(t,l){ setRail([.3,.4,.3,.3,1,1,.3]);
   k.head([[{t:'एक भारतीय,'},{t:'एक नोबेल',k:1,c:C.amberS,sh:'#8a4304'}]],t,A('g1b')-.1+.05,{y:246,s:70});
-  slide(t,l,2,{});
+  slide(t,l,2,{tag:'AI-ANIMATED PORTRAIT · ILLUSTRATIVE'});
   var tn=TKN('g1b',6); // gold burst + flash on the word "नोबेल" (physics: ballistic sparks, gravity)
   var bu=t-tn; if(bu>0&&bu<1.4){ var bx=SX+SW/2,by=SY+470; ctx.save(); ctx.beginPath(); ctx.rect(SX,SY,SW,SH); ctx.clip(); for(var q=0;q<90;q++){ var an=q/90*6.2832+(q%3)*.3, sp=300+((q*53)%320), px=bx+Math.cos(an)*sp*bu, py=by+Math.sin(an)*sp*bu+520*bu*bu; ctx.globalAlpha=Math.max(0,1-bu/1.4); ctx.fillStyle=q%2?'#ffd25a':'#ffffff'; ctx.beginPath(); ctx.arc(px,py,7+(q%7),0,7); ctx.fill(); } ctx.globalAlpha=Math.max(0,.9*(1-bu/.3)); ctx.strokeStyle='#ffd25a'; ctx.lineWidth=14; ctx.beginPath(); ctx.arc(bx,by,40+bu*900,0,7); ctx.stroke(); ctx.globalAlpha=Math.max(0,.8*(1-bu/.3)); ctx.fillStyle='#fff'; ctx.fillRect(SX,SY,SW,SH); ctx.restore(); }
   var a=pop(t,TKN('g1b',1)-.05,.3); X(150,1190,a.s,0,a.a,function(){ chip('सी वी रमन · 1930 का नोबेल',150,1160,{s:32,fill:C.ink2,shade:C.ink,mw:700}); });
@@ -79,7 +79,9 @@ SC[3]=function(t,l){ setRail([.3,.5,.4,.3,.3,.3,.3]);
   // route: England -> Bombay, a ship dot travels along the line while the sentence is spoken
   var t0=TKN('g2a',5)-.05, p=eio(u(t,t0,B('g2a')-t0)); var y=1190,xa=200,xb=880;
   X(CX,y,1,0,clamp(u(t,A('g2a'),.3)),function(){ ctx.save(); ctx.strokeStyle='rgba(247,250,252,.55)'; ctx.lineWidth=5; ctx.setLineDash([2,14]); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(xa,y); ctx.lineTo(xb,y); ctx.stroke(); ctx.setLineDash([]); ctx.strokeStyle=C.white; ctx.beginPath(); ctx.moveTo(xa,y); ctx.lineTo(xa+(xb-xa)*p,y); ctx.stroke();
-    ctx.fillStyle=C.white; ctx.beginPath(); ctx.arc(xa,y,10,0,7); ctx.fill(); ctx.beginPath(); ctx.arc(xb,y,10,0,7); ctx.fill(); ctx.fillStyle=C.amber; ctx.beginPath(); ctx.arc(xa+(xb-xa)*p,y,14,0,7); ctx.fill(); ctx.restore();
+    ctx.fillStyle=C.white; ctx.beginPath(); ctx.arc(xa,y,10,0,7); ctx.fill(); ctx.beginPath(); ctx.arc(xb,y,10,0,7); ctx.fill(); var sx=xa+(xb-xa)*p, bob=3*Math.sin(t*3); ctx.save(); ctx.translate(sx,y-14+bob); ctx.fillStyle=C.white; ctx.shadowColor='rgba(6,12,24,.8)'; ctx.shadowBlur=8;
+      ctx.beginPath(); ctx.moveTo(-30,0); ctx.lineTo(30,0); ctx.lineTo(22,16); ctx.lineTo(-22,16); ctx.closePath(); ctx.fill(); ctx.fillRect(-14,-12,26,12); ctx.fillStyle=C.amber; ctx.fillRect(2,-24,10,14);
+      for(var sm=0;sm<4;sm++){ var ph=((t*1.3+sm*.25)%1); ctx.globalAlpha=(1-ph)*.7; ctx.fillStyle='#e8eef3'; ctx.beginPath(); ctx.arc(8-ph*26,-28-ph*30,5+ph*9,0,7); ctx.fill(); } ctx.restore(); ctx.restore();
     T('इंग्लैंड',xa-10,y-42,{f:'Hind',w:600,s:28,c:C.white,sh:1}); T('बंबई',xb+10,y-42,{f:'Hind',w:600,s:28,c:C.white,sh:1,a:'right'}); });
 };
 // ---------------------------------------------------------------- 4 deck, the colour of the sea
@@ -96,8 +98,9 @@ SC[5]=function(t,l){ setRail([.3,1,.8,.3,.3,.3,.3]);
   var pa=clamp(u(t,A('g3a')-.12,.3)); X(CX,skyY,1,0,pa,function(){ var g=ctx.createLinearGradient(0,skyY,0,skyY+skyH); g.addColorStop(0,'#9fd4f5'); g.addColorStop(1,'#e9f5fd'); ctx.fillStyle=g; pcut(x0,skyY,w,skyH,26); ctx.fill(); ctx.fillStyle='#ffd25a'; ctx.beginPath(); ctx.arc(x0+130,skyY+90,48,0,7); ctx.fill(); T('आसमान',x0+w-24,skyY+44,{f:'Hind',w:600,s:34,c:C.ink2,a:'right'}); });
   var ps=clamp(u(t,A('g3a')-.08,.3)); X(CX,seaY,1,0,ps,function(){ var g=ctx.createLinearGradient(0,seaY,0,seaY+seaH); g.addColorStop(0,'#1d7fd8'); g.addColorStop(1,'#073a78'); ctx.fillStyle=g; pcut(x0,seaY,w,seaH,26); ctx.fill(); T('समुद्र',x0+w-24,seaY+seaH-40,{f:'Hind',w:600,s:34,c:C.white,a:'right'}); });
   // reflected ray: sun -> sea -> eye (mirror idea), drawn on the word "आईना"
+  var sunR=clamp(u(t,A('g3a')-.12,.3)); if(sunR>0){ ctx.save(); ctx.beginPath(); ctx.rect(x0,skyY,w,skyH); ctx.clip(); ctx.translate(x0+130,skyY+90); ctx.rotate(t*.35); ctx.globalAlpha=.35*sunR; ctx.fillStyle='#ffd25a'; for(var rq=0;rq<12;rq++){ ctx.rotate(6.2832/12); ctx.beginPath(); ctx.moveTo(52,-5); ctx.lineTo(120+18*Math.sin(t*2+rq),-1); ctx.lineTo(52,5); ctx.closePath(); ctx.fill(); } ctx.restore(); }
   var cl=clamp(u(t,A('g3a')-.12,.3)); if(cl>0){ ctx.save(); ctx.beginPath(); ctx.rect(x0,skyY,w,skyH); ctx.clip(); ctx.globalAlpha=.85*cl; ctx.fillStyle='#ffffff'; [[0,90,150,44],[.5,200,190,52],[.85,140,120,36]].forEach(function(c,i){ var cx=x0+((c[0]*w+t*(16+i*7))%(w+260))-130, cy=skyY+c[1]; rrect(cx,cy,c[2],c[3],c[3]/2); ctx.fill(); rrect(cx+c[2]*.2,cy-c[3]*.5,c[2]*.5,c[3],c[3]/2); ctx.fill(); }); ctx.restore(); }
-  var wv=clamp(u(t,A('g3a')-.08,.3)); if(wv>0){ ctx.save(); ctx.beginPath(); ctx.rect(x0,seaY,w,seaH); ctx.clip(); ctx.strokeStyle='rgba(255,255,255,'+(.3*wv)+')'; ctx.lineWidth=4; for(var kq=0;kq<6;kq++){ ctx.beginPath(); for(var xx=0;xx<=w;xx+=12){ var yy=seaY+28+kq*52+7*Math.sin(xx/38+t*2.2+kq*1.3); if(xx===0) ctx.moveTo(x0+xx,yy); else ctx.lineTo(x0+xx,yy); } ctx.stroke(); } ctx.restore(); }
+  var wv=clamp(u(t,A('g3a')-.08,.3)); if(wv>0){ ctx.save(); ctx.beginPath(); ctx.rect(x0,seaY,w,seaH); ctx.clip(); ctx.strokeStyle='rgba(255,255,255,'+(.3*wv)+')'; ctx.lineWidth=4; for(var kq=0;kq<6;kq++){ ctx.beginPath(); for(var xx=0;xx<=w;xx+=12){ var yy=seaY+28+kq*52+9*Math.sin(xx/38+t*3.4+kq*1.3); if(xx===0) ctx.moveTo(x0+xx,yy); else ctx.lineTo(x0+xx,yy); } ctx.stroke(); } ctx.restore(); }
   var pr=eio(u(t,A('g3a')+.7,.9)); var pr2=eio(u(t,TKN('g3a',8)-.15,.8)); var sxp=x0+130,syp=skyY+90, hx=x0+w*.5, hy=seaY, ex=hx+190, ey=hy-280;
   ctx.save(); ctx.lineWidth=8; ctx.lineCap='round'; ctx.strokeStyle='#e8a317'; ctx.beginPath(); ctx.moveTo(sxp,syp); ctx.lineTo(sxp+(hx-sxp)*pr,syp+(hy-syp)*pr); if(pr2>0){ ctx.lineTo(hx+(ex-hx)*pr2,hy+(ey-hy)*pr2); } ctx.stroke(); ctx.restore();
   if(pr>.9) photons([[sxp,syp],[hx,hy]],t,200,3,'#fff3c4',9,1);
@@ -182,7 +185,7 @@ SC[10]=function(t,l){ setRail([.3,.3,.3,.3,.4,1,.3]);
 // ---------------------------------------------------------------- 11 1930 Nobel
 SC[11]=function(t,l){ setRail([.4,.4,.4,.4,1,1,.4]);
   k.head([[{t:'1930'},{t:'नोबेल',k:1,c:C.amberS,sh:'#8a4304'}]],t,A('g9a')-.05,{y:246,s:92});
-  slide(t,l,11,{tag:'AI-ANIMATED ARCHIVE PHOTO · ILLUSTRATIVE',src:'स्रोत: Wikipedia · 1930, भौतिकी का नोबेल पुरस्कार (टियर B)'});
+  slide(t,l,11,{tag:'AI-ANIMATED PORTRAIT · ILLUSTRATIVE',src:'स्रोत: Wikipedia · 1930, भौतिकी का नोबेल पुरस्कार (टियर B)'});
   var a=pop(t,TKN('g9b',6)-.05,.3); X(150,1190,a.s,0,a.a,function(){ chip('विज्ञान में पहला एशियाई',150,1150,{s:36,fill:C.amber,shade:C.amberS,c:C.ink}); });
 };
 // ---------------------------------------------------------------- 12 National Science Day

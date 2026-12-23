@@ -63,7 +63,7 @@ function head(lines,t,t0,o){
     var yy=y0+i*S*1.08*sc, x=cx-wd[i]*sc/2;
     X(cx,yy,1,0,a,function(){ctx.save();ctx.translate(0,(1-clamp(p,0,1))*40);ctx.translate(x,yy);ctx.scale(sc,sc);
       var xx=0; l.forEach(function(g,j){ if(j) xx+=gap; var w=measure(g.t,'Yatra',400,S);
-        if(g.k){ var col=g.c||C.blue, sh=g.sh||C.blueS; ctx.fillStyle=sh; pcut(xx,-S*.5,w+pad*2,S*1.12,S*.2); ctx.fill(); ctx.fillStyle=col; pcut(xx,-S*.5,w+pad*2,S*1.06,S*.2); ctx.fill(); xx+=pad; }
+        if(g.k){ var col=g.c||C.blue, sh=g.sh||C.blueS; ctx.fillStyle=sh; pcut(xx,-S*.64,w+pad*2,S*1.26,S*.2); ctx.fill(); ctx.fillStyle=col; pcut(xx,-S*.64,w+pad*2,S*1.2,S*.2); ctx.fill(); xx+=pad; }
         T(g.t,xx,S*.04,{f:'Yatra',w:400,s:S,c:g.k?C.white:C.ink}); xx+=w+(g.k?pad:0); }); ctx.restore();});
   });
 }
