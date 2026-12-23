@@ -1,0 +1,949 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-23T09:23:38Z",
+ "out_dir": "/tmp/ksq/out2",
+ "summary": {
+  "clips": 9,
+  "PASS": 7,
+  "RE-ROLL": 2,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "shot01.mp4",
+   "path": "/tmp/ksq/in/shot01.mp4",
+   "sha256": "2c3c50899a1eadea00a56b234d8634e48546562dfc22b877bd5511fd085a1585",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 9.98/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 9.98,
+    "median_diff": 9.74,
+    "fastest_second": {
+     "start_s": 5.0,
+     "end_s": 6.0,
+     "mean_diff": 14.3
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/ksq/out2/shot01/start.png",
+    "mid": "/tmp/ksq/out2/shot01/mid.png",
+    "end": "/tmp/ksq/out2/shot01/end.png",
+    "fast": [
+     "/tmp/ksq/out2/shot01/fast_1.png",
+     "/tmp/ksq/out2/shot01/fast_2.png",
+     "/tmp/ksq/out2/shot01/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.0,
+     6.0
+    ]
+   },
+   "contact_sheet": "/tmp/ksq/out2/shot01/contact-sheet.png",
+   "review_prompt": "/tmp/ksq/out2/shot01/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame-by-frame image review, contact sheet + native frames, 23 Dec)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": false,
+      "na": false,
+      "note": "roadside hut changes shape/position between 0 s and 5 s"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Temporal consistency / morphing: roadside hut changes shape/position between 0 s and 5 s"
+   ]
+  },
+  {
+   "clip": "shot02.mp4",
+   "path": "/tmp/ksq/in/shot02.mp4",
+   "sha256": "37b5aca0b6c7bd2364a6a78973a16d34c27ef440700b1d4efeee90bd38168c42",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.77/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.77,
+    "median_diff": 4.76,
+    "fastest_second": {
+     "start_s": 3.25,
+     "end_s": 4.25,
+     "mean_diff": 5.45
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/ksq/out2/shot02/start.png",
+    "mid": "/tmp/ksq/out2/shot02/mid.png",
+    "end": "/tmp/ksq/out2/shot02/end.png",
+    "fast": [
+     "/tmp/ksq/out2/shot02/fast_1.png",
+     "/tmp/ksq/out2/shot02/fast_2.png",
+     "/tmp/ksq/out2/shot02/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.25,
+     4.25
+    ]
+   },
+   "contact_sheet": "/tmp/ksq/out2/shot02/contact-sheet.png",
+   "review_prompt": "/tmp/ksq/out2/shot02/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame-by-frame image review, contact sheet + native frames, 23 Dec)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot03.mp4",
+   "path": "/tmp/ksq/in/shot03.mp4",
+   "sha256": "ce2d07624e966e001f3ed783046ddfa76e634d6a7999f47ab456304c7a7cd45b",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 17.39/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 17.39,
+    "median_diff": 15.64,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 28.75
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/ksq/out2/shot03/start.png",
+    "mid": "/tmp/ksq/out2/shot03/mid.png",
+    "end": "/tmp/ksq/out2/shot03/end.png",
+    "fast": [
+     "/tmp/ksq/out2/shot03/fast_1.png",
+     "/tmp/ksq/out2/shot03/fast_2.png",
+     "/tmp/ksq/out2/shot03/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "/tmp/ksq/out2/shot03/contact-sheet.png",
+   "review_prompt": "/tmp/ksq/out2/shot03/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame-by-frame image review, contact sheet + native frames, 23 Dec)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot05s.webm",
+   "path": "/tmp/ksq/in/shot05s.webm",
+   "sha256": "a9c332721c098c2f582a1c8bbaee0442790371c659c01fe6b31ea9c6004ba9c8",
+   "duration_s": 5.834,
+   "fps": 24.0,
+   "width": 540,
+   "height": 960,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "540x960, 24.00 fps, 5.83 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 12.04/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 12.04,
+    "median_diff": 11.34,
+    "fastest_second": {
+     "start_s": 3.75,
+     "end_s": 4.75,
+     "mean_diff": 15.57
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/ksq/out2/shot05s/start.png",
+    "mid": "/tmp/ksq/out2/shot05s/mid.png",
+    "end": "/tmp/ksq/out2/shot05s/end.png",
+    "fast": [
+     "/tmp/ksq/out2/shot05s/fast_1.png",
+     "/tmp/ksq/out2/shot05s/fast_2.png",
+     "/tmp/ksq/out2/shot05s/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.75,
+     4.75
+    ]
+   },
+   "contact_sheet": "/tmp/ksq/out2/shot05s/contact-sheet.png",
+   "review_prompt": "/tmp/ksq/out2/shot05s/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame-by-frame image review, contact sheet + native frames, 23 Dec)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "hooves land on gravel with matching shadows"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot06s.webm",
+   "path": "/tmp/ksq/in/shot06s.webm",
+   "sha256": "3844ab5c0182969b9e475322e2fc40aaec72b9b8e397ba75ad6a2f95c2e532c5",
+   "duration_s": 5.875,
+   "fps": 24.0,
+   "width": 540,
+   "height": 960,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "540x960, 24.00 fps, 5.88 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 3.69/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 3.69,
+    "median_diff": 3.48,
+    "fastest_second": {
+     "start_s": 3.0,
+     "end_s": 4.0,
+     "mean_diff": 4.29
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/ksq/out2/shot06s/start.png",
+    "mid": "/tmp/ksq/out2/shot06s/mid.png",
+    "end": "/tmp/ksq/out2/shot06s/end.png",
+    "fast": [
+     "/tmp/ksq/out2/shot06s/fast_1.png",
+     "/tmp/ksq/out2/shot06s/fast_2.png",
+     "/tmp/ksq/out2/shot06s/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.0,
+     4.0
+    ]
+   },
+   "contact_sheet": "/tmp/ksq/out2/shot06s/contact-sheet.png",
+   "review_prompt": "/tmp/ksq/out2/shot06s/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame-by-frame image review, contact sheet + native frames, 23 Dec)",
+    "items": {
+     "warped_face_hands": {
+      "ok": false,
+      "na": false,
+      "note": "the pilgrim head is a fur hood with no face at any size; read as a hat at far range only"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Warped face / hands: the pilgrim head is a fur hood with no face at any size; read as a hat at far range only"
+   ]
+  },
+  {
+   "clip": "shot08.mp4",
+   "path": "/tmp/ksq/in/shot08.mp4",
+   "sha256": "870133009f9f56849b8050f1eb9ec47b8a132826fb97b960bb40d255cefaa392",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.75/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.75,
+    "median_diff": 4.29,
+    "fastest_second": {
+     "start_s": 1.42,
+     "end_s": 2.42,
+     "mean_diff": 5.59
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/ksq/out2/shot08/start.png",
+    "mid": "/tmp/ksq/out2/shot08/mid.png",
+    "end": "/tmp/ksq/out2/shot08/end.png",
+    "fast": [
+     "/tmp/ksq/out2/shot08/fast_1.png",
+     "/tmp/ksq/out2/shot08/fast_2.png",
+     "/tmp/ksq/out2/shot08/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.42,
+     2.42
+    ]
+   },
+   "contact_sheet": "/tmp/ksq/out2/shot08/contact-sheet.png",
+   "review_prompt": "/tmp/ksq/out2/shot08/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame-by-frame image review, contact sheet + native frames, 23 Dec)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot10.mp4",
+   "path": "/tmp/ksq/in/shot10.mp4",
+   "sha256": "ccda8c6f9d2ec3576f3c18b35162484beaa041307b7eaf45d339efbf5cfe4661",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 7.54/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 7.54,
+    "median_diff": 6.94,
+    "fastest_second": {
+     "start_s": 4.83,
+     "end_s": 5.83,
+     "mean_diff": 11.31
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/ksq/out2/shot10/start.png",
+    "mid": "/tmp/ksq/out2/shot10/mid.png",
+    "end": "/tmp/ksq/out2/shot10/end.png",
+    "fast": [
+     "/tmp/ksq/out2/shot10/fast_1.png",
+     "/tmp/ksq/out2/shot10/fast_2.png",
+     "/tmp/ksq/out2/shot10/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.83,
+     5.83
+    ]
+   },
+   "contact_sheet": "/tmp/ksq/out2/shot10/contact-sheet.png",
+   "review_prompt": "/tmp/ksq/out2/shot10/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame-by-frame image review, contact sheet + native frames, 23 Dec)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot11.mp4",
+   "path": "/tmp/ksq/in/shot11.mp4",
+   "sha256": "b8f0f05b182d94053dfae478baceca754b39d521588d359edcc194454fdd7f22",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 24.76/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 24.76,
+    "median_diff": 25.62,
+    "fastest_second": {
+     "start_s": 3.92,
+     "end_s": 4.92,
+     "mean_diff": 26.74
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/ksq/out2/shot11/start.png",
+    "mid": "/tmp/ksq/out2/shot11/mid.png",
+    "end": "/tmp/ksq/out2/shot11/end.png",
+    "fast": [
+     "/tmp/ksq/out2/shot11/fast_1.png",
+     "/tmp/ksq/out2/shot11/fast_2.png",
+     "/tmp/ksq/out2/shot11/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.92,
+     4.92
+    ]
+   },
+   "contact_sheet": "/tmp/ksq/out2/shot11/contact-sheet.png",
+   "review_prompt": "/tmp/ksq/out2/shot11/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame-by-frame image review, contact sheet + native frames, 23 Dec)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot12.mp4",
+   "path": "/tmp/ksq/in/shot12.mp4",
+   "sha256": "78a6f06df015e2f2bde0b76e86a432f3676916733728c3dd872c34d0567bf18d",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.90/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.9,
+    "median_diff": 8.52,
+    "fastest_second": {
+     "start_s": 0.92,
+     "end_s": 1.92,
+     "mean_diff": 10.69
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/ksq/out2/shot12/start.png",
+    "mid": "/tmp/ksq/out2/shot12/mid.png",
+    "end": "/tmp/ksq/out2/shot12/end.png",
+    "fast": [
+     "/tmp/ksq/out2/shot12/fast_1.png",
+     "/tmp/ksq/out2/shot12/fast_2.png",
+     "/tmp/ksq/out2/shot12/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.92,
+     1.92
+    ]
+   },
+   "contact_sheet": "/tmp/ksq/out2/shot12/contact-sheet.png",
+   "review_prompt": "/tmp/ksq/out2/shot12/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame-by-frame image review, contact sheet + native frames, 23 Dec)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "small red fabric patch at the left edge, hidden by layout"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}

@@ -10,8 +10,8 @@
  "clips": {
   "shot01": {
    "used": "g1 hook, g9, g11 (dimmed end-card backdrop)",
-   "verdict": "PASS",
-   "notes": "Kailash peak with clouds and a roadside hut. Peak, cloud and slope physics are plausible. Minor: the small hut/building shifts and morphs slightly between 0 s and 5 s (not visible at phone size behind the headline and the dimming). No faces, no text. Optional re-roll (prompt in KAILASH-REROLL-PROMPTS): static hut or no hut.",
+   "verdict": "RE-ROLL (minor, gate: temporal morphing)",
+   "notes": "Kailash peak with clouds and a roadside hut. Peak, cloud and slope physics are plausible. Minor: the small hut/building shifts and morphs slightly between 0 s and 5 s (not visible at phone size behind the headline and the dimming). No faces, no text. Optional re-roll (prompt in KAILASH-REROLL-PROMPTS): static hut or no hut. Official gate (scripts/semantic_clip_qc.py, review bound to sha256): RE-ROLL for the hut morph. It stays in the cut only because no replacement clip exists; the hut is small and sits behind the headline/dimming.",
    "fastest_second": 1,
    "sec_motion": [
     6.52
@@ -47,7 +47,7 @@
   "shot05": {
    "used": "g7 (re-windowed to 3.0-5.96 s, slowed 2.03x to 6.0 s with optical-flow interpolation, file site/clips/shot05s.webm)",
    "verdict": "PASS after mitigation",
-   "notes": "Decorated yak walks to the shore and drinks: hooves land on gravel with matching shadows, the head dips under gravity, water surface and mountains visible. The earlier problem (yak fills the frame, no lake) is fixed by the re-window: the lake and the plateau mountains appear within the first 2 s and dominate when it drinks. Saddle ornaments are rich but not text. No Devanagari glyphs.",
+   "notes": "Decorated yak walks to the shore and drinks: hooves land on gravel with matching shadows, the head dips under gravity, water surface and mountains visible. The earlier problem (yak fills the frame, no lake) is fixed by the re-window: the lake and the plateau mountains appear within the first 2 s and dominate when it drinks. Saddle ornaments are rich but not text. No Devanagari glyphs. Gate result for shot05s.webm: PASS.",
    "fastest_second": 1,
    "sec_motion": [
     10.87
@@ -55,8 +55,8 @@
   },
   "shot06": {
    "used": "g8 (re-windowed to 0.12-3.8 s, slowed 1.62x, file site/clips/shot06s.webm, end held)",
-   "verdict": "PASS after mitigation (warn)",
-   "notes": "Pilgrim with a staff and a dog walks along a stony path. The first 3.8 s keep him small and far, so the faceless hood-and-fur head (a known AI artefact) is not the frame subject; the late close-up (4.5 s onward, where he fills the frame) is cut out. Feet land on stones with the right contact shadow; the dog is consistent. Residual: the hood shows no face at any size (reads as a fur hood). Re-roll prompt for a visible-face version is in KAILASH-REROLL-PROMPTS.",
+   "verdict": "RE-ROLL (gate: warped face)",
+   "notes": "Final cut uses site/clips/shot06s.webm: original 0.08-2.38 s slowed 2.6x so the pilgrim stays at far/mid range. The head is a fur hood with no visible face at any size, which the gate scores as a warped face, so the clip is RE-ROLL. Mitigated, not fixed. Pilgrim with a staff and a dog walks along a stony path. The first 3.8 s keep him small and far, so the faceless hood-and-fur head (a known AI artefact) is not the frame subject; the late close-up (4.5 s onward, where he fills the frame) is cut out. Feet land on stones with the right contact shadow; the dog is consistent. Residual: the hood shows no face at any size (reads as a fur hood). Re-roll prompt for a visible-face version is in KAILASH-REROLL-PROMPTS.",
    "fastest_second": 1,
    "sec_motion": [
     6.8
@@ -117,5 +117,6 @@
    ]
   }
  },
- "final_cut_check": "site frames at 30.5/32.5/36/38.5/50.8/52 s viewed after the re-window; final MP4 frames reviewed after render (see qa/scorecard.md)"
+ "final_cut_check": "site frames at 30.5/32.5/36/38.5/50.8/52 s viewed after the re-window; final MP4 frames reviewed after render (see qa/scorecard.md)",
+ "gate": "scripts/semantic_clip_qc.py (branch claude/semantic-clip-qc 3649ace6): 7 PASS, 2 RE-ROLL (shot01, shot06s), 0 pending; full output qa/semantic-qc/semantic_clip_qc.json, review qa/semantic-qc/review.json"
 }

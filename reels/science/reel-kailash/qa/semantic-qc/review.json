@@ -1,0 +1,371 @@
+{
+ "shot01.mp4": {
+  "reviewer": "Claude (frame-by-frame image review, contact sheet + native frames, 23 Dec)",
+  "sha256": "2c3c50899a1eadea00a56b234d8634e48546562dfc22b877bd5511fd085a1585",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": false,
+    "na": false,
+    "note": "roadside hut changes shape/position between 0 s and 5 s"
+   }
+  }
+ },
+ "shot02.mp4": {
+  "reviewer": "Claude (frame-by-frame image review, contact sheet + native frames, 23 Dec)",
+  "sha256": "37b5aca0b6c7bd2364a6a78973a16d34c27ef440700b1d4efeee90bd38168c42",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot03.mp4": {
+  "reviewer": "Claude (frame-by-frame image review, contact sheet + native frames, 23 Dec)",
+  "sha256": "ce2d07624e966e001f3ed783046ddfa76e634d6a7999f47ab456304c7a7cd45b",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot05s.webm": {
+  "reviewer": "Claude (frame-by-frame image review, contact sheet + native frames, 23 Dec)",
+  "sha256": "a9c332721c098c2f582a1c8bbaee0442790371c659c01fe6b31ea9c6004ba9c8",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "hooves land on gravel with matching shadows"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot06s.webm": {
+  "reviewer": "Claude (frame-by-frame image review, contact sheet + native frames, 23 Dec)",
+  "sha256": "3844ab5c0182969b9e475322e2fc40aaec72b9b8e397ba75ad6a2f95c2e532c5",
+  "items": {
+   "warped_face_hands": {
+    "ok": false,
+    "na": false,
+    "note": "the pilgrim head is a fur hood with no face at any size; read as a hat at far range only"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot08.mp4": {
+  "reviewer": "Claude (frame-by-frame image review, contact sheet + native frames, 23 Dec)",
+  "sha256": "870133009f9f56849b8050f1eb9ec47b8a132826fb97b960bb40d255cefaa392",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot10.mp4": {
+  "reviewer": "Claude (frame-by-frame image review, contact sheet + native frames, 23 Dec)",
+  "sha256": "ccda8c6f9d2ec3576f3c18b35162484beaa041307b7eaf45d339efbf5cfe4661",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot11.mp4": {
+  "reviewer": "Claude (frame-by-frame image review, contact sheet + native frames, 23 Dec)",
+  "sha256": "b8f0f05b182d94053dfae478baceca754b39d521588d359edcc194454fdd7f22",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot12.mp4": {
+  "reviewer": "Claude (frame-by-frame image review, contact sheet + native frames, 23 Dec)",
+  "sha256": "78a6f06df015e2f2bde0b76e86a432f3676916733728c3dd872c34d0567bf18d",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "small red fabric patch at the left edge, hidden by layout"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ }
+}
