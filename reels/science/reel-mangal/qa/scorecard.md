@@ -1,8 +1,8 @@
 # Scorecard — reel-mangal ("Kal raat jo laal bindu dikhega, wo taara nahi, Mangal hai")
 
-Branch `claude/reel-mangal`. Build only: nothing was posted, scheduled, published or uploaded. Delivered file `reel.mp4` (eighth render): 60.000 s, 1080×1920, 30 fps, h264 + aac stereo, 25.7 MB, −14.0 LUFS, −1.2 dBTP (reviewer's ebur128: −14.0 LUFS, −1.6 dBFS true peak). overlay-lint 0 findings (240 samples at 0.25 s).
+Branch `claude/reel-mangal`. Build only: nothing was posted, scheduled, published or uploaded. Delivered file `reel.mp4` (ninth render, HEAD): 60.000 s, 1080×1920, 30 fps, h264 + aac stereo, 28.1 MB, −14.0 LUFS, −1.2 dBTP (reviewer's ebur128: −14.0 LUFS, −1.6 dBFS true peak). overlay-lint 0 findings (240 samples at 0.25 s).
 
-## Independent scores (last review, render 8, an agent that did not build it; earlier renders reviewed 7 times)
+## Independent scores (last review, render 9, an agent that did not build it; earlier renders reviewed 8 times)
 | Axis | Score | Basis |
 |---|---|---|
 | Hook | 8 | full headline + large lock ring from frame 0, voice starts at 0.0 s, marker snap at 1.75 s and lock at 3.6 s; the dot is only ~2 px at 360 px width, the ring carries it |
@@ -11,12 +11,13 @@ Branch `claude/reel-mangal`. Build only: nothing was posted, scheduled, publishe
 | Voice | 8 | earshot launch-grade on the final mix (21/23 metrics, 0 critical, 0 major); takes read as real (p_real 0.77–0.88, g11 at the 0.77 threshold); every take ≤ 3.58 words/s, Whisper coverage 0.94–1.07, speaker similarity 0.94–0.98; cloned at speed 1.0 from the opening take, never sped up. Scored from earshot under the 23 Dec ruling; no human has listened |
 | Mix | 8 | voice over music+SFX median 20.1 dB, strict min 14.2 dB; −14.0 LUFS; earshot minors: thin sub bass, code-made score (realness 0.57), 3 of 22 visual events silent |
 | Physics | 8 | scene-8 transfer geometry recomputed (Earth 43°, Mars 130.6° → 287°, 323 days); lane ×200 exact; bars proportional; Moon 97.5 % with limb toward the Sun; markers constant-size |
-| Realism | **7** | 480p-soft AI clips, beauty-smoothed selfie faces (borderline plastic, one chin clipped by the window), star-dense skies under a 97 %-lit Moon (dimmed and veiled but still dense) |
+| Realism | **8** (borderline, "7.5") | still 480p-soft AI clips and a slightly airbrushed right face, but selfie grain/desaturation/unsharp worked, skies are dimmed with seamless patches, markers read as stars, everything is labelled "AI वीडियो" |
 
-**Shippable? No.** One axis is below 8: **Realism 7**. It cannot be raised further in the page: the remaining causes are in the AI clips themselves (the selfie clip, and the dense-Milky-Way sky clips). Fix = re-roll shot20 and a bright-Moon sky clip (exact prompts in `qa/reroll-prompts.md`, items 5 and 6; these need new Grok clips, which were not authorised), then re-composite and re-review. Everything else is ≥ 8.
+**Shippable? Yes, by the all-≥ 8 bar — with the caveats below.** Render 8 scored Realism 7; the page-only polish of fix pass 9 (selfie grain/skin tone/unsharp/vignette, darker skies, larger marker and labels) lifted it to a borderline 8 in the render-9 review. A re-rolled selfie clip and a bright-Moon sky clip would make Realism a clear 8+ (prompts in `qa/reroll-prompts.md`, items 5 and 6; optional, not authorised/needed).
+**Caveats / known nits (none blocks):** (1) no human has listened — Voice and Mix are scored from earshot (launch-grade, 0 critical/0 major) and measurements under the 23 Dec ruling; g11 realness is at the 0.77 threshold. (2) At 360 px the hook dot is ~2 px; the ring carries it. (3) Small mono tags (scene-8 path line, scene-7/9 tags) are tiny at 360 px (reviewer suggests ≥ 28 px). (4) In the scene-9 chart the "बृहस्पति" label touches the Moon disk by a few px. (5) Cover says "तारा", the reel says "सितारा". (6) Spoken "10 महीने से ज़्यादा" (323 days from launch) sits beside ISRO's "~300 दिन" on screen; both are disclosed.
 
 ## Semantic clip gate (scripts/semantic_clip_qc.py, commit 3649ace6) — per used window
-Run on the exact crops/windows that enter the film (derived clips). Records: `qa/semantic-qc-gate/` (9 windows + 2 shot01 windows), `qa/semantic-qc-final/` (final hook and end-card slits), `qa/semantic-qc-final2/` (final scene-9 and selfie slits), plus the earlier clip-by-clip study `qa/semantic-qc.md`.
+Run on the exact crops/windows that enter the film (derived clips). Records: `qa/semantic-qc-gate/` (9 windows + 2 shot01 windows), `qa/semantic-qc-final/` (final hook and end-card slits), `qa/semantic-qc-final2/` (scene-9 and selfie slits, render 8) and `qa/semantic-qc-final3/` (all four final composite slits of render 9: 4 PASS), plus the earlier clip-by-clip study `qa/semantic-qc.md`.
 | Window | Verdict | Note |
 |---|---|---|
 | shot02 (scene 2) | PASS | rigid, grounded, brand lettering cropped out |
@@ -29,7 +30,7 @@ Run on the exact crops/windows that enter the film (derived clips). Records: `qa
 | shot15 (scene 9) | PASS as composite | its own point bloomed to ~20 px: replaced by a constant star-sized marker; sky dimmed |
 | shot01 hook (scene 1) | RE-ROLL as raw clip → PASS as composite | clip's own dot grew from 3 px to a 20×24 px orb; the page suppresses it and draws a constant marker (disclosed in page-notes) |
 | shot01 end-card echo | RE-ROLL raw → PASS composite | same fix; the second red orb of shot22 is gone |
-| shot20 (scene 10) | RE-ROLL raw → borderline PASS (faces-only crop, 0.3–3.3 s ping-pong) | the hand/phone smear at 3.4–4.7 s and logo-like shirt prints are cropped out; skin still smooth |
+| shot20 (scene 10) | RE-ROLL raw → PASS as composite (faces-only crop, 0.3–3.3 s ping-pong, grain/desaturation/unsharp) | the hand/phone smear at 3.4–4.7 s and logo-like shirt prints are cropped out; skin slightly airbrushed (the weakest window) |
 | shot17, shot22 | not used | rover morphs / second orb grows |
 Honest labels: every footage slit carries "AI वीडियो"; the red dot in the hook, scene 9 and end card is a **graphic marker drawn over AI footage**, said so in `qa/page-notes.md`.
 
