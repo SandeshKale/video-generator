@@ -57,12 +57,18 @@ function vseek(o, x) {
   if (Math.abs(x - o.last) < 1e-4) return; o.last = x;
   pend.push(new Promise(function (res) { var done = false; function f() { if (done) return; done = true; v.removeEventListener('seeked', f); res(); } v.addEventListener('seeked', f); v.currentTime = x; setTimeout(f, 1500); }));
 }
+var __grain = null;
+function grainURL() { if (__grain) return __grain; var c = document.createElement('canvas'); c.width = c.height = 160; var x = c.getContext('2d'), im = x.createImageData(160, 160), seed = 1234567; for (var i = 0; i < 160 * 160; i++) { seed = (seed * 1664525 + 1013904223) >>> 0; var a = (seed >>> 24), b = (seed >>> 16) & 255, n = (a + b) / 2; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = n; im.data[i * 4 + 3] = 255; } x.putImageData(im, 0, 0); __grain = c.toDataURL('image/png'); return __grain; }
 // ---- the Dome Slit: arch-top footage window, chalk hairline, declination ruler, reticle ticks ----
 // o: {x,y,w,h,n,ry,ox,oy,tag,tag2}   upd(t, clipTime, y0, scale)  (y0 = clip row at slit top, scale about (ox,oy) in clip px)
 function slit(par, o) {
   var w = o.w || 768, h = o.h, ry = o.ry || 120, g = 0, c = D('slit', 'left:' + (o.x == null ? 150 : o.x) + 'px;top:' + o.y + 'px;width:' + w + 'px;height:' + h + 'px', '', par, 1);
   var win = D('sl-win', 'width:' + w + 'px;height:' + h + 'px;border-radius:' + (w / 2) + 'px ' + (w / 2) + 'px 0 0 / ' + ry + 'px ' + ry + 'px 0 0', '', c, 1);
-  var v = document.createElement('video'); v.muted = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = 'clips/shot' + o.n + '.webm'; v.style.cssText = 'position:absolute;left:0;top:0;width:768px;height:1366px;transform-origin:' + (o.ox || 384) + 'px ' + (o.oy || 683) + 'px'; win.appendChild(v); VIDS.push(v);
+  // video lives in a window-sized wrapper that carries the unifying unsharp (+ per-clip grade); tint and grain sit above it
+  var vw = D('', 'position:absolute;left:0;top:0;width:' + w + 'px;height:' + h + 'px;overflow:hidden;filter:url(#kSharp)' + (o.fl ? ' ' + o.fl : ''), '', win, 1);
+  var v = document.createElement('video'); v.muted = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = 'clips/shot' + o.n + '.webm'; v.style.cssText = 'position:absolute;left:0;top:0;width:768px;height:1366px;transform-origin:' + (o.ox || 384) + 'px ' + (o.oy || 683) + 'px'; vw.appendChild(v); VIDS.push(v);
+  if (o.tint) D('', 'position:absolute;left:0;top:0;width:' + w + 'px;height:' + h + 'px;background:' + o.tint + ';mix-blend-mode:multiply;opacity:' + (o.ta == null ? .5 : o.ta), '', win, 1);
+  var gr = D('', 'position:absolute;left:-60px;top:-60px;width:' + (w + 120) + 'px;height:' + (h + 120) + 'px;background-image:url(' + grainURL() + ');background-size:160px 160px;mix-blend-mode:overlay;opacity:.10;pointer-events:none', '', win, 1);
   var vo = { v: v, last: -1 };
   var rs = S('svg', { width: 60, height: h + 130, style: 'position:absolute;left:0;top:0;overflow:visible' }, win), rg = S('g', {}, rs);
   for (var i = 0; i < Math.ceil((h + 130) / 12) + 1; i++) { var L = i % 5 === 0 ? 30 : 14; S('line', { x1: 0, y1: i * 12, x2: L, y2: i * 12, stroke: C.chalk, 'stroke-width': i % 5 === 0 ? 3 : 2 }, rg); }
@@ -77,7 +83,7 @@ function slit(par, o) {
   return {
     el: c, win: win, v: vo, ov: ov, w: w, h: h, tag: tg, tag2: tg2,
     open: function (k) { var q = (1 - clamp(k, 0, 1)) * 50; c.style.clipPath = k >= 1 ? 'none' : 'inset(' + q + '% -20px ' + q + '% -20px)'; c.style.visibility = k <= 0 ? 'hidden' : 'visible'; },
-    upd: function (t, ct, y0, sc) { vseek(vo, ct); v.style.transform = 'translate(0px,' + (-y0).toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')'; set(rg, { transform: 'translate(0,' + (-(((y0 * .85) % 60) + 60)).toFixed(1) + ')' }); }
+    upd: function (t, ct, y0, sc) { vseek(vo, ct); var gf = Math.floor(t * 30 + .001), gx = (gf * 53 + (gf % 7) * 19) % 160, gy = (gf * 37 + (gf % 5) * 23) % 160; gr.style.transform = 'translate(' + gx + 'px,' + gy + 'px)'; v.style.transform = 'translate(0px,' + (-y0).toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')'; set(rg, { transform: 'translate(0,' + (-(((y0 * .85) % 60) + 60)).toFixed(1) + ')' }); }
   };
 }
 // ---- log plate: 45-degree notch top-left, mono tag ----
