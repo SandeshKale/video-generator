@@ -64,7 +64,7 @@ function head(lines,t,t0,o){
     X(cx,yy,1,0,a,function(){ctx.save();ctx.translate(0,(1-clamp(p,0,1))*40);ctx.translate(x,yy);ctx.scale(sc,sc);
       var xx=0; l.forEach(function(g,j){ if(j) xx+=gap; var w=measure(g.t,'Yatra',400,S);
         if(g.k){ var col=g.c||C.blue, sh=g.sh||C.blueS; ctx.fillStyle=sh; pcut(xx,-S*.64,w+pad*2,S*1.26,S*.2); ctx.fill(); ctx.fillStyle=col; pcut(xx,-S*.64,w+pad*2,S*1.2,S*.2); ctx.fill(); xx+=pad; }
-        T(g.t,xx,S*.04,{f:'Yatra',w:400,s:S,c:g.k?C.white:C.ink}); xx+=w+(g.k?pad:0); }); ctx.restore();});
+        T(g.t,xx,S*.04,{f:'Yatra',w:400,s:S,c:g.k?C.white:(o.ink||C.ink),sh:(!g.k&&!!o.ink)?1:0}); xx+=w+(g.k?pad:0); }); ctx.restore();});
   });
 }
 window.K={W:W,H:H,CX:CX,ctx:ctx,C:C,SP:SP,clamp:clamp,u:u,eo:eo,eio:eio,ob:ob,lerp:lerp,T:T,measure:measure,card:card,rrect:rrect,pcut:pcut,X:X,pop:pop,chip:chip,arrow:arrow,head:head,REC:REC,CUR:CUR};

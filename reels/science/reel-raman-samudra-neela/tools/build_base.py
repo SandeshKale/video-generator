@@ -25,7 +25,14 @@ for i in range(NS):
             tmp=R+f'build/seg/pp{n:02d}.mp4'
             subprocess.run(['ffmpeg','-v','error','-y','-ss',str(ss),'-t',str(c['len']),'-i',src,'-an','-filter_complex',f"[0:v]{vf},split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0[o]",'-map','[o]','-c:v','libx264','-crf','12','-pix_fmt','yuv420p',tmp],check=True)
             src=tmp; ss=0
-        fc=f"[1:v]{vf if not pp else 'setpts=PTS-STARTPTS'}[v];[0:v][v]overlay=150:314:shortest=1,format=yuv420p"
+        ZP=f",zoompan=z='min(1+0.00055*on,1.14)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=768x1000:fps=30"
+        if c.get('full'):  # full-bleed hook: the clip fills the top 1290 px of the canvas and pushes in
+            vf2=f"setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,crop=1080:1290:0:{c.get('cy',60)},unsharp=5:5:0.4:3:3:0.0,eq=contrast=1.03:saturation=0.98,fps=30"
+            if c.get('blue'): vf2+=',colorchannelmixer=.84:.06:.0:0:.0:.94:.06:0:.0:.08:1.12:0,eq=saturation=1.25:contrast=1.08:brightness=-0.03'
+            vf2+=",zoompan=z='min(1+0.0011*on,1.1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1290:fps=30"
+            fc=f"[1:v]{vf2}[v];[0:v][v]overlay=0:0:shortest=1,format=yuv420p"
+        else:
+            fc=f"[1:v]{vf if not pp else 'setpts=PTS-STARTPTS'}{ZP}[v];[0:v][v]overlay=150:314:shortest=1,format=yuv420p"
         cmd=['ffmpeg','-v','error','-y','-loop','1','-framerate','30','-i',R+'build/table.png','-ss',str(ss),'-i',src,'-an','-filter_complex',fc,'-frames:v',str(N),'-r','30','-c:v','libx264','-crf','12','-preset','fast','-pix_fmt','yuv420p',out]
     else:
         cmd=['ffmpeg','-v','error','-y','-loop','1','-framerate','30','-i',R+'build/table.png','-frames:v',str(N),'-c:v','libx264','-crf','12','-preset','fast','-pix_fmt','yuv420p',out]
