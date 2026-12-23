@@ -15,3 +15,8 @@ Black-and-white vintage 1920s Indian university science laboratory bench, wooden
 
 ## Shot 09 — Raman portrait (PASS, but a real person's likeness)
 Used in scenes 2 and 11 with the on-screen label "AI-ANIMATED PORTRAIT · ILLUSTRATIVE". Replace with a rights-cleared real archive clip if one is available.
+
+## Hook clip (owed by the user if they want Hook >= 8) — a livelier first second
+The current opening (shot 01, a calm blue sea, scene 1, 0-1.28 s) gives the viewer no visual event before the cut. Replace it with a clip that already moves like a payoff:
+"Photorealistic cinematic shot, vertical 9:16, 6 s, no audio: low camera skimming just above a deep blue ocean at golden hour, a clean glass prism held in the foreground catches the sun and throws a bright rainbow band across the water surface; the camera pushes in quickly toward the horizon and the water ripples and sparkles; shallow depth of field, crisp reflections, real physics, no text, no logos, no people, no watermark."
+Run it through scripts/semantic_clip_qc.py before it enters the cut (only a PASS may be assembled), then set tools/clipmap.json scene 1 to the new file.

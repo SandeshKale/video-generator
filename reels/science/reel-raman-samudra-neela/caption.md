@@ -43,7 +43,7 @@ Follow nerdlogic.co for more.
 
 #NationalScienceDay #RamanEffect #CVRaman #WhyIsTheSeaBlue #nerdlogic
 
-## Facebook caption (169 characters, under 250, incl. hashtags)
+## Facebook caption (185 characters, under 250, incl. hashtags)
 समुद्र नीला क्यों है? इसी सवाल से शुरू हुई खोज ने एक भारतीय को नोबेल दिलाया 🌊 28 फ़रवरी = राष्ट्रीय विज्ञान दिवस। यह उस दोस्त को भेजिए जिसे विज्ञान बोरिंग लगता है। #रमनप्रभाव #nerdlogic
 
 ## YouTube Shorts sheet (Hindi reel → like/share/subscribe CTA)

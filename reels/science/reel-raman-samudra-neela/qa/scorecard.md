@@ -46,6 +46,23 @@ Fixed after R5 (re-rendered, motion audit PASS, 60.000 s, −14.0 LUFS, decode c
 **SHIPPABLE: NO. Single blocker: the layout.** One framed window on a slide template, an empty lower third in every scene, and no visual event in the first ~1.3 s keep Hook, Motion and Polish at 6 whatever is patched. The next step is a real re-layout (larger window or full-bleed footage in every scene, no template frame, a designed lower third) and a re-render — about a day of work, no new clip needed for the layout itself. Beyond that: 480p AI footage caps Realism at 7, and Mix stays at 7 until the code-made end chime and hit density are reworked.
 Done in this round (re-rendered after R6's review began, not re-scored): full-bleed blue-sea hook with a white headline and a slow push-in (frame 0 was a framed grey sea); a slow push-in on every footage window; ambient motion in scenes 5 (ripples) and 9 (bubbles, pulse ring, photons on the scattered rays); slide counter removed; hook chip now enters at 0.2 s.
 
+## Round 7 (fresh reviewer, 23 Dec, after the full-bleed re-layout) — latest scored
+| Axis | R7 |
+|---|---|
+| Hook | 6 |
+| Script / Story | 8 |
+| Motion | 7 |
+| Voice (metrics + earshot; nobody has listened) | 8 |
+| Mix | 7 |
+| Polish | 7 |
+| Physics | 8 |
+| Realism | 7 |
+
+**SHIPPABLE: NO. Single blocker: Hook.** The first 1.3 s is a calm sea with a headline (the opening rainbow wipe and a slow push-in are the only events), and the 1.3-8 s sequence (portrait, then a brown 1921 sea) is the weakest stretch. Scene timings are locked to the recorded voice, so this needs a livelier opening clip: the exact prompt is in `qa/reroll-prompts.md` ("Hook clip"), and it must pass `scripts/semantic_clip_qc.py` before it enters the cut. That is owed by the user (I do not generate paid clips).
+Other axes below 8: Mix 7 (earshot "close": hit density 1.93/s vs 1.86 ceiling, code-made end chime scores p_real 0.05, music bed only mildly stereo); Realism 7 (480p AI footage, labelled AI portrait of a real person with an unverified licence); Motion 7 (portrait scene still, shot 03 reused in scenes 4 and 12); Polish 7 (no designed lower third below the caption; small source lines).
+Applied after R7 (re-rendered, motion audit PASS, 60.000 s, −14.0 LUFS, decode clean; not re-scored): paper plane moved off the friends' faces, source lines enlarged (26 → 29 px), caption.md Facebook-caption length corrected to 185 characters.
+Layout now: 8 footage scenes full-bleed, 2 archive-portrait scenes framed, 4 paper-sheet diagrams, end card; the "slide n/14" counter is gone.
+
 ## Semantic clip QC (23 Dec 2026, `scripts/semantic_clip_qc.py`, reviewer = Claude from contact sheets + 1:1 frames)
 8 PASS (01, 03, 05, 09, 12, 14, 20, 22), 4 RE-ROLL (02 listing/morphing steamer, 07 legible "F" + 1960s lab, 15 blank airbrushed medal, 17 melted hands + jagged spectrum notch). Only PASS clips are in the cut (shot 15 and 17 were replaced by windows of 09 and 03; 02 and 07 were already out). Per-clip detail: `qa/semantic-qc.json`, `qa/semantic-qc/`. Re-roll prompts: `qa/reroll-prompts.md`.
 

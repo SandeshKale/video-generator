@@ -18,7 +18,7 @@ function slide(t,loc,n,o){
     ctx.fillStyle=C.blue; ctx.fillRect(0,1290,1080,10);
     var pw=((t/3.4)%1.5)-.25, cw=-200+1480*pw; ctx.save(); ctx.beginPath(); ctx.rect(0,0,1080,1290); ctx.clip(); var sw=ctx.createLinearGradient(cw-90,0,cw+90,0); sw.addColorStop(0,'rgba(255,255,255,0)'); sw.addColorStop(.5,'rgba(255,255,255,.09)'); sw.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=sw; ctx.beginPath(); ctx.moveTo(cw-90,0); ctx.lineTo(cw+250,0); ctx.lineTo(cw+90,1290); ctx.lineTo(cw-250,1290); ctx.closePath(); ctx.fill(); ctx.restore();
     T(o.tag||'AI VIDEO · ILLUSTRATIVE',150,1274,{f:'Chivo',w:700,s:24,c:'#f4f8fc',ls:1.5,mw:560,sh:1});
-    if(o.src){ var a0=clamp(u(loc,.4,.4)); X(CX,1244,1,0,a0,function(){ T(o.src,150,1244,{f:'Hind',w:600,s:26,c:'#f4f8fc',sh:1,mw:768}); }); }
+    if(o.src){ var a0=clamp(u(loc,.4,.4)); X(CX,1244,1,0,a0,function(){ T(o.src,150,1244,{f:'Hind',w:600,s:29,c:'#f4f8fc',sh:1,mw:768}); }); }
     return; }
   ctx.save(); ctx.beginPath(); ctx.rect(0,0,1080,1920); ctx.rect(SX,SY,SW,SH); ctx.clip('evenodd'); ctx.shadowColor='rgba(15,27,45,.38)'; ctx.shadowBlur=34; ctx.shadowOffsetY=14; ctx.fillStyle='#0b1424'; ctx.fillRect(SX,SY,SW,SH); ctx.restore();
   ctx.save(); ctx.lineWidth=12; ctx.strokeStyle='#0b1424'; ctx.strokeRect(SX+6,SY+6,SW-12,SH-12); ctx.restore();
@@ -211,7 +211,7 @@ SC[13]=function(t,l){ setRail([.4,.4,.4,.8,.8,.4,.4]);
   var tb=TKN('g10b',4)-.1, p=eio(u(t,tb,.8)); var a=pop(t,tb,.3);
   X(150,1190,a.s,0,a.a,function(){ chip('दोस्त को भेजिए',150,1150,{s:36,fill:C.green,shade:'#1f7f4a'}); arrow(560,1190,560+190*(.4+.6*p),1190,C.white,9,30); });
   // paper plane sails across the top of the slide
-  var pp=eio(u(t,tb,1.1)); if(pp>0){ var px=SX+60+(SW-160)*pp, py=SY+160-90*Math.sin(pp*3.14); ctx.save(); ctx.translate(px,py); ctx.rotate(-.35+pp*.5); ctx.fillStyle=C.white; ctx.shadowColor='rgba(6,12,24,.8)'; ctx.shadowBlur=10; ctx.beginPath(); ctx.moveTo(40,0); ctx.lineTo(-30,-22); ctx.lineTo(-12,0); ctx.lineTo(-30,22); ctx.closePath(); ctx.fill(); ctx.restore(); }
+  var pp=eio(u(t,tb,1.1)); if(pp>0){ var px=SX+60+(SW-160)*pp, py=1060-70*Math.sin(pp*3.14); ctx.save(); ctx.translate(px,py); ctx.rotate(-.35+pp*.5); ctx.fillStyle=C.white; ctx.shadowColor='rgba(6,12,24,.8)'; ctx.shadowBlur=10; ctx.beginPath(); ctx.moveTo(40,0); ctx.lineTo(-30,-22); ctx.lineTo(-12,0); ctx.lineTo(-30,22); ctx.closePath(); ctx.fill(); ctx.restore(); }
 };
 // ---------------------------------------------------------------- 14 closing sea (loop echo of the hook)
 SC[14]=function(t,l){ setRail([.3,1,.5,.3,.3,.3,.3]);
