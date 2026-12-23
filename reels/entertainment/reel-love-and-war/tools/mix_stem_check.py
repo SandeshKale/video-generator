@@ -21,10 +21,13 @@ fin = R + '/audio/final.wav'
 if os.path.exists(fin):
     f, fsr = sf.read(fin); m = f.mean(1) if f.ndim > 1 else f
     from scipy.signal import resample_poly
-    vm = v + b; vm = resample_poly(vm, fsr, sr) if fsr != sr else vm; k = min(len(m) - 144, len(vm)); mm = m[144:144 + k]; vm = vm[:k]; g = (mm @ vm) / (vm @ vm)
+    vm = v + b; vm = resample_poly(vm, fsr, sr) if fsr != sr else vm; from scipy.signal import correlate
+    sl = slice(int(10 * fsr), int(14 * fsr)); lag = int(correlate(m[sl], vm[sl], 'full', method='fft').argmax() - (len(vm[sl]) - 1))   # limiter look-ahead delay, measured
+    k = min(len(m) - lag, len(vm)); mm = m[lag:lag + k]; vm = vm[:k]; g = 10 ** ((-14.0 + .45 - float(json.load(open(R + '/audio/mix-report.json')).get('pre_lufs', -19.7))) / 20) if False else (mm @ vm) / (vm @ vm); out['limiter_lag_samples'] = lag
     Wf = int(.25 * fsr); gr = []
     for i in range(0, k - Wf, int(.125 * fsr)):
-        e1 = np.sqrt((mm[i:i + Wf] ** 2).mean()); e0 = np.sqrt(((g * vm)[i:i + Wf] ** 2).mean())
-        if e0 > 1e-4: gr.append((round(i / fsr, 2), round(20 * np.log10(max(e1, 1e-9) / e0), 2)))
-    gr.sort(key=lambda x: x[1]); out['limiter_gain_change_db'] = dict(constant_gain=round(float(g), 3), worst=gr[:6], windows_over_1db=sum(1 for x in gr if x[1] < -1), windows=len(gr))
+        e1 = np.sqrt((mm[i:i + Wf] ** 2).mean()); e0 = np.sqrt((vm[i:i + Wf] ** 2).mean())
+        if e0 > 1e-4: gr.append((round(i / fsr, 2), 20 * np.log10(max(e1, 1e-9) / e0)))
+    cg = float(np.median([x[1] for x in gr])); gr = [(t, round(x - cg, 2)) for t, x in gr]; g = 10 ** (cg / 20)
+    gr.sort(key=lambda x: x[1]); out['limiter_gain_change_db'] = dict(constant_gain_db=round(cg, 2), worst=gr[:6], windows_over_1db=sum(1 for x in gr if x[1] < -1), windows=len(gr))
 json.dump(out, open(R + '/qa/mix-stem-check.json', 'w'), ensure_ascii=False, indent=1); print(json.dumps(out, ensure_ascii=False)[:900])
