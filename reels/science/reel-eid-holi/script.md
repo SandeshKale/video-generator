@@ -1,5 +1,5 @@
 # ईद हर साल 11 दिन पहले, होली क्यों नहीं? — script (refined, step 1)
-Publish: Tue 9 Mar 2027 window (Eid al-Fitr 2027 is expected around 9–10 Mar; Holi 2027 ~22 Mar — **both dates TO VERIFY tier-A (Drik/Moonsighting body, Govt calendar) on publish day; voice uses "आसपास"**).
+Publish: Tue 9 Mar 2027 window (Eid al-Fitr 2027 ≈ 10 Mar (window 9–11, moon sighting); Holi 2027 = 22 or 23 Mar (sources disagree). Checked 23 Dec via search only (tier B); recheck Govt of India holiday list + Drik Panchang on publish day).
 Two-sentence line: the Islamic year is 12 moon-months (~354 days) so Eid slides ~11 days earlier each year; the Hindu calendar adds an extra month about every 3 years, so Holi stays in spring.
 Style: see `style.md`. Handle `nerdlogic.co` (spoken "नर्डलॉजिक डॉट सी ओ"). Hindi reel → CTA like/share/subscribe.
 
@@ -13,7 +13,7 @@ Style: see `style.md`. Handle `nerdlogic.co` (spoken "नर्डलॉजि�
 | g6 | पर हिंदू पंचांग लगभग हर तीन साल में एक अधिक मास जोड़ देता है। | Par panchang lagbhag har 3 saal mein ek adhik maas jodta hai. | adhik maas ≈ every 32.5 months (A) | s08 |
 | g7 | यानी एक पूरा महीना ज़्यादा, और त्योहार फिर मौसम से मिल जाता है। | Ek poora mahina zyada, aur tyohar phir mausam se mil jaata hai. | | s11 |
 | g8 | इसीलिए होली हमेशा वसंत में रहती है, और ईद पूरे साल घूमती रहती है। | Isiliye Holi hamesha vasant mein, Eid poore saal ghoomti hai. | | s06 |
-| g9 | इस साल ईद नौ मार्च के आसपास है, और होली बाईस मार्च को। | Is saal Eid 9 March ke aaspaas, Holi 22 March ko. | **VERIFY before posting** | s10 |
+| g9 | इस साल ईद दस मार्च के आसपास है, और होली बाईस या तेईस मार्च को। | Is saal Eid 10 March ke aaspaas, Holi 22 ya 23 March ko. | tier B: press/calendar sites; Eid ~10 Mar (moon sighting, Wikipedia window 9–11 Mar), Holi 22 or 23 Mar (sources split); recheck on publish day | s10 |
 | g10 | लाइक, शेयर और सब्सक्राइब करें, नर्डलॉजिक डॉट सी ओ को। | Like, share aur subscribe karein, nerdlogic.co ko. | CTA | s10 + end card |
 
 Words ≈ 125 → ~48 s at ~2.6 w/s + designed pauses; end card ≥ 3 s; target 60.00 s via pauses/end hold (never speed-up).

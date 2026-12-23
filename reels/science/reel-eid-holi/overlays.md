@@ -11,6 +11,6 @@ Per slot (Devanagari headline, exactly as shown | Roman tag):
 9 अधिक मास (green block drops into the rail) "लगभग हर 3 साल"
 10 मौसम से फिर मेल (rails realign)
 11 होली = वसंत | ईद = पूरे साल
-12 "ईद ~9 मार्च · होली 22 मार्च" (VERIFY) then end card: nerdlogic atom-bracket logo (assets/brand/nerdlogic-profile.jpg), nerdlogic.co, LIKE·SHARE·SUBSCRIBE, ≥3 s.
+12 "ईद ~10 मार्च · होली 22/23 मार्च" (VERIFY) then end card: nerdlogic atom-bracket logo (assets/brand/nerdlogic-profile.jpg), nerdlogic.co, LIKE·SHARE·SUBSCRIBE, ≥3 s.
 Cover (≤5 words): "ईद खिसकती है, होली?" (4 words), marigold/silver split on indigo, crescent + powder burst from slot-1/2 frames' look but a purpose-built composition.
 Captions: plain 40 px, no scrim/box.
