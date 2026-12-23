@@ -53,6 +53,6 @@ Vertical 60-second tribute in Hindi to astronaut Kalpana Chawla. Dark night-sky 
 
 ## 7. Manual steps and flags
 1. Posting, AI-label toggles (Instagram "AI info", YouTube "altered content") are manual.
-2. Sound effects in `audio/sfx/` were copied from an earlier reel's pack; their licence record is not written down. Confirm before posting.
+2. Sound effects: all eight cues are synthesised by `earshot` 1.0.0 (MIT, code-made, no samples); provenance and catalogue ids in `audio/CREDITS.md` (resolved 23 Dec 2026).
 3. The end-card line "एक फ़रवरी को कल्पना चावला को याद करें" and "विज्ञान और टेक की कहानियाँ" are Claude's wording; Sandesh to approve.
 4. Voice and mix have not been heard by a human (measurements only). A Hindi speaker should listen once, especially "क्षुद्रग्रह", "चंडीगढ़", "नर्डलॉजिक" and the first word of the hook.

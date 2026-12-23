@@ -1,0 +1,6 @@
+# Audio credits and provenance (Kalpana reel)
+- **Voice-over:** OmniVoice zero-shot clone of the opening reference take (`audio/takes/ref.wav`, the creator's own voice); 10 breath-group takes. Model weights are CC-BY-NC by the model card (creator decision of 1 Dec 2026 to keep OmniVoice).
+- **Sound effects (all eight cues used, in `audio/sfx/`):** synthesised by `earshot` 1.0.0 (MIT, code-made, no recorded samples, no model, no network), re-rendered on 23 Dec 2026 so each file has a literal provenance. Catalogue ids: `hover_tick/mid`, `logo_sting/soft_bloom`, `pro_tap/soft`, `pro_pop_in/round`, `pro_sub_drop/soft`, `reverse_swell/short`, `heal/chime` (file `pro_shimmer_m2.wav`), `bell/desk` (file `fit_bell_small_bell.wav`). Command: `earshot make --sound <id> -o audio/sfx/<file>.wav`. No third-party licence applies. Four unused older files were deleted from the folder.
+- **Music bed:** drone, pad and celesta synthesised in `tools/finish.py` (numpy).
+- **Footage:** twelve AI-generated clips (Grok), supplied by the creator; labelled "AI दृश्य · असली फुटेज नहीं" on screen. Not real footage of any person or mission.
+- **Fonts:** Noto Serif/Sans Devanagari, Inter, JetBrains Mono (SIL OFL), see `assets/fonts/LICENSE-OFL.txt`.

@@ -1,0 +1,172 @@
+{
+ "method": "ffmpeg strips per clip (start, 0.5, 1, 2, 3, 4, 5, 5.9 s plus the fastest second) viewed by eye, with frame-difference motion stats (qa/semantic/*.png, motion.json). No scripts/semantic_clip_qc exists on main or any branch (searched 23 Dec 2026), so checks were manual.",
+ "checklist": [
+  "warped face/hands",
+  "floating feet / contact shadows",
+  "gravity and momentum",
+  "light/shadow consistency",
+  "likeness, logo, readable text",
+  "ultrarealism",
+  "motion present across the used window",
+  "sensitivity (no breakup/fireball imagery)"
+ ],
+ "clips": {
+  "s01": {
+   "verdict": "PASS",
+   "used": "hook 0-5 s, mid 55-57.5 s earlier cut, 18, 22",
+   "notes": "Lantern drifts and tilts, embers/stars move; light on rooftops and lantern consistent; buoyant (rises, no fall). No people, text or logos.",
+   "action": "none",
+   "motion": {
+    "frames@12": 73,
+    "mean_diff": 1.59,
+    "min_diff": 0.78,
+    "max_diff": 2.71,
+    "fastest_second_at": 4.5
+   }
+  },
+  "s02": {
+   "verdict": "PASS",
+   "used": "2.5-5 s, 50-52.5 s (mirrored)",
+   "notes": "Schoolgirls walk away from camera; braids swing with steps; feet contact the ground with grounded shadows; hands natural (swinging bags/arms). No faces shown (backs only), no readable signage.",
+   "action": "none; no likeness",
+   "motion": {
+    "frames@12": 73,
+    "mean_diff": 17.05,
+    "min_diff": 8.89,
+    "max_diff": 26.56,
+    "fastest_second_at": 3.0
+   }
+  },
+  "s03": {
+   "verdict": "PASS",
+   "used": "5-10 s, 32.5-35.7 s (mirrored, zoomed, foam diagram on top)",
+   "notes": "Real-looking airliner wing over farmland: parallax and cloud drift, flap geometry stable, light/shadow consistent. Engine nacelle appears once at the window edge (not used).",
+   "action": "reuse: three windows of one clip",
+   "motion": {
+    "frames@12": 73,
+    "mean_diff": 5.01,
+    "min_diff": 2.61,
+    "max_diff": 7.19,
+    "fastest_second_at": 3.0
+   }
+  },
+  "s05": {
+   "verdict": "PASS (note)",
+   "used": "10-15 s",
+   "notes": "Propeller spins with motion blur; plane sits on grass with a grounded shadow, nose gear in contact. Note: blade count shifts between 2 and 4 across frames (spinning-prop AI artefact), mostly hidden by blur in the used window 0.2-5.2 s.",
+   "action": "none",
+   "motion": {
+    "frames@12": 73,
+    "mean_diff": 12.89,
+    "min_diff": 1.19,
+    "max_diff": 23.41,
+    "fastest_second_at": 5.0
+   }
+  },
+  "s07": {
+   "verdict": "PASS (note, optional re-roll)",
+   "used": "15-20 s",
+   "notes": "Smoke column rises steadily, wind-bent; spectators from behind, backs only, hands raised (photographing). Note: the thin trail at the top curls into a hairpin from ~2 s, which can read as an arch; borderline for sensitivity; no fire, no breakup, no wreckage.",
+   "action": "optional re-roll prompt in qa/reroll-prompts.md",
+   "motion": {
+    "frames@12": 73,
+    "mean_diff": 1.24,
+    "min_diff": 0.48,
+    "max_diff": 2.24,
+    "fastest_second_at": 0.0
+   }
+  },
+  "s09": {
+   "verdict": "PASS",
+   "used": "20-25 s, 30-32.5 s, 35.7-40 s (mirrored, darker)",
+   "notes": "Earth limb and clouds drift consistently, light direction and curvature coherent; no objects.",
+   "action": "reuse: five windows; repetition is the cost",
+   "motion": {
+    "frames@12": 73,
+    "mean_diff": 4.62,
+    "min_diff": 2.75,
+    "max_diff": 6.03,
+    "fastest_second_at": 5.0
+   }
+  },
+  "s12": {
+   "verdict": "PASS (note)",
+   "used": "25-30 s",
+   "notes": "Helmet/EVA-style fisheye POV: station modules, a gloved hand; strong lens distortion is consistent with a wide-angle POV camera and the structure does not morph between frames. Hands/fingers stay coherent. Looks like an ISS interior/EVA, not a shuttle (disclosed as a generic AI scene).",
+   "action": "none",
+   "motion": {
+    "frames@12": 73,
+    "mean_diff": 15.5,
+    "min_diff": 9.96,
+    "max_diff": 20.76,
+    "fastest_second_at": 1.5
+   }
+  },
+  "s14": {
+   "verdict": "RE-ROLL (removed from the cut)",
+   "used": "was 32.5-35 s",
+   "notes": "Reads as whipped cream / ice cream scoop with a paste-like extrusion: not foam, no gravity cue, scale unreadable, glossy. Removed; the beat now shows the wing clip with an animated tumbling foam piece (symbolic, labelled).",
+   "action": "prompt in qa/reroll-prompts.md (required)",
+   "motion": {
+    "frames@12": 73,
+    "mean_diff": 5.94,
+    "min_diff": 4.03,
+    "max_diff": 8.37,
+    "fastest_second_at": 0.0
+   }
+  },
+  "s15": {
+   "verdict": "RE-ROLL (removed from the cut)",
+   "used": "was 35-40 s",
+   "notes": "Sunset sky with a jagged forking brown/white trail that can echo breakup imagery at the \"contact lost\" line. Removed; replaced by calm Earth-from-orbit footage.",
+   "action": "prompt in qa/reroll-prompts.md (required)",
+   "motion": {
+    "frames@12": 73,
+    "mean_diff": 1.22,
+    "min_diff": 0.73,
+    "max_diff": 1.8,
+    "fastest_second_at": 0.0
+   }
+  },
+  "s17": {
+   "verdict": "PASS (note)",
+   "used": "40-45 s",
+   "notes": "Brass diya lamp with two flames: flames flicker, light moves on brass, bokeh lights stable. Note: low-res source, soft; the dark finial reads vaguely like a hand/vase shape.",
+   "action": "optional re-roll",
+   "motion": {
+    "frames@12": 73,
+    "mean_diff": 3.62,
+    "min_diff": 1.66,
+    "max_diff": 7.31,
+    "fastest_second_at": 4.0
+   }
+  },
+  "s20": {
+   "verdict": "PASS",
+   "used": "45-50 s",
+   "notes": "Man seated on a stool with a green laser and telescope under stars (red tint from the headlamp); feet contact the grass/stool, laser beam physics plausible, arm moves naturally; face in shadow, no warping seen, no likeness of a real person.",
+   "action": "none",
+   "motion": {
+    "frames@12": 73,
+    "mean_diff": 2.29,
+    "min_diff": 1.64,
+    "max_diff": 3.28,
+    "fastest_second_at": 5.0
+   }
+  },
+  "s22": {
+   "verdict": "RE-ROLL (removed from the cut 23 Dec after the formal gate)",
+   "used": "none now (was 52.5-55 s and the end-card backdrop); the hook lantern s01 returns there instead",
+   "notes": "Single lantern pushes in, embers drift. Note: the clip dissolves internally from the big lantern to a smaller far lantern at ~3.9-4.3 s; the cut now uses that as a continuous soft transition (no dip pop) and the end-card backdrop continues the small lantern.",
+   "action": "none",
+   "motion": {
+    "frames@12": 73,
+    "mean_diff": 5.16,
+    "min_diff": 0.57,
+    "max_diff": 19.4,
+    "fastest_second_at": 3.5
+   }
+  }
+ },
+ "gate": "scripts/semantic_clip_qc.py (branch claude/semantic-clip-qc, 3649ace6): 9 PASS, 1 RE-ROLL (s22) on the 10 clips in the cut; reviews in qa/semantic-review.json, sheets in qa/semantic-qc/"
+}

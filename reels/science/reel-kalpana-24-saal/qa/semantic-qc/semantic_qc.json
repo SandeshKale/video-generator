@@ -1,0 +1,1071 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-23T09:19:18Z",
+ "out_dir": "qa/semantic-qc",
+ "summary": {
+  "clips": 10,
+  "PASS": 9,
+  "RE-ROLL": 1,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "kalpana-shot01.mp4",
+   "path": "/tmp/kal_gate/clips/kalpana-shot01.mp4",
+   "sha256": "377d2b273c6786bf764dbd7349e06e260e863cff55562f6ded7dc0cddc4ba3fd",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 2.15/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 2.15,
+    "median_diff": 2.13,
+    "fastest_second": {
+     "start_s": 3.75,
+     "end_s": 4.75,
+     "mean_diff": 2.77
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/kalpana-shot01/start.png",
+    "mid": "qa/semantic-qc/kalpana-shot01/mid.png",
+    "end": "qa/semantic-qc/kalpana-shot01/end.png",
+    "fast": [
+     "qa/semantic-qc/kalpana-shot01/fast_1.png",
+     "qa/semantic-qc/kalpana-shot01/fast_2.png",
+     "qa/semantic-qc/kalpana-shot01/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.75,
+     4.75
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/kalpana-shot01/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/kalpana-shot01/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "lantern only; buoyant"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "lantern light falls on rooftops consistently"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "lantern rises and tilts; embers drift"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text or logos"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "grain and bokeh read as filmed night footage; soft at 480p"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "same lantern throughout"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "kalpana-shot02.mp4",
+   "path": "/tmp/kal_gate/clips/kalpana-shot02.mp4",
+   "sha256": "972678c3440752dc93806814a6102c860a295696c94a32a283da2290a2f330ea",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 20.01/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 20.01,
+    "median_diff": 20.47,
+    "fastest_second": {
+     "start_s": 3.17,
+     "end_s": 4.17,
+     "mean_diff": 23.33
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/kalpana-shot02/start.png",
+    "mid": "qa/semantic-qc/kalpana-shot02/mid.png",
+    "end": "qa/semantic-qc/kalpana-shot02/end.png",
+    "fast": [
+     "qa/semantic-qc/kalpana-shot02/fast_1.png",
+     "qa/semantic-qc/kalpana-shot02/fast_2.png",
+     "qa/semantic-qc/kalpana-shot02/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.17,
+     4.17
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/kalpana-shot02/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/kalpana-shot02/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "backs only; hands/arms natural in fast frames 3.2-4.1 s"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "feet cropped at the bottom edge; hips and legs walk with ground contact where visible"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "hard sun, shadows consistent"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "braids and kurtas swing with the stride"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no faces, no text"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "fabric weave and hair read as real footage"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "group walks; a third girl crosses behind (red bag appears/disappears) which is plausible parallax"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "kalpana-shot03.mp4",
+   "path": "/tmp/kal_gate/clips/kalpana-shot03.mp4",
+   "sha256": "29be6444447fc67200bc5eab4e8108e8d6969a10fa6d5ca648b22ec6eeca6ebf",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.15/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.15,
+    "median_diff": 6.1,
+    "fastest_second": {
+     "start_s": 3.33,
+     "end_s": 4.33,
+     "mean_diff": 7.28
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/kalpana-shot03/start.png",
+    "mid": "qa/semantic-qc/kalpana-shot03/mid.png",
+    "end": "qa/semantic-qc/kalpana-shot03/end.png",
+    "fast": [
+     "qa/semantic-qc/kalpana-shot03/fast_1.png",
+     "qa/semantic-qc/kalpana-shot03/fast_2.png",
+     "qa/semantic-qc/kalpana-shot03/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.33,
+     4.33
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/kalpana-shot03/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/kalpana-shot03/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "n/a"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "wing and clouds lit from one side"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "parallax and cloud drift consistent; flap geometry stable"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no markings, no text"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "airliner-window footage look"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "engine nacelle appears at the edge late in the clip; used window excludes it"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "kalpana-shot05.mp4",
+   "path": "/tmp/kal_gate/clips/kalpana-shot05.mp4",
+   "sha256": "ca19dd5e11cbc31b909c459e3cfe18390e6e76b9f550904a38d7b18754608591",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 14.27/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 14.27,
+    "median_diff": 16.98,
+    "fastest_second": {
+     "start_s": 5.0,
+     "end_s": 6.0,
+     "mean_diff": 22.65
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/kalpana-shot05/start.png",
+    "mid": "qa/semantic-qc/kalpana-shot05/mid.png",
+    "end": "qa/semantic-qc/kalpana-shot05/end.png",
+    "fast": [
+     "qa/semantic-qc/kalpana-shot05/fast_1.png",
+     "qa/semantic-qc/kalpana-shot05/fast_2.png",
+     "qa/semantic-qc/kalpana-shot05/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.0,
+     6.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/kalpana-shot05/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/kalpana-shot05/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "plane rests on grass, nose gear in contact"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "shadow grounded under the nose and gear"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "propeller motion blur plausible"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no readable registration text in the used window"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "slightly soft but photographic"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "propeller blade count varies 2-4 between frames (spinning-prop artefact) mostly hidden by blur; accepted with note"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "kalpana-shot07.mp4",
+   "path": "/tmp/kal_gate/clips/kalpana-shot07.mp4",
+   "sha256": "450bf666c386ceb69a147610d82c9e34238894a1d5af6d7876f938e804a3b431",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 1.60/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 1.6,
+    "median_diff": 1.68,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 2.07
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/kalpana-shot07/start.png",
+    "mid": "qa/semantic-qc/kalpana-shot07/mid.png",
+    "end": "qa/semantic-qc/kalpana-shot07/end.png",
+    "fast": [
+     "qa/semantic-qc/kalpana-shot07/fast_1.png",
+     "qa/semantic-qc/kalpana-shot07/fast_2.png",
+     "qa/semantic-qc/kalpana-shot07/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/kalpana-shot07/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/kalpana-shot07/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "spectators seen from behind, hands at head (photographing); no distortion"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "people cropped at the shoulders"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "plume and people lit from one sun"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "plume rises steadily and bends with wind; the thin trail at the top forms a hairpin curl from ~2 s (note, optional re-roll)"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no faces, text or logos"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "reads as filmed footage"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "single continuous clip"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "kalpana-shot09.mp4",
+   "path": "/tmp/kal_gate/clips/kalpana-shot09.mp4",
+   "sha256": "d2adff90b12390d913bc186b5e79fce85dd2f29c431e97e1f7719317208c1a85",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 5.83/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "black_bars",
+     "level": "warn",
+     "ok": false,
+     "detail": "uniform dark edge band(s): top (letterbox / pillarbox or burned border), crop at assembly"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 5.83,
+    "median_diff": 5.69,
+    "fastest_second": {
+     "start_s": 5.0,
+     "end_s": 6.0,
+     "mean_diff": 6.61
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/kalpana-shot09/start.png",
+    "mid": "qa/semantic-qc/kalpana-shot09/mid.png",
+    "end": "qa/semantic-qc/kalpana-shot09/end.png",
+    "fast": [
+     "qa/semantic-qc/kalpana-shot09/fast_1.png",
+     "qa/semantic-qc/kalpana-shot09/fast_2.png",
+     "qa/semantic-qc/kalpana-shot09/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.0,
+     6.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/kalpana-shot09/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/kalpana-shot09/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "n/a"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "terminator/limb light consistent"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "slow orbital drift, cloud shadows consistent"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Earth-from-orbit look"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "same limb and cloud deck"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "kalpana-shot12.mp4",
+   "path": "/tmp/kal_gate/clips/kalpana-shot12.mp4",
+   "sha256": "ac9f4cfdc59924e2d4df9a5f8befb839bf05e7f01b1bf9daedb39d0778c6b4bd",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 18.56/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 18.56,
+    "median_diff": 18.8,
+    "fastest_second": {
+     "start_s": 1.83,
+     "end_s": 2.83,
+     "mean_diff": 20.97
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/kalpana-shot12/start.png",
+    "mid": "qa/semantic-qc/kalpana-shot12/mid.png",
+    "end": "qa/semantic-qc/kalpana-shot12/end.png",
+    "fast": [
+     "qa/semantic-qc/kalpana-shot12/fast_1.png",
+     "qa/semantic-qc/kalpana-shot12/fast_2.png",
+     "qa/semantic-qc/kalpana-shot12/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.83,
+     2.83
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/kalpana-shot12/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/kalpana-shot12/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "gloved hand/suit coherent; strong fisheye distortion is the lens, not melting"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "EVA: nothing needs ground"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "hard sun and shadow on the modules agree"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "camera travels past modules; structure stays rigid"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no readable text or logos in the used window 0.2-5.2 s"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "reads as filmed POV footage; station, not shuttle (disclosed as generic)"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "a travelling camera reveals new modules between start and end; no object changes shape within a view"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "kalpana-shot17.mp4",
+   "path": "/tmp/kal_gate/clips/kalpana-shot17.mp4",
+   "sha256": "f0bfa835fbc18b38c9cedb85d4b4e22390e6f95d245bfbacb9a630f31d732f2e",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.12/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "black_bars",
+     "level": "warn",
+     "ok": false,
+     "detail": "uniform dark edge band(s): bottom (letterbox / pillarbox or burned border), crop at assembly"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.12,
+    "median_diff": 3.63,
+    "fastest_second": {
+     "start_s": 4.0,
+     "end_s": 5.0,
+     "mean_diff": 5.98
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/kalpana-shot17/start.png",
+    "mid": "qa/semantic-qc/kalpana-shot17/mid.png",
+    "end": "qa/semantic-qc/kalpana-shot17/end.png",
+    "fast": [
+     "qa/semantic-qc/kalpana-shot17/fast_1.png",
+     "qa/semantic-qc/kalpana-shot17/fast_2.png",
+     "qa/semantic-qc/kalpana-shot17/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.0,
+     5.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/kalpana-shot17/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/kalpana-shot17/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "lamp rests on the ledge, base in contact"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "flame light on the brass, warm falloff"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "flames flicker upward, reflections move"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "low-res and soft; the dark finial reads vaguely like a hand/vase (note, optional re-roll)"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "same lamp throughout"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "kalpana-shot20.mp4",
+   "path": "/tmp/kal_gate/clips/kalpana-shot20.mp4",
+   "sha256": "7d0d5e3d64a1839d8f340616100ccce586f1f286ae003d9423b3558736a3d44d",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 3.09/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "black_bars",
+     "level": "warn",
+     "ok": false,
+     "detail": "uniform dark edge band(s): top (letterbox / pillarbox or burned border), crop at assembly"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 3.09,
+    "median_diff": 3.05,
+    "fastest_second": {
+     "start_s": 5.0,
+     "end_s": 6.0,
+     "mean_diff": 3.31
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/kalpana-shot20/start.png",
+    "mid": "qa/semantic-qc/kalpana-shot20/mid.png",
+    "end": "qa/semantic-qc/kalpana-shot20/end.png",
+    "fast": [
+     "qa/semantic-qc/kalpana-shot20/fast_1.png",
+     "qa/semantic-qc/kalpana-shot20/fast_2.png",
+     "qa/semantic-qc/kalpana-shot20/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.0,
+     6.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/kalpana-shot20/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/kalpana-shot20/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "man seen in profile/3-quarter; hands and fingers stable, face in shadow, no melting in the fast frames"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "feet on the stool rungs, stool legs in the grass"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "red headlamp light consistent on man, stool, telescope; grass lit from the same side"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "arm raises, laser beam straight; the beam is absent in the last second (window used 0.3-2.8 s keeps it)"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "a generic bearded man; not a recognisable real person; no text"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "strong red cast but photographic"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "camera pushes in; same man, stool and telescope"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "kalpana-shot22.mp4",
+   "path": "/tmp/kal_gate/clips/kalpana-shot22.mp4",
+   "sha256": "b8f41a9b1365dd3cb8cb48fa889fba6f623e9732ac9f08a872eb9e0cd0430dc1",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.00/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.0,
+    "median_diff": 4.42,
+    "fastest_second": {
+     "start_s": 3.5,
+     "end_s": 4.5,
+     "mean_diff": 13.42
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/kalpana-shot22/start.png",
+    "mid": "qa/semantic-qc/kalpana-shot22/mid.png",
+    "end": "qa/semantic-qc/kalpana-shot22/end.png",
+    "fast": [
+     "qa/semantic-qc/kalpana-shot22/fast_1.png",
+     "qa/semantic-qc/kalpana-shot22/fast_2.png",
+     "qa/semantic-qc/kalpana-shot22/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.5,
+     4.5
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/kalpana-shot22/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/kalpana-shot22/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "n/a"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "lantern light on paper seams"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "lantern rises, embers drift"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "lantern paper and flame read as real"
+     },
+     "temporal_morphing": {
+      "ok": false,
+      "na": false,
+      "note": "at ~3.9-4.3 s the big lantern dissolves into a smaller far lantern (a cut inside the clip): RE-ROLL; clip removed from the cut"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Temporal consistency / morphing: at ~3.9-4.3 s the big lantern dissolves into a smaller far lantern (a cut inside the clip): RE-ROLL; clip removed from the cut"
+   ]
+  }
+ ]
+}

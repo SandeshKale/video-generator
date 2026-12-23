@@ -1,0 +1,412 @@
+{
+ "kalpana-shot01.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+  "sha256": "377d2b273c6786bf764dbd7349e06e260e863cff55562f6ded7dc0cddc4ba3fd",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "lantern only; buoyant"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "lantern light falls on rooftops consistently"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "lantern rises and tilts; embers drift"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text or logos"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "grain and bokeh read as filmed night footage; soft at 480p"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "same lantern throughout"
+   }
+  }
+ },
+ "kalpana-shot02.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+  "sha256": "972678c3440752dc93806814a6102c860a295696c94a32a283da2290a2f330ea",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "backs only; hands/arms natural in fast frames 3.2-4.1 s"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "feet cropped at the bottom edge; hips and legs walk with ground contact where visible"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "hard sun, shadows consistent"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "braids and kurtas swing with the stride"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no faces, no text"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "fabric weave and hair read as real footage"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "group walks; a third girl crosses behind (red bag appears/disappears) which is plausible parallax"
+   }
+  }
+ },
+ "kalpana-shot03.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+  "sha256": "29be6444447fc67200bc5eab4e8108e8d6969a10fa6d5ca648b22ec6eeca6ebf",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "n/a"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "wing and clouds lit from one side"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "parallax and cloud drift consistent; flap geometry stable"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no markings, no text"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "airliner-window footage look"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "engine nacelle appears at the edge late in the clip; used window excludes it"
+   }
+  }
+ },
+ "kalpana-shot05.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+  "sha256": "ca19dd5e11cbc31b909c459e3cfe18390e6e76b9f550904a38d7b18754608591",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "plane rests on grass, nose gear in contact"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "shadow grounded under the nose and gear"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "propeller motion blur plausible"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no readable registration text in the used window"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "slightly soft but photographic"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "propeller blade count varies 2-4 between frames (spinning-prop artefact) mostly hidden by blur; accepted with note"
+   }
+  }
+ },
+ "kalpana-shot07.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+  "sha256": "450bf666c386ceb69a147610d82c9e34238894a1d5af6d7876f938e804a3b431",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "spectators seen from behind, hands at head (photographing); no distortion"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "people cropped at the shoulders"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "plume and people lit from one sun"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "plume rises steadily and bends with wind; the thin trail at the top forms a hairpin curl from ~2 s (note, optional re-roll)"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no faces, text or logos"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "reads as filmed footage"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "single continuous clip"
+   }
+  }
+ },
+ "kalpana-shot09.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+  "sha256": "d2adff90b12390d913bc186b5e79fce85dd2f29c431e97e1f7719317208c1a85",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "n/a"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "terminator/limb light consistent"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "slow orbital drift, cloud shadows consistent"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Earth-from-orbit look"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "same limb and cloud deck"
+   }
+  }
+ },
+ "kalpana-shot12.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+  "sha256": "ac9f4cfdc59924e2d4df9a5f8befb839bf05e7f01b1bf9daedb39d0778c6b4bd",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "gloved hand/suit coherent; strong fisheye distortion is the lens, not melting"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "EVA: nothing needs ground"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "hard sun and shadow on the modules agree"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "camera travels past modules; structure stays rigid"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no readable text or logos in the used window 0.2-5.2 s"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "reads as filmed POV footage; station, not shuttle (disclosed as generic)"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "a travelling camera reveals new modules between start and end; no object changes shape within a view"
+   }
+  }
+ },
+ "kalpana-shot17.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+  "sha256": "f0bfa835fbc18b38c9cedb85d4b4e22390e6f95d245bfbacb9a630f31d732f2e",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "lamp rests on the ledge, base in contact"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "flame light on the brass, warm falloff"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "flames flicker upward, reflections move"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "low-res and soft; the dark finial reads vaguely like a hand/vase (note, optional re-roll)"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "same lamp throughout"
+   }
+  }
+ },
+ "kalpana-shot20.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+  "sha256": "7d0d5e3d64a1839d8f340616100ccce586f1f286ae003d9423b3558736a3d44d",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "man seen in profile/3-quarter; hands and fingers stable, face in shadow, no melting in the fast frames"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "feet on the stool rungs, stool legs in the grass"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "red headlamp light consistent on man, stool, telescope; grass lit from the same side"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "arm raises, laser beam straight; the beam is absent in the last second (window used 0.3-2.8 s keeps it)"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "a generic bearded man; not a recognisable real person; no text"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "strong red cast but photographic"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "camera pushes in; same man, stool and telescope"
+   }
+  }
+ },
+ "kalpana-shot22.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026",
+  "sha256": "b8f41a9b1365dd3cb8cb48fa889fba6f623e9732ac9f08a872eb9e0cd0430dc1",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "n/a"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "lantern light on paper seams"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "lantern rises, embers drift"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "lantern paper and flame read as real"
+   },
+   "temporal_morphing": {
+    "ok": false,
+    "na": false,
+    "note": "at ~3.9-4.3 s the big lantern dissolves into a smaller far lantern (a cut inside the clip): RE-ROLL; clip removed from the cut"
+   }
+  }
+ }
+}
