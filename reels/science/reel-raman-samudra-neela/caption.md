@@ -1,7 +1,7 @@
 # caption.md — Samudra neela kyon? (publish Sun 28 Feb 2027, National Science Day)
 
 ## Instagram caption (Hindi)
-समुद्र नीला क्यों है? इसका जवाब ढूँढते हुए एक भारतीय ने नोबेल जीता 🌊
+समुद्र नीला क्यों है? इसी सवाल से शुरू हुई खोज ने एक भारतीय को नोबेल दिलाया 🌊
 
 कमेंट में लिखिए: लाल या नीला? कौन सा रंग पानी में सबसे पहले सोख लिया जाता है?
 
@@ -44,7 +44,7 @@ Follow nerdlogic.co for more.
 #NationalScienceDay #RamanEffect #CVRaman #WhyIsTheSeaBlue #nerdlogic
 
 ## Facebook caption (169 characters, under 250, incl. hashtags)
-समुद्र नीला क्यों है? एक भारतीय ने जवाब ढूँढा और नोबेल जीता 🌊 28 फ़रवरी = राष्ट्रीय विज्ञान दिवस। यह उस दोस्त को भेजिए जिसे विज्ञान बोरिंग लगता है। #रमनप्रभाव #nerdlogic
+समुद्र नीला क्यों है? इसी सवाल से शुरू हुई खोज ने एक भारतीय को नोबेल दिलाया 🌊 28 फ़रवरी = राष्ट्रीय विज्ञान दिवस। यह उस दोस्त को भेजिए जिसे विज्ञान बोरिंग लगता है। #रमनप्रभाव #nerdlogic
 
 ## YouTube Shorts sheet (Hindi reel → like/share/subscribe CTA)
 **शीर्षक:** समुद्र नीला क्यों है? रमन का जवाब (राष्ट्रीय विज्ञान दिवस)
@@ -59,3 +59,5 @@ Follow nerdlogic.co for more.
 ## Sources and checks
 Fact ledger and tiers: `research/sources.md` (all tier B, Wikipedia only; nobelprize.org, PIB, Nature not reachable here). **Re-check on publish morning (28 Feb 2027):** the 1921/1928/1930 dates, "about 1 in a million" and the National Science Day wording against nobelprize.org and PIB.
 Disclosure: every clip is AI-generated ("AI VIDEO · ILLUSTRATIVE" on screen); scenes 2 and 11 show an AI animation of an archive photo of a real person (labelled AI-ANIMATED PORTRAIT); the rice comparison is our own estimate. Voice is an AI clone of the creator's voice.
+
+**Portrait credit / rights note (check before posting):** the C. V. Raman portrait in scenes 2 and 11 is an AI animation of an archive photograph (source: Wikipedia / Wikimedia Commons, 1930). I could not verify the photo's licence from this environment. Confirm the licence and add the credit line, or replace the portrait, before posting. The Nobel was awarded for the Raman effect, not for explaining the sea's colour; the voice-over line ("एक भारतीय ने जवाब ढूँढा, और नोबेल जीता") is kept as recorded and the caption wording above is the precise version.

@@ -143,8 +143,8 @@ SC[8]=function(t,l){ var tr=TKN('g5b',3), tb=TKN('g5b',9);
   // depth gauge on the right edge of the slide: seven bars sinking to different depths (qualitative, not to scale)
   var bx=SX+44, by=SY+84, bh=300, bw=22;
   X(CX,by,1,0,clamp(u(t,TKN('g5b',1),.4)),function(){ ctx.fillStyle='rgba(6,12,24,.45)'; pcut(bx-30,by-30,bw*7+30+bw*.2*7+34,bh+60,18); ctx.fill();
-    for(var i=0;i<7;i++){ var reach=[1,.97,.9,.72,.45,.28,.14][i]; var f=i>=3?(1-u(t,tr,.9)*(1-reach)*1.0):1; var hh=bh*(i<3?1:f); var x=bx+i*(bw+6); ctx.fillStyle=SP[i]; ctx.fillRect(x,by,bw,hh); }
-    T('गहराई',bx-4,by+bh+36,{f:'Hind',w:600,s:30,c:C.white,sh:1}); T('पैमाना नहीं',bx+bw*7+60,by+bh+36,{f:'Hind',w:500,s:28,c:C.white,a:'right',sh:1,mw:220}); });
+    for(var i=0;i<7;i++){ var reach=[1,.97,.9,.72,.45,.28,.14][i]; var f=i>=3?(1-u(t,tr,.9)*(1-reach)*1.0):1; var hh=bh*(i<3?[.82,.92,1][i]:f); var x=bx+i*(bw+6); ctx.fillStyle=SP[i]; ctx.fillRect(x,by,bw,hh); }
+    T('गहराई',bx-4,by+bh+36,{f:'Hind',w:600,s:30,c:C.white,sh:1}); T('पैमाना नहीं',bx-4,by+bh+76,{f:'Hind',w:500,s:28,c:C.white,sh:1,mw:260}); });
   var a=pop(t,tr,.3); X(150,1190,a.s,0,a.a,function(){ chip('लाल: सबसे पहले सोखा गया',150,1150,{s:34,fill:C.red,shade:C.redS}); });
 };
 // ---------------------------------------------------------------- 9 diagram: 28 Feb 1928, the Raman effect
@@ -164,7 +164,7 @@ SC[9]=function(t,l){ setRail([.3,.4,.5,.3,.3,1,.3]);
   if(pbm>.98) photons([[SX+50,fy+fh*.5],[fx+fw*.72,fy+fh*.5]],t,260,5,'#ffe28a',8,1);
   var ps=clamp(u(t,TKN('g7a',10),.5)); if(ps>0){ // many unchanged rays (same colour), fading
     for(var i=0;i<6;i++){ var ang=[-.7,-.35,.0,.35,.7,1.0][i]*1.2+.2, d=ps*(150+i*8); ctx.save(); ctx.globalAlpha=.85; ctx.strokeStyle='#e8a317'; ctx.lineWidth=5; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(fx+fw*.7,fy+fh*.5); ctx.lineTo(fx+fw*.7+Math.cos(ang)*d,fy+fh*.5+Math.sin(ang)*d); ctx.stroke(); ctx.restore(); } }
-  var pn=eio(u(t,TKN('g7a',11),.8)); if(pn>0){ ctx.save(); ctx.strokeStyle=C.amber; ctx.lineWidth=11; ctx.lineCap='round'; ctx.shadowColor='rgba(255,138,31,.7)'; ctx.shadowBlur=18; ctx.beginPath(); ctx.moveTo(fx+fw*.5,fy+fh*.2); ctx.lineTo(fx+fw*.5+210*pn,fy+fh*.2-190*pn); ctx.stroke(); ctx.restore(); if(pn>.98) photons([[fx+fw*.5,fy+fh*.2],[fx+fw*.5+210,fy+fh*.2-190]],t,200,2,'#fff',8,1); }
+  var pn=eio(u(t,TKN('g7a',11),.8)); if(pn>0){ ctx.save(); ctx.strokeStyle='#ff2e93'; ctx.lineWidth=11; ctx.lineCap='round'; ctx.shadowColor='rgba(255,46,147,.8)'; ctx.shadowBlur=18; ctx.beginPath(); ctx.moveTo(fx+fw*.7,fy+fh*.5); ctx.lineTo(fx+fw*.7+170*pn,fy+fh*.5-250*pn); ctx.stroke(); ctx.restore(); if(pn>.98) photons([[fx+fw*.7,fy+fh*.5],[fx+fw*.7+170,fy+fh*.5-250]],t,200,2,'#fff',8,1); }
   var ln=pop(t,TKN('g7a',12)-.1,.3); X(CX,SY+SH-290,ln.s,0,ln.a,function(){ chip('बहुत कम रोशनी बदलती है रंग',SX+40,SY+SH-330,{s:32,fill:C.amber,shade:C.amberS,c:C.ink,mw:720}); });
   // term card on "रमन प्रभाव"
   var tp=pop(t,A('g7b')-.05,.34); X(CX,SY+SH-190,tp.s,0,tp.a,function(){ card(SX+40,SY+SH-250,SW-100,150,{fill:C.ink,shade:'#050b16',edge:C.amber,bw:4,c:22}); T('THIS IS CALLED',SX+70,SY+SH-218,{f:'Chivo',w:700,s:24,c:C.amber,ls:2}); T('रमन प्रभाव',SX+70,SY+SH-160,{f:'Yatra',w:400,s:66,c:C.white}); T('Raman effect',SX+SW-90,SY+SH-160,{f:'Chivo',w:500,s:28,c:C.white,a:'right'}); });
@@ -172,7 +172,7 @@ SC[9]=function(t,l){ setRail([.3,.4,.5,.3,.3,1,.3]);
 };
 // ---------------------------------------------------------------- 10 one in ten lakh (rice)
 SC[10]=function(t,l){ setRail([.3,.3,.3,.3,.4,1,.3]);
-  k.head([[{t:'दस लाख में'},{t:'एक',k:1,c:C.amberS,sh:'#8a4304'}]],t,A('g8a')-.05,{y:246,s:90});
+  k.head([[{t:'लगभग दस लाख में'},{t:'एक',k:1,c:C.amberS,sh:'#8a4304'}]],t,A('g8a')-.05,{y:246,s:90});
   slide(t,l,10,{src:'स्रोत: Wikipedia · "लगभग 10 लाख में एक" (टियर B) · दानों की तुलना हमारी',tag:'AI VIDEO · ILLUSTRATIVE'});
   // dot field: every dot stands for grains (count not to scale); one amber dot lights up on "एक"
   var x0=SX+40,y0=SY+SH-300,cols=40,rows=6,dx=(SW-80)/cols,dy=34; var pa=clamp(u(t,TKN('g8a',4)-.1,.5)); var lit=pop(t,TKN('g8a',9)-.05,.3);

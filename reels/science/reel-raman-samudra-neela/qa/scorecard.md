@@ -2,23 +2,37 @@
 
 Branch `claude/reel-raman`. Final file `reel.mp4`: 1080×1920, 30 fps, exactly 60.000 s, 31 MB, decodes clean, −14.0 LUFS, −1.4 dBFS peak, faststart.
 
-## Independent review rounds (fresh read-only reviewer each time; frames viewed, audio NOT heard)
-| Axis | R1 | R2 | R3 (latest scored) |
-|---|---|---|---|
-| Hook | 7 | 7 | 7 |
-| Script / Story | 8 | 8 | 8 |
-| Motion | 7 | 7 | 7 |
-| Voice (qc3.json only) | 8 | 8 | 8 |
-| Mix (mix-report.json only) | 8 | 8 | 8 |
-| Polish | 7 | 7 | 7 |
-| Physics | 7 | 8 | 8 |
-| Realism | 8 | 7 | 7 |
+## Independent review rounds (fresh read-only reviewer each time; frames viewed, audio NOT heard by anyone)
+| Axis | R1 | R2 | R3 | R4 (23 Dec, after semantic QC + earshot) |
+|---|---|---|---|---|
+| Hook | 7 | 7 | 7 | 6 |
+| Script / Story | 8 | 8 | 8 | 8 |
+| Motion | 7 | 7 | 7 | 7 |
+| Voice | 8 | 8 | 8 | 8 (earshot realness p_real 0.81 on the voice stem, 0/15 windows synthesized) |
+| Mix | 8 | 8 | 8 | 7 (earshot "close": 0 critical, 1 major, 2 minor) |
+| Polish | 7 | 7 | 7 | 7 |
+| Physics | 7 | 8 | 8 | 7 |
+| Realism | 8 | 7 | 7 | 7 |
 
-**Verdict: NOT SHIPPABLE** (Hook, Motion, Polish, Realism = 7; bar is 8 on every axis).
-**Single blocker: Realism/Hook, both limited by the supplied AI clips** — the Nobel medal (1.3–3.9 s) is a blank, airbrushed CG disc and the opening seconds are two generic sea/medal shots; 480p AI footage cannot be made more photoreal in the edit. Exact re-roll prompts: `qa/reroll-prompts.md` (also uploaded to the Drive folder).
+**Verdict at R4: NOT SHIPPABLE.** The R4 fixes below were made after that review and are NOT yet re-scored (see "Round 5" if present).
 
-## Applied after R3 (NOT re-reviewed)
-Opening wipe delayed so frame 0 shows the full headline; scene 7 molecules and scene 9 calendar/flask/beam populated as the cut lands; chip/card entrance scales from x150 (calendar badge no longer crosses the safe margin); scene 8 axis label enlarged. Re-verified: lint 0 findings, motion audit PASS, 60.000 s, −14.0 LUFS.
+## Semantic clip QC (23 Dec 2026, `scripts/semantic_clip_qc.py`, reviewer = Claude from contact sheets + 1:1 frames)
+8 PASS (01, 03, 05, 09, 12, 14, 20, 22), 4 RE-ROLL (02 listing/morphing steamer, 07 legible "F" + 1960s lab, 15 blank airbrushed medal, 17 melted hands + jagged spectrum notch). Only PASS clips are in the cut (shot 15 and 17 were replaced by windows of 09 and 03; 02 and 07 were already out). Per-clip detail: `qa/semantic-qc.json`, `qa/semantic-qc/`. Re-roll prompts: `qa/reroll-prompts.md`.
+
+## Earshot (23 Dec; run with the system torch/transformers via PYTHONPATH, models fetched from Hugging Face)
+- `earshot measure` on the mix: −14.0 LUFS, true peak −1.5 dBTP.
+- `earshot critique` on the **voice stem** (`qa/earshot-voice-critique.txt`): realness p_real **0.81** (≥ 0.77 bar), 0 of 15 windows lean synthesized. Its "no music" critical flag is expected for a voice-only file and is not a defect.
+- `earshot critique` on the **final mix with video** (`qa/earshot-mix-critique.txt`): "close", 20/23 metrics in range, 0 critical. Open items: salient-hit density 1.93/s vs ceiling 1.86 (driven by narration onsets, not changed by softening SFX/music hits), realness p_real 0.68 uncertain (the last 4 s, the code-made end chime, scores 0.05), stereo side −25 dB (was dual-mono; the music bed is now widened, the voice stays centred). Music presence 83 %, sync with visual events 83 %.
+- Voice gate: per the user's 23 Dec decision (earshot is trusted for voice QC) the voice is **not** left "unheard-capped"; what ran is stated above. No human listen has happened. The CTA brand "नर्ड लॉजिक डॉट सी ओ" is still only Whisper-checked.
+
+## Fixes applied after R4 (re-rendered; motion audit PASS, decode clean, 60.000 s, −14.0 LUFS)
+Frame 0 / hook: opening sea clip regraded blue (it was a grey-violet sea); scene 9: the shifted Raman ray now starts at the scatter point in its own pink hue (was a free-floating amber segment); scene 8: blue penetrates deepest, violet slightly less; gauge label moved off the fish; "लगभग दस लाख में एक" (hedge added); scene 3 ship glyph on the route; scene 2 and 11 use the PASS portrait clip with an AI-ANIMATED PORTRAIT label; caption wording about the Nobel made precise; portrait licence flagged in `caption.md`.
+
+## Known remaining weaknesses (not fixable without new clips or a re-voice)
+- Every scene uses one framed-window layout with a "स्लाइड n/14" counter (reads as slides), the lower ~25 % of the frame is empty in all scenes, scene 9's panel is sparse for ~8 s.
+- All footage is 480p AI video; the portrait is an AI animation of a real person (labelled).
+- The voice-over line "एक भारतीय ने जवाब ढूँढा, और नोबेल जीता" can be read as "the Nobel was for the sea-colour answer"; it is the recorded take and was not changed.
+- The mix's hit density and the synthetic end chime flagged by earshot.
 
 ## Gates
 overlay lint 0 findings (0.25 s steps) · motion audit PASS (every scene ≥1.0/255 over 0.4 s) · Devanagari proofread by the reviewers vs script.json: no typos · end card: nerdlogic atom-bracket logo, nerdlogic.co, LIKE/SHARE/SUBSCRIBE, held ≥3 s, no personal photo · cover 4 Hindi words, 3:4 crop checked · caption exactly 5 hashtags (Hindi and English), Facebook 169 chars.

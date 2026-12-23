@@ -17,6 +17,7 @@ for i in range(NS):
     if str(n) in CL:
         c=CL[str(n)]; f=c['clip']; ss=c['in']; cy=c.get('cy',127); pp=c.get('pingpong',False)
         vf=GRADE.format(cy=cy)
+        if c.get('blue'): vf+=',colorchannelmixer=.84:.06:.0:0:.0:.94:.06:0:.0:.08:1.12:0,eq=saturation=1.25:contrast=1.08:brightness=-0.03'
         if c.get('sepia'): vf+=',colorchannelmixer=.50:.52:.14:0:.40:.50:.12:0:.28:.40:.10,eq=contrast=1.06:brightness=0.02'
         src=R+f'clips/src/raman-shot{f}.mp4'
         if pp:  # play forward then backward (water/sky only) to cover a long scene without a freeze
