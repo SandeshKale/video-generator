@@ -25,3 +25,7 @@ Priority: **05 and 10 (owed since 20 Dec, not in this cut)**, then 11, 02, 04, 0
 5. `PW=… node tools/text-audit.mjs` (0 breaches), `node tools/events.mjs`, `python3 tools/mix.py`.
 6. Re-render only the slices that contain the scene: `out/render_all.sh` renders four slices (0–15, 14.5–30, 29.5–45, 44.5–60); `CRF=21 bash tools/splice.sh` joins them with `audio/final.wav`.
 7. Gates on the delivered file: `ffprobe`, `ffmpeg -af ebur128=peak=true`, `python3 tools/motion_gate.py reel.mp4 1.5`, `earshot critique reel.mp4`, then frame review at the scene and the slice seams (15, 30, 45 s).
+
+## Added after the final independent review (highest value, replaces the boy-on-white-flat shot at about 30-47 s)
+Save as `dandi-namak-shot13-reroll.mp4` (new clip number 13; add `13` to the list in `tools/prep_clips.sh`, then use it in `seq([...])` for g7 and g9 in place of the two `s12` entries):
+> Medium shot of an elderly Indian man in a plain white khadi dhoti and shawl, thin, walking barefoot on wet grey shore sand at dawn, bending to lift a small lump of salt crust from the ground and holding it up in his palm. Natural stride with heel-toe contact, footprints in the wet sand, soft contact shadow, calm surf behind him, flat horizon, no buildings, no boats, no modern clothing, no readable text. Photorealistic documentary footage, locked camera, continuous motion for the full 6 seconds.
