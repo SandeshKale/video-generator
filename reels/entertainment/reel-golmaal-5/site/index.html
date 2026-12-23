@@ -56,7 +56,7 @@ html,body{width:1080px;height:1920px;background:#1B0F1F;overflow:hidden}
 #cap .pill b.done{color:#e6d9c4}
 #cap .acc{height:5px;background:var(--mag);border-radius:3px;margin-top:8px}
 #ai{left:150px;top:156px}
-#ai span{display:block;font-family:KD,sans-serif;font-weight:600;font-size:34px;white-space:nowrap;letter-spacing:.04em;color:var(--teal);border:2px solid rgba(0,194,168,.7);border-radius:8px;padding:3px 12px 1px;background:rgba(27,15,31,.62)}
+#ai span{display:block;font-family:KD,sans-serif;font-weight:600;font-size:42px;white-space:nowrap;letter-spacing:.04em;color:var(--teal);border:2px solid rgba(0,194,168,.7);border-radius:8px;padding:3px 12px 1px;background:rgba(27,15,31,.62)}
 </style></head>
 <body>
 <div id="st">
@@ -79,7 +79,7 @@ html,body{width:1080px;height:1920px;background:#1B0F1F;overflow:hidden}
 var SLOT = 2.5;
 var SHOTS = [
  { f: 's01', off: 0.0, tint: '#fff0e2', sc: 1.04, drift: .05, fd: .1 },            // 0  hook: gang on one bike
- { f: 's09', off: 2.0, tint: '#a898d0', sc: 1.4, oy: -640, drift: .02, dark: .05 },          // 1  villain teaser, darkened silhouette
+ { f: 's09', off: 2.0, tint: '#a898d0', sc: 1.4, oy: -700, drift: .02, dark: .05 },          // 1  villain teaser, darkened silhouette
  { f: 's02', off: 0.3, tint: '#ffe0d0', sc: 1.04, drift: .05 },                     // 2  old cinema, projector beam
  { f: 's20', off: 0.3, tint: '#fff0dc', sc: 1.04, drift: .04 },                     // 3  audience laughing
  { f: 's15', off: 3.3, tint: '#f6f0e6', sc: 1.14, flip: true, drift: .03 },               // 4  gang together (was shot05: semantic QC RE-ROLL, removed)
@@ -88,8 +88,8 @@ var SHOTS = [
  { f: 's15', off: 0.2, tint: '#f6f0e6', sc: 1.05, drift: .04 },                     // 7  jeep road trip
  { f: 's14', off: 0.2, tint: '#ffe8cf', sc: 1.04, drift: .05 },                     // 8  bungalow, no people
  { f: 's07', off: 3.0, tint: '#ffe6d6', sc: 1.16, flip: true, drift: .03 },         // 9  hug, mirrored punch-in
- { f: 's09', off: 0.3, tint: '#ece0ff', sc: 1.4, oy: -640, drift: .02, dark: .2 },                     // 10 villain placeholder walks in
- { f: 's09', off: 1.0, tint: '#ffd6ea', sc: 1.4, flip: true, oy: -640, drift: .02, dark: .2 }, // 11 villain placeholder punch-in
+ { f: 's14', off: 1.6, tint: '#d8d0ee', sc: 1.08, drift: .03, dark: .25 },                // 10 empty mansion: the name that is not in the trailer
+ { f: 's09', off: 1.0, tint: '#ffd6ea', sc: 1.4, flip: true, oy: -700, drift: .02, dark: .2 }, // 11 villain placeholder punch-in
  { f: 's02', off: 1.5, tint: '#ffd9cc', sc: 1.2, flip: true, drift: .03 },                 // 12 empty theatre: where is he? (was shot05)
  { f: 's12', off: 0.2, tint: '#fff0e2', sc: 1.04, drift: .04 },                     // 13 three lookalikes pointing
  { f: 's17', off: 0.2, tint: '#fff0de', sc: 1.04, drift: .04 },                     // 14 dinner chaos
@@ -98,7 +98,7 @@ var SHOTS = [
  { f: 's14', off: 3.0, tint: '#ffdcc8', sc: 1.12, drift: .03 },                     // 17 bungalow push-in
  { f: 's12', off: 3.0, tint: '#ffe8f0', sc: 1.14, flip: true, drift: .03 },         // 18 lookalikes, mirrored
  { f: 's17', off: 2.5, tint: '#ffeedc', sc: 1.12, flip: true, drift: .03 },         // 19 dinner, mirrored
- { f: 's12', off: 1.6, tint: '#f0f2e8', sc: 1.12, flip: true, drift: .03 },         // 20 lookalikes, mirrored (was jeep: moved to slot 4)
+ { f: 's20', off: 1.6, tint: '#ffe6d8', sc: 1.18, drift: .03 },         // 20 lookalikes, mirrored (was lookalikes/jeep; now audience, a friend-group laugh for the share ask)
  { f: 's22', off: 3.4, tint: '#fff0e2', sc: 1.06, drift: .05, fd: .1 },            // 21 loop echo: gang on bike again
  { f: 's02', off: 3.0, tint: '#ffd9cc', sc: 1.14, flip: true, drift: .03 },         // 22 cinema, mirrored
  { f: 's01', off: 0.2, tint: '#d9b8d8', sc: 1.1, blur: 16, dark: .5, last: true }   // 23 end card backdrop, blurred
@@ -262,13 +262,11 @@ function ticketIn(el, t, a, t1) { pop(el, t, a); exitF(el, t, t1); }
   var w = tkt('', '<div class="kd" style="font-size:44px;color:#b3135d">20 साल बाद</div><div class="yd" style="font-size:70px">फिर गैंग में</div>', '<div class="bg" style="font-size:40px">2027</div>', 'left:150px;top:222px');
   ovEl(sa(9), t1, w, function (t, e) { ticketIn(e, t, cue(9, WS('g4', 11)), t1); });
 })();
-// 10: Akshay Kumar name card, with the placeholder disclaimer
+// 10: Akshay Kumar name card over an empty mansion (no figure to pair the name with)
 (function () {
   var t1 = sb(10) - .02;
   var w = tkt('dk', '<div class="lab" style="color:#FF2E88">ट्रेलर में नहीं दिखे</div><div class="yd" style="font-size:80px">अक्षय कुमार</div>', null, 'left:150px;top:930px');
   ovEl(sa(10), t1, w, function (t, e) { ticketIn(e, t, cue(10, WS('g5', 3)), t1); });
-  var d = H('div', 'kd', 'प्रतीकात्मक AI दृश्य · असली लुक नहीं', 'left:150px;top:1150px;font-size:34px;font-weight:600;color:#FFF4E0;background:rgba(27,15,31,.82);padding:6px 14px 2px;border-radius:8px;border:2px solid rgba(255,46,136,.7);white-space:nowrap');
-  ovEl(sa(10), t1, d, function (t, e) { ticketIn(e, t, sa(10) + .05, t1); });
 })();
 // 11: reportedly a comic villain
 (function () {
@@ -349,7 +347,7 @@ function ticketIn(el, t, a, t1) { pop(el, t, a); exitF(el, t, t1); }
 })();
 // 22: like / share / subscribe
 (function () {
-  var t1 = sb(22) - .1;
+  var t1 = sa(23) - .55;
   var row = H('div', null, null, 'left:150px;top:330px;width:780px;display:flex;gap:22px'); row.dataset.d = 'flex';
   var B = [['लाइक', 24, 200], ['शेयर', 25, 200], ['सब्सक्राइब', 27, 310]];
   var els = B.map(function (b) { return H('div', 'kd', b[0], 'width:' + b[2] + 'px;height:104px;border-radius:52px;background:#FFF4E0;color:#1B0F1F;font-size:44px;display:flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:0 10px 20px rgba(0,0,0,.5)', row); });
