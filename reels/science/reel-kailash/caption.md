@@ -1,6 +1,6 @@
 # reel-kailash caption sheet (build only, not posted)
 Publish target: Fri 5 Mar 2027. Maha Shivaratri is Sat 6 Mar 2027 (Drik Panchang, prokerala, officeholidays; recheck on 5 Mar).
-Note: the spoken line g10 says "कल महाशिवरात्रि है" (tomorrow). **That is true only if posted on Fri 5 Mar 2027.** If posting on any other day, the voice line is wrong and must be re-cut. The captions below give the date (6 मार्च 2027) instead of "कल", so they stay correct on any day.
+Dating: the voice line now says "छह मार्च को महाशिवरात्रि है" (6 March is the festival date), so it no longer depends on the posting day. Post any day on or before 6 Mar 2027. If posted after 6 Mar 2027, retire or re-cut the line. Height: Kailash is shown as ≈6,638 m and the on-screen footnote says sources range 6,638–6,714 m.
 No avatar appears in this reel, so the avatar disclosure line is replaced by an AI-voice + AI-footage disclosure. The CTA is a share CTA on line 1 (Hindi reel: like, share and subscribe is in the voice and end card).
 
 ## 1. Instagram caption, Hindi (502 characters before hashtags, 552 with)

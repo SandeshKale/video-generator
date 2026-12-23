@@ -99,7 +99,7 @@ function mkclip(id) {
   var c = document.createElement('canvas'); c.width = 540; c.height = 960; c.style.cssText = 'width:1080px;height:1920px';
   var host = document.getElementById('clips'); host.appendChild(c); host.appendChild(v); return CL[id] = { v: v, c: c, last: -1 };
 }
-['01', '02', '03', '05', '06', '07', '08', '10', '11', '12'].forEach(mkclip);
+['01', '02', '03', '05s', '06s', '07', '08', '10', '11', '12'].forEach(mkclip);
 function seekTo(cl, tt) {
   return new Promise(function (res) {
     var done = false;
@@ -179,7 +179,7 @@ A.l1 = D('hs o', 'left:' + CX + 'px;top:238px', 'एवरेस्ट से');
 A.l2 = D('hd gs', 'left:' + CX + 'px;top:290px;font-size:112px', '2,200 मीटर');
 A.l3 = D('hs o', 'left:' + CX + 'px;top:424px', 'छोटा');
 A.tag = D('tag o', 'left:' + CX + 'px;top:540px;color:#FFE6B0;border-color:#E2452B;background:rgba(12,23,34,.78);font-size:34px', 'फिर भी, दर्ज चढ़ाई शून्य*');
-A.fn = D('sm o', 'left:' + CX + 'px;top:1240px;font-size:24px', '*रिपोर्टों के अनुसार · कैलाश ≈6,638 मी, एवरेस्ट ≈8,849 मी');
+A.fn = D('sm o', 'left:' + CX + 'px;top:1240px;font-size:24px', '*रिपोर्टों के अनुसार · कैलाश ≈6,638 मी (स्रोतों में 6,638–6,714), एवरेस्ट ≈8,849 मी');
 // ---- B: to-scale bars
 var barK = D('', 'left:' + (CX + 20) + 'px;width:130px;background:linear-gradient(180deg,rgba(246,162,30,.95),rgba(246,162,30,.55));border:3px solid #FFD58A;border-bottom:0', ''), barE = D('', 'left:' + (CX + 250) + 'px;width:130px;background:linear-gradient(180deg,rgba(60,196,232,.95),rgba(60,196,232,.55));border:3px solid #8EE0F5;border-bottom:0', '');
 B.bK = barK; B.bE = barE;
@@ -242,7 +242,7 @@ K.b3 = D('o', 'left:' + CX + 'px;top:1010px;width:420px;background:#EAF4F8;color
 K.snd = D('tag o', 'left:' + CX + 'px;top:1150px;display:flex;gap:12px;align-items:center;color:#F6A21E;border-color:#F6A21E', icon('send', 34, '#F6A21E', 2.4) + '<span>दोस्त को भेजिए</span>');
 // ---- L: end card
 L.pic = D('', 'left:390px;top:300px;width:300px;height:300px;border-radius:50%;background:url(img/nerd.jpg) center/cover;border:10px solid #F6A21E;box-shadow:0 0 0 10px rgba(246,162,30,.28),0 0 70px rgba(246,162,30,.55)', '');
-L.name = D('hd o', 'left:0;width:1080px;text-align:center;top:640px;font-size:140px', 'nerdlogic.co'); L.h = D('mono o', 'left:0;width:1080px;text-align:center;top:800px;font-size:34px;color:#FFD58A', '@sandeshexplains');
+L.name = D('hd o', 'left:0;width:1080px;text-align:center;top:640px;font-size:140px', 'nerdlogic.co'); 
 L.btns = D('', 'left:0;width:1080px;top:880px;display:flex;justify-content:center;gap:22px', ''); L.btn = [['thumb-up', 'LIKE', '#EAF4F8'], ['share', 'SHARE', '#EAF4F8'], ['bell-ringing', 'SUBSCRIBE', '#E2452B']].map(function (b) { var e = document.createElement('div'); e.style.cssText = 'display:flex;gap:12px;align-items:center;padding:12px 26px;border:3px solid ' + b[2] + ';font:700 38px/1 Nt;color:' + b[2] + ';background:rgba(12,23,34,.8);transition:none'; e.innerHTML = icon(b[0], 40, b[2], 2.4) + '<span>' + b[1] + '</span>'; L.btns.appendChild(e); return e; });
 L.rc = [['mountain','कैलाश ≈6,638 मी · एवरेस्ट ≈8,849 मी'],['x','दर्ज चोटी-चढ़ाई: शून्य (रिपोर्टों के अनुसार)'],['map-pin','परिक्रमा 50+ किमी · दर्रा 5,600+ मी']].map(function (r, i) { return D('pn o', 'left:170px;width:740px;top:' + (1010 + i * 96) + 'px;padding:14px 22px;display:flex;gap:16px;align-items:center;font:700 34px/1.2 Nt;border-color:' + ['#3CC4E8', '#E2452B', '#F6A21E'][i], icon(r[0] === 'mountain' ? 'flame' : r[0], 40, ['#8EE0F5', '#E2452B', '#F6A21E'][i], 2.4) + '<span>' + r[1] + '</span>'); });
 L.line = D('lab o', 'left:0;width:1080px;text-align:center;top:1330px;font-size:44px;color:#FFD58A', 'ऐसी ही कहानियाँ · हर हफ़्ते');
@@ -338,7 +338,7 @@ window.__seek = function (t) {
   }
   if (scn === 'H') {
     var tL = wf('g7', 'मानसरोवर'), tR = wf('g7', 'नदियों');
-    clip('05', 1, t, s0[2], s0[3], .2, fit('H', 5.8), 1.0, 1.08, 0, 0, 0, 0, .75, 1.05); dimA = .26;
+    clip('05s', 1, t, s0[2], s0[3], 0, fit('H', 6.0), 1.0, 1.0, 0, 0, 0, 0, .95, 1.08); dimA = .1;
     show(Hh.lake, eo(u(t, tL - .1, .4)), (1 - eo(u(t, tL - .1, .4))) * 16); sOp(Hh.pk, eo(u(t, tR - .3, .4)));
     Hh.rv.forEach(function (r, i) { var a = eo(u(t, tR + i * .22 - .2, .4)); sOp(r.p, a * .95); r.p.setAttribute('stroke-dashoffset', -t * (60 + i * 6)); show(r.lb, a, (1 - a) * 12); });
     show(Hh.fn, eo(u(t, tR + 1.0, .4)));
@@ -347,7 +347,7 @@ window.__seek = function (t) {
   if (scn === 'I') {
     var k8a = wf('g8', 'परिक्रमा|चक्कर'), k8b = ge('g8') - .1, kp = eio(u(t, k8a - .2, k8b - k8a + .2)), L8 = I.loop.getTotalLength();
     var swp = u(t, s0[2] + 3.9, .5);
-    clip('06', 1, t, s0[2], s0[3], .1, fit('I', 6.0) * .98, 1.0, 1.14, 0, 0, 0, 0, .7, 1); dimA = .3;
+    clip('06s', 1, t, s0[2], s0[3], 0, fit('I', 6.0) * .98, 1.0, 1.06, 0, 0, 0, 0, .92, 1.05); dimA = .2;
     sOp(I.loop, eo(u(ts, .1, .4))); sOp(I.lit, 1); I.lit.setAttribute('stroke-dasharray', (L8 * kp) + ' ' + L8); var pp = I.loop.getPointAtLength(L8 * kp); I.dot.setAttribute('cx', pp.x); I.dot.setAttribute('cy', pp.y); sOp(I.dot, 1);
     I.kmv.textContent = Math.round(KORA * kp); show(I.kmv, eo(u(ts, .1, .35))); show(I.kmu, eo(u(ts, .3, .35))); show(I.mid, eo(u(ts, .5, .4)) * (1 - kp * .6));
     show(I.pass, eo(u(t, wf('g8', 'दर्रा') - .1, .4)), (1 - eo(u(t, wf('g8', 'दर्रा') - .1, .4))) * 14);
@@ -369,7 +369,7 @@ window.__seek = function (t) {
   if (scn === 'L') {
     var kt = u(t, DUR - 1.2, 1.1);
     clip('01', 1, t, s0[2], DUR, 2.2, .4, 1.1, 1.2, 0, 0, 0, 0, .55, 1); dimA = .42 - .12 * kt;
-    show(L.pic, eo(u(ts, .1, .4)), 0, .86 + .14 * back(u(ts, .1, .5)) + .025 * Math.sin(ts * 5)); L.pic.style.boxShadow = '0 0 0 ' + (10 + 6 * Math.sin(ts * 4)) + 'px rgba(246,162,30,.28),0 0 ' + (60 + 30 * Math.sin(ts * 4)) + 'px rgba(246,162,30,.6)'; show(L.name, eo(u(ts, .3, .35))); show(L.h, eo(u(ts, .42, .35))); show(L.btns, eo(u(ts, .55, .35)));
+    show(L.pic, eo(u(ts, .1, .4)), 0, .86 + .14 * back(u(ts, .1, .5)) + .025 * Math.sin(ts * 5)); L.pic.style.boxShadow = '0 0 0 ' + (10 + 6 * Math.sin(ts * 4)) + 'px rgba(246,162,30,.28),0 0 ' + (60 + 30 * Math.sin(ts * 4)) + 'px rgba(246,162,30,.6)'; show(L.name, eo(u(ts, .3, .35))); show(L.btns, eo(u(ts, .55, .35)));
     var bi = Math.floor((t - s0[2]) / .8) % 3; for (var b = 0; b < 3; b++) L.btn[b].style.transform = 'scale(' + (b === bi && ts > .7 ? 1.1 : 1) + ')';
     L.rc.forEach(function (e, i) { var a = eo(u(ts, 1.0 + i * 1.6, .4)); show(e, a, (1 - a) * 16); e.style.boxShadow = '0 0 ' + (24 * Math.max(0, 1 - Math.abs((ts - 1.2 - i * 1.6)) * 1.6)) + 'px rgba(246,162,30,.8)'; });
   }

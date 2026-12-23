@@ -1,0 +1,121 @@
+{
+ "method": "ffmpeg frame strips at 0.1/1.5/3.0/4.5/5.9 s plus three frames inside the fastest second per clip; contact sheets qa/semantic-qc/contact-*.png; every frame viewed by eye; per-second motion measured on 120x214 greyscale",
+ "checklist": [
+  "warped face/hands",
+  "floating feet / contact shadows",
+  "gravity / momentum",
+  "likeness / logo / text (Devanagari glyphs)",
+  "ultrarealism"
+ ],
+ "clips": {
+  "shot01": {
+   "used": "g1 hook, g9, g11 (dimmed end-card backdrop)",
+   "verdict": "PASS",
+   "notes": "Kailash peak with clouds and a roadside hut. Peak, cloud and slope physics are plausible. Minor: the small hut/building shifts and morphs slightly between 0 s and 5 s (not visible at phone size behind the headline and the dimming). No faces, no text. Optional re-roll (prompt in KAILASH-REROLL-PROMPTS): static hut or no hut.",
+   "fastest_second": 1,
+   "sec_motion": [
+    6.52
+   ]
+  },
+  "shot02": {
+   "used": "g2",
+   "verdict": "PASS",
+   "notes": "Everest north face with cloud drift and a moraine foreground; no people, no text. Motion is slow cloud drift only; the page adds a 1.0 to 1.2 camera push so g2 does not read static.",
+   "fastest_second": 1,
+   "sec_motion": [
+    1.86
+   ]
+  },
+  "shot03": {
+   "used": "g3",
+   "verdict": "PASS",
+   "notes": "Aerial snow peak turning gold at sunrise; light and shadow direction change coherently with the sun. Not Kailash (an unnamed peak), labelled as AI illustration on screen. No people or text.",
+   "fastest_second": 1,
+   "sec_motion": [
+    18.75
+   ]
+  },
+  "shot04": {
+   "used": "not used",
+   "verdict": "NOT USED (RE-ROLL if ever needed)",
+   "notes": "Black-and-white seated men by prayer flags. Faces are plausible but the flags carry pseudo-script and the colour is monochrome, so it does not match the palette. Left out of the final cut.",
+   "fastest_second": 1,
+   "sec_motion": [
+    6.59
+   ]
+  },
+  "shot05": {
+   "used": "g7 (re-windowed to 3.0-5.96 s, slowed 2.03x to 6.0 s with optical-flow interpolation, file site/clips/shot05s.webm)",
+   "verdict": "PASS after mitigation",
+   "notes": "Decorated yak walks to the shore and drinks: hooves land on gravel with matching shadows, the head dips under gravity, water surface and mountains visible. The earlier problem (yak fills the frame, no lake) is fixed by the re-window: the lake and the plateau mountains appear within the first 2 s and dominate when it drinks. Saddle ornaments are rich but not text. No Devanagari glyphs.",
+   "fastest_second": 1,
+   "sec_motion": [
+    10.87
+   ]
+  },
+  "shot06": {
+   "used": "g8 (re-windowed to 0.12-3.8 s, slowed 1.62x, file site/clips/shot06s.webm, end held)",
+   "verdict": "PASS after mitigation (warn)",
+   "notes": "Pilgrim with a staff and a dog walks along a stony path. The first 3.8 s keep him small and far, so the faceless hood-and-fur head (a known AI artefact) is not the frame subject; the late close-up (4.5 s onward, where he fills the frame) is cut out. Feet land on stones with the right contact shadow; the dog is consistent. Residual: the hood shows no face at any size (reads as a fur hood). Re-roll prompt for a visible-face version is in KAILASH-REROLL-PROMPTS.",
+   "fastest_second": 1,
+   "sec_motion": [
+    6.8
+   ]
+  },
+  "shot07": {
+   "used": "not used (replaced by 11)",
+   "verdict": "RE-ROLL if used",
+   "notes": "Shiva shrine with saffron cloth: the cloth carries pseudo-Devanagari print that is not real letters, and a woman holds a phone near the lingam, which is a respectful-depiction risk. Replaced by the glacier clip (shot11) for g6.",
+   "fastest_second": 1,
+   "sec_motion": [
+    5.09
+   ]
+  },
+  "shot08": {
+   "used": "g10 (zoom 1.5 to 1.74)",
+   "verdict": "PASS",
+   "notes": "Star-trail time-lapse over a snowy range, with snow-capped tables and mist in the foreground; star trails curve coherently, the snow load and table legs obey gravity. The zoom crops out the empty sky edge. No faces, no text.",
+   "fastest_second": 1,
+   "sec_motion": [
+    1.59
+   ]
+  },
+  "shot09": {
+   "used": "not used",
+   "verdict": "NOT USED",
+   "notes": "Duplicate yak take; same content as 05.",
+   "fastest_second": 1,
+   "sec_motion": [
+    10.98
+   ]
+  },
+  "shot10": {
+   "used": "g4",
+   "verdict": "PASS",
+   "notes": "Snow-covered monastery town and range; very small camera drift, so the page adds a 1.0 to 1.24 push. Buildings stay stable between frames; no people or text.",
+   "fastest_second": 1,
+   "sec_motion": [
+    1.88
+   ]
+  },
+  "shot11": {
+   "used": "g6 (glacier, replaced the shrine)",
+   "verdict": "PASS",
+   "notes": "Glacier valley with stacked cairns in the foreground and a moving cloud deck. Cairn stones sit stably with shadows consistent with the sun. No people or text.",
+   "fastest_second": 1,
+   "sec_motion": [
+    10.82
+   ]
+  },
+  "shot12": {
+   "used": "g5 (faith)",
+   "verdict": "PASS (warn)",
+   "notes": "Rows of butter lamps (diyas) on sand, flames flicker coherently. A red fabric patch at the left edge is a small artefact, hidden by the layout. No faces or text.",
+   "fastest_second": 1,
+   "sec_motion": [
+    5.57
+   ]
+  }
+ },
+ "final_cut_check": "site frames at 30.5/32.5/36/38.5/50.8/52 s viewed after the re-window; final MP4 frames reviewed after render (see qa/scorecard.md)"
+}

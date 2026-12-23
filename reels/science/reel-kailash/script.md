@@ -25,13 +25,13 @@ Topic assigned by the creator; no insights refresh run.
 | g7 | पास में मानसरोवर झील है, करीब चार हज़ार छह सौ मीटर ऊपर, और चार नदियों के स्रोत भी। | 18 | मानसरोवर ~4,586 मीटर / 4 नदियों के स्रोत पास में | F10,F11 | B/B | shot05 mountain lake | Altitude ruler adds the lake tick at 4,586 m; four river lines fan out from the peak, each with a name chip; cool-blue = water |
 | g8 | और लोग वहाँ चढ़ते नहीं, चक्कर लगाते हैं। परिक्रमा पचास किलोमीटर से लंबी, दर्रा पाँच हज़ार छह सौ मीटर से ऊँचा। | 21 | परिक्रमा: 52–53 किलोमीटर, दर्रा 5,600 मीटर से ऊँचा | F14,F15 | B/B | shot10 monastery, shot06 pilgrims | PAYOFF: the ghost loop from g7 lights up with a live km odometer 0 -> 52-53 and an elevation profile dipping to the pass; km odometer in saffron |
 | g9 | कहानी ऊँचाई जीतने की नहीं, अछूता छोड़ने की है। | 9 | ऊँचाई जीतने की नहीं, अछूता छोड़ने की कहानी | framing | - | shot01 Kailash peak, slow pull-back | Bar chart and loop merge into one frame, peak left unmarked; no new data |
-| g10 | कल महाशिवरात्रि है। ये उस दोस्त को भेजिए, जो हर पहाड़ चढ़ना चाहता है। | 14 | कल महाशिवरात्रि / दोस्त को भेजिए | F4 | B | shot07 Shiva temple night lamps | Date chip 6 मार्च 2027 (शनिवार), SEND arrow icon |
+| g10 | छह मार्च को महाशिवरात्रि है। ये उस दोस्त को भेजिए, जो हर पहाड़ चढ़ना चाहता है। | 15 | 6 मार्च को महाशिवरात्रि / दोस्त को भेजिए | F4 | B | shot07 Shiva temple night lamps | Date chip 6 मार्च 2027 (शनिवार), SEND arrow icon |
 | g11 | लाइक, शेयर और सब्सक्राइब करिए, नर्डलॉजिक डॉट सी ओ को। | 10 | लाइक · शेयर · सब्सक्राइब | nerdlogic.co | CTA | - | End card (nerdlogic logo, verified by eye; NOT user's personal photo), held >=5 s | LIKE / SHARE / SUBSCRIBE buttons + nerdlogic logo + nerdlogic.co |
 
 Plant: g6 asks how a never-climbed mountain is worshipped; payoff g8 (go around, not up). Myth busted: "too hard to climb" -> permission/ban (g3, tier B, hedged).
 Colour code: saffron = Kailash/pilgrim path, cool grey = Everest, blue = water, red = ban.
 TTS notes: no Latin acronyms ("nerdlogic.co" is spoken "नर्डलॉजिक डॉट सी ओ"); proper nouns to pronunciation-gate: एवरेस्ट, कैलाश, मानसरोवर, स्पेनिश, महाशिवरात्रि, नर्डलॉजिक; all numbers spelled in `spoken`.
-Recheck on 5 Mar 2027: Shivaratri date still Sat 6 Mar; "कल" in g10 only valid if posted 5 Mar.
+Recheck on posting day: Shivaratri date still Sat 6 Mar 2027. g10 now says the date ("छह मार्च को"), not "कल", so it is not date-fragile before 6 Mar.
 Left out of voice (in ledger only): Messner, Milarepa legend, Yatra 2025/2026 figures (dropped for time), 52 vs 53 km exact.
 
 ---
