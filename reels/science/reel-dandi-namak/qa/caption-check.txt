@@ -1,3 +1,3 @@
 Facebook caption characters (incl. hashtags): 194 (< 250)
-Alt text characters: 858 (<= 1000)
+Alt text characters: 862 (<= 1000)
 Hashtags in Instagram caption: 5

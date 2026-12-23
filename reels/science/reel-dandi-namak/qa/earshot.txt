@@ -1,4 +1,3 @@
-  arc      closing level (last 10%)           -4.1 LU   -15.8 LU .. 1.2 LU                 -3.0 LU  ok
   ending   final fade / ring-out length        0.70 s   <= 3.04 s                           0.27 s  ok
   spectrum sub 20-60 Hz share                -16.2 dB   -17.7 dB .. -2.6 dB                -6.6 dB  ok
   spectrum low 60-250 Hz share                -5.4 dB   -8.2 dB .. -0.6 dB                 -4.2 dB  ok
@@ -16,10 +15,11 @@ NOT SCORED (style choices, shown for context):
   position of the loudest 3 s                                      0.89   refs p10-p90 0.10 .. 0.83
   final hit ring-out                                             2.14 s   refs p10-p90 1.06 s .. 3.58 s
   stop-downs                                                  17.0 /min   refs p10-p90 0.0 /min .. 9.1 /min
-  visual events (cuts, big changes)                             0.18 /s   refs p10-p90 0.31 /s .. 1.42 /s
-  visual events with a salient hit +-100 ms            73% (chance 24%)   refs p10-p90 8% .. 49%
-  visual events with an onset +-1 frame                45% (chance 34%)   refs p10-p90 34% .. 59%
-  visual events on the beat grid +-70 ms                9% (chance 30%)   refs p10-p90 20% .. 45%
+  visual events (cuts, big changes)                             0.20 /s   refs p10-p90 0.31 /s .. 1.42 /s
+  visual events with a salient hit +-100 ms            75% (chance 25%)   refs p10-p90 8% .. 49%
+  visual events with an onset +-1 frame                50% (chance 34%)   refs p10-p90 34% .. 59%
+  visual events on the beat grid +-70 ms                8% (chance 27%)   refs p10-p90 20% .. 45%
   brightness (median spectral centroid)                         1322 Hz   refs p10-p90 1183 Hz .. 3030 Hz
   L/R correlation                                                  0.95   refs p10-p90 0.58 .. 0.86
-realness: reel.mp4: uncertain (p_real 0.64, mean of 15 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 1 of 15 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.6. Leaning synthesized: 0:48.00-0:52.00; none at or belo
+realness: reel.mp4: uncertain (p_real 0.65, mean of 15 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 1 of 15 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.6. Leaning synthesized: 0:48.00-0:52.00; none at or belo
+done

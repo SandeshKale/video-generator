@@ -1,0 +1,442 @@
+{
+ "w_s01_0-4.9": {
+  "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "A real historic person is depicted (Gandhi); no text or logos; disclosed as AI animation, not real footage."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Archival-style black-and-white photograph animated (marching figures, push-in); faces stable, no warping. Disclosed on screen as AI-animated from an archival-style photo; provenance of the source still unknown."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "w_s02_left1.9_0.2-3.7": {
+  "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "Branches sway, camera tilt smooth."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Building, roof tiles and neem branches under a slow camera tilt; the full frame is replaced by a 1.9x crop of its left side so the men in modern shirts and trousers who walk in on the right are outside the picture. Soft at 1.9x (480 px source)."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "w_s04_2.5-6.0": {
+  "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "Back view only."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Walker's feet and shadow meet the dusty road; over-bright exposure."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Dark kurta-pyjama walker, plausible gait. The clip's hard jump at ~2.5 s is outside this window."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "w_s06_1.2-4.8": {
+  "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Shadow of the worker and rake attached to the feet and the salt pan."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "w_s06_0.6-4.6": {
+  "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Shadow attached to feet; bare feet in the salt crust."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "Rake motion and salt pile follow the stroke."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "w_s07_0.6-4.2": {
+  "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "Feet visible at the end of the window and grounded; gait small at distance."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Long shadow on the lane from the low sun."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Glamorous styling (jewellery, saree border) but plausible; dissolve from a European forest at 0-0.5 s is outside this window."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "w_s08_0-3.1": {
+  "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "Five fingers on both hands in every frame checked (1.56, 2.13, 2.58, 3.0 s); a spool in the right hand."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "No feet."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Cotton cluster slightly clay-like; painted wall is brightly coloured. The merging of hands after ~3 s is outside this window."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "w_s09_0-5.6": {
+  "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "Hands and fingers plausible; the man's mouth moves slightly."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "No feet in frame."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Slightly plastic skin; golden specks in the salt for the first ~1.5 s."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "w_s09_handcrop_0-5.8": {
+  "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "Hands and fingers plausible at 1:1; grains fall under gravity."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Same material as above; face is outside the crop."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "w_s12_0.2-2.9": {
+  "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Shadow attached to feet."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Plain modern-looking shirt and trousers (acceptable stand-in)."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "w_s12_1.5-5.9": {
+  "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Shadow follows the feet; bare feet on salt crust; gait natural."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Plain modern-looking shirt and trousers (acceptable stand-in)."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ }
+}

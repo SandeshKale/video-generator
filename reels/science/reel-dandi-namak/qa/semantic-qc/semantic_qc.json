@@ -1,0 +1,1157 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-23T09:20:50Z",
+ "out_dir": "qa/semantic-qc",
+ "summary": {
+  "clips": 11,
+  "PASS": 11,
+  "RE-ROLL": 0,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "w_s01_0-4.9.mp4",
+   "path": "/tmp/claude-0/s/177663297010/scratchpad/qcw/w_s01_0-4.9.mp4",
+   "sha256": "12519cf19c09df924d007438fa8454de320fbf1fffe3955d6aacdd58c33fbbbd",
+   "duration_s": 4.917,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 4.92 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 29.52/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 29.52,
+    "median_diff": 29.07,
+    "fastest_second": {
+     "start_s": 2.5,
+     "end_s": 3.5,
+     "mean_diff": 32.72
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/w_s01_0-4.9/start.png",
+    "mid": "qa/semantic-qc/w_s01_0-4.9/mid.png",
+    "end": "qa/semantic-qc/w_s01_0-4.9/end.png",
+    "fast": [
+     "qa/semantic-qc/w_s01_0-4.9/fast_1.png",
+     "qa/semantic-qc/w_s01_0-4.9/fast_2.png",
+     "qa/semantic-qc/w_s01_0-4.9/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.5,
+     3.5
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/w_s01_0-4.9/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/w_s01_0-4.9/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "A real historic person is depicted (Gandhi); no text or logos; disclosed as AI animation, not real footage."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Archival-style black-and-white photograph animated (marching figures, push-in); faces stable, no warping. Disclosed on screen as AI-animated from an archival-style photo; provenance of the source still unknown."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "w_s02_left1.9_0.2-3.7.mp4",
+   "path": "/tmp/claude-0/s/177663297010/scratchpad/qcw/w_s02_left1.9_0.2-3.7.mp4",
+   "sha256": "98a9a30ca6c5953c2c4d77e57e3f544d4b42f27ed365362a78488461054d2ab2",
+   "duration_s": 3.5,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 3.50 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 33.20/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 33.2,
+    "median_diff": 33.14,
+    "fastest_second": {
+     "start_s": 0.5,
+     "end_s": 1.5,
+     "mean_diff": 36.36
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/w_s02_left1.9_0.2-3.7/start.png",
+    "mid": "qa/semantic-qc/w_s02_left1.9_0.2-3.7/mid.png",
+    "end": "qa/semantic-qc/w_s02_left1.9_0.2-3.7/end.png",
+    "fast": [
+     "qa/semantic-qc/w_s02_left1.9_0.2-3.7/fast_1.png",
+     "qa/semantic-qc/w_s02_left1.9_0.2-3.7/fast_2.png",
+     "qa/semantic-qc/w_s02_left1.9_0.2-3.7/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.5,
+     1.5
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/w_s02_left1.9_0.2-3.7/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/w_s02_left1.9_0.2-3.7/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Branches sway, camera tilt smooth."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Building, roof tiles and neem branches under a slow camera tilt; the full frame is replaced by a 1.9x crop of its left side so the men in modern shirts and trousers who walk in on the right are outside the picture. Soft at 1.9x (480 px source)."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "w_s04_2.5-6.0.mp4",
+   "path": "/tmp/claude-0/s/177663297010/scratchpad/qcw/w_s04_2.5-6.0.mp4",
+   "sha256": "f020388708d539b48e0f162f9dee8a8a82f19f1c927dc3cf8bf850d607be7ed5",
+   "duration_s": 3.5,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 3.50 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.12/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.12,
+    "median_diff": 7.61,
+    "fastest_second": {
+     "start_s": 0.17,
+     "end_s": 1.17,
+     "mean_diff": 9.8
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/w_s04_2.5-6.0/start.png",
+    "mid": "qa/semantic-qc/w_s04_2.5-6.0/mid.png",
+    "end": "qa/semantic-qc/w_s04_2.5-6.0/end.png",
+    "fast": [
+     "qa/semantic-qc/w_s04_2.5-6.0/fast_1.png",
+     "qa/semantic-qc/w_s04_2.5-6.0/fast_2.png",
+     "qa/semantic-qc/w_s04_2.5-6.0/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.17,
+     1.17
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/w_s04_2.5-6.0/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/w_s04_2.5-6.0/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Back view only."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Walker's feet and shadow meet the dusty road; over-bright exposure."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Dark kurta-pyjama walker, plausible gait. The clip's hard jump at ~2.5 s is outside this window."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "w_s06_0.6-4.6.mp4",
+   "path": "/tmp/claude-0/s/177663297010/scratchpad/qcw/w_s06_0.6-4.6.mp4",
+   "sha256": "b0f9c7f66d6444b538f2e2657033ffd309a7264bb4cefb0c504e6ab0a3f52531",
+   "duration_s": 4.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 4.04 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 12.48/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 12.48,
+    "median_diff": 12.06,
+    "fastest_second": {
+     "start_s": 2.83,
+     "end_s": 3.83,
+     "mean_diff": 16.2
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/w_s06_0.6-4.6/start.png",
+    "mid": "qa/semantic-qc/w_s06_0.6-4.6/mid.png",
+    "end": "qa/semantic-qc/w_s06_0.6-4.6/end.png",
+    "fast": [
+     "qa/semantic-qc/w_s06_0.6-4.6/fast_1.png",
+     "qa/semantic-qc/w_s06_0.6-4.6/fast_2.png",
+     "qa/semantic-qc/w_s06_0.6-4.6/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.83,
+     3.83
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/w_s06_0.6-4.6/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/w_s06_0.6-4.6/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Shadow attached to feet; bare feet in the salt crust."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Rake motion and salt pile follow the stroke."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "w_s06_1.2-4.8.mp4",
+   "path": "/tmp/claude-0/s/177663297010/scratchpad/qcw/w_s06_1.2-4.8.mp4",
+   "sha256": "789d318cd4bc51fe5796e59389636bbbe189f81f9f97a30bef92b90011aae199",
+   "duration_s": 3.625,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 3.62 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 13.13/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 13.13,
+    "median_diff": 13.22,
+    "fastest_second": {
+     "start_s": 2.25,
+     "end_s": 3.25,
+     "mean_diff": 16.08
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/w_s06_1.2-4.8/start.png",
+    "mid": "qa/semantic-qc/w_s06_1.2-4.8/mid.png",
+    "end": "qa/semantic-qc/w_s06_1.2-4.8/end.png",
+    "fast": [
+     "qa/semantic-qc/w_s06_1.2-4.8/fast_1.png",
+     "qa/semantic-qc/w_s06_1.2-4.8/fast_2.png",
+     "qa/semantic-qc/w_s06_1.2-4.8/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.25,
+     3.25
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/w_s06_1.2-4.8/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/w_s06_1.2-4.8/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Shadow of the worker and rake attached to the feet and the salt pan."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "w_s07_0.6-4.2.mp4",
+   "path": "/tmp/claude-0/s/177663297010/scratchpad/qcw/w_s07_0.6-4.2.mp4",
+   "sha256": "70b77a41a7c97737e5c84183b3f69892d5d62c7bf5d519bc96b2faf1df3fc14a",
+   "duration_s": 3.667,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 3.67 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.49/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.49,
+    "median_diff": 6.16,
+    "fastest_second": {
+     "start_s": 2.58,
+     "end_s": 3.58,
+     "mean_diff": 8.46
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/w_s07_0.6-4.2/start.png",
+    "mid": "qa/semantic-qc/w_s07_0.6-4.2/mid.png",
+    "end": "qa/semantic-qc/w_s07_0.6-4.2/end.png",
+    "fast": [
+     "qa/semantic-qc/w_s07_0.6-4.2/fast_1.png",
+     "qa/semantic-qc/w_s07_0.6-4.2/fast_2.png",
+     "qa/semantic-qc/w_s07_0.6-4.2/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.58,
+     3.58
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/w_s07_0.6-4.2/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/w_s07_0.6-4.2/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "Feet visible at the end of the window and grounded; gait small at distance."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Long shadow on the lane from the low sun."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Glamorous styling (jewellery, saree border) but plausible; dissolve from a European forest at 0-0.5 s is outside this window."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "w_s08_0-3.1.mp4",
+   "path": "/tmp/claude-0/s/177663297010/scratchpad/qcw/w_s08_0-3.1.mp4",
+   "sha256": "acb650fe2242f58b8930849d3d073080153b2ff6bbd9d470cef46cba26ff06b1",
+   "duration_s": 3.125,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 3.12 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 23.02/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 23.02,
+    "median_diff": 24.54,
+    "fastest_second": {
+     "start_s": 2.08,
+     "end_s": 3.08,
+     "mean_diff": 26.41
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/w_s08_0-3.1/start.png",
+    "mid": "qa/semantic-qc/w_s08_0-3.1/mid.png",
+    "end": "qa/semantic-qc/w_s08_0-3.1/end.png",
+    "fast": [
+     "qa/semantic-qc/w_s08_0-3.1/fast_1.png",
+     "qa/semantic-qc/w_s08_0-3.1/fast_2.png",
+     "qa/semantic-qc/w_s08_0-3.1/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.08,
+     3.08
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/w_s08_0-3.1/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/w_s08_0-3.1/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Five fingers on both hands in every frame checked (1.56, 2.13, 2.58, 3.0 s); a spool in the right hand."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "No feet."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Cotton cluster slightly clay-like; painted wall is brightly coloured. The merging of hands after ~3 s is outside this window."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "w_s09_0-5.6.mp4",
+   "path": "/tmp/claude-0/s/177663297010/scratchpad/qcw/w_s09_0-5.6.mp4",
+   "sha256": "8237a24f0d805e7010ec13ce5958972c83d71907ab9927b870b7a3473c788b2d",
+   "duration_s": 5.625,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 5.62 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 23.24/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 23.24,
+    "median_diff": 22.21,
+    "fastest_second": {
+     "start_s": 2.25,
+     "end_s": 3.25,
+     "mean_diff": 32.31
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/w_s09_0-5.6/start.png",
+    "mid": "qa/semantic-qc/w_s09_0-5.6/mid.png",
+    "end": "qa/semantic-qc/w_s09_0-5.6/end.png",
+    "fast": [
+     "qa/semantic-qc/w_s09_0-5.6/fast_1.png",
+     "qa/semantic-qc/w_s09_0-5.6/fast_2.png",
+     "qa/semantic-qc/w_s09_0-5.6/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.25,
+     3.25
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/w_s09_0-5.6/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/w_s09_0-5.6/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Hands and fingers plausible; the man's mouth moves slightly."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "No feet in frame."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Slightly plastic skin; golden specks in the salt for the first ~1.5 s."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "w_s09_handcrop_0-5.8.mp4",
+   "path": "/tmp/claude-0/s/177663297010/scratchpad/qcw/w_s09_handcrop_0-5.8.mp4",
+   "sha256": "b6dd6f1f02a8052a41e0ed019d155f607492cb9fd16dbcb756734ec6dde60766",
+   "duration_s": 5.833,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 5.83 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 24.46/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 24.46,
+    "median_diff": 22.37,
+    "fastest_second": {
+     "start_s": 2.0,
+     "end_s": 3.0,
+     "mean_diff": 32.72
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/w_s09_handcrop_0-5.8/start.png",
+    "mid": "qa/semantic-qc/w_s09_handcrop_0-5.8/mid.png",
+    "end": "qa/semantic-qc/w_s09_handcrop_0-5.8/end.png",
+    "fast": [
+     "qa/semantic-qc/w_s09_handcrop_0-5.8/fast_1.png",
+     "qa/semantic-qc/w_s09_handcrop_0-5.8/fast_2.png",
+     "qa/semantic-qc/w_s09_handcrop_0-5.8/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.0,
+     3.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/w_s09_handcrop_0-5.8/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/w_s09_handcrop_0-5.8/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Hands and fingers plausible at 1:1; grains fall under gravity."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Same material as above; face is outside the crop."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "w_s12_0.2-2.9.mp4",
+   "path": "/tmp/claude-0/s/177663297010/scratchpad/qcw/w_s12_0.2-2.9.mp4",
+   "sha256": "3dd0c71d63d334971f596a355fbe5c22e5486cfb5f0a438897760ad81622175c",
+   "duration_s": 2.708,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 2.71 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 10.81/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 10.81,
+    "median_diff": 11.05,
+    "fastest_second": {
+     "start_s": 1.67,
+     "end_s": 2.67,
+     "mean_diff": 12.3
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/w_s12_0.2-2.9/start.png",
+    "mid": "qa/semantic-qc/w_s12_0.2-2.9/mid.png",
+    "end": "qa/semantic-qc/w_s12_0.2-2.9/end.png",
+    "fast": [
+     "qa/semantic-qc/w_s12_0.2-2.9/fast_1.png",
+     "qa/semantic-qc/w_s12_0.2-2.9/fast_2.png",
+     "qa/semantic-qc/w_s12_0.2-2.9/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.67,
+     2.67
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/w_s12_0.2-2.9/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/w_s12_0.2-2.9/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Shadow attached to feet."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Plain modern-looking shirt and trousers (acceptable stand-in)."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "w_s12_1.5-5.9.mp4",
+   "path": "/tmp/claude-0/s/177663297010/scratchpad/qcw/w_s12_1.5-5.9.mp4",
+   "sha256": "e625826967c4a85d61c6f6ee7615f2cc631c90a89056a8f3e4b303ef9a86b957",
+   "duration_s": 4.417,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 4.42 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 13.67/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 13.67,
+    "median_diff": 13.71,
+    "fastest_second": {
+     "start_s": 1.75,
+     "end_s": 2.75,
+     "mean_diff": 15.2
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/w_s12_1.5-5.9/start.png",
+    "mid": "qa/semantic-qc/w_s12_1.5-5.9/mid.png",
+    "end": "qa/semantic-qc/w_s12_1.5-5.9/end.png",
+    "fast": [
+     "qa/semantic-qc/w_s12_1.5-5.9/fast_1.png",
+     "qa/semantic-qc/w_s12_1.5-5.9/fast_2.png",
+     "qa/semantic-qc/w_s12_1.5-5.9/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.75,
+     2.75
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/w_s12_1.5-5.9/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/w_s12_1.5-5.9/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 23 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Shadow follows the feet; bare feet on salt crust; gait natural."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Plain modern-looking shirt and trousers (acceptable stand-in)."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}

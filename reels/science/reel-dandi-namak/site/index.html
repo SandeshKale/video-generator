@@ -51,7 +51,7 @@ html,body{width:1080px;height:1920px;background:#1D1712;overflow:hidden}
  <div id="sc" class="abs"></div>
  <div id="ov" class="abs"></div>
  <div id="hud" class="abs"></div>
- <div id="aitag" class="abs"><span>AI-ANIMATED STAND-IN FOOTAGE · NOT THE REAL PLACES</span></div>
+ <div id="aitag" class="abs"><span id="aitxt">AI-ANIMATED STAND-IN FOOTAGE · NOT THE REAL PLACES</span></div>
  <div id="cap" class="abs"></div>
  <canvas id="grain" class="abs" width="270" height="480" style="width:1190px;height:2000px"></canvas>
  <div id="flick" class="abs"></div>
@@ -133,33 +133,33 @@ function IC2(n, st) { return '<span class="ic" style="' + (st || '') + '">' + (C
 /* ---------- footage plan (absolute times from the real voice timing; every clip holds off+length <= 6.0 s) ---------- */
 var g = function (id, d) { return GS(id) + d; };
 seq([
-  { f: 's01', at: 0, off: 0.0, noblur: true, drift: .02 },                                   // HOOK: archival-photo walk (AI-animated), wide
-  { f: 's02', at: g('g2', 0), off: 0.2 },                                                    // Sabarmati Ashram
-  { f: 's04', at: g('g3', 0), off: 0.3, tint: 'rgba(29,23,18,.28)' },                       // the road (under the route map)
+  { f: 's01', at: 0, off: 0.0, noblur: true, drift: .02 },                                    // HOOK: AI-animated archival-style photo walk
+  { f: 's02', at: g('g2', 0), off: 0.2, rate: .7, sc: 1.9, org: '15% 12%' },                          // Sabarmati Ashram, zoomed so the two modern-dressed men fall out of the picture
+  { f: 's04', at: g('g3', 0), off: 2.5, rate: .92, tint: 'rgba(29,23,18,.30)' },            // the road, post-jump segment only
   { f: 's05', slot: 's05', at: g('g3', 3.0), off: 0.3 },                                      // OWED re-roll: feet on the road (off until the new clip arrives)
-  { f: 's09', at: g('g4', 0), off: 0.2 },                                                    // salt market: what only the Raj could sell
-  { f: 's07', at: g('g5', 0), off: 0.3, rate: .6, tint: 'rgba(29,23,18,.22)' },                       // a home that needs salt
-  { f: 's06', at: g('g6', 0), off: 2.0 },                                                    // salt pans: nature makes it
-  { f: 's11', at: g('g7', 0), off: 0.2 },                                                    // the sea at Dandi (stand-in coast)
-  { f: 's09', at: g('g8', 0), off: 3.2, flip: true, sc: 1.25, org: '50% 45%', tint: 'rgba(29,23,18,.2)' },
+  { f: 's09', at: g('g4', 0), off: 0.0, rate: .95 },                                         // salt market: what only the Raj could sell
+  { f: 's07', at: g('g5', 0), off: 0.6, rate: .5, tint: 'rgba(29,23,18,.22)' },             // a home that needs salt (from 0.8 s: skips the dissolve)
+  { f: 's06', at: g('g6', 0), off: 1.2 },                                                    // salt pans: nature makes it (ends before the ghosted last second)
+  { f: 's12', at: g('g7', 0), off: 1.3, rate: .7, flip: true, sc: 1.4, oy: 290, org: '50% 40%' },                              // reaching the shore (stand-in: salt flat)
+  { f: 's09', at: g('g8', 0), off: 0.0, flip: true, sc: 1.5, org: '50% 92%', tint: 'rgba(29,23,18,.2)' },
   { f: 's10', slot: 's10', at: g('g8', 2.0), off: 0.3 },                                      // OWED re-roll: the crowd on the beach (off until the new clip arrives)
-  { f: 's12', at: g('g9', 0), off: 1.5, rate: .85 },                                                    // white salt flat
-  { f: 's08', at: g('g10', 0), end: g('g10', 3.1), off: 0.0, tint: 'rgba(29,23,18,.2)' },
-  { f: 's03', at: g('g10', 3.1), off: 0.3, flip: true, tint: 'rgba(29,23,18,.25)' },                       // the spinning wheel: quiet, non-violent work
-  { f: 's03', at: GS('g11') + .3, off: 0.3, tint: 'rgba(29,23,18,.45)', noblur: true },     // end card ground: salt crystals
+  { f: 's12', at: g('g9', 0), off: 1.5, rate: .85 },                                         // white salt flat
+  { f: 's08', at: g('g10', 0), end: g('g10', 3.1), off: 0.0, tint: 'rgba(29,23,18,.2)' },    // the spinning wheel (clean first 3 s only)
+  { f: 's09', at: g('g10', 3.1), off: 0.6, flip: true, sc: 1.5, org: '50% 92%', tint: 'rgba(29,23,18,.28)' },
+  { f: 's06', at: GS('g11') + .3, off: 0.6, rate: .5, tint: 'rgba(29,23,18,.62)', noblur: true },
 ]);
 
 /* ---------- HUD: the day strip (through-line) ---------- */
 var hud = $('hud'), HT = [];
-H('div', 'se', '', 'position:absolute;left:0;top:0;font-size:22px;color:var(--salt);text-shadow:0 2px 10px #000;white-space:nowrap', hud).id = 'hl';
-H('div', 'se', '', 'position:absolute;right:0;top:0;font-size:22px;color:var(--gold);text-shadow:0 2px 10px #000;white-space:nowrap', hud).id = 'hr';
+H('div', 'se', '', 'position:absolute;left:0;top:0;line-height:1;font-size:22px;color:var(--salt);text-shadow:0 2px 10px #000;white-space:nowrap', hud).id = 'hl';
+H('div', 'se', '', 'position:absolute;right:0;top:0;line-height:1;font-size:22px;color:var(--gold);text-shadow:0 2px 10px #000;white-space:nowrap', hud).id = 'hr';
 var stripBase = H('div', null, null, 'position:absolute;left:0;top:44px;width:768px;height:3px;background:rgba(251,248,240,.35)', hud), stripFill = H('div', null, null, 'position:absolute;left:0;top:44px;width:0;height:3px;background:var(--gold)', hud);
 for (var ti = 0; ti <= 24; ti++) H('div', null, null, 'position:absolute;left:' + (ti * 768 / 24 - 1) + 'px;top:' + (ti % 6 === 0 ? 34 : 39) + 'px;width:2px;height:' + (ti % 6 === 0 ? 20 : 11) + 'px;background:rgba(251,248,240,.6)', hud);
 var dot = H('div', null, null, 'position:absolute;left:0;top:37px;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold);transform:translateX(-8px)', hud);
 function dayProg(t) { return eio(u(t, FR('g3', .12), FR('g3', .92))); }
 function updHud(t) {
   var p = dayProg(t), day = Math.round(p * 24), started = t >= GS('g2');
-  $('aitag').style.display = t >= GS('g11') - .05 ? 'none' : 'block';
+  $('aitag').style.display = t >= GS('g11') - .05 ? 'none' : 'block'; $('aitxt').textContent = t < GS('g2') ? 'AI-ANIMATED FROM AN ARCHIVAL-STYLE PHOTO · NOT REAL FOOTAGE' : 'AI-ANIMATED STAND-IN FOOTAGE · NOT THE REAL PLACES';
   stripFill.style.width = (p * 768) + 'px'; dot.style.left = (p * 768) + 'px';
   $('hl').textContent = 'THE DANDI MARCH · 1930';
   $('hr').textContent = t >= GE('g3') + .4 ? '24 DAYS · ABOUT 385 KM' : !started ? 'DAY 0' : (p <= 0 ? 'DAY 0 · 12 MAR' : (p >= 1 ? 'DAY 24 · 5 APR' : 'DAY ' + Math.max(1, day) + ' / 24'));
@@ -185,7 +185,7 @@ function updHud(t) {
   var pm = H('div', null, null, 'left:34px;top:84px;width:330px;height:330px;border-radius:50%;border:6px solid var(--brick);transform:rotate(-8deg)', p);
   H('div', 'se', '12', 'left:0;top:52px;width:100%;text-align:center;font-size:110px;color:var(--brick);line-height:1', pm); H('div', 'se', 'MARCH', 'left:0;top:176px;width:100%;text-align:center;font-size:44px;color:var(--brick)', pm); H('div', 'se', '1930', 'left:0;top:232px;width:100%;text-align:center;font-size:48px;color:var(--brick)', pm);
   var dots = []; for (var i = 0; i < 78; i++) { var cx = 392 + (i % 8) * 40, cy = 96 + Math.floor(i / 8) * 33; dots.push(H('div', null, null, 'left:' + cx + 'px;top:' + cy + 'px;width:24px;height:24px;border-radius:50%;background:var(--indigo);opacity:0', p)); }
-  H('div', 'fr', '78', 'left:392px;top:438px;font-size:84px;color:var(--ink)', p); H('div', 'se', 'COMPANIONS', 'left:512px;top:466px;font-size:28px;color:var(--ink)', p); H('div', 'se', 'SET OUT WITH GANDHI · WIKIPEDIA', 'left:34px;top:530px;font-size:18px;color:rgba(29,23,18,.7)', p);
+  H('div', 'fr', '78', 'left:392px;top:438px;font-size:84px;color:var(--ink)', p); H('div', 'se', 'COMPANIONS', 'left:512px;top:466px;font-size:28px;color:var(--ink)', p); H('div', 'se', '78 VOLUNTEERS + GANDHI · COUNTS VARY (78 / 79)', 'left:34px;top:530px;font-size:18px;color:rgba(29,23,18,.7)', p);
   var tW = HW('g2', '78', .6);
   ovEl(a, c, p, function (t, e) {
     pop(e, t, a, .4, 40); exitF(e, t, c);
@@ -236,11 +236,11 @@ function updHud(t) {
 /* ---------- S5 (g5): the letter ---------- */
 (function () {
   var a = GS('g5') - .05, c = GE('g5') + .3;
-  var p = paper(150, 262, 768, 410);
+  var p = paper(150, 262, 768, 340);
   H('div', 'se', 'TO THE VICEROY · 2 MARCH 1930', 'left:34px;top:30px;font-size:26px;color:var(--ink);white-space:nowrap', p);
   
-  var q = H('div', 'fr', '“I regard this tax to be the most iniquitous of all from the <span class="hl" id="hlq">poor man’s standpoint.</span>”', 'left:40px;top:78px;width:690px;font-size:47px;line-height:1.1;font-style:italic;color:var(--ink)', p);
-  H('div', 'se', 'GANDHI’S LETTER TO LORD IRWIN · VIA WIKIPEDIA', 'left:34px;top:350px;font-size:19px;color:rgba(29,23,18,.75);white-space:nowrap', p);
+  var q = H('div', 'fr', '“I regard this tax to be the most iniquitous of all from the <span class="hl" id="hlq">poor man’s standpoint.</span>”', 'left:40px;top:70px;width:690px;font-size:44px;line-height:1.1;font-style:italic;color:var(--ink)', p);
+  H('div', 'se', 'GANDHI’S LETTER TO LORD IRWIN · VIA WIKIPEDIA', 'left:34px;top:290px;font-size:19px;color:rgba(29,23,18,.75);white-space:nowrap', p);
   var tw = HW('g5', 'गरीप', .4), hlq = null;
   ovEl(a, c, p, function (t, e) { pop(e, t, a, .4, 40); exitF(e, t, c); if (!hlq) hlq = e.querySelector('#hlq'); hlq.style.backgroundSize = (u(t, tw, tw + .6) * 100) + '% 100%'; hlq.style.backgroundRepeat = 'no-repeat'; hlq.style.backgroundImage = 'linear-gradient(transparent 52%,rgba(227,169,59,.9) 52% 92%,transparent 92%)'; hlq.style.background = hlq.style.backgroundImage + ' no-repeat 0 0 / ' + (u(t, tw, tw + .6) * 100) + '% 100%'; });
 })();
@@ -267,11 +267,11 @@ function updHud(t) {
 /* ---------- S7 (g7): 5 April / 6 April ---------- */
 (function () {
   var a = GS('g7') - .05, c = GE('g7') + .3;
-  var p = paper(150, 300, 768, 520);
-  var r1 = H('div', 'se', '5 APRIL 1930', 'left:34px;top:34px;font-size:48px;color:var(--ink);white-space:nowrap', p); H('div', 'se', 'REACHES DANDI · DAY 24', 'left:34px;top:100px;font-size:28px;color:var(--ink);white-space:nowrap', p);
-  H('div', null, null, 'left:34px;top:170px;width:700px;height:3px;background:var(--ink)', p);
-  var r2 = H('div', 'se', '6 APRIL 1930', 'left:34px;top:214px;font-size:48px;color:var(--ink);white-space:nowrap;opacity:0', p), r3 = H('div', 'se', 'MORNING · A LUMP OF SALT FROM THE SHORE', 'left:34px;top:280px;font-size:23px;color:var(--ink);white-space:nowrap;opacity:0', p);
-  var st = H('div', 'stp', 'SALT LAW<br>BROKEN', 'left:380px;top:330px;font-size:46px;line-height:1.1;text-align:center;opacity:0', p);
+  var p = paper(150, 262, 768, 350);
+  var r1 = H('div', 'se', '5 APRIL 1930', 'left:34px;top:24px;font-size:44px;color:var(--ink);white-space:nowrap', p); H('div', 'se', 'REACHES DANDI · DAY 24', 'left:34px;top:84px;font-size:26px;color:var(--ink);white-space:nowrap', p);
+  H('div', null, null, 'left:34px;top:136px;width:700px;height:3px;background:var(--ink)', p);
+  var r2 = H('div', 'se', '6 APRIL 1930', 'left:34px;top:160px;font-size:44px;color:var(--ink);white-space:nowrap;opacity:0', p), r3 = H('div', 'se', 'MORNING · A LUMP OF SALT FROM THE SHORE', 'left:34px;top:222px;font-size:22px;color:var(--ink);white-space:nowrap;opacity:0', p);
+  var st = H('div', 'stp', 'SALT LAW<br>BROKEN', 'left:430px;top:262px;font-size:38px;line-height:1.1;text-align:center;opacity:0', p);
   var t5 = HW('g7', 'अप्रैल', .3), t6 = HW('g7', 'उठा', .8);
   ovEl(a, c, p, function (t, e) { pop(e, t, a, .4, 40); exitF(e, t, c); var x = u(t, FR('g7', .5), FR('g7', .5) + .3); r2.style.opacity = r3.style.opacity = x; slam(st, t, t6 - .1, -5); });
   EV.push([t6 - .1, 'stamp']);
