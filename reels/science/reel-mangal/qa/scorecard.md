@@ -45,3 +45,19 @@ Cover 5 words (`cover.png`, grid mock checked); caption.md: exactly 5 hashtags, 
 
 ## Publish-week re-checks (by 13–17 Feb 2027)
 Opposition 19 Feb 21:13 IST and closest approach 20 Feb 05:43 IST (Horizons), Moon phase, Jupiter 10° from Mars, PIB pages (unreachable here) for any official Mangalyaan wording.
+
+
+## Round 10 (24 Dec 2026): hook variant V2, before / after
+Render 10 changes only the first ~4.5 s (headline reveal synced to the voice, radar pings); audio and all footage windows are identical to render 9. Full audit, variants and measurements: `qa/traction-audit.md`.
+
+| Axis | Render 9 (independent review) | Render 10 (self-review; no independent reviewer was allowed this round) | Why |
+|---|---|---|---|
+| Hook | 8 | 8, stronger (not re-scored upward without an independent read) | the answer no longer appears 3.6 s before the voice says it; a question on screen, a strike on "नहीं", the reveal on "मंगल"; pings make the dot readable at phone width; hook motion +7 % (0–3 s, 10 fps) / +14 % (30 fps hook-only) |
+| Script | 8 | 8 | unchanged |
+| Motion | 8 | 8 | seconds 6–60 identical |
+| Voice | 8 | 8 | audio byte-identical; earshot results unchanged (full narration "uncertain" 0.64) |
+| Mix | 8 | 8 | identical |
+| Physics | 8 | 8 | unchanged |
+| Realism | 8 (borderline) | 8 (borderline) | footage unchanged; pings are labelled graphic overlays |
+
+No axis dropped below 8. Shippable status is unchanged: yes by the all-≥ 8 bar, with Realism borderline and the g2 stretch as a caution.
