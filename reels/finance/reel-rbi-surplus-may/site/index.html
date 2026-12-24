@@ -121,7 +121,7 @@ function incomeBar(t, t0, y, hi, a) {                      // total 4.277 lakh c
 function sA(t, S, a) {
   head('22 मई 2026 · RBI की 623वीं बोर्ड बैठक', 'RBI ने सरकार को दिए', a, 0, t);
   var v = 143294 + 143294 * eo(u(t, 0, 2.1));
-  tx('₹' + fmtIN(v) + ' करोड़', 540, 478, { sz: 108, w: 800, al: 'center', c: MINT, mw: 768, a: a });
+  tx('₹' + fmtIN(v) + ' करोड़', 534, 478, { sz: 108, w: 800, al: 'center', c: MINT, mw: 740, a: a });
   tx('= ₹2.87 लाख करोड़ · रिकॉर्ड रकम', 540, 550, { sz: 40, al: 'center', c: CR, a: a * eo(u(t, .5, .5)), mw: 768 });
   var P = function (s) { return [262 + 556 * s, 760 - 110 * Math.sin(Math.PI * s)]; };
   ring(540, 760, 330, MINT, a * .10, 3, [8, 14], t * 20); ring(540, 760, 240, SKY, a * .10, 3, [8, 14], -t * 26);
@@ -149,11 +149,11 @@ function sB(t, S, a) {
   var ps = back(u(t, S + 2.0, .45)); stamp('+26%', 770, 920, '#0F7A4D', a * clamp(ps * 2, 0, 1), -.1, 56);
   // shop crossed out: RBI is not a shop
   var td = wf('g2', 'दुकान'), sp = eo(u(t, td - .2, .4));
-  x.save(); x.globalAlpha *= a * sp; x.translate(262, 1040);
+  x.save(); x.globalAlpha *= a * sp; x.translate(262, 1015);
   x.fillStyle = 'rgba(13,51,41,.95)'; rr(-92, -24, 184, 112, 10); x.fill(); x.strokeStyle = CR; x.lineWidth = 4; x.stroke();
   for (var i = 0; i < 6; i++) { x.fillStyle = i % 2 ? CR : COR; x.beginPath(); x.moveTo(-100 + i * 33.3, -64); x.lineTo(-100 + (i + 1) * 33.3, -64); x.lineTo(-100 + (i + 1) * 33.3 - 4, -24); x.lineTo(-100 + i * 33.3 - 4, -24); x.fill(); }
   x.fillStyle = CR; x.fillRect(-18, 18, 36, 70); x.strokeStyle = COR; x.lineWidth = 10; x.lineCap = 'round'; x.beginPath(); x.moveTo(-110, 90 * (1 - eo(u(t, td, .35))) - 70 + 70); x.lineTo(110, -70); x.stroke(); x.restore();
-  tx('दुकान नहीं', 262, 1146, { sz: 34, al: 'center', c: COR, a: a * sp, sh: 0 });
+  tx('दुकान नहीं', 262, 1165, { sz: 34, al: 'center', c: COR, a: a * sp, sh: 0 });
   var f = function (s) { return [500 + 380 * s, 1100 - 60 * Math.sin(s * 6.28)]; }; flow(f, 5, .3, t, MINT, 12, a * sp, true);
   tx('फिर भी कमाई +26%', 500, 1058, { sz: 36, c: CR, a: a * sp, mw: 400, al: 'left', nb: 0 });
   src('स्रोत: RBI आय-विवरण 2025-26 (मीडिया रिपोर्टों के अनुसार) · +26% हमारी गणना', a);
@@ -200,7 +200,7 @@ function sE(t, S, a) {
 }
 function sF(t, S, a) {
   head('तीन सालों की रकम', 'हर साल अलग', a, S, t);
-  var base = 1130, H = 560, mx = 2.87, X = [250, 540, 830], val = [1.76, 2.69, 2.87], nm = ['2019', '2024-25', '2025-26'], lab = ['₹1,76,051 करोड़', '₹2.69 लाख करोड़', '₹2,86,588 करोड़'], col = [MUT, SKY, SKY];
+  var base = 1085, H = 540, mx = 2.87, X = [260, 530, 800], val = [1.76, 2.69, 2.87], nm = ['2019', '2024-25', '2025-26'], lab = ['₹1,76,051 करोड़', '₹2.69 लाख करोड़', '₹2,86,588 करोड़'], col = [MUT, SKY, SKY];
   var t25 = wf('g6', 'साल|पहले'), t19 = wf('g6', '2019'), tN = S + .1;
   var tt = [t19 - .2, t25 - .2, tN];
   x.save(); x.strokeStyle = 'rgba(244,235,214,.25)'; x.lineWidth = 3; x.beginPath(); x.moveTo(150, base); x.lineTo(918, base); x.stroke(); x.restore();
@@ -210,7 +210,7 @@ function sF(t, S, a) {
     tx(nm[i], X[i], base + 46, { sz: 28, al: 'center', c: CR, f: 'Dm', w: 500, a: a * p, sh: 0 });
     tx(lab[i], X[i], base - h - 18, { sz: 30, al: 'center', c: i === 2 ? CR : col[i] === MUT ? CR : SKY, a: a * p, mw: 230 });
   }
-  var pc = eo(u(t, t19 + .9, .5)); chip('2019 से +63% (हमारी गणना)', 540, 470, SKY, a * pc, { sz: 30, al: 'center' });
+  var pc = eo(u(t, t19 + .9, .5)); chip('2019 से +63% (हमारी गणना)', 534, 388, SKY, a * pc, { sz: 30, al: 'center' });
   var f = function (s) { return [250 + 580 * s, 520 - 190 * Math.sin(s * Math.PI) + 0]; }; x.save(); x.globalAlpha *= pc; flow(f, 4, .3, t, SKY, 11, a, true); x.restore();
   src('स्रोत: RBI प्रेस विज्ञप्तियाँ (2019, 2026) · 2024-25: मीडिया रिपोर्टें', a);
 }
@@ -250,6 +250,7 @@ function sI(t, S, a) {
   var tq = wf('g9', 'पूछता'), q = back(u(t, tq - .15, .45)), qq = clamp(q * 2, 0, 1);
   x.save(); x.globalAlpha *= a * qq; x.translate(0, (1 - qq) * 20); x.fillStyle = CR; rr(240, 540, 520, 180, 26); x.fill(); x.restore();
   tx('सरकार के पास', 270, 610, { sz: 42, c: DEEP, a: a * qq, sh: 0, mw: 470 }); tx('पैसा कहाँ से आता है?', 270, 676, { sz: 42, c: DEEP, a: a * qq, sh: 0, mw: 470 });
+  x.save(); x.globalAlpha *= a * (1 - qq) * .7 * eo(u(t, S, .3)); x.setLineDash([12, 10]); x.lineDashOffset = -t * 24; x.strokeStyle = 'rgba(79,227,160,.5)'; x.lineWidth = 3; rr(240, 540, 520, 180, 26); x.stroke(); rr(330, 760, 510, 170, 26); x.stroke(); x.restore();
   var tr = wf('g9', 'भेजिए'), rp = back(u(t, tr + 1.6, .5)), rq = clamp(rp * 2, 0, 1);
   x.save(); x.globalAlpha *= a * (1 - rq) * q; for (var i = 0; i < 3; i++) { x.fillStyle = MINT; x.beginPath(); x.arc(620 + i * 34, 790 + 6 * Math.sin(t * 8 + i), 9, 0, 7); x.fill(); } x.restore();
   x.save(); x.globalAlpha *= a * rq; x.translate(0, (1 - rq) * 20); x.fillStyle = MINT; rr(330, 760, 510, 170, 26); x.fill(); x.restore();
@@ -262,7 +263,7 @@ function sJ(t, S, a) {
   var e = eo(u(t, S, .45)), pul = 1 + .03 * Math.sin(t * 4);
   var lg = document.getElementById('logo'); x.save(); x.globalAlpha *= a * e; x.shadowColor = 'rgba(79,227,160,.6)'; x.shadowBlur = 40; ring(540, 470, 168 * pul, MINT, 1, 9); x.shadowBlur = 0; x.beginPath(); x.arc(540, 470, 150, 0, 7); x.clip(); try { x.drawImage(lg, 390, 320, 300, 300); } catch (er) {} x.restore();
   ring(540, 470, 205 + 8 * Math.sin(t * 3), AMB, a * e * .55, 3, [8, 12], t * 30);
-  tx('nerdlogic.co', 540, 790, { sz: 128, w: 800, al: 'center', c: CR, a: a * e, mw: 768 });
+  tx('nerdlogic.co', 536, 790, { sz: 124, w: 800, al: 'center', c: CR, a: a * e, mw: 730 });
   var B = [['thumb-up', 'LIKE', CR], ['share', 'SHARE', CR], ['bell-ringing', 'SUBSCRIBE', COR]], bw = [190, 220, 300], X = 540 - (190 + 220 + 300 + 44) / 2;
   B.forEach(function (b, i) { var pe = eo(u(t, S + .35 + i * .12, .4)), pu = (i === 2) ? 1 + .05 * Math.sin(t * 6) : 1; x.save(); x.globalAlpha *= a * pe; x.translate(X + bw[i] / 2, 905); x.scale(pu, pu); x.fillStyle = 'rgba(6,32,27,.86)'; rr(-bw[i] / 2, -36, bw[i], 72, 12); x.fill(); x.strokeStyle = b[2]; x.lineWidth = 3.5; x.stroke(); x.restore(); ic(b[0], X + 38, 905, 36, b[2], 2.4, a * pe); tx(b[1], X + 68, 917, { sz: 33, c: b[2], a: a * pe, sh: 0 }); X += bw[i] + 22; });
   var R = [['coin', 'सरकार को ₹2,86,588 करोड़ · 22 मई 2026', SKY], ['lock', 'जोखिम कोष में ₹1,09,380 करोड़', AMB], ['chart-bar', 'RBI की कुल आय ₹4,27,684 करोड़', MINT]];

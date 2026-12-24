@@ -98,9 +98,12 @@ def ev(name, tt, g, pan=0.0, pitch=1.0):
     if tt > .3 and name in ('hover_tick_mid', 'pro_sub_drop_soft'): g = g * (1 - .6 * float(vad[max(0, int(tt * SR)):max(1, int((tt + .25) * SR))].max()))      # accent hits that land on speech are pulled down; cut markers (whoosh/tap/pop) stay
     put(x, tt, g, pan); EV.append((round(tt, 3), name))
 S = lambda g: G[g]['start']; E_ = lambda g: G[g]['end']
+def cut(g, pan=0.0): ev('whoosh_fast_crisp', S(g) - WOFF, .15, pan); ev('pro_tap_soft', S(g) - TOFF, TAP)
+def ticks(a, b, n, g, pan=0.0):
+    for k in range(n): ev('hover_tick_mid', a + (b - a) * k / max(1, n - 1), g, pan * (1 if k % 2 else -1))
 ev('logo_sting_soft_bloom', 0.0, .16); ev('pro_sub_drop_soft', 0.0, .38)                       # g1 hook: frame-0 hit, counter ticks
 ticks(.25, 2.0, 11, .05, .2); ev('pro_pop_in_round', wf('g1', 'करोड़') - .02, .22, .3); ev('pro_shimmer_m2', wf('g1', 'कहाँ'), .2, -.2)
-cut('g2', -.3); ticks(S('g2') + .15, S('g2') + 1.9, 9, .05, .2); ev('cut_hit_rumble', wf('g2', 'दुकान') + .05, .16); ev('pro_pop_in_round', wf('g2', 'चार') - .05, .2, .3)
+cut('g2', -.3); ticks(S('g2') + .15, S('g2') + 1.9, 9, .05, .2); ev('cut_hit_rumble', wf('g2', 'दुकान') + .05, .16); ev('pro_pop_in_round', wf('g2', '₹4.28') - .05, .2, .3)
 cut('g3', .3); ev('pro_pop_in_round', S('g3') + .25, .16, -.3); ev('mallet_marimba', wf('g3', '₹1.69'), .16, .2); ev('pro_shimmer_m2', wf('g3', 'विदेशी'), .16, -.2)
 cut('g4', -.3); ev('pro_pop_in_round', S('g4') + .25, .16, .3); ev('mallet_marimba', wf('g4', '₹1.07'), .16, -.2)
 cut('g5', .3); ev('pro_tap_soft', wf('g5', 'बचे'), .22, -.3); ev('cut_hit_rumble', wf('g5', 'जोखिम') - .2, .2); ev('pro_sub_drop_soft', wf('g5', 'जोखिम') - .1, .30); ev('pro_shimmer_m2', wf('g5', 'सरकार'), .2, .2)
@@ -121,6 +124,14 @@ rain_duck = 1 - .92 * vad; L *= rain_duck; Rr *= rain_duck     # rain + SFX bus 
 dl = int(.013 * SR); mR[:] = np.r_[np.zeros(dl, 'float32'), mR[:-dl]] * .9 + mR * .1
 VG = float(os.environ.get('VG', '1.35'))
 MUS = float(os.environ.get('MUS', '.25')); L *= float(os.environ.get('AMB', '.35')); Rr *= float(os.environ.get('AMB', '.35'))
+AIRG = float(os.environ.get('AIRG', '0'))
+if AIRG > 0:       # bright bell arpeggio (>1.8 kHz) that is ducked only lightly: keeps the score audible while the voice talks, adds little broadband energy
+    aL = np.zeros(N, 'float32'); aR = np.zeros(N, 'float32'); tt = 0.0; k = 0; step = beat / 2
+    while tt < DUR - .1:
+        bar = int(tt / (4 * beat)) % 4; c = CH[bar]; note = c[[0, 2, 1, 3, 2, 3, 1, 2][k % 8]] + 12 * (k % 3 == 0)
+        put(pluck(D0 * 16 * 2 ** (note / 12), .55, .14), tt, 1, (-.4 if k % 2 else .4), (aL, aR)); tt += step; k += 1
+    aL = filt(aL, 'high', 1800); aR = filt(aR, 'high', 1800); da = 1 - float(os.environ.get('AIRD', '.30')) * vad
+    mL = mL + aL * AIRG * da / MUS; mR = mR + aR * AIRG * da / MUS
 L += mL * MUS + voice * VG; Rr += mR * MUS + voice * VG
 # end: let it ring, short fade in the last 0.4 s
 fo = int(.4 * SR); L[-fo:] *= np.linspace(1, .55, fo); Rr[-fo:] *= np.linspace(1, .55, fo)
