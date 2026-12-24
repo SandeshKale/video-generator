@@ -1,0 +1,12 @@
+{
+ "lufs": -14.2,
+ "true_peak": -1.5,
+ "has_voice": true,
+ "voice_over_rest_db": {
+  "median": 27.7,
+  "p10": 22.2,
+  "min": 13.1,
+  "n": 174
+ },
+ "sfx_events": 62
+}

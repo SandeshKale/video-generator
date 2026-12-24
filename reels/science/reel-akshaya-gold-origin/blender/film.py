@@ -117,7 +117,7 @@ def shot_nucleus():
 def shot_coins():
     sc = base('brown_photostudio_02.hdr', 1.1, True)
     bpy.ops.mesh.primitive_plane_add(size=40); fl = bpy.context.object; m = bpy.data.materials.new('cloth'); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value = (0.10, 0.008, 0.014, 1); b.inputs['Roughness'].default_value = 0.9; b.inputs['Sheen Weight'].default_value = 0.25; fl.data.materials.append(m)
+    b.inputs['Base Color'].default_value = (0.006, 0.010, 0.014, 1); b.inputs['Roughness'].default_value = 0.34; b.inputs['Specular IOR Level'].default_value = 0.2; fl.data.materials.append(m)
     bpy.ops.rigidbody.world_add(); sc.rigidbody_world.time_scale = 1.0; sc.rigidbody_world.substeps_per_frame = 10; sc.rigidbody_world.solver_iterations = 30
     bpy.context.view_layer.objects.active = fl; bpy.ops.rigidbody.object_add(type='PASSIVE'); fl.rigid_body.friction = 0.8
     bpy.ops.mesh.primitive_cylinder_add(radius=0.5, depth=0.07, vertices=48); proto = bpy.context.object; bpy.ops.object.shade_smooth()
@@ -146,5 +146,21 @@ def shot_earth():
     def setter(t, i): e.rotation_euler[2] = math.radians(-20 + 70 * t / DUR * 0 + 20 * t)           # ~20 deg / s: west-to-east turn
     render_loop(setter)
 
-{'ring': shot_ring, 'nucleus': shot_nucleus, 'coins': shot_coins, 'earth': shot_earth}[SHOT]()
+
+# ------------------------------------------------------------------ COVER: one still, ring standing with coins resting beside it (not a frame of the reel)
+def shot_cover():
+    sc = base('brown_photostudio_02.hdr', 1.3, True)
+    bpy.ops.mesh.primitive_plane_add(size=40); fl = bpy.context.object; m = bpy.data.materials.new('satin'); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (0.006, 0.008, 0.012, 1); b.inputs['Roughness'].default_value = 0.3; fl.data.materials.append(m)
+    bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.13, major_segments=128, minor_segments=48); ring = bpy.context.object; ring.scale = (1.0, 1.0, 1.9); bpy.ops.object.shade_smooth(); ring.data.materials.append(gold_mat())
+    ring.location = (0, 0, 1.13); ring.rotation_euler = (math.radians(90), 0, math.radians(-28))
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.5, depth=0.07, vertices=64); proto = bpy.context.object; bpy.ops.object.shade_smooth(); proto.data.materials.append(gold_mat('coin', 0.2)); proto.hide_render = True
+    rng = random.Random(4)
+    for k, (x, y, rz) in enumerate([(1.55, 0.35, 0.4), (2.2, -0.5, 1.2), (1.2, -0.9, 2.0), (-1.9, 0.6, 0.7), (-2.4, -0.3, 2.6), (0.4, 1.2, 1.4)]):
+        o = proto.copy(); o.data = proto.data; o.hide_render = False; bpy.context.scene.collection.objects.link(o); o.location = (x, y, 0.035); o.rotation_euler = (0, 0, rz)
+    light('AREA', (-4, -3, 5), 800, 3.0, (1.0, 0.93, 0.82), (0, 0, 1)); light('AREA', (4, 2, 3), 300, 2.5, (0.7, 0.85, 1.0), (0, 0, 1))
+    c = cam((1.9, -5.2, 2.0), (0.1, 0, 1.0), lens=60, fstop=3.2, focus=5.6)
+    sc.render.filepath = f'{OUT}/cover.png'; bpy.ops.render.render(write_still=True); print('cover done')
+
+{'cover': shot_cover, 'ring': shot_ring, 'nucleus': shot_nucleus, 'coins': shot_coins, 'earth': shot_earth}[SHOT]()
 print('done', SHOT)

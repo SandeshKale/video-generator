@@ -1,0 +1,1 @@
+Score: slow synth pad in D (forge-hum) with a soft bell arpeggio on each tile pop; low swell under the NASA merger; white-noise "tick" on the chirp flash; coin ticks timed to the coin clip's impacts; stamp thud on "अक्षय"; end-card bell. Voice-activity ducking with look-ahead. SFX bank: earshot. Openverse: not used (hosts blocked in this sandbox earlier; re-try before posting).

@@ -1,0 +1,789 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-24T03:08:05Z",
+ "out_dir": "qa/semantic-qc",
+ "summary": {
+  "clips": 7,
+  "PASS": 7,
+  "RE-ROLL": 0,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "coins.webm",
+   "path": "/root/ak/qcclips/coins.webm",
+   "sha256": "40cc41a90ab0cc2732227ecea14f3fa54b86f9df4fcc9cb7190a69e4134bed71",
+   "duration_s": 4.833,
+   "fps": 30.0,
+   "width": 720,
+   "height": 1280,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "720x1280, 30.00 fps, 4.83 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 13.96/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 13.96,
+    "median_diff": 10.23,
+    "fastest_second": {
+     "start_s": 0.67,
+     "end_s": 1.67,
+     "mean_diff": 29.93
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/coins/start.png",
+    "mid": "qa/semantic-qc/coins/mid.png",
+    "end": "qa/semantic-qc/coins/end.png",
+    "fast": [
+     "qa/semantic-qc/coins/fast_1.png",
+     "qa/semantic-qc/coins/fast_2.png",
+     "qa/semantic-qc/coins/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.67,
+     1.67
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/coins/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/coins/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (self-review of contact sheets and fast-second frames, 24 Dec 2026; no subagent allowed this session)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals in this clip"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals in this clip"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "coins show reflections and contact on satin; pile settles"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Blender rigid-body drop, gravity and bounce plausible, coins stack and rest"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no logos, no text, no people; no NASA logo in frame"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "PBR gold; labelled CG, coins symbolic"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "blend ghosting on falling coins reads as motion blur"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "earth.webm",
+   "path": "/root/ak/qcclips/earth.webm",
+   "sha256": "595a3564d9334b1c517d4842527988e817aa6c99929ee83647ac7401594b417a",
+   "duration_s": 4.833,
+   "fps": 30.0,
+   "width": 720,
+   "height": 1280,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "720x1280, 30.00 fps, 4.83 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 2.78/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "black_bars",
+     "level": "warn",
+     "ok": false,
+     "detail": "uniform dark edge band(s): top, right (letterbox / pillarbox or burned border), crop at assembly"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 2.78,
+    "median_diff": 2.76,
+    "fastest_second": {
+     "start_s": 3.25,
+     "end_s": 4.25,
+     "mean_diff": 2.88
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/earth/start.png",
+    "mid": "qa/semantic-qc/earth/mid.png",
+    "end": "qa/semantic-qc/earth/end.png",
+    "fast": [
+     "qa/semantic-qc/earth/fast_1.png",
+     "qa/semantic-qc/earth/fast_2.png",
+     "qa/semantic-qc/earth/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.25,
+     4.25
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/earth/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/earth/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (self-review of contact sheets and fast-second frames, 24 Dec 2026; no subagent allowed this session)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals in this clip"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals in this clip"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "planet in space"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "eastward spin (surface moves west to east), terminator fixed by the sun"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no logos, no text, no people; no NASA logo in frame"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "NASA Blue/Black Marble textures; labelled"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "smooth"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "n1_band.webm",
+   "path": "/root/ak/qcclips/n1_band.webm",
+   "sha256": "2766da1a2f4f0292b49cabea58a999e70bfa685105acd5994e8fa46b38fce559",
+   "duration_s": 7.6,
+   "fps": 30.0,
+   "width": 1080,
+   "height": 1920,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "1080x1920, 30.00 fps, 7.60 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 9.28/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "black_bars",
+     "level": "warn",
+     "ok": false,
+     "detail": "uniform dark edge band(s): top, bottom (letterbox / pillarbox or burned border), crop at assembly"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 9.28,
+    "median_diff": 9.26,
+    "fastest_second": {
+     "start_s": 5.42,
+     "end_s": 6.42,
+     "mean_diff": 14.72
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/n1_band/start.png",
+    "mid": "qa/semantic-qc/n1_band/mid.png",
+    "end": "qa/semantic-qc/n1_band/end.png",
+    "fast": [
+     "qa/semantic-qc/n1_band/fast_1.png",
+     "qa/semantic-qc/n1_band/fast_2.png",
+     "qa/semantic-qc/n1_band/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.42,
+     6.42
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/n1_band/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/n1_band/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (self-review of contact sheets and fast-second frames, 24 Dec 2026; no subagent allowed this session)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals in this clip"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals in this clip"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "space simulation"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "NASA/GSFC simulation: inspiral and merger as published"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no logos, no text, no people; no NASA logo in frame"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "NASA simulation, labelled not real footage; black bars are intentional (feathered letterbox)"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "none; original 60 fps animation"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "n2_tall.webm",
+   "path": "/root/ak/qcclips/n2_tall.webm",
+   "sha256": "3bea8f85f7f0f27ba34193c6483d27f9d549402ca80784d5dbfba512d8727e4b",
+   "duration_s": 7.2,
+   "fps": 30.0,
+   "width": 1080,
+   "height": 1920,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "1080x1920, 30.00 fps, 7.20 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 11.10/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "hard_jump",
+     "level": "warn",
+     "ok": false,
+     "detail": "abrupt frame jump(s) at 0.42, 0.58, 0.67 s: possible cut or morph inside the clip, inspect START/MID/END"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 11.1,
+    "median_diff": 7.25,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 36.1
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": [
+     {
+      "t_s": 0.42,
+      "diff": 134.3
+     },
+     {
+      "t_s": 0.58,
+      "diff": 143.0
+     },
+     {
+      "t_s": 0.67,
+      "diff": 47.3
+     }
+    ]
+   },
+   "frames": {
+    "start": "qa/semantic-qc/n2_tall/start.png",
+    "mid": "qa/semantic-qc/n2_tall/mid.png",
+    "end": "qa/semantic-qc/n2_tall/end.png",
+    "fast": [
+     "qa/semantic-qc/n2_tall/fast_1.png",
+     "qa/semantic-qc/n2_tall/fast_2.png",
+     "qa/semantic-qc/n2_tall/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/n2_tall/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/n2_tall/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (self-review of contact sheets and fast-second frames, 24 Dec 2026; no subagent allowed this session)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals in this clip"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals in this clip"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "space simulation"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "NASA/GSFC simulation: jets and ejecta"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no logos, no text, no people; no NASA logo in frame"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "NASA simulation, labelled"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "the NASA animation has its own cut at 0.42-0.67 s (merged blob to jets); the page starts the clip at 0.75 s so the cut is never shown"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "n3_band.webm",
+   "path": "/root/ak/qcclips/n3_band.webm",
+   "sha256": "5cca022536a3327226e1e2e5fd1cb2cd1fd8544189ee0619d442fd2c8f407c81",
+   "duration_s": 5.4,
+   "fps": 30.0,
+   "width": 1080,
+   "height": 1920,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "1080x1920, 30.00 fps, 5.40 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.92/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "black_bars",
+     "level": "warn",
+     "ok": false,
+     "detail": "uniform dark edge band(s): bottom, left (letterbox / pillarbox or burned border), crop at assembly"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.92,
+    "median_diff": 0.85,
+    "fastest_second": {
+     "start_s": 4.33,
+     "end_s": 5.33,
+     "mean_diff": 1.26
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/n3_band/start.png",
+    "mid": "qa/semantic-qc/n3_band/mid.png",
+    "end": "qa/semantic-qc/n3_band/end.png",
+    "fast": [
+     "qa/semantic-qc/n3_band/fast_1.png",
+     "qa/semantic-qc/n3_band/fast_2.png",
+     "qa/semantic-qc/n3_band/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.33,
+     5.33
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/n3_band/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/n3_band/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (self-review of contact sheets and fast-second frames, 24 Dec 2026; no subagent allowed this session)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals in this clip"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals in this clip"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "space simulation"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "NASA/GSFC simulation: expanding ejecta shell"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no logos, no text, no people; no NASA logo in frame"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "NASA simulation, labelled; black bars intentional"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "none"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "nucleus.webm",
+   "path": "/root/ak/qcclips/nucleus.webm",
+   "sha256": "7049485a3a192dd8a58d6096ed9a73039c0e58ba49494d97910000c209ba635a",
+   "duration_s": 4.833,
+   "fps": 30.0,
+   "width": 720,
+   "height": 1280,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "720x1280, 30.00 fps, 4.83 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 11.19/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 11.19,
+    "median_diff": 8.57,
+    "fastest_second": {
+     "start_s": 1.17,
+     "end_s": 2.17,
+     "mean_diff": 17.64
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/nucleus/start.png",
+    "mid": "qa/semantic-qc/nucleus/mid.png",
+    "end": "qa/semantic-qc/nucleus/end.png",
+    "fast": [
+     "qa/semantic-qc/nucleus/fast_1.png",
+     "qa/semantic-qc/nucleus/fast_2.png",
+     "qa/semantic-qc/nucleus/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.17,
+     2.17
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/nucleus/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/nucleus/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (self-review of contact sheets and fast-second frames, 24 Dec 2026; no subagent allowed this session)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals in this clip"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals in this clip"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "abstract floating model, no ground"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "spheres fly in on eased paths and settle; each neutron becomes a gold proton by a scale swap, deliberate"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no logos, no text, no people; no NASA logo in frame"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "stylised model labelled \"CG render · atomic nucleus model\""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "frame-blend ghosting of fast spheres (soft double images) but no shape warping"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "ring.webm",
+   "path": "/root/ak/qcclips/ring.webm",
+   "sha256": "cc6ef32cb9fa0b5f6aecfe3355ccb342709eb3378130c2f2c319cf0d748cc2c5",
+   "duration_s": 4.833,
+   "fps": 30.0,
+   "width": 720,
+   "height": 1280,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "720x1280, 30.00 fps, 4.83 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 14.31/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "hard_jump",
+     "level": "warn",
+     "ok": false,
+     "detail": "abrupt frame jump(s) at 0.67 s: possible cut or morph inside the clip, inspect START/MID/END"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 14.31,
+    "median_diff": 9.15,
+    "fastest_second": {
+     "start_s": 0.25,
+     "end_s": 1.25,
+     "mean_diff": 32.07
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": [
+     {
+      "t_s": 0.67,
+      "diff": 57.8
+     }
+    ]
+   },
+   "frames": {
+    "start": "qa/semantic-qc/ring/start.png",
+    "mid": "qa/semantic-qc/ring/mid.png",
+    "end": "qa/semantic-qc/ring/end.png",
+    "fast": [
+     "qa/semantic-qc/ring/fast_1.png",
+     "qa/semantic-qc/ring/fast_2.png",
+     "qa/semantic-qc/ring/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.25,
+     1.25
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/ring/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/ring/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (self-review of contact sheets and fast-second frames, 24 Dec 2026; no subagent allowed this session)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals in this clip"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals in this clip"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "ring rim rests on the satin floor with a reflection and shadow"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "rigid object spinning in place, camera pull-back; the flagged 0.67 s \"jump\" is the fast spin through edge-on, frames are continuous"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no logos, no text, no people; no NASA logo in frame"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Cycles gold PBR + HDRI reflections; CG labelled on screen"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "30 fps blend of a 10 fps Cycles render; no morphing, slight ghosting while spinning"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}

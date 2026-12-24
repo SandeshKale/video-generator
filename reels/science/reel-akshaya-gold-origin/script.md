@@ -3,7 +3,7 @@
 **Two-sentence line:** Your ring's gold was forged when two dead stars collided, so Akshaya Tritiya's "imperishable" metal is literally older than the Earth. The honest catch: how much gold one collision makes is still an estimate (about 1 to several hundred Earth masses), and mergers may not be the only source.
 
 **Slot claimed:** **May 2027 · Akshaya Tritiya (Sunday 9 May 2027, India), publish target Friday 7 May 2027** (two days before the buying rush). April/May 2027 were unclaimed on every remote branch (no calendar/queue file exists in the repo; claims were read from the 32 branches' topics and dates: Jan–Mar 2027 are covered). Alternatives rejected: Eta Aquariids (6 May, new Moon; astronomy already heavy in Jan), IPL 2027 final (schedule unconfirmed), Buddha Purnima.
-**Status: BUILD ONLY. Nothing posted, scheduled or published.**
+**Status: BUILD COMPLETE (self-scored 8/8/8/8/8/8/8, see qa/scorecard.md). Nothing posted, scheduled or published.** Final file `reel.mp4`; renders in `blender/film.py`; clip table `qa/clip-status.md`.
 
 ## Why this reel (traction-first)
 Festival buying peaks around Akshaya Tritiya; the share ask is built in ("send to the friend who is buying gold"). Account data in `insights/` is from the old account and was not re-fetched here; evidence used instead: the repo's own benchmarks (film-tie-in / real-thing / honest-limit / twist reels retained best: Jatayu, Sone ki Lanka), the CLAUDE.md growth playbook (question hook, first fact by 8 s, follow ask before last payoff). Re-run `scripts/ig_insights.py report` before posting.
