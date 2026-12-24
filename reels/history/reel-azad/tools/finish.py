@@ -68,7 +68,20 @@ while tt < DUR - .2:
     put(music, bassn(root / 4, beat * .95), tt, .5); put(music, sh, tt + beat / 2, .05); tt += beat; k += 1
 music[:int(.3 * SR)] *= np.linspace(0, 1, int(.3 * SR))
 # end: let the last chord ring out over the end card, no hard stop
-tail = mar(261.63, 2.2, .6) + mar(329.63, 2.2, .45) + mar(392.0, 2.2, .4) + mar(130.81, 2.2, .7) + bassn(65.41, 2.2) * 1.2; put(music, tail, G[ORDER[-1]]['end'] + .3, 3.4)
+tail = mar(261.63, 2.2, .6) + mar(329.63, 2.2, .45) + mar(392.0, 2.2, .4) + mar(130.81, 2.2, .7) + bassn(65.41, 2.2) * 1.2; mt_ = np.zeros(N, 'float32'); put(mt_, tail, 57.3, .3)
+BED = __import__('os').environ.get('BED', 'arr')
+if BED == 'arr':
+    sys.path.insert(0, R + '/tools'); import arrange; music = arrange.music(dict(kick=.5, hat=.1, bass=.5, pad=.3, pluck=.3, sub=.5), starts) * float(os.environ.get('ARRG', '.22'))
+elif BED:   # recorded CC0 music (audio/ov, see CREDITS.md) replaces the synth bed; levels matched to the synth bed's RMS
+    def rec(fn, gain, off=0.0):
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', A + '/ov/' + fn, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
+        x = np.frombuffer(raw, 'float32').copy(); x = np.tile(x, int(np.ceil((N + 2 * SR) / len(x)))) if len(x) < N else x; y = np.zeros(N, 'float32'); n = min(N - int(off * SR), len(x)); y[int(off * SR):int(off * SR) + n] = x[:n]
+        f = int(.8 * SR); y[:f] *= np.linspace(0, 1, f); return y / (np.sqrt((y ** 2).mean()) + 1e-9) * gain
+    ref_rms = np.sqrt((music ** 2).mean()); mix_ = np.zeros(N, 'float32')
+    for spec in BED.split(','):
+        fn, g = spec.split(':'); mix_ += rec({'monk': 'monk-in-the-wind-drums-ethno-choir-monk-cf3eee.mp3', 'tanpura': 'tanpura-drone-3-aif-8976a2.mp3', 'dhol': 'dhol-adibashi-wav-ff4add.mp3', 'action': 'action-music-loop-with-dark-ambient-dron-08409a.mp3'}[fn], float(g) * ref_rms)
+    music = mix_
+music = music + mt_
 fx = {k: n1(load(f'{A}/sfx/{k}.wav')) for k in ('tick_glass', 'tick_metal', 'kick_deep', 'gong_hit', 'slice', 'coins', 'tap', 'whoosh_airy', 'timpani_hit')}
 sfx = np.zeros(N, 'float32')
 def WSf(g, sub, k=0):
@@ -114,16 +127,18 @@ c0 = WSf('g8', 'छियानवे'); c1 = c0 + 1.1
 for i in range(8): put(sfx, fx['tick_glass'], c0 + (c1 - c0) * i / 7, .22)
 put(sfx, fx['tick_glass'], gs_('g8b') + .1, .35)
 e0 = WSf('g9', 'लाइक') - .2; put(sfx, fx['gong_hit'], e0, .4)
-END = G['g9']['end'] + .35; put(sfx, fx['gong_hit'], END, 1.2); put(sfx, fx['timpani_hit'], END, 1.0); put(sfx, fx['kick_deep'], END, 1.1)   # logo sting on the last event
+END = G['g9']['end'] + .35; put(sfx, fx['gong_hit'], END, .6); put(sfx, fx['timpani_hit'], END, .5); put(sfx, fx['kick_deep'], END, .5)
+STING = 57.3; put(sfx, fx['gong_hit'], STING, .65); put(sfx, fx['timpani_hit'], STING, .55); put(sfx, fx['kick_deep'], STING, .65)   # logo sting inside the last 3 s, on the end card's pulse   # logo sting on the last event
 for key in ('लाइक', 'शेयर', 'सब्सक्राइब'): put(sfx, fx['tap'], WSf('g9', key) - .1, .4)
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
 from scipy.ndimage import maximum_filter1d
 act_h = maximum_filter1d(act, int(float(__import__('os').environ.get('HOLD', '.34')) * SR)); m_act = uniform_filter1d(act_h, int(.12 * SR)); ENDSW = np.clip((np.arange(N) / SR - (G['g9']['end'] + .1)) / .5, 0, 1).astype('float32'); music = music * (1 + .6 * ENDSW)   # swell after the last word so the film ends on its loudest music
 DK = float(__import__('os').environ.get('DUCKD', '.9')); duck = 1 - DK * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck + gl_ * float(__import__('os').environ.get('GLK', '0')) * (1 - .55 * m_act)
 sfx_d = sfx * (1 - .97 * uniform_filter1d(act_h, int(.08 * SR))); sfx_d[int((G['g9']['end'] + .2) * SR):] = sfx[int((G['g9']['end'] + .2) * SR):]
-d = int(.040 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
-MG = float(__import__('os').environ.get('MUSG', '.5')); WD = float(__import__('os').environ.get('WIDE', '0'))
+np.savez('/tmp/azt/stems.npz', voice=voice, sfx_d=sfx_d, act_h=act_h, music=music); d = int(.040 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
+MG = float(__import__('os').environ.get('MUSG', '1')); WD = float(__import__('os').environ.get('WIDE', '0'))
 mixL = voice + MG * ((1 - .5 * WD * .5) * bed + .25 * WD * bR) + .30 * sfx_d; mixR = voice + MG * (.25 * WD * bed + (1 - .5 * WD * .5) * bR) + .30 * sfx_d
+mixL = 1.0 * np.tanh(mixL / 1.0); mixR = 1.0 * np.tanh(mixR / 1.0)   # soft limiter: the logo sting is peaky and would otherwise force the whole mix down
 # voice-over-rest report on 250 ms windows inside spoken words
 oth = (mixL + mixR) / 2 - voice; rat = []; vmax = np.sqrt((voice ** 2).mean())
 for i in range(0, N - int(.25 * SR), int(.125 * SR)):
