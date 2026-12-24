@@ -1,10 +1,10 @@
 {
- "lufs": -14.01,
- "true_peak": -1.5,
+ "lufs": -14.14,
+ "true_peak": -1.3,
  "voice_over_rest_db": {
-  "median": 21.9,
-  "p10": 17.8,
-  "min": 13.7,
+  "median": 19.7,
+  "p10": 15.6,
+  "min": 11.4,
   "n": 166
  },
  "sfx_events": 79,
