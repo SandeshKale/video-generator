@@ -1,0 +1,3 @@
+# reel-love-and-war-pass-only
+Strictly PASS-clips-only cut of Love & War (5 clips: s02 s05 s15 s17 s22) plus four code-drawn motion cards. Build-only, nothing posted. Evidence and scores: `qa/COMPARISON.md`. Window audit: s15 only 0–4.4 s, every window ends before the 6.04 s clip end. Re-render in slices: `REEL_START=25 REEL_END=28` etc. then splice with ffmpeg `trim`+`concat` and re-run `tools/finish.py`.
+Budget ₹350–425 cr is on screen and in the caption only as "reportedly", with "makers gave no official figure". The publish-day re-checks in `caption.md` still apply ("कल" is true only if posted on 20 Jan 2027).

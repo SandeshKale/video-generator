@@ -86,4 +86,4 @@ Alt text (cover and video) is in `sources-alt.md` section 5. Cover: "LOVE & WAR"
 4. Advance booking: leave out unless officially sourced that day.
 5. Trailer dialogue exact wording (slot 18 telegram), and that "1971" is still the period the makers state.
 6. Border-Gavaskar 1st Test starts the same day (21 Jan); check the posting time.
-7. If shot 14 is swapped (see `SHOT14-SWAP.md`), the alt text still holds ("planes above the clouds"); otherwise update it.
+7. This variant has no shot 14 and no aircraft footage; the war is shown by drawn radar and sky cards.

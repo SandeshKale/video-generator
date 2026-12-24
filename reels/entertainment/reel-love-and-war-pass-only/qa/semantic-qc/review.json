@@ -1,0 +1,207 @@
+{
+ "loveandwar-shot02.mp4": {
+  "reviewer": "Claude (independent QC reviewer)",
+  "sha256": "d0acd0900a224957bd54f18fe9533c8f59e122a378445a353994ca8771827b92",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "Face symmetric and stable (earrings, teeth, eyes) in all frames; mic hand has four fingers plus thumb; raised hand at the right edge at 3.67-5.9 s is slightly soft but countable. USED WINDOWS: slot 3 (src 0.3-2.8) and slot 16 (src 3.2-5.7) clean."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "Waist-up shot, no feet visible."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Spotlight from above-left matches face shading and sleeve highlights in all frames."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "Sleeve and curls move naturally; mic cable hangs straight down."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "No text or logo. The face may resemble a real singer (not named, not labelled with a name); the reel labels every shot as AI. Flag only: do not add a name beside this face."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Skin pores, sheen on embroidery and lens depth of field are believable at 1:1; one of the more convincing clips. Slightly glossy but not waxy."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "Same woman, dress and set from start to end (orchestra behind her stays consistent); camera push-in only."
+   }
+  }
+ },
+ "loveandwar-shot05.mp4": {
+  "reviewer": "Claude (independent QC reviewer)",
+  "sha256": "1d935c4a31a631d42b4cd08011f39d3b612a66cb62026a5e67fce8378cebc233",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "Pedestrians are small; the woman with the umbrella at 4.97-5.84 s has a normal body and hand on the bag strap; no melted faces. USED WINDOWS: slot 4 (src 0.2-2.7), slot 7 (src 3.3-5.8) and slot 9 fallback (src 1.2-3.7 at zoom 1.4) clean."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "Pedestrians' feet touch the wet road with matching reflections; tram on rails; cars and rickshaw on the road."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Reflections of street lights and shop windows agree with the lit street; each figure has a reflection below it."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "Rain, splashes and reflections behave; trams and cars move consistently."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "No legible signage or logos; shop fascias are blank/blurred."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Photoreal: wet-asphalt reflections, haze, fine lamp bokeh. The most convincing clip."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "Camera moves forward; tram and pedestrians keep identity; no cut. Note: the tram appears 'larger' at mid because of the camera approach, still consistent."
+   }
+  }
+ },
+ "loveandwar-shot15.mp4": {
+  "reviewer": "Claude (independent QC reviewer)",
+  "sha256": "76882a0d7feabe68f0d648b34c0967beb5de02a99a0eeab5f412f40b53666410",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "Driver's face, moustache, sunglasses and hands on the wheel stable at 1.72-2.59 s; later frames show the face turned away behind the windscreen (slightly ghosted 5.0+ s). USED WINDOWS: slot 15 (src 0.2-2.7) clean; slot 10 (src 3.2-5.7, flipped) face ghosts through the windscreen from ~5.0 s but not warped."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "Car on the road, wheels touch; the driver sits in the seat."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Low sun from the right lights the chrome and paint; reflection on the bonnet agrees."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "Jacket tail streams as a long flat ribbon (3.2-5.9 s) which is a bit stiff, hair blows with the wind; acceptable but watch it. Driver appears to sit far back over the rear axle in later frames (4.5-5.9 s), car length is generous but not impossible."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Number plate is blank white; no readable text. Face resembles a real film actor type; not named, reel labels AI."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Convincing coastal photography look; paint reflections and motion blur on the road are real-looking."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "Car, driver, road and sea stay consistent while the camera orbits from front-side to rear three-quarter; no cut."
+   }
+  }
+ },
+ "loveandwar-shot17.mp4": {
+  "reviewer": "Claude (independent QC reviewer)",
+  "sha256": "6f1dd1873f7f33457510b5377eb2b26c490ec354f2ba5d227150f3207dec4a77",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "Patient's and visitor's faces stable; patient's two hands visible with five fingers each; visitor's hand resting on the patient's blanket at 5.05-5.92 s is a little soft but countable. USED WINDOWS: slot 17 (src 0.2-2.7) and slot 19 (src 3.3-5.8) clean."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "Visitor stands on the floor; the patient lies on the bed; the mug sits on the side table."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Light shafts from the window agree across the room; faces and the bandage catch the same light; contact shadows under the table and bed."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "Dust motes and light shafts behave; arm sling and blanket sag correctly."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "No readable text or logos."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Strong cinematic look: dirty plaster walls, bandage fabric, stubble and skin texture all believable at 1:1."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "Same two men and room from start to end; the visitor walks into frame, the camera pushes in; no cut."
+   }
+  }
+ },
+ "loveandwar-shot22.mp4": {
+  "reviewer": "Claude (independent QC reviewer)",
+  "sha256": "40f8fa876dfef3cc77bddc8ef2e20fe313b5e42ae521df6cd6a8f2d57aed51a0",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "Pilots shown from behind; the singer is small and stable at all times; no hands readable. Used windows clean."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "Pilots sit on chairs at the table; the singer stands on stage."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Spotlight and smoke agree; table, glasses and ashtray have shadows and gold edge light."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "Cigarette smoke, stage smoke and the boa move plausibly."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "No readable text or logo."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Highly polished and slightly painterly (very smooth, warm CG-like lighting) but no faces in detail; acceptable at phone size. Flag: weakest realism of the 'clean' clips."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "Camera dollies in to ~3.5 s and eases back out to almost the start framing at 5.9 s; pilots and table stay consistent; no cut."
+   }
+  }
+ }
+}
