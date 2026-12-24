@@ -44,3 +44,18 @@ Not all ≥ 8, so **neither cut is shippable**. Single blocker for ≥ 8 on Stor
 
 ## Which cut to keep
 **Keep the PASS-only variant as the working candidate.** It is equal on every measured axis and better on the rules: it is the only cut that satisfies "only PASS clips enter assembly", it names the film, it breaks the grid and it has no shot 14 caveat. It loses some scene variety (jets, helmet, dance and cinema-crowd shots become drawn cards), which is the right trade while those clips are RE-ROLL. The main cut stays on its branch unchanged for the day the re-rolls arrive.
+
+## Independent reviews of this variant (24 Dec)
+| Axis | r5 (before one-pass fix) | r6 (delivered file after fix) | Main cut r4 (e7279694, for reference) |
+|---|---|---|---|
+| Hook | 7 | 7 | 8 |
+| Story | 6 | 6 | 7 |
+| Motion | 6 | 6 | 8 |
+| Voice | 6 (cap 7, unheard) | 6 (cap 7, unheard) | 7 |
+| Mix | 7 | 7 | 8 |
+| Polish | 6 | 7 | 7 |
+| Realism | 5 | 5 | 7 with stand-in / 6 original |
+The independent reviewers score this PASS-only variant lower than the main cut on Motion, Hook, Story, Mix and Realism (five clips fill 24 slots, 480p source). **The main cut `claude/reel-love-and-war` (e7279694) is still the better cut; keep it as the lead candidate.** This variant stays NOT SHIPPABLE.
+Delivered-file checks after the one-pass fix: 1080x1920, 30 fps, 60.00 s, stereo, -14.1 LUFS, -2.1 dBTP, 73 MB, decodes clean; earshot launch-grade 92 % (0 critical / 0 major; minor: realness 0.74 uncertain, near-mono); stem check voice over rest median 31.3 dB, p10 25.4, min 21.3 dB; motion gate 0 static windows; overlay-lint 0 SAFE/CAP, 8 line-box overlaps of 6-11 px inside single plates (glyphs clear).
+r6 verified fixed: streak glow off faces, chip off the head, label 30 px, plates inside x 918, trailer quote replaced, slot 14 no longer a repeat of 13b, "1971" kicker/tag removed and counter starts 1960.
+r6 remaining, code-fixable (not done: the request was one pass): reunion card hides the singer's head 22.4-23.6 s; end-card buttons on the hairline 53.6-54.8 s; Telegram release slip overlaps the AI label 40-43.5 s; end card fully lit for ~2.3 s; marquee/sky/wire cards sparse; "दोस्ती या प्यार?" repeated; plate/caption text repeated in slots 8, 17, 19, 20. Needs clips: only five source clips, 480p, glossy faces. Needs a human: names (सांवरिया, भंसाली), "कैबरे" (Whisper heard "camera"), brand pronunciation, flat "1971 की जंग" in the voice, "कल" only true on 20 Jan 2027.
