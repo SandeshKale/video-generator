@@ -45,7 +45,7 @@ for si in range(len(ORDER)):
     tt = s0; step = 0; arp = [0, 1, 2, 1, 2, 0, 1, 2]
     while tt < s1 - .05:
         f = ch[arp[step % 8]] * (2 if step % 8 >= 4 else 1); put(music, pluck(f, 1.2, .26 if step % 4 == 0 else .14), tt); tt += beat / 2; step += 1
-put(music, strings(110.0, DUR + 1.0, .5), 0, .22); put(music, strings(164.8, DUR + 1.0, .3), 0, .12)   # steady drone: no hole between group chords
+put(music, strings(55.0, DUR + 1.0, .6), 0, .3); put(music, strings(110.0, DUR + 1.0, .5), 0, .22); put(music, strings(164.8, DUR + 1.0, .3), 0, .12)   # steady drone: no hole between group chords
 music[:int(.3 * SR)] *= np.linspace(0, 1, int(.3 * SR))
 tail = strings(110.0, 3.2, .6) + strings(220.0, 3.2, .35); put(music, tail, G[ORDER[-1]]['end'] + .1, 1.0); put(music, pluck(440.0, 2.5, .5), G[ORDER[-1]]['end'] + .1)
 WAR0, WAR1 = G['g4']['start'], G['g8']['end']   # war drums: in under the cast/trailer/budget stretch, heartbeat double-thump in g1 and g8
@@ -56,7 +56,7 @@ for t0 in (G['g1']['start'] + 1.6, G['g8']['start'], G['g8']['start'] + 1.3):
     put(music, drum(.5, .5, 48), t0); put(music, drum(.4, .35, 48), t0 + .24)
 fx = {k: n1(load(f'{A}/sfx/{k}.wav')) for k in ('cut_hit_rumble', 'fit_bell_small_bell', 'hover_tick_mid', 'logo_sting_soft_bloom', 'mallet_marimba', 'pro_pop_in_round', 'pro_shimmer_m2', 'pro_sub_drop_soft', 'pro_tap_soft', 'pro_whoosh_big_windy', 'reverse_swell_short', 'whoosh_fast_crisp')}
 sfx = np.zeros(N, 'float32')
-CUT = [0, 1.9, 4.6, 7.0, 10.5, 12.9, 15.1, 17.9, 20.2, 22.4, 25.2, 27.4, 29.9, 32.4, 35.2, 37.6, 40.0, 42.7, 45.2, 47.4, 50.2, 52.2, 55.0, 57.2, 60]   # the picture cuts of the pass-only variant (same list as site/index.html)
+CUT = [0, 1.9, 4.6, 7.0, 10.5, 12.9, 15.1, 17.9, 20.2, 22.4, 25.2, 27.4, 29.9, 32.4, 35.2, 37.6, 40.0, 42.7, 45.2, 47.4, 50.2, 52.2, 54.8, 56.6, 60]   # the picture cuts of the pass-only variant (same list as site/index.html)
 def _spoken(t0, t1): return any(w[1] - .05 < t1 and w[2] + .05 > t0 for k in G for w in G[k]['words'])
 for i in range(1, 24):
     _T = CUT[i]
@@ -72,12 +72,12 @@ for i in (5, 7): put(sfx, fx['hover_tick_mid'], wt('g7', i), .35)               
 put(sfx, fx['fit_bell_small_bell'], wt('g7', 11), .4)                               # 21 January
 put(sfx, fx['pro_shimmer_m2'], CUT[18] + .1, .3)                                   # trailer-line quote card
 put(sfx, fx['reverse_swell_short'], CUT[21] - .45, .3)                             # loop echo
-put(sfx, fx['logo_sting_soft_bloom'], 57.2 + .05, .55)                          # end card
+put(sfx, fx['logo_sting_soft_bloom'], CUT[23] + .05, .55)                          # end card
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.28 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
 m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .72 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
 sfx_d = sfx * (1 - .97 * uniform_filter1d(act, int(.12 * SR))); sfx_d[int((G['g9']['end'] + .2) * SR):] = sfx[int((G['g9']['end'] + .2) * SR):]
-d = int(.012 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
-mixL = voice + .22 * (.6 * bed + .4 * bR) + .55 * sfx_d; mixR = voice + .22 * (.4 * bed + .6 * bR) + .55 * sfx_d
+d = int(.022 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
+mixL = voice + .22 * (.85 * bed + .15 * bR) + .55 * sfx_d; mixR = voice + .22 * (.15 * bed + .85 * bR) + .55 * sfx_d
 # sidechain safety limiter: wherever the voice is speaking, the non-voice bus is held >= 17 dB under it (fast attack, short release)
 from scipy.ndimage import minimum_filter1d
 def _rms(x, w): return np.sqrt(np.maximum(0, uniform_filter1d(x.astype('float64') ** 2, int(w * SR))))

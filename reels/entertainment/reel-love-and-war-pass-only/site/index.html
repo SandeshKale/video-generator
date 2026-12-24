@@ -65,7 +65,7 @@ html,body{width:1080px;height:1920px;background:var(--ink);overflow:hidden}
 #cap .pill b.done{color:#e8dcc6}
 #cap .acc{height:3px;background:var(--gold);margin-top:8px}
 #ai{left:150px;top:156px}
-#ai span{display:block;font-family:MD,ML,sans-serif;font-weight:600;font-size:24px;white-space:nowrap;letter-spacing:.03em;color:var(--steel);border:1.5px solid rgba(127,163,184,.75);border-radius:4px;padding:4px 12px 0;background:rgba(20,5,8,.66)}
+#ai span{display:block;font-family:MD,ML,sans-serif;font-weight:600;font-size:30px;white-space:nowrap;letter-spacing:.03em;color:var(--steel);border:1.5px solid rgba(127,163,184,.75);border-radius:4px;padding:4px 12px 0;background:rgba(20,5,8,.66)}
 </style></head>
 <body>
 <div id="st">
@@ -89,7 +89,7 @@ html,body{width:1080px;height:1920px;background:var(--ink);overflow:hidden}
    functions of t). The cuts are NOT on a 2.5 s grid: CUT[] holds 25 boundaries (1.9-3.5 s) placed on the voice phrases, and three slots carry a second
    hard cut inside them (x:). Windows used (QC): s15 only 0-4.4 s (4.5-5.9 has a ghosted face); every other clip is clean over its whole length.
    Each slot: clip (site/v/<f>.webm), offset into the clip, grade tint, scale, flip, playback rate. Generic AI people only. */
-var CUT = [0, 1.9, 4.6, 7.0, 10.5, 12.9, 15.1, 17.9, 20.2, 22.4, 25.2, 27.4, 29.9, 32.4, 35.2, 37.6, 40.0, 42.7, 45.2, 47.4, 50.2, 52.2, 55.0, 57.2, 60];
+var CUT = [0, 1.9, 4.6, 7.0, 10.5, 12.9, 15.1, 17.9, 20.2, 22.4, 25.2, 27.4, 29.9, 32.4, 35.2, 37.6, 40.0, 42.7, 45.2, 47.4, 50.2, 52.2, 54.8, 56.6, 60];
 var END0 = CUT[23];   // end card start: logo + nerdlogic.co + buttons hold 2.8 s
 var SHOTS = [
  { f: 's22', off: 0.0, tint: '#fff0e0', sc: 1.04, drift: .05, fd: .1 },                              // 0  hook: cabaret, two pilots from behind
@@ -101,12 +101,12 @@ var SHOTS = [
  { card: 'marquee', tint: '#fff' },                                                                 // 6  cast names on a marquee card
  { f: 's05', off: 3.3, tint: '#efe4d6', sc: 1.12, flip: true, drift: .03 },                          // 7  tram street mirrored (reunion card)
  { f: 's05', off: 1.4, tint: '#e6ecf0', sc: 1.42, ox: -110, drift: .03 },                            // 8  tram street, tight crop
- { f: 's22', off: 3.2, tint: '#e6ecf0', sc: 1.1, drift: .03 },                                       // 9  cabaret from behind
- { f: 's15', off: 1.9, tint: '#ffeedd', sc: 1.12, flip: true, drift: .03, rate: .9 },                // 10 convertible mirrored (trailer card)
+ { f: 's22', off: 3.2, tint: '#e6ecf0', sc: 1.24, oy: 150, drift: .03 },                            // 9  cabaret from behind
+ { f: 's15', off: 1.9, tint: '#ffeedd', sc: 1.12, drift: .03, rate: .9 },                // 10 convertible mirrored (trailer card)
  { card: 'sky', tint: '#fff' },                                                                     // 11 the war in the sky: radar card
  { f: 's17', off: 0.2, tint: '#ece6e2', sc: 1.08, drift: .04 },                                      // 12 injured pilot (the question)
  { f: 's02', off: 3.2, tint: '#f8e2d2', sc: 1.22, oy: 140, drift: .03, dark: .18, x: { at: 1.4, f: 's22', off: 3.0, tint: '#f6dcd0', sc: 1.3, flip: true, oy: 140, dark: .18, drift: .03 } },  // 13 budget card over the stage
- { f: 's22', off: 3.5, tint: '#f6dcd0', sc: 1.2, oy: 140, flip: true, drift: .03, dark: .18 },       // 14 cabaret mirrored (budget card)
+ { f: 's05', off: 3.4, tint: '#efe4d6', sc: 1.16, oy: 60, drift: .03 },       // 14 cabaret mirrored (budget card)
  { f: 's15', off: 0.2, tint: '#fff0de', sc: 1.04, drift: .04 },                                      // 15 convertible drive
  { f: 's02', off: 1.0, tint: '#ffdcc4', sc: 1.14, flip: true, drift: .03 },                          // 16 stage mirrored (date journey)
  { f: 's17', off: 3.3, tint: '#e6dedc', sc: 1.12, flip: true, drift: .03 },                          // 17 injured pilot mirrored
@@ -228,11 +228,6 @@ function updPlacements(t) {
 var sk = $('streak').getContext('2d');
 function drawStreak(t) {
   sk.clearRect(0, 0, 270, 480);
-  var y = 130 + 70 * Math.sin(t * .37), x = ((t * 46) % 420) - 75;
-  var g = sk.createLinearGradient(x - 140, 0, x + 140, 0);
-  g.addColorStop(0, 'rgba(212,162,76,0)'); g.addColorStop(.5, 'rgba(255,214,150,.30)'); g.addColorStop(1, 'rgba(212,162,76,0)');
-  sk.fillStyle = g; sk.fillRect(0, y - 1.2, 270, 2.4);
-  var h = sk.createRadialGradient(x, y, 1, x, y, 26); h.addColorStop(0, 'rgba(255,230,180,.28)'); h.addColorStop(1, 'rgba(255,230,180,0)'); sk.fillStyle = h; sk.fillRect(x - 30, y - 30, 60, 60);
   var r = sk.createRadialGradient(60, 60, 2, 60, 60, 190); r.addColorStop(0, 'rgba(127,163,184,' + (.07 + .03 * Math.sin(t * .8)) + ')'); r.addColorStop(1, 'rgba(127,163,184,0)'); sk.fillStyle = r; sk.fillRect(0, 0, 270, 480);
 }
 var SCR = []; for (var i = 0; i < 3; i++) SCR.push(H('i', null, null, null, $('scr')));
@@ -259,15 +254,15 @@ function line(n, k) { return H('div', null, null, 'height:1.5px;width:' + n + 'p
 // 0: hook title
 (function () {
   var t1 = sb(0) + .05;
-  var w = plate('1971', '<div class="bd" style="font-size:84px;letter-spacing:.04em;color:#F3E6CC;margin-bottom:10px">LOVE &amp; WAR</div><div class="rz" style="font-size:56px">दो पायलट। एक लड़की।</div>', 'left:150px;top:290px;width:780px');
+  var w = plate('फ़िल्म', '<div class="bd" style="font-size:84px;letter-spacing:.04em;color:#F3E6CC;margin-bottom:10px">LOVE &amp; WAR</div><div class="rz" style="font-size:56px">दो पायलट। एक लड़की।</div>', 'left:150px;top:290px;width:768px');
   ovEl(0, t1, w, function (t, e) { unfold(e, t, .05); exitF(e, t, t1); });
 })();
 // 1: film title + war
 (function () {
   var t1 = sb(1) + .05;
-  var ti = H('div', null, '<div id="y71" class="bd" style="font-size:150px;color:#F3E6CC;text-align:center;text-shadow:0 8px 30px rgba(0,0,0,.7)">1900</div>', 'left:150px;top:300px;width:780px');
+  var ti = H('div', null, '<div id="y71" class="bd" style="font-size:150px;color:#F3E6CC;text-align:center;text-shadow:0 8px 30px rgba(0,0,0,.7)">1900</div>', 'left:150px;top:300px;width:768px');
   var ru = line(420, 0); ti.appendChild(ru);
-  ovEl(sa(1), t1, ti, function (t, e) { var x = u(t, sa(1) + .05, sa(1) + .5); e.style.opacity = clamp(x * 2.5, 0, 1); e.firstChild.textContent = String(1900 + Math.round(71 * eo(u(t, sa(1) + .1, sa(1) + 1.2)))); e.firstChild.style.letterSpacing = '.02em'; ru.style.transform = 'scaleX(' + eo(u(t, sa(1) + .3, sa(1) + .8)) + ')'; exitF(e, t, t1); });
+  ovEl(sa(1), t1, ti, function (t, e) { var x = u(t, sa(1) + .05, sa(1) + .5); e.style.opacity = clamp(x * 2.5, 0, 1); e.firstChild.textContent = String(1960 + Math.round(11 * eo(u(t, sa(1) + .1, sa(1) + 1.2)))); e.firstChild.style.letterSpacing = '.02em'; ru.style.transform = 'scaleX(' + eo(u(t, sa(1) + .3, sa(1) + .8)) + ')'; exitF(e, t, t1); });
   var c = chip('<span style="display:flex;flex-direction:column;line-height:1.12"><span class="mt" style="font-size:42px">1971 की जंग</span><span class="ms" style="font-size:32px;color:#D4A24C">रिपोर्ट्स के मुताबिक</span></span>', 'st', 'left:150px;top:520px');
   ovEl(sa(1), t1, c, function (t, e) { slideX(e, t, cue(1, WS('g1', 8))); exitF(e, t, t1); });
 })();
@@ -286,7 +281,7 @@ function line(n, k) { return H('div', null, null, 'height:1.5px;width:' + n + 'p
 // 4: friendship above life (telegram)
 (function () {
   var t1 = sb(4) + .05;
-  var w = tape('TELEGRAM · 1971', '<div class="mt" style="font-size:44px">जान से बढ़कर दोस्ती</div>', 'left:190px;top:300px;width:700px;text-align:center');
+  var w = tape('TELEGRAM', '<div class="mt" style="font-size:44px">जान से बढ़कर दोस्ती</div>', 'left:190px;top:300px;width:700px;text-align:center');
   ovEl(sa(4), t1, w, function (t, e) { unfold(e, t, cue(4, WS('g3', 0))); e.style.transform += ' rotate(-1.5deg)'; exitF(e, t, t1); });
 })();
 // 5: face to face
@@ -298,7 +293,7 @@ function line(n, k) { return H('div', null, null, 'height:1.5px;width:' + n + 'p
 // 6: cast names over the marquee punch-in (no faces in this framing; eyes-on check required)
 (function () {
   var t1 = sb(6) + .05, N = ['रणबीर', 'आलिया', 'विक्की'], I = [0, 1, 3];
-  var w = plate('पहली बार एक साथ', '<div style="display:flex;justify-content:center;gap:28px">' + N.map(function (n, i) { return '<span class="rz" id="cn' + i + '" style="font-size:58px">' + n + '</span>'; }).join('') + '</div>', 'left:150px;top:300px;width:780px');
+  var w = plate('पहली बार एक साथ', '<div style="display:flex;justify-content:center;gap:28px">' + N.map(function (n, i) { return '<span class="rz" id="cn' + i + '" style="font-size:58px">' + n + '</span>'; }).join('') + '</div>', 'left:150px;top:300px;width:768px');
   ovEl(sa(6), t1, w, function (t, e) {
     unfold(e, t, sa(6) + .05);
     N.forEach(function (n, i) { var a = WS('g4', I[i]) - .08, k = u(t, a, a + .3); var el = $('cn' + i); el.style.color = t >= a ? '#F3E6CC' : 'rgba(243,230,204,.18)'; el.style.textShadow = t >= a ? '0 0 ' + (18 * (1 - k)).toFixed(1) + 'px rgba(212,162,76,.9)' : 'none'; });
@@ -310,7 +305,7 @@ function line(n, k) { return H('div', null, null, 'height:1.5px;width:' + n + 'p
   var t0 = sa(7), t1 = sb(9) + .05;
   var R = [['रणबीर', 'सांवरिया के बाद फिर', 8], ['आलिया', 'गंगूबाई के बाद', 16], ['विक्की', 'पहली भंसाली फ़िल्म', 21]];
   var body = '<div class="rz" style="font-size:54px;margin-bottom:6px">भंसाली के साथ</div>' + R.map(function (r, i) { return '<div id="rr' + i + '" style="display:flex;align-items:center;gap:18px;justify-content:flex-start;padding:10px 0 6px;border-top:1px solid rgba(212,162,76,.4)"><i style="display:block;width:12px;height:12px;background:#D4A24C;transform:rotate(45deg)"></i><span class="mt" style="font-size:40px;width:170px;text-align:left">' + r[0] + '</span><span class="ms" style="font-size:36px;color:#D4A24C">' + r[1] + '</span></div>'; }).join('');
-  var w = plate('तीन कलाकार, एक फ़िल्म', body, 'left:150px;top:290px;width:780px');
+  var w = plate('तीन कलाकार, एक फ़िल्म', body, 'left:150px;top:290px;width:768px');
   ovEl(t0, t1, w, function (t, e) {
     rise(e, t, t0 + .1);
     R.forEach(function (r, i) { var a = WS('g4', r[2]) - .1, k = eo(u(t, a, a + .35)); var el = $('rr' + i); el.style.opacity = (.12 + .88 * k).toFixed(2); el.style.transform = 'translateX(' + ((1 - k) * -24) + 'px)'; });
@@ -320,7 +315,7 @@ function line(n, k) { return H('div', null, null, 'height:1.5px;width:' + n + 'p
 // 10: trailer is out
 (function () {
   var t1 = sb(10) + .05;
-  var w = plate('10 दिसंबर', '<div style="display:flex;align-items:center;justify-content:center;gap:22px"><div id="pl" style="width:64px;height:64px;border-radius:50%;border:3px solid #D4A24C;position:relative"><b style="position:absolute;left:24px;top:17px;width:0;height:0;border-left:24px solid #D4A24C;border-top:15px solid transparent;border-bottom:15px solid transparent"></b></div><div class="rz" style="font-size:60px">ट्रेलर आ चुका है</div></div>', 'left:150px;top:300px;width:780px');
+  var w = plate('10 दिसंबर', '<div style="display:flex;align-items:center;justify-content:center;gap:22px"><div id="pl" style="width:64px;height:64px;border-radius:50%;border:3px solid #D4A24C;position:relative"><b style="position:absolute;left:24px;top:17px;width:0;height:0;border-left:24px solid #D4A24C;border-top:15px solid transparent;border-bottom:15px solid transparent"></b></div><div class="rz" style="font-size:60px">ट्रेलर आ चुका है</div></div>', 'left:150px;top:300px;width:768px');
   ovEl(sa(10), t1, w, function (t, e) { unfold(e, t, cue(10, WS('g5', 0))); $('pl').style.boxShadow = '0 0 ' + (10 + 8 * Math.sin(t * 6)).toFixed(1) + 'px rgba(212,162,76,.7)'; exitF(e, t, t1); });
 })();
 // 11: war in the sky, then the question (crosses into slot 12)
@@ -329,15 +324,15 @@ function line(n, k) { return H('div', null, null, 'height:1.5px;width:' + n + 'p
   var c = chip('<span style="display:flex;flex-direction:column;line-height:1.12"><span class="mt" style="font-size:44px">आसमान में जंग</span><span class="ms" style="font-size:32px;color:#D4A24C">ट्रेलर की झलक</span></span>', 'st', 'left:150px;top:300px');
   ovEl(sa(11), t1, c, function (t, e) { slideX(e, t, cue(11, WS('g5', 8))); exitF(e, t, Math.min(t1, WS('g5', 14) - .1)); });
   var a = WS('g5', 14) - .15, t2 = Math.max(sa(12) + .9, WS('g6', 0) - .1);
-  var q = H('div', null, '<div class="rz" style="font-size:72px;text-align:center"><span id="qa">दोस्ती</span> <span class="ms" style="font-size:40px;color:#D4A24C">या</span> <span id="qb">प्यार?</span></div>', 'background:rgba(20,5,8,.62);border-radius:10px;padding:14px 0 8px;left:150px;top:310px;width:780px');
+  var q = H('div', null, '<div class="rz" style="font-size:72px;text-align:center"><span id="qa">दोस्ती</span> <span class="ms" style="font-size:40px;color:#D4A24C">या</span> <span id="qb">प्यार?</span></div>', 'background:rgba(20,5,8,.62);border-radius:10px;padding:14px 0 8px;left:150px;top:310px;width:768px');
   q.appendChild(line(520, 1));
   ovEl(a, t2, q, function (t, e) { rise(e, t, a); $('qa').style.color = t >= WS('g5', 14) - .05 ? '#F3E6CC' : 'rgba(243,230,204,.3)'; $('qb').style.color = t >= WS('g5', 16) - .05 ? '#F3E6CC' : 'rgba(243,230,204,.3)'; exitF(e, t, t2); });
 })();
 // 12-14: budget card. "रिपोर्ट्स के मुताबिक" is INSIDE the card and shows before the figure, always.
 (function () {
-  var t0 = WS('g6', 0) - .1, t1 = sb(14) + .05;
+  var t0 = WS('g6', 0) + .12, t1 = sb(14) + .05;
   var body = '<div class="mt" style="font-size:34px;color:#7FA3B8">रिपोर्ट्स के मुताबिक</div><div id="bn" class="rz" style="font-size:62px;margin-top:0">₹350–425 करोड़</div><div class="ms" style="font-size:30px;color:#D4A24C">अनुमानित, पक्का नहीं</div><div id="bo" class="ms" style="font-size:30px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(212,162,76,.4)">मेकर्स: ऑफ़िशियल आँकड़ा नहीं</div>';
-  var w = plate('बजट', body, 'left:150px;top:206px;width:780px');
+  var w = plate('बजट', body, 'left:150px;top:206px;width:768px');
   ovEl(t0, t1, w, function (t, e) {
     unfold(e, t, t0);
     var a = WS('g6', 4) - .12, k = eo(u(t, a, a + .5)); $('bn').style.opacity = (.3 + .7 * k).toFixed(2); $('bn').textContent = t >= a ? '₹350–425 करोड़' : '₹ ··· करोड़'; $('bn').style.transform = 'scale(' + (.9 + .1 * k) + ')';
@@ -356,7 +351,7 @@ function line(n, k) { return H('div', null, null, 'height:1.5px;width:' + n + 'p
   var t0 = sa(16), t1 = WS('g8', 0) - .05;
   var D = [['क्रिसमस', 5, 1], ['मार्च', 7, 1], ['21 जनवरी', 11, 0]];
   var body = '<div style="display:flex;justify-content:center;align-items:center;gap:20px">' + D.map(function (d, i) { return '<div id="dj' + i + '" style="position:relative;padding:4px 10px"><span class="' + (d[2] ? 'mt' : 'rz') + '" style="font-size:' + (d[2] ? 38 : 50) + 'px">' + d[0] + '</span>' + (d[2] ? '<b id="dx' + i + '" style="position:absolute;left:0;right:0;top:50%;height:4px;background:#9a2a1e;transform-origin:0 50%"></b>' : '') + '</div>' + (i < 2 ? '<i style="display:block;width:11px;height:11px;background:#7a2a20;transform:rotate(45deg);flex:none"></i>' : ''); }).join('') + '</div>';
-  var w = tape('TELEGRAM · RELEASE', body, 'left:150px;top:196px;width:780px;text-align:center');
+  var w = tape('TELEGRAM · RELEASE', body, 'left:150px;top:196px;width:768px;text-align:center');
   ovEl(t0, t1, w, function (t, e) {
     slideX(e, t, t0 + .05, -80);
     D.forEach(function (d, i) { var a = WS('g7', d[1]) - .08, k = eo(u(t, a, a + .3)); $('dj' + i).style.opacity = (.15 + .85 * k).toFixed(2); if (d[2]) { var s = $('dx' + i); s.style.transform = 'scaleX(' + eo(u(t, a + .35, a + .6)) + ')'; } else { $('dj' + i).style.transform = 'scale(' + (1 + .12 * Math.max(0, 1 - Math.abs(t - a - .2) / .3)) + ')'; $('dj' + i).style.color = '#7a2a20'; } });
@@ -366,13 +361,13 @@ function line(n, k) { return H('div', null, null, 'height:1.5px;width:' + n + 'p
 // 17: the real war
 (function () {
   var t1 = sb(17) + .05;
-  var w = plate(null, '<div class="ms" style="font-size:34px;color:#D4A24C">असली लड़ाई</div><div class="rz" style="font-size:52px">सिनेमा के पर्दे पर,<br>या दिलों के अंदर?</div>', 'left:150px;top:300px;width:780px');
+  var w = plate(null, '<div class="ms" style="font-size:34px;color:#D4A24C">असली लड़ाई</div><div class="rz" style="font-size:52px">सिनेमा के पर्दे पर,<br>या दिलों के अंदर?</div>', 'left:150px;top:300px;width:768px');
   ovEl(sa(17), t1, w, function (t, e) { unfold(e, t, cue(17, WS('g8', 1))); exitF(e, t, t1); });
 })();
 // 18: trailer dialogue as reported (on-screen only, not voiced), then "whose side are you on" (crosses into 19)
 (function () {
   var t1 = WS('g9', 0) - .1;
-  var w = tape('ट्रेलर डायलॉग · रिपोर्ट्स के मुताबिक', '<div class="mt" style="font-size:38px">“प्यार और जंग में सब जायज़ है…<br>पर दोस्ती में नहीं।”</div>', 'left:170px;top:300px;width:740px;text-align:center');
+  var w = tape('TELEGRAM · सवाल', '<div class="mt" style="font-size:40px">कौन सही: दोस्ती<br>या प्यार?</div>', 'left:170px;top:300px;width:740px;text-align:center');
   ovEl(sa(18), t1, w, function (t, e) { unfold(e, t, sa(18) + .05); e.style.transform += ' rotate(1.2deg)'; exitF(e, t, t1); });
   var a = WS('g9', 0) - .15, t2 = sb(19) + .05;
   var q = plate('आप किसके साथ?', '<div style="display:flex;justify-content:center;align-items:center;gap:30px"><span id="ka" class="rz" style="font-size:66px">समर</span><span class="ms" style="font-size:36px;color:#D4A24C">या</span><span id="kb" class="rz" style="font-size:66px">करम</span></div>', 'left:400px;top:228px;width:530px');
@@ -381,7 +376,7 @@ function line(n, k) { return H('div', null, null, 'height:1.5px;width:' + n + 'p
     [['ka', 4], ['kb', 6]].forEach(function (p) { var s = WS('g9', p[1]) - .05, k = Math.max(0, 1 - Math.abs(t - s - .15) / .35); $(p[0]).style.color = t >= s ? '#F3E6CC' : 'rgba(243,230,204,.3)'; $(p[0]).style.transform = 'scale(' + (1 + .1 * k) + ')'; });
     exitF(e, t, t2);
   });
-  var c = chip('<span class="mt" style="font-size:38px">कमेंट में बताओ</span>', 'st', 'left:600px;top:590px');
+  var c = chip('<span class="mt" style="font-size:38px">कमेंट में बताओ</span>', 'st', 'left:150px;top:1190px');
   ovEl(sa(19), t2, c, function (t, e) { slideX(e, t, cue(19, WS('g9', 7))); exitF(e, t, t2); });
 })();
 // 20: send it to a friend
@@ -393,7 +388,7 @@ function line(n, k) { return H('div', null, null, 'height:1.5px;width:' + n + 'p
 // 21: like / share / subscribe, lit on the spoken words
 (function () {
   var t1 = sb(21) + .05;
-  var row = H('div', null, null, 'left:150px;top:320px;width:780px;display:flex;gap:20px;justify-content:center'); row.dataset.d = 'flex';
+  var row = H('div', null, null, 'left:150px;top:320px;width:768px;display:flex;gap:20px;justify-content:center'); row.dataset.d = 'flex';
   var B = [['लाइक', 21, 200], ['शेयर', 22, 200], ['सब्सक्राइब', 23, 300]];
   var els = B.map(function (b) { return H('div', 'mt', b[0], 'width:' + b[2] + 'px;height:92px;border:2px solid #D4A24C;border-radius:6px;font-size:40px;display:flex;align-items:center;justify-content:center;white-space:nowrap;padding-top:6px;box-shadow:0 10px 20px rgba(0,0,0,.5)', row); });
   ovEl(sa(21), t1, row, function (t, e) {
@@ -417,9 +412,9 @@ function line(n, k) { return H('div', null, null, 'height:1.5px;width:' + n + 'p
   var rays2 = H('div', null, null, 'position:absolute;left:290px;top:262px;width:500px;height:500px;border-radius:50%;background:repeating-conic-gradient(rgba(243,230,204,.16) 0deg 2deg,rgba(243,230,204,0) 2deg 9deg);-webkit-mask:radial-gradient(circle,#0000 190px,#000 200px,#000 236px,#0000 250px)', card);
   var ring = H('div', null, null, 'position:absolute;left:363px;top:335px;width:354px;height:354px;border-radius:50%;background:#140508;border:8px solid #D4A24C;box-shadow:0 0 0 6px #140508,0 0 0 8px rgba(212,162,76,.7),0 0 40px rgba(212,162,76,.4);overflow:hidden', card);
   H('img', null, null, 'width:100%;height:100%;object-fit:cover;display:block', ring).src = 'nerdlogic-logo.jpg';
-  var url = H('div', 'bd', 'nerdlogic.co', 'position:absolute;left:150px;top:880px;width:780px;text-align:center;font-size:76px;letter-spacing:.04em;color:#D4A24C;text-shadow:0 4px 16px rgba(0,0,0,.7)', card);
-  var tag = H('div', 'ms', 'फ़िल्म, विज्ञान और टेक की कहानियाँ', 'position:absolute;left:150px;top:990px;width:780px;text-align:center;font-size:40px;color:#F3E6CC;text-shadow:0 3px 12px rgba(0,0,0,.7)', card);
-  var row = H('div', null, null, 'position:absolute;left:150px;top:1100px;width:780px;height:88px;display:flex;justify-content:center;gap:20px', card);
+  var url = H('div', 'bd', 'nerdlogic.co', 'position:absolute;left:150px;top:880px;width:768px;text-align:center;font-size:76px;letter-spacing:.04em;color:#D4A24C;text-shadow:0 4px 16px rgba(0,0,0,.7)', card);
+  var tag = H('div', 'ms', 'फ़िल्म, विज्ञान और टेक की कहानियाँ', 'position:absolute;left:150px;top:990px;width:768px;text-align:center;font-size:40px;color:#F3E6CC;text-shadow:0 3px 12px rgba(0,0,0,.7)', card);
+  var row = H('div', null, null, 'position:absolute;left:150px;top:1100px;width:768px;height:88px;display:flex;justify-content:center;gap:20px', card);
   var BT = [['लाइक', 180], ['शेयर', 180], ['सब्सक्राइब', 290]].map(function (b, i) { return H('div', 'mt', b[0], 'width:' + b[1] + 'px;height:88px;border:2px solid #D4A24C;border-radius:6px;padding-top:6px;background:' + (i === 2 ? '#D4A24C' : 'rgba(58,10,18,.9)') + ';color:' + (i === 2 ? '#140508' : '#F3E6CC') + ';font-size:38px;display:flex;align-items:center;justify-content:center', row); });
   ovEl(t0, t1, card, function (t, e) {
     e.style.opacity = eo(u(t, t0, t0 + .4));

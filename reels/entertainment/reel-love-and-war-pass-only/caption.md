@@ -2,7 +2,7 @@
 
 Nothing here is posted. Posting happens outside this repo. The film is a Sanjay Leela Bhansali release due Thu 21 Jan 2027, so "कल / tomorrow" is true only if the reel goes live on Wed 20 Jan 2027 (see "Publish-day re-checks").
 
-Rules kept in every text below: the budget figure is **reported only** (every mention says "रिपोर्ट्स के मुताबिक" / "reportedly" and that the makers have not confirmed an official figure); the plot and the trailer dialogue are only as reported; every visual is AI-generated, none is real film or trailer footage; the voice-over is an AI clone of the creator's voice. Every caption carries exactly 5 hashtags (the same five): the last line of the Hindi caption, the last line of the English caption, and the "Hashtags (top 5)" section. The Facebook caption and the YouTube sheet carry none. Post only one Instagram caption: never both.
+Rules kept in every text below: the budget figure is **reported only** (every mention says "रिपोर्ट्स के मुताबिक" / "reportedly" and that the makers have not confirmed an official figure); the plot is only as reported; every visual is AI-generated, none is real film or trailer footage; the voice-over is an AI clone of the creator's voice. Every caption carries exactly 5 hashtags (the same five): the last line of the Hindi caption, the last line of the English caption, and the "Hashtags (top 5)" section. The Facebook caption and the YouTube sheet carry none. Post only one Instagram caption: never both.
 
 ## 1. Instagram caption, Hindi (primary)
 
@@ -84,6 +84,6 @@ Alt text (cover and video) is in `sources-alt.md` section 5. Cover: "LOVE & WAR"
 2. Rozy vs Rosy on the official poster.
 3. Budget: any official maker figure? If none, keep the range with "रिपोर्ट्स के मुताबिक / reportedly" and "makers have not confirmed".
 4. Advance booking: leave out unless officially sourced that day.
-5. Trailer dialogue exact wording (slot 18 telegram), and that "1971" is still the period the makers state.
+5. That "1971" is still the period the makers state (the slot 18 trailer quote was removed from the screen).
 6. Border-Gavaskar 1st Test starts the same day (21 Jan); check the posting time.
 7. This variant has no shot 14 and no aircraft footage; the war is shown by drawn radar and sky cards.
