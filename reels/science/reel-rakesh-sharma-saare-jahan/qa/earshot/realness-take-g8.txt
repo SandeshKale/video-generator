@@ -1,0 +1,5 @@
+take_g8.wav: real or pro-produced (p_real 0.92; clip thresholds lo 0.17 / hi 0.77): CLAP head score +2.1 (toward real).
+  - CLAP head (decides p_real): score +2.1 (toward real); closest reference prompt 'a simple electronic synthesizer tone made by code' (synth side, cos 0.04; best on the other side 'a professional cinematic sound effect from a sound library', cos 0.00; prompt cosines are weak context, not the decision)
+  - 4.3% of samples are exact digital silence (edited, gated or synthesized; weak evidence: 12% of real/pro and 20% of synthesized training clips have >= 2.0%)
+  - the signal measurements above are context, not votes: the signal head added no held-out accuracy, so its fusion weight is 0
+  note: p_real is calibrated on held-out clips (lo 0.17 / hi 0.77 hold ~92% precision there). It hears how a sound sounds, not where it came from: clean professionally synthesized tones (UI sounds, chimes, synth stabs) also read as code-synthesized. Trained on Freesound/Mixkit recordings, pro launch films and music vs numpy-synthesized sounds: see eval/realness/RESULTS.md for accuracy and what fools it

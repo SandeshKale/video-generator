@@ -1,0 +1,6 @@
+audio/voice_run*.log
+audio/voice.pid
+audio/prev/
+qa/earshot/*.wav
+qa/semantic-qc/windows/
+qa/semantic-qc/out/*/frames/

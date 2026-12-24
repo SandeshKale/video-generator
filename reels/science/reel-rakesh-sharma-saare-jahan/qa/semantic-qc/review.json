@@ -1,0 +1,535 @@
+{
+ "endcard.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+  "sha256": "ea5a88d2a4d3e03246c87a0934c845c35612304beac1748c28871b259dd3f1da",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no faces or hands drawn (people are faceless line silhouettes)"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no standing figures"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "flat blueprint drawing: no cast shadows by design"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "brand end card (logo, handle, buttons): not a footage window, nothing owed"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "deterministic vector drawing: no morphing"
+   }
+  }
+ },
+ "fig01.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+  "sha256": "98e3146f9148bcb191ba37eb1308a8a84784c4dcd5b5acff3bd246817fecdbd6",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no faces or hands drawn (people are faceless line silhouettes)"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no standing figures"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "flat blueprint drawing: no cast shadows by design"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "real NASA Blue Marble texture on a per-frame orthographic globe, drawn porthole frame; India outline drawn on (real data, not footage)"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "deterministic vector drawing: no morphing"
+   }
+  }
+ },
+ "fig02.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+  "sha256": "ca5dab3d70418c767f7f733f3a920ce69de07f8826464d1d94a550e41b975db9",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no faces or hands drawn (people are faceless line silhouettes)"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no standing figures"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "flat blueprint drawing: no cast shadows by design"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+   },
+   "ultrarealism": {
+    "ok": false,
+    "na": false,
+    "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "deterministic vector drawing: no morphing"
+   }
+  }
+ },
+ "fig03.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+  "sha256": "d72be945baa8d20bc9b73164e396bae5bf77b69e10bcc6c980974e6816622338",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no faces or hands drawn (people are faceless line silhouettes)"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no standing figures"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "flat blueprint drawing: no cast shadows by design"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+   },
+   "ultrarealism": {
+    "ok": false,
+    "na": false,
+    "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "deterministic vector drawing: no morphing"
+   }
+  }
+ },
+ "fig04.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+  "sha256": "841884442aae4c44ae338938be28f653f63643f20ee3a3f711ce220ee1d18855",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no faces or hands drawn (people are faceless line silhouettes)"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "line-art figures stand on a drawn ground line"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "flat blueprint drawing: no cast shadows by design"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+   },
+   "ultrarealism": {
+    "ok": false,
+    "na": false,
+    "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "deterministic vector drawing: no morphing"
+   }
+  }
+ },
+ "fig05.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+  "sha256": "863dd0517c5b0e286f62f9b4227b2ed0557803d2dce5cab5de45aa1bc2fe11fc",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no faces or hands drawn (people are faceless line silhouettes)"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no standing figures"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "flat blueprint drawing: no cast shadows by design"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+   },
+   "ultrarealism": {
+    "ok": false,
+    "na": false,
+    "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "deterministic vector drawing: no morphing"
+   }
+  }
+ },
+ "fig06.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+  "sha256": "b18b631cb1c4201749bf79d31aeeb5b93e730c1d046095be0f012d2b1c416608",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no faces or hands drawn (people are faceless line silhouettes)"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no standing figures"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "flat blueprint drawing: no cast shadows by design"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+   },
+   "ultrarealism": {
+    "ok": false,
+    "na": false,
+    "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "deterministic vector drawing: no morphing"
+   }
+  }
+ },
+ "fig07.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+  "sha256": "f4d6b31c0503ca6e6bad12cdc5e62db356f5095ce4b20d43d51f3b9df51993d2",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no faces or hands drawn (people are faceless line silhouettes)"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no standing figures"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "flat blueprint drawing: no cast shadows by design"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+   },
+   "ultrarealism": {
+    "ok": false,
+    "na": false,
+    "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "deterministic vector drawing: no morphing"
+   }
+  }
+ },
+ "fig08.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+  "sha256": "306e825ce93064dc804a9c68ff4423d0663254c7f6e80f89380643b948f9b8ec",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no faces or hands drawn (people are faceless line silhouettes)"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no standing figures"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "flat blueprint drawing: no cast shadows by design"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+   },
+   "ultrarealism": {
+    "ok": false,
+    "na": false,
+    "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "deterministic vector drawing: no morphing"
+   }
+  }
+ },
+ "fig09.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+  "sha256": "2948d17b553b69d6475ba860b036504274a79211faaffe48cf390f8228824490",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no faces or hands drawn (people are faceless line silhouettes)"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no standing figures"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "flat blueprint drawing: no cast shadows by design"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+   },
+   "ultrarealism": {
+    "ok": false,
+    "na": false,
+    "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "deterministic vector drawing: no morphing"
+   }
+  }
+ },
+ "fig10.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+  "sha256": "17655b8d6d9702a19fa522dc2b5e4d62b81dca4bd289435d07a8c81af6a5759b",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no faces or hands drawn (people are faceless line silhouettes)"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no standing figures"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "flat blueprint drawing: no cast shadows by design"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+   },
+   "ultrarealism": {
+    "ok": false,
+    "na": false,
+    "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "deterministic vector drawing: no morphing"
+   }
+  }
+ },
+ "fig11.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+  "sha256": "9ef657470ce9299fa4b3ba78a8b9b0bacbbc08fbc6877fc30f6bfb3c24d7eae3",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no faces or hands drawn (people are faceless line silhouettes)"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "line-art figures stand on a drawn ground line"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "flat blueprint drawing: no cast shadows by design"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+   },
+   "ultrarealism": {
+    "ok": false,
+    "na": false,
+    "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "deterministic vector drawing: no morphing"
+   }
+  }
+ },
+ "fig12.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+  "sha256": "57703be84a706434ecc2817b4101fa7f6310487eec6830be915dcad3d6a08b7c",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no faces or hands drawn (people are faceless line silhouettes)"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no standing figures"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "flat blueprint drawing: no cast shadows by design"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "real NASA Black Marble 2012 texture on a per-frame globe with a drawn satellite orbit (real data, not footage)"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "deterministic vector drawing: no morphing"
+   }
+  }
+ }
+}

@@ -1,0 +1,1371 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-24T03:25:59Z",
+ "out_dir": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out",
+ "summary": {
+  "clips": 13,
+  "PASS": 3,
+  "RE-ROLL": 10,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "endcard.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/endcard.mp4",
+   "sha256": "ea5a88d2a4d3e03246c87a0934c845c35612304beac1748c28871b259dd3f1da",
+   "duration_s": 3.0,
+   "fps": 30.0,
+   "width": 1080,
+   "height": 1920,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "1080x1920, 30.00 fps, 3.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.65/255, longest static stretch 0.08 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.65,
+    "median_diff": 0.41,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 1.02
+    },
+    "longest_static_s": 0.08,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/endcard/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/endcard/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/endcard/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/endcard/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/endcard/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/endcard/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/endcard/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/endcard/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands drawn (people are faceless line silhouettes)"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing figures"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "flat blueprint drawing: no cast shadows by design"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "brand end card (logo, handle, buttons): not a footage window, nothing owed"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "deterministic vector drawing: no morphing"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "fig01.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig01.mp4",
+   "sha256": "98e3146f9148bcb191ba37eb1308a8a84784c4dcd5b5acff3bd246817fecdbd6",
+   "duration_s": 4.7,
+   "fps": 30.0,
+   "width": 1080,
+   "height": 1920,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "1080x1920, 30.00 fps, 4.70 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.85/255, longest static stretch 0.75 s"
+    },
+    {
+     "id": "frozen_ends",
+     "level": "warn",
+     "ok": false,
+     "detail": "first and last half-second are both still: the clip may be a freeze at both ends"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.85,
+    "median_diff": 0.65,
+    "fastest_second": {
+     "start_s": 1.75,
+     "end_s": 2.75,
+     "mean_diff": 1.73
+    },
+    "longest_static_s": 0.75,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig01/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig01/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig01/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig01/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig01/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig01/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.75,
+     2.75
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig01/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig01/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands drawn (people are faceless line silhouettes)"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing figures"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "flat blueprint drawing: no cast shadows by design"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "real NASA Blue Marble texture on a per-frame orthographic globe, drawn porthole frame; India outline drawn on (real data, not footage)"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "deterministic vector drawing: no morphing"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "fig02.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig02.mp4",
+   "sha256": "ca5dab3d70418c767f7f733f3a920ce69de07f8826464d1d94a550e41b975db9",
+   "duration_s": 4.8,
+   "fps": 30.0,
+   "width": 1080,
+   "height": 1920,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "1080x1920, 30.00 fps, 4.80 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.50/255, longest static stretch 1.33 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.5,
+    "median_diff": 0.48,
+    "fastest_second": {
+     "start_s": 3.67,
+     "end_s": 4.67,
+     "mean_diff": 0.87
+    },
+    "longest_static_s": 1.33,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig02/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig02/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig02/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig02/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig02/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig02/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.67,
+     4.67
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig02/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig02/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands drawn (people are faceless line silhouettes)"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing figures"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "flat blueprint drawing: no cast shadows by design"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+     },
+     "ultrarealism": {
+      "ok": false,
+      "na": false,
+      "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "deterministic vector drawing: no morphing"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   ]
+  },
+  {
+   "clip": "fig03.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig03.mp4",
+   "sha256": "d72be945baa8d20bc9b73164e396bae5bf77b69e10bcc6c980974e6816622338",
+   "duration_s": 4.2,
+   "fps": 30.0,
+   "width": 1080,
+   "height": 1920,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "1080x1920, 30.00 fps, 4.20 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.25/255, longest static stretch 1.17 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.25,
+    "median_diff": 0.23,
+    "fastest_second": {
+     "start_s": 2.0,
+     "end_s": 3.0,
+     "mean_diff": 0.38
+    },
+    "longest_static_s": 1.17,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig03/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig03/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig03/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig03/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig03/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig03/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.0,
+     3.0
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig03/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig03/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands drawn (people are faceless line silhouettes)"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing figures"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "flat blueprint drawing: no cast shadows by design"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+     },
+     "ultrarealism": {
+      "ok": false,
+      "na": false,
+      "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "deterministic vector drawing: no morphing"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   ]
+  },
+  {
+   "clip": "fig04.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig04.mp4",
+   "sha256": "841884442aae4c44ae338938be28f653f63643f20ee3a3f711ce220ee1d18855",
+   "duration_s": 4.333,
+   "fps": 30.0,
+   "width": 1080,
+   "height": 1920,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "1080x1920, 30.00 fps, 4.33 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.78/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.78,
+    "median_diff": 0.71,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 0.92
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig04/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig04/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig04/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig04/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig04/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig04/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig04/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig04/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands drawn (people are faceless line silhouettes)"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "line-art figures stand on a drawn ground line"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "flat blueprint drawing: no cast shadows by design"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+     },
+     "ultrarealism": {
+      "ok": false,
+      "na": false,
+      "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "deterministic vector drawing: no morphing"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   ]
+  },
+  {
+   "clip": "fig05.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig05.mp4",
+   "sha256": "863dd0517c5b0e286f62f9b4227b2ed0557803d2dce5cab5de45aa1bc2fe11fc",
+   "duration_s": 4.533,
+   "fps": 30.0,
+   "width": 1080,
+   "height": 1920,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "1080x1920, 30.00 fps, 4.53 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.37/255, longest static stretch 1.33 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.37,
+    "median_diff": 0.18,
+    "fastest_second": {
+     "start_s": 0.5,
+     "end_s": 1.5,
+     "mean_diff": 0.92
+    },
+    "longest_static_s": 1.33,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig05/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig05/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig05/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig05/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig05/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig05/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.5,
+     1.5
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig05/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig05/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands drawn (people are faceless line silhouettes)"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing figures"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "flat blueprint drawing: no cast shadows by design"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+     },
+     "ultrarealism": {
+      "ok": false,
+      "na": false,
+      "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "deterministic vector drawing: no morphing"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   ]
+  },
+  {
+   "clip": "fig06.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig06.mp4",
+   "sha256": "b18b631cb1c4201749bf79d31aeeb5b93e730c1d046095be0f012d2b1c416608",
+   "duration_s": 5.067,
+   "fps": 30.0,
+   "width": 1080,
+   "height": 1920,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "1080x1920, 30.00 fps, 5.07 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.45/255, longest static stretch 0.83 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.45,
+    "median_diff": 0.43,
+    "fastest_second": {
+     "start_s": 1.17,
+     "end_s": 2.17,
+     "mean_diff": 0.56
+    },
+    "longest_static_s": 0.83,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig06/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig06/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig06/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig06/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig06/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig06/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.17,
+     2.17
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig06/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig06/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands drawn (people are faceless line silhouettes)"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing figures"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "flat blueprint drawing: no cast shadows by design"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+     },
+     "ultrarealism": {
+      "ok": false,
+      "na": false,
+      "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "deterministic vector drawing: no morphing"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   ]
+  },
+  {
+   "clip": "fig07.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig07.mp4",
+   "sha256": "f4d6b31c0503ca6e6bad12cdc5e62db356f5095ce4b20d43d51f3b9df51993d2",
+   "duration_s": 4.733,
+   "fps": 30.0,
+   "width": 1080,
+   "height": 1920,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "1080x1920, 30.00 fps, 4.73 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 2.80/255, longest static stretch 0.75 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 2.8,
+    "median_diff": 2.59,
+    "fastest_second": {
+     "start_s": 2.83,
+     "end_s": 3.83,
+     "mean_diff": 4.73
+    },
+    "longest_static_s": 0.75,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig07/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig07/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig07/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig07/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig07/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig07/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.83,
+     3.83
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig07/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig07/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands drawn (people are faceless line silhouettes)"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing figures"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "flat blueprint drawing: no cast shadows by design"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+     },
+     "ultrarealism": {
+      "ok": false,
+      "na": false,
+      "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "deterministic vector drawing: no morphing"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   ]
+  },
+  {
+   "clip": "fig08.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig08.mp4",
+   "sha256": "306e825ce93064dc804a9c68ff4423d0663254c7f6e80f89380643b948f9b8ec",
+   "duration_s": 5.5,
+   "fps": 30.0,
+   "width": 1080,
+   "height": 1920,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "1080x1920, 30.00 fps, 5.50 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.49/255, longest static stretch 1.50 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.49,
+    "median_diff": 0.41,
+    "fastest_second": {
+     "start_s": 1.83,
+     "end_s": 2.83,
+     "mean_diff": 1.0
+    },
+    "longest_static_s": 1.5,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig08/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig08/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig08/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig08/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig08/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig08/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.83,
+     2.83
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig08/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig08/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands drawn (people are faceless line silhouettes)"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing figures"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "flat blueprint drawing: no cast shadows by design"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+     },
+     "ultrarealism": {
+      "ok": false,
+      "na": false,
+      "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "deterministic vector drawing: no morphing"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   ]
+  },
+  {
+   "clip": "fig09.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig09.mp4",
+   "sha256": "2948d17b553b69d6475ba860b036504274a79211faaffe48cf390f8228824490",
+   "duration_s": 4.167,
+   "fps": 30.0,
+   "width": 1080,
+   "height": 1920,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "1080x1920, 30.00 fps, 4.17 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.62/255, longest static stretch 1.08 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.62,
+    "median_diff": 0.68,
+    "fastest_second": {
+     "start_s": 1.67,
+     "end_s": 2.67,
+     "mean_diff": 0.9
+    },
+    "longest_static_s": 1.08,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig09/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig09/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig09/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig09/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig09/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig09/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.67,
+     2.67
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig09/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig09/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands drawn (people are faceless line silhouettes)"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing figures"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "flat blueprint drawing: no cast shadows by design"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+     },
+     "ultrarealism": {
+      "ok": false,
+      "na": false,
+      "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "deterministic vector drawing: no morphing"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   ]
+  },
+  {
+   "clip": "fig10.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig10.mp4",
+   "sha256": "17655b8d6d9702a19fa522dc2b5e4d62b81dca4bd289435d07a8c81af6a5759b",
+   "duration_s": 5.267,
+   "fps": 30.0,
+   "width": 1080,
+   "height": 1920,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "1080x1920, 30.00 fps, 5.27 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.43/255, longest static stretch 0.42 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.43,
+    "median_diff": 0.36,
+    "fastest_second": {
+     "start_s": 3.25,
+     "end_s": 4.25,
+     "mean_diff": 0.68
+    },
+    "longest_static_s": 0.42,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig10/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig10/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig10/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig10/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig10/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig10/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.25,
+     4.25
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig10/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig10/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands drawn (people are faceless line silhouettes)"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing figures"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "flat blueprint drawing: no cast shadows by design"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+     },
+     "ultrarealism": {
+      "ok": false,
+      "na": false,
+      "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "deterministic vector drawing: no morphing"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   ]
+  },
+  {
+   "clip": "fig11.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig11.mp4",
+   "sha256": "9ef657470ce9299fa4b3ba78a8b9b0bacbbc08fbc6877fc30f6bfb3c24d7eae3",
+   "duration_s": 4.567,
+   "fps": 30.0,
+   "width": 1080,
+   "height": 1920,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "1080x1920, 30.00 fps, 4.57 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.29/255, longest static stretch 0.92 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.29,
+    "median_diff": 0.23,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 0.35
+    },
+    "longest_static_s": 0.92,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig11/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig11/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig11/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig11/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig11/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig11/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig11/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig11/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands drawn (people are faceless line silhouettes)"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "line-art figures stand on a drawn ground line"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "flat blueprint drawing: no cast shadows by design"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+     },
+     "ultrarealism": {
+      "ok": false,
+      "na": false,
+      "note": "PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "deterministic vector drawing: no morphing"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design"
+   ]
+  },
+  {
+   "clip": "fig12.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig12.mp4",
+   "sha256": "57703be84a706434ecc2817b4101fa7f6310487eec6830be915dcad3d6a08b7c",
+   "duration_s": 5.467,
+   "fps": 30.0,
+   "width": 1080,
+   "height": 1920,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "1080x1920, 30.00 fps, 5.47 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.71/255, longest static stretch 0.08 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.71,
+    "median_diff": 0.45,
+    "fastest_second": {
+     "start_s": 4.42,
+     "end_s": 5.42,
+     "mean_diff": 1.71
+    },
+    "longest_static_s": 0.08,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig12/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig12/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig12/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig12/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig12/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig12/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.42,
+     5.42
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig12/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig12/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands drawn (people are faceless line silhouettes)"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing figures"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "flat blueprint drawing: no cast shadows by design"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "real NASA Black Marble 2012 texture on a per-frame globe with a drawn satellite orbit (real data, not footage)"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "deterministic vector drawing: no morphing"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}
