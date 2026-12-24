@@ -54,7 +54,7 @@ while tt < DUR - .1:
     if k % 4 == 0: put(pluck(D0 / 2 * 2 ** (c[0] / 12), 1.8, .5), tt, 1, 0, MB)
     tt += beat; k += 1
 # soft lead phrases (sine + breath noise + vibrato) only where the voice is silent for >= 0.5 s
-def flute(f, d, g=.12):
+def flute(f, d, g=float(os.environ.get('FL', '.12'))):
     n = int(d * SR); tt = np.arange(n) / SR; vib = 1 + .006 * np.sin(2 * np.pi * 5.2 * tt) * np.minimum(1, tt / .25)
     y = np.sin(2 * np.pi * f * np.cumsum(vib) / SR) + .18 * np.sin(4 * np.pi * f * np.cumsum(vib) / SR); y += .05 * filt(rng.standard_normal(n).astype('float32'), 'band', [f * .8, f * 3])
     e = np.minimum(1, tt / .08) * np.minimum(1, (d - tt) / .25); return (y * e * g).astype('float32')
