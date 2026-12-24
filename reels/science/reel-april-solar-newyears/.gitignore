@@ -1,0 +1,4 @@
+out/
+audio/pre.wav
+voice/pid*
+voice/*.log

@@ -14,13 +14,13 @@
 .tag{left:150px;top:150px;font:700 30px/1 NL;letter-spacing:.14em;color:var(--gold);text-shadow:0 2px 8px rgba(0,0,0,.7)}
 .hd{left:150px;width:768px;top:215px;font-weight:700;font-size:92px;line-height:1.12;letter-spacing:-.01em;text-shadow:0 4px 14px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.8)}
 .hd .k{background:var(--sun);color:#1a1006;padding:22px 20px 0;border-radius:10px;text-shadow:none;display:inline-block;line-height:1.05}
-.chip{position:absolute;left:150px;width:768px;height:104px;border-radius:18px;background:rgba(11,31,38,.78);border:3px solid var(--gold);display:flex;align-items:center;padding:0 28px;font-size:44px;gap:18px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-.chip b{color:var(--gold);font-weight:700}.chip i{font-style:normal;color:var(--sun);font:700 28px NL;margin-left:auto}
+.chip{position:absolute;left:150px;width:768px;height:104px;border-radius:18px;background:rgba(11,31,38,.78);border:3px solid var(--gold);display:flex;align-items:center;padding:16px 28px 0;line-height:1;font-size:44px;gap:18px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.chip b{color:var(--gold);font-weight:700;margin-right:16px;min-width:190px;display:inline-block}.chip i{font-style:normal;color:var(--sun);font:700 28px NL;margin-left:auto}
 #strip{left:150px;top:1010px;width:768px;height:290px}
 .cap{left:150px;top:1350px;width:768px;font-weight:700;font-size:40px;line-height:1.35;text-align:center;text-shadow:0 3px 10px rgba(0,0,0,.85),0 1px 2px rgba(0,0,0,.9);color:#e9e3d6}
 .cap span{display:inline;margin:0 .14em}.cap .on{color:var(--gold)}.cap .done{color:#fff7e6}
 #end{inset:0;z-index:9;background:rgba(11,31,38,.82)}
-#end .logo{position:absolute;left:390px;top:480px;width:300px;height:300px;border-radius:50%;border:8px solid #b4f000;overflow:hidden;box-shadow:0 0 50px rgba(180,240,0,.35)}
+#end .rays{position:absolute;left:140px;top:230px;width:800px;height:800px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,122,26,.28) 0 6deg,rgba(255,122,26,0) 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 28%,transparent 68%);mask:radial-gradient(circle,#000 28%,transparent 68%)}#end .logo{position:absolute;left:390px;top:480px;width:300px;height:300px;border-radius:50%;border:8px solid #b4f000;overflow:hidden;box-shadow:0 0 50px rgba(180,240,0,.35)}
 #end .logo img{width:100%;height:100%;object-fit:cover}
 #end .h{position:absolute;left:150px;width:768px;top:820px;text-align:center;font:700 74px NL}
 #end .row{position:absolute;left:150px;width:768px;top:960px;display:flex;gap:16px;justify-content:center}
@@ -47,7 +47,7 @@ function updPl(t){var jobs=[],FD=.14;PL.forEach(function(p){var act=t>=p.a-(p.i?
  var k=1.04+.05*u(t,p.a,p.b);p.v.style.transform='scale('+k+')';var x=Math.min(p.off+Math.max(0,t-p.a),5.9);jobs.push(seekVid(p.v,Math.floor(x*30+1e-6)/30+1/60))});return Promise.all(jobs)}
 /* ---- overlays ---- */
 var ov=$('ov'),ACT=[];function reg(el,t0,t1,upd){ov.appendChild(el);ACT.push({el:el,t0:t0,t1:t1,upd:upd||function(){}})}
-var HD={g1:['14 अप्रैल<br><span class="k">पाँच</span> नए साल'],g2:['एक दिन,<br>पाँच नाम'],g3:['वजह: <span class="k">सूरज</span>'],g4:['सूरज पहुँचा<br><span class="k">मेष राशि</span> में'],g5:['20 मार्च<br>≠ 14 अप्रैल'],g6:['तारों से<br>गिनती'],g7:['24° ≈ <span class="k">24 दिन</span>'],g8:['+1 दिन<br>हर 70 साल'],g9:['7 अप्रैल:<br><span class="k">चाँद</span> वाला साल'],g10:['शहर के पंचांग से<br>±1 दिन'],g11:['नया साल कई,<br><span class="k">सूरज</span> एक']};
+var HD={g1:['14 अप्रैल<br><span class="k">पाँच</span> नए साल'],g2:['एक दिन,<br>पाँच नाम'],g3:['वजह: <span class="k">सूरज</span>'],g4:['सूरज पहुँचा<br><span class="k">मेष राशि</span> में'],g5:['20 मार्च<br>≠ 14 अप्रैल'],g6:['तारों से<br>गिनती'],g7:['24° ≈ <span class="k">24 दिन</span>'],g8:['+1 दिन<br>हर 70 साल'],g9:['7 अप्रैल:<br><span class="k">चाँद</span> वाला साल'],g10:['शहर के पंचांग से<br>±1 दिन'],g4b:['12 राशियाँ<br>× <span class="k">30 दिन</span>'],g11:['नया साल कई,<br><span class="k">सूरज</span> एक'],g11b:['कमेंट में<br>आपका <span class="k">नया साल?</span>']};
 G.forEach(function(g){if(!HD[g.id])return;var e=H('div','o hd',HD[g.id][0]);var t0=g.start,t1=g.end+.25;reg(e,t0,t1,function(t,el){var a=eo(u(t,t0,t0+.35));el.style.opacity=a;el.style.transform='translateY('+((1-a)*26)+'px)'})});
 var tg=H('div','o tag','14 APRIL 2027');reg(tg,0,GS('g12'),function(t,el){el.style.opacity=.9});
 /* five regions (g2): chip per word cue */
@@ -62,8 +62,8 @@ var X0=40,X1=728,DAY=(X1-X0)/25;function X(d){return X0+DAY*d}
  var pi=st.querySelector('#sPins');[[0,'20 मार्च','#F4EFE6','sP0'],[18,'7 अप्रैल','#A9BEFF','sP1'],[25,'14 अप्रैल','#FF7A1A','sP2']].forEach(function(p){pi.innerHTML+='<g id="'+p[3]+'" opacity="0"><line x1="'+X(p[0])+'" y1="120" x2="'+X(p[0])+'" y2="60" stroke="'+p[2]+'" stroke-width="4"/><text x="'+Math.min(Math.max(X(p[0]),90),690)+'" y="46" fill="'+p[2]+'" font-family="ND" font-weight="700" font-size="30" text-anchor="middle">'+p[1]+'</text></g>'})})();
 var sSun=st.querySelector('#sSun'),sBr=st.querySelector('#sBr'),sBt=st.querySelector('#sBt'),sNt=st.querySelector('#sNt'),sFz=st.querySelector('#sFuzz');
 function P(id){return st.querySelector('#'+id)}
-reg(st,GS('g4'),GE('g11')+.2,function(t,el){
- var ts=GS('g4'),a=eo(u(t,ts,ts+.4));el.style.opacity=a*(1-eo(u(t,GE('g11')-.2,GE('g11')+.2)));
+reg(st,GS('g4'),GE('g11b')+.2,function(t,el){
+ var ts=GS('g4'),a=eo(u(t,ts,ts+.4));el.style.opacity=a*(1-eo(u(t,GE('g11b')-.2,GE('g11b')+.2)));
  var tEq=WS('g5',6),tM=GS('g5')+.2;P('sP0').setAttribute('opacity',eo(u(t,tEq-.3,tEq)));
  var run=eo(u(t,GS('g6'),GE('g7')-.4));  /* sun travels 0->25 d while the tilt is explained */
  var sx=t<GS('g6')?(t<tM?X(25):X(25)):X(25*run);
@@ -77,8 +77,8 @@ reg(st,GS('g4'),GE('g11')+.2,function(t,el){
 /* captions (plain, small) */
 var cap=H('div','o cap');ov.appendChild(cap);ACT.push({el:cap,t0:0,t1:DUR,upd:function(t,el){var gi=-1;for(var i=0;i<G.length;i++)if(t>=G[i].start-.05&&t<=G[i].end+.4)gi=i;if(gi<0||G[gi].id=='g12'){el.style.display='none';return}var g=G[gi];if(el.dataset.g!=g.id){el.dataset.g=g.id;el.innerHTML=g.words.map(function(w){return '<span>'+w[0]+'</span>'}).join(' ')}g.words.forEach(function(w,i){el.children[i].className=t>=w[2]?'done':t>=w[1]?'on':''})}});
 /* end card (g12) with the nerdlogic logo (NOT a personal photo) */
-var end=H('div','o','');end.id='end';end.innerHTML='<div class="logo"><img src="nerdlogic-logo.jpg"></div><div class="h">nerdlogic.co</div><div class="row"><div class="btn">LIKE</div><div class="btn">SHARE</div><div class="btn">SUBSCRIBE</div></div><div class="l">नया साल कई, सूरज एक ☀</div>';
-reg(end,GS('g12')-.1,DUR+1,function(t,el){var a=eo(u(t,GS('g12')-.1,GS('g12')+.3));el.style.opacity=a;var lg=el.children[0];lg.style.transform='scale('+(1+.04*Math.sin((t-GS('g12'))*4)).toFixed(3)+')';Array.prototype.forEach.call(el.children[2].children,function(b,i){var s=eo(u(t,GS('g12')+.6+i*.5,GS('g12')+1+i*.5));b.style.opacity=s;b.style.transform='scale('+(.8+.2*s)+')'});})
+var end=H('div','o','');end.id='end';end.innerHTML='<div class="rays" style="top:330px"></div><div class="logo"><img src="nerdlogic-logo.jpg"></div><div class="h">nerdlogic.co</div><div class="row"><div class="btn">LIKE</div><div class="btn">SHARE</div><div class="btn">SUBSCRIBE</div></div><div class="l">नया साल कई, सूरज एक ☀</div>';
+reg(end,GS('g12')-.1,DUR+1,function(t,el){var a=eo(u(t,GS('g12')-.1,GS('g12')+.3));el.style.opacity=a;el.children[0].style.transform='rotate('+((t-GS('g12'))*14)+'deg)';var lg=el.children[1];lg.style.transform='scale('+(1+.04*Math.sin((t-GS('g12'))*4)).toFixed(3)+')';Array.prototype.forEach.call(el.children[3].children,function(b,i){var s=eo(u(t,GS('g12')+.6+i*.5,GS('g12')+1+i*.5));b.style.opacity=s;b.style.transform='scale('+(.8+.2*s)+')'});})
 window.__seek=function(t){t=Math.max(0,Math.min(DUR,t));ACT.forEach(function(a){var on=t>=a.t0-.02&&t<=a.t1;a.el.style.display=on?'block':'none';if(on)a.upd(t,a.el)});return updPl(t)};
 document.fonts.load('700 40px ND','अप्रैल').then(function(){return document.fonts.load('700 40px NL','nerdlogic.co')}).then(function(){return document.fonts.ready}).then(function(){return Promise.all(PL.map(function(p){return new Promise(function(r){if(p.v.readyState>=1)r();else p.v.addEventListener('loadedmetadata',r,{once:true});setTimeout(r,15000)})}))}).then(function(){return window.__seek(0)}).then(function(){window.__ready=true});
 </script></body></html>

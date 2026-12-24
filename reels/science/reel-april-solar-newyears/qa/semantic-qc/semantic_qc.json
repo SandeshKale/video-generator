@@ -1,0 +1,829 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-24T07:50:54Z",
+ "out_dir": "qa/semantic-qc",
+ "summary": {
+  "clips": 12,
+  "PASS": 0,
+  "RE-ROLL": 0,
+  "PENDING_REVIEW": 12
+ },
+ "results": [
+  {
+   "clip": "april01.mp4",
+   "path": "clips/placeholder/april01.mp4",
+   "sha256": "dbefa174eac46b7e11fa747e7ec73f3b51b770be62f0ffa17a958a23c1d69938",
+   "duration_s": 6.0,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.71/255, longest static stretch 1.17 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.71,
+    "median_diff": 0.81,
+    "fastest_second": {
+     "start_s": 3.42,
+     "end_s": 4.42,
+     "mean_diff": 1.0
+    },
+    "longest_static_s": 1.17,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/april01/start.png",
+    "mid": "qa/semantic-qc/april01/mid.png",
+    "end": "qa/semantic-qc/april01/end.png",
+    "fast": [
+     "qa/semantic-qc/april01/fast_1.png",
+     "qa/semantic-qc/april01/fast_2.png",
+     "qa/semantic-qc/april01/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.42,
+     4.42
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/april01/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/april01/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "april02.mp4",
+   "path": "clips/placeholder/april02.mp4",
+   "sha256": "85ab2844b3e366f0315d4a37abcfc56f2ce6f3797baa9709f41b74a16577df5b",
+   "duration_s": 6.0,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.85/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.85,
+    "median_diff": 0.72,
+    "fastest_second": {
+     "start_s": 3.83,
+     "end_s": 4.83,
+     "mean_diff": 1.24
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/april02/start.png",
+    "mid": "qa/semantic-qc/april02/mid.png",
+    "end": "qa/semantic-qc/april02/end.png",
+    "fast": [
+     "qa/semantic-qc/april02/fast_1.png",
+     "qa/semantic-qc/april02/fast_2.png",
+     "qa/semantic-qc/april02/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.83,
+     4.83
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/april02/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/april02/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "april03.mp4",
+   "path": "clips/placeholder/april03.mp4",
+   "sha256": "39399468729abd0ec261d81f70b6da932a4ec6b5dba8f7e4a1cbbb3b8f363bf6",
+   "duration_s": 6.0,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.68/255, longest static stretch 0.83 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.68,
+    "median_diff": 0.62,
+    "fastest_second": {
+     "start_s": 3.42,
+     "end_s": 4.42,
+     "mean_diff": 1.06
+    },
+    "longest_static_s": 0.83,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/april03/start.png",
+    "mid": "qa/semantic-qc/april03/mid.png",
+    "end": "qa/semantic-qc/april03/end.png",
+    "fast": [
+     "qa/semantic-qc/april03/fast_1.png",
+     "qa/semantic-qc/april03/fast_2.png",
+     "qa/semantic-qc/april03/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.42,
+     4.42
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/april03/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/april03/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "april04.mp4",
+   "path": "clips/placeholder/april04.mp4",
+   "sha256": "d6b5e22c5a99a0d63ef8ff3f166c54fb5097741e4bda1809e0d48619536ebf4d",
+   "duration_s": 6.0,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.83/255, longest static stretch 0.92 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.83,
+    "median_diff": 0.95,
+    "fastest_second": {
+     "start_s": 3.25,
+     "end_s": 4.25,
+     "mean_diff": 1.21
+    },
+    "longest_static_s": 0.92,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/april04/start.png",
+    "mid": "qa/semantic-qc/april04/mid.png",
+    "end": "qa/semantic-qc/april04/end.png",
+    "fast": [
+     "qa/semantic-qc/april04/fast_1.png",
+     "qa/semantic-qc/april04/fast_2.png",
+     "qa/semantic-qc/april04/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.25,
+     4.25
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/april04/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/april04/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "april05.mp4",
+   "path": "clips/placeholder/april05.mp4",
+   "sha256": "410adc5df6bd06539105013b3a4a11d77149fcba69995bba70b4783b5b84f845",
+   "duration_s": 6.0,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.64/255, longest static stretch 0.33 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.64,
+    "median_diff": 0.58,
+    "fastest_second": {
+     "start_s": 3.83,
+     "end_s": 4.83,
+     "mean_diff": 0.94
+    },
+    "longest_static_s": 0.33,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/april05/start.png",
+    "mid": "qa/semantic-qc/april05/mid.png",
+    "end": "qa/semantic-qc/april05/end.png",
+    "fast": [
+     "qa/semantic-qc/april05/fast_1.png",
+     "qa/semantic-qc/april05/fast_2.png",
+     "qa/semantic-qc/april05/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.83,
+     4.83
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/april05/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/april05/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "april06.mp4",
+   "path": "clips/placeholder/april06.mp4",
+   "sha256": "6c46d87265bc9c804f705cc591c01e3ff890ccdeb666747de3cd4605a5b38353",
+   "duration_s": 6.0,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.46/255, longest static stretch 1.50 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.46,
+    "median_diff": 0.42,
+    "fastest_second": {
+     "start_s": 3.5,
+     "end_s": 4.5,
+     "mean_diff": 0.72
+    },
+    "longest_static_s": 1.5,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/april06/start.png",
+    "mid": "qa/semantic-qc/april06/mid.png",
+    "end": "qa/semantic-qc/april06/end.png",
+    "fast": [
+     "qa/semantic-qc/april06/fast_1.png",
+     "qa/semantic-qc/april06/fast_2.png",
+     "qa/semantic-qc/april06/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.5,
+     4.5
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/april06/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/april06/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "april07.mp4",
+   "path": "clips/placeholder/april07.mp4",
+   "sha256": "9714f5566d1b24cd313c6f8ac05b77e86132d2470d6e40a2e348576f6db92240",
+   "duration_s": 6.0,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.87/255, longest static stretch 0.92 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.87,
+    "median_diff": 0.99,
+    "fastest_second": {
+     "start_s": 3.25,
+     "end_s": 4.25,
+     "mean_diff": 1.3
+    },
+    "longest_static_s": 0.92,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/april07/start.png",
+    "mid": "qa/semantic-qc/april07/mid.png",
+    "end": "qa/semantic-qc/april07/end.png",
+    "fast": [
+     "qa/semantic-qc/april07/fast_1.png",
+     "qa/semantic-qc/april07/fast_2.png",
+     "qa/semantic-qc/april07/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.25,
+     4.25
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/april07/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/april07/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "april08.mp4",
+   "path": "clips/placeholder/april08.mp4",
+   "sha256": "b919bab0e2997a23130ab155e939e609c222d0fc1ed79359a84ed23eb6100556",
+   "duration_s": 6.0,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.68/255, longest static stretch 0.42 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.68,
+    "median_diff": 0.64,
+    "fastest_second": {
+     "start_s": 4.0,
+     "end_s": 5.0,
+     "mean_diff": 0.98
+    },
+    "longest_static_s": 0.42,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/april08/start.png",
+    "mid": "qa/semantic-qc/april08/mid.png",
+    "end": "qa/semantic-qc/april08/end.png",
+    "fast": [
+     "qa/semantic-qc/april08/fast_1.png",
+     "qa/semantic-qc/april08/fast_2.png",
+     "qa/semantic-qc/april08/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.0,
+     5.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/april08/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/april08/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "april09.mp4",
+   "path": "clips/placeholder/april09.mp4",
+   "sha256": "93326429ad8372dedbff6ee184161f9832c4193406cbcb32d88054003a2cd7cb",
+   "duration_s": 6.0,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.76/255, longest static stretch 0.25 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.76,
+    "median_diff": 0.66,
+    "fastest_second": {
+     "start_s": 3.5,
+     "end_s": 4.5,
+     "mean_diff": 1.16
+    },
+    "longest_static_s": 0.25,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/april09/start.png",
+    "mid": "qa/semantic-qc/april09/mid.png",
+    "end": "qa/semantic-qc/april09/end.png",
+    "fast": [
+     "qa/semantic-qc/april09/fast_1.png",
+     "qa/semantic-qc/april09/fast_2.png",
+     "qa/semantic-qc/april09/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.5,
+     4.5
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/april09/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/april09/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "april10.mp4",
+   "path": "clips/placeholder/april10.mp4",
+   "sha256": "17a96ed8a8e86ea21f0cd720588b32b8a115a86a5cdda12cc11e0d8482255e04",
+   "duration_s": 6.0,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.82/255, longest static stretch 1.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.82,
+    "median_diff": 0.91,
+    "fastest_second": {
+     "start_s": 3.17,
+     "end_s": 4.17,
+     "mean_diff": 1.24
+    },
+    "longest_static_s": 1.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/april10/start.png",
+    "mid": "qa/semantic-qc/april10/mid.png",
+    "end": "qa/semantic-qc/april10/end.png",
+    "fast": [
+     "qa/semantic-qc/april10/fast_1.png",
+     "qa/semantic-qc/april10/fast_2.png",
+     "qa/semantic-qc/april10/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.17,
+     4.17
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/april10/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/april10/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "april11.mp4",
+   "path": "clips/placeholder/april11.mp4",
+   "sha256": "0d210583a208f7a3e3e67fce508811c66c82bcc9879e62d3d50116eeb5ad10f1",
+   "duration_s": 6.0,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.82/255, longest static stretch 0.42 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.82,
+    "median_diff": 0.82,
+    "fastest_second": {
+     "start_s": 4.0,
+     "end_s": 5.0,
+     "mean_diff": 1.18
+    },
+    "longest_static_s": 0.42,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/april11/start.png",
+    "mid": "qa/semantic-qc/april11/mid.png",
+    "end": "qa/semantic-qc/april11/end.png",
+    "fast": [
+     "qa/semantic-qc/april11/fast_1.png",
+     "qa/semantic-qc/april11/fast_2.png",
+     "qa/semantic-qc/april11/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.0,
+     5.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/april11/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/april11/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "april12.mp4",
+   "path": "clips/placeholder/april12.mp4",
+   "sha256": "30dd67f2cd7645983c91bdafe54a45f9dd074b2f8d8bd492b4376962ff4451d1",
+   "duration_s": 6.0,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.69/255, longest static stretch 0.08 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.69,
+    "median_diff": 0.59,
+    "fastest_second": {
+     "start_s": 3.58,
+     "end_s": 4.58,
+     "mean_diff": 1.05
+    },
+    "longest_static_s": 0.08,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/april12/start.png",
+    "mid": "qa/semantic-qc/april12/mid.png",
+    "end": "qa/semantic-qc/april12/end.png",
+    "fast": [
+     "qa/semantic-qc/april12/fast_1.png",
+     "qa/semantic-qc/april12/fast_2.png",
+     "qa/semantic-qc/april12/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.58,
+     4.58
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/april12/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/april12/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  }
+ ]
+}

@@ -32,9 +32,9 @@ for _g, _ in GROUPS: GAP.setdefault(_g, 0.9)
 MERGE = {'ट':'त','ठ':'थ','ड':'द','ढ':'ध','ष':'स','श':'स','ण':'न','ञ':'न','ङ':'न','ज़':'ज','फ़':'फ','क़':'क','ख़':'ख','ग़':'ग','ड़':'र','ढ़':'र','ऑ':'ओ','ऐ':'ए','औ':'ओ','ई':'इ','ऊ':'उ','आ':'अ'}
 def skel(t):
     t = re.sub(r'[़्ँंःा-ौ॑-॔।,.?!\'"’‘ \-]', '', t); return ''.join(MERGE.get(c, c) for c in t)
-TERMS = ['बैसाखी','पुथांडु','विषु','पोइला','बोइशाख','बिहू','पंचांग','धुरी','डगमगाती','उगादी','गुड़ी','पड़वा','अपवाद','मेष','राशि','चौदह','चौबीस','सत्तर','बीस','सब्सक्राइब','नर्डलॉजिक']
+TERMS = ['बैसाखी','पुथांडु','विषु','पोइला','बोइशाख','बिहू','पंचांग','धुरी','डगमगाती','उगादी','गुड़ी','पड़वा','अपवाद','मेष','राशि','सब्सक्राइब','नर्डलॉजिक']
 
-NUMW = {'एक':1,'दो':2,'तीन':3,'चार':4,'पाँच':5,'पांच':5,'छह':6,'सात':7,'आठ':8,'नौ':9,'दस':10,'बीस':20,'तीस':30,'चालीस':40,'पचास':50,'अस्सी':80,'अड़तीस':38,'उन्नीस':19,'पैंतालीस':45,'पंचानवे':95,'ढाई':2.5,'चौदह':14,'चौबीस':24,'सत्तर':70}
+NUMW = {'एक':1,'दो':2,'तीन':3,'चार':4,'पाँच':5,'पांच':5,'छह':6,'सात':7,'आठ':8,'नौ':9,'दस':10,'बीस':20,'तीस':30,'चालीस':40,'पचास':50,'अस्सी':80,'अड़तीस':38,'उन्नीस':19,'पैंतालीस':45,'पंचानवे':95,'ढाई':2.5,'चौदह':14,'दो':2,'चौबीस':24,'सत्तर':70,'बारह':12,'तीस':30}
 MULT = {'सौ':100,'हज़ार':1000,'हजार':1000,'लाख':100000,'करोड़':10**7,'करोड':10**7,'अरब':10**9}
 def nn(t):
     """collapse spoken Hindi numbers (words or Whisper digits) into one digit string, so the coverage gate compares like with like"""
@@ -102,14 +102,14 @@ for gi, (gid, ids) in enumerate(GROUPS):
         qc[gid] = dict(score=100, f0=round(REF_F0), tdist=1.0, dur=round(len(ref)/SR, 2), words=[(x[0], round(x[1], 3), round(x[2], 3)) for x in w]); json.dump(qc, open(qp, 'w'), ensure_ascii=False, indent=1)
     if gid in qc and os.path.exists(wp): continue
     text = ' '.join(S[i]['B'] for i in ids); best = None
-    for tr in range(8 if gid in RETRY else 4):
+    for tr in range(10 if gid in RETRY else 6):
         t0 = time.time(); a = gen(text, 2000 + 41*gi + tr, S[ids[0]].get('speed', 1.0)); words = transcribe(a); tx = ' '.join(w[0] for w in words)
         ratio = fuzz.ratio(skel(nn(text)), skel(nn(tx))); terms = [t for t in TERMS if skel(t) in skel(text)]
         hit = float(np.mean([fuzz.partial_ratio(skel(t), skel(tx)) for t in terms])) if terms else 100.0
         f0 = f0med(a); td = sim(timbre(a), REF_T)
         # flow check: no internal gap > 0.7 s (sentence boundaries get the model's own ~0.4-0.6 s), rate in band
         mg = longest_silence(a); rate = len(words) / max(0.1, (words[-1][2] - words[0][1])) if words else 0
-        cov = len(skel(nn(tx))) / max(1, len(skel(nn(text)))); ok_flow = mg <= 0.75 and (len(words) < 3 or 2.3 <= rate <= 6.2) and 0.93 <= cov <= 1.08
+        cov = len(skel(nn(tx))) / max(1, len(skel(nn(text)))); wps = len(text.split()) / max(0.1, (words[-1][2] - words[0][1])) if words else 0; ok_flow = wps <= 3.55 and mg <= 0.75 and (len(words) < 3 or 2.3 <= rate <= 6.2) and 0.93 <= cov <= 1.08
         pit = max(0.0, 100 - 3.0*abs(f0 - (REF_F0 + 8))); vv = f0var(a); en = min(15.0, 4.0*vv); tim = max(0.0, min(100.0, (td - 0.80) / 0.20 * 100))
         score = 0.30*ratio + 0.10*hit + 0.25*pit + 0.20*tim + en + (10 if ok_flow else 0) - (30 if cov < 0.9 else 0)
         print(gid, tr, f'pitch-var {vv:.1f}st ratio {ratio:.0f} terms {hit:.0f} f0 {f0:.0f} sim {td:.3f} longest-silence {mg:.2f} rate {rate:.1f} cov {cov:.2f} dur {len(a)/SR:.2f}s score {score:.1f} ({time.time()-t0:.0f}s)', flush=True)
