@@ -1,0 +1,4 @@
+# April entertainment slot claim — Varanasi (S.S. Rajamouli), release 7 April 2027
+
+Claimed 24 Dec 2026 by the Love & War session on branch `claude/reel-april-varanasi`. Inspected: all 33 remote branches (no April entertainment reel; other branches are Dec/Jan/Feb entertainment, festival, science, sports) and the repo `insights/` and `docs/` (no calendar file; none mentions April 2027). Candidates found on the trade calendars (Bollywood Hungama / Filmibeat / Sacnilk, via search): **Varanasi 7 Apr 2027** (Rajamouli, Mahesh Babu; official date posted by the director), Lag Jaa Gale 9 Apr, Fauzi 14 Apr (re-dated from Dec 2026, trade listing only), Betabiyaan 23 Apr, untitled Kartik Aaryan–Sreeleela film 30 Apr. Varanasi is the highest-value (biggest film, official date, large existing audience, Ramayana/Varanasi hooks that fit the channel's past hits) and unclaimed.
+Build-only: nothing is posted.
