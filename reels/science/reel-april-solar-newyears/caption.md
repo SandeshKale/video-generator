@@ -1,0 +1,10 @@
+# Draft only — NOT posted
+Title: 14 अप्रैल: एक तारीख़, पाँच नए साल | One date, five new years
+Description (Hindi + English): 14–15 अप्रैल को पंजाब में बैसाखी, तमिलनाडु में पुथांडु, केरल में विषु, बंगाल में पोइला बोइशाख, असम में बिहू। सब सूरज के कैलेंडर हैं: सूरज जब मेष राशि में पहुँचता है, नया साल। पर दिन-रात बराबर तो 20 मार्च को होते हैं, फिर 14 अप्रैल क्यों? पंचांग तारों से गिनता है, और धरती की धुरी के डगमगाने (precession) से करीब 24° (≈24 दिन) का फ़र्क़ बन गया; ये हर ~70 साल में एक दिन खिसकता है (हमारी गणना)। अपवाद: उगादी/गुड़ी पड़वा 7 अप्रैल, चाँद वाला साल; शहर के पंचांग से एक दिन का फ़र्क़ हो सकता है।
+Five Indian new years share 14 April because their calendars follow the Sun entering sidereal Aries; the 20 March equinox differs by ~24° of precession. Dates ±1 day by regional panchang (Vishu 14/15, Pohela Boishakh 14/15).
+Sources (tier B, recheck on publish day): Drik/other 2027 panchang pages; arithmetic: precession ≈50″/yr, Sun ≈0.99°/day.
+🤖 Voice: AI clone of the creator. Script, research and edit are mine; clips are AI-generated (labelled), until replaced by owed footage this build uses marked placeholders.
+#NewYear2027 #Baisakhi #Vishu #Puthandu #nerdlogic
+Facebook (<250): 14 अप्रैल को बैसाखी, पुथांडु, विषु, पोइला बोइशाख और बिहू: पाँच नए साल, एक वजह: सूरज। पर 20 मार्च क्यों नहीं? जवाब: धरती की डगमगाती धुरी। #Baisakhi #Vishu #Puthandu #NewYear2027 #nerdlogic
+Cover text (≤5 words): "पाँच नए साल, एक तारीख़"  (4 words)
+Alt text (<900 chars): A vertical science explainer reel. Frame 1 shows a sunrise over the sea with the headline "14 अप्रैल, पाँच नए साल". Five chips list Punjab–Baisakhi, Tamil Nadu–Puthandu, Kerala–Vishu, Bengal–Poila Boishakh and Assam–Bihu. A date strip then marks 20 March (equinox), a Sun dot moving 24 days to 14 April with a bracket "≈24 दिन ≈24°", a moon-silver pin for 7 April (Ugadi/Gudi Padwa, lunar) and the note that city panchangs can differ by one day. The end card shows the nerdlogic atom-bracket logo, nerdlogic.co and LIKE, SHARE, SUBSCRIBE.

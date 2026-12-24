@@ -1,0 +1,84 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>14 April: one date, five new years</title>
+<style>
+@font-face{font-family:ND;font-weight:700;src:url('fonts/noto-sans-devanagari-devanagari-700-normal.woff2');font-display:block}
+@font-face{font-family:NL;font-weight:700;src:url('fonts/noto-sans-latin-700-normal.woff2');font-display:block}
+@font-face{font-family:TD;font-weight:400;src:url('fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2');font-display:block}
+:root{--ink:#0B1F26;--sun:#FF7A1A;--gold:#FFD27A;--moon:#A9BEFF;--off:#F4EFE6}
+*{box-sizing:border-box;margin:0}html,body{width:1080px;height:1920px;background:#0B1F26;overflow:hidden;font-family:ND,NL,sans-serif;color:var(--off)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.abs{position:absolute;left:0;top:0}
+#foot{position:absolute;inset:0;z-index:0}.pl{position:absolute;inset:0;overflow:hidden}.pl video{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+.vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,38,.72) 0%,rgba(11,31,38,.05) 22%,rgba(11,31,38,0) 55%,rgba(11,31,38,.55) 78%,rgba(11,31,38,.82) 100%)}
+#ov{position:absolute;inset:0;z-index:5}
+.o{position:absolute;display:none}
+.tag{left:150px;top:150px;font:700 30px/1 NL;letter-spacing:.14em;color:var(--gold);text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.hd{left:150px;width:768px;top:215px;font-weight:700;font-size:92px;line-height:1.12;letter-spacing:-.01em;text-shadow:0 4px 14px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.8)}
+.hd .k{background:var(--sun);color:#1a1006;padding:22px 20px 0;border-radius:10px;text-shadow:none;display:inline-block;line-height:1.05}
+.chip{position:absolute;left:150px;width:768px;height:104px;border-radius:18px;background:rgba(11,31,38,.78);border:3px solid var(--gold);display:flex;align-items:center;padding:0 28px;font-size:44px;gap:18px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.chip b{color:var(--gold);font-weight:700}.chip i{font-style:normal;color:var(--sun);font:700 28px NL;margin-left:auto}
+#strip{left:150px;top:1010px;width:768px;height:290px}
+.cap{left:150px;top:1350px;width:768px;font-weight:700;font-size:40px;line-height:1.35;text-align:center;text-shadow:0 3px 10px rgba(0,0,0,.85),0 1px 2px rgba(0,0,0,.9);color:#e9e3d6}
+.cap span{display:inline;margin:0 .14em}.cap .on{color:var(--gold)}.cap .done{color:#fff7e6}
+#end{inset:0;z-index:9;background:rgba(11,31,38,.82)}
+#end .logo{position:absolute;left:390px;top:480px;width:300px;height:300px;border-radius:50%;border:8px solid #b4f000;overflow:hidden;box-shadow:0 0 50px rgba(180,240,0,.35)}
+#end .logo img{width:100%;height:100%;object-fit:cover}
+#end .h{position:absolute;left:150px;width:768px;top:820px;text-align:center;font:700 74px NL}
+#end .row{position:absolute;left:150px;width:768px;top:960px;display:flex;gap:16px;justify-content:center}
+#end .btn{padding:20px 24px 14px;border-radius:14px;font:700 34px NL;letter-spacing:.06em;background:var(--sun);color:#1a1006}
+#end .btn:nth-child(2){background:var(--gold)}#end .btn:nth-child(3){background:var(--moon)}
+#end .l{position:absolute;left:150px;width:768px;top:1100px;text-align:center;font-size:44px;color:var(--gold)}
+</style></head><body><div id="stage">
+<div id="foot"></div><div id="ov"></div></div>
+<script src="timing.js"></script>
+<script>
+var DUR=window.TIMING.dur;window.__reelDurationSec=DUR;window.__ready=false;
+var G=window.TIMING.groups,GI={};G.forEach(function(g,i){GI[g.id]=i});
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}function u(t,a,b){return clamp((t-a)/(b-a),0,1)}
+function eo(x){return 1-Math.pow(1-x,3)}function $(i){return document.getElementById(i)}
+function H(tag,cls,html,st,par){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(st)e.style.cssText=st;if(par)par.appendChild(e);return e}
+function WS(g,i){var w=G[GI[g]].words;return w[Math.min(i,w.length-1)][1]}
+function GE(g){return G[GI[g]].end}function GS(g){return G[GI[g]].start}
+/* ---- footage: 24 slots x 2.5 s; owed clips are PLACEHOLDERS (site/v/aprilNN.webm) until real PASS clips replace them ---- */
+var SLOT=2.5, SHOTS=[['01',0],['01',2.5],['02',0],['03',0],['04',0],['05',0],['06',0],['01',3],['12',0],['07',0],['07',2.5],['08',0],['09',0],['09',2.5],['08',2.5],['07',1],['10',0],['10',2.5],['11',0],['11',2.5],['12',2.5],['01',1.5],['12',1],['01',3]];
+var foot=$('foot'),PL=[];
+SHOTS.forEach(function(s,i){var d=H('div','pl',null,null,foot),v=document.createElement('video');v.muted=true;v.preload='auto';v.src='v/april'+s[0]+'.webm';d.appendChild(v);H('div','vig',null,null,d);PL.push({d:d,v:v,a:i*SLOT,b:i==SHOTS.length-1?DUR:(i+1)*SLOT,off:s[1],i:i})});
+function seekVid(v,tt){return new Promise(function(res){if(!v.duration){res();return}tt=Math.min(Math.max(tt,0),v.duration-.06);if(Math.abs(v.currentTime-tt)<1e-3){res();return}var f=function(){v.removeEventListener('seeked',f);res()};v.addEventListener('seeked',f);v.currentTime=tt})}
+function updPl(t){var jobs=[],FD=.14;PL.forEach(function(p){var act=t>=p.a-(p.i?FD:0)&&t<=p.b+FD;if(!act){p.d.style.display='none';return}p.d.style.display='block';var fi=p.i?eo(u(t,p.a-FD,p.a)):1,fo=p.i==PL.length-1?0:eo(u(t,p.b,p.b+FD));p.d.style.opacity=(fi*(1-fo)).toFixed(3);p.d.style.zIndex=p.i;
+ var k=1.04+.05*u(t,p.a,p.b);p.v.style.transform='scale('+k+')';var x=Math.min(p.off+Math.max(0,t-p.a),5.9);jobs.push(seekVid(p.v,Math.floor(x*30+1e-6)/30+1/60))});return Promise.all(jobs)}
+/* ---- overlays ---- */
+var ov=$('ov'),ACT=[];function reg(el,t0,t1,upd){ov.appendChild(el);ACT.push({el:el,t0:t0,t1:t1,upd:upd||function(){}})}
+var HD={g1:['14 अप्रैल<br><span class="k">पाँच</span> नए साल'],g2:['एक दिन,<br>पाँच नाम'],g3:['वजह: <span class="k">सूरज</span>'],g4:['सूरज पहुँचा<br><span class="k">मेष राशि</span> में'],g5:['20 मार्च<br>≠ 14 अप्रैल'],g6:['तारों से<br>गिनती'],g7:['24° ≈ <span class="k">24 दिन</span>'],g8:['+1 दिन<br>हर 70 साल'],g9:['7 अप्रैल:<br><span class="k">चाँद</span> वाला साल'],g10:['शहर के पंचांग से<br>±1 दिन'],g11:['नया साल कई,<br><span class="k">सूरज</span> एक']};
+G.forEach(function(g){if(!HD[g.id])return;var e=H('div','o hd',HD[g.id][0]);var t0=g.start,t1=g.end+.25;reg(e,t0,t1,function(t,el){var a=eo(u(t,t0,t0+.35));el.style.opacity=a;el.style.transform='translateY('+((1-a)*26)+'px)'})});
+var tg=H('div','o tag','14 APRIL 2027');reg(tg,0,GS('g12'),function(t,el){el.style.opacity=.9});
+/* five regions (g2): chip per word cue */
+var REG=[['पंजाब','बैसाखी','BAISAKHI',1],['तमिलनाडु','पुथांडु','PUTHANDU',3],['केरल','विषु','VISHU',5],['बंगाल','पोइला बोइशाख','BOISHAKH',7],['असम','बिहू','BIHU',10]];
+REG.forEach(function(r,k){var wi=G[GI.g2].words.findIndex(function(w){return w[0].indexOf(r[0])==0});var c=H('div','o chip','<b>'+r[0]+'</b>'+r[1]+'<i>'+r[2]+'</i>');c.style.top=(440+k*122)+'px';var t0=wi>=0?G[GI.g2].words[wi][1]-.05:GS('g2')+k*.9;reg(c,t0,GE('g3')+.2,function(t,el){var a=eo(u(t,t0,t0+.3));el.style.opacity=a*(1-eo(u(t,GE('g3')-.3,GE('g3')+.2)));el.style.transform='translateX('+((1-a)*-60)+'px)'})});
+/* year strip (g4..g11): 20 Mar -> 14 Apr, sun travels, 24 deg bracket, drift, moon pin, +-1 fuzz */
+var st=H('div','o','', 'left:150px;top:1010px;width:768px;height:290px;');var NS='http://www.w3.org/2000/svg';
+st.innerHTML='<svg xmlns="'+NS+'" width="768" height="290" viewBox="0 0 768 290" style="overflow:visible"><rect x="0" y="0" width="768" height="290" rx="22" fill="#0B1F26" fill-opacity=".72" stroke="#FFD27A" stroke-width="2.5"/><line x1="40" y1="120" x2="728" y2="120" stroke="#F4EFE6" stroke-opacity=".5" stroke-width="3"/><g id="sTicks"></g><g id="sPins"></g><rect id="sFuzz" x="0" y="96" width="50" height="48" rx="8" fill="#A9BEFF" fill-opacity=".35"/><circle id="sSun" cx="40" cy="120" r="19" fill="#FF7A1A"/><path id="sBr" d="" fill="none" stroke="#FFD27A" stroke-width="4"/><text id="sBt" x="384" y="215" fill="#FFD27A" font-family="ND" font-weight="700" font-size="36" text-anchor="middle"></text><text id="sNt" x="384" y="262" fill="#F4EFE6" font-family="ND" font-weight="700" font-size="28" text-anchor="middle"></text></svg>';
+ov.appendChild(st);
+var X0=40,X1=728,DAY=(X1-X0)/25;function X(d){return X0+DAY*d}
+(function(){var tk=st.querySelector('#sTicks');for(var d=0;d<=25;d++)tk.innerHTML+='<line x1="'+X(d)+'" y1="'+(d%5?112:104)+'" x2="'+X(d)+'" y2="'+(d%5?128:136)+'" stroke="#F4EFE6" stroke-opacity=".45" stroke-width="2"/>';
+ var pi=st.querySelector('#sPins');[[0,'20 मार्च','#F4EFE6','sP0'],[18,'7 अप्रैल','#A9BEFF','sP1'],[25,'14 अप्रैल','#FF7A1A','sP2']].forEach(function(p){pi.innerHTML+='<g id="'+p[3]+'" opacity="0"><line x1="'+X(p[0])+'" y1="120" x2="'+X(p[0])+'" y2="60" stroke="'+p[2]+'" stroke-width="4"/><text x="'+Math.min(Math.max(X(p[0]),90),690)+'" y="46" fill="'+p[2]+'" font-family="ND" font-weight="700" font-size="30" text-anchor="middle">'+p[1]+'</text></g>'})})();
+var sSun=st.querySelector('#sSun'),sBr=st.querySelector('#sBr'),sBt=st.querySelector('#sBt'),sNt=st.querySelector('#sNt'),sFz=st.querySelector('#sFuzz');
+function P(id){return st.querySelector('#'+id)}
+reg(st,GS('g4'),GE('g11')+.2,function(t,el){
+ var ts=GS('g4'),a=eo(u(t,ts,ts+.4));el.style.opacity=a*(1-eo(u(t,GE('g11')-.2,GE('g11')+.2)));
+ var tEq=WS('g5',6),tM=GS('g5')+.2;P('sP0').setAttribute('opacity',eo(u(t,tEq-.3,tEq)));
+ var run=eo(u(t,GS('g6'),GE('g7')-.4));  /* sun travels 0->25 d while the tilt is explained */
+ var sx=t<GS('g6')?(t<tM?X(25):X(25)):X(25*run);
+ if(t<GS('g5')){sSun.setAttribute('cx',X(25));}else if(t<GS('g6')){sSun.setAttribute('cx',X(25));}else sSun.setAttribute('cx',X(25*run)+0);
+ /* g4: sun sits on 14 Apr pin */ P('sP2').setAttribute('opacity',eo(u(t,GS('g4')+.5,GS('g4')+.9)));
+ var br=eo(u(t,WS('g7',3),WS('g7',3)+.6));sBr.setAttribute('d',br>0?'M'+X(0)+' 150 v18 H'+(X(0)+(X(25)-X(0))*br)+' v-18':'');
+ sBt.textContent=br>.9?'≈ 24 दिन  ·  ≈ 24°':'';
+ var dr=u(t,GS('g8'),GE('g8'));sNt.textContent=t>=GS('g8')&&t<GS('g9')?'हर ~70 साल: 14 अप्रैल +1 दिन (गणना)':t>=GS('g10')?'पंचांग अलग-अलग: ±1 दिन':'';
+ P('sP1').setAttribute('opacity',eo(u(t,GS('g9')+.3,GS('g9')+.7)));
+ sFz.setAttribute('x',X(18)-27);sFz.setAttribute('fill-opacity',.35*eo(u(t,GS('g10')+.2,GS('g10')+.6))*(.7+.3*Math.sin(t*6)))});
+/* captions (plain, small) */
+var cap=H('div','o cap');ov.appendChild(cap);ACT.push({el:cap,t0:0,t1:DUR,upd:function(t,el){var gi=-1;for(var i=0;i<G.length;i++)if(t>=G[i].start-.05&&t<=G[i].end+.4)gi=i;if(gi<0||G[gi].id=='g12'){el.style.display='none';return}var g=G[gi];if(el.dataset.g!=g.id){el.dataset.g=g.id;el.innerHTML=g.words.map(function(w){return '<span>'+w[0]+'</span>'}).join(' ')}g.words.forEach(function(w,i){el.children[i].className=t>=w[2]?'done':t>=w[1]?'on':''})}});
+/* end card (g12) with the nerdlogic logo (NOT a personal photo) */
+var end=H('div','o','');end.id='end';end.innerHTML='<div class="logo"><img src="nerdlogic-logo.jpg"></div><div class="h">nerdlogic.co</div><div class="row"><div class="btn">LIKE</div><div class="btn">SHARE</div><div class="btn">SUBSCRIBE</div></div><div class="l">नया साल कई, सूरज एक ☀</div>';
+reg(end,GS('g12')-.1,DUR+1,function(t,el){var a=eo(u(t,GS('g12')-.1,GS('g12')+.3));el.style.opacity=a;var lg=el.children[0];lg.style.transform='scale('+(1+.04*Math.sin((t-GS('g12'))*4)).toFixed(3)+')';Array.prototype.forEach.call(el.children[2].children,function(b,i){var s=eo(u(t,GS('g12')+.6+i*.5,GS('g12')+1+i*.5));b.style.opacity=s;b.style.transform='scale('+(.8+.2*s)+')'});})
+window.__seek=function(t){t=Math.max(0,Math.min(DUR,t));ACT.forEach(function(a){var on=t>=a.t0-.02&&t<=a.t1;a.el.style.display=on?'block':'none';if(on)a.upd(t,a.el)});return updPl(t)};
+document.fonts.load('700 40px ND','अप्रैल').then(function(){return document.fonts.load('700 40px NL','nerdlogic.co')}).then(function(){return document.fonts.ready}).then(function(){return Promise.all(PL.map(function(p){return new Promise(function(r){if(p.v.readyState>=1)r();else p.v.addEventListener('loadedmetadata',r,{once:true});setTimeout(r,15000)})}))}).then(function(){return window.__seek(0)}).then(function(){window.__ready=true});
+</script></body></html>
