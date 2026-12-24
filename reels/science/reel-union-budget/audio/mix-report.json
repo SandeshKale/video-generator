@@ -3,10 +3,10 @@
  "true_peak": -1.9,
  "has_voice": true,
  "voice_over_rest_db": {
-  "median": 26.9,
-  "p10": 19.1,
-  "min": 7.7,
-  "n": 177
+  "median": 26.5,
+  "p10": 19.7,
+  "min": 10.4,
+  "n": 178
  },
  "auditioned": false
 }

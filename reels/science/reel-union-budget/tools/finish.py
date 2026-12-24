@@ -50,21 +50,21 @@ for k in range(int(DUR / beat)):                                                
     if tb > 57.4: break
     if k % 4 == 0: put(music, dha(.5, .28), tb)
     if k % 4 == 2: put(music, dha(.35, .15), tb)
-SLOT = 2.5
+BND = json.load(open(R + '/site/bnd.json')) if os.path.exists(R + '/site/bnd.json') else [i * 2.5 for i in range(25)]   # variable picture cuts (tools/make_bnd.py)
 _ve = np.abs(voice); _av = uniform_filter1d(_ve, int(.05 * SR)) > _ve.max() * .012   # voice-active mask for placing cut sounds
 for i in range(1, 24):
-    t_c = i * SLOT; seg = _av[int((t_c - .35) * SR):int((t_c + .15) * SR)]; busy = seg.mean() > .25
-    put(sfx, fx['pro_tap_soft'], t_c - .01, .12 if busy else .3)
-    if not busy: put(sfx, fx['whoosh_fast_crisp'], t_c - .28, .12)   # every 2.5 s picture cut
+    t_c = BND[i]; seg = _av[int((t_c - .35) * SR):int((t_c + .15) * SR)]; busy = seg.mean() > .25
+    put(sfx, fx['pro_tap_soft'], t_c - .07, .04 if busy else .16)
+    if not busy: put(sfx, fx['whoosh_fast_crisp'], t_c - .28, .07 if i % 2 else 0)   # whoosh on every second quiet cut only (earshot: too many salient hits)   # every picture cut
 put(sfx, fx['cut_hit_rumble'], .05, .35)                                             # hook slip lands
-put(sfx, fx['mallet_marimba'], wt('g1', 8), .45)                                     # total lands on "53"
+put(sfx, fx['mallet_marimba'], wt('g1', 13), .45)                                     # total lands on "53"
 for g, i in (('g4', 14), ('g6', 9), ('g8', 7)): put(sfx, fx['pro_sub_drop_soft'], wt(g, i) + .12, .2)   # stamps: ~99, 26 slides out, ~23
 for g, i in (('g3', 0), ('g7', 3)): put(sfx, fx['hover_tick_mid'], wt(g, i) + .1, .3)   # counters start
 put(sfx, fx['pro_pop_in_round'], wt('g6', 3) + .1, .2)                                   # Rs 100 strip appears
 put(sfx, fx['reverse_swell_short'], wt('g6', 0) - .6, .14)                           # "asli twist"
 put(sfx, fx['fit_bell_small_bell'], wt('g5', 5), .35)                                # "nakad nahin"
 put(sfx, fx['pro_shimmer_m2'], wt('g9', 0), .3)                                      # the question
-put(sfx, fx['logo_sting_soft_bloom'], 23 * SLOT + .05, .55)                          # end card
+put(sfx, fx['logo_sting_soft_bloom'], BND[23] + .05, .55)                          # end card
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .012).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
 m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .78 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
 sfx_d = sfx * (1 - .985 * np.minimum(1, 2.2 * uniform_filter1d(act, int(.12 * SR)))); sfx_d[int((G[ORDER[-1]]['end'] + .2) * SR):] = sfx[int((G[ORDER[-1]]['end'] + .2) * SR):]

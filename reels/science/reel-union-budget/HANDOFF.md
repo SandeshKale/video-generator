@@ -13,13 +13,13 @@ This session couldn't reach huggingface.co (voice and QA models), and Playwright
    - Gates: `python3 voice/coverage_gate.py` (Whisper coverage 0.93–1.08 on every group) and `python3 voice/pron_check.py`.
    - At 2.9 words/s every group fits its slot with 0.2–0.4 s to spare. If a group overruns its window at speed 1.0, trim words; never speed up.
 3. **Ear-check flags** (listen to each one in the voiced file): तिरपन लाख करोड़, एक सौ अड़तालीस करोड़, छत्तीस हज़ार, निन्यानवे, छब्बीस, चौदह लाख करोड़, तेईस, ब्याज, कर्ज़, उधारी, क़ीमत, ट्विस्ट, ख़र्च, केंद्र, नकद, नर्डलॉजिक डॉट को. Numbers must be heard exactly as shown on screen (₹53, 148, ₹36,200 as "लगभग छत्तीस हज़ार", ₹99, ₹26, ₹14 लाख करोड़, ₹23).
-4. **Caption timing.** `python3 tools/make_timing.py` → `site/timing.js` from the real timeline. Counters and stamps cue on spoken words via `WS(group, index)` (cap-token indexes). If the real voice moves a group across a 2.5 s slot boundary, nudge the `cue()` times in `site/index.html` so each number lands on its word.
+4. **Caption timing.** `python3 tools/make_timing.py` → `site/timing.js` from the real timeline. Counters and stamps cue on spoken words via `WS(group, index)` (cap-token indexes). The picture cuts are variable and land on word onsets: after any voice change run `python3 tools/make_bnd.py` (it reads `site/keys.json`; refresh that with `bun tools/_keys.mjs`), then re-render. `tools/finish.py` reads `site/bnd.json` for the cut SFX.
 5. **Render.** `bun ../../../scripts/render.mjs site out/page.mp4`, then `python3 tools/finish.py out/page.mp4 reel.mp4`. The delivered file must be **1080×1920, 30 fps, exactly 60.00 s, stereo, -14 LUFS** (music-only test was -14.3 LUFS / -1.1 dBTP; re-check with voice), faststart. Check with `ffprobe` (size, rate, duration, channels) and `ffmpeg -af ebur128`.
-6. **Eyes-on QA** (one frame per 2.5 s slot with `tools/shots.mjs`, plus `tools/motion_gate.py` on the delivered MP4, `tools/overlay-lint.mjs`, `tools/text-audit.mjs`, `tools/pixel-safe.mjs`):
+6. **Eyes-on QA** (one frame per slot with `tools/shots.mjs`, plus `tools/motion_gate.py` on the delivered MP4, `tools/overlay-lint.mjs`, `tools/text-audit.mjs`, `tools/pixel-safe.mjs`):
    - Devanagari shaping in Martel and Kalam (पूंजीगत, ख़र्च, क़ीमत, ट्विस्ट, स्रोत, सब्सक्राइब, कर्ज़, ब्याज, बाँटो) and the ₹ sign in every font.
    - Safe zones: overlays x 150–930, y 150–1480; captions y 1344–1476.
    - Every number readable on mute and animating (counters, odometer stamp, the ₹100 strip split).
-   - Motion in every slot; a scene change on every 2.5 s cut.
+   - Motion in every slot; a scene change on every cut (1.9-3.5 s, on word onsets).
    - **shot09** (slots 10 and 20): the top shelf band is blurred (`band:820`); no pseudo-text readable.
    - **shot15** (slot 18): locomotive lettering stays soft.
    - **shot17** (slots 19 and 23): scaled and offset to crop the cow's head on the right. If it still shows, accept it or raise `ox`.
