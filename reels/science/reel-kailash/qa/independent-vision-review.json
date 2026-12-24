@@ -1,0 +1,289 @@
+{
+ "shot02.webm": {
+  "reviewer": "independent reviewer (Claude vision)",
+  "sha256": "a07e62b06dd1adad0522ded45d9755b10c88426309aaad9a771f8a2a40b78ddf",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot03.webm": {
+  "reviewer": "independent reviewer (Claude vision)",
+  "sha256": "4c2180f2458b03db3af96db4465f7cc2f7b40233021520250cf4eb20cfe9d077",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": false,
+    "na": false,
+    "note": "RE-ROLL: start (wide aerial ridge) vs mid/end (different close sunset peak): morph/implicit cut inside clip, geometry and light change."
+   }
+  }
+ },
+ "shot05s.webm": {
+  "reviewer": "independent reviewer (Claude vision)",
+  "sha256": "a9c332721c098c2f582a1c8bbaee0442790371c659c01fe6b31ea9c6004ba9c8",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "minor: horn tips/head soften at 4.25s"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "minor: hooves smeared at 0.08s/3.8s but contact with shore ok"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot08.webm": {
+  "reviewer": "independent reviewer (Claude vision)",
+  "sha256": "d37ed0621c8f6c474c93023cc0eb3a3c7f829aa00fc7f0daa80b3eb5647d23ff",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot10.webm": {
+  "reviewer": "independent reviewer (Claude vision)",
+  "sha256": "088c8537d580ed773180eb2344d8650112596262310513b39c6b71e03141aadf",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot11.webm": {
+  "reviewer": "independent reviewer (Claude vision)",
+  "sha256": "7ee752260e527b2432a084401af298f9d8b029a3793035b993ca4321b8f6f6a8",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "minor: start wide scene to close peak by end is a big camera move; acceptable but glacier geometry shifts"
+   }
+  }
+ },
+ "shot12.webm": {
+  "reviewer": "independent reviewer (Claude vision)",
+  "sha256": "3909b07a557e18451c2ee5f007da7a89aa6193457666902cc9dceb3213a6ffa4",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ }
+}

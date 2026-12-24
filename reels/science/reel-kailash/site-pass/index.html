@@ -287,7 +287,7 @@ window.__seek = function (t) {
   var s0 = sec(scn), ts = t - s0[2], rl = oRul(0, 0, 0, 0, 0, null), wind = 1;
   if (scn === 'A') {
     var tE = wf('g1', 'एवरेस्ट'), tN = wf('g1', '2,200|2,200'), tF = wf('g1', 'कैलाश');
-    clip('03', 1, t, 0, s0[3], .1, fit('A', 5.8), 1.0, 1.14, 0, 0, 20, -20, 1.0, 1.05); dimA = .08;
+    clip('03', 1, t, 0, s0[3], 1.5, fit('A', 4.4), 1.0, 1.14, 0, 0, 20, -20, 1.0, 1.05); dimA = .08;
     var e0 = t < .01 ? 1 : eo(u(t, 0, .3));
     show(A.l1, e0, 0); show(A.l2, e0, 0, 1 + (t > tN ? .05 * Math.sin(u(t, tN, .5) * Math.PI) : 0)); show(A.l3, t < .01 ? 1 : eo(u(t, .15, .3)), 0); show(A.tag, eo(u(t, wf('g1', 'कोई|कैलाश') - .1, .4)), (1 - eo(u(t, wf('g1', 'कोई|कैलाश') - .1, .4))) * 14); show(A.fn, eo(u(t, .6, .5)));
     var chA = H_KL + (H_EV - H_KL) * eio(u(t, wf('g1', 'छोटा') - .6, 1.2)), gA = Math.max(clamp((chA - 8000) / 300, 0, 1), clamp((7300 - chA) / 300, 0, 1));
