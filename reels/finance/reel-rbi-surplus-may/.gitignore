@@ -1,0 +1,5 @@
+audio/takes/
+audio/*.wav
+audio/ov/
+node_modules/
+*.log
