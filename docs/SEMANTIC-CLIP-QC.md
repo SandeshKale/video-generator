@@ -42,3 +42,18 @@ Review file: `{"<clip name | stem | path>": {"reviewer": "…", "sha256": "…(o
 ## Tested example (23 Dec 2026)
 `docs/semantic-clip-qc-example/` holds the output for `raman-shot05.mp4` (the prism clip of the Raman reel): `contact-sheet.png`, `review-prompt.md`, `review.json`, `semantic_qc.json` (verdict `PASS`). The review in that example was made by Claude from the contact sheet; it is a demonstration of the format, the clip is not shipped from here.
 Negative paths checked: a synthetic frozen clip → `RE-ROLL` (motion), an item with `ok:false` → `RE-ROLL` with the note as the reason, a review with a different sha256 → `PENDING_REVIEW`, an unanswered item → `PENDING_REVIEW`, a corrupt file → `RE-ROLL` (probe), missing file / empty directory / missing ffmpeg → exit 3 with a clear message.
+
+## Used windows, batches and failure handling (added 24 Dec 2026 after sweeping 144 clips)
+- **`--window CLIP=START-END`** (repeatable): judge only the part the cut uses, e.g. `--window shot05.mp4=1.0-3.4`. Motion checks and the START / MID / END / fast frames come from inside the window, times in the report stay in the clip's own timeline, and `used_window_s` is recorded. Use it whenever an assembly trims a clip (every clip in Cold Supermoon and Dune is used from 1.0 s). A defect outside the window is not counted, so read the build's own clip map for the real window; do not guess.
+- **Batches:** each clip gets its own output folder (`shot01-mp4`, `shot01-webm`, or a short path hash when stems repeat in different folders), so same-named files no longer overwrite each other. A clip that crashes the analysis becomes a RE-ROLL with the reason instead of aborting the batch.
+- **Short clips (under about 1 s)** are supported: frame times are clamped into the clip and the last frame is used as a fallback.
+- **Review depth is part of the evidence.** `reviewer` in the review JSON should say how the pictures were looked at (contact sheet vs 1:1). A contact-sheet-only review is a gross-defect check, not a 1:1 clearance.
+- Tests: `python3 -m unittest discover -s tests -v`.
+
+## Earshot gate: `scripts/earshot_gate.py`
+```bash
+python3 scripts/earshot_gate.py reel.mp4 --out qa/earshot-mix.json                # final mix of a video (audio extracted, sync checked against the picture)
+python3 scripts/earshot_gate.py audio/voice_60s.wav --stem --out qa/earshot-voice.json   # narration only: "no music" / "mono" findings are expected
+python3 scripts/earshot_gate.py --parse qa/earshot-final-mix.txt                  # parse a saved `earshot critique` report, run nothing
+```
+Status `PASS` (exit 0: launch-grade, 0 critical, 0 major), `CLOSE` (2), `FAIL` (1), `UNAVAILABLE` (3). **UNAVAILABLE is never a pass:** it means earshot, its Python packages (torch, transformers, librosa, pyyaml) or the models could not run, so nothing was heard. In that case report "earshot not run", not a result. If a package is missing, install it into a side folder and pass `--pythonpath DIR` (or set `EARSHOT_PYTHONPATH`). A run takes about 75-100 s. Voice QC by earshot is the user's accepted gate (23 Dec); it is a measurement, not a human listen, and the report should say so.

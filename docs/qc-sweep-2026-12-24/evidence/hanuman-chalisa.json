@@ -1,0 +1,179 @@
+{
+ "schema": "qc_sweep_evidence/1",
+ "reel": "hanuman-chalisa",
+ "summary": {
+  "clips": 12,
+  "PASS": 11,
+  "RE-ROLL": 1,
+  "PENDING_REVIEW": 0
+ },
+ "review_depth": "Claude, MID/FAST/END frames at ~170 px per frame (3-up montage), gross-defect level only, NOT 1:1",
+ "clips": [
+  {
+   "clip": "5b948ed6-01-hook-sun-pullback.mp4",
+   "sha256": "7b77d9b7fc184e60752653b7f9fb7d5a40e8557f627ddb1b3ac3b2b5c938d977",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "5e488aa9-07-payoff-village-dawn.mp4",
+   "sha256": "049516cc230fcad409ec155860446d8b90a4007bd35843d7dd8013feb377586e",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [
+    "hard_jump: abrupt frame jump(s) at 5.0 s: possible cut or morph inside the clip, inspect START/MID/END"
+   ],
+   "failed_items": {}
+  },
+  {
+   "clip": "706c94e3-03-verse-hanuman-leap.mp4",
+   "sha256": "4acfd64d4773f5d9ca977601b5f180f028b4a2296aa206e304d172decaf4b9ba",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "b5c52d15-05-modern-value-line.mp4",
+   "sha256": "7f779a325c5f5e84f6f2a563a628cb1013047b9fe731fce1fcf4f4f5a5410de1",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [
+    "black_bars: uniform dark edge band(s): top, bottom, left (letterbox / pillarbox or burned border), crop at assembly"
+   ],
+   "failed_items": {}
+  },
+  {
+   "clip": "d41877fb-04-calculation-road.mp4",
+   "sha256": "713d09b5e8fe54947af37f21501b1106ca736255c281af507c0858cc433ef271",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [
+    "black_bars: uniform dark edge band(s): top (letterbox / pillarbox or burned border), crop at assembly"
+   ],
+   "failed_items": {}
+  },
+  {
+   "clip": "d8cb9211-06-sun-size-earths.mp4",
+   "sha256": "85c1cad1722ed88708cb20d3df61cfd0e6ec1399e5a499321f90283cf7dd52af",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "fb6f2e4e-02-stakes-manuscript-observatory.mp4",
+   "sha256": "dd0f6d4356d157f4d157fa3ce47001b4f328060e77f6e5374897b4ab831cb577",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Temporal consistency / morphing: dissolve / double exposure between manuscript and observatory inside the clip (0.08 s)"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {
+    "temporal_morphing": "dissolve / double exposure between manuscript and observatory inside the clip (0.08 s)"
+   }
+  },
+  {
+   "clip": "0dc771b1-06-sun-size-earths-v2.mp4",
+   "sha256": "f0f2cefb384d658a3d685c1b9f260dd34ed06663fe8bcc80eb65f590d5d64aec",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "7800ebc4-04-calculation-road-v2.mp4",
+   "sha256": "f7cf594af2d51ca80161d1d1648c586dbed20a7a212fa5ae5398c10c6faa2348",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "adbd5591-03-verse-hanuman-leap-v2.mp4",
+   "sha256": "6d75e4a2b525862e6ddd5369fe680df57a1924e04a5e668f295f8c3492719dbe",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "8b5a726a-06-sun-size-earths-v3.mp4",
+   "sha256": "d97cae3c30f866a149a46623eb11b6a5449303f7cf1c267783f4aca7999cb3ea",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "a72232f3-04-calculation-road-v3.mp4",
+   "sha256": "b9cf2f6974d9d8af32cab6390ad7659ca288b10406c48b93668e11c693b84852",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {}
+  }
+ ],
+ "earshot_mix": {
+  "status": "PASS",
+  "verdict": "launch-grade",
+  "counts": {
+   "critical": 0,
+   "major": 0,
+   "minor": 3
+  },
+  "metrics_in_range": [
+   20,
+   23
+  ],
+  "fix_first": []
+ }
+}

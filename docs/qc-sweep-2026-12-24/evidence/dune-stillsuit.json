@@ -1,0 +1,230 @@
+{
+ "schema": "qc_sweep_evidence/1",
+ "reel": "dune-stillsuit",
+ "summary": {
+  "clips": 12,
+  "PASS": 5,
+  "RE-ROLL": 7,
+  "PENDING_REVIEW": 0
+ },
+ "review_depth": "Claude, contact sheet, ~250 px per frame (2-up)",
+ "clips": [
+  {
+   "clip": "shot01.mp4",
+   "sha256": "d3e9c24775eb434c64cca03bbde3b7f963c778f4ce0548b62b9958d7a3587d6b",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot02.mp4",
+   "sha256": "8f840bb6709db6723cc8ecbca655ffc1212a0d22d4f73d4b6a4f683fbc401a98",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot03.mp4",
+   "sha256": "6f001e8c319a1dd7c125c6b0765e012983c2ded08edee5ff3b60c46055721002",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: animated from a CC BY photo of a real person (reel caption.md section 7 flags it); creator decision pending"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "animated from a CC BY photo of a real person (reel caption.md section 7 flags it); creator decision pending"
+   }
+  },
+  {
+   "clip": "shot05.mp4",
+   "sha256": "e0ceafc91499a3ead0faf062c7190803b1a5beb59641f86f8fc2def2c4e40892",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot07.mp4",
+   "sha256": "5c8c8ebb36c14ba7262df7cdc95743b872019692e53eec412eb7e6699523db19",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot09.mp4",
+   "sha256": "a915baee7180f808ce519ba26795460887ed06a2a9e361efef2d0528d99f99cb",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: static ISS photo with a push-in: clouds and arrays frozen, no independent motion (stills/Ken Burns rule)"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [
+    "black_bars: uniform dark edge band(s): top (letterbox / pillarbox or burned border), crop at assembly"
+   ],
+   "failed_items": {
+    "ultrarealism": "static ISS photo with a push-in: clouds and arrays frozen, no independent motion (stills/Ken Burns rule)"
+   }
+  },
+  {
+   "clip": "shot12.mp4",
+   "sha256": "b8e7660fe1ae34f646ad7b81babbb306ca3b8a157d77876c6ffb92e7549a1a48",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: animated from a NASA astronaut photo: real person; creator decision pending (caption.md flags it)"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "animated from a NASA astronaut photo: real person; creator decision pending (caption.md flags it)"
+   }
+  },
+  {
+   "clip": "shot14.mp4",
+   "sha256": "626d4014ed4517659887605ff67dfa9fecc5501fd7a790c84d229216688fc30c",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: hard-edged clipped white oval sun, no flare or halo, reads synthetic; used 1.0-3.07 s"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "ultrarealism": "hard-edged clipped white oval sun, no flare or halo, reads synthetic; used 1.0-3.07 s"
+   }
+  },
+  {
+   "clip": "shot15.mp4",
+   "sha256": "72da398154db1c523afff2026169cde54462a7be741c16dc5fabe1d778a1a95f",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: animated from a CC BY photo of a real person (caption.md flags it)"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "animated from a CC BY photo of a real person (caption.md flags it)"
+   }
+  },
+  {
+   "clip": "shot17.mp4",
+   "sha256": "2d9d1531dd9c758592bc88963437c2ee8886b308c12f06623a2a827c37040466",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: animated from a NASA astronaut photo: real person (caption.md flags it)"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "animated from a NASA astronaut photo: real person (caption.md flags it)"
+   }
+  },
+  {
+   "clip": "shot20.mp4",
+   "sha256": "5f543d0852879b34aa8e7d64a4f835462142dfb9a198764ba76e66562180f373",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: billboard with a portrait and half-legible Devanagari-like text visible for the whole used window 1.0-3.97 s"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "billboard with a portrait and half-legible Devanagari-like text visible for the whole used window 1.0-3.97 s"
+   }
+  },
+  {
+   "clip": "shot22.mp4",
+   "sha256": "da7735bb25ec210ff72cfbea59095e9a0a83eb58817f5833e74f1fbbc3b685d2",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  }
+ ],
+ "earshot_mix": {
+  "status": "CLOSE",
+  "verdict": "close",
+  "counts": {
+   "critical": 0,
+   "major": 2,
+   "minor": 2
+  },
+  "metrics_in_range": [
+   19,
+   23
+  ],
+  "fix_first": [
+   {
+    "severity": "major",
+    "text": "the final moment sits 7.2 LU below the body: end on a logo sting / hit at the last visual event (0:54.00) instead of fading away (refs -2.2 LU .. 5.6 LU)"
+   },
+   {
+    "severity": "major",
+    "text": "too many salient hits (1.88/s, refs 0.10 /s .. 1.66 /s): keep the biggest for reveals, soften the rest by 3-6 dB"
+   }
+  ]
+ },
+ "earshot_voice_stem": {
+  "status": "CLOSE",
+  "verdict": "needs work",
+  "counts": {
+   "critical": 0,
+   "major": 1,
+   "minor": 3
+  },
+  "metrics_in_range": [
+   17,
+   22
+  ],
+  "fix_first": [
+   {
+    "severity": "major",
+    "text": "3.2 s of dead air after the sound ends at 0:56.75: trim the picture or let the final sting ring out over the end card (refs 0.02 s .. 1.90 s)"
+   },
+   {
+    "severity": "minor",
+    "text": "the mix is mono (identical left and right channels; refs -14.5 dB .. -5.0 dB): use stereo music and ambience, pan SFX with the motion"
+   },
+   {
+    "severity": "minor",
+    "text": "thin bottom: add a sub layer (sub drop or kick) under reveals, or pick music with real low end (-41.5 dB share, refs -16.2 dB .. -4.1 dB)"
+   },
+   {
+    "severity": "minor",
+    "text": "realness is uncertain (p_real 0.76; real or pro-produced sound scores >= 0.77); lowest-scoring 4 s windows: 0:08.00-0:12.00 (0.56), 0:32.00-0:36.00 (0.56), 0:56.00-1:00.00 (0.27): if the film should sound recorded or produced, find and replace the layer that sounds synthetic; judge each stem with `earshot realness stem.wav` (a finished mix is harder to judge than its sources)"
+   }
+  ],
+  "notes": [
+   "ignored for a stem: [critical] music is heard in only 0% of 5 s windows (refs 67% .. 100%); no music at 0:00.00-1:00.00: "
+  ]
+ }
+}

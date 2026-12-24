@@ -1,0 +1,201 @@
+{
+ "schema": "qc_sweep_evidence/1",
+ "reel": "rbi-repo-hike",
+ "summary": {
+  "clips": 12,
+  "PASS": 10,
+  "RE-ROLL": 2,
+  "PENDING_REVIEW": 0
+ },
+ "review_depth": "Claude, MID/FAST/END frames at ~170 px per frame (3-up montage), gross-defect level only, NOT 1:1",
+ "clips": [
+  {
+   "clip": "shot01.mp4",
+   "sha256": "3eee6c699803849b4e46d6acbfbf644c33818181c5aeb77a9a685db3f78435da",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot02.mp4",
+   "sha256": "789d23098d49cdb2e3c9e60a44b1b1a2554360e893f8d30aa02b5660827eb590",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot03.mp4",
+   "sha256": "f9d816fcfafdc7a130f5a196ae86300446b292a9f997901c2b07269cea88e1e1",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot05.mp4",
+   "sha256": "48d8b57e1f8643a9fab1c7dd4c320cdaebe29b7ecf23c191377160446deea42b",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot07.mp4",
+   "sha256": "b7762397b131e7393f691ae7590fa6af16ea129565a33805bb3e67667745344a",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: legible rupee-note text and serial-number digits (\"5654\"), denomination visible"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "legible rupee-note text and serial-number digits (\"5654\"), denomination visible"
+   }
+  },
+  {
+   "clip": "shot08.mp4",
+   "sha256": "3beb940ec3ffc6f7f78c9fc9751b1d456937486534d6be252d86894f8f22f187",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot09.mp4",
+   "sha256": "203c57c377e92002d59c872394c2b37f5889ea51422696c488049a9cefda91da",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot12.mp4",
+   "sha256": "bb6a7dcd1661c48ebf3d04ca346629c956a753d183882edb769739232bc76665",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot15.mp4",
+   "sha256": "3a6dcd2d58642007c5a8ba1b7612f53122cde82ed8c876835a5e4df19a898b4e",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: tractor brand badge visible on the grille"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "tractor brand badge visible on the grille"
+   }
+  },
+  {
+   "clip": "shot18.mp4",
+   "sha256": "a728eff00486d7bddc0ee0d8c4d7ce9995d8d34f756a5dad3f845d02ab0055d3",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot20.mp4",
+   "sha256": "eacfc9c355634f5482dc179707cabc8560953d83e80766f0da2833b2037d15bb",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot22.mp4",
+   "sha256": "f515b5d9298181d4946dda68e9510c07f2fe80d812677a25b680ad6a525e8921",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  }
+ ],
+ "earshot_mix": {
+  "status": "PASS",
+  "verdict": "launch-grade",
+  "counts": {
+   "critical": 0,
+   "major": 0,
+   "minor": 2
+  },
+  "metrics_in_range": [
+   21,
+   23
+  ],
+  "fix_first": []
+ },
+ "earshot_voice_stem": {
+  "status": "PASS",
+  "verdict": "needs work",
+  "counts": {
+   "critical": 0,
+   "major": 0,
+   "minor": 2
+  },
+  "metrics_in_range": [
+   19,
+   22
+  ],
+  "fix_first": [
+   {
+    "severity": "minor",
+    "text": "the mix is mono (identical left and right channels; refs -14.5 dB .. -5.0 dB): use stereo music and ambience, pan SFX with the motion"
+   },
+   {
+    "severity": "minor",
+    "text": "thin bottom: add a sub layer (sub drop or kick) under reveals, or pick music with real low end (-42.9 dB share, refs -16.2 dB .. -4.1 dB)"
+   }
+  ],
+  "notes": [
+   "ignored for a stem: [critical] music is heard in only 0% of 5 s windows (refs 67% .. 100%); no music at 0:00.00-1:00.00: "
+  ]
+ }
+}

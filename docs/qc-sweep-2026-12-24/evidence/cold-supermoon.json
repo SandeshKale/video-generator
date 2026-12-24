@@ -1,0 +1,212 @@
+{
+ "schema": "qc_sweep_evidence/1",
+ "reel": "cold-supermoon",
+ "summary": {
+  "clips": 12,
+  "PASS": 10,
+  "RE-ROLL": 2,
+  "PENDING_REVIEW": 0
+ },
+ "review_depth": "Claude, contact sheet, ~250 px per frame (2-up)",
+ "clips": [
+  {
+   "clip": "shot01.mp4",
+   "sha256": "cfc0f19a0c4d7a87de18ff4ef34be9b8989149b478d651d87bb1f1bbe4124dc3",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot02.mp4",
+   "sha256": "0730415a627ead2c3ae8beb9666fd3db711be0e309126799f0eee026745428dd",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot03.mp4",
+   "sha256": "0f25714e311c38a00bf8bb528466019ca2395caeb756546e2f9862e74316aa35",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [
+    "black_bars: uniform dark edge band(s): top (letterbox / pillarbox or burned border), crop at assembly"
+   ],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot05.mp4",
+   "sha256": "5212ef0fca1936e9d72189d5586f1ab34b8058d55597afc1c7cfd2ce1f87f657",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [
+    "black_bars: uniform dark edge band(s): top, right (letterbox / pillarbox or burned border), crop at assembly"
+   ],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot07.mp4",
+   "sha256": "c3e985a4620746b4aac40c7edbe67e9a065479857fa7a2ebefc4f2cf9d6592a9",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot09.mp4",
+   "sha256": "2530729b909afbf4f432f4705b536349638bb7b2ef9a40b6eed56e752d61374e",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: photo with zoom (no independent motion); source and rights unconfirmed. NOT USED: replaced by a NASA SVS render in the cut"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [
+    "black_bars: uniform dark edge band(s): bottom (letterbox / pillarbox or burned border), crop at assembly"
+   ],
+   "failed_items": {
+    "ultrarealism": "photo with zoom (no independent motion); source and rights unconfirmed. NOT USED: replaced by a NASA SVS render in the cut"
+   }
+  },
+  {
+   "clip": "shot12.mp4",
+   "sha256": "f8c7926a4782210994eb1651caabeb44ef16ae03f262add2bed5a5b763990de9",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot14.mp4",
+   "sha256": "74d5b8102232aa3e5b880f9431a65de656c3d193d70598d9d38862c121c7ac25",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot15.mp4",
+   "sha256": "69fc17d09a2b5cde0519d8f876171ff315369d67ff7a010d8885d296d6c35aa7",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot17.mp4",
+   "sha256": "4c605a9059a9311bc0816b6dd4bf44e46a6bdabd98fce1f44719a76d2641cec3",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot20.mp4",
+   "sha256": "fca12fe901e6aac7a75751cd1630f3cf7f223f37111bfb2c6e9cd5a83a812ed1",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot22.mp4",
+   "sha256": "e05ef289fcf2f49a0f6e4bd4ab5d351784f383dcdb174952b06fb52bc3caf328",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Physics: gravity, momentum, optics: Moon swells ~3x while the building grows ~1.3x (impossible optics, undermines a 7.8% claim); window 0-0 s so NOT USED in the cut"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "physics": "Moon swells ~3x while the building grows ~1.3x (impossible optics, undermines a 7.8% claim); window 0-0 s so NOT USED in the cut"
+   }
+  }
+ ],
+ "earshot_mix": {
+  "status": "CLOSE",
+  "verdict": "close",
+  "counts": {
+   "critical": 0,
+   "major": 1,
+   "minor": 2
+  },
+  "metrics_in_range": [
+   20,
+   23
+  ],
+  "fix_first": [
+   {
+    "severity": "major",
+    "text": "too many salient hits (2.13/s, refs 0.10 /s .. 1.66 /s): keep the biggest for reveals, soften the rest by 3-6 dB"
+   }
+  ]
+ },
+ "earshot_voice_stem": {
+  "status": "PASS",
+  "verdict": "needs work",
+  "counts": {
+   "critical": 0,
+   "major": 0,
+   "minor": 2
+  },
+  "metrics_in_range": [
+   19,
+   22
+  ],
+  "fix_first": [
+   {
+    "severity": "minor",
+    "text": "the mix is mono (identical left and right channels; refs -14.5 dB .. -5.0 dB): use stereo music and ambience, pan SFX with the motion"
+   },
+   {
+    "severity": "minor",
+    "text": "thin bottom: add a sub layer (sub drop or kick) under reveals, or pick music with real low end (-41.4 dB share, refs -16.2 dB .. -4.1 dB)"
+   }
+  ],
+  "notes": [
+   "ignored for a stem: [critical] music is heard in only 0% of 5 s windows (refs 67% .. 100%); no music at 0:00.00-1:00.00: "
+  ]
+ }
+}
