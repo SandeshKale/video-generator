@@ -36,3 +36,11 @@ Build-only. Nothing posted. **Self-scored: no independent reviewer was possible*
 - Listen once to "एक दशमलव छह नौ लाख करोड़", "एक दशमलव शून्य सात लाख करोड़" and "नर्डलॉजिक डॉट सी ओ".
 - Check the numbers against RBI's own press release on posting day (`rbi.org.in` is blocked from here; figures come from AIR's full text and press reports).
 - The publish note in `script.json` says to swap the FY27 figure if RBI announces it in late May.
+
+## Independent review round, 24 Dec (fresh read-only subagent, 21 frames; cannot listen)
+Pre-fix scores: Hook 7, Story 8, Motion 7, Voice 8, Mix 8, Polish 7, Realism 6. SHIPPABLE: NO. Blocker: no footage (Realism 6, "the self-score of 7 was generous"); Hook, Motion and Polish also 7.
+Fact check: no mismatch against research/facts.md (split sums ₹4 crore off, disclosed on screen; forex share and +26% labelled "our calculation"; F1 and F6-F9 are tier B).
+Defects fixed after the review: the hook counter now reaches the spoken figure by 0.7 s (it started at ₹1.4 lakh crore); the "बँटवारा" scene shows dashed card slots and labels from its first frame instead of a lone bar; source and footnote lines raised from 22 px to 26 px; the "दुकान नहीं" label and awning moved clear of the source line. Re-rendered, remuxed (60.000 s, same audio), lint 0 issues; frames at 0.1, 0.5, 9.5, 21.2, 24 and 48 s checked. The fixes were not re-reviewed.
+Not fixed: no footage; caption pill briefly shows only "करोड़।" at ~11 s; end card is mostly static; mix minimum 10.0 dB.
+Earshot on the narration stem (voice.wav): "needs work", 13/22, all stem artefacts (no music, mono, level, silence after 49 s) except realness p_real 0.70 (windows 36-44 s: 0.58-0.64). Full mix stays launch-grade (21/23).
+Standing (self, after fixes): Hook 8, Story 8, Motion 8, Voice 8, Mix 8, Polish 8, Realism 6-7. NOT shippable: no real footage.

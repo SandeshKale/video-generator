@@ -107,7 +107,7 @@ function head(eyebrow, line, a, t0, t) {
   if (line) tx(line, 150, 340, { sz: 66, c: CR, mw: 768 });
   x.restore();
 }
-function src(s, a) { tx(s, 540, 1196, { sz: 22, f: 'Nt', w: 700, al: 'center', c: MUT, a: a * .95, mw: 768, min: 17, sh: 0 }); }
+function src(s, a) { tx(s, 540, 1200, { sz: 26, f: 'Nt', w: 700, al: 'center', c: MUT, a: a * .95, mw: 768, min: 20, sh: 0 }); }
 // ---------- scenes ----------
 var SCN = [['A', 'g1'], ['B', 'g2'], ['C', 'g3'], ['D', 'g4'], ['E', 'g5'], ['F', 'g6'], ['G', 'g7'], ['H', 'g8'], ['I', 'g9'], ['J', 'g10']];
 var SB = SCN.map(function (s, i) { return { id: s[0], g: s[1], t0: i === 0 ? 0 : gs(s[1]), t1: i === SCN.length - 1 ? DUR : gs(SCN[i + 1][1]) }; });
@@ -120,7 +120,7 @@ function incomeBar(t, t0, y, hi, a) {                      // total 4.277 lakh c
 }
 function sA(t, S, a) {
   head('22 मई 2026 · RBI की 623वीं बोर्ड बैठक', 'RBI ने सरकार को दिए', a, 0, t);
-  var v = 143294 + 143294 * eo(u(t, 0, 2.1));
+  var v = 240000 + 46588 * eo(u(t, 0, .7));
   tx('₹' + fmtIN(v) + ' करोड़', 534, 478, { sz: 108, w: 800, al: 'center', c: MINT, mw: 740, a: a });
   tx('= ₹2.87 लाख करोड़ · रिकॉर्ड रकम', 540, 550, { sz: 40, al: 'center', c: CR, a: a * eo(u(t, .5, .5)), mw: 768 });
   var P = function (s) { return [262 + 556 * s, 760 - 110 * Math.sin(Math.PI * s)]; };
@@ -149,11 +149,11 @@ function sB(t, S, a) {
   var ps = back(u(t, S + 2.0, .45)); stamp('+26%', 770, 920, '#0F7A4D', a * clamp(ps * 2, 0, 1), -.1, 56);
   // shop crossed out: RBI is not a shop
   var td = wf('g2', 'दुकान'), sp = eo(u(t, td - .2, .4));
-  x.save(); x.globalAlpha *= a * sp; x.translate(262, 1015);
+  x.save(); x.globalAlpha *= a * sp; x.translate(262, 990);
   x.fillStyle = 'rgba(13,51,41,.95)'; rr(-92, -24, 184, 112, 10); x.fill(); x.strokeStyle = CR; x.lineWidth = 4; x.stroke();
   for (var i = 0; i < 6; i++) { x.fillStyle = i % 2 ? CR : COR; x.beginPath(); x.moveTo(-100 + i * 33.3, -64); x.lineTo(-100 + (i + 1) * 33.3, -64); x.lineTo(-100 + (i + 1) * 33.3 - 4, -24); x.lineTo(-100 + i * 33.3 - 4, -24); x.fill(); }
   x.fillStyle = CR; x.fillRect(-18, 18, 36, 70); x.strokeStyle = COR; x.lineWidth = 10; x.lineCap = 'round'; x.beginPath(); x.moveTo(-110, 90 * (1 - eo(u(t, td, .35))) - 70 + 70); x.lineTo(110, -70); x.stroke(); x.restore();
-  tx('दुकान नहीं', 262, 1165, { sz: 34, al: 'center', c: COR, a: a * sp, sh: 0 });
+  tx('दुकान नहीं', 262, 1128, { sz: 34, al: 'center', c: COR, a: a * sp, sh: 0 });
   var f = function (s) { return [500 + 380 * s, 1100 - 60 * Math.sin(s * 6.28)]; }; flow(f, 5, .3, t, MINT, 12, a * sp, true);
   tx('फिर भी कमाई +26%', 500, 1058, { sz: 36, c: CR, a: a * sp, mw: 400, al: 'left', nb: 0 });
   src('स्रोत: RBI आय-विवरण 2025-26 (मीडिया रिपोर्टों के अनुसार) · +26% हमारी गणना', a);
@@ -189,6 +189,8 @@ function sE(t, S, a) {
   var sp = eio(u(t, wf('g5', 'जोखिम|कोष') - .3, .8)), w1 = 768 * 109380 / 395972;
   bar(150, 480, 768 * e - (sp * 8), 74, MINT, a); x.save(); x.globalAlpha *= a * sp; x.fillStyle = INK; x.fillRect(150 + w1 - 4, 470, 8, 100); x.restore();
   x.save(); x.globalAlpha *= a * sp; x.fillStyle = AMB; rr(150, 480, w1 - 4, 74, 10); x.fill(); x.fillStyle = SKY; rr(150 + w1 + 4, 480, 768 - w1 - 4, 74, 10); x.fill(); x.restore();
+  x.save(); x.globalAlpha *= a * e * (1 - sp) * .8; x.setLineDash([12, 10]); x.lineDashOffset = -t * 24; x.strokeStyle = 'rgba(255,182,46,.55)'; x.lineWidth = 3; rr(150, 640, 330, 380, 26); x.stroke(); x.strokeStyle = 'rgba(92,200,255,.55)'; rr(500, 640, 418, 380, 26); x.stroke(); x.restore();
+  tx('जोखिम कोष', 315, 830, { sz: 36, al: 'center', c: AMB, a: a * e * (1 - sp) * .8, mw: 290 }); tx('सरकार को', 709, 830, { sz: 36, al: 'center', c: SKY, a: a * e * (1 - sp) * .8, mw: 350 });
   var dx = sp * 14;
   dark(150 - dx * 0, 640 + 40 * (1 - sp), 330, 380, a * sp, 'rgba(255,182,46,.65)'); dark(500, 640 + 40 * (1 - sp), 418, 380, a * sp, 'rgba(92,200,255,.65)');
   ic('lock', 315, 720, 82, AMB, 1.8, a * sp); tx('जोखिम कोष', 315, 812, { sz: 38, al: 'center', c: AMB, a: a * sp, mw: 290 }); tx('₹1,09,380', 315, 882, { sz: 46, w: 800, al: 'center', c: CR, a: a * sp, mw: 290 }); tx('करोड़', 315, 930, { sz: 34, al: 'center', c: CR, a: a * sp, mw: 290 });
