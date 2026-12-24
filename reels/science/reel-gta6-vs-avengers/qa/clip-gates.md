@@ -1,10 +1,21 @@
-# Physics / realism / contact gate — Grok clips (frames 1/s, 10 per clip, reviewed 5 Dec 2026)
-| Clip | Used for | Gravity / contact | Light & shadow | Scale | Verdict |
-|---|---|---|---|---|---|
-| 01 hook-controller-city | g1 | A giant golden controller rises over a night skyline; dream framing, nothing touches the ground. Labelled "AI VIDEO · चित्रण". | Warm window light, consistent with night. | Impossible object by design (symbolic). | PASS as illustration |
-| 02 stakes-midnight-queue | g2 | Crowd stands on the pavement, feet grounded. Shop-sign text is AI gibberish and the sign is small/unreadable at phone size; no readable brand. | Neon spill on faces and street plausible. | Crowd/shop scale consistent. | PASS (watch faces/hands on frames of the final MP4) |
-| 03 beat-a-vault-gold | g3 | Vault door opens and gold/cash stacks sit on a floor; stacks stable. | Reflections plausible. | Fine. | PASS |
-| 04 beat-b-bars | g4-g6 | Two gold bars rise from the stage floor; the visual ratio at the end is NOT 1.29×, so the to-scale bars are drawn in the overlay and the clip is mood only. | Hard spot highlights consistent. | Symbolic. | PASS (clip not used as data) |
-| 05 beat-c-cinema-hill | g7-g8 | Man stands on grass, shadows long toward camera, feet grounded; turns slowly. | Low sunrise behind the screen, shadows consistent. | Giant curved screen is the "film" metaphor; no Avengers characters. | PASS |
-| 06 payoff-rooftop | g9-g10 | Two friends on a wall-edged rooftop, hands grip the phone, natural laughing; wall contact OK. | Dusk, consistent. | Fine. | PASS |
-No Rockstar / Marvel / Disney marks, characters or logos appear. All generated clips carry the on-screen label "AI VIDEO · चित्रण, असली फ़ुटेज नहीं".
+# Clip gates: physics, realism/contact, character (5 Dec 2026)
+
+**Method.** Each clip was checked on 1 fps contact sheets (10 frames per clip) and full-resolution stills of its first and last frames. All clips are 704×1280, 24 fps, 10.04 s, generated with Grok (watermark bottom right).
+
+**Re-rolls.** No re-roll was possible: this sandbox has no access to the generator. Each failure is handled by cutting the clip to the part that passes.
+
+| Clip | Gravity | Light / shadow | Scale | Grounding / contact | Floating / intersecting | Verdict and use |
+|---|---|---|---|---|---|---|
+| 01 hook (vault → coins → controller) | Coins pour down out of the vault (ok). | Warm light spills from inside the vault onto the floor (consistent). | Vault door is life-size. | Coins pile on the floor. | **From ~5 s the controller floats in mid-air for ~5 s with no support while coins drift around it. Fail.** | Use src **1.2–5.6 s** only: door swing and coin spill. The floating-controller part is cut. |
+| 02 midnight queue | Ok. | Neon key light, matching reflections on the wet pavement. | People in correct proportion. | Feet on the pavement. | **8–10 s: warped raised hands and a smeared phone. Fail.** "GYRE" sign is a generated word, not a real store. | Use src **0–7.5 s**. |
+| 03 vault gold | Door swings on its hinge; piles rest. | One warm key light with contact shadows under the cash bundles. | Bundles, bars and coins are plausible. | Everything rests on the floor. | None. | **Pass**, full clip. |
+| 04 coin bars v2 | Stacks grow upward, resting. | Rim light, with matching reflections on the table. | **Stack heights ≈ 1.9:1, not the true 1.29:1.** | Stacks sit on the table (reflection contact). | None. | **Pass for physics. Fails as a data picture**, so it is background only. Before the panel arrives (0.55 s into the beat) the line "वीडियो के सिक्के पैमाने पर नहीं · नीचे के बार पैमाने पर हैं" is on screen. Then the opaque to-scale panel covers the stacks. |
+| 05 cinema hill | Ok. | Low sun behind the screen; both leg shadows fall toward the camera (consistent). | Screen is huge but on a ground ring. | Feet planted in the grass. | **0–2 s: the screen fades in from translucent (materialises). Fail.** | Use src **2.0–10 s**. |
+| 06 rooftop | Ok. | Dusk sky; faces lit warm from the west, matching the sun that appears at ~9 s. | Ok. | Feet and parapet contact ok; the phone is gripped by a hand throughout. | None. | **Pass**, full clip. |
+
+**Character consistency.** There is no recurring character in this reel. Within each clip, faces and clothes stay stable:
+- clip 06: two friends, blue shirt and white tee
+- clip 05: one man in a dark jacket
+- clip 02: the crowd, over the 0–7.5 s used
+
+No Avengers/Marvel character is shown.

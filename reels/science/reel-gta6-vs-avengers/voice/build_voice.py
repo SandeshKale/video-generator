@@ -1,167 +1,230 @@
 #!/usr/bin/env python3
-"""Hindi voice-over for the delimitation reel (pipeline from reel-quick-commerce-itna-jaldi v3) — ONE voice, no stitching feel.
-Feedback on v2 (creator): "breaks in between, feels stitched; 3 different voices; keep the one it starts with".
-Causes found in v2 and fixes here:
- 1. per-sentence takes from voice DESIGN  -> every take had a different timbre.   Fix: every take after h1 is CLONED from the accepted h1 take
-    (the voice the creator liked), and the pick prefers takes whose pitch and MFCC timbre stay close to h1.
- 2. clause pauses were made by cutting a take at an energy valley and inserting zeros -> audible breaks.   Fix: NO cutting, NO tempo change;
-    sentences are generated in breath groups (1-2 sentences, one take) so the pauses inside a group are the model's own.
- 3. digital silence between takes was a tell.   Fix: designed gaps are filled with a continuous room-tone bed (the same bed runs under the whole track),
-    takes are level-matched (voiced RMS) and joined with 30 ms equal-power crossfades into the bed.
-usage: python3 voice/build_voice3.py [speed=1.18]      env RETRY=g2,g5 re-rolls groups
+"""GTA 6 vs Avengers (60 s) -- narration master (voice only). Adapted from jatayu-40s/voice/build_40s.py.
+
+Pipeline (branch method, see CLAUDE.md "natural pauses" + HINGLISH-VOICEOVER-GUIDE):
+  1. takes   : OmniVoice 0.2.1, CPU fp32, language='hi', num_step=32, instruct 'male, middle-aged, low pitch, indian accent',
+               every take cloned from the ONE liked opening take (REF_WAV in tools/common.py). Breath groups of 1-2 sentences.
+               Gate per take: Whisper (medium int8, 16 kHz) coverage 0.93-1.08, plus timbre similarity to the ref and pitch closeness.
+               Resumable: accepted takes live in takes/ and qc.json; RETRY=g3,g5 re-rolls groups.
+  2. pauses  : punctuation-driven pause injection (comma .26, sentence .55, ? .90, reveal .95, +-12% jitter) by inserting
+               band-limited room tone at the take's own noise floor, only inside real silence (never cuts into a word).
+  3. premix  : groups placed at exact sample offsets (each line aimed at its shot start, natural pace wins) on one continuous
+               room-tone bed, numpy only, exactly 40.00 s, loudness-normalised once to -16 LUFS (pyloudnorm).
+usage: /opt/vo/bin/python -I build_40s.py [takes|assemble|all]
 """
-import os, sys, re, json, time, numpy as np, soundfile as sf, torch, librosa
-from rapidfuzz import fuzz
-from omnivoice import OmniVoice
-from faster_whisper import WhisperModel
-torch.set_num_threads(4)
-H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(H); SPEED = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0
-SL = json.load(open(os.path.join(R, 'script.json')))['sentences']; S = {s['id']: s for s in SL}; OUT = os.path.join(R, 'audio'); TK = OUT + '/takes'; os.makedirs(TK, exist_ok=True)
-SR = 24000
+import os, sys, json, time, zlib, difflib, numpy as np, soundfile as sf, librosa
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + '/tools'); sys.path.insert(0, '/home/user/video-generator/scripts')
+import common as C, pause_rules as PR
+SR = C.SR; TK = H + '/takes'; TKP = H + '/takes_paused'; os.makedirs(TK, exist_ok=True); os.makedirs(TKP, exist_ok=True)
+SC = json.load(open(H + '/script.json')); LINES = SC['lines']; L = {x['id']: x for x in LINES}
 GROUPS = []
-for x in SL:
+for x in LINES:
     if not GROUPS or GROUPS[-1][0] != x['g']: GROUPS.append((x['g'], []))
     GROUPS[-1][1].append(x['id'])
-GAP = {}
-import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import pause_rules as _PR
-_OV = json.load(open(os.path.join(R, 'script.json'))).get('pause_after', {})
-for _g, _ids in GROUPS: GAP[_g] = _PR.gap_for([S[i]['B'] for i in _ids], _OV.get(_ids[-1]))
-for _g, _ids in GROUPS: GAP[_g] = _OV[_ids[-1]] if _ids[-1] in _OV else min(.6, GAP[_g])   # explicit pause_after wins; other gaps capped
-GAP[GROUPS[-1][0]] = 0.0; GAP[GROUPS[0][0]] = max(GAP[GROUPS[0][0]], .35)
-for _g, _ in GROUPS: GAP.setdefault(_g, 0.9)
-MERGE = {'ट':'त','ठ':'थ','ड':'द','ढ':'ध','ष':'स','श':'स','ण':'न','ञ':'न','ङ':'न','ज़':'ज','फ़':'फ','क़':'क','ख़':'ख','ग़':'ग','ड़':'र','ढ़':'र','ऑ':'ओ','ऐ':'ए','औ':'ओ','ई':'इ','ऊ':'उ','आ':'अ'}
-def skel(t):
-    t = re.sub(r'[़्ँंःा-ौ॑-॔।,.?!\'"’‘ \-]', '', t); return ''.join(MERGE.get(c, c) for c in t)
-TERMS = ['उनासी','चौरानवे','पचासी','इक्कीस','एवेंजर्स','एंडगेम','वीकेंड','नर्डलॉजिक','सब्सक्राइब']
+DUR = 60.0; TAIL_MIN = .20; VOICE_END = float(os.environ.get('VOICE_END', '58.4'))  # voice ends here; the rest is the end-card tail
+QP = H + '/qc.json'; qc = json.load(open(QP)) if os.path.exists(QP) else {}
+mode = sys.argv[1] if len(sys.argv) > 1 else 'all'
+SPEED = float(os.environ.get('SPEED', '1.0'))     # approved speed 1.0; never sped up
 
-NUMW = {'एक':1,'दो':2,'तीन':3,'चार':4,'पाँच':5,'पांच':5,'छह':6,'सात':7,'आठ':8,'नौ':9,'दस':10,'अठारह':18,'बारह':12,'तेरह':13,'चौदह':14,'पंद्रह':15,'पन्द्रह':15,'साठ':60,'छियानवे':96,'तीन':3,'आठ':8,'इक्कीस':21,'उनतालीस':39,'पैंसठ':65,'छियासठ':66,'सत्तर':70,'उनासी':79,'पचासी':85,'चौरानवे':94,'पच्चीस':25,'उन्नीस':19,'अरब':0}
-MULT = {'सौ':100,'हज़ार':1000,'हजार':1000,'लाख':100000,'करोड़':10**7,'करोड':10**7,'अरब':10**9}
-def nn(t):
-    """collapse spoken Hindi numbers (words or Whisper digits) into one digit string, so the coverage gate compares like with like"""
-    toks = re.sub(r'[,.?!।—]', ' ', t).split(); out = []; run = []
-    def val(w): return int(w) if w.isdigit() else NUMW.get(w)
-    def flush():
-        if not run: return
-        if len(run) == 1 and run[0] in NUMW and NUMW[run[0]] < 11: out.append(run[0]); run.clear(); return
-        total = cur = 0
-        for w in run:
-            if w in MULT:
-                m = MULT[w]
-                if m == 100: cur = (cur or 1) * 100
-                else: total += (cur or 1) * m; cur = 0
-            else: cur += val(w)
-        out.append(str(total + cur)); run.clear()
-    for w in toks:
-        if w in MULT or w in NUMW or w.isdigit(): run.append(w)
-        else: flush(); out.append(w)
-    flush(); return ' '.join(out)
-def f0var(a):
-    y = librosa.resample(a, orig_sr=SR, target_sr=16000); f0, _, _ = librosa.pyin(y, fmin=70, fmax=400, sr=16000, frame_length=1024, hop_length=160); f = f0[~np.isnan(f0)]
-    return float(np.std(12*np.log2(f/np.median(f)))) if len(f) > 20 else 0.0
+def tts_text(ids): return ' '.join(L[i].get('tts', L[i]['text']) for i in ids)
+
+# ---------------------------------------------------------------- 1. takes
 def f0med(a):
-    y = librosa.resample(a, orig_sr=SR, target_sr=16000); f0, _, _ = librosa.pyin(y, fmin=70, fmax=400, sr=16000, frame_length=1024, hop_length=160); f = f0[~np.isnan(f0)]
+    y = librosa.resample(a, orig_sr=SR, target_sr=16000); f0, _, _ = librosa.pyin(y, fmin=60, fmax=350, sr=16000, frame_length=1024, hop_length=160); f = f0[~np.isnan(f0)]
     return float(np.median(f)) if len(f) > 20 else 0.0
-from transformers import AutoFeatureExtractor, WavLMForXVector
-_fe = AutoFeatureExtractor.from_pretrained('microsoft/wavlm-base-plus-sv'); _sv = WavLMForXVector.from_pretrained('microsoft/wavlm-base-plus-sv').eval()
-def timbre(a):                                   # speaker embedding (WavLM x-vector); similarity to the h1 take is the "same voice" proxy
+_sv = None
+def timbre(a):
+    global _sv
+    import torch
+    if _sv is None:
+        from transformers import AutoFeatureExtractor, WavLMForXVector
+        _sv = (AutoFeatureExtractor.from_pretrained('microsoft/wavlm-base-plus-sv'), WavLMForXVector.from_pretrained('microsoft/wavlm-base-plus-sv').eval())
     y = librosa.resample(a, orig_sr=SR, target_sr=16000)
-    with torch.no_grad(): return _sv(**_fe(y, sampling_rate=16000, return_tensors='pt')).embeddings[0]
-def sim(u, v): return float(torch.nn.functional.cosine_similarity(u, v, dim=0))
-def longest_silence(a):                          # longest internal silence (s), ignoring the edges
-    fr = librosa.util.frame(a, frame_length=480, hop_length=240); r = np.sqrt((fr**2).mean(0)); v = r > r.max()*0.04; idx = np.where(v)[0]
-    if len(idx) < 2: return 0.0
-    v = v[idx[0]:idx[-1]+1]; best = cur = 0
-    for x in v: cur = 0 if x else cur + 1; best = max(best, cur)
-    return best * 0.01
-m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32); wh = WhisperModel('medium', device='cpu', compute_type='int8', cpu_threads=4)
-def transcribe(a):
-    a = librosa.resample(np.asarray(a, dtype='float32'), orig_sr=SR, target_sr=16000)
-    segs, _ = wh.transcribe(a, language='hi', beam_size=5, word_timestamps=True, condition_on_previous_text=False); words = []
-    for s in segs: words += [(w.word, w.start, w.end) for w in (s.words or [])]
-    return words
-# the voice the creator liked = the opening take of reel-quick-commerce-itna-jaldi (cloned for every group of this reel)
-REFD = os.path.normpath('/home/user/video-generator/reels/tech/reel-quick-commerce-itna-jaldi/audio/takes3')
-ref, _ = sf.read(REFD + '/h1_ref.wav'); sf.write(f'{TK}/ref.wav', ref, SR)
-REF_TEXT = 'ब्लिंकिट और ज़ेप्टो से कहा गया, दस मिनट बोलना बंद करो।'
-PROMPT = m.create_voice_clone_prompt(ref_audio=(torch.tensor(ref.astype('float32')).unsqueeze(0), SR), ref_text=REF_TEXT)
-REF_F0 = f0med(ref.astype('float32')); REF_T = timbre(ref.astype('float32')); print('ref f0', round(REF_F0), flush=True)
-def gen(text, seed, sp=1.0):
-    torch.manual_seed(seed)
-    return np.asarray(m.generate(text=text, language='hi', num_step=32, speed=SPEED * sp, voice_clone_prompt=PROMPT)[0]).astype('float32')
-ONLY = [x for x in os.environ.get('ONLY', '').split(',') if x]
-qp = OUT + ('/qc3_' + ONLY[0] + '.json' if ONLY else '/qc3.json'); qc = json.load(open(qp)) if os.path.exists(qp) else {}
-if not ONLY:
-    import glob as _g
-    for f in sorted(_g.glob(OUT + '/qc3_*.json')): qc.update({k: v for k, v in json.load(open(f)).items() if k not in qc})
-RETRY = [x for x in os.environ.get('RETRY', '').split(',') if x]
-for x in RETRY: qc.pop(x, None)
-for gi, (gid, ids) in enumerate(GROUPS):
-    if ONLY and gid not in ONLY: continue
-    wp = f'{TK}/{gid}.wav'
-    if False:      # the liked opening take, kept as is
-        sf.write(wp, ref, SR); w = transcribe(ref.astype('float32'))
-        qc[gid] = dict(score=100, f0=round(REF_F0), tdist=1.0, dur=round(len(ref)/SR, 2), words=[(x[0], round(x[1], 3), round(x[2], 3)) for x in w]); json.dump(qc, open(qp, 'w'), ensure_ascii=False, indent=1)
-    if gid in qc and os.path.exists(wp): continue
-    text = ' '.join(S[i]['B'] for i in ids); best = None
-    for tr in range(8 if gid in RETRY else 4):
-        t0 = time.time(); a = gen(text, 2000 + 41*gi + tr, S[ids[0]].get('speed', 1.0)); words = transcribe(a); tx = ' '.join(w[0] for w in words)
-        ratio = fuzz.ratio(skel(nn(text)), skel(nn(tx))); terms = [t for t in TERMS if skel(t) in skel(text)]
-        hit = float(np.mean([fuzz.partial_ratio(skel(t), skel(tx)) for t in terms])) if terms else 100.0
-        f0 = f0med(a); td = sim(timbre(a), REF_T)
-        # flow check: no internal gap > 0.7 s (sentence boundaries get the model's own ~0.4-0.6 s), rate in band
-        mg = longest_silence(a); rate = len(words) / max(0.1, (words[-1][2] - words[0][1])) if words else 0
-        cov = len(skel(nn(tx))) / max(1, len(skel(nn(text)))); ok_flow = mg <= 0.75 and (len(words) < 3 or 2.3 <= rate <= 6.2) and 0.93 <= cov <= 1.08
-        pit = max(0.0, 100 - 3.0*abs(f0 - (REF_F0 + 8))); vv = f0var(a); en = min(15.0, 4.0*vv); tim = max(0.0, min(100.0, (td - 0.80) / 0.20 * 100))
-        score = 0.30*ratio + 0.10*hit + 0.25*pit + 0.20*tim + en + (10 if ok_flow else 0) - (30 if cov < 0.9 else 0)
-        print(gid, tr, f'pitch-var {vv:.1f}st ratio {ratio:.0f} terms {hit:.0f} f0 {f0:.0f} sim {td:.3f} longest-silence {mg:.2f} rate {rate:.1f} cov {cov:.2f} dur {len(a)/SR:.2f}s score {score:.1f} ({time.time()-t0:.0f}s)', flush=True)
-        if best is None or score > best[0]: best = (score, a, words, ratio, hit, f0, td, mg)
-        if ratio >= 80 and hit >= 80 and abs(f0 - REF_F0) <= 22 and td >= 0.90 and ok_flow and cov >= 0.93: break
-    sf.write(wp, best[1], SR)
-    qc[gid] = dict(score=round(best[0], 1), ratio=round(best[3], 1), terms=round(best[4], 1), f0=round(best[5]), sim=round(best[6], 3), longest_silence=round(best[7], 2), dur=round(len(best[1])/SR, 2), words=[(w[0], round(w[1], 3), round(w[2], 3)) for w in best[2]])
-    json.dump(qc, open(qp, 'w'), ensure_ascii=False, indent=1)
-if ONLY: print('worker done', ONLY, flush=True); sys.exit(0)
-# ---------------- assemble: each line starts on its slot in the creator's timing sheet (the two clips are cut to it) ----------------
-def voiced_rms(a):
-    fr = librosa.util.frame(a, frame_length=480, hop_length=240); r = np.sqrt((fr**2).mean(0)); v = r[r > r.max()*0.1]; return float(np.sqrt((v**2).mean())) if len(v) else 1e-4
-def room(n, seed=7):
-    rng = np.random.default_rng(seed); x = rng.standard_normal(n).astype('float32')
-    from scipy.signal import butter, lfilter
-    b, a_ = butter(2, [120/(SR/2), 3500/(SR/2)], btype='band'); x = lfilter(b, a_, x).astype('float32'); return x / (np.abs(x).max() + 1e-9)
-XF = int(0.03*SR); TARGET = 0.085; TOTAL = float(os.environ.get('TOTAL', '60'))
-takes = {}
-for gid, ids in GROUPS:
-    a, _ = sf.read(f'{TK}/{gid}.wav'); a = a.astype('float32'); a = a * (TARGET / voiced_rms(a))
-    nz = np.where(np.abs(a) > 0.012)[0]; c0 = max(0, nz[0] - int(0.04*SR)); c1 = min(len(a), nz[-1] + int(0.12*SR)); a = a[c0:c1].copy()
-    a[:XF] *= np.sin(np.linspace(0, np.pi/2, XF)); a[-XF:] *= np.cos(np.linspace(0, np.pi/2, XF))
-    W = [[w[0], w[1] - c0/SR, w[2] - c0/SR] for w in qc[gid]['words']]
-    for frag, sec in S[ids[0]].get('inner_pause', []):           # designed pause inside a merged take: cut in the word gap, insert silence (room bed is added later)
-        off = int(frag.split('+')[1]) if '+' in frag else 0; frag = frag.split('+')[0]          # 'word+1' = pause after the word that follows 'word'
-        k = next((j for j in range(len(W) - 2, -1, -1) if any(f in W[j][0] for f in frag.split('|'))), None)   # last match: Whisper can hear an earlier 'hai' as 'hain'
-        if k is not None: k = min(k + off, len(W) - 2)
-        if k is None: print('inner pause: word not found', gid, frag, flush=True); continue
-        cut = int((W[k][2] + W[k+1][1]) / 2 * SR); f = int(.015 * SR)
-        a = np.concatenate([a[:cut] * np.r_[np.ones(max(0, cut - f)), np.linspace(1, 0, min(f, cut))].astype('float32'), np.zeros(int(sec * SR), 'float32'), a[cut:] * np.r_[np.linspace(0, 1, f), np.ones(max(0, len(a) - cut - f))].astype('float32')])
-        for w in W[k+1:]: w[1] += sec; w[2] += sec
-    takes[gid] = (a, W)
-def place(k):
-    out = []; prev_end = 0.0; prev_pause = 0.0
+    with torch.no_grad(): return _sv[1](**_sv[0](y, sampling_rate=16000, return_tensors='pt')).embeddings[0]
+def cos(u, v):
+    import torch; return float(torch.nn.functional.cosine_similarity(u, v, dim=0))
+def longest_gap(words):
+    return max([b[1] - a[2] for a, b in zip(words, words[1:])] or [0.0])
+
+if mode in ('takes', 'all'):
+    ref, rsr = sf.read(C.REF_WAV); ref = ref.astype('float32')
+    if rsr != SR: ref = librosa.resample(ref, orig_sr=rsr, target_sr=SR)
+    REF_F0 = f0med(ref); REF_T = timbre(ref); print('ref f0', round(REF_F0), flush=True)
+    RETRY = [x for x in os.environ.get('RETRY', '').split(',') if x]
+    for x in RETRY: qc.pop(x, None)
+    for gi, (gid, ids) in enumerate(GROUPS):
+        wp = f'{TK}/{gid}.wav'
+        if gid in qc and os.path.exists(wp): continue
+        text = tts_text(ids); best = None; tries = []
+        for tr in range(8 if gid in RETRY else 5):
+            seed = 7000 + 53 * gi + tr + (500 if gid in RETRY else 0)
+            t0 = time.time(); sp = min([L[i].get('speed', SPEED) for i in ids]); a = C.gen(text, seed, speed=sp); words = C.transcribe(a); cov, ratio, heard = C.coverage(text, words)
+            f0 = f0med(a); sim = cos(timbre(a), REF_T); dur = len(a) / SR; span = (words[-1][2] - words[0][1]) if words else dur
+            rate = len(text.split()) / max(.1, span); lg = longest_gap(words); th = C.term_hits(text, heard); term_ok = all(v >= 80 for v in th.values())
+            cov_ok = .93 <= cov <= 1.08; flow_ok = lg <= .9 and 2.6 <= rate <= 4.2
+            score = .45 * ratio + 25 * max(0, min(1, (sim - .80) / .18)) + max(0, 20 - 1.2 * abs(f0 - REF_F0)) + (10 if flow_ok else 0) + (15 if cov_ok else -40) + (10 if term_ok else -25)
+            rec = dict(seed=seed, speed=sp, cov=round(cov, 3), ratio=round(ratio, 1), f0=round(f0), sim=round(sim, 3), rate=round(rate, 2), longest_gap=round(lg, 2), dur=round(dur, 2), score=round(score, 1), terms=th, heard=heard)
+            tries.append(rec); print(gid, tr, json.dumps(rec, ensure_ascii=False), f'({time.time()-t0:.0f}s)', flush=True)
+            if best is None or score > best[0]: best = (score, a, words, rec)
+            if cov_ok and ratio >= 88 and sim >= .90 and abs(f0 - REF_F0) <= 30 and flow_ok and term_ok: break
+        sf.write(wp, best[1], SR)
+        qc[gid] = dict(text=text, **best[3], tries=len(tries), all_tries=tries, words=[(w[0], round(w[1], 3), round(w[2], 3)) for w in best[2]])
+        json.dump(qc, open(QP, 'w'), ensure_ascii=False, indent=1)
+    print('takes done', flush=True)
+
+# ---------------------------------------------------------------- 2. pauses (adapted from scripts/pause_inject.py)
+def noise_like(n, floor, seed):
+    from scipy.signal import butter, sosfilt
+    rng = np.random.default_rng(seed); x = rng.standard_normal(n).astype('float32'); sos = butter(2, [100 / (SR / 2), 1800 / (SR / 2)], btype='band', output='sos')
+    x = sosfilt(sos, x).astype('float32'); return x / (np.sqrt((x ** 2).mean()) + 1e-9) * floor
+def kind_of(tok):
+    if tok.strip() in ('—', '-', '–'): return 'C'
+    if tok.rstrip().endswith('...') or tok.rstrip().endswith('…'): return 'S'
+    return PR.mark_kind(tok)
+def inject(gid, ids):
+    a, _ = sf.read(f'{TK}/{gid}.wav'); a = a.astype('float32'); W = [list(w) for w in qc[gid]['words']]
+    toks = []                                    # (token, line index, is_last_of_line)
+    for li, i in enumerate(ids):
+        tt = L[i].get('tts', L[i]['text']).split()
+        for k, t in enumerate(tt): toks.append((t, li, k == len(tt) - 1))
+    # a standalone dash carries its pause to the previous word
+    T2 = []
+    for t, li, last in toks:
+        if t in ('—', '–') and T2: T2[-1] = (T2[-1][0] + ',', T2[-1][1], T2[-1][2])
+        else: T2.append((t, li, last))
+    toks = T2; sk_s = [C.skel(t[0]) for t in toks]; sk_w = [C.skel(w[0]) for w in W]
+    sm = difflib.SequenceMatcher(None, sk_s, sk_w, autojunk=False); mapw = {}
+    for blk in sm.get_matching_blocks():
+        for k in range(blk.size): mapw[blk.b + k] = blk.a + k
+    bnd = []
+    for j in range(len(W) - 1):
+        if j not in mapw: continue
+        t, li, last = toks[mapw[j]]; kind = kind_of(t)
+        if kind: bnd.append((j, kind, PR.target(kind, L[ids[li]]['text'], L[ids[li]].get('pause_after') if last else None)))
+    fr = int(.01 * SR); env = np.sqrt(np.convolve(a ** 2, np.ones(fr) / fr, 'same')); floor = max(float(np.percentile(env[env > 0], 5)), 8e-5)
+    e5 = np.sqrt(np.convolve(a ** 2, np.ones(int(.005 * SR)) / int(.005 * SR), 'same'))
+    out = a.copy(); shifts = []; rep = []
+    for j, kind, tgt in sorted(bnd, key=lambda b: -b[0]):
+        w0, w1 = W[j], W[j + 1]; gap = max(0.0, w1[1] - w0[2]); tgt = PR.jitter((zlib.crc32(gid.encode()) + 7919 * j) & 0xffff, tgt); add = tgt - gap
+        if add < .06: rep.append(dict(after=w0[0], kind=kind, gap=round(gap, 2), added=0)); continue
+        lo = int(max(0, w0[2] - .05) * SR); hi = max(int(min(len(a) / SR, w1[1] + .05) * SR), lo + int(.06 * SR))
+        quiet = e5[lo:hi] < max(10 * floor, 8e-4); best = None; i = 0
+        while i < len(quiet):
+            if quiet[i]:
+                k = i
+                while k < len(quiet) and quiet[k]: k += 1
+                if (k - i) >= int(.03 * SR) and (best is None or (k - i) > best[1] - best[0]): best = (i, k)
+                i = k
+            else: i += 1
+        if best is None: rep.append(dict(after=w0[0], kind=kind, gap=round(gap, 2), added=0, note='no silence, skipped')); continue
+        cut = lo + (best[0] + best[1]) // 2; runlvl = float(np.sqrt((a[lo + best[0]: lo + best[1]] ** 2).mean()))
+        n = int(add * SR); f = int(.012 * SR); N = noise_like(n, min(runlvl, floor * 1.5) * .8, (zlib.crc32(gid.encode()) + j) & 0xffff)
+        N[:f] *= np.sin(np.linspace(0, np.pi / 2, f)) ** 2; N[-f:] *= np.cos(np.linspace(0, np.pi / 2, f)) ** 2
+        A1 = out[:cut].copy(); B1 = out[cut:].copy(); A1[-f:] *= np.cos(np.linspace(0, np.pi / 2, f)); B1[:f] *= np.sin(np.linspace(0, np.pi / 2, f))
+        out = np.concatenate([A1, N, B1]); shifts.append((cut / SR, add)); rep.append(dict(after=w0[0], kind=kind, gap=round(gap, 2), added=round(add, 2)))
+    NW = [[w[0], round(w[1] + sum(d for c, d in shifts if w[1] >= c - 1e-6), 3), round(w[2] + sum(d for c, d in shifts if w[1] >= c - 1e-6), 3)] for w in W]
+    # line start/end inside the group (first/last matched word of each line)
+    lt = {}
+    for j, w in enumerate(NW):
+        if j in mapw:
+            li = toks[mapw[j]][1]; s, e = lt.get(li, (w[1], w[2])); lt[li] = (min(s, w[1]), max(e, w[2]))
+    return out, NW, rep, floor, [lt.get(li) for li in range(len(ids))]
+
+# ---------------------------------------------------------------- 3. premix
+if mode in ('assemble', 'all'):
+    import pyloudnorm as pyln
+    G = []
     for gid, ids in GROUPS:
-        a, W = takes[gid]; s0 = S[ids[0]]; want = prev_end + prev_pause * k
-        if 'slot' in s0: want = max(want, s0['slot'][0] + (0.0 if s0['slot'][0] == 0 else 0.1))
-        out.append((gid, ids, want, a, W)); prev_end = want + len(a)/SR; prev_pause = s0.get('pause_after', .3)
-    return out, prev_end
-k = 1.0; pl, last = place(k)
-while last > TOTAL - .6 and k > .3: k -= .05; pl, last = place(k)
-print('pause scale', round(k, 2), 'last line ends at', round(last, 2), flush=True)
-pos = []; timeline = []; over = []
-for gid, ids, start, a, W in pl:
-    s0 = S[ids[0]]; end = start + len(a)/SR
-    words = [(w[0], round(start + w[1], 3), round(start + w[2], 3)) for w in W]
-    timeline.append(dict(id=ids[0], group=gid, slot=s0.get('slot'), start=round(start, 3), end=round(end, 3), cap=s0['cap'], words=words)); pos.append((int(start*SR), a))
-    if 'slot' in s0 and start > s0['slot'][0] + .6: over.append((gid, round(start - s0['slot'][0], 2)))
-print('lines starting late vs their slot (s):', over, flush=True)
-n = int(TOTAL*SR); wave = np.zeros(max(n, int((last+.3)*SR)), dtype='float32')
-for s0_, a in pos: wave[s0_:s0_+len(a)] += a
-wave = wave + room(len(wave)) * 0.0035; wave *= 0.89 / np.max(np.abs(wave))
-sf.write(f'{OUT}/voice.wav', wave, SR); json.dump(dict(sentences=timeline), open(f'{OUT}/timeline.json', 'w'), ensure_ascii=False, indent=1)
-print('assembled', round(len(wave)/SR, 2), 's', flush=True)
+        out, NW, rep, floor, lt = inject(gid, ids)
+        nz = np.where(np.abs(out) > max(.01, 6 * floor))[0]; a0 = max(0, nz[0] - int(.04 * SR)); a1 = min(len(out), nz[-1] + int(.10 * SR))
+        seg = out[a0:a1].copy(); f = int(.02 * SR); seg[:f] *= np.sin(np.linspace(0, np.pi / 2, f)); seg[-f:] *= np.cos(np.linspace(0, np.pi / 2, f))
+        sf.write(f'{TKP}/{gid}.wav', seg, SR)
+        lt = [(s - a0 / SR, e - a0 / SR) if s is not None else None for s, e in (x if x else (None, None) for x in lt)]
+        G.append(dict(gid=gid, ids=ids, a=seg, floor=floor, rep=rep, lines=lt, words=[[w[0], w[1] - a0 / SR, w[2] - a0 / SR] for w in NW],
+                      gap=PR.gap_for([L[ids[-1]]['text']], L[ids[-1]].get('pause_after'))))
+    # placement in VOICE coordinates: on/off = first/last frame above 6% of the group's peak 10 ms energy (the files carry soft
+    # onsets and tails, so file-edge gaps would add ~.3 s of hidden silence). Voice of the group's first line aims at its shot start + .04.
+    for g in G:
+        e = np.sqrt(np.convolve(g['a'] ** 2, np.ones(240) / 240, 'same')); v = np.where(e > e.max() * .06)[0]; g['on'] = v[0] / SR; g['off'] = v[-1] / SR
+    lens = [len(g['a']) / SR for g in G]
+    # sequential placement: first voice onset at .04 s; between groups the punctuation gap (pause_rules), scaled uniformly so the voice ends at VOICE_END
+    gaps = [G[k]['gap'] for k in range(len(G) - 1)]; speech = sum(g['off'] - g['on'] for g in G)
+    room = VOICE_END - .04 - speech
+    # reveal gaps (pause_after >= .9: a number landing) keep >= .80 s; ordinary sentence gaps share what is left (floor .30)
+    rev = [x >= .9 for x in gaps]; rv = [min(x, .95) if r else 0 for x, r in zip(gaps, rev)]
+    rest = room - sum(rv); ordn = sum(x for x, r in zip(gaps, rev) if not r)
+    scale = max(.30 / max(gaps), min(2.0, rest / ordn))
+    gaps = [rv[k] if rev[k] else max(.30, gaps[k] * scale) for k in range(len(gaps))]
+    starts = []; t = .04
+    for k, g in enumerate(G):
+        s0 = t - g['on']; starts.append(s0); t = s0 + g['off'] + (gaps[k] if k < len(gaps) else 0)
+    fits = starts[-1] + G[-1]['off'] <= DUR - .5 and starts[0] + G[0]['on'] >= 0
+    print('gap scale', round(scale, 3), 'speech', round(speech, 2), 'voice end', round(starts[-1] + G[-1]['off'], 2))
+    N = int(round(DUR * SR)); wave = np.zeros(N, dtype='float32')
+    TARGET = .085
+    def vrms(a):
+        fr = librosa.util.frame(a, frame_length=480, hop_length=240); r = np.sqrt((fr ** 2).mean(0)); v = r[r > r.max() * .1]; return float(np.sqrt((v ** 2).mean()))
+    floors = []
+    for g, s in zip(G, starts):
+        gain = TARGET / vrms(g['a']); a = g['a'] * gain; floors.append(g['floor'] * gain)
+        i0 = int(round(s * SR))
+        if i0 < 0: a = a[-i0:]; i0 = 0           # file's leading pad (pre-voice) falls before 0 s
+        n = min(len(a), N - i0); wave[i0:i0 + n] += a[:n]
+    # continuous band-limited room tone under the whole track, at the takes' own (gain-matched) noise floor; ducked under the takes so it never doubles
+    fl = float(np.median(floors)); bed = noise_like(N, fl * .8, 7)
+    mask = np.zeros(N, dtype='float32')
+    for g, s in zip(G, starts):
+        i0 = int(round(s * SR)); mask[max(0, i0):max(0, i0 + len(g['a']))] = 1
+    k = int(.03 * SR); mask = np.convolve(mask, np.ones(k) / k, 'same'); wave = wave + bed * (1 - mask)
+    # loudness: -16 LUFS integrated with a deterministic look-ahead peak limiter (ceiling -1.5 dBTP, 4x oversampled detection), iterated
+    from scipy.signal import resample_poly
+    from scipy.ndimage import minimum_filter1d
+    OSR = 48000; wave = resample_poly(wave, 2, 1).astype('float32')             # deliver at 48 kHz for video assembly (exactly 1,920,000 samples)
+    CEIL = 10 ** (-1.5 / 20); LA = int(.003 * OSR); REL = .060
+    def limit(x):
+        up = np.abs(resample_poly(x, 4, 1)).reshape(-1, 4).max(1)[:len(x)]       # inter-sample peak estimate per sample
+        need = np.minimum(1.0, CEIL / np.maximum(up, 1e-9))
+        g = minimum_filter1d(need, size=2 * LA + 1)                              # look-ahead: gain is already down when the peak arrives
+        a = np.exp(-1 / (REL * OSR)); out = np.empty_like(g); cur = 1.0
+        for i in range(len(g)):                                                  # instant attack (via look-ahead), smooth release
+            cur = g[i] if g[i] < cur else a * cur + (1 - a) * g[i]; out[i] = cur
+        sm = np.convolve(out, np.ones(LA) / LA, 'same'); return x * np.minimum(sm, out)
+    meter = pyln.Meter(OSR); y = wave.copy(); lufs0 = meter.integrated_loudness(wave)
+    for it in range(6):
+        cur = meter.integrated_loudness(y); y = y * 10 ** ((-16.0 - cur) / 20); y = limit(y)
+    wave = y.astype('float32'); lufs = meter.integrated_loudness(wave)
+    tp = 20 * np.log10(np.abs(resample_poly(wave, 4, 1)).max()); peak = tp
+    sf.write(H + '/narration.wav', wave, OSR, subtype='PCM_24')
+    # report
+    # line times: Whisper word starts snapped to the real voice onset/offset in the group audio (Whisper words run ~.15 s early and
+    # merged/Latin-spelled last words can't be matched, so ends come from energy: last voiced frame before the next line's onset)
+    lines = []
+    for g, s0 in zip(G, starts):
+        e = np.sqrt(np.convolve(g['a'] ** 2, np.ones(240) / 240, 'same')); thr = e.max() * .06; v = e > thr; n = len(v)
+        ons = []
+        for li, lt in enumerate(g['lines']):
+            if li == 0:
+                i = 0
+                while i < n and not v[i]: i += 1
+                ons.append(i); continue
+            t = lt[0] if lt else 0.0; lo = int(max(0, t - .45) * SR); hi = int(min(n / SR, t + .45) * SR); best = None; i = lo
+            while i < hi:
+                if not v[i]:
+                    k = i
+                    while k < hi and not v[k]: k += 1
+                    if best is None or k - i > best[1] - best[0]: best = (i, k)
+                    i = k
+                else: i += 1
+            ons.append(best[1] if best else int(t * SR))
+        for li, i in enumerate(g['ids']):
+            j = (ons[li + 1] if li + 1 < len(ons) else n) - 1
+            while j > ons[li] and not v[j]: j -= 1
+            st, en = s0 + ons[li] / SR, s0 + j / SR
+            lines.append(dict(id=i, beat=L[i]['beat'], start=round(st, 3), end=round(en, 3), text=L[i]['text']))
+    env = np.sqrt(np.convolve(wave ** 2, np.ones(960) / 960, 'same')); speech = env > env.max() * .03
+    rep = dict(sample_rate=OSR, samples=len(wave), duration_s=round(len(wave) / OSR, 4), lufs=round(lufs, 2), true_peak_dbtp=round(float(peak), 2), lufs_before_norm=round(lufs0, 2), fits_60s=bool(fits), gap_scale=round(scale, 3), gaps=[round(x, 2) for x in gaps],
+               speech_end=round(starts[-1] + G[-1]['off'], 2), silence_pct=round(100 * (1 - speech.mean()), 1),
+               groups=[dict(gid=g['gid'], start=round(s, 3), len=round(len(g['a']) / SR, 2), pauses=g['rep'], words=[[w[0], round(s + w[1], 3), round(s + w[2], 3)] for w in g['words']]) for g, s in zip(G, starts)], lines=lines)
+    json.dump(rep, open(H + '/master_report.json', 'w'), ensure_ascii=False, indent=1)
+    print(json.dumps({k: v for k, v in rep.items() if k not in ('groups', 'lines')}))
+    for x in lines: print(x['id'], x['beat'], x['start'], x['end'])
