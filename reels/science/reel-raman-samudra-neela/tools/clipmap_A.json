@@ -1,0 +1,78 @@
+{
+ "1": {
+  "clip": "01",
+  "in": 2.0,
+  "cy": 40,
+  "blue": true,
+  "full": true,
+  "zexp": "1+0.2*exp(-on/9)+0.0009*on"
+ },
+ "2": {
+  "clip": "09",
+  "in": 0.2,
+  "cy": 0,
+  "tone": true,
+  "zexp": "min(1+0.0018*on,1.25)"
+ },
+ "3": {
+  "clip": "22",
+  "in": 3.3,
+  "cy": 90,
+  "pingpong": true,
+  "len": 2.7,
+  "sepia": true,
+  "full": true
+ },
+ "4": {
+  "clip": "03",
+  "in": 0.3,
+  "cy": 90,
+  "full": true
+ },
+ "6": {
+  "clip": "05",
+  "in": 2.0,
+  "cy": 286,
+  "full": true
+ },
+ "8": {
+  "clip": "14",
+  "in": 1.5,
+  "cy": 337,
+  "full": true
+ },
+ "10": {
+  "clip": "12",
+  "in": 0.0,
+  "cy": 286,
+  "full": true
+ },
+ "11": {
+  "clip": "09",
+  "in": 2.6,
+  "cy": 0,
+  "pingpong": true,
+  "len": 3.3,
+  "tone": true
+ },
+ "12": {
+  "clip": "03",
+  "in": 3.4,
+  "cy": 135,
+  "pingpong": true,
+  "len": 2.6,
+  "full": true
+ },
+ "13": {
+  "clip": "20",
+  "in": 0.5,
+  "cy": 292,
+  "full": true
+ },
+ "14": {
+  "clip": "22",
+  "in": 3.3,
+  "cy": 286,
+  "full": true
+ }
+}

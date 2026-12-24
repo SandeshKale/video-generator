@@ -1,0 +1,84 @@
+{
+ "raman-shot05-w0.0-0.7.mp4": {
+  "reviewer": "Claude (viewed contact sheet, 6 frames incl. fastest-motion; windows of clips already PASS as whole clips)",
+  "sha256": "a29936b8d894d526a978279ea52ee0df619eef654ec19edc970d6bad473c7e89",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people or grounded objects"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "optical demo, no contact surfaces"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "dispersion order and beam geometry stay consistent 0.05-0.67 s"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text, logo or watermark visible in the window"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "reads as a real prism photo at phone size; slightly soft at 1:1 (480p source)"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "prism and spectrum stable, no cuts"
+   }
+  }
+ },
+ "raman-shot14-w0.25-1.45.mp4": {
+  "reviewer": "Claude (viewed contact sheet, 6 frames incl. fastest-motion; windows of clips already PASS as whole clips)",
+  "sha256": "245f2442ab46209a3986948be653cff1419296a1193fd62ddab8d9c9b740e22b",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "animal swimming in open water, no ground contact expected"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "underwater, light shafts only"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "fish body undulates as one body, tail follows, light shafts steady"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text or logo"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "plausible underwater footage at phone size; 480p AI texture on the head is soft at 1:1"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "single fish, same colour and fins throughout 0.13-1.0 s, no cut"
+   }
+  }
+ }
+}

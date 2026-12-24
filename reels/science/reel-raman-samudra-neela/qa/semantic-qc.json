@@ -195,5 +195,15 @@
    },
    "contact_sheet": "reels/science/reel-raman-samudra-neela/qa/semantic-qc/raman-shot22/contact-sheet.png"
   }
- ]
+ ],
+ "hook_rescue_windows": {
+  "date": "2026-12-24",
+  "verdicts": {
+   "raman-shot05-w0.0-0.7.mp4": "PASS",
+   "raman-shot14-w0.25-1.45.mp4": "PASS"
+  },
+  "report": "qa/hook-windows/qc/semantic_qc.json",
+  "review": "qa/hook-windows/review.json",
+  "note": "windows of already-PASS clips 05 and 14 used by the chosen opening (variant B); clip 01 window (variant A) not used in the final cut"
+ }
 }

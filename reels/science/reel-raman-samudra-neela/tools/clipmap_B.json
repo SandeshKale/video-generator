@@ -1,0 +1,88 @@
+{
+ "1": {
+  "parts": [
+   {
+    "clip": "05",
+    "in": 0.0,
+    "cy": 260,
+    "dur": 0.48,
+    "zexp": "1+0.18*exp(-on/7)+0.001*on"
+   },
+   {
+    "clip": "14",
+    "in": 0.3,
+    "cy": 300,
+    "blue": false,
+    "zexp": "1+0.12*exp(-(on)/8)+0.0011*on"
+   }
+  ]
+ },
+ "2": {
+  "clip": "09",
+  "in": 0.2,
+  "cy": 0,
+  "tone": true,
+  "zexp": "min(1+0.0018*on,1.25)"
+ },
+ "3": {
+  "clip": "22",
+  "in": 3.3,
+  "cy": 90,
+  "pingpong": true,
+  "len": 2.7,
+  "sepia": true,
+  "full": true
+ },
+ "4": {
+  "clip": "03",
+  "in": 0.3,
+  "cy": 90,
+  "full": true
+ },
+ "6": {
+  "clip": "05",
+  "in": 2.0,
+  "cy": 286,
+  "full": true
+ },
+ "8": {
+  "clip": "14",
+  "in": 1.5,
+  "cy": 337,
+  "full": true
+ },
+ "10": {
+  "clip": "12",
+  "in": 0.0,
+  "cy": 286,
+  "full": true
+ },
+ "11": {
+  "clip": "09",
+  "in": 2.6,
+  "cy": 0,
+  "pingpong": true,
+  "len": 3.3,
+  "tone": true
+ },
+ "12": {
+  "clip": "03",
+  "in": 3.4,
+  "cy": 135,
+  "pingpong": true,
+  "len": 2.6,
+  "full": true
+ },
+ "13": {
+  "clip": "20",
+  "in": 0.5,
+  "cy": 292,
+  "full": true
+ },
+ "14": {
+  "clip": "22",
+  "in": 3.3,
+  "cy": 286,
+  "full": true
+ }
+}

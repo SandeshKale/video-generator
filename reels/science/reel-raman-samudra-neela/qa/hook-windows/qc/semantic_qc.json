@@ -1,0 +1,227 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-24T01:56:11Z",
+ "out_dir": "qa/hook-windows/qc",
+ "summary": {
+  "clips": 2,
+  "PASS": 2,
+  "RE-ROLL": 0,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "raman-shot05-w0.0-0.7.mp4",
+   "path": "qa/hook-windows/raman-shot05-w0.0-0.7.mp4",
+   "sha256": "a29936b8d894d526a978279ea52ee0df619eef654ec19edc970d6bad473c7e89",
+   "duration_s": 0.708,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 0.71 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 2.10/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "black_bars",
+     "level": "warn",
+     "ok": false,
+     "detail": "uniform dark edge band(s): bottom (letterbox / pillarbox or burned border), crop at assembly"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 2.1,
+    "median_diff": 2.15,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 0.75,
+     "mean_diff": 2.1
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/hook-windows/qc/raman-shot05-w0.0-0.7/start.png",
+    "mid": "qa/hook-windows/qc/raman-shot05-w0.0-0.7/mid.png",
+    "end": "qa/hook-windows/qc/raman-shot05-w0.0-0.7/end.png",
+    "fast": [
+     "qa/hook-windows/qc/raman-shot05-w0.0-0.7/fast_1.png",
+     "qa/hook-windows/qc/raman-shot05-w0.0-0.7/fast_2.png",
+     "qa/hook-windows/qc/raman-shot05-w0.0-0.7/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     0.75
+    ]
+   },
+   "contact_sheet": "qa/hook-windows/qc/raman-shot05-w0.0-0.7/contact-sheet.png",
+   "review_prompt": "qa/hook-windows/qc/raman-shot05-w0.0-0.7/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (viewed contact sheet, 6 frames incl. fastest-motion; windows of clips already PASS as whole clips)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or grounded objects"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "optical demo, no contact surfaces"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "dispersion order and beam geometry stay consistent 0.05-0.67 s"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text, logo or watermark visible in the window"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "reads as a real prism photo at phone size; slightly soft at 1:1 (480p source)"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "prism and spectrum stable, no cuts"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "raman-shot14-w0.25-1.45.mp4",
+   "path": "qa/hook-windows/raman-shot14-w0.25-1.45.mp4",
+   "sha256": "245f2442ab46209a3986948be653cff1419296a1193fd62ddab8d9c9b740e22b",
+   "duration_s": 1.208,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 1.21 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.58/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.58,
+    "median_diff": 8.62,
+    "fastest_second": {
+     "start_s": 0.08,
+     "end_s": 1.08,
+     "mean_diff": 8.65
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/hook-windows/qc/raman-shot14-w0.25-1.45/start.png",
+    "mid": "qa/hook-windows/qc/raman-shot14-w0.25-1.45/mid.png",
+    "end": "qa/hook-windows/qc/raman-shot14-w0.25-1.45/end.png",
+    "fast": [
+     "qa/hook-windows/qc/raman-shot14-w0.25-1.45/fast_1.png",
+     "qa/hook-windows/qc/raman-shot14-w0.25-1.45/fast_2.png",
+     "qa/hook-windows/qc/raman-shot14-w0.25-1.45/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.08,
+     1.08
+    ]
+   },
+   "contact_sheet": "qa/hook-windows/qc/raman-shot14-w0.25-1.45/contact-sheet.png",
+   "review_prompt": "qa/hook-windows/qc/raman-shot14-w0.25-1.45/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (viewed contact sheet, 6 frames incl. fastest-motion; windows of clips already PASS as whole clips)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "animal swimming in open water, no ground contact expected"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "underwater, light shafts only"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "fish body undulates as one body, tail follows, light shafts steady"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text or logo"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "plausible underwater footage at phone size; 480p AI texture on the head is soft at 1:1"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "single fish, same colour and fins throughout 0.13-1.0 s, no cut"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}

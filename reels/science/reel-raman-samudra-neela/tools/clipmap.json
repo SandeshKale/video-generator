@@ -1,16 +1,28 @@
 {
  "1": {
-  "clip": "01",
-  "in": 3.3,
-  "cy": 40,
-  "blue": true,
-  "full": true
+  "parts": [
+   {
+    "clip": "05",
+    "in": 0.0,
+    "cy": 260,
+    "dur": 0.48,
+    "zexp": "1+0.18*exp(-on/7)+0.001*on"
+   },
+   {
+    "clip": "14",
+    "in": 0.3,
+    "cy": 300,
+    "blue": false,
+    "zexp": "1+0.12*exp(-(on)/8)+0.0011*on"
+   }
+  ]
  },
  "2": {
   "clip": "09",
   "in": 0.2,
   "cy": 0,
-  "tone": true
+  "tone": true,
+  "zexp": "min(1+0.0018*on,1.25)"
  },
  "3": {
   "clip": "22",

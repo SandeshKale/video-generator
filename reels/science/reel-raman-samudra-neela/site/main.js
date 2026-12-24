@@ -31,7 +31,19 @@ function captions(t){
     ln.forEach(function(ti){var tk=pg.toks[ti],w=k.measure(tk[0],CAPF,CAPW,SZ); var cur=t>=tk[1]&&t<tk[2];
       T(tk[0],x,y0+li*60,{f:CAPF,w:CAPW,s:SZ,c:cur?C.blue:C.ink,cap:1}); x+=w+sp;}); });
 }
-function openWipe(t){ var p=u(t,.0,.5); if(p>0&&p<1){ var x=-340+1760*p, w=300; ctx.save(); var g=ctx.createLinearGradient(x,0,x+w,0); SP.forEach(function(c,q){ g.addColorStop(q/6,c); }); ctx.globalAlpha=.9; ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(x+90,0); ctx.lineTo(x+w+90,0); ctx.lineTo(x+w-90,H); ctx.lineTo(x-90,H); ctx.closePath(); ctx.fill(); ctx.restore(); } }
+// lower-third story tracker (y 1470-1520, inside the safe zone): six chapters, a progress line that fills with time, the current chapter lit
+var CHAP=[['सवाल',0,2],['1921',2,3],['प्रयोग',3,8],['1928',8,9],['नोबेल',9,11],['आज',11,14]];
+function tracker(t){
+  if(t>=S[14]) return; var x0=195,x1=873,y=1484,dx=(x1-x0)/(CHAP.length-1);
+  ctx.save(); ctx.lineCap='round'; ctx.strokeStyle='rgba(15,27,45,.22)'; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y); ctx.stroke();
+  var cur=0; CHAP.forEach(function(c,i){ if(t>=S[c[1]]-1e-6) cur=i; });
+  var prog=0; CHAP.forEach(function(c,i){ var a=S[c[1]], b=S[c[2]]; if(i<cur) prog=i+1; else if(i===cur) prog=i+clamp((t-a)/(b-a),0,1); });
+  var px=x0+prog*dx; var g=ctx.createLinearGradient(x0,0,x1,0); SP.forEach(function(c,q){ g.addColorStop(q/6,c); }); ctx.strokeStyle=g; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(px,y); ctx.stroke();
+  CHAP.forEach(function(c,i){ var x=x0+i*dx, on=i===cur, done=i<cur; ctx.fillStyle=on?C.blue:(done?C.ink2:'rgba(15,27,45,.28)'); ctx.beginPath(); ctx.arc(x,y,on?11:7,0,7); ctx.fill(); if(on){ ctx.strokeStyle='rgba(30,100,220,.35)'; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(x,y,16+2*Math.sin(t*6),0,7); ctx.stroke(); }
+    T(c[0],x,y+30,{f:'Hind',w:600,s:26,c:on?C.blue:(done?C.ink2:C.slate),a:'center',mw:140}); });
+  ctx.restore();
+}
+function openWipe(t){ if(window.__V&&window.__V!=='0') return; var p=u(t,.0,.5); if(p>0&&p<1){ var x=-340+1760*p, w=300; ctx.save(); var g=ctx.createLinearGradient(x,0,x+w,0); SP.forEach(function(c,q){ g.addColorStop(q/6,c); }); ctx.globalAlpha=.9; ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(x+90,0); ctx.lineTo(x+w+90,0); ctx.lineTo(x+w-90,H); ctx.lineTo(x-90,H); ctx.closePath(); ctx.fill(); ctx.restore(); } }
 function wipe(t){ // slide change: a spectrum band (violet to red) sweeps once across each cut
   for(var i=1;i<S.length-1;i++){ var tb=S[i], p=u(t,tb-.06,.22); if(p>0&&p<1){ var rev=(i%2===0); var x=rev?1420-1760*p:-340+1760*p, w=300;
     ctx.save(); var g=ctx.createLinearGradient(x,0,x+w,0); SP.forEach(function(c,q){ g.addColorStop(rev?1-q/6:q/6,c); }); ctx.globalAlpha=.95; ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(x+90,0); ctx.lineTo(x+w+90,0); ctx.lineTo(x+w-90,H); ctx.lineTo(x-90,H); ctx.closePath(); ctx.fill(); ctx.restore(); } }
@@ -41,7 +53,7 @@ window.__seek=function(t){
   var i=0; for(var q=0;q<NS;q++){ if(t>=S[q]-1e-6) i=q; } var n=i+1; k.CUR.shot=n; k.CUR.t=t;
   k.sweepBand(t);
   SC[n](t,t-S[i]);
-  k.eyebrow(t,n); if(n<NS) k.rail(t); captions(t); wipe(t); openWipe(t);
+  k.eyebrow(t,n); if(n<NS) k.rail(t); captions(t); tracker(t); wipe(t); openWipe(t);
   ctx.clearRect(W-1,H-1,1,1);
   window.__REC=k.REC;
 };

@@ -65,14 +65,34 @@ function stamp(txt,cx,cy,t,t0,rot,col,sz,f){
   X(cx+shake,cy,Math.min(p,1.4),rot,clamp(u(t,t0,.08)),function(){ var w=measure(txt,f,400,sz)+56,h=sz*1.3; ctx.save(); ctx.translate(cx-w/2,cy-h/2); ctx.lineWidth=7; ctx.strokeStyle=col; ctx.fillStyle='rgba(251,250,245,.9)'; rrect(0,0,w,h,12); ctx.fill(); ctx.stroke(); ctx.restore(); T(txt,cx,cy+2,{f:f,w:400,s:sz,c:col,a:'center'}); });
 }
 // ---------------------------------------------------------------- 1 hook: sea
-SC[1]=function(t,l){ setRail([.3,1,.45,.3,.3,.3,.3]);
+function slamHead(ws,t,o){ // word-synced slam headline: each word lands on its spoken time with an overshoot
+  var S=o.s,y=o.y,pad=16,gap=S*.22; var wd=ws.map(function(w){ return k.measure(w.t,'Yatra',400,S)+(w.k?pad*2:0); });
+  var tot=wd.reduce(function(a,b){return a+b;},0)+gap*(ws.length-1), sc=Math.min(1,768/tot), x=CX-tot*sc/2;
+  ws.forEach(function(w,i){ var ww=wd[i]*sc, p=k.ob(k.u(t,w.at,.2)), x0=x; x+=ww+gap*sc; if(p<=0) return; var sz=1+(1-Math.min(p,1))*.9, al=clamp(u(t,w.at,.07));
+    X(x0+ww/2,y,sz,0,al,function(){ ctx.save(); ctx.translate(x0,y); ctx.scale(sc,sc);
+      if(w.k){ ctx.fillStyle=C.blueS; k.pcut(0,-S*.64,wd[i],S*1.26,S*.2); ctx.fill(); ctx.fillStyle=C.blue; k.pcut(0,-S*.64,wd[i],S*1.2,S*.2); ctx.fill(); T(w.t,pad,S*.04,{f:'Yatra',w:400,s:S,c:C.white}); }
+      else T(w.t,0,S*.04,{f:'Yatra',w:400,s:S,c:'#f4f8fc',sh:1}); ctx.restore(); }); });
+}
+function flash(t,t0,d,al){ var p=u(t,t0,d); if(p>0&&p<1){ ctx.save(); ctx.globalAlpha=al*(1-p); ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,1080,1290); ctx.restore(); } }
+function bandSweep(t,t0,y0,y1){ var p=u(t,t0,.26); if(p>0&&p<1){ var x=-300+1680*p; ctx.save(); ctx.beginPath(); ctx.rect(0,y0,1080,y1-y0); ctx.clip(); var g=ctx.createLinearGradient(x,0,x+260,0); SP.forEach(function(c,q){ g.addColorStop(q/6,c); }); ctx.globalAlpha=.85; ctx.fillStyle=g; ctx.fillRect(x,y0,260,y1-y0); ctx.restore(); } }
+SC[1]=function(t,l){ setRail([.3,1,.45,.3,.3,.3,.3]); var V=window.__V||'0';
+  if(V!=='0'){ var TN=TKN('g1a',1), d=t-TN; ctx.save(); if(d>0&&d<.32) ctx.translate(9*Math.sin(d*95)*(1-d/.32),6*Math.cos(d*75)*(1-d/.32));
+    var gs=ctx.createLinearGradient(0,0,0,520); gs.addColorStop(0,'rgba(4,10,22,.72)'); gs.addColorStop(1,'rgba(4,10,22,0)'); ctx.fillStyle=gs; ctx.fillRect(0,0,1080,520);
+    slamHead([{t:'समुद्र',at:.0},{t:'नीला',at:TN,k:1},{t:'क्यों?',at:TKN('g1a',2)}],t,{y:262,s:104});
+    bandSweep(t,TN-.02,205,335);
+    if(V==='A'){ flash(t,0,.16,.8); for(var q=0;q<44;q++){ var tb=.05+(q%11)*.045, tt=t-tb; if(tt>0&&tt<1.1){ var vx=((q*137)%240)-120, vy=420+((q*61)%360); var px=170+((q*97)%740)+vx*tt*.5, py=1290-vy*tt+620*tt*tt; ctx.save(); ctx.beginPath(); ctx.rect(0,0,1080,1290); ctx.clip(); ctx.globalAlpha=Math.max(0,1-tt/1.1)*.9; ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.arc(px,py,3+(q%4),0,7); ctx.fill(); ctx.restore(); } } }
+    if(V==='B'){ for(var rr=0;rr<7;rr++){ var rp=u(t,rr*.035,.46); if(rp>0&&rp<1){ ctx.save(); ctx.beginPath(); ctx.rect(0,0,1080,1290); ctx.clip(); ctx.globalAlpha=.8*(1-rp); ctx.strokeStyle=SP[rr]; ctx.lineWidth=14; ctx.beginPath(); ctx.arc(540,640,40+rp*700,0,7); ctx.stroke(); ctx.restore(); } } flash(t,TN-.03,.2,.9); }
+    slide(t,l,1,{});
+    var bn=t-TN; if(bn>0&&bn<.6){ ctx.save(); ctx.globalAlpha=Math.max(0,.9*(1-bn/.6)); ctx.strokeStyle=C.cyan; ctx.lineWidth=12; ctx.beginPath(); ctx.arc(SX+SW/2,SY+520,60+bn*800,0,7); ctx.stroke(); ctx.restore(); }
+    var a2=pop(t,.2,.3); X(150,1190,a2.s,0,a2.a,function(){ chip('इस रंग के पीछे एक खोज है',150,1160,{s:34,fill:C.blue,shade:C.blueS}); });
+    ctx.restore(); return; }
   k.head([[{t:'समुद्र'},{t:'नीला',k:1},{t:'क्यों?'}]],t,-.4,{y:262,s:104,ink:'#f4f8fc'});
   slide(t,l,1,{});
   var bn=t-TKN('g1a',1); if(bn>0&&bn<.6){ ctx.save(); ctx.globalAlpha=Math.max(0,.9*(1-bn/.6)); ctx.strokeStyle=C.cyan; ctx.lineWidth=12; ctx.beginPath(); ctx.arc(SX+SW/2,SY+520,60+bn*800,0,7); ctx.stroke(); ctx.restore(); }
   var a=pop(t,.2,.3); X(150,1190,a.s,0,a.a,function(){ chip('इस रंग के पीछे एक खोज है',150,1160,{s:34,fill:C.blue,shade:C.blueS}); });
 };
 // ---------------------------------------------------------------- 2 the Nobel payoff, previewed
-SC[2]=function(t,l){ setRail([.3,.4,.3,.3,1,1,.3]);
+SC[2]=function(t,l){ setRail([.3,.4,.3,.3,1,1,.3]); var V2=window.__V||'0'; if(V2!=='0') flash(t,TKN('g1b',6)-.02,.22,.55);
   k.head([[{t:'एक भारतीय,'},{t:'एक नोबेल',k:1,c:C.amberS,sh:'#8a4304'}]],t,A('g1b')-.1+.05,{y:246,s:70});
   slide(t,l,2,{tag:'AI-ANIMATED PORTRAIT · ILLUSTRATIVE'});
   var tn=TKN('g1b',6); // gold burst + flash on the word "नोबेल" (physics: ballistic sparks, gravity)
