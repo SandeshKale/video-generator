@@ -26,3 +26,16 @@ ffprobe: H.264 1080×1920 30 fps yuv420p, AAC stereo 48 kHz, **60.000 s**, 37.1 
 4. **Mix:** salient-hit density 1.92/s is voice-driven; only a different narration cadence moves it.
 5. Draft tagline "विज्ञान और टेक, आसान भाषा में" needs the creator's OK.
 6. Publish-week re-checks: Drik Panchang again, NASA media-usage wording for SVS 12740, Patel et al. full text, any newer WGC figure.
+
+
+## Rev 5 (25 Dec 2026) independent scores: NOT SHIPPABLE
+| Axis | Score | Note |
+|---|---|---|
+| Hook | 7 | frame 0 composed, voice at 0.0 s; the 3 s payoff is a small glow |
+| Story | 7 | g8 now has an antecedent; g6 and the closing line are unhedged |
+| Motion | 7 | merge retimed; flash late/clipped; motion gate 1 window at 1.27 (17.7 s, scene fade) |
+| Voice | 6 (7 if earshot accepted) | never heard; Whisper-noisy words listed above |
+| Mix | 6 (8 if earshot accepted) | launch-grade 91 %, one major (hits 2.00/s), voice-over-music min 8.8 dB |
+| Polish | 6 | tiny text, sparse recap, caption on bright coins |
+| Realism | 7 | all non-real pictures labelled; own CG Sun/Earth is schematic |
+Commit of the cut: 8b637cc0. Delivered file: 1080x1920 30 fps, 60.000 s, 40.2 MB, -14.1 LUFS, -1.9 dBFS, decodes clean; overlay-lint 0; clip gate 7/7 PASS.
