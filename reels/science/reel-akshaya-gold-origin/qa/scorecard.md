@@ -51,3 +51,15 @@ Commit of the cut: 8b637cc0. Delivered file: 1080x1920 30 fps, 60.000 s, 40.2 MB
 | Polish | 6 | magnetar plate text clipped; many labels < 24 px; empty lower thirds; flash band-clipped |
 | Realism | 7 | all non-real pictures labelled; nebula/Sun artwork weak |
 Cut commit 774c728b. File: 1080x1920 30 fps, 60.000 s, 39.2 MB, -14.1 LUFS, -1.9 dBFS, decodes clean; overlay-lint 0; clip gate 7/7 PASS; Facebook caption 207 chars.
+
+## Rev 7 (25 Dec 2026) independent scores: NOT SHIPPABLE
+| Axis | Score | Note |
+|---|---|---|
+| Hook | 7 | text card plus two blobs in a panel; low spectacle |
+| Story | 7 | clear and hedged; Akshaya tie never spoken; g7 crams three facts |
+| Motion | 7 | real NASA/Blender motion; static stretches 16-18 s, 24-28 s |
+| Voice | 7 (8 if earshot accepted) | never heard |
+| Mix | 7 (8 if earshot accepted) | launch-grade 91 %, voice over music median 24.7 / min 13.5 dB, one major (hits 1.98/s) |
+| Polish | 6 | flash slab, magnetar plate occludes glow, nebula seam, dim labels |
+| Realism | 7 | nebula dot cloud reads as noise |
+Cut commit 318f4c62.

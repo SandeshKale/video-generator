@@ -39,3 +39,16 @@ Still open (reviewer):
 - Mix: earshot launch-grade 91 % with one major (salient hits 1.98/s vs 1.86; narration alone 1.77/s); realness 0.71.
 - Nits: right-edge overruns of 3-7 px past x 918 at 2.7, 4.5, 9.9, 18.8, 24.0 s (the overlay lint reports 0 at its own measuring points); stray "CG रेंडर" tag on the end card; "27 दिसंबर" not in the source pack; Hindi caption far over the 300-700 character template; magnetar line voiced as plain fact rather than attributed to a 2025 study.
 User listen needed: न्यूट्रॉन, प्लैटिनम, मैग्नेटार, पृथ्वियों, the date line, the closing "नर्डलॉजिक डॉट सी ओ".
+
+## Independent review 5 (rev 7, delivered reel.mp4, fresh agent, 25 Dec 2026): FIX THEN SHIP
+Scores (strict): Hook 7, Story 7, Motion 7, Voice 7, Mix 7, Polish 6, Realism 7. If the channel's earshot launch-grade verdict (91 %) is accepted as the audio gate: Voice 8, Mix 8. Audio not heard. (The voice-over-music figures are in audio/mix-report.json: median 24.7 dB, p10 19.2, min 13.5.)
+Verified fixed: magnetar text fits its plate (48.1-49.5 s); hook shake vertical-only (tag x constant 150-151); kilonova bar, WGC label, Au-197 chip, wave label readable; hook panel, full-height NASA band, nebula art and recap cards fill their areas; warm wash at 14.63 s present.
+Still open (reviewer):
+- Merge flash still reads as a slab truncated at ~y 700 and ~y 1200 for ~0.15 s at 14.40-14.55 s (code: full-frame bloom instead of a band).
+- Magnetar plate now hides the right half of the glow and field lines (move/shrink/translucent).
+- Nebula: hard vertical seam at x ~1018 where the dot cloud is cut off; dots spill into the caption band to y ~1550; reads as noise rather than a gas cloud (RE-ROLL as code/render).
+- Earth bar panel: "1000" tick touches the panel edge (x ~921); hedge label "दो NASA पन्ने, अलग-अलग अनुमान" still dim grey; nucleus counter "197" has no label; "न्यूट्रॉनों की बारिश" still dim.
+- Static stretches 16-18 s and 24-28 s (motion gate window 1.40 at 17.1 s unfixed).
+- g1, g2, g6, g7, g8 run 3.4-3.5 words/s (cap 3.6); the Akshaya Tritiya tie is never spoken; g7 packs three unrelated facts (voice re-take).
+- Unsourced: g2 iron limit (textbook, ignores the s-process), g6 gas cloud/Sun/Earth step (hedged).
+- User listen: g9 Whisper heard "शेर/करे" (possible "शेयर" mispronunciation), g2 "कौर" for "कोर", the CTA "नर्डलॉजिक". Verify the WGC 31,000 t attribution before posting.
