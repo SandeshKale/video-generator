@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>मानसून आया, कौन तय करता है? (proxy cut)</title>
+<style>
+@font-face{font-family:TDd;src:url(fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2);font-display:block}
+@font-face{font-family:TDl;src:url(fonts/tiro-devanagari-hindi-latin-400-normal.woff2);font-display:block}
+@font-face{font-family:MKd;src:url(fonts/mukta-devanagari-800-normal.woff2);font-display:block}
+@font-face{font-family:MKl;src:url(fonts/mukta-latin-800-normal.woff2);font-display:block}
+@font-face{font-family:PM;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2);font-display:block}
+@font-face{font-family:NI;src:url(fonts/newsreader-latin-600-italic.woff2);font-display:block}
+:root{--paper:#ECE0C4;--ink:#262C38;--slate:#3E525C;--umber:#705C3A;--ochre:#9E6828;--orange:#C46C26;--ver:#C83A24}
+html,body{margin:0;background:#ECE0C4}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
+canvas{position:absolute;left:0;top:0}
+.t{position:absolute;white-space:nowrap}
+.h{font-family:TDd,TDl,serif;font-weight:400;color:var(--ink);line-height:1.15}
+.n{font-family:MKd,MKl,sans-serif;font-weight:800;color:var(--ink);line-height:1.05;font-variant-numeric:tabular-nums}
+.m{font-family:PM,monospace;font-weight:600;color:var(--ink);line-height:1.2}
+.i{font-family:NI,serif;font-style:italic;font-weight:600;color:var(--slate)}
+.cart{position:absolute;background:rgba(236,224,196,.93);border:3px solid var(--ink);box-shadow:inset 0 0 0 5px rgba(236,224,196,.93),inset 0 0 0 7px var(--ink)}
+.src{position:absolute;font-family:PM,monospace;font-weight:600;font-size:26px;color:var(--ink);background:rgba(236,224,196,.9);padding:4px 12px 2px;white-space:nowrap}
+#cap{position:absolute;left:150px;width:768px;top:1344px;height:132px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:MKd,MKl,sans-serif;font-weight:800;font-size:40px;line-height:1.3;color:var(--ink);text-shadow:0 0 9px var(--paper),0 0 4px var(--paper),0 0 2px var(--paper)}
+#cap b{font-weight:800}#cap b.on{color:var(--ochre)}#cap b.done{color:#4a5160}
+#tag{position:absolute;left:150px;top:156px;font-family:PM,monospace;font-weight:600;font-size:22px;color:var(--ink);opacity:.8;letter-spacing:.06em}
+</style></head><body>
+<div id="st"><canvas id="cv" width="1080" height="1920"></canvas><div id="ov" style="position:absolute;inset:0"></div><div id="tag">PROXY CUT · ग्राफ़िक ड्राफ़्ट, क्लिप बाक़ी</div><div id="cap"></div></div>
+<script src="timing.js"></script>
+<script>
+/* ===== Monsoon 14-station reel, PROXY CUT: flow-field (ink streamlines on paper) adaptation. Every moving thing is a pure function of t. ===== */
+var DUR = window.TIMING.dur; window.__reelDurationSec = DUR; window.__ready = false;
+var G = window.TIMING.groups, GI = {}; G.forEach(function (g, i) { GI[g.id] = i; });
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function u(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+function eo(x) { return 1 - Math.pow(1 - x, 3); }
+function eb(x) { var c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+function $(id) { return document.getElementById(id); }
+function hash(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function WS(g, i) { var w = G[GI[g]].words; return w[Math.min(i, w.length - 1)][1]; }
+function GS(g) { return GI[g] === 0 ? 0 : G[GI[g]].start; }
+function GE(g) { return GI[g] === G.length - 1 ? DUR : G[GI[g] + 1].start; }
+var cv = $('cv'), cx = cv.getContext('2d'), ov = $('ov');
+function H(tag, cls, html, st, par) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (st) e.style.cssText = st; (par || ov).appendChild(e); return e; }
+var INK = '#262C38', PAPER = '#ECE0C4';
+var RAMP = ['#262C38', '#2C3A4A', '#3E525C', '#705C3A', '#9E6828', '#C46C26', '#C83A24'];
+
+/* ---------- printed world: map of the Kerala coast (schematic: coast and station positions are approximate) ---------- */
+var X0 = 150, Y0 = 330, SX = 157, SY = 160;
+function PX(lon) { return X0 + (lon - 72.5) * SX; } function PY(lat) { return Y0 + (13.2 - lat) * SY; }
+var COAST = [[74.80, 13.2], [74.85, 12.87], [74.95, 12.50], [75.20, 12.00], [75.37, 11.87], [75.49, 11.75], [75.78, 11.25], [75.90, 10.90], [76.05, 10.55], [76.15, 10.40], [76.17, 10.20], [76.23, 9.97], [76.30, 9.70], [76.33, 9.50], [76.42, 9.20], [76.50, 9.00], [76.60, 8.89], [76.75, 8.72], [76.90, 8.50], [77.05, 8.30], [77.54, 8.08]].map(function (p) { return [PX(p[0]), PY(p[1])]; });
+function coastX(y) { for (var i = 0; i < COAST.length - 1; i++) { var a = COAST[i], b = COAST[i + 1]; if (y >= a[1] && y <= b[1]) return a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]); } return y < COAST[0][1] ? COAST[0][0] : COAST[COAST.length - 1][0]; }
+var STN = [['मंगलुरु', 74.84, 12.87], ['कुडुलु (कासरगोड)', 75.0, 12.5], ['कन्नूर', 75.37, 11.87], ['थालास्सेरी', 75.49, 11.75], ['कोझिकोड', 75.78, 11.25], ['अमिनी', 72.73, 11.12], ['वेल्लानिक्कारा (थ्रिसूर)', 76.27, 10.54], ['कोच्चि', 76.27, 9.93], ['कोट्टायम', 76.52, 9.59], ['अलप्पुझा', 76.34, 9.49], ['पुनलूर', 76.92, 9.02], ['कोल्लम', 76.60, 8.89], ['तिरुवनंतपुरम', 76.94, 8.52], ['मिनिकॉय', 73.05, 8.28]];
+var OK9 = [0, 2, 4, 6, 7, 8, 9, 11, 12];   // any 9 satisfy; which ones is illustrative
+/* wind field: westerly, slows and turns north over land, a ridge (the Ghats) pushes lines up */
+function field(x, y, W) {
+  var d = x - coastX(y), land = d > 0 ? 1 : 0, k = land ? 1 / (1 + d / 170) : 1;
+  var vx = (1 + .12 * Math.sin(y / 130)) * k, vy = -.16 * Math.sin(x / 210 + y / 300) - (land ? .55 * Math.exp(-Math.abs(d - 150) / 120) : .05 * Math.exp(d / 160));
+  var m = Math.sqrt(vx * vx + vy * vy); return [vx * W, vy * W, m * W];
+}
+var LINES = [], SPC = 46;
+(function () {
+  for (var gy = 180; gy < 1330; gy += SPC) for (var gx = -20; gx < 1100; gx += SPC) {
+    var sx = gx + (hash(gx * .13 + gy * .71) - .5) * SPC * .9, sy = gy + (hash(gx * .37 + gy * .19) - .5) * SPC * .9;
+    var pts = [[sx, sy]], p;
+    p = [sx, sy]; for (var s = 0; s < 34; s++) { var f = field(p[0], p[1], 1), f2 = field(p[0] + f[0] * 3.5, p[1] + f[1] * 3.5, 1), l = Math.hypot(f2[0], f2[1]) + 1e-6; p = [p[0] + f2[0] / l * 8, p[1] + f2[1] / l * 8]; pts.push(p); }
+    p = [sx, sy]; for (var s2 = 0; s2 < 34; s2++) { var g = field(p[0], p[1], 1), g2 = field(p[0] - g[0] * 3.5, p[1] - g[1] * 3.5, 1), l2 = Math.hypot(g2[0], g2[1]) + 1e-6; p = [p[0] - g2[0] / l2 * 8, p[1] - g2[1] / l2 * 8]; pts.unshift(p); }
+    var cum = [0]; for (var q = 1; q < pts.length; q++) cum.push(cum[q - 1] + Math.hypot(pts[q][0] - pts[q - 1][0], pts[q][1] - pts[q - 1][1]));
+    LINES.push({ p: pts, c: cum, L: cum[cum.length - 1], ph: hash(gx * .9 + gy * .31), mag: field(sx, sy, 1)[2] });
+  }
+})();
+function posAt(ln, s) { var c = ln.c, lo = 0, hi = c.length - 1; while (hi - lo > 1) { var m = (lo + hi) >> 1; if (c[m] <= s) lo = m; else hi = m; } var f = (s - c[lo]) / Math.max(1e-6, c[hi] - c[lo]); return [ln.p[lo][0] + (ln.p[hi][0] - ln.p[lo][0]) * f, ln.p[lo][1] + (ln.p[hi][1] - ln.p[lo][1]) * f]; }
+function drawFlow(t, W, alpha, clipMap) {
+  cx.save(); cx.lineCap = 'round'; cx.lineJoin = 'round';
+  LINES.forEach(function (ln, i) {
+    var a0 = alpha * (.085 + .08 * W);
+    cx.strokeStyle = 'rgba(38,44,56,' + a0.toFixed(3) + ')'; cx.lineWidth = 1.1; cx.beginPath();
+    ln.p.forEach(function (q, k) { if (k) cx.lineTo(q[0], q[1]); else cx.moveTo(q[0], q[1]); }); cx.stroke();
+    var sp = (70 + 130 * W) * (.6 + ln.mag * .5), head = ((t * sp + ln.ph * (ln.L + 90)) % (ln.L + 90)), tail = 82 * (.5 + W * .6);
+    var s1 = Math.min(head, ln.L), s0 = Math.max(0, head - tail); if (s1 - s0 < 3) return;
+    var bin = Math.min(6, Math.floor(clamp(ln.mag * W * .85, 0, .999) * 7)); var col = RAMP[bin];
+    var pa = posAt(ln, s0), pm = posAt(ln, (s0 + s1) / 2), pb = posAt(ln, s1);
+    cx.strokeStyle = col; cx.globalAlpha = alpha * .35; cx.lineWidth = 2.1; cx.beginPath(); cx.moveTo(pa[0], pa[1]); cx.lineTo(pm[0], pm[1]); cx.stroke();
+    cx.globalAlpha = alpha * .95; cx.lineWidth = 2.9; cx.beginPath(); cx.moveTo(pm[0], pm[1]); cx.lineTo(pb[0], pb[1]); cx.stroke(); cx.globalAlpha = 1;
+  });
+  cx.restore();
+}
+var PAPERC = document.createElement('canvas'); PAPERC.width = 1080; PAPERC.height = 1920;
+(function () { var c = PAPERC.getContext('2d'); c.fillStyle = PAPER; c.fillRect(0, 0, 1080, 1920);
+  for (var i = 0; i < 2600; i++) { var x = hash(i) * 1080, y = hash(i + 9) * 1920, l = 6 + hash(i + 3) * 26, a = hash(i + 5) * Math.PI; c.strokeStyle = 'rgba(112,92,58,' + (.03 + .05 * hash(i + 7)).toFixed(3) + ')'; c.lineWidth = .8; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); }
+  var g = c.createRadialGradient(540, 960, 500, 540, 960, 1250); g.addColorStop(0, 'rgba(112,92,58,0)'); g.addColorStop(1, 'rgba(112,92,58,.22)'); c.fillStyle = g; c.fillRect(0, 0, 1080, 1920); })();
+function drawMap(a) {
+  cx.save(); cx.globalAlpha = a;
+  cx.beginPath(); cx.moveTo(COAST[0][0], COAST[0][1] - 40); COAST.forEach(function (p) { cx.lineTo(p[0], p[1]); }); cx.lineTo(PX(77.54) + 160, PY(8.08)); cx.lineTo(PX(77.54) + 160, COAST[0][1] - 40); cx.closePath();
+  cx.fillStyle = 'rgba(112,92,58,.26)'; cx.fill();
+  cx.strokeStyle = 'rgba(38,44,56,.95)'; cx.lineWidth = 3.6; cx.beginPath(); COAST.forEach(function (p, k) { if (k) cx.lineTo(p[0], p[1]); else cx.moveTo(p[0], p[1]); }); cx.stroke();
+  cx.strokeStyle = 'rgba(38,44,56,.4)'; cx.lineWidth = 1.2; cx.beginPath(); COAST.forEach(function (p, k) { if (k) cx.lineTo(p[0] - 9, p[1]); else cx.moveTo(p[0] - 9, p[1]); }); cx.stroke();
+  cx.setLineDash([2, 7]); cx.strokeStyle = 'rgba(38,44,56,.45)'; cx.lineWidth = 1.4; cx.beginPath(); COAST.forEach(function (p, k) { var x = p[0] + 130; if (k) cx.lineTo(x, p[1]); else cx.moveTo(x, p[1]); }); cx.stroke(); cx.setLineDash([]);
+  cx.restore();
+}
+/* ---------- text helpers ---------- */
+var EL = [];   // {el, t0, t1, upd}
+function T(cls, html, st, t0, t1, upd) { var e = H('div', 't ' + cls, html, st); EL.push({ el: e, t0: t0, t1: t1, upd: upd }); return e; }
+function CART(st, t0, t1, upd, inner) { var e = H('div', 'cart', inner || '', st); EL.push({ el: e, t0: t0, t1: t1, upd: upd }); return e; }
+function pop(e, t, a, d) { var x = u(t, a, a + (d || .35)); e.style.opacity = clamp(x * 3, 0, 1); e.style.transform = 'translateY(' + ((1 - eb(x)) * 22) + 'px)'; }
+function fadeOut(e, t, t1) { var o = 1 - u(t, t1 - .25, t1); if (o < 1) e.style.opacity = Math.min(+e.style.opacity || 0, o); }
+var SC = {}; Object.keys(GI).forEach(function (g) { SC[g] = [GS(g), GE(g)]; });
+function inS(g, t) { return t >= SC[g][0] - .02 && t < SC[g][1]; }
+function sceneA(g, t, fin, fout) { var a = SC[g][0], b = SC[g][1]; return eo(u(t, a, a + (fin || .35))) * (1 - eo(u(t, b - (fout || .3), b))); }
+
+/* ---------- scenes: each draws on canvas (cvDraw) and has DOM labels ---------- */
+var CVD = [];   // draw funcs (t) in order
+// headline (g1-g2)
+var hl1 = T('h', 'बारिश हुई, <span style="color:#C83A24">मानसून</span> नहीं?', 'left:150px;top:206px;font-size:74px', 0, WS('g2', 0) + .2, function (t, e) { pop(e, t, -.3); fadeOut(e, t, WS('g2', 0) + .2); });
+var pinEls = STN.map(function (s, k) { var e = H('div', 't m', String(k + 1), 'left:' + (PX(s[1]) - 17) + 'px;top:' + (PY(s[2]) - 17) + 'px;width:34px;height:34px;line-height:34px;text-align:center;font-size:17px;color:#ECE0C4;display:none'); return e; });
+// station table (g2)
+var tbl = CART('left:150px;top:340px;width:330px;height:132px', WS('g1', 13), SC.g3[0], function (t, e) { e.style.opacity = eo(u(t, WS('g1', 13), WS('g1', 13) + .4)) * (1 - eo(u(t, SC.g3[0] - .3, SC.g3[0]))); },
+  '<div class="h" style="font-size:30px;padding:14px 18px 0">14 स्टेशन</div><div class="i" style="font-size:22px;padding:2px 18px 0;line-height:1.25">मंगलुरु से तिरुवनंतपुरम, और 2 द्वीप: अमिनी, मिनिकॉय</div>');
+var sea = T('i', 'अरब सागर', 'left:170px;top:700px;font-size:38px;letter-spacing:.12em;opacity:.7', 0, SC.g3[0], function (t, e) { e.style.opacity = .7 * (1 - eo(u(t, SC.g3[0] - .3, SC.g3[0]))); });
+// rule readouts (g2)
+var ring = T('n', '', 'left:150px;top:900px;font-size:30px', SC.g2[0], SC.g3[0], function (t, e) { e.style.opacity = eo(u(t, WS('g2', 6) - .1, WS('g2', 6) + .3)) * (1 - eo(u(t, SC.g3[0] - .3, SC.g3[0]))); e.innerHTML = ''; });
+var rdg = T('m', '', 'left:150px;top:1180px;font-size:26px', SC.g2[0], SC.g3[0], function (t, e) { var k = eo(u(t, WS('g2', 18) - .1, WS('g2', 18) + .4)); e.style.opacity = k * (1 - eo(u(t, SC.g3[0] - .3, SC.g3[0]))); e.textContent = '≥ 2.5 mm × 2 दिन'; });
+var our = T('i', 'हमारा हिसाब: 60% × 14 = 8.4, इसलिए कम से कम 9', 'left:150px;top:1235px;font-size:28px', SC.g2[0], SC.g3[0], function (t, e) { e.style.opacity = eo(u(t, WS('g2', 12) - .1, WS('g2', 12) + .3)) * (1 - eo(u(t, SC.g3[0] - .3, SC.g3[0]))); });
+var s1 = H('div', 'src', 'स्रोत: IMD प्रेस विज्ञप्ति, 1 जून 2020 (मानदंड) · नक्शा सांकेतिक', 'left:150px;top:1290px;font-size:22px'); EL.push({ el: s1, t0: 0, t1: SC.g4[0], upd: function (t, e) { e.style.opacity = eo(u(t, .4, .8)) * (1 - eo(u(t, SC.g3[0] - .3, SC.g3[0]))); } });
+// g3: tray and bottles
+var tray = H('div', null, null, 'position:absolute;left:0;top:0;width:1080px;height:1920px'); EL.push({ el: tray, t0: SC.g3[0], t1: SC.g4[0], upd: function (t, e) { e.style.opacity = sceneA('g3', t, .4, .35); } });
+var t3a = T('h', 'एक मीटर × एक मीटर', 'left:150px;top:210px;font-size:60px', SC.g3[0], SC.g4[0], function (t, e) { pop(e, t, WS('g3', 3) - .2); fadeOut(e, t, SC.g4[0]); });
+var t3b = T('n', '2.5 लीटर', 'left:150px;top:1060px;font-size:104px;color:#262C38', SC.g3[0], SC.g4[0], function (t, e) { e.style.opacity = eo(u(t, WS('g3', 10) - .1, WS('g3', 10) + .35)) * (1 - eo(u(t, SC.g4[0] - .3, SC.g4[0]))); e.style.color = '#C83A24'; });
+var t3c = T('i', '1 मिलीमीटर बारिश = हर वर्ग मीटर पर 1 लीटर पानी', 'left:150px;top:1190px;font-size:30px', SC.g3[0], SC.g4[0], function (t, e) { e.style.opacity = eo(u(t, WS('g3', 0) + .3, WS('g3', 0) + .7)) * (1 - eo(u(t, SC.g4[0] - .3, SC.g4[0]))); });
+// g4: checklist cartouche
+var chk = CART('left:150px;top:560px;width:350px;height:228px', SC.g4[0], SC.g5[0], function (t, e) { e.style.opacity = eo(u(t, SC.g4[0] + .1, SC.g4[0] + .5)) * (1 - eo(u(t, SC.g5[0] - .3, SC.g5[0]))); var rows = [WS('g4', 3), WS('g4', 8), WS('g4', 13)]; for (var k = 0; k < 3; k++) { var r = $('ck' + k); if (r) r.style.opacity = eo(u(t, rows[k], rows[k] + .3)); } },
+  '<div class="m" style="font-size:20px;padding:10px 16px 2px">मानसून आने की 3 जाँच</div>' + ['बारिश: 14 में से 60%', 'हवा: पश्चिम से बहे', 'बादल: सैटेलाइट पर घने'].map(function (s, k) { return '<div id="ck' + k + '" class="h" style="font-size:24px;padding:4px 16px;opacity:0;line-height:1.2">' + (k + 1) + '. ' + s + '</div>'; }).join(''));
+var s4 = H('div', 'src', 'हवा और बादल के मानदंड: IMD (2020 विज्ञप्ति) · लकीरें सांकेतिक, मॉडल आउटपुट नहीं', 'left:150px;top:1290px;font-size:22px'); EL.push({ el: s4, t0: SC.g4[0], t1: SC.g5[0], upd: function (t, e) { e.style.opacity = eo(u(t, SC.g4[0] + .3, SC.g4[0] + .7)) * (1 - eo(u(t, SC.g5[0] - .3, SC.g5[0]))); } });
+var wlab = T('i', 'पश्चिम से हवा →', 'left:160px;top:812px;font-size:32px', SC.g4[0], SC.g5[0], function (t, e) { e.style.opacity = eo(u(t, WS('g4', 8) - .1, WS('g4', 8) + .3)) * (1 - eo(u(t, SC.g5[0] - .3, SC.g5[0]))); });
+var clab = T('i', 'सैटेलाइट: घने बादल', 'left:160px;top:1232px;font-size:32px', SC.g4[0], SC.g5[0], function (t, e) { e.style.opacity = eo(u(t, WS('g4', 13) - .1, WS('g4', 13) + .3)) * (1 - eo(u(t, SC.g5[0] - .3, SC.g5[0]))); });
+// g5/g6: date chart
+var DX0 = 200, DX1 = 880, DAY0 = 20;   // x of 20 May .. 10 Jun (day number: May d, June 31+d)
+function DXp(day) { return DX0 + (day - DAY0) / 22 * (DX1 - DX0); }
+var ROWS = [[2020, 32, 36], [2021, 34, 31], [2022, 29, 27], [2023, 39, 35], [2024, 30, 31], [2025, 24, 27], [2026, 35, 26]];   // year, actual day (May=d, June=31+d), forecast day
+function RY(k) { return 520 + k * 84; }
+var ttl56 = T('h', 'केरल में मानसून: अनुमान बनाम असल', 'left:150px;top:200px;font-size:48px', SC.g5[0], SC.g7[0], function (t, e) { pop(e, t, SC.g5[0] + .05); fadeOut(e, t, SC.g7[0]); });
+ROWS.forEach(function (r, k) { T('m', String(r[0]), 'left:150px;top:' + (RY(k) - 14) + 'px;font-size:24px', SC.g5[0], SC.g7[0], function (t, e) { var a = k === 5 || k === 3 ? SC.g5[0] + .2 : (WS('g6', 0) - .1 + (k === 6 ? 0 : (k % 5) * .1)); e.style.opacity = eo(u(t, a, a + .25)) * (1 - eo(u(t, SC.g7[0] - .3, SC.g7[0]))); }); });
+[[24, '25 मई'], [32, '1 जून'], [39, '8 जून']].forEach(function (a, k) { T('m', a[1], 'left:' + (DXp(a[0]) - 44) + 'px;top:1100px;width:88px;text-align:center;font-size:22px', SC.g5[0], SC.g7[0], function (t, e) { e.style.opacity = eo(u(t, SC.g5[0] + .1, SC.g5[0] + .5)) * (1 - eo(u(t, SC.g7[0] - .3, SC.g7[0]))); }); });
+var nrm = T('i', 'सामान्य: 1 जून', 'left:' + (DXp(32) - 110) + 'px;top:430px;width:220px;text-align:center;font-size:30px', SC.g5[0], SC.g7[0], function (t, e) { e.style.opacity = eo(u(t, WS('g5', 7), WS('g5', 7) + .35)) * (1 - eo(u(t, SC.g7[0] - .3, SC.g7[0]))); });
+var br15 = T('n', '15 दिन', 'left:' + (DXp(24) + 70) + 'px;top:1150px;font-size:56px;color:#C83A24', SC.g5[0], SC.g6[0], function (t, e) { e.style.opacity = eo(u(t, WS('g5', 20) + .3, WS('g5', 20) + .7)) * (1 - eo(u(t, SC.g6[0] - .15, SC.g6[0] + .1))); });
+var gap9 = T('n', '9 दिन चूक', 'left:560px;top:1150px;font-size:56px;color:#C83A24', SC.g6[0], SC.g7[0], function (t, e) { e.style.opacity = eo(u(t, WS('g6', 12) + .1, WS('g6', 12) + .5)) * (1 - eo(u(t, SC.g7[0] - .3, SC.g7[0]))); });
+var s56 = H('div', 'src', 'स्रोत: IMD प्रेस विज्ञप्तियाँ · 2026 की तारीख़: समाचार रिपोर्ट', 'left:150px;top:1290px;font-size:22px'); EL.push({ el: s56, t0: SC.g5[0], t1: SC.g7[0], upd: function (t, e) { e.style.opacity = eo(u(t, SC.g5[0] + .4, SC.g5[0] + .8)) * (1 - eo(u(t, SC.g7[0] - .3, SC.g7[0]))); } });
+// g7: gauge
+var t7 = T('h', 'एल नीनो का साल, 2026', 'left:150px;top:200px;font-size:56px', SC.g7[0], SC.g8[0], function (t, e) { pop(e, t, SC.g7[0] + .05); fadeOut(e, t, SC.g8[0]); });
+var v87 = T('n', '87%', 'left:640px;top:690px;font-size:150px;color:#262C38', SC.g7[0], SC.g8[0], function (t, e) { var k = eo(u(t, WS('g7', 13) - .5, WS('g7', 13) + .6)); e.textContent = Math.round(87 * k) + '%'; e.style.opacity = eo(u(t, SC.g7[0] + .4, SC.g7[0] + .8)) * (1 - eo(u(t, SC.g8[0] - .3, SC.g8[0]))); });
+var l100 = T('i', 'औसत बारिश = 100', 'left:610px;top:430px;font-size:32px', SC.g7[0], SC.g8[0], function (t, e) { e.style.opacity = eo(u(t, SC.g7[0] + .4, SC.g7[0] + .8)) * (1 - eo(u(t, SC.g8[0] - .3, SC.g8[0]))); });
+var s7 = H('div', 'src', 'स्रोत: IMD मौसम-अंत सारांश, रिपोर्ट के मुताबिक · एल नीनो: NOAA CPC', 'left:150px;top:1290px;font-size:22px'); EL.push({ el: s7, t0: SC.g7[0], t1: SC.g8[0], upd: function (t, e) { e.style.opacity = eo(u(t, SC.g7[0] + .5, SC.g7[0] + .9)) * (1 - eo(u(t, SC.g8[0] - .3, SC.g8[0]))); } });
+// g8: onset front north
+var kl = T('h', 'केरल: मानसून आया', 'left:200px;top:1085px;font-size:44px', SC.g8[0], SC.g9[0], function (t, e) { pop(e, t, SC.g8[0] + .05); fadeOut(e, t, SC.g9[0]); });
+var vlg = T('h', 'आपका गाँव?', 'left:640px;top:420px;font-size:56px', SC.g8[0], SC.g9[0], function (t, e) { e.style.opacity = eo(u(t, WS('g8', 5) - .1, WS('g8', 5) + .3)) * (1 - eo(u(t, SC.g9[0] - .3, SC.g9[0]))); });
+var wk = T('i', 'हफ़्ते', 'left:420px;top:760px;font-size:44px', SC.g8[0], SC.g9[0], function (t, e) { e.style.opacity = eo(u(t, WS('g8', 15) - .1, WS('g8', 15) + .3)) * (1 - eo(u(t, SC.g9[0] - .3, SC.g9[0]))); });
+var s8 = H('div', 'src', 'योजनाकार चित्र: उत्तर की तारीख़ें नहीं दी गई, IMD का नक्शा देखें', 'left:150px;top:1290px;font-size:22px'); EL.push({ el: s8, t0: SC.g8[0], t1: SC.g9[0], upd: function (t, e) { e.style.opacity = eo(u(t, SC.g8[0] + .4, SC.g8[0] + .8)) * (1 - eo(u(t, SC.g9[0] - .3, SC.g9[0]))); } });
+// g9: question bubble, then end card
+var q9 = CART('left:170px;top:360px;width:740px;height:210px', SC.g9[0], 57.6, function (t, e) { pop(e, t, SC.g9[0] + .05); fadeOut(e, t, 57.6); }, '<div class="h" style="font-size:54px;padding:36px 36px 0;line-height:1.25">आपके यहाँ पहली बारिश <span style="color:#C83A24">कब</span> गिरी थी?</div>');
+var END0 = 57.35;
+var card = H('div', null, null, 'left:0;top:0;width:1080px;height:1500px'); card.style.position = 'absolute';
+var rng = H('div', null, null, 'position:absolute;left:358px;top:330px;width:364px;height:364px;border-radius:50%;background:#10141c;border:12px solid #C83A24;box-shadow:0 0 0 6px #262C38;overflow:hidden', card); H('img', null, null, 'width:100%;height:100%;object-fit:cover;display:block', rng).src = 'nerdlogic-logo.jpg';
+H('div', 'm', 'nerdlogic.co', 'position:absolute;left:150px;top:775px;width:780px;text-align:center;font-size:62px;white-space:nowrap', card);
+var brow = H('div', null, null, 'position:absolute;left:150px;top:900px;width:780px;height:100px;display:flex;justify-content:center;gap:24px', card); var BT = [];
+[['लाइक', 190], ['शेयर', 190], ['सब्सक्राइब', 300]].forEach(function (b, i) { BT.push(H('div', 'h', b[0], 'width:' + b[1] + 'px;height:100px;box-sizing:border-box;border:4px double #262C38;border-radius:8px;padding-top:10px;text-align:center;font-size:44px;background:' + (i === 2 ? '#C83A24;color:#ECE0C4' : '#ECE0C4') + ';white-space:nowrap', brow)); });
+var drop9 = []; EL.push({ el: card, t0: END0, t1: DUR + .1, upd: function (t, e) { e.style.opacity = eo(u(t, END0, END0 + .2)); rng.style.transform = 'scale(' + (.88 + .12 * eb(u(t, END0, END0 + .5)) + .012 * Math.sin(t * 3)) + ')'; BT.forEach(function (b, k) { var q = ((t - END0) % 1.8) / .6 - k, p = q >= 0 && q < 1 ? Math.sin(q * Math.PI) : 0; b.style.transform = 'scale(' + (1 + .1 * p) + ')'; }); } });
+
+/* ---------- canvas draw per frame ---------- */
+function drawDates(t) {   // g5-g7 chart
+  var a = sceneA('g5', t, .3, .01) * (t < SC.g7[0] ? 1 : 0) + 0; var vis = t >= SC.g5[0] && t < SC.g7[0]; if (!vis) return;
+  var fo = 1 - eo(u(t, SC.g7[0] - .3, SC.g7[0])), fi = eo(u(t, SC.g5[0], SC.g5[0] + .35)), A = fi * fo;
+  cx.save(); cx.globalAlpha = A;
+  cx.strokeStyle = 'rgba(38,44,56,.5)'; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(DX0, 1075); cx.lineTo(DX1, 1075); cx.stroke();
+  for (var d = 20; d <= 41; d++) { cx.beginPath(); cx.moveTo(DXp(d), 1075); cx.lineTo(DXp(d), 1075 + (d % 5 === 0 ? 14 : 7)); cx.stroke(); }
+  var nx = DXp(32), nk = eo(u(t, WS('g5', 7) - .1, WS('g5', 7) + .4)); cx.setLineDash([8, 8]); cx.strokeStyle = 'rgba(38,44,56,.8)'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(nx, 480); cx.lineTo(nx, 480 + 600 * nk); cx.stroke(); cx.setLineDash([]);
+  ROWS.forEach(function (r, k) {
+    var y = RY(k), t6 = WS('g6', 0) - .1; var rowA = (k === 5 || k === 3) ? eo(u(t, SC.g5[0] + .2, SC.g5[0] + .5)) : eo(u(t, t6 + (k === 6 ? 0 : (k % 5) * .1), t6 + .35 + (k % 5) * .1));
+    cx.globalAlpha = A * rowA * .5; cx.strokeStyle = 'rgba(38,44,56,.35)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(DX0, y); cx.lineTo(DX1, y); cx.stroke(); cx.globalAlpha = A;
+    var showA = k === 5 ? eo(u(t, WS('g5', 15) - .15, WS('g5', 15) + .3)) : k === 3 ? eo(u(t, WS('g5', 22) - .15, WS('g5', 22) + .3)) : k === 6 ? eo(u(t, WS('g6', 13) - .15, WS('g6', 13) + .3)) : eo(u(t, t6 + .25 + (k % 5) * .12, t6 + .6 + (k % 5) * .12));
+    var showF = k === 6 ? eo(u(t, WS('g6', 3) - .15, WS('g6', 3) + .3)) : showA;
+    var err = Math.abs(r[1] - r[2]), big = err > 4;
+    if (k === 6) { cx.fillStyle = 'rgba(38,44,56,.13)'; cx.fillRect(DXp(r[2] - 4), y - 17, DXp(r[2] + 4) - DXp(r[2] - 4), 34 * showF); }   // forecast +/- 4 days
+    if (showF > 0 && showA > 0) { cx.strokeStyle = big ? '#C83A24' : 'rgba(38,44,56,.55)'; cx.lineWidth = big ? 4 : 2; cx.beginPath(); cx.moveTo(DXp(r[2]), y); cx.lineTo(DXp(r[2] + (r[1] - r[2]) * Math.min(showA, showF)), y); cx.stroke(); }
+    if (showF > 0) { cx.globalAlpha = A * showF; cx.strokeStyle = INK; cx.lineWidth = 3; var fx = DXp(r[2]); cx.beginPath(); cx.moveTo(fx, y - 11); cx.lineTo(fx + 11, y); cx.lineTo(fx, y + 11); cx.lineTo(fx - 11, y); cx.closePath(); cx.stroke(); }
+    if (showA > 0) { cx.globalAlpha = A * showA; cx.fillStyle = big ? '#C83A24' : INK; var ax = DXp(r[1]); cx.beginPath(); cx.arc(ax, y, 10 + 4 * (1 - showA), 0, 7); cx.fill(); }
+    cx.globalAlpha = A;
+  });
+  // 15-day bracket under axis (24 May .. 8 Jun) in g5
+  var bk = eo(u(t, WS('g5', 20) + .2, WS('g5', 20) + .6)) * (1 - eo(u(t, SC.g6[0] - .15, SC.g6[0] + .1)));
+  if (bk > 0) { cx.globalAlpha = A * bk; cx.strokeStyle = '#C83A24'; cx.lineWidth = 3; var bx0 = DXp(24), bx1 = DXp(24 + (39 - 24) * bk); cx.beginPath(); cx.moveTo(bx0, 1135); cx.lineTo(bx0, 1148); cx.lineTo(bx1, 1148); cx.lineTo(bx1, 1135); cx.stroke(); }
+  var gk = eo(u(t, WS('g6', 12) + .1, WS('g6', 12) + .5));
+  if (gk > 0) { cx.globalAlpha = A * gk; cx.strokeStyle = '#C83A24'; cx.lineWidth = 3; var g0 = DXp(26), g1 = DXp(26 + 9 * gk), yy = RY(6) + 42; cx.beginPath(); cx.moveTo(g0, yy - 10); cx.lineTo(g0, yy); cx.lineTo(g1, yy); cx.lineTo(g1, yy - 10); cx.stroke(); }
+  cx.restore();
+}
+function drawTray(t) {   // g3: 1 m x 1 m tray (perspective) filled by 2.5 one-litre bottles
+  var A = sceneA('g3', t, .4, .35); if (A <= 0) return;
+  cx.save(); cx.globalAlpha = A; var P = [[250, 780], [830, 780], [920, 1010], [160, 1010]];
+  var fill = eo(u(t, WS('g3', 9) - .4, WS('g3', 10) + .5));
+  cx.beginPath(); P.forEach(function (p, k) { if (k) cx.lineTo(p[0], p[1]); else cx.moveTo(p[0], p[1]); }); cx.closePath(); cx.fillStyle = 'rgba(62,82,92,' + (.08 + .36 * fill) + ')'; cx.fill(); cx.strokeStyle = INK; cx.lineWidth = 4; cx.stroke();
+  cx.fillStyle = INK; cx.font = '600 22px PM'; cx.textAlign = 'center'; cx.fillText('1 मीटर', 540, 765); cx.save(); cx.translate(130, 895); cx.rotate(-Math.PI / 2 * .0); cx.fillText('1 मीटर', 0, 0); cx.restore();
+  for (var b = 0; b < 3; b++) {   // two full bottles and one half
+    var bx = 250 + b * 190, lvl = b < 2 ? 1 : .5, pour = eo(u(t, WS('g3', 9) - .5 + b * .35, WS('g3', 9) + .1 + b * .35)), rem = 1 - pour;
+    var by = 420; cx.strokeStyle = INK; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(bx - 40, by + 250); cx.lineTo(bx - 40, by + 90); cx.quadraticCurveTo(bx - 40, by + 50, bx - 18, by + 40); cx.lineTo(bx - 18, by); cx.lineTo(bx + 18, by); cx.lineTo(bx + 18, by + 40); cx.quadraticCurveTo(bx + 40, by + 50, bx + 40, by + 90); cx.lineTo(bx + 40, by + 250); cx.closePath(); cx.stroke();
+    var h = 250 * lvl * rem; cx.fillStyle = 'rgba(62,82,92,.55)'; if (h > 0) cx.fillRect(bx - 37, by + 250 - h, 74, h);
+    if (pour > 0 && pour < 1) { cx.strokeStyle = 'rgba(62,82,92,.7)'; cx.lineWidth = 5; cx.setLineDash([6, 8]); cx.lineDashOffset = -t * 60; cx.beginPath(); cx.moveTo(bx, by + 250); cx.lineTo(bx + (500 - bx) * .08, 790); cx.stroke(); cx.setLineDash([]); }
+    cx.fillStyle = INK; cx.font = '600 22px PM'; cx.fillText(b < 2 ? '1 L' : '½ L', bx, by + 285);
+  }
+  cx.restore();
+}
+function drawGauge(t) {   // g7: rain gauge cylinder
+  var A = sceneA('g7', t, .35, .3); if (A <= 0) return; cx.save(); cx.globalAlpha = A;
+  var gx = 330, gt = 430, gh = 640, k = eo(u(t, WS('g7', 13) - .5, WS('g7', 13) + .6));
+  cx.strokeStyle = INK; cx.lineWidth = 4; cx.strokeRect(gx - 70, gt, 140, gh);
+  cx.fillStyle = 'rgba(62,82,92,.5)'; var fh = gh * .87 * k; cx.fillRect(gx - 66, gt + gh - fh, 132, fh);
+  cx.strokeStyle = INK; cx.lineWidth = 2; for (var i = 0; i <= 10; i++) { var y = gt + gh - gh * i / 10 * 1; cx.beginPath(); cx.moveTo(gx - 70, y); cx.lineTo(gx - 70 + (i % 5 === 0 ? 30 : 16), y); cx.stroke(); }
+  cx.setLineDash([9, 7]); cx.strokeStyle = 'rgba(38,44,56,.85)'; cx.lineWidth = 2.4; cx.beginPath(); cx.moveTo(gx - 70, gt); cx.lineTo(gx + 270, gt); cx.stroke(); cx.setLineDash([]);
+  cx.strokeStyle = '#C83A24'; cx.lineWidth = 3.5; var ly = gt + gh - gh * .87 * k; cx.beginPath(); cx.moveTo(gx - 70, ly); cx.lineTo(gx + 270, ly); cx.stroke();
+  cx.restore();
+}
+function drawFront(t) {   // g8: the onset front climbs from Kerala; schematic, no dates
+  var A = sceneA('g8', t, .3, .3); if (A <= 0) return; cx.save(); cx.globalAlpha = A;
+  var yK = 1130, yN = 420, xm = 540;
+  cx.strokeStyle = 'rgba(38,44,56,.55)'; cx.lineWidth = 3; cx.setLineDash([3, 10]); cx.beginPath(); cx.moveTo(xm, yK); cx.lineTo(xm, yN); cx.stroke(); cx.setLineDash([]);
+  for (var w = 1; w <= 5; w++) { var y = yK - (yK - yN) * w / 5.5; cx.strokeStyle = 'rgba(38,44,56,.6)'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(xm - 22, y); cx.lineTo(xm + 22, y); cx.stroke(); }
+  var f = eo(u(t, WS('g8', 10) - .1, WS('g8', 15) + .5)), fy = yK - (yK - yN) * f * .9;
+  cx.strokeStyle = '#C83A24'; cx.lineWidth = 5; cx.beginPath(); for (var x = -240; x <= 240; x += 8) { var yy = fy + 16 * Math.sin(x / 38 + t * 2.2); if (x === -240) cx.moveTo(xm + x, yy); else cx.lineTo(xm + x, yy); } cx.stroke();
+  cx.fillStyle = INK; cx.beginPath(); cx.arc(xm, yK, 15, 0, 7); cx.fill();
+  cx.restore();
+}
+function drawRain(t, a) {   // ink rain streaks, schematic
+  if (a <= 0) return; cx.save(); cx.strokeStyle = 'rgba(38,44,56,' + (.34 * a).toFixed(3) + ')'; cx.lineWidth = 1.8; cx.beginPath();
+  for (var i = 0; i < 170; i++) { var x = hash(i * 1.7) * 1180 - 60, y = ((hash(i * 3.1 + 5) * 2100 + t * (880 + 260 * hash(i))) % 2100) - 90, l = 34 + 26 * hash(i + 11); cx.moveTo(x, y); cx.lineTo(x - l * .26, y + l); }
+  cx.stroke(); cx.restore();
+}
+function drawCells(t, a) {   // g4: satellite cloud cells darken
+  if (a <= 0) return; var k = eo(u(t, WS('g4', 13) - .2, WS('g4', 16) + .8));
+  cx.save(); for (var r = 0; r < 9; r++) for (var c = 0; c < 6; c++) { var x = 150 + c * 58, y = 872 + r * 38, d = hash(r * 7 + c * 13); cx.fillStyle = 'rgba(38,44,56,' + (a * (.05 + .5 * k * (.4 + .6 * (1 - Math.abs(c - 3) / 4)) * (.7 + .3 * Math.sin(t * 1.4 + d * 6)))).toFixed(3) + ')'; cx.fillRect(x, y, 50, 30); } cx.restore();
+}
+function drawFrame(t) {
+  cx.drawImage(PAPERC, 0, 0);
+  var mapA = 1 - sceneA('g3', t, .4, .35) * (t >= SC.g3[0] && t < SC.g4[0] ? 1 : 0); var inMapScene = inS('g1', t) || inS('g2', t) || inS('g4', t);
+  var mA = inMapScene ? 1 : (inS('g3', t) ? 0 : (inS('g5', t) || inS('g6', t) || inS('g7', t) ? 0 : 0));
+  var fadeG3 = inS('g2', t) ? 1 - eo(u(t, SC.g3[0] - .35, SC.g3[0])) : inS('g4', t) ? eo(u(t, SC.g4[0], SC.g4[0] + .35)) : 1;
+  var fadeG5 = inS('g4', t) ? 1 - eo(u(t, SC.g5[0] - .35, SC.g5[0])) : 1; mA = inMapScene ? fadeG3 * fadeG5 : 0;
+  var W = .35 + .65 * eo(u(t, WS('g4', 8) - .3, WS('g4', 11) + .6)); if (t < WS('g4', 0)) W = .35 + .08 * eo(u(t, 0, 8));
+  if (mA > 0) { drawMap(mA); drawFlow(t, W, mA, true); drawRain(t, mA * (t < WS('g2', 3) ? 1 : t < SC.g3[0] ? .35 : inS('g4', t) ? .2 : 0)); drawCells(t, inS('g4', t) ? mA : 0); drawPins(t, mA); }
+  else if (inS('g8', t)) { var a8 = sceneA('g8', t, .3, .3); drawFlow(t, .7, .5 * a8, false); }
+  else if (inS('g9', t) || t >= SC.g9[0]) { var a9 = t < END0 ? sceneA('g9', t, .3, .01) : 1 - eo(u(t, END0, END0 + .3)); drawRain(t, .8 * a9 * (t < END0 + .3 ? 1 : 0)); }
+  if (!(mA > 0)) pinEls.forEach(function (e) { e.style.display = 'none'; });
+  drawTray(t); drawDates(t); drawGauge(t); drawFront(t);
+}
+function drawPins(t, A) {
+  var t0 = WS('g1', 13), n9 = eo(u(t, WS('g2', 13) - .2, WS('g2', 13) + .5));
+  STN.forEach(function (s, k) {
+    var x = PX(s[1]), y = PY(s[2]), on = eo(u(t, t0 + k * .1, t0 + k * .1 + .25)), ok = OK9.indexOf(k) >= 0 ? n9 : 0;
+    cx.save(); cx.globalAlpha = A * on; cx.beginPath(); cx.arc(x, y, 17 + 7 * (1 - on), 0, 7); cx.fillStyle = ok > 0 ? 'rgba(38,44,56,' + (.2 + .8 * ok) + ')' : 'rgba(236,224,196,.9)'; cx.fill(); cx.strokeStyle = INK; cx.lineWidth = 2.5; cx.stroke(); cx.restore();
+    if (on > 0.01 && t < SC.g3[0] + 1 || (inS('g4', t) && on > 0.01)) { pinEls[k].style.display = 'block'; pinEls[k].style.opacity = A * on; pinEls[k].style.color = ok > .6 ? '#ECE0C4' : INK; } else pinEls[k].style.display = 'none';
+  });
+  // ring: 9 of 14 as a 60% gauge
+  var rk = eo(u(t, WS('g2', 6) - .1, WS('g2', 6) + .6)) * (inS('g2', t) ? 1 - eo(u(t, SC.g3[0] - .3, SC.g3[0])) : 0);
+  if (rk > 0) { cx.save(); cx.globalAlpha = A * rk; cx.translate(300, 1010); cx.strokeStyle = 'rgba(38,44,56,.25)'; cx.lineWidth = 16; cx.beginPath(); cx.arc(0, 0, 92, 0, Math.PI * 2); cx.stroke(); cx.strokeStyle = INK; cx.beginPath(); cx.arc(0, 0, 92, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * .6 * eo(u(t, WS('g2', 6), WS('g2', 6) + .8))); cx.stroke(); cx.fillStyle = INK; cx.font = '800 52px MKd'; cx.textAlign = 'center'; cx.fillText('60%', 0, 18); cx.restore(); }
+  var d2 = eo(u(t, WS('g2', 16) - .1, WS('g2', 16) + .4)) * (inS('g2', t) ? 1 - eo(u(t, SC.g3[0] - .3, SC.g3[0])) : 0);
+  if (d2 > 0) { cx.save(); cx.globalAlpha = A * d2; for (var d = 0; d < 2; d++) { var q = eo(u(t, WS('g2', 16) + d * .35, WS('g2', 16) + d * .35 + .3)); cx.strokeStyle = INK; cx.lineWidth = 3; cx.fillStyle = 'rgba(62,82,92,' + (.55 * q) + ')'; cx.fillRect(440 + d * 96, 970, 84, 80); cx.strokeRect(440 + d * 96, 970, 84, 80); cx.fillStyle = INK; cx.font = '600 20px PM'; cx.textAlign = 'center'; cx.fillText('दिन ' + (d + 1), 482 + d * 96, 1068); } cx.restore(); }
+}
+/* ---------- captions ---------- */
+var PAGES = [];
+G.forEach(function (g, gi) { var cur = [], len = 0; g.words.forEach(function (w) { var l = w[0].length + 1; if (len + l > 30 && cur.length) { PAGES.push({ g: gi, ws: cur }); cur = []; len = 0; } cur.push(w); len += l; }); if (cur.length) PAGES.push({ g: gi, ws: cur }); });
+var capEl = $('cap'), capKey = -1;
+function updCaps(t) {
+  var pg = null, pi = -1;
+  if (t < END0) for (var i = 0; i < PAGES.length; i++) { var p = PAGES[i], a = p.ws[0][1], b = p.ws[p.ws.length - 1][2], nxt = PAGES[i + 1], hold = nxt && nxt.g === p.g ? nxt.ws[0][1] : b + .35; if (t >= a - .05 && t < hold) { pg = p; pi = i; break; } }
+  if (!pg) { capEl.innerHTML = ''; capKey = -1; return; }
+  if (capKey !== pi) { capKey = pi; capEl.innerHTML = '<div id="cw"></div>'; var cw = $('cw'); pg.ws.forEach(function (w) { H('b', null, w[0] + ' ', null, cw); }); }
+  var cw2 = $('cw'); pg.ws.forEach(function (w, i) { cw2.children[i].className = t >= w[2] ? 'done' : t >= w[1] ? 'on' : ''; });
+}
+window.__seek = function (t) {
+  t = Math.max(0, Math.min(DUR, t)); cx.clearRect(0, 0, 1080, 1920); drawFrame(t);
+  EL.forEach(function (a) { var on = t >= a.t0 - .02 && t <= a.t1; a.el.style.display = on ? 'block' : 'none'; if (on && a.upd) a.upd(t, a.el); });
+  updCaps(t); st_tray(t);
+};
+function st_tray(t) { tray.style.display = 'none'; }
+Promise.all(['400 30px TDd', '800 30px MKd', '600 20px PM', 'italic 600 30px NI', '400 30px TDl', '800 30px MKl'].map(function (f) { return document.fonts.load(f, 'आबकम 0123 ab'); }))
+  .then(function () { return document.fonts.ready; }).then(function () { window.__seek(0); window.__ready = true; });
+</script></body></html>
