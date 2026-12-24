@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>माँ की आवाज़ · nerdlogic.co</title>
+<style>
+/* Identity: "Voice Memo" — blush paper, aubergine ink. ROSE = a voice (call, mother), STEEL = text (message), BUTTER = the number that matters.
+   Components: chat bubbles (flat steel text bubble vs rose voice-note pill with a live waveform), dot grids for study participants, bar gauges.
+   Through-line: the reel's own narration waveform runs along the bottom of the content area, in every scene. Light palette on purpose. */
+@font-face{font-family:BL;font-weight:800;src:url(fonts/baloo-2-devanagari-800-normal.woff2);font-display:block}
+@font-face{font-family:BL;font-weight:700;src:url(fonts/baloo-2-devanagari-700-normal.woff2);font-display:block}
+@font-face{font-family:BLL;font-weight:800;src:url(fonts/baloo-2-latin-800-normal.woff2);font-display:block}
+@font-face{font-family:MK;font-weight:700;src:url(fonts/mukta-devanagari-700-normal.woff2);font-display:block}
+@font-face{font-family:MK;font-weight:800;src:url(fonts/mukta-devanagari-800-normal.woff2);font-display:block}
+@font-face{font-family:MKL;font-weight:700;src:url(fonts/mukta-latin-700-normal.woff2);font-display:block}
+@font-face{font-family:IN;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2);font-display:block}
+@font-face{font-family:JM;font-weight:500;src:url(fonts/jetbrains-mono-latin-500-normal.woff2);font-display:block}
+@font-face{font-family:JM;font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2);font-display:block}
+:root{--paper:#fbe7dd;--paper2:#f6d6c9;--ink:#34122e;--ink2:#6b3a5c;--rose:#e8315b;--rose2:#ff8aa3;--steel:#5b7083;--steel2:#c9d3db;--butter:#ffc94d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:#fbe7dd;overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--paper);font-family:MK,MKL,IN,sans-serif;color:var(--ink)}
+.abs{position:absolute}
+#bg{inset:0;width:1080px;height:1920px}
+#ov{inset:0;pointer-events:none}
+#ov>*{position:absolute}
+.disp{font-family:BL,BLL,sans-serif;font-weight:800;line-height:1.12;letter-spacing:0}
+.body{font-family:MK,MKL,sans-serif;font-weight:700}
+.mono{font-family:JM,monospace;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.chip{display:inline-block;font-family:MK,MKL,sans-serif;font-weight:800;font-size:30px;line-height:1.1;padding:10px 18px 8px;border-radius:16px;background:#fff;color:var(--ink);border:3px solid var(--ink)}
+.tagl{font-family:MK,MKL,sans-serif;font-weight:700;font-size:26px;line-height:1.2;color:var(--ink2);background:rgba(255,255,255,.72);padding:4px 12px 2px;border-radius:8px}
+#cap{left:150px;width:768px;top:1344px;height:132px;display:flex;align-items:center;justify-content:center}
+#cap .box{text-align:center;font-family:MK,MKL,sans-serif;font-weight:700;font-size:40px;line-height:1.3;color:var(--ink);text-shadow:0 0 10px rgba(251,231,221,.95),0 0 4px rgba(251,231,221,.95)}
+#cap .box b{font-weight:700}
+#cap .box b.on{color:var(--rose)}
+#cap .box b.done{color:var(--ink2)}
+#cap .rule{height:3px;background:var(--rose);margin:7px auto 0;border-radius:2px;opacity:.9}
+#draft{left:150px;top:150px}
+#draft span{display:inline-block;font-family:JM,monospace;font-weight:700;font-size:21px;letter-spacing:.08em;color:#fff;background:var(--ink);padding:5px 12px 3px;border-radius:5px}
+#series{left:150px;top:196px;font-family:JM,monospace;font-weight:500;font-size:22px;letter-spacing:.14em;color:var(--ink2)}
+.bub{position:absolute;font-family:MK,MKL,sans-serif;font-weight:800}
+.bub.text{background:var(--steel);color:#fff;border-radius:34px 34px 34px 8px;padding:18px 30px 14px;font-size:44px}
+.vn{background:var(--rose);border-radius:60px;height:116px;display:flex;align-items:center;gap:18px;padding:0 30px;box-shadow:0 10px 0 rgba(52,18,46,.16)}
+.vn i{display:block;width:0;height:0;border-left:30px solid #fff;border-top:19px solid transparent;border-bottom:19px solid transparent;flex:none}
+.vn .wv{display:flex;align-items:center;gap:6px;height:80px;flex:1}
+.vn .wv u{display:block;width:7px;border-radius:4px;background:#fff;flex:none}
+#grain{inset:-40px;opacity:.05;mix-blend-mode:multiply;pointer-events:none}
+</style></head>
+<body>
+<div id="st">
+ <canvas id="bg" class="abs" width="540" height="960"></canvas>
+ <div id="ov" class="abs"></div>
+ <div id="draft" class="abs"><span>DRAFT · PROXY VISUALS · क्लिप्स बाकी</span></div>
+ <div id="series" class="abs">MOTHER'S DAY · 9 MAY 2027</div>
+ <div id="cap" class="abs"></div>
+ <canvas id="grain" class="abs" width="270" height="480" style="width:1160px;height:2000px"></canvas>
+</div>
+<script src="timing.js"></script>
+<script src="env.js"></script>
+<script>
+var DUR = window.TIMING.dur; window.__reelDurationSec = DUR; window.__ready = false;
+var G = window.TIMING.groups, GI = {}; G.forEach(function (g, i) { GI[g.id] = i; });
+var ENV = window.ENV || [], ENVR = window.ENVR || 60;
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function u(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+function eo(x) { return 1 - Math.pow(1 - x, 3); }
+function eio(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function bk(x) { var c = 1.70158, d = c + 1; return 1 + d * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
+function $(id) { return document.getElementById(id); }
+function H(tag, cls, html, st, par) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (st) e.style.cssText = st; if (par) par.appendChild(e); return e; }
+function SV(tag, at, par) { var e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (var k in at) e.setAttribute(k, at[k]); if (par) par.appendChild(e); return e; }
+function hash(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function WF(g, s, fb) { var w = G[GI[g]].words; for (var i = 0; i < w.length; i++) if (w[i][0].indexOf(s) >= 0) return w[i][1]; return fb == null ? G[GI[g]].w0 : fb; }
+function GS(g) { return G[GI[g]].start; } function GE(g) { return G[GI[g]].end; }
+function env(t) { if (!ENV.length) return .25 + .2 * Math.sin(t * 9); var i = t * ENVR, a = Math.floor(i), f = i - a; return (ENV[clamp(a, 0, ENV.length - 1)] * (1 - f) + ENV[clamp(a + 1, 0, ENV.length - 1)] * f); }
+var ov = $('ov');
+var ACT = [];
+function ovEl(t0, t1, el, upd) { ov.appendChild(el); ACT.push({ el: el, t0: t0, t1: t1, upd: upd }); return el; }
+function rise(el, t, a, d, dy) { var x = eo(u(t, a, a + (d || .5))); el.style.opacity = x; el.style.transform = 'translateY(' + ((1 - x) * (dy == null ? 26 : dy)) + 'px)'; return x; }
+function pop(el, t, a, d) { var x = bk(u(t, a, a + (d || .45))); el.style.opacity = clamp(x * 3, 0, 1); el.style.transform = 'scale(' + (.6 + .4 * x) + ')'; return x; }
+function fadeOut(el, t, t1, d) { var o = 1 - u(t, t1 - (d || .22), t1); if (o < 1) el.style.opacity = Math.min(+el.style.opacity || 0, o); }
+/* scene windows: each group is one scene; scene i ends where i+1 begins */
+var SC = {}; G.forEach(function (g, i) { SC[g.id] = [i === 0 ? 0 : g.start - .12, i + 1 < G.length ? G[i + 1].start - .12 : DUR + .1]; });
+function head(id, html, st) { var s = SC[id], el = H('div', 'disp', html, 'left:150px;top:250px;width:768px;font-size:84px;color:#34122e;' + (st || '')); ovEl(s[0], s[1], el, function (t, e) { rise(e, t, id === 'g1' ? -1 : s[0] + .05, .5, 30); fadeOut(e, t, s[1], .2); }); return el; }
+/* ---------- background: paper, drifting sound-lines (kinetic texture, pure of t), soft rose glow ---------- */
+var bg = $('bg').getContext('2d');
+function drawBg(t) {
+  bg.fillStyle = '#fbe7dd'; bg.fillRect(0, 0, 540, 960);
+  var g = bg.createRadialGradient(270 + 60 * Math.sin(t * .3), 380 + 40 * Math.cos(t * .27), 10, 270, 380, 520); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(246,214,201,.0)'); bg.fillStyle = g; bg.fillRect(0, 0, 540, 960);
+  for (var r = 0; r < 26; r++) {
+    var y = 40 + r * 36, amp = 4 + 6 * hash(r * 3.3), ph = hash(r * 7.1) * 6.28, sp = .5 + hash(r * 1.7) * .6;
+    bg.beginPath(); for (var x = 0; x <= 540; x += 12) { var yy = y + amp * Math.sin(x * .018 + t * sp + ph) * (.5 + .5 * Math.sin(x * .004 + r)); if (x === 0) bg.moveTo(x, yy); else bg.lineTo(x, yy); }
+    bg.strokeStyle = 'rgba(232,49,91,' + (.05 + .04 * hash(r * 2.2)) + ')'; bg.lineWidth = 1.6; bg.stroke();
+  }
+}
+var gcx = $('grain').getContext('2d'), gimg = gcx.createImageData(270, 480);
+function drawGrain(t) { var f = Math.floor(t * 24), d = gimg.data; for (var i = 0; i < 270 * 480; i++) { var v = hash(i * .37 + f * 91.7) * 255; d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v; d[i * 4 + 3] = 255; } gcx.putImageData(gimg, 0, 0); }
+/* ====================== THROUGH-LINE: the narration's own waveform ====================== */
+(function () {
+  var box = H('div', null, null, 'left:150px;top:1196px;width:768px;height:120px'); var svg = SV('svg', { width: 768, height: 120, viewBox: '0 0 768 120' }, box); svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
+  var N = 64, bars = []; for (var i = 0; i < N; i++) bars.push(SV('rect', { x: i * 12 + 2, y: 54, width: 7, height: 12, rx: 3.5, fill: '#e8315b' }, svg));
+  var base = SV('line', { x1: 0, y1: 60, x2: 768, y2: 60, stroke: '#5b7083', 'stroke-width': 3, 'stroke-dasharray': '2 10', 'stroke-linecap': 'round', opacity: 0 }, svg);
+  var tag = H('div', 'tagl', 'मम्मी की आवाज़ · अध्ययन', 'position:absolute;left:0;top:-44px'); box.appendChild(tag);
+  // mode: voice (rose live bars) | text (steel dotted flat) — meaning-coded colour
+  var tw = WF('g1', 'मैसेज', .6), tm = G[GI['g5']].words, textA = WF('g6', 'मैसेज', 30) - .1, textB = WF('g6', 'मैसेज', 30) + 1.6, q7 = GS('g7'), q8 = GS('g8');
+  ovEl(0, DUR - 3.0 + .05, box, function (t, e) {
+    e.style.opacity = 1; var textMode = (t >= textA && t < textB) || (t >= q7 - .1 && t < q7 + 2.3);
+    var a = eo(u(t, .1, .8));
+    for (var i = 0; i < N; i++) { var tt = t - (N - 1 - i) * .035; var v = env(Math.max(0, tt)), h = textMode ? 6 : 10 + 100 * Math.min(1, v * 2.6) * (.55 + .45 * hash(i * 1.9 + Math.floor(tt * 14))); bars[i].setAttribute('height', h * a); bars[i].setAttribute('y', 60 - h * a / 2); bars[i].setAttribute('fill', textMode ? '#5b7083' : '#e8315b'); bars[i].setAttribute('opacity', textMode ? .5 : 1); }
+    base.setAttribute('opacity', textMode ? .8 : 0); tag.style.color = textMode ? '#5b7083' : '#e8315b'; tag.textContent = textMode ? 'मैसेज · कोई आवाज़ नहीं' : 'मम्मी की आवाज़';
+    tag.style.opacity = eo(u(t, .6, 1.1));
+  });
+})();
+/* ====================== SCENES ====================== */
+// g1 HOOK: text bubble vs voice note, frame 0 composed
+(function () {
+  var s = SC.g1, t1 = s[1];
+  head('g1', 'पढ़ना या<br><span style="color:#e8315b">सुनना?</span>', 'top:236px;font-size:112px');
+  var tb = H('div', 'bub text', 'मम्मी: खाना खा लिया?', 'left:170px;top:640px;opacity:1;font-size:46px;transform-origin:0 50%');
+  var vn = H('div', 'vn', '<i></i><div class="wv"></div>', 'left:300px;top:850px;width:618px'); var wv = vn.querySelector('.wv'), us = []; for (var i = 0; i < 30; i++) us.push(H('u', null, null, '', wv));
+  var l1 = H('div', 'tagl', 'मैसेज', 'left:150px;top:586px'), l2 = H('div', 'tagl', 'आवाज़', 'left:300px;top:796px');
+  var wm = WF('g1', 'मैसेज', 1.6), wa = WF('g1', 'आवाज़', 3.2);
+  ovEl(0, t1, tb, function (t, e) { var k = pop(e, t, -.6, .5); var h = 1 - u(t, wm, wm + .5) * 0 ; e.style.transform = 'scale(' + (.6 + .4 * k) * (1 + .05 * Math.max(0, 1 - Math.abs(t - wm - .1) * 4)) + ')'; e.style.opacity = 1; fadeOut(e, t, t1, .2); });
+  ovEl(0, t1, vn, function (t, e) { pop(e, t, -.4, .5); e.style.opacity = 1; var hot = Math.max(0, 1 - Math.abs(t - wa - .2) * 2); e.style.transform = 'scale(' + (1 + .05 * hot) + ')'; us.forEach(function (x, i) { x.style.height = (10 + 60 * (.3 + .7 * Math.abs(Math.sin(t * 5 + i * .7))) * (.5 + hash(i + Math.floor(t * 6)))) + 'px'; }); fadeOut(e, t, t1, .2); });
+  ovEl(0, t1, l1, function (t, e) { rise(e, t, -.5, .4, 10); e.style.opacity = Math.min(1, +e.style.opacity); fadeOut(e, t, t1, .2); });
+  ovEl(0, t1, l2, function (t, e) { rise(e, t, -.4, .4, 10); fadeOut(e, t, t1, .2); });
+})();
+// g2: 24 children, fMRI ring scans one by one
+(function () {
+  var s = SC.g2, t1 = s[1];
+  head('g2', '24 बच्चे<br><span style="color:#e8315b">7 से 12 साल</span>', 'font-size:92px');
+  var grid = H('div', null, null, 'left:150px;top:600px;width:768px;height:520px'); var sv = SV('svg', { width: 768, height: 520, viewBox: '0 0 768 520' }, grid); sv.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
+  var dots = [], X0 = 64, DX = 128, Y0 = 70, DY = 124;
+  for (var i = 0; i < 24; i++) { var cx = X0 + (i % 6) * DX, cy = Y0 + Math.floor(i / 6) * DY; var g = SV('g', {}, sv); SV('circle', { cx: cx, cy: cy - 14, r: 20, fill: '#34122e' }, g); SV('path', { d: 'M' + (cx - 32) + ' ' + (cy + 40) + ' q0 -42 32 -42 q32 0 32 42 z', fill: '#34122e' }, g); g.style.opacity = 0; dots.push([g, cx, cy]); }
+  var ring = SV('circle', { r: 56, fill: 'none', stroke: '#e8315b', 'stroke-width': 7, opacity: 0 }, sv), ring2 = SV('circle', { r: 56, fill: 'none', stroke: '#ffc94d', 'stroke-width': 4, opacity: 0, 'stroke-dasharray': '10 12' }, sv);
+  var ct = H('div', 'chip', 'दिमाग़ का स्कैन', 'position:absolute;left:0;top:-76px'); grid.appendChild(ct);
+  var src = H('div', 'tagl', 'स्टैनफ़र्ड · PNAS 2016', 'position:absolute;left:330px;top:-62px'); grid.appendChild(src);
+  var a = s[0] + .35, w24 = WF('g2', 'चौबीस', s[0] + 1), wsc = WF('g2', 'स्कैन', s[0] + 3);
+  ovEl(s[0], t1, grid, function (t, e) { e.style.opacity = 1; fadeOut(e, t, t1, .2);
+    dots.forEach(function (d, i) { var k = eo(u(t, a + i * .035, a + i * .035 + .3)); d[0].style.opacity = k; d[0].style.transform = 'translateY(' + ((1 - k) * 20) + 'px)'; });
+    var q = u(t, wsc - .1, wsc + 2.4), idx = Math.min(23, Math.floor(q * 24)), on = q > 0 && q < 1, d = dots[idx];
+    ring.setAttribute('opacity', on ? 1 : 0); ring2.setAttribute('opacity', on ? 1 : 0); ring.setAttribute('cx', d[1]); ring.setAttribute('cy', d[2] + 4); ring2.setAttribute('cx', d[1]); ring2.setAttribute('cy', d[2] + 4); ring2.setAttribute('stroke-dashoffset', -t * 40); ring.setAttribute('r', 54 + 4 * Math.sin(t * 9));
+    dots.forEach(function (x, i) { x[0].querySelectorAll('circle,path').forEach(function (n) { n.setAttribute('fill', (on && i < idx) ? '#e8315b' : '#34122e'); }); });
+    ct.style.opacity = eo(u(t, wsc - .2, wsc + .2)); src.style.opacity = eo(u(t, a + .4, a + .8));
+  });
+})();
+// g3: mother's voice says nonsense words (so meaning can't matter)
+(function () {
+  var s = SC.g3, t1 = s[1];
+  head('g3', 'सिर्फ़ <span style="color:#e8315b">आवाज़</span>,<br>कोई मतलब नहीं', 'font-size:80px');
+  var vn = H('div', 'vn', '<i></i><div class="wv"></div>', 'left:150px;top:640px;width:768px'); var wv = vn.querySelector('.wv'), us = []; for (var i = 0; i < 34; i++) us.push(H('u', null, null, '', wv));
+  var words = ['टी-बू-डी', 'घी-टे', 'की-बू-शॉल्ट'], wel = [];
+  var row = H('div', null, null, 'left:150px;top:830px;width:768px;display:flex;gap:16px;flex-wrap:wrap'); words.forEach(function (w) { wel.push(H('div', 'chip', w, '', row)); });
+  var tg = H('div', 'tagl', 'बेमतलब शब्द · सिर्फ़ नमूना', 'left:150px;top:980px');
+  var a = s[0] + .3, wk = WF('g3', 'बेमतलब', s[0] + 3);
+  ovEl(s[0], t1, vn, function (t, e) { pop(e, t, a, .5); e.style.opacity = eo(u(t, a, a + .3)); fadeOut(e, t, t1, .2); us.forEach(function (x, i) { var pl = u(t, a, a + .1) ? 1 : 0; x.style.height = (10 + 56 * (.25 + .75 * Math.abs(Math.sin(t * 6 + i * .6))) * (.4 + hash(i + Math.floor(t * 7)))) + 'px'; }); });
+  ovEl(s[0], t1, row, function (t, e) { e.style.opacity = 1; fadeOut(e, t, t1, .2); wel.forEach(function (w, i) { pop(w, t, wk - .1 + i * .35, .4); }); });
+  ovEl(s[0], t1, tg, function (t, e) { rise(e, t, wk + 1.0, .4, 10); fadeOut(e, t, t1, .2); });
+})();
+// g4: two brains — stranger's voice vs mother's voice
+(function () {
+  var s = SC.g4, t1 = s[1];
+  head('g4', 'माँ की आवाज़<br><span style="color:#e8315b">ज़्यादा जागी</span>', 'font-size:84px');
+  var box = H('div', null, null, 'left:150px;top:600px;width:768px;height:560px'); var sv = SV('svg', { width: 768, height: 560, viewBox: '0 0 768 560' }, box); sv.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
+  function brain(cx, col, lab, fillId) {
+    var g = SV('g', { transform: 'translate(' + cx + ' 250)' }, sv);
+    SV('ellipse', { cx: -58, cy: 0, rx: 100, ry: 150, fill: '#fff', stroke: '#34122e', 'stroke-width': 6 }, g); SV('ellipse', { cx: 58, cy: 0, rx: 100, ry: 150, fill: '#fff', stroke: '#34122e', 'stroke-width': 6 }, g);
+    SV('path', { d: 'M-120 -60 q40 -30 60 10 M-130 20 q50 -30 70 20 M-110 90 q40 -30 60 0 M120 -60 q-40 -30 -60 10 M130 20 q-50 -30 -70 20 M110 90 q-40 -30 -60 0', fill: 'none', stroke: 'rgba(52,18,46,.35)', 'stroke-width': 4, 'stroke-linecap': 'round' }, g);
+    var r1 = SV('circle', { cx: -88, cy: -20, r: 34, fill: col, opacity: .15 }, g), r2 = SV('circle', { cx: 80, cy: 40, r: 34, fill: col, opacity: .15 }, g);
+    var t = H('div', 'chip', lab, 'position:absolute;left:' + (cx - 150) + 'px;top:440px;width:300px;text-align:center;font-size:30px;padding:10px 10px 8px;line-height:1.15', box);
+    return [r1, r2, t];
+  }
+  var b1 = brain(190, '#5b7083', 'अनजान आवाज़'), b2 = brain(576, '#e8315b', 'माँ की आवाज़');
+  var src = H('div', 'tagl', 'सुनने वाले और भावनाओं वाले हिस्से · चित्र प्रतीकात्मक', 'left:0;top:520px;font-size:23px', box);
+  var wm = WF('g4', 'माँ', s[0] + 2.6), a = s[0] + .3;
+  ovEl(s[0], t1, box, function (t, e) { e.style.opacity = eo(u(t, a, a + .4)); fadeOut(e, t, t1, .2);
+    var k = eo(u(t, wm - .1, wm + .8)), pls = .5 + .5 * Math.sin(t * 5);
+    b1[0].setAttribute('opacity', .15 + .1 * pls); b1[1].setAttribute('opacity', .15 + .1 * (1 - pls));
+    b2[0].setAttribute('opacity', .15 + .8 * k * (.7 + .3 * pls)); b2[1].setAttribute('opacity', .15 + .8 * k * (.7 + .3 * (1 - pls))); b2[0].setAttribute('r', 34 + 14 * k * pls); b2[1].setAttribute('r', 34 + 14 * k * (1 - pls));
+  });
+})();
+// g5: 68 girls, stress test, two routes
+(function () {
+  var s = SC.g5, t1 = s[1];
+  head('g5', '68 लड़कियाँ<br><span style="color:#e8315b">तनाव का टेस्ट</span>', 'font-size:84px');
+  var grid = H('div', null, null, 'left:150px;top:590px;width:768px;height:560px'); var sv = SV('svg', { width: 768, height: 560, viewBox: '0 0 768 560' }, grid); sv.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
+  var dots = []; for (var i = 0; i < 68; i++) { var c = SV('circle', { r: 17, fill: '#ffc94d', stroke: '#34122e', 'stroke-width': 3 }, sv); dots.push(c); }
+  var ta = H('div', 'chip', 'माँ से बात', 'position:absolute;left:0;top:480px;background:#e8315b;color:#fff;border-color:#34122e', grid), tb = H('div', 'chip', 'मैसेज', 'position:absolute;left:480px;top:480px;background:#5b7083;color:#fff;border-color:#34122e', grid);
+  var tg = H('div', 'tagl', 'बँटवारा प्रतीकात्मक', 'position:absolute;left:0;top:-44px;font-size:23px', grid);
+  var a = s[0] + .35, w68 = WF('g5', 'अड़सठ', s[0] + 1.2), wt = WF('g5', 'तनाव', s[0] + 2.4), wm = WF('g5', 'माँ', s[0] + 4.6), wmsg = WF('g5', 'मैसेज', s[0] + 6.2);
+  ovEl(s[0], t1, grid, function (t, e) { e.style.opacity = 1; fadeOut(e, t, t1, .2);
+    var sp = eio(u(t, wm - .2, wm + .9));
+    dots.forEach(function (c, i) { var gx = 20 + (i % 17) * 44, gy = 40 + Math.floor(i / 17) * 54; var side = (i < 34 ? 0 : 1), j = side ? i - 34 : i; var tx = side ? 440 + (j % 8) * 40 : 20 + (j % 8) * 40, ty = 250 + Math.floor(j / 8) * 46; var x = gx + (tx - gx) * sp, y = gy + (ty - gy) * sp; var k = eo(u(t, a + i * .012, a + i * .012 + .25)); c.setAttribute('cx', x); c.setAttribute('cy', y + (1 - k) * 30); c.setAttribute('opacity', k); var st = u(t, wt - .1, wt + .3) * (1 - sp * 0); var wob = (t > wt && t < wm) ? 3 * Math.sin(t * 14 + i) : 0; c.setAttribute('cx', x + wob); c.setAttribute('fill', sp > .5 ? (side ? '#c9d3db' : '#ff8aa3') : '#ffc94d'); });
+    ta.style.opacity = eo(u(t, wm, wm + .3)); tb.style.opacity = eo(u(t, wmsg - .3, wmsg + .1)); tg.style.opacity = eo(u(t, wm, wm + .4));
+  });
+})();
+// g6: oxytocin gauge — three bars, qualitative
+(function () {
+  var s = SC.g6, t1 = s[1];
+  head('g6', 'ऑक्सीटोसिन<br><span style="color:#e8315b">किसमें बढ़ा?</span>', 'font-size:86px');
+  var box = H('div', null, null, 'left:150px;top:580px;width:768px;height:600px'); var sv = SV('svg', { width: 768, height: 600, viewBox: '0 0 768 600' }, box); sv.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
+  SV('line', { x1: 0, y1: 440, x2: 768, y2: 440, stroke: '#34122e', 'stroke-width': 5, 'stroke-linecap': 'round' }, sv);
+  var B = [['आमने-सामने', 330, '#e8315b', 'बढ़ा ↑'], ['फ़ोन', 330, '#e8315b', 'बढ़ा ↑'], ['मैसेज', 46, '#5b7083', 'नहीं बढ़ा']], bars = [], ls = [], vs = [];
+  B.forEach(function (b, i) { var x = 30 + i * 250; bars.push(SV('rect', { x: x, y: 440, width: 190, height: 0, rx: 14, fill: b[2], stroke: '#34122e', 'stroke-width': 5 }, sv)); ls.push(H('div', 'chip', b[0], 'position:absolute;left:' + (x - 14) + 'px;top:470px;width:218px;text-align:center;font-size:30px;padding:10px 6px 8px', box)); vs.push(H('div', 'body', b[3], 'position:absolute;left:' + x + 'px;top:0;width:190px;text-align:center;font-size:40px;color:' + b[2] + ';font-weight:800', box)); });
+  var tg = H('div', 'tagl', 'ऊँचाई प्रतीकात्मक · अध्ययन में सिर्फ़ बढ़ा / नहीं बढ़ा', 'position:absolute;left:0;top:-44px;font-size:22px', box);
+  var cue = [WF('g6', 'आमने', s[0] + 1.2), WF('g6', 'फ़ोन', s[0] + 2.6), WF('g6', 'मैसेज', s[0] + 4.6)];
+  ovEl(s[0], t1, box, function (t, e) { e.style.opacity = 1; fadeOut(e, t, t1, .2);
+    bars.forEach(function (r, i) { var k = bk(u(t, cue[i] - .1, cue[i] + .7)), h = B[i][1] * k; r.setAttribute('height', Math.max(0, h)); r.setAttribute('y', 440 - Math.max(0, h) + (B[i][1] > 100 ? -4 * Math.sin(t * 6 + i) * u(t, cue[i] + .8, cue[i] + 3) : 0)); ls[i].style.opacity = eo(u(t, cue[i] - .2, cue[i] + .2)); vs[i].style.top = (440 - Math.max(B[i][1], 46) - 64) + 'px'; vs[i].style.opacity = eo(u(t, cue[i] + .5, cue[i] + .9)); });
+    tg.style.opacity = eo(u(t, cue[0], cue[0] + .5));
+  });
+})();
+// g7: honest limits
+(function () {
+  var s = SC.g7, t1 = s[1];
+  head('g7', 'मैसेज बेकार?<br><span style="color:#5b7083">नहीं।</span>', 'font-size:92px');
+  var col = H('div', null, null, 'left:150px;top:640px;width:768px;display:flex;flex-direction:column;gap:22px;align-items:flex-start');
+  var chips = [['2 छोटे अध्ययन', '#ffc94d'], ['बच्चियाँ · 7 से 12 साल', '#fff'], ['कोई पक्का नियम नहीं', '#fff']], els = chips.map(function (c) { return H('div', 'chip', c[0], 'font-size:42px;padding:16px 26px 12px;background:' + c[1] + ';border-radius:22px', col); });
+  var w2 = WF('g7', 'दो', s[0] + 2.2), wb = WF('g7', 'बच्चियों', s[0] + 3.6), wn = WF('g7', 'नियम', s[0] + 4.6), a = s[0] + .3;
+  ovEl(s[0], t1, col, function (t, e) { e.style.opacity = 1; fadeOut(e, t, t1, .2); var cs = [w2 - .2, wb - .3, wn - .5]; els.forEach(function (c, i) { pop(c, t, cs[i], .45); c.style.transformOrigin = '0 50%'; }); });
+})();
+// g8: letters vs waveform
+(function () {
+  var s = SC.g8, t1 = s[1];
+  head('g8', 'जो अक्षरों में<br><span style="color:#e8315b">नहीं आता</span>', 'font-size:88px');
+  var box = H('div', null, null, 'left:150px;top:640px;width:768px;height:460px'); var sv = SV('svg', { width: 768, height: 460, viewBox: '0 0 768 460' }, box); sv.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
+  var L = ['म', 'म्', 'मी'], le = L.map(function (c, i) { return H('div', 'disp', c, 'position:absolute;left:' + (i * 120) + 'px;top:20px;font-size:132px;color:#5b7083', box); });
+  var N = 40, bars = []; for (var i = 0; i < N; i++) bars.push(SV('rect', { x: 0, y: 300, width: 12, height: 10, rx: 6, fill: '#e8315b' }, sv));
+  var cap = H('div', 'tagl', 'आवाज़ में सुर, ठहराव, गर्माहट', 'position:absolute;left:0;top:420px;font-size:26px', box);
+  var wa = WF('g8', 'आवाज़', s[0] + 1.2), wk = WF('g8', 'अक्षरों', s[0] + 4.4);
+  ovEl(s[0], t1, box, function (t, e) { e.style.opacity = 1; fadeOut(e, t, t1, .2);
+    le.forEach(function (c, i) { c.style.opacity = eo(u(t, s[0] + .3 + i * .2, s[0] + .7 + i * .2)) * (1 - .6 * u(t, wa, wa + .6)); });
+    var q = eo(u(t, wa, wa + 1.0)); for (var i = 0; i < bars.length; i++) { var x = i * 19, h = q * (20 + 190 * Math.abs(Math.sin(t * 4 + i * .45)) * (.35 + .65 * hash(i + Math.floor(t * 5)))); bars[i].setAttribute('x', x); bars[i].setAttribute('height', h + 6); bars[i].setAttribute('y', 300 - (h + 6) / 2); }
+    cap.style.opacity = eo(u(t, wk - .2, wk + .4));
+  });
+})();
+// g9: Mother's Day calendar + five-minute call timer
+(function () {
+  var s = SC.g9, t1 = s[1];
+  head('g9', 'आज एक कॉल<br><span style="color:#e8315b">बस 5 मिनट</span>', 'font-size:90px');
+  var cal = H('div', null, '<div style="background:#e8315b;color:#fff;font-family:MK,MKL,sans-serif;font-weight:800;font-size:34px;padding:10px 0 6px;text-align:center;border-radius:22px 22px 0 0">मई 2027 · रविवार</div><div class="disp" style="font-size:190px;line-height:1.05;text-align:center;color:#34122e">9</div><div class="body" style="font-size:36px;text-align:center;padding-bottom:16px;color:#6b3a5c">मदर्स डे</div>', 'left:150px;top:640px;width:330px;background:#fff;border:5px solid #34122e;border-radius:28px;overflow:hidden;box-shadow:0 12px 0 rgba(52,18,46,.15)');
+  var ph = H('div', null, null, 'left:520px;top:640px;width:398px;height:430px;background:#34122e;border-radius:44px;padding:30px');
+  var tm = H('div', 'disp', '00:00', 'font-size:104px;color:#fff;text-align:center;margin-top:34px', ph), who = H('div', 'body', 'माँ', 'color:#ffb7c5;font-size:46px;text-align:center;margin-top:6px', ph);
+  var call = H('div', null, null, 'width:110px;height:110px;border-radius:55px;background:#e8315b;margin:30px auto 0;position:relative', ph); H('div', null, '☎', 'position:absolute;inset:0;text-align:center;line-height:110px;font-size:54px;color:#fff', call);
+  var ws = WF('g9', 'कॉल', s[0] + 3), wm = WF('g9', 'पाँच|5', s[0] + 5.6);
+  ovEl(s[0], t1, cal, function (t, e) { pop(e, t, s[0] + .3, .55); fadeOut(e, t, t1, .2); e.style.transformOrigin = '50% 100%'; });
+  ovEl(s[0], t1, ph, function (t, e) { pop(e, t, ws - .3, .55); fadeOut(e, t, t1, .2); var k = eio(u(t, ws, wm + .5)), sec = Math.round(300 * k); tm.textContent = ('0' + Math.floor(sec / 60)).slice(-2) + ':' + ('0' + (sec % 60)).slice(-2); call.style.boxShadow = '0 0 0 ' + (10 + 10 * Math.abs(Math.sin(t * 4))) + 'px rgba(232,49,91,.3)'; });
+})();
+// g10: send-to ask, then end card
+(function () {
+  var s = SC.g10, t1 = DUR - 3.0 + .15;
+  var q = H('div', 'disp', 'इसे उसे भेजिए<br><span style="color:#e8315b">जिसे आप<br>टेक्स्ट करते हैं</span>', 'left:150px;top:260px;width:768px;font-size:86px');
+  ovEl(s[0], t1 - .3, q, function (t, e) { rise(e, t, s[0] + .1, .6, 30); fadeOut(e, t, t1 - .3, .3); });
+  var arrow = H('div', null, null, 'left:150px;top:760px;width:768px;height:260px'); var sv = SV('svg', { width: 768, height: 260, viewBox: '0 0 768 260' }, arrow); sv.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
+  var p = SV('path', { d: 'M40 130 C240 20 520 20 700 130', fill: 'none', stroke: '#e8315b', 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-dasharray': '16 16' }, sv); SV('polygon', { points: '700,100 740,134 694,160', fill: '#e8315b' }, sv);
+  var env_ = H('div', 'chip', '✉ मैसेज', 'position:absolute;left:0;top:150px;background:#c9d3db;border-color:#5b7083;color:#34122e', arrow), ph = H('div', 'chip', '☎ कॉल', 'position:absolute;left:560px;top:150px;background:#e8315b;color:#fff', arrow);
+  ovEl(s[0], t1 - .3, arrow, function (t, e) { e.style.opacity = eo(u(t, s[0] + .6, s[0] + 1)); fadeOut(e, t, t1 - .3, .3); p.setAttribute('stroke-dashoffset', -t * 60); });
+  var row = H('div', null, null, 'left:162px;top:1010px;width:744px;height:98px;display:flex;gap:16px'); row.dataset.d = 'flex'; var B = [['लाइक', 'लाइक', 200], ['शेयर', 'शेयर', 200], ['सब्सक्राइब', 'सब्सक्राइब', 320]];
+  var els = B.map(function (b) { return H('div', 'body', b[0], 'height:98px;width:' + b[2] + 'px;border:4px solid #34122e;background:#fff;color:#34122e;font-size:42px;display:flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:26px', row); });
+  ovEl(s[0], t1, row, function (t, e) { e.style.opacity = eo(u(t, s[0] + 1.2, s[0] + 1.6)); fadeOut(e, t, t1, .25); B.forEach(function (b, i) { var c = WF('g10', b[1], s[0] + 3.2 + i * .5) - .05, on = t >= c; els[i].style.background = on ? '#e8315b' : '#fff'; els[i].style.color = on ? '#fff' : '#34122e'; els[i].style.transform = 'scale(' + (1 + .06 * Math.max(0, 1 - (t - c) * 4) * (on ? 1 : 0)) + ')'; }); });
+  // end card
+  var t0 = DUR - 3.0, card = H('div', null, null, 'left:0;top:0;width:1080px;height:1920px;background:#34122e');
+  var ring = H('div', null, null, 'position:absolute;left:358px;top:420px;width:364px;height:364px;border-radius:50%;background:#05081a;border:8px solid #e8315b;overflow:hidden;box-shadow:0 0 0 12px rgba(232,49,91,.25)', card); H('img', null, null, 'width:100%;height:100%;object-fit:cover;display:block', ring).src = 'nerdlogic-logo.jpg';
+  var rp = []; for (var i = 0; i < 3; i++) rp.push(H('div', null, null, 'position:absolute;left:358px;top:420px;width:364px;height:364px;border-radius:50%;border:4px solid #ff8aa3', card));
+  H('div', 'disp', 'nerdlogic.co', 'position:absolute;left:150px;top:850px;width:768px;text-align:center;font-size:84px;color:#fbe7dd', card);
+  H('div', 'body', 'विज्ञान और टेक की कहानियाँ', 'position:absolute;left:150px;top:975px;width:768px;text-align:center;font-size:42px;color:#ffb7c5', card);
+  var r2 = H('div', null, null, 'position:absolute;left:150px;top:1090px;width:768px;height:98px;display:flex;justify-content:center;gap:20px', card), btn = []; [['लाइक', 190], ['शेयर', 190], ['सब्सक्राइब', 310]].forEach(function (b) { btn.push(H('div', 'body', b[0], 'width:' + b[1] + 'px;height:98px;border:4px solid #e8315b;color:#fbe7dd;font-size:42px;display:flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:26px', r2)); });
+  var eb = H('div', null, null, 'position:absolute;left:150px;top:1330px;width:768px;height:130px;display:flex;align-items:center;justify-content:space-between', card), ebars = [];
+  for (var i = 0; i < 40; i++) ebars.push(H('div', null, null, 'width:10px;border-radius:5px;background:#e8315b', eb));
+  var sw = H('div', null, null, 'position:absolute;left:-300px;top:0;width:260px;height:1920px;background:linear-gradient(90deg,rgba(255,138,163,0),rgba(255,138,163,.22),rgba(255,138,163,0));transform:skewX(-14deg)', card);
+  H('div', 'body', 'मदर्स डे पर एक कॉल ज़रूर', 'position:absolute;left:150px;top:1230px;width:768px;text-align:center;font-size:40px;color:#fbe7dd', card);
+  ovEl(t0, DUR + .1, card, function (t, e) { e.style.opacity = eo(u(t, t0, t0 + .5)); ebars.forEach(function (bb, i) { bb.style.height = (14 + 100 * Math.abs(Math.sin(t * 5.2 + i * .55)) * (.35 + .65 * Math.abs(Math.sin(t * 2.3 + i * 1.3)))) + 'px'; bb.style.opacity = eo(u(t, t0 + .3 + i * .01, t0 + .7 + i * .01)); }); sw.style.left = (-300 + ((((t - t0) / 1.4) % 1) * 1500)) + 'px'; ring.style.transform = 'scale(' + (.94 + .06 * eo(u(t, t0, t0 + .6)) + .008 * Math.sin(t * 3)) + ')'; rp.forEach(function (r, i) { var k = (((t - t0) * .8) + i / 3) % 1; r.style.transform = 'scale(' + (1 + .6 * k) + ')'; r.style.opacity = (1 - k) * .6; }); btn.forEach(function (b, i) { var k = Math.floor((t - t0) / .55) % 4; b.style.background = (k === i) ? '#e8315b' : 'transparent'; }); });
+})();
+/* ---------- captions: small plain text, no pill ---------- */
+var PAGES = [];
+G.forEach(function (g, gi) { var cur = [], len = 0; g.words.forEach(function (w) { var l = w[0].length + 1; if (len + l > 30 && cur.length) { PAGES.push({ g: gi, ws: cur }); cur = []; len = 0; } cur.push(w); len += l; }); if (cur.length) PAGES.push({ g: gi, ws: cur }); });
+var capEl = $('cap'), capKey = -1, CAP_END = DUR - 3.0;
+function updCaps(t) {
+  var pg = null, pi = -1;
+  if (t < CAP_END) for (var i = 0; i < PAGES.length; i++) { var p = PAGES[i], a = p.ws[0][1], b = p.ws[p.ws.length - 1][2]; var nxt = PAGES[i + 1]; var hold = nxt && nxt.g === p.g ? nxt.ws[0][1] : b + .35; if (t >= a - .05 && t < hold) { pg = p; pi = i; break; } }
+  if (!pg) { capEl.innerHTML = ''; capKey = -1; return; }
+  if (capKey !== pi) { capKey = pi; capEl.innerHTML = '<div class="box"><div id="cw"></div><div class="rule" id="cacc"></div></div>'; var cw = $('cw'); pg.ws.forEach(function (w) { H('b', null, w[0] + ' ', null, cw); }); }
+  var cw2 = $('cw'); pg.ws.forEach(function (w, i) { cw2.children[i].className = t >= w[2] ? 'done' : t >= w[1] ? 'on' : ''; });
+  var a = pg.ws[0][1], bb = pg.ws[pg.ws.length - 1][2]; $('cacc').style.width = (100 * clamp((t - a) / (bb - a), 0, 1)) + '%';
+}
+window.__seek = function (t) {
+  t = Math.max(0, Math.min(DUR, t)); drawBg(t); drawGrain(t);
+  ACT.forEach(function (a) { var on = t >= a.t0 - .02 && t <= a.t1; a.el.style.display = on ? (a.el.dataset.d || 'block') : 'none'; if (on) a.upd(t, a.el); });
+  $('draft').style.display = t >= DUR - 3.0 ? 'none' : 'block'; $('series').style.display = t >= DUR - 3.0 ? 'none' : 'block';
+  updCaps(t);
+  return Promise.resolve();
+};
+var txt = 'मम्मी का मैसेज पढ़ना आवाज़ सुनना स्टैनफ़र्ड ऑक्सीटोसिन आमने-सामने फ़ोन बेमतलब अनजान भावनाओं हिस्से चित्र प्रतीकात्मक अध्ययन बच्चियाँ नियम मदर्स डे रविवार लाइक शेयर सब्सक्राइब विज्ञान टेक कहानियाँ ज़रूर कॉल मिनट अड़सठ लड़कियाँ तनाव टेस्ट बँटवारा ऊँचाई बढ़ा नहीं सुर ठहराव गर्माहट कोई पक्का फ़ेफ़े क्लिप्स बाकी ०१२३४५६७८९';
+Promise.all([document.fonts.load('800 40px BL'), document.fonts.load('700 40px BL'), document.fonts.load('800 40px BLL', 'nerdlogic'), document.fonts.load('700 40px MK', txt), document.fonts.load('800 40px MK', txt), document.fonts.load('700 40px MKL', 'AB'), document.fonts.load('600 20px IN', 'AB'), document.fonts.load('500 20px JM', 'AB'), document.fonts.load('700 20px JM', 'AB')])
+  .then(function () { return document.fonts.ready; }).then(function () { return new Promise(function (r) { var im = document.querySelector('img'); if (!im || im.complete) r(); else { im.onload = r; im.onerror = r; } }); })
+  .then(function () { return window.__seek(0); }).then(function () { window.__ready = true; });
+</script></body></html>
