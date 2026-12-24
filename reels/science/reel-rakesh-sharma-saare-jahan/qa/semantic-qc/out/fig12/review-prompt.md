@@ -1,6 +1,6 @@
 # Vision review: fig12.mp4
 
-Open the contact sheet `contact-sheet.png` and the full-size frames next to it (`start`, `mid`, `end`, `fast_1..3`). Top row = START / MID / END; bottom row = three frames from the FASTEST-MOTION second (4.42-5.42 s), where AI artefacts are worst. Look at 1:1 for faces, hands and any text.
+Open the contact sheet `contact-sheet.png` and the full-size frames next to it (`start`, `mid`, `end`, `fast_1..3`). Top row = START / MID / END; bottom row = three frames from the FASTEST-MOTION second (0.00-1.00 s), where AI artefacts are worst. Look at 1:1 for faces, hands and any text.
 
 For EACH item answer ok=true (clean) or ok=false (RE-ROLL) with a one-line note naming the timestamp and the defect; "na": true when the item cannot apply (e.g. no people in shot).
 

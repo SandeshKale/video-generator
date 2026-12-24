@@ -1,6 +1,6 @@
 {
  "schema": "semantic_clip_qc/1",
- "generated_utc": "2026-12-24T03:25:59Z",
+ "generated_utc": "2026-12-24T03:40:30Z",
  "out_dir": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out",
  "summary": {
   "clips": 13,
@@ -12,7 +12,7 @@
   {
    "clip": "endcard.mp4",
    "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/endcard.mp4",
-   "sha256": "ea5a88d2a4d3e03246c87a0934c845c35612304beac1748c28871b259dd3f1da",
+   "sha256": "b21073d9eebb2bac9249c1b9168a45e333b4cf12b6853e2c59df34c4a72dbabc",
    "duration_s": 3.0,
    "fps": 30.0,
    "width": 1080,
@@ -116,8 +116,8 @@
   {
    "clip": "fig01.mp4",
    "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig01.mp4",
-   "sha256": "98e3146f9148bcb191ba37eb1308a8a84784c4dcd5b5acff3bd246817fecdbd6",
-   "duration_s": 4.7,
+   "sha256": "b277910454961c408c66c8c1dc2d86c77d3a66275d23adaeca05837b092966fc",
+   "duration_s": 4.667,
    "fps": 30.0,
    "width": 1080,
    "height": 1920,
@@ -134,7 +134,7 @@
      "id": "resolution",
      "level": "info",
      "ok": true,
-     "detail": "1080x1920, 30.00 fps, 4.70 s, h264"
+     "detail": "1080x1920, 30.00 fps, 4.67 s, h264"
     },
     {
      "id": "motion",
@@ -226,7 +226,7 @@
   {
    "clip": "fig02.mp4",
    "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig02.mp4",
-   "sha256": "ca5dab3d70418c767f7f733f3a920ce69de07f8826464d1d94a550e41b975db9",
+   "sha256": "7c9d0279da4cb6025540ef40dc08b67ec59961ad35ee48f08d24806b98a50c02",
    "duration_s": 4.8,
    "fps": 30.0,
    "width": 1080,
@@ -250,19 +250,19 @@
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 0.50/255, longest static stretch 1.33 s"
+     "detail": "mean frame difference 0.60/255, longest static stretch 1.25 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 0.5,
-    "median_diff": 0.48,
+    "mean_diff": 0.6,
+    "median_diff": 0.52,
     "fastest_second": {
-     "start_s": 3.67,
-     "end_s": 4.67,
-     "mean_diff": 0.87
+     "start_s": 3.75,
+     "end_s": 4.75,
+     "mean_diff": 1.31
     },
-    "longest_static_s": 1.33,
+    "longest_static_s": 1.25,
     "hard_jumps": []
    },
    "frames": {
@@ -275,8 +275,8 @@
      "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig02/fast_3.png"
     ],
     "fast_window_s": [
-     3.67,
-     4.67
+     3.75,
+     4.75
     ]
    },
    "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig02/contact-sheet.png",
@@ -330,8 +330,8 @@
   {
    "clip": "fig03.mp4",
    "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig03.mp4",
-   "sha256": "d72be945baa8d20bc9b73164e396bae5bf77b69e10bcc6c980974e6816622338",
-   "duration_s": 4.2,
+   "sha256": "7e50c12932e82ef0dd2ae37c9502d3ad789fc46ef80579690fc0efc13947db7f",
+   "duration_s": 4.167,
    "fps": 30.0,
    "width": 1080,
    "height": 1920,
@@ -348,7 +348,7 @@
      "id": "resolution",
      "level": "info",
      "ok": true,
-     "detail": "1080x1920, 30.00 fps, 4.20 s, h264"
+     "detail": "1080x1920, 30.00 fps, 4.17 s, h264"
     },
     {
      "id": "motion",
@@ -360,7 +360,7 @@
    "motion": {
     "sample_fps": 12,
     "mean_diff": 0.25,
-    "median_diff": 0.23,
+    "median_diff": 0.22,
     "fastest_second": {
      "start_s": 2.0,
      "end_s": 3.0,
@@ -434,8 +434,8 @@
   {
    "clip": "fig04.mp4",
    "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig04.mp4",
-   "sha256": "841884442aae4c44ae338938be28f653f63643f20ee3a3f711ce220ee1d18855",
-   "duration_s": 4.333,
+   "sha256": "34014523125da226f02cea4302cd37a93fec1d46f152f6ef27a8c581c97dee52",
+   "duration_s": 4.267,
    "fps": 30.0,
    "width": 1080,
    "height": 1920,
@@ -452,18 +452,18 @@
      "id": "resolution",
      "level": "info",
      "ok": true,
-     "detail": "1080x1920, 30.00 fps, 4.33 s, h264"
+     "detail": "1080x1920, 30.00 fps, 4.27 s, h264"
     },
     {
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 0.78/255, longest static stretch 0.00 s"
+     "detail": "mean frame difference 0.79/255, longest static stretch 0.00 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 0.78,
+    "mean_diff": 0.79,
     "median_diff": 0.71,
     "fastest_second": {
      "start_s": 0.0,
@@ -538,8 +538,8 @@
   {
    "clip": "fig05.mp4",
    "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig05.mp4",
-   "sha256": "863dd0517c5b0e286f62f9b4227b2ed0557803d2dce5cab5de45aa1bc2fe11fc",
-   "duration_s": 4.533,
+   "sha256": "d0b87a2a18178e893cc9130ead501ed3e53d61fb422b8c8672013fbefb7f245a",
+   "duration_s": 4.5,
    "fps": 30.0,
    "width": 1080,
    "height": 1920,
@@ -556,23 +556,23 @@
      "id": "resolution",
      "level": "info",
      "ok": true,
-     "detail": "1080x1920, 30.00 fps, 4.53 s, h264"
+     "detail": "1080x1920, 30.00 fps, 4.50 s, h264"
     },
     {
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 0.37/255, longest static stretch 1.33 s"
+     "detail": "mean frame difference 0.35/255, longest static stretch 1.33 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 0.37,
+    "mean_diff": 0.35,
     "median_diff": 0.18,
     "fastest_second": {
      "start_s": 0.5,
      "end_s": 1.5,
-     "mean_diff": 0.92
+     "mean_diff": 0.84
     },
     "longest_static_s": 1.33,
     "hard_jumps": []
@@ -642,7 +642,7 @@
   {
    "clip": "fig06.mp4",
    "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig06.mp4",
-   "sha256": "b18b631cb1c4201749bf79d31aeeb5b93e730c1d046095be0f012d2b1c416608",
+   "sha256": "e5dd74267bfad634e4b31cc08b13649033f99d9e9e8c2689d1838816268920bf",
    "duration_s": 5.067,
    "fps": 30.0,
    "width": 1080,
@@ -666,19 +666,19 @@
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 0.45/255, longest static stretch 0.83 s"
+     "detail": "mean frame difference 0.75/255, longest static stretch 0.75 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 0.45,
-    "median_diff": 0.43,
+    "mean_diff": 0.75,
+    "median_diff": 0.44,
     "fastest_second": {
-     "start_s": 1.17,
-     "end_s": 2.17,
-     "mean_diff": 0.56
+     "start_s": 4.0,
+     "end_s": 5.0,
+     "mean_diff": 1.61
     },
-    "longest_static_s": 0.83,
+    "longest_static_s": 0.75,
     "hard_jumps": []
    },
    "frames": {
@@ -691,8 +691,8 @@
      "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig06/fast_3.png"
     ],
     "fast_window_s": [
-     1.17,
-     2.17
+     4.0,
+     5.0
     ]
    },
    "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig06/contact-sheet.png",
@@ -746,8 +746,8 @@
   {
    "clip": "fig07.mp4",
    "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig07.mp4",
-   "sha256": "f4d6b31c0503ca6e6bad12cdc5e62db356f5095ce4b20d43d51f3b9df51993d2",
-   "duration_s": 4.733,
+   "sha256": "35c128abf1d17557ec5dc2b513979eabc09ce38725038c91b3bebcaecc88d478",
+   "duration_s": 4.667,
    "fps": 30.0,
    "width": 1080,
    "height": 1920,
@@ -764,23 +764,23 @@
      "id": "resolution",
      "level": "info",
      "ok": true,
-     "detail": "1080x1920, 30.00 fps, 4.73 s, h264"
+     "detail": "1080x1920, 30.00 fps, 4.67 s, h264"
     },
     {
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 2.80/255, longest static stretch 0.75 s"
+     "detail": "mean frame difference 2.76/255, longest static stretch 0.75 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 2.8,
-    "median_diff": 2.59,
+    "mean_diff": 2.76,
+    "median_diff": 2.72,
     "fastest_second": {
-     "start_s": 2.83,
-     "end_s": 3.83,
-     "mean_diff": 4.73
+     "start_s": 2.67,
+     "end_s": 3.67,
+     "mean_diff": 4.56
     },
     "longest_static_s": 0.75,
     "hard_jumps": []
@@ -795,8 +795,8 @@
      "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig07/fast_3.png"
     ],
     "fast_window_s": [
-     2.83,
-     3.83
+     2.67,
+     3.67
     ]
    },
    "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig07/contact-sheet.png",
@@ -850,7 +850,7 @@
   {
    "clip": "fig08.mp4",
    "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig08.mp4",
-   "sha256": "306e825ce93064dc804a9c68ff4423d0663254c7f6e80f89380643b948f9b8ec",
+   "sha256": "cb08bcbb4a2a7af87f72885299a684feb02253b68a9b450d06a821b392cf843c",
    "duration_s": 5.5,
    "fps": 30.0,
    "width": 1080,
@@ -874,19 +874,19 @@
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 0.49/255, longest static stretch 1.50 s"
+     "detail": "mean frame difference 0.48/255, longest static stretch 1.42 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 0.49,
-    "median_diff": 0.41,
+    "mean_diff": 0.48,
+    "median_diff": 0.42,
     "fastest_second": {
      "start_s": 1.83,
      "end_s": 2.83,
      "mean_diff": 1.0
     },
-    "longest_static_s": 1.5,
+    "longest_static_s": 1.42,
     "hard_jumps": []
    },
    "frames": {
@@ -954,8 +954,8 @@
   {
    "clip": "fig09.mp4",
    "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig09.mp4",
-   "sha256": "2948d17b553b69d6475ba860b036504274a79211faaffe48cf390f8228824490",
-   "duration_s": 4.167,
+   "sha256": "700be07fa21d455c71f55cdfbfc4b812f9a6b5d09422c379759489f54ad0fee3",
+   "duration_s": 4.1,
    "fps": 30.0,
    "width": 1080,
    "height": 1920,
@@ -972,7 +972,7 @@
      "id": "resolution",
      "level": "info",
      "ok": true,
-     "detail": "1080x1920, 30.00 fps, 4.17 s, h264"
+     "detail": "1080x1920, 30.00 fps, 4.10 s, h264"
     },
     {
      "id": "motion",
@@ -986,9 +986,9 @@
     "mean_diff": 0.62,
     "median_diff": 0.68,
     "fastest_second": {
-     "start_s": 1.67,
-     "end_s": 2.67,
-     "mean_diff": 0.9
+     "start_s": 1.83,
+     "end_s": 2.83,
+     "mean_diff": 0.94
     },
     "longest_static_s": 1.08,
     "hard_jumps": []
@@ -1003,8 +1003,8 @@
      "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig09/fast_3.png"
     ],
     "fast_window_s": [
-     1.67,
-     2.67
+     1.83,
+     2.83
     ]
    },
    "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig09/contact-sheet.png",
@@ -1058,8 +1058,8 @@
   {
    "clip": "fig10.mp4",
    "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig10.mp4",
-   "sha256": "17655b8d6d9702a19fa522dc2b5e4d62b81dca4bd289435d07a8c81af6a5759b",
-   "duration_s": 5.267,
+   "sha256": "712da5c857d4c0c2e293af654c285d12f861aa5a88dcb2076734ee90c0deccfd",
+   "duration_s": 5.233,
    "fps": 30.0,
    "width": 1080,
    "height": 1920,
@@ -1076,25 +1076,25 @@
      "id": "resolution",
      "level": "info",
      "ok": true,
-     "detail": "1080x1920, 30.00 fps, 5.27 s, h264"
+     "detail": "1080x1920, 30.00 fps, 5.23 s, h264"
     },
     {
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 0.43/255, longest static stretch 0.42 s"
+     "detail": "mean frame difference 0.52/255, longest static stretch 0.58 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 0.43,
-    "median_diff": 0.36,
+    "mean_diff": 0.52,
+    "median_diff": 0.39,
     "fastest_second": {
-     "start_s": 3.25,
-     "end_s": 4.25,
-     "mean_diff": 0.68
+     "start_s": 4.17,
+     "end_s": 5.17,
+     "mean_diff": 0.88
     },
-    "longest_static_s": 0.42,
+    "longest_static_s": 0.58,
     "hard_jumps": []
    },
    "frames": {
@@ -1107,8 +1107,8 @@
      "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig10/fast_3.png"
     ],
     "fast_window_s": [
-     3.25,
-     4.25
+     4.17,
+     5.17
     ]
    },
    "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig10/contact-sheet.png",
@@ -1162,8 +1162,8 @@
   {
    "clip": "fig11.mp4",
    "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig11.mp4",
-   "sha256": "9ef657470ce9299fa4b3ba78a8b9b0bacbbc08fbc6877fc30f6bfb3c24d7eae3",
-   "duration_s": 4.567,
+   "sha256": "51b67df09606df2604d8df97b8e7087aababbdd73f5785c1fe22bf961140e9d4",
+   "duration_s": 5.167,
    "fps": 30.0,
    "width": 1080,
    "height": 1920,
@@ -1180,25 +1180,25 @@
      "id": "resolution",
      "level": "info",
      "ok": true,
-     "detail": "1080x1920, 30.00 fps, 4.57 s, h264"
+     "detail": "1080x1920, 30.00 fps, 5.17 s, h264"
     },
     {
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 0.29/255, longest static stretch 0.92 s"
+     "detail": "mean frame difference 0.28/255, longest static stretch 1.25 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 0.29,
-    "median_diff": 0.23,
+    "mean_diff": 0.28,
+    "median_diff": 0.22,
     "fastest_second": {
      "start_s": 0.0,
      "end_s": 1.0,
-     "mean_diff": 0.35
+     "mean_diff": 0.39
     },
-    "longest_static_s": 0.92,
+    "longest_static_s": 1.25,
     "hard_jumps": []
    },
    "frames": {
@@ -1266,8 +1266,8 @@
   {
    "clip": "fig12.mp4",
    "path": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/windows/fig12.mp4",
-   "sha256": "57703be84a706434ecc2817b4101fa7f6310487eec6830be915dcad3d6a08b7c",
-   "duration_s": 5.467,
+   "sha256": "8f5f4c8cff041a11e0efe70ae01588359556987232665509377ae3ba6a722aa3",
+   "duration_s": 5.167,
    "fps": 30.0,
    "width": 1080,
    "height": 1920,
@@ -1284,23 +1284,23 @@
      "id": "resolution",
      "level": "info",
      "ok": true,
-     "detail": "1080x1920, 30.00 fps, 5.47 s, h264"
+     "detail": "1080x1920, 30.00 fps, 5.17 s, h264"
     },
     {
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 0.71/255, longest static stretch 0.08 s"
+     "detail": "mean frame difference 0.49/255, longest static stretch 0.08 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 0.71,
-    "median_diff": 0.45,
+    "mean_diff": 0.49,
+    "median_diff": 0.47,
     "fastest_second": {
-     "start_s": 4.42,
-     "end_s": 5.42,
-     "mean_diff": 1.71
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 0.74
     },
     "longest_static_s": 0.08,
     "hard_jumps": []
@@ -1315,8 +1315,8 @@
      "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig12/fast_3.png"
     ],
     "fast_window_s": [
-     4.42,
-     5.42
+     0.0,
+     1.0
     ]
    },
    "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/apr/reels/science/reel-rakesh-sharma-saare-jahan/qa/semantic-qc/out/fig12/contact-sheet.png",

@@ -25,26 +25,32 @@ Mangal's ceiling: real AI clips in slits + data layer, Observing Log look, hook 
 New here: (1) **a new asset family — orthographic Earth sphere rendered per frame in the page from real NASA textures** (Blue/Black Marble, rotating, with the India outline drawn on by `t`); (2) **drafted-on blueprint grammar** (every line is drawn by stroke offset as a pure function of `t`) with FIG-numbered progress ticks; (3) **the single-colour rule** (one vermilion stamp slams on the word "अच्छा"); (4) a counter-driven scene per number (190 h clock, 1984→2025 calendar flip, 6.7 lakh km odometer). Where it is behind Mangal: no real footage yet (proxies).
 
 ## Shot list (hard cuts; the camera is locked inside each figure, so no drift)
-| # | time | spoken (B) | figure | families |
-|---|---|---|---|---|
-| 1 | 0.00 | अंतरिक्ष से भारत कैसा दिखता है? इसका सबसे मशहूर जवाब 43 साल पुराना है। | FIG 01 | NASA Blue Marble (real) + SVG |
-| 2 | 4.93 | 3 अप्रैल 1984। राकेश शर्मा सोयूज़ टी-11 यान में अंतरिक्ष गए। | FIG 02 | SVG line art |
-| 3 | 9.85 | उम्र सिर्फ़ 35 साल। वो सोवियत स्पेस स्टेशन सैल्यूत-7 पर पहुँचे। | FIG 03 | SVG line art |
-| 4 | 14.07 | प्रधानमंत्री इंदिरा गांधी ने उनसे पूछा कि ऊपर से भारत कैसा दिखता है। | FIG 04 | SVG line art + CRT |
-| 5 | 20.06 | जवाब था, सारे जहाँ से अच्छा। सिर्फ़ चार शब्द, और पूरा जवाब। | FIG 05 | real NASA Earth + SVG + kinetic type |
-| 6 | 24.28 | वो अंतरिक्ष में 7 दिन, 21 घंटे और 40 मिनट रहे। यानी करीब 190 घंटे। | FIG 06 | SVG line art + gauge |
-| 7 | 30.26 | फिर लंबा इंतज़ार। अगले भारतीय नागरिक को अंतरिक्ष पहुँचने में 41 साल लगे। | FIG 07 | SVG calendar |
-| 8 | 34.83 | 2025 में शुभांशु शुक्ला इंटरनेशनल स्पेस स्टेशन पहुँचे, 18 दिन के मिशन पर। | FIG 08 | SVG line art |
-| 9 | 40.11 | उस मिशन में रोज़ करीब 6 लाख 70 हज़ार किलोमीटर का सफ़र हुआ। | FIG 09 | SVG + counter |
-| 10 | 44.69 | और अब भारत का अपना मिशन तैयार हो रहा है, गगनयान। | FIG 10 | SVG line art |
-| 11 | 48.56 | तो सवाल ये है, सारे जहाँ से अच्छा कहने वाला अगला भारतीय कौन होगा? | FIG 11 | SVG line art |
-| 12 | 53.48 | कमेंट में बताइए। लाइक, शेयर और सब्सक्राइब कीजिए, nerdlogic.co | FIG 12 | NASA Black Marble (real) |
-| end | 57.00–60.00 | (no voice) | nerdlogic roundel + @nerdlogic.co + LIKE·SHARE·SUBSCRIBE | brand |
+| group | start (s) | spoken (B → display) | figure |
+|---|---|---|---|
+| g1 | 0.00 | अंतरिक्ष से भारत कैसा दिखता है? इसका सबसे मशहूर जवाब 43 साल पुराना है। | FIG 01 |
+| g2 | 4.66 | 3 अप्रैल 1984। राकेश शर्मा सोयूज़ टी-11 यान में अंतरिक्ष गए। | FIG 02 |
+| g3 | 9.43 | उम्र सिर्फ़ 35 साल। वो सोवियत स्पेस स्टेशन सैल्यूत-7 पर पहुँचे। | FIG 03 |
+| g4 | 13.59 | प्रधानमंत्री इंदिरा गांधी ने उनसे पूछा कि ऊपर से भारत कैसा दिखता है। | FIG 04 |
+| g5 | 17.85 | जवाब था, सारे जहाँ से अच्छा। | FIG 05 |
+| g5b | 20.03 | सिर्फ़ चार शब्द, और पूरा जवाब। | FIG 05 |
+| g6 | 22.32 | वो अंतरिक्ष में 7 दिन, 21 घंटे और 40 मिनट रहे। यानी करीब 190 घंटे। | FIG 06 |
+| g7 | 27.36 | फिर लंबा इंतज़ार। अगले भारतीय नागरिक को अंतरिक्ष पहुँचने में 41 साल लगे। | FIG 07 |
+| g8 | 32.01 | 2025 में शुभांशु शुक्ला इंटरनेशनल स्पेस स्टेशन पहुँचे, 18 दिन के मिशन पर। | FIG 08 |
+| g9 | 37.46 | उस मिशन में रोज़ करीब 6 लाख 70 हज़ार किलोमीटर का सफ़र हुआ। | FIG 09 |
+| g10 | 41.54 | अब भारत का अपना मानव अंतरिक्ष मिशन तैयार हो रहा है। | FIG 10 |
+| g10b | 44.88 | उसका नाम है, गगनयान। | FIG 10 |
+| g11 | 46.73 | तो सवाल ये है। | FIG 11 |
+| g11b | 48.08 | सारे जहाँ से अच्छा कहने वाला, | FIG 11 |
+| g11c | 49.94 | अगला भारतीय कौन होगा? | FIG 11 |
+| g12 | 51.87 | कमेंट में बताइए। लाइक, शेयर और सब्सक्राइब कीजिए, nerdlogic.co | FIG 12 |
+| end | 57.00–60.00 | (no voice) | nerdlogic roundel + @nerdlogic.co + LIKE·SHARE·SUBSCRIBE |
 
 **Asset families used (7):** real NASA imagery (Blue/Black Marble), per-frame orthographic globe, SVG line-drawing figures, kinetic Devanagari type + counters, CRT/clock/calendar data objects, synth score + SFX, cloned voice. (Real-footage and Blender families arrive with the Grok clips.)
 
-## Voice
-OmniVoice clone of the one liked opening take (`voice/ref/h1_ref.wav`), speed 1.0, 12 breath groups, Whisper coverage gate 0.93–1.08 (a primed second pass when the unprompted pass is spelling noise, recorded), ≤ 3.6 words/s, pauses injected only by `pause_after`; never sped up. g12 speaks "नर्डलॉजिक डॉट सी ओ"; display text stays `nerdlogic.co`.
+## Voice (final, measured)
+Groups were split where a take read faster than 3.6 words/s (g5→g5/g5b, g10→g10/g10b, g11→g11/g11b/g11c); final spoken text per group is in `script.json` (`B`), display text in `cap`. All 16 takes ≤ 3.6 words/s; last line ends at 56.1 s, end card 57–60 s.
+
+(plan) OmniVoice clone of the one liked opening take (`voice/ref/h1_ref.wav`), speed 1.0, 12 breath groups, Whisper coverage gate 0.93–1.08 (a primed second pass when the unprompted pass is spelling noise, recorded), ≤ 3.6 words/s, pauses injected only by `pause_after`; never sped up. g12 speaks "नर्डलॉजिक डॉट सी ओ"; display text stays `nerdlogic.co`.
 
 ## Hook notes (0–3 s)
 Frame 0 is composed: headline "अंतरिक्ष से भारत कैसा दिखता है?" in the frame, a real Earth turning in the porthole, India's outline drawn on at the word "भारत", chip and caption already visible, voice from 0.00 s. The famous answer is deliberately **not** on screen until the stamp at ~22 s.
