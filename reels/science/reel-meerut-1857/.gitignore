@@ -4,4 +4,7 @@ audio/voice.log
 audio/voice.pid
 __pycache__/
 audio/takes_alt/
-audio/qc3.json
+audio/bak_pass1/
+audio/voice*.log
+audio/mix-pre.wav
+audio/voice_comp.wav

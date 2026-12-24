@@ -1,4 +1,4 @@
-import { chromium } from 'playwright'; import { pathToFileURL } from 'node:url'; import fs from 'node:fs';
+import { chromium } from '/opt/node-tools/node_modules/playwright/index.mjs'; import { pathToFileURL } from 'node:url'; import fs from 'node:fs';
 const R = new URL('..', import.meta.url).pathname;
 const br = await chromium.launch(); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
 await pg.goto(pathToFileURL(R + 'site/index.html').href); await pg.waitForFunction(() => window.__ready === true);

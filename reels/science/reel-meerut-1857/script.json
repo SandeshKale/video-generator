@@ -19,11 +19,20 @@
    "speed": 1.0
   },
   {
-   "id": "s3",
+   "id": "s3a",
    "g": "g3",
-   "B": "अफ़वाह उड़ी कि उस पर गाय या सूअर की चर्बी है, और सिपाही भड़क उठे।",
-   "cap": "A rumour spread that it was greased with cow or pig fat, and the soldiers bristled.",
-   "en": "A rumour spread that it was greased with cow or pig fat, and the soldiers bristled.",
+   "B": "बात फैली कि कारतूस पर, गाय या सूअर की चर्बी लगी है।",
+   "cap": "Word spread that the cartridge was greased with cow or pig fat.",
+   "en": "Word spread that the cartridge was greased with cow or pig fat.",
+   "pause_after": 0.35,
+   "speed": 0.9
+  },
+  {
+   "id": "s3b",
+   "g": "g3",
+   "B": "इसी डर से सिपाही भड़क उठे।",
+   "cap": "That fear stirred the soldiers.",
+   "en": "That fear stirred the soldiers.",
    "pause_after": 0.6,
    "speed": 1.0
   },
@@ -55,11 +64,20 @@
    "speed": 1.0
   },
   {
-   "id": "s6",
+   "id": "s6a",
    "g": "g6",
-   "B": "अगले दिन, रविवार, दस मई की शाम, सिपाहियों ने जेल से साथियों को छुड़ा लिया, और बग़ावत कर दी।",
-   "cap": "Next day, Sunday 10 May, in the evening, the soldiers freed their comrades from jail and rose in revolt.",
-   "en": "Next day, Sunday 10 May, in the evening, the soldiers freed their comrades from jail and rose in revolt.",
+   "B": "अगले दिन, रविवार, दस मई।",
+   "cap": "Next day, Sunday, 10 May.",
+   "en": "Next day, Sunday, 10 May.",
+   "pause_after": 0.3,
+   "speed": 0.93
+  },
+  {
+   "id": "s6b",
+   "g": "g6",
+   "B": "शाम को, सिपाहियों ने जेल से साथियों को छुड़ा लिया, और बग़ावत कर दी।",
+   "cap": "In the evening the soldiers freed their comrades from jail and rose in revolt.",
+   "en": "In the evening the soldiers freed their comrades from jail and rose in revolt.",
    "pause_after": 0.7,
    "speed": 1.0
   },

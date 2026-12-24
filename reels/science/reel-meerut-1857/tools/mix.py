@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mix for reel-dandi-namak: cloned voice + ONE continuous score ("Salt Road": a low sine drone chord, a soft footstep pulse at a walking tempo, glassy bell arpeggio that opens when the walk starts, a sub swell on the stamps)
+"""Mix for reel-meerut-1857: cloned voice + ONE continuous score ("Dispatch Drums": a low D-minor drone chord, a muffled parade drum that marches through the parade scenes, drops out at the gate and rushes after it, glassy bell arpeggio)
 + earshot-bank SFX on picture moments. Music is voice-ducked (VAD envelope, -9 dB) with a 1.2-4.5 kHz carve.
 2-pass loudnorm to -14 LUFS / -1.5 dBTP, stereo 48 kHz. Writes audio/final.wav and audio/mix-report.json; muxes onto a page render if given.
 usage: python3 tools/mix.py [page.mp4 out.mp4]"""
@@ -37,7 +37,7 @@ mL = np.zeros(N, 'float32'); mR = np.zeros(N, 'float32'); MB = (mL, mR); t = np.
 GS_ = {g: G[g]['start'] for g in G}
 def lvl(pairs):
     xs = [p[0] for p in pairs]; ys = [p[1] for p in pairs]; return uniform_filter1d(np.interp(t, xs, ys).astype('float32'), int(.4 * SR))
-A1 = 55.0
+A1 = 73.42
 def pad(f, ph, det=0.0):
     y = sum(np.sin(2 * np.pi * (f * (1 + det)) * k * t + ph * k) / k ** 1.6 for k in range(1, 5)); y *= (1 + .22 * np.sin(2 * np.pi * (.09 + f / 5000) * t + ph)); return (y / 2.0).astype('float32')
 pad_lv = lvl([(0, .8), (GS_['g2'], .7), (GS_['g3'] - .3, 1.0), (GS_['g4'], 1.1), (GS_['g6'], .9), (GS_['g8'], 1.0), (GS_['g9'], .9), (GS_['g10'], 1.0), (GS_['g11'] - .3, 1.2), (DUR, 1.0)])
@@ -46,14 +46,15 @@ mL += .12 * pad(A1, 0) * pad_lv + .08 * pad(A1 * 2, 1.0, .002) * pad_lv + .05 * 
 mR += .12 * pad(A1, .6) * pad_lv + .08 * pad(A1 * 2, 2.0, -.002) * pad_lv + .05 * pad(A1 * 3 / 2 * 2, 3.0) * pad_lv * (.4 + .6 * fif)
 sub = (np.sin(2 * np.pi * A1 * t) * .20).astype('float32') * pad_lv; mL += sub; mR += sub
 def tick(g=1.0, hi=False):
-    n = int(.22 * SR); tt = np.arange(n) / SR; x = filt(rng.standard_normal(n).astype('float32'), 'low', 260) * np.exp(-tt / .045) * 1.2 + .7 * np.sin(2 * np.pi * (78 if hi else 64) * tt) * np.exp(-tt / .07)
+    n = int(.26 * SR); tt = np.arange(n) / SR; x = filt(rng.standard_normal(n).astype('float32'), 'band', [180, 1800]) * np.exp(-tt / .05) * .9 + 1.0 * np.sin(2 * np.pi * (96 if hi else 78) * tt) * np.exp(-tt / .09)
     x[:int(.002 * SR)] *= np.linspace(0, 1, int(.002 * SR)); return (n1(x) * g).astype('float32')
-clk = lvl([(0, 1.0), (GS_['g2'], .6), (GS_['g3'], .9), (GS_['g6'], 1.0), (GS_['g9'], .4), (GS_['g10'], .7), (GS_['g11'] - .3, .0), (DUR, 0)])
+FREE = hw('g6', 'छुड़ा', .62)
+clk = lvl([(0, .0), (GS_['g3'] + .5, .0), (GS_['g4'] - .2, .9), (GS_['g5'], 1.0), (GS_['g6'] - .1, .6), (FREE - .35, .0), (FREE, .0), (FREE + .1, 1.2), (GS_['g8'] - .3, .8), (GS_['g8'], .0), (GS_['g9'], .6), (GS_['g10'] - .2, .0), (DUR, 0)])
 tt = 0.0; k = 0
 while tt < DUR - .1:
-    cv = clk[min(N - 1, int(tt * SR))]
-    if cv > .05: put(tick(.55 * min(cv, 1.2), k % 4 == 0), tt, 1, -.25 if k % 2 else .25, MB)
-    tt += beat; k += 1
+    cv = clk[min(N - 1, int(tt * SR))]; bt = beat * (.55 if (FREE <= tt < GS_['g8']) else 1.0)
+    if cv > .05: put(tick(.62 * min(cv, 1.2), k % 4 == 0), tt, 1, -.2 if k % 2 else .2, MB)
+    tt += bt; k += 1
 def bellp(f, d=1.6, g=1.0):
     n = int(d * SR); tt = np.arange(n) / SR; y = np.sin(2 * np.pi * f * tt) * np.exp(-tt / .7) + .38 * np.sin(2 * np.pi * 2.76 * f * tt) * np.exp(-tt / .28) + .22 * np.sin(2 * np.pi * 5.4 * f * tt) * np.exp(-tt / .12) + .3 * np.sin(2 * np.pi * 2 * f * tt) * np.exp(-tt / .4)
     y[:int(.004 * SR)] *= np.linspace(0, 1, int(.004 * SR)); return (y * g).astype('float32')
@@ -90,20 +91,21 @@ for tt_, kd in PE:
     elif kd == 'stamp' and once('stamp', tt_, .5): ev('pro_sub_drop_soft', tt_, K(.34)); ev('pro_pop_in_round', tt_, K(.22), pan)
     elif kd == 'tick' and once('tick', tt_, .4): ev('hover_tick_mid', tt_, K(.12), pan)
 # bespoke object sounds (aligned with the page's own parameters)
-d0, d1 = hw('g2', '78', .6) - .1, hw('g2', '78', .6) + .9
-for k_ in range(0, 14): ev('hover_tick_mid', d0 + (d1 - d0) * k_ / 13, K(.06), -.3 + .045 * k_)                    # the 78 dots
-r0, r1 = G['g3']['w0'] + (G['g3']['w1'] - G['g3']['w0']) * .12, G['g3']['w0'] + (G['g3']['w1'] - G['g3']['w0']) * .92
-for k_ in range(0, 16): ev('hover_tick_mid', r0 + (r1 - r0) * k_ / 15, K(.06), .4 - .05 * k_)                         # the km odometer
-ev('fit_bell_small_bell', r1, K(.22), .2)
-for k_ in range(0, 12): ev('hover_tick_mid', G['g6']['start'] + .4 + .22 * k_, K(.05), (-1) ** k_ * .3)                # salt grains landing
-e0, e1 = hw('g8', 'देश', .3), hw('g8', 'हाथार', .9)
-for k_ in range(0, 14): ev('hover_tick_mid', e0 + max(.8, e1 - e0) * k_ / 13, K(.06), -.4 + .06 * k_)                  # the 60,000 grid
-ev('mallet_marimba', G['g10']['start'] + .3, K(.16), -.2); ev('mallet_marimba', G['g10']['start'] + 1.2, K(.16), .2, 1.26); ev('mallet_marimba', G['g10']['start'] + 2.0, K(.18), 0, 1.5)
-ev('pro_shimmer_m2', G['g1']['w0'], K(.2))
-tE = G['g11']['start'] + .3; ev('logo_sting_soft_bloom', tE, K(.30)); ev('fit_bell_small_bell', tE + .5, K(.20), .2)
+tb = hw('g2', 'काट', .72); ev('whoosh_fast_crisp', tb - .05, K(.22), .3); ev('pro_tap_soft', tb + .02, K(.34), .1)
+f5 = hw('g4', 'पाँच', .55)
+for k_ in range(5): ev('hover_tick_mid', f5 + .09 * k_, K(.10), -.3 + .15 * k_)
+c5 = hw('g5', 'बेड़ि', .78)
+for k_ in range(9): ev('hover_tick_mid', c5 + .09 * k_, K(.07), .4 - .1 * k_)
+ev('pro_sub_drop_soft', FREE, K(.5)); ev('fit_bell_small_bell', FREE + .15, K(.18), .2)
+kk0 = hw('g7', 'अस्सी', .78)
+for k_ in range(12): ev('hover_tick_mid', kk0 - .3 + .06 * k_, K(.06), -.3 + .05 * k_)
+a0 = hw('g8', 'इक्यासी', .1)
+for k_ in range(9): ev('hover_tick_mid', a0 + .08 * k_, K(.06), .3 - .06 * k_)
+ev('pro_shimmer_m2', hw('g10', 'चिंगारी', .78), K(.25)); ev('pro_shimmer_m2', G['g1']['w0'], K(.2))
+tE = G['g11']['start'] + .25; ev('logo_sting_soft_bloom', tE, K(.30)); ev('fit_bell_small_bell', tE + .5, K(.20), .2)
 tp = tE + 1.5
-while tp < DUR - .3: ev('pro_tap_soft', tp, K(.18), 0.0); tp += 1.5
-ev('fit_bell_small_bell', 57.6, K(.5), -.1); ev('logo_sting_soft_bloom', 57.6, K(.5)); ev('pro_sub_drop_soft', 57.6, K(.6)); ev('mallet_marimba', 58.4, K(.3), .2, 1.5); ev('fit_bell_small_bell', 58.9, K(.45), .1)
+while tp < DUR - .9: ev('pro_tap_soft', tp, K(.18), 0.0); tp += 1.5
+ev('fit_bell_small_bell', DUR - .7, K(.35), -.1); ev('pro_sub_drop_soft', DUR - .7, K(.4))
 
 # ---------- duck + carve music under the voice ----------
 duck = 1 - .65 * vad   # ~ -9 dB
@@ -116,7 +118,7 @@ MUS = float(os.environ.get('MUS', '.16')); L *= float(os.environ.get('AMB', '.30
 # sub weight under the reveals (thin sub band in the last review): a short 49 Hz swell on the question, the tonnage, the tower count, the payoff
 def subhit(g=1.0, d=1.2):
     n = int(d * SR); tt = np.arange(n) / SR; y = np.sin(2 * np.pi * 49 * tt) * np.minimum(1, tt / .03) * np.exp(-tt / .45); return (y * g).astype('float32')
-for tt0 in (hw('g7', 'उठा', .8), hw('g8', 'हाथार', .9)):
+for tt0 in (FREE, hw('g8', 'बादशाह', .6)):
     x = subhit(.22); put(x, tt0, 1, 0, MB)
 # voice protect: music + rain + SFX held >= 16 dB under the voice on every 100 ms of speech (house rule: min >= 13 dB on the report)
 mL *= MUS; mR *= MUS
@@ -165,7 +167,7 @@ for i in range(0, N - win, win):
         a = np.sqrt((vv[i:i + win] ** 2).mean()); b = np.sqrt((rest[i:i + win] ** 2).mean()) + 1e-9; vals.append(20 * np.log10(a / b + 1e-9)); WT.append(i / SR)
 p2 = subprocess.run(['ffmpeg', '-hide_banner', '-i', A + '/final.wav', '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; j2 = json.loads(p2[p2.rfind('{'):p2.rfind('}') + 1])
 worst = sorted(zip(vals, WT))[:6]; print('worst windows', [(round(a, 1), round(b, 2)) for a, b in worst])
-rep = dict(lufs=float(j2['input_i']), true_peak=float(j2['input_tp']), voice_over_rest_db=dict(median=round(float(np.median(vals)), 1), p10=round(float(np.percentile(vals, 10)), 1), min=round(float(np.min(vals)), 1), n=len(vals)), sfx_events=len(EV), music='one continuous synth score (low drone chord, footstep pulse at 72 BPM, glassy bell arpeggio in A minor pentatonic)', auditioned=False)
+rep = dict(lufs=float(j2['input_i']), true_peak=float(j2['input_tp']), voice_over_rest_db=dict(median=round(float(np.median(vals)), 1), p10=round(float(np.percentile(vals, 10)), 1), min=round(float(np.min(vals)), 1), n=len(vals)), sfx_events=len(EV), music='one continuous synth score (low drone chord, muffled parade drum that drops out at the gate and rushes after it, glassy bell arpeggio in D minor pentatonic)', auditioned=False)
 json.dump(rep, open(A + '/mix-report.json', 'w'), indent=1); json.dump(EV, open(A + '/events.json', 'w')); print(json.dumps(rep, ensure_ascii=False))
 if len(sys.argv) > 2:
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', sys.argv[1], '-i', A + '/final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-t', str(DUR), '-movflags', '+faststart', sys.argv[2]], check=True); print('muxed', sys.argv[2])
