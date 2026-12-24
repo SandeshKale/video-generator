@@ -2,3 +2,5 @@
 
 Claimed 24 Dec 2026 by the Love & War session on branch `claude/reel-april-varanasi`. Inspected: all 33 remote branches (no April entertainment reel; other branches are Dec/Jan/Feb entertainment, festival, science, sports) and the repo `insights/` and `docs/` (no calendar file; none mentions April 2027). Candidates found on the trade calendars (Bollywood Hungama / Filmibeat / Sacnilk, via search): **Varanasi 7 Apr 2027** (Rajamouli, Mahesh Babu; official date posted by the director), Lag Jaa Gale 9 Apr, Fauzi 14 Apr (re-dated from Dec 2026, trade listing only), Betabiyaan 23 Apr, untitled Kartik Aaryan–Sreeleela film 30 Apr. Varanasi is the highest-value (biggest film, official date, large existing audience, Ramayana/Varanasi hooks that fit the channel's past hits) and unclaimed.
 Build-only: nothing is posted.
+
+**Date caveat found while verifying (24 Dec):** the 7 Apr 2027 date is official (director's post, 30 Jan 2026), but Hollywood Reporter India, Outlook India and Pinkvilla report it may move to August 2027 (5 or 12 Aug speculated); the makers have not confirmed any change. The reel is built on exactly that tension and states it as reported.
