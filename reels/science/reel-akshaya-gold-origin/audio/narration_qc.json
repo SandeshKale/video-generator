@@ -1,18 +1,6 @@
 {
  "method": "OmniVoice, speed 1.0 x per-group factor (0.84-0.9, slower only), every take cloned from the liked opening reference take (audio/takes/ref.wav), 3 candidates max/group, Whisper medium (16 kHz) coverage gate 0.93-1.08 with spoken-number normalisation, <=3.6 words/s, longest internal silence <=0.75 s, pitch/timbre scoring; no tempo change, no pause cutting; designed gaps (pause_after) over room tone; premix at exact offsets in numpy; 2-pass loudnorm -14 LUFS (tools/finish.py).",
  "groups": {
-  "g1": {
-   "text": "आपके सोने का बड़ा हिस्सा, दो मरे तारों की टक्कर से बना।",
-   "heard": " आपके  सोने  का  बढ़ा  हिस्सा  दो  मरेतारों  की  तकर  से  बना।",
-   "coverage": 0.958,
-   "words_per_s": 3.55,
-   "speed_factor": 0.85,
-   "take_s": 3.44,
-   "f0_hz": 130,
-   "timbre_sim_to_ref": 0.965,
-   "longest_internal_silence_s": 0.25,
-   "pass_gate": true
-  },
   "g2": {
    "text": "तारे अंदर लोहे तक ही बना पाते हैं। सोने के लिए चाहिए न्यूट्रॉनों की बारिश।",
    "heard": " तारे  अंदर  लोहे  तक  ही  बना  पाते  हैं।  सोने  के  लिए  चाहिये  न्यूट्रॉनों  की  बारिश।",
@@ -25,18 +13,6 @@
    "longest_internal_silence_s": 0.49,
    "pass_gate": true
   },
-  "g3": {
-   "text": "सत्रह अगस्त दो हज़ार सत्रह। तेरह करोड़ प्रकाश वर्ष दूर, दो न्यूट्रॉन तारे टकराए, और उसकी तरंगें धरती तक पहुँचीं।",
-   "heard": " 17  अगस्त  2017  13  करोट  प्रकाश  वर्श  दूर  दो  नूट्रॉन  तारे  तक्राए  और  उसकी  तरंगे  धर्थी  तक  पहुचीं",
-   "coverage": 0.942,
-   "words_per_s": 2.62,
-   "speed_factor": 0.9,
-   "take_s": 7.65,
-   "f0_hz": 143,
-   "timbre_sim_to_ref": 0.957,
-   "longest_internal_silence_s": 0.52,
-   "pass_gate": true
-  },
   "g4": {
    "text": "उस टक्कर की रोशनी धीरे धीरे लाल हुई, भारी तत्वों की निशानी, जैसे सोना और प्लैटिनम।",
    "heard": " उस  तकर  की  रोश्णी  दिरे  दिरे  लाल  हुई।  भारी  तत्वों  की  निशानी  जैसे  सोना  और  प्लैटिनम।",
@@ -47,30 +23,6 @@
    "f0_hz": 138,
    "timbre_sim_to_ref": 0.972,
    "longest_internal_silence_s": 0.3,
-   "pass_gate": true
-  },
-  "g5": {
-   "text": "अनुमान: एक से सैकड़ों पृथ्वियों जितना सोना और प्लैटिनम, बस एक टक्कर में।",
-   "heard": " अनुमान  एक  से  सैकडों  प्रित्वियों  जितना  सोना  और  प्लाटिनम  बस  एक  तक्कर  में।",
-   "coverage": 1.0,
-   "words_per_s": 2.86,
-   "speed_factor": 0.9,
-   "take_s": 4.56,
-   "f0_hz": 144,
-   "timbre_sim_to_ref": 0.953,
-   "longest_internal_silence_s": 0.18,
-   "pass_gate": true
-  },
-  "g7": {
-   "text": "भारत के घरों में अनुमानित पच्चीस हज़ार टन सोना है। सोने का एक ही स्थिर रूप है, जो कभी टूटता नहीं दिखा। यानी अक्षय।",
-   "heard": " भारत  के  घरों  में  अनुमानित  25 ,000  टन  सोना  है,  सोने  का  एक  ही  स्थिर  रूप  है,  जो  कभी  तूटता  नहीं  दिखा,  यहनी  अक्षय।",
-   "coverage": 0.96,
-   "words_per_s": 3.48,
-   "speed_factor": 0.9,
-   "take_s": 6.92,
-   "f0_hz": 151,
-   "timbre_sim_to_ref": 0.976,
-   "longest_internal_silence_s": 0.36,
    "pass_gate": true
   },
   "g8": {
@@ -97,16 +49,64 @@
    "longest_internal_silence_s": 0.42,
    "pass_gate": true
   },
+  "g7": {
+   "text": "भारत के घरों में अनुमानित इकतीस हज़ार टन सोना है। सोने का एक ही स्थिर रूप है, जो कभी टूटता नहीं दिखा। यानी अक्षय।",
+   "heard": " भारत  के  घरों  में  अनुमानित  31 ,000  टन  सोना  है  सोने  का  एक  ही  स्थिर  रूप  है  जो  कभी  तूर्ता  नहीं  दिखा,  यानी  अक्षय",
+   "coverage": 0.94,
+   "words_per_s": 3.48,
+   "speed_factor": 0.88,
+   "take_s": 7.08,
+   "f0_hz": 147,
+   "timbre_sim_to_ref": 0.98,
+   "longest_internal_silence_s": 0.43,
+   "pass_gate": true
+  },
+  "g1": {
+   "text": "आपके सोने का बड़ा हिस्सा शायद दो मरे तारों की टक्कर से बना।",
+   "heard": " आपके  सोने  का  बढ़ा  हिस्सा  शायद  दो  मरे  तारों  की  तकर  से  बना।",
+   "coverage": 0.963,
+   "words_per_s": 3.44,
+   "speed_factor": 0.82,
+   "take_s": 3.84,
+   "f0_hz": 140,
+   "timbre_sim_to_ref": 0.943,
+   "longest_internal_silence_s": 0.09,
+   "pass_gate": true
+  },
+  "g3": {
+   "text": "सत्रह अगस्त दो हज़ार सत्रह। लगभग तेरह करोड़ प्रकाश वर्ष दूर, दो न्यूट्रॉन तारे टकराए, और उसकी गुरुत्वीय तरंगें धरती तक पहुँचीं।",
+   "heard": " 17  अगस्त  2017  लगभक  13  करोड  प्रकाश  वर्श  दूर  दो  नूट्रोन  तारे  तक्राए  और  उसकी  गुरुत्विय  तरंगे  धर्थी  तक  पहुछी",
+   "coverage": 0.985,
+   "words_per_s": 2.59,
+   "speed_factor": 0.9,
+   "take_s": 8.66,
+   "f0_hz": 152,
+   "timbre_sim_to_ref": 0.973,
+   "longest_internal_silence_s": 0.44,
+   "pass_gate": true
+  },
+  "g5": {
+   "text": "अनुमान अलग-अलग हैं: सोना एक पृथ्वी के वज़न तक, या सोना और प्लैटिनम सैकड़ों पृथ्वियों जितना।",
+   "heard": " अनुमान  अलग -अलग  हैं,  सोणा  एक  प्रित्वी  के  वजन  तक  या  सोणा  और  प्लाटिनम  सेकडो  प्रित्वियों  जितना।",
+   "coverage": 1.022,
+   "words_per_s": 2.83,
+   "speed_factor": 0.9,
+   "take_s": 5.71,
+   "f0_hz": 155,
+   "timbre_sim_to_ref": 0.952,
+   "longest_internal_silence_s": 0.39,
+   "pass_gate": true
+  },
   "g6": {
-   "text": "वो सोना गैस के बादल में बिखरा, उसी से सूरज और धरती बनी। आपकी अंगूठी धरती से भी पुरानी है।",
-   "heard": " वो  सोना  गैस  के  बादल  में  भिक्रा,  उसी  से  सूरज  और  धर्ती  बनी,  आपकी  अंगूठी  धर्ती  से  भी  पूरानी  है।",
+   "text": "ऐसी ही किसी पुरानी टक्कर का सोना गैस के बादल में बिखरा, उसी से सूरज और धरती बनी। आपकी अंगूठी के परमाणु धरती से भी पुराने हैं।",
+   "heard": " ऐसी  ही  किसी  पूरानी  तक्कर  का  सोना  गैस  के  बादल  में  भिख्रा,  उसी  से  सूरज  और  धर्ती  बनी,  आपकी  अंगूठी  के  परमानु  धर्ती  से  भी  पूराने  हैं।",
    "coverage": 1.0,
-   "words_per_s": 3.42,
+   "words_per_s": 3.43,
    "speed_factor": 0.84,
-   "take_s": 5.88,
-   "f0_hz": 145,
-   "timbre_sim_to_ref": 0.967,
-   "longest_internal_silence_s": 0.25,
+   "take_s": 7.92,
+   "f0_hz": 141,
+   "timbre_sim_to_ref": 0.954,
+   "longest_internal_silence_s": 0.47,
    "pass_gate": true
   }
  },
@@ -114,48 +114,49 @@
   {
    "group": "g1",
    "start": 0.0,
-   "end": 3.201
+   "end": 3.595
   },
   {
    "group": "g2",
-   "start": 4.201,
-   "end": 8.204
+   "start": 4.295,
+   "end": 8.298
   },
   {
    "group": "g3",
-   "start": 9.004,
-   "end": 16.415
+   "start": 8.898,
+   "end": 17.319
   },
   {
    "group": "g4",
-   "start": 17.515,
-   "end": 22.362
+   "start": 17.919,
+   "end": 22.765
   },
   {
    "group": "g5",
-   "start": 23.162,
-   "end": 27.431
+   "start": 23.265,
+   "end": 28.746
   },
   {
    "group": "g6",
-   "start": 28.531,
-   "end": 34.175
+   "start": 29.346,
+   "end": 37.032
   },
   {
    "group": "g7",
-   "start": 35.075,
-   "end": 41.747
+   "start": 37.532,
+   "end": 44.366
   },
   {
    "group": "g8",
-   "start": 42.747,
-   "end": 48.019
+   "start": 44.966,
+   "end": 50.238
   },
   {
    "group": "g9",
-   "start": 48.919,
-   "end": 55.513
+   "start": 50.838,
+   "end": 57.432
   }
  ],
+ "changes": "24 Dec 2026 rev 3: g1 (hook softened: \"शायद\"), g3 (\"लगभग\", \"गुरुत्वीय तरंगें\"), g5 (two NASA figures voiced separately), g6 (older collisions, atoms older than Earth) and g7 (WGC ~31,000 t) re-recorded after independent review/first-hand source audit; designed gaps tightened to 0.5-0.7 s to keep the end card >=2.5 s. g2, g4, g8, g9 unchanged. Whisper writes some numbers as numerals; coverage computed after number-word normalisation.",
  "unheard": "No person has listened to this narration; earshot (qa/earshot.txt) is the audio check. Words worth one human listen: न्यूट्रॉन, प्लैटिनम, मैग्नेटार, पृथ्वियों, \"सत्रह अगस्त दो हज़ार सत्रह\", and the closing \"नर्डलॉजिक डॉट सी ओ\"."
 }

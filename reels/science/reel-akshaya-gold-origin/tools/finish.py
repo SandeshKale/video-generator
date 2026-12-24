@@ -53,14 +53,12 @@ def build(ch):          # ch 0 = left, 1 = right: decorrelated pad (phase + 0.35
     for si in range(NG):
         s0, s1 = sa(si), sb(si); root = ROOTS[si % len(ROOTS)]
         put(music, pad(root, s1 - s0 + 1.2, .55, ph=ch * 1.9, det=1 + ch * .0035), s0 - .1, .55); put(music, pad(root * 1.5, s1 - s0 + 1.2, .28, ph=ch * 2.6, det=1 - ch * .0035), s0 - .1, .28)
-        put(music, sub(1.1, 1.0), s0 - .3, .32)                                       # sub drop at every scene start (low end for phones with a real sub and for the earshot spectrum)
+        put(music, sub(1.1, 1.0), s0 - .3, .2)                                       # sub drop at every scene start (low end for phones with a real sub and for the earshot spectrum)
         if si >= 1:
             tt = s0; step = 0; pat = [0, 2, 4, 2, 3, 1, 4, 2]
             while tt < s1 - .05:
-                acc = .22 if step % 4 == 0 else .1; side = 1.25 if (step % 2) == ch else .75
-                put(arp, pluck(pent(pat[step % 8] + 10, root), .9, acc * side), tt); tt += beat; step += 1
-        if si >= 3:
-            for k in range(0, int((s1 - s0) / beat), 2): put(music, thud(.5, .12), s0 + k * beat)
+                acc = .14 if step % 4 == 0 else .07; side = 1.25 if (step % 2) == ch else .75
+                put(arp, pluck(pent(pat[step % 8] + 10, root), .9, acc * side), tt); tt += beat * 2; step += 1
     music[:int(.4 * SR)] *= np.linspace(0, 1, int(.4 * SR)); arp[:int(.4 * SR)] *= np.linspace(0, 1, int(.4 * SR))
     put(music, bell(293.66, 4.0, .5) + bell(440.0, 4.0, .35) + bell(587.33, 4.0, .3), GR[-1]['end'] + .15)
     return music, arp
@@ -70,18 +68,18 @@ sfx = np.zeros(N, 'float32'); ev = []
 def E(t, x, g): put(sfx, x, t, g); ev.append(round(float(t), 2))
 E(.05, sub(1.8), .5); E(.3, bell(880, 1.4), .18)
 for i in range(1, NG):
-    a = sa(i); E(a - .12, whoosh(.45), .2)
-E(sa(1) + .35, pop(), .35); E(sa(1) + .8, pop(), .3)
+    a = sa(i); E(a - .12, whoosh(.45), .12)
+E(sa(1) + .35, pop(), .3)
 rate1 = min(1.4, max(.55, 4.9 / (sb(1) - sa(1))))
 for k in range(0, 53, 7): E(sa(1) + (2.9 + .025 * k) / rate1, tick(), .3)                 # beta-decay ticks (every 3rd) on the clip's own timetable
 E(W(2, 'सत्रह|17') - .1, pop(), .35); E(W(2, 'तेरह|13') - .1, bell(660, 1.2), .25)
 a2 = sa(2); flash = W(2, 'टकराए|टकरा') - .05; E(flash - 1.4, swell(1.4, 1, 300, 5000), .3); E(flash, crash(1.4), .35); E(flash, sub(1.8), .5)
-E(W(3, 'सोना') - .15, pop(), .35); E(W(3, 'प्लैटिनम|प्लेटिनम') - .15, pop(), .35)
+E(W(3, 'सोना') - .15, pop(), .3); E(W(3, 'प्लैटिनम|प्लेटिनम') - .15, pop(), .3)
 E(W(4, 'एक|1') - .1, pop(), .3); E(W(4, 'सैकड़ों|सैकड़') - .2, swell(1.2, 1, 400, 2500), .4)
 for k, w in enumerate(('गैस', 'सूरज', 'अंगूठी')): E(W(5, w) - .2, pop(), .33)
-a6 = sa(6); tn = W(6, 'पच्चीस')
-for k in range(7): E(a6 + .3 + k * (3.4 / 7) * (1 + .15 * rng.rand()), tick(), .18 + .12 * rng.rand())      # coin clinks while they fall
-for k in range(7): E(tn - .1 + k * 1.3 / 7, tick(), .14)                                                   # odometer ticks
+a6 = sa(6); tn = W(6, 'इकतीस|31')
+for k in range(5): E(a6 + .3 + k * (3.4 / 5) * (1 + .15 * rng.rand()), tick(), .16 + .1 * rng.rand())      # coin clinks while they fall
+for k in range(4): E(tn - .1 + k * 1.3 / 4, tick(), .12)                                                   # odometer ticks
 E(W(6, 'अक्षय') - .02, thud(.9), .7); E(W(6, 'अक्षय') - .02, crash(1.0), .25)
 a7 = sa(7); tf = W(7, 'मैग्नेटार', .15) - .2; E(tf - 1.0, swell(1.0, 1, 150, 2000), .35); E(tf, thud(1.0), .5); E(tf, crash(.9), .25); E(tf, sub(1.6), .4)
 te = W(8, 'भेजिए|ये रील', .3) - .25; E(te, bell(880, 2.2), .4); E(te, bell(1320, 2.2), .2)
@@ -98,8 +96,8 @@ act_h = uniform_filter1d(maximum_filter1d(act, int(.5 * SR)), int(.2 * SR)); sfx
 for tt in (W(6, 'अक्षय') - .02,):
     i, j = int((tt - .05) * SR), int((tt + 1.2) * SR); sfx_d[i:j] = sfx[i:j] * (1 - .6 * act_h[i:j])
 d = int(.012 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bedR[:-d]]); bL = bedL
-G_MUS = float(os.environ.get('MUS', '.6'))
-mixL = voice + G_MUS * (.8 * bL + .2 * bR) + .42 * sfx_d; mixR = voice + G_MUS * (.2 * bL + .8 * bR) + .42 * sfx_d
+G_MUS = float(os.environ.get('MUS', '.9'))
+mixL = voice + G_MUS * (.8 * bL + .2 * bR) + .3 * sfx_d; mixR = voice + G_MUS * (.2 * bL + .8 * bR) + .3 * sfx_d
 oth = (mixL + mixR) / 2 - voice; rat = []; LOW = []; VRMS = float(np.sqrt((voice[np.abs(voice) > .02 * np.abs(voice).max()] ** 2).mean())) if voice.any() else 1
 for g in GR:
     for w in g['words']:
@@ -114,9 +112,9 @@ if os.environ.get('DBG'):
         i=int(tt*SR); j=i+int(.25*SR); print(tt,'voice',float(np.sqrt((voice[i:j]**2).mean())),'bed',float(np.sqrt(((G_MUS*bed)[i:j]**2).mean())),'sfx',float(np.sqrt(((.42*sfx_d)[i:j]**2).mean())))
     print([e for e in ev if 12<e<17])
 st = np.stack([mixL, mixR], 1); sf.write(TMP + '/mix-pre.wav', st / (np.abs(st).max() + 1e-9) * .9, SR)
-m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', TMP + '/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+m1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', TMP + '/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-2.0:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 js = json.loads(m1[m1.rindex('{'):m1.rindex('}') + 1])
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', TMP + '/mix-pre.wav', '-af', f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true", '-ar', str(SR), '-ac', '2', A + '/final.wav'])
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', TMP + '/mix-pre.wav', '-af', f"loudnorm=I=-14:TP=-2.0:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true", '-ar', str(SR), '-ac', '2', A + '/final.wav'])
 m2 = subprocess.run(['ffmpeg', '-hide_banner', '-i', A + '/final.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 lufs = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m2)[-1]); tp = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', m2)[-1])
 rep = dict(lufs=lufs, true_peak=tp, has_voice=bool(voice.any()), voice_over_rest_db=(dict(median=round(float(np.median(rat)), 1), p10=round(float(np.percentile(rat, 10)), 1), min=round(float(np.min(rat)), 1), n=len(rat)) if rat else None), sfx_events=len(ev))

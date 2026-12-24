@@ -9,3 +9,5 @@
 | n2_tall.webm | NASA SVS 12740 (12.4–19.6 s), 9:16 crop from 4k | scene 3 | PASS | NASA's own cut at 0.42–0.67 s is skipped (page offset 0.75 s) |
 | n3_band.webm | NASA SVS 12740 (20.6–26.0 s) | scene 5 | PASS | orange → blue shell |
 Magnetar scene = procedural canvas (no clip). Review file: `qa/semantic-qc/review.json` (self-review; no subagent allowed this session). Contact sheets: `qa/semantic-qc/*/contact-sheet.png`.
+
+**24 Dec update:** `coins.webm` re-rendered at 24 fps (Blender, 576×1024) and encoded at 30 fps by frame duplication (no blending). Scene 5 reuses the 2017 NASA clip as an example and its tag now says "उदाहरण: 2017 की टक्कर". Independent reviewer 2 questioned the Earth, coins, scene-5 and magnetar visuals; see qa/independent-reviews.md. Builder's own PASS verdicts in `qa/semantic-qc/review.json` are therefore not a clearance.

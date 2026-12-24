@@ -91,7 +91,7 @@ var SHOTS = [ // scene, file, source offset, fit mode
  { s: 1, f: 'nucleus', off: 0, tint: 0, sc: 1.0, drift: .03 },
  { s: 2, f: 'n1_band', off: .1, sc: 1.0, drift: .02 },
  { s: 3, f: 'n2_tall', off: .75, sc: 1.0, drift: .03 },
- { s: 4, f: 'earth', off: 0, sc: .8, oy: -250, drift: .04 },
+ { s: 4, f: 'earth', off: 0, sc: .74, oy: -215, drift: .04, mask: 1 },
  { s: 5, f: 'n3_band', off: 0, sc: 1.0, drift: .02 },
  { s: 6, f: 'coins', off: 0, sc: 1.0, drift: .03 },
  { s: 8, f: 'ring', off: 2.2, rmin: .2, sc: 1.1, drift: .03, dark: .62, last: true }
@@ -100,6 +100,7 @@ var PL = [], FADE = .06;
 SHOTS.forEach(function (o, i) {
   var d = H('div', 'pl', null, null, foot), v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = 'v/' + o.f + '.webm'; d.appendChild(v);
   if (o.dark) H('div', 'dim', null, 'opacity:' + o.dark, d);
+  if (o.mask) { var mk = 'linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 90%,transparent 100%)'; v.style.webkitMaskImage = mk; v.style.maskImage = mk; v.style.webkitMaskComposite = 'source-in'; v.style.maskComposite = 'intersect'; }
   PL.push({ d: d, v: v, o: o, loaded: new Promise(function (r) { v.addEventListener('loadedmetadata', r, { once: true }); v.addEventListener('error', r, { once: true }); setTimeout(r, 9000); }) });
 });
 function seekVid(v, tt) { return new Promise(function (res) { if (!v.duration) { res(); return; } tt = Math.min(Math.max(tt, 0), v.duration - .06); if (Math.abs(v.currentTime - tt) < 1e-3) { res(); return; } var f = function () { v.removeEventListener('seeked', f); res(); }; v.addEventListener('seeked', f); v.currentTime = tt; }); }
@@ -140,7 +141,7 @@ function drawGrain(t) { var f = Math.floor(t * 24), d = gimg.data; for (var i = 
 /* ================= assay track (progress through the 9 scenes) + honesty tag ================= */
 var trk = $('trk'), TK = [];
 (function () { var w = (768 - 8 * 8) / 9; for (var i = 0; i < N; i++) { var s = H('i', null, null, 'left:' + (i * (w + 8)) + 'px;width:' + w + 'px', trk); TK.push(H('b', null, null, null, s)); } })();
-var TAGS = ['CG रेंडर · असली अंगूठी नहीं', 'CG रेंडर · परमाणु-नाभिक का मॉडल', 'NASA/GSFC सिमुलेशन · असली फ़ुटेज नहीं', 'NASA/GSFC सिमुलेशन · असली फ़ुटेज नहीं', 'CG रेंडर · NASA Blue Marble', 'NASA/GSFC सिमुलेशन · असली फ़ुटेज नहीं', 'CG रेंडर · सिक्के प्रतीकात्मक', 'कलाकृति · असली फ़ुटेज नहीं', 'CG रेंडर'];
+var TAGS = ['CG रेंडर · असली अंगूठी नहीं', 'CG रेंडर · परमाणु-नाभिक का मॉडल', 'NASA GSFC/CI Lab सिमुलेशन · असली फ़ुटेज नहीं', 'NASA GSFC/CI Lab सिमुलेशन · असली फ़ुटेज नहीं', 'CG रेंडर · NASA Blue Marble', 'NASA GSFC/CI Lab · उदाहरण: 2017 की टक्कर', 'CG रेंडर · सिक्के प्रतीकात्मक', 'कलाकृति · असली फ़ुटेज नहीं', 'CG रेंडर'];
 function updTrack(t) {
   for (var i = 0; i < N; i++) TK[i].style.width = (100 * u(t, sa(i), sb(i))) + '%';
   var s = 0; for (var j = 0; j < N; j++) if (t >= sa(j) - 1e-6) s = j; var tx = TAGS[s]; if ($('aitx').textContent !== tx) $('aitx').textContent = tx;
@@ -160,21 +161,30 @@ function odo(v, dec) { var s = (dec ? v.toFixed(dec) : Math.round(v) + ''); retu
   var a = sa(0), b = sb(0);
   var tl = H('div', 'rz', '<span style="color:#F3EBD8">आपकी अंगूठी का सोना</span><br><span style="color:#FFD97A">तारों की राख?</span>', 'left:150px;top:296px;width:540px;font-size:58px;line-height:1.32;text-shadow:0 4px 18px rgba(0,0,0,.85)');
   ovEl(a, b, tl, function (t, e) { pop(e, t, a - .6, .45, 20); exitF(e, t, b); });
+  var srcl = H('div', 'mk', 'स्रोत: LIGO 2017 · भारी तत्वों का ≈ आधा<br>ऐसी टक्करों से माना गया · बहस जारी', 'left:150px;top:466px;width:566px;padding:10px 14px 10px 0;font-size:27px;line-height:1.35;color:#e3ecee;text-shadow:0 2px 10px #000;background:linear-gradient(90deg,rgba(5,13,18,.82),rgba(5,13,18,.55) 80%,rgba(5,13,18,0))');
+  ovEl(a, b, srcl, function (t, e) { pop(e, t, a - .5, .4, 14); exitF(e, t, b); });
   var au = tile('79', 'Au', '196.97', '', 'left:716px;top:290px');
   ovEl(a, b, au, function (t, e) { pop(e, t, a - .6, .5, 24); e.style.transform += ' rotate(' + (2.2 * Math.sin(t * 2.1)) + 'deg)'; exitF(e, t, b); });
-  var orb = plate('', 300, 150, 'left:150px;top:1088px', '<canvas id="orbc" width="300" height="150" style="position:absolute;left:0;top:0"></canvas><div class="mk" style="position:absolute;right:16px;top:22px;font-size:30px;text-align:right;color:#F3EBD8;line-height:1.2">दो मरे<br>तारे</div>');
+  var tcol = W(0, 'टक्कर|टक्क', .1) - .1; if (!(tcol > a + .8)) tcol = b - .7;
+  var orb = plate('', 768, 440, 'left:150px;top:790px', '<canvas id="orbc" width="768" height="440" style="position:absolute;left:0;top:0"></canvas><div class="mk" style="position:absolute;left:24px;top:16px;font-size:28px;color:#F3EBD8;line-height:1.2">दो मरे तारे <span style="color:#8FA7B0;font-size:22px">· चित्रण</span></div>');
   ovEl(a, b, orb, function (t, e) {
     pop(e, t, a - .6, .4, 24); exitF(e, t, b);
-    var c = $('orbc').getContext('2d'); c.clearRect(0, 0, 300, 150); var k = u(t, a, b), r = lerp(46, 6, eio(k)), an = t * (3 + 9 * k * k);
-    var cx = 78, cy = 75; [0, Math.PI].forEach(function (o) { var x = cx + Math.cos(an + o) * r, y = cy + Math.sin(an + o) * r * .8; var g = c.createRadialGradient(x, y, 1, x, y, 18); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.4, 'rgba(120,210,255,.8)'); g.addColorStop(1, 'rgba(60,200,255,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, 18, 0, 6.283); c.fill(); });
+    var c = $('orbc').getContext('2d'); c.clearRect(0, 0, 768, 440); var cx = 384, cy = 236, k = clamp(u(t, a - .3, tcol), 0, 1), r = lerp(190, 14, Math.pow(k, 1.5)), an = t * (2.4 + 16 * k * k);
+    c.strokeStyle = 'rgba(120,210,255,' + (.22 * (1 - k)) + ')'; c.lineWidth = 2; c.beginPath(); c.ellipse(cx, cy, r, r * .62, 0, 0, 6.283); c.stroke();
+    if (t < tcol) {
+      [0, Math.PI].forEach(function (o) { var x = cx + Math.cos(an + o) * r, y = cy + Math.sin(an + o) * r * .62, rad = 78; var g = c.createRadialGradient(x, y, 2, x, y, rad); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(120,210,255,.85)'); g.addColorStop(1, 'rgba(60,200,255,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, rad, 0, 6.283); c.fill(); });
+    } else {
+      var f = u(t, tcol, tcol + .9), g2 = c.createRadialGradient(cx, cy, 2, cx, cy, 40 + 230 * eo(f)); g2.addColorStop(0, 'rgba(255,250,235,' + (1 - .5 * f) + ')'); g2.addColorStop(.3, 'rgba(255,217,122,' + (.8 * (1 - f)) + ')'); g2.addColorStop(1, 'rgba(242,179,61,0)'); c.fillStyle = g2; c.beginPath(); c.arc(cx, cy, 40 + 230 * eo(f), 0, 6.283); c.fill();
+      c.strokeStyle = 'rgba(255,217,122,' + (.7 * (1 - f)) + ')'; c.lineWidth = 3; c.beginPath(); c.ellipse(cx, cy, 30 + 300 * eo(f), (30 + 300 * eo(f)) * .5, 0, 0, 6.283); c.stroke();
+    }
   });
 })();
 
 /* ---------------- scene 1: iron stops, neutron rain builds gold (live p+ / n0 counters tied to the Blender clip) ---------------- */
 (function () {
   var i = 1, a = sa(i), b = sb(i);
-  var fe = tile('26', 'Fe', '55.85', 'az', 'left:150px;top:262px'), au = tile('79', 'Au', '196.97', '', 'left:728px;top:262px');
-  H('div', 'mk', 'तारे यहीं<br>रुकते हैं', 'position:absolute;left:-2px;top:236px;width:194px;text-align:center;font-size:27px;color:#9fe0ff;text-shadow:0 2px 8px #000', fe);
+  var fe = tile('26', 'Fe', '55.85', 'az', 'left:150px;top:290px'), au = tile('79', 'Au', '196.97', '', 'left:728px;top:290px');
+  H('div', 'mk', 'तारे यहीं<br>रुकते हैं', 'position:absolute;left:-2px;top:264px;width:194px;text-align:center;font-size:27px;color:#9fe0ff;text-shadow:0 2px 8px #000', fe);
   var ar = H('div', null, '<div style="height:4px;margin-top:111px;background:linear-gradient(90deg,#3CC8FF,#FFD97A);box-shadow:0 0 12px #F2B33D;width:0" id="arbar"></div><div class="mm" style="margin-top:20px;font-size:24px;color:#8FA7B0;text-align:center">न्यूट्रॉनों की बारिश</div>', 'left:356px;top:262px;width:354px');
   var cnt = plate('', 768, 120, 'left:150px;top:1116px', '<div class="mm" style="position:absolute;left:30px;top:22px;font-size:24px;color:#8FA7B0">प्रोटॉन p⁺</div><div class="rz" id="cp" style="position:absolute;left:30px;top:44px;font-size:56px;color:#FFD97A">26</div><div class="mm" style="position:absolute;left:400px;top:22px;font-size:24px;color:#8FA7B0">न्यूट्रॉन n⁰</div><div class="rz" id="cn" style="position:absolute;left:400px;top:44px;font-size:56px;color:#7fd8ff">30</div><div class="mm" style="position:absolute;right:26px;top:48px;font-size:34px;color:#F3EBD8" id="cs">197</div>');
   ovEl(a, b, fe, function (t, e) { pop(e, t, a + .1, .4, 24); exitF(e, t, b); });
@@ -192,11 +202,11 @@ function odo(v, dec) { var s = (dec ? v.toFixed(dec) : Math.round(v) + ''); retu
 /* ---------------- scene 2: 17 Aug 2017, 13 crore ly, chirp trace over the NASA merger ---------------- */
 (function () {
   var i = 2, a = sa(i), b = sb(i), tw = W(i, 'तेरह|13'), tdate = W(i, 'सत्रह|17');
-  var d = plate('', 560, 104, 'left:150px;top:252px', '<div class="mm" style="position:absolute;left:24px;top:20px;font-size:24px;color:#8FA7B0">GW170817 · लाइगो</div><div class="rz" style="position:absolute;left:24px;top:44px;font-size:48px;color:#FFD97A;line-height:1">17 · 08 · 2017</div>');
-  var od = plate('az', 560, 104, 'left:150px;top:372px', '<div class="mm" style="position:absolute;left:24px;top:20px;font-size:24px;color:#8FA7B0">दूरी</div><div class="rz" style="position:absolute;left:24px;top:44px;font-size:44px;color:#9fe0ff;line-height:1" id="od3">0 करोड़ प्रकाश-वर्ष</div>');
-  var ch = plate('', 768, 168, 'left:150px;top:500px', '<canvas id="chirp" width="768" height="168" style="position:absolute;left:0;top:0"></canvas><div class="mm" style="position:absolute;left:18px;top:12px;font-size:24px;color:#8FA7B0">तरंग का चित्रण · ILLUSTRATIVE</div>');
+  var d = plate('', 560, 104, 'left:150px;top:282px', '<div class="mm" style="position:absolute;left:24px;top:20px;font-size:24px;color:#8FA7B0">GW170817 · लाइगो</div><div class="rz" style="position:absolute;left:24px;top:44px;font-size:48px;color:#FFD97A;line-height:1">17 · 08 · 2017</div>');
+  var od = plate('az', 560, 104, 'left:150px;top:400px', '<div class="mm" style="position:absolute;left:24px;top:20px;font-size:24px;color:#8FA7B0">दूरी</div><div class="rz" style="position:absolute;left:24px;top:44px;font-size:44px;color:#9fe0ff;line-height:1" id="od3">0 करोड़ प्रकाश-वर्ष</div>');
+  var ch = plate('', 768, 168, 'left:150px;top:528px', '<canvas id="chirp" width="768" height="168" style="position:absolute;left:0;top:0"></canvas><div class="mm" style="position:absolute;left:18px;top:12px;font-size:24px;color:#8FA7B0">तरंग का चित्रण</div>');
   ovEl(a, b, d, function (t, e) { pop(e, t, Math.max(a + .08, tdate - .15), .4, 26); exitF(e, t, b); });
-  ovEl(a, b, od, function (t, e) { pop(e, t, Math.max(a + .5, tw - .3), .4, 26); exitF(e, t, b); var v = 13 * eo(u(t, tw - .1, tw + 1.1)); $('od3').textContent = Math.round(v) + ' करोड़ प्रकाश-वर्ष'; });
+  ovEl(a, b, od, function (t, e) { pop(e, t, Math.max(a + .5, tw - .3), .4, 26); exitF(e, t, b); var v = 13 * eo(u(t, tw - .1, tw + 1.1)); $('od3').textContent = '≈ ' + Math.round(v) + ' करोड़ प्रकाश-वर्ष'; });
   ovEl(a, b, ch, function (t, e) {
     pop(e, t, a + .3, .4, 26); exitF(e, t, b); var c = $('chirp').getContext('2d'); c.clearRect(0, 0, 768, 168);
     var T = 1, tc = .9, tcT = W(i, 'टकराए|टकरा') - .05, p = Math.min(1, tc * (t - (a + .4)) / Math.max(.5, tcT - (a + .4))), mid = 98; c.strokeStyle = '#3CC8FF'; c.lineWidth = 3; c.lineJoin = 'round'; c.shadowColor = '#3CC8FF'; c.shadowBlur = 10; c.beginPath();
@@ -207,13 +217,13 @@ function odo(v, dec) { var s = (dec ? v.toFixed(dec) : Math.round(v) + ''); retu
 
 /* ---------------- scene 3: light turns red — colour-shift bar, gold + platinum tiles ---------------- */
 (function () {
-  var i = 3, a = sa(i), b = sb(i), tg = W(i, 'सोना'), tp = W(i, 'प्लैटिनम|प्लेटिनम');
-  var au = tile('79', 'Au', 'सोना', '', 'left:518px;top:262px'), pt = tile('78', 'Pt', 'प्लैटिनम', 'iv', 'left:728px;top:262px');
+  var i = 3, a = sa(i), b = sb(i), tg = W(i, 'सोना'), tp = W(i, 'प्लैटिनम|प्लेटिनम'), tred = W(i, 'लाल');
+  var au = tile('79', 'Au', 'सोना', '', 'left:518px;top:290px'), pt = tile('78', 'Pt', 'प्लैटिनम', 'iv', 'left:728px;top:290px');
   au.style.transform = 'scale(.8)'; pt.style.transform = 'scale(.8)';
-  var bar = plate('', 768, 150, 'left:150px;top:1096px', '<div style="position:absolute;left:30px;right:30px;top:56px;height:22px;border-radius:11px;background:linear-gradient(90deg,#3CC8FF 0%,#9a8cff 40%,#FF4D5E 100%);box-shadow:0 0 18px rgba(255,77,94,.45)"></div><div id="mk3" style="position:absolute;top:42px;width:6px;height:50px;border-radius:3px;background:#fff;box-shadow:0 0 14px #fff"></div><div class="mk" style="position:absolute;left:30px;top:90px;font-size:26px;color:#9fe0ff">नीली चमक</div><div class="mk" style="position:absolute;right:30px;top:90px;font-size:26px;color:#ff9aa4">लाल चमक</div><div class="mm" style="position:absolute;left:30px;top:16px;font-size:24px;color:#8FA7B0">रंग का बदलाव, दिनों में · चित्रण</div>');
+  var bar = plate('', 768, 150, 'left:150px;top:1120px', '<div style="position:absolute;left:30px;right:30px;top:56px;height:22px;border-radius:11px;background:linear-gradient(90deg,#3CC8FF 0%,#9a8cff 40%,#FF4D5E 100%);box-shadow:0 0 18px rgba(255,77,94,.45)"></div><div id="mk3" style="position:absolute;top:42px;width:6px;height:50px;border-radius:3px;background:#fff;box-shadow:0 0 14px #fff"></div><div class="mk" style="position:absolute;left:30px;top:90px;font-size:26px;color:#9fe0ff">नीली चमक</div><div class="mk" style="position:absolute;right:30px;top:90px;font-size:26px;color:#ff9aa4">लाल चमक</div><div class="mm" style="position:absolute;left:30px;top:16px;font-size:24px;color:#8FA7B0">चित्रण · दिनों में नीला → लाल (फ़ुटेज: शुरुआती नीली)</div>');
   ovEl(a, b, au, function (t, e) { var x = pop(e, t, Math.max(a + .3, tg - .2), .45, 26); e.style.transform += ' scale(.8)'; exitF(e, t, b); });
   ovEl(a, b, pt, function (t, e) { var x = pop(e, t, Math.max(a + .5, tp - .2), .45, 26); e.style.transform += ' scale(.8)'; exitF(e, t, b); });
-  ovEl(a, b, bar, function (t, e) { pop(e, t, a + .25, .4, 26); exitF(e, t, b); var k = eio(u(t, a + .6, b - .5)); $('mk3').style.left = (30 + k * 732) + 'px'; });
+  ovEl(a, b, bar, function (t, e) { pop(e, t, a + .25, .4, 26); exitF(e, t, b); var k = eio(u(t, tred - .2, tred + 2.2)); $('mk3').style.left = (30 + k * 732) + 'px'; });
 })();
 
 /* ---------------- scene 4: how much? log-scale range bar (Earth masses) ---------------- */
@@ -221,17 +231,17 @@ function odo(v, dec) { var s = (dec ? v.toFixed(dec) : Math.round(v) + ''); retu
   var i = 4, a = sa(i), b = sb(i), tw = W(i, 'एक|1'), th = W(i, 'सैकड़ों|सैकड़'), L = Math.log(1000);
   function X(v) { return 50 + 668 * Math.log(v) / L; }
   var ttl = H('div', 'rz', 'एक टक्कर,<br><span style="color:#FFD97A">कितना सोना?</span>', 'left:150px;top:296px;width:560px;font-size:56px;text-shadow:0 4px 18px rgba(0,0,0,.9)');
-  var bar = plate('', 768, 246, 'left:150px;top:1006px', '<div id="rg" style="position:absolute;left:' + X(1) + 'px;top:62px;height:30px;width:0;border-radius:6px;background:linear-gradient(90deg,rgba(255,217,122,.95),rgba(242,179,61,.45));box-shadow:0 0 18px rgba(242,179,61,.55)"></div><div style="position:absolute;left:50px;right:50px;top:77px;height:2px;background:rgba(243,235,216,.4)"></div>');
+  var bar = plate('', 768, 246, 'left:150px;top:1006px', '<div id="rg0" style="position:absolute;left:' + (X(1) - 9) + 'px;top:58px;width:18px;height:38px;border-radius:5px;background:#FFD97A;box-shadow:0 0 16px rgba(242,179,61,.8);opacity:0"></div><div id="rg" style="position:absolute;left:' + X(100) + 'px;top:62px;height:30px;width:0;border-radius:6px;background:linear-gradient(90deg,rgba(255,217,122,.95),rgba(242,179,61,.45));box-shadow:0 0 18px rgba(242,179,61,.55)"></div><div style="position:absolute;left:50px;right:50px;top:77px;height:2px;background:rgba(243,235,216,.4)"></div>');
   var inn = bar.firstChild;
   [[1, '1'], [10, '10'], [100, '100'], [1000, '1000']].forEach(function (v) { H('div', null, null, 'position:absolute;left:' + (X(v[0]) - 1) + 'px;top:70px;width:2px;height:16px;background:#F3EBD8', inn); H('div', 'mm', v[1], 'position:absolute;left:' + (X(v[0]) - 30) + 'px;top:96px;width:60px;text-align:center;font-size:20px;color:#F3EBD8', inn); });
-  H('div', 'mm', 'पृथ्वी के वज़न का गुना · लॉग पैमाना', 'position:absolute;left:30px;top:20px;font-size:24px;color:#8FA7B0', inn);
-  var t1 = H('div', 'mk', 'कुछ अनुमान<br>≈ 1', 'position:absolute;left:' + (X(1) - 40) + 'px;top:134px;font-size:25px;color:#ffe6a8;line-height:1.2', inn);
-  var t2 = H('div', 'mk', 'दूसरे अनुमान:<br>सैकड़ों', 'position:absolute;right:30px;top:134px;font-size:25px;color:#ffe6a8;line-height:1.2;text-align:right', inn);
-  H('div', 'mm', 'टीमों के अनुमान अलग-अलग', 'position:absolute;left:30px;bottom:16px;font-size:24px;color:#8FA7B0', inn);
+  H('div', 'mm', 'पृथ्वी-वज़न का कितना गुना · लॉग पैमाना', 'position:absolute;left:30px;top:20px;font-size:24px;color:#8FA7B0', inn);
+  var t1 = H('div', 'mk', 'HEASARC: ≈ 1 तक<br>(सिर्फ़ सोना)', 'position:absolute;left:' + (X(1) - 40) + 'px;top:134px;font-size:25px;color:#ffe6a8;line-height:1.2', inn);
+  var t2 = H('div', 'mk', 'Goddard: सैकड़ों<br>(सोना + प्लैटिनम)', 'position:absolute;right:30px;top:134px;font-size:25px;color:#ffe6a8;line-height:1.2;text-align:right', inn);
+  H('div', 'mm', 'दो NASA पन्ने, अलग-अलग अनुमान', 'position:absolute;left:30px;bottom:16px;font-size:24px;color:#8FA7B0', inn);
   ovEl(a, b, ttl, function (t, e) { pop(e, t, a + .05, .45, 20); exitF(e, t, b); });
   ovEl(a, b, bar, function (t, e) {
     pop(e, t, a + .2, .4, 26); exitF(e, t, b);
-    $('rg').style.width = ((X(Math.exp(L * eo(u(t, th - .1, th + 1.0)) * .86)) - X(1)) * u(t, tw - .1, tw + .15)) + 'px';
+    $('rg').style.width = ((X(500) - X(100)) * eo(u(t, th - .1, th + .9))) + 'px'; $('rg0').style.opacity = u(t, tw - .1, tw + .2); $('rg0').style.transform = 'scale(' + (1 + .35 * Math.sin(6 * Math.max(0, t - tw)) * (1 - u(t, tw, tw + 1.2))) + ')';
     t1.style.opacity = u(t, tw, tw + .3); t2.style.opacity = u(t, th, th + .3);
   });
 })();
@@ -240,10 +250,10 @@ function odo(v, dec) { var s = (dec ? v.toFixed(dec) : Math.round(v) + ''); retu
 (function () {
   var i = 5, a = sa(i), b = sb(i), tg = W(i, 'गैस'), ts = W(i, 'सूरज'), te = W(i, 'अंगूठी');
   function chip(txt, col, x, y) { return plate(col, 230, 86, 'left:' + x + 'px;top:' + y + 'px', '<div class="mk" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;color:#F3EBD8;text-align:center">' + txt + '</div>'); }
-  var c1 = chip('सोना बना', '', 150, 262), c2 = chip('गैस का बादल', 'az', 424, 262), c3 = chip('सूरज + धरती', 'iv', 688, 262);
-  var c4 = H('div', 'mm', 'माना जाता है', 'left:150px;top:370px;font-size:24px;color:#8FA7B0');
-  var ar1 = H('div', 'rz', '›', 'left:386px;top:276px;font-size:50px;color:#FFD97A'), ar2 = H('div', 'rz', '›', 'left:652px;top:276px;font-size:50px;color:#FFD97A');
-  var st = plate('', 560, 96, 'left:150px;top:1120px', '<div class="mk" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;color:#FFD97A">आपकी अंगूठी: धरती से भी पुरानी</div>');
+  var c1 = chip('पुरानी टक्कर', '', 150, 290), c2 = chip('गैस का बादल', 'az', 424, 290), c3 = chip('सूरज + धरती', 'iv', 688, 290);
+  var c4 = H('div', 'mm', 'माना जाता है', 'left:150px;top:398px;font-size:30px;color:#d3dde0;text-shadow:0 2px 8px #000');
+  var ar1 = H('div', 'rz', '›', 'left:386px;top:304px;font-size:50px;color:#FFD97A'), ar2 = H('div', 'rz', '›', 'left:652px;top:304px;font-size:50px;color:#FFD97A');
+  var st = plate('', 560, 96, 'left:150px;top:1120px', '<div class="mk" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;color:#FFD97A">आपकी अंगूठी के परमाणु: धरती से भी पुराने</div>');
   ovEl(a, b, c1, function (t, e) { pop(e, t, a + .1, .4, 22); exitF(e, t, b); });
   ovEl(a, b, ar1, function (t, e) { e.style.opacity = u(t, Math.max(a + .5, tg - .3), tg) * (1 - u(t, b - .15, b)); });
   ovEl(a, b, c2, function (t, e) { pop(e, t, Math.max(a + .4, tg - .25), .4, 22); exitF(e, t, b); });
@@ -255,11 +265,11 @@ function odo(v, dec) { var s = (dec ? v.toFixed(dec) : Math.round(v) + ''); retu
 
 /* ---------------- scene 6: India's gold (estimate), single stable isotope, AKSHAY stamp ---------------- */
 (function () {
-  var i = 6, a = sa(i), b = sb(i), tn = W(i, 'पच्चीस'), tiso = W(i, 'स्थिर'), tak = W(i, 'अक्षय');
-  var od = plate('', 560, 150, 'left:150px;top:252px', '<div class="mm" style="position:absolute;left:24px;top:18px;font-size:24px;color:#8FA7B0">भारत के घर और मंदिर · अनुमान</div><div class="rz" id="od7" style="position:absolute;left:24px;top:46px;font-size:70px;color:#FFD97A;line-height:1">0 टन</div>');
+  var i = 6, a = sa(i), b = sb(i), tn = W(i, 'इकतीस|31'), tiso = W(i, 'स्थिर'), tak = W(i, 'अक्षय');
+  var od = plate('', 560, 150, 'left:150px;top:284px', '<div class="mm" style="position:absolute;left:24px;top:18px;font-size:24px;color:#8FA7B0">भारत के घर · WGC अनुमान</div><div class="rz" id="od7" style="position:absolute;left:24px;top:46px;font-size:70px;color:#FFD97A;line-height:1">0 टन</div>');
   var iso = plate('az', 420, 132, 'left:150px;top:1090px', '<div class="rz" style="position:absolute;left:22px;top:10px;font-size:64px;color:#9fe0ff"><sup style="font-size:.5em">197</sup>Au</div><div class="mm" style="position:absolute;left:22px;top:92px;font-size:20px;color:#F3EBD8">79 p + 118 n</div><div class="mk" style="position:absolute;right:20px;top:36px;font-size:28px;color:#ffe6a8;text-align:right;line-height:1.15">एक ही<br>स्थिर रूप</div>');
   var stamp = H('div', 'rz', 'अक्षय', 'left:560px;top:1108px;width:300px;height:112px;border:6px double #FFD97A;border-radius:10px;color:#FFD97A;font-size:80px;display:flex;align-items:center;justify-content:center;background:rgba(5,13,18,.6);text-shadow:0 0 18px rgba(242,179,61,.8)');
-  ovEl(a, b, od, function (t, e) { pop(e, t, a + .08, .4, 22); exitF(e, t, b); $('od7').textContent = odo(25000 * eo(u(t, tn - .15, tn + 1.2))) + ' टन'; });
+  ovEl(a, b, od, function (t, e) { pop(e, t, a + .08, .4, 22); exitF(e, t, b); $('od7').textContent = odo(31000 * eo(u(t, tn - .25, tn + .65))) + ' टन'; });
   ovEl(a, b, iso, function (t, e) { pop(e, t, Math.max(a + .6, tiso - .3), .45, 24); exitF(e, t, b); });
   ovEl(a, b, stamp, function (t, e) { var x = u(t, Math.max(a + 1, tak - .1), Math.max(a + 1, tak - .1) + .3), k = eb(x); e.style.opacity = clamp(x * 4, 0, 1) * (1 - u(t, b - .15, b)); e.style.transform = 'scale(' + (1.3 - .3 * k) + ') rotate(' + (-7 + 6 * (1 - k)) + 'deg)'; });
 })();
@@ -269,10 +279,10 @@ var mg = $('mag').getContext('2d');
 function drawMag(t, a, b, tf) {
   mg.clearRect(0, 0, 540, 960); var bgd = mg.createRadialGradient(270, 420, 10, 270, 420, 620); bgd.addColorStop(0, '#0c1c2c'); bgd.addColorStop(1, '#03070b'); mg.fillStyle = bgd; mg.fillRect(0, 0, 540, 960);
   for (var s = 0; s < 90; s++) { var sx = hash(s * 2.3) * 540, sy = hash(s * 4.1) * 960, tw = .3 + .5 * Math.abs(Math.sin(t * 1.5 + s)); mg.fillStyle = 'rgba(255,255,255,' + tw * .5 + ')'; mg.fillRect(sx, sy, 1.2, 1.2); }
-  var cx = 270, cy = 430, ang = t * .7;
+  var cx = 270, cy = 478, ang = t * .7;
   mg.save(); mg.translate(cx, cy); mg.rotate(.5 + .12 * Math.sin(t * .8));
-  for (var L = 1.6; L <= 4.6; L += .6) for (var sd = -1; sd <= 1; sd += 2) {
-    mg.beginPath(); for (var th = .16; th < 2.98; th += .04) { var r = 46 * L * Math.pow(Math.sin(th), 2), x = sd * r * Math.sin(th), y = r * Math.cos(th); th === .16 ? mg.moveTo(x, y) : mg.lineTo(x, y); }
+  for (var L = 1.8; L <= 5.4; L += .6) for (var sd = -1; sd <= 1; sd += 2) {
+    mg.beginPath(); for (var th = .16; th < 2.98; th += .04) { var r = 50 * L * Math.pow(Math.sin(th), 2), x = sd * r * Math.sin(th), y = r * Math.cos(th); th === .16 ? mg.moveTo(x, y) : mg.lineTo(x, y); }
     mg.strokeStyle = 'rgba(60,200,255,' + (.62 - L * .08 + .12 * Math.sin(t * 3 + L)) + ')'; mg.lineWidth = 1.8; mg.stroke();
   }
   mg.restore();
@@ -288,7 +298,7 @@ function drawMag(t, a, b, tf) {
   var i = 7, a = sa(i), b = sb(i), tf = W(i, 'मैग्नेटार', .15) - .2, tp = W(i, 'एक|1');
   var ttl = H('div', 'rz', 'पर बहस<br><span style="color:#FFD97A">जारी है</span>', 'left:150px;top:296px;width:520px;font-size:56px;text-shadow:0 4px 18px rgba(0,0,0,.9)');
   var tag = H('div', 'mm', 'SGR 1806-20 · 27 दिसंबर 2004', 'left:150px;top:456px;font-size:24px;color:#9fe0ff;text-shadow:0 2px 8px #000');
-  var ring = plate('rb', 360, 300, 'left:558px;top:1000px', '<svg width="354" height="294" viewBox="0 0 354 294" style="position:absolute;left:0;top:0"><circle cx="177" cy="130" r="92" fill="none" stroke="rgba(243,235,216,.18)" stroke-width="22"/><circle id="arc1" cx="177" cy="130" r="92" fill="none" stroke="#FF4D5E" stroke-width="22" stroke-dasharray="0 578" transform="rotate(-90 177 130)" stroke-linecap="butt"/><circle id="arc2" cx="177" cy="130" r="92" fill="none" stroke="#FFD97A" stroke-width="22" stroke-dasharray="0 578" transform="rotate(-90 177 130)"/></svg><div class="rz" style="position:absolute;left:0;right:0;top:92px;text-align:center;font-size:44px;color:#F3EBD8">1–10%</div><div class="mk" style="position:absolute;left:0;right:0;top:238px;text-align:center;font-size:24px;color:#ffb1b9">भारी तत्वों का कम से कम</div>');
+  var ring = plate('rb', 360, 300, 'left:558px;top:984px', '<svg width="354" height="308" viewBox="0 0 354 294" style="position:absolute;left:0;top:0"><circle cx="177" cy="130" r="92" fill="none" stroke="rgba(243,235,216,.18)" stroke-width="22"/><circle id="arc1" cx="177" cy="130" r="92" fill="none" stroke="#FF4D5E" stroke-width="22" stroke-dasharray="0 578" transform="rotate(-90 177 130)" stroke-linecap="butt"/><circle id="arc2" cx="177" cy="130" r="92" fill="none" stroke="#FFD97A" stroke-width="22" stroke-dasharray="0 578" transform="rotate(-90 177 130)"/></svg><div class="rz" style="position:absolute;left:0;right:0;top:92px;text-align:center;font-size:44px;color:#F3EBD8">1–10%</div><div class="mk" style="position:absolute;left:0;right:0;top:238px;text-align:center;font-size:26px;color:#ffd0d5">भारी (r-प्रक्रिया) तत्वों का,<br>कम से कम</div>');
   ovEl(a, b, ttl, function (t, e) { pop(e, t, a + .05, .45, 20); exitF(e, t, b); });
   ovEl(a, b, tag, function (t, e) { e.style.opacity = u(t, a + .3, a + .7) * (1 - u(t, b - .15, b)); });
   ovEl(a, b, ring, function (t, e) { pop(e, t, Math.max(a + 1, tp - .2), .45, 26); exitF(e, t, b); var k = eo(u(t, tp, tp + 1.2)); $('arc1').setAttribute('stroke-dasharray', (k * .10 * 578) + ' 578'); $('arc2').setAttribute('stroke-dasharray', (k * .01 * 578) + ' 578'); });

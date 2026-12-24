@@ -3,7 +3,7 @@
 **Two-sentence line:** Your ring's gold was forged when two dead stars collided, so Akshaya Tritiya's "imperishable" metal is literally older than the Earth. The honest catch: how much gold one collision makes is still an estimate (about 1 to several hundred Earth masses), and mergers may not be the only source.
 
 **Slot claimed:** **May 2027 · Akshaya Tritiya (Sunday 9 May 2027, India), publish target Friday 7 May 2027** (two days before the buying rush). April/May 2027 were unclaimed on every remote branch (no calendar/queue file exists in the repo; claims were read from the 32 branches' topics and dates: Jan–Mar 2027 are covered). Alternatives rejected: Eta Aquariids (6 May, new Moon; astronomy already heavy in Jan), IPL 2027 final (schedule unconfirmed), Buddha Purnima.
-**Status: BUILD COMPLETE (self-scored 8/8/8/8/8/8/8, see qa/scorecard.md). Nothing posted, scheduled or published.** Final file `reel.mp4`; renders in `blender/film.py`; clip table `qa/clip-status.md`.
+**Status: BUILD, revision 3 (24 Dec 2026). Independent reviews: rev 2 and rev 3 both scored 6–7 on every axis (qa/independent-reviews.md, qa/scorecard.md); NOT shippable. Nothing posted, scheduled or published; voice not heard by a person; tagline draft needs creator OK.** Final file `reel.mp4`; renders in `blender/film.py`; clip table `qa/clip-status.md`.
 
 ## Why this reel (traction-first)
 Festival buying peaks around Akshaya Tritiya; the share ask is built in ("send to the friend who is buying gold"). Account data in `insights/` is from the old account and was not re-fetched here; evidence used instead: the repo's own benchmarks (film-tie-in / real-thing / honest-limit / twist reels retained best: Jatayu, Sone ki Lanka), the CLAUDE.md growth playbook (question hook, first fact by 8 s, follow ask before last payoff). Re-run `scripts/ig_insights.py report` before posting.
@@ -20,8 +20,8 @@ One continuous change of scale: a ring (hand) → a nucleus (femtometres) → tw
 3. THEREFORE on 17 Aug 2017 detectors caught two neutron stars colliding 13 crore ly away. *(B answered)*
 4. THEREFORE the light shifted blue → red: the fingerprint of heavy elements. *Open loop C: how much?*
 5. BUT the estimate is a range, 1 to hundreds of Earth masses. *(C answered honestly)*
-6. THEREFORE that gold drifted into the gas that formed Sun and Earth: your ring is older than the Earth. *(payoff of hook)*
-7. India holds ~25,000 t (estimate); gold has one stable form, Au-197 → "akshay". *Pun payoff*
+6. THEREFORE gold from ancient collisions *like this one* drifted into the gas that formed Sun and Earth: the atoms in your ring are older than the Earth. (rev 3: the 2017 event is not claimed to have made our gold; hook now says "शायद") *(payoff of hook)*
+7. India's households hold ~31,000 t (WGC estimate, was 25,000 t in rev 1–2: superseded); gold has one stable form, Au-197 → "akshay". *Pun payoff*
 8. BUT the debate continues: magnetar flares add ≥1–10 %. *(honest twist)*
 9. Loop/CTA: "look at your ring… ash of stars" + send to a friend buying gold; like, share, subscribe.
 
@@ -37,7 +37,7 @@ See `script.json`. Pauses injected after generation (`voice/pause_rules.py` rule
 | 3 | g4 | what did they see? | NASA ejecta (tall crop); blue→red colour bar with marker; Au + Pt tiles pop on their words | NASA footage · data bar · tiles |
 | 4 | g5 | how much gold? | Blender Earth (NASA Blue/Black Marble); log-scale range bar 1…1000 Earth masses: shaded band grows to "hundreds"; "teams disagree" | Blender 3D · NASA imagery · log bar |
 | 5 | g6 | where did it go? | NASA expanding shell; chain plates gold → gas cloud → Sun+Earth; "माना जाता है"; ring-older-than-Earth plate | NASA footage · chain plates |
-| 6 | g7 | how much in India, why "akshay"? | Blender rigid-body coin pour; odometer 25,000 t (estimate); Au-197 plate (79p+118n); AKSHAY stamp slams on its word | Blender physics · odometer · stamp |
+| 6 | g7 | how much in India, why "akshay"? | Blender rigid-body coin pour; odometer 31,000 t (WGC estimate); Au-197 plate (79p+118n); AKSHAY stamp slams on its word | Blender physics · odometer · stamp |
 | 7 | g8 | is that the whole story? | procedural magnetar (dipole field, flare shock, gold ejecta dots); 1–10 % ring; date tag | canvas/procedural · donut chart |
 | 8 | g9 | loop + ask | ring clip echo, dimmed; end card: nerdlogic profile ring, handle, tagline, LIKE · SHARE · SUBSCRIBE on their words, date chip | Blender 3D · brand · kinetic type |
 Families used: NASA footage, Blender (4 renders, incl. rigid-body physics), data objects (counters, bars, odometer), procedural canvas (orbit, chirp, magnetar, ember dust), brand/end card, kinetic type, synth score + SFX + cloned voice = **7 (≥5)**. Humans: none.
@@ -57,7 +57,7 @@ Families used: NASA footage, Blender (4 renders, incl. rigid-body physics), data
 Camera moves are locked/authored; the page adds only a ≤4 % drift scale.
 
 ## Honesty & caveats on screen
-Every non-real picture carries a tag (above). Yields are shown as a range with "टीमों के अनुमान अलग-अलग". India's 25,000 t is "अनुमान". Hook says "बड़ा हिस्सा" (not all). Kilonova colour bar and chirp are labelled illustrations. NASA credit on screen and in caption; no NASA logo; no endorsement.
+Every non-real picture carries a tag (above). Yields are shown as a range with "टीमों के अनुमान अलग-अलग". India's 31,000 t is "WGC अनुमान". g5 now voices both NASA figures separately (≈1 Earth mass of gold at most per HEASARC; hundreds for gold + platinum per Goddard). Hook says "बड़ा हिस्सा" (not all). Kilonova colour bar and chirp are labelled illustrations. NASA credit on screen and in caption; no NASA logo; no endorsement.
 
 ## Clip generation prompts (none are required — this reel needs no Grok clips)
 All footage is real NASA animation or our own Blender renders, so there is **no re-roll blocker**. Optional upgrades (only if you want a live-action beat): see `qa/clip-prompts.md`.
