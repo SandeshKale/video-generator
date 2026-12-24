@@ -36,7 +36,7 @@ Not claimed: any trailer, any new date, runtime, languages, IMAX details, plot b
 | g7 | "बजट पर भी रिपोर्ट्स एक मत नहीं हैं, इसलिए कोई आँकड़ा पक्का नहीं।" | three conflicting number chips shake apart, blurred digits | refuses to state the number |
 | g8 | "तो आप क्या करोगे: पहले दिन देखोगे, या तारीख़ पक्की होने तक रुकोगे?" | poll card A/B | loop question |
 | g9 CTA | "कमेंट में बताओ। लाइक, शेयर और सब्सक्राइब करिए, नर्डलॉजिक डॉट सी ओ को।" | end card: nerdlogic logo, LIKE · SHARE · SUBSCRIBE, `nerdlogic.co` | |
-Loop: the last frame returns to the 7 APR page with the question mark, matching frame 0.
+Loop: NOT implemented. The cut ends on the end card, not on the 7 APR page (the earlier note claimed otherwise; the poll question is the only open loop).
 
 ## Retention plan
 Question in the first sentence; payoff (official date) by 6 s; reversal (August reports) at ~24 s; honest answer at ~30 s; poll at ~50 s; end card ≥ 2.8 s.

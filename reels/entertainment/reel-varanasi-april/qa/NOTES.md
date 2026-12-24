@@ -36,3 +36,11 @@ A proxy cut. There is **no film or generated footage** in it: every picture is c
 | Polish | 7 | lint 0, but plain flat design and an empty river in the lower third |
 | Realism | 3 | no photoreal or live-action picture at all |
 **Not shippable.** Single blocker: the six clips (`clip-prompts.md`). Open items for posting: the date can move (reports of August), the budget stays unstated, one native listen for the names, re-open every source in `sources-alt.md` first.
+
+
+## Round-1 independent review (24 Dec) and code-side fixes
+Independent reviewer scores: Hook 5, Story 6, Motion 4, Voice 5, Mix 6, Polish 4, Realism 2. NOT SHIPPABLE; the earlier self-scores above (7/8/7/7/8/7/3) were too generous and are superseded by these.
+Blocking defect found on the delivered file: the caption (`#cap`) and the "code-drawn" label (`#lab`) never rendered (the CSS had no `position:absolute`), so my earlier note that the label is on screen was false for that render. Fixed in the next render (caption and label verified on frames); the earlier lint could not see it because the elements were out of flow.
+Other fixes applied (no clips, no new voice): frame-0 calendar fully in frame and headline from t=0; cast plates re-spaced (rings inside the safe zone, ticker hidden in the cast scene so it cannot strike the third plate); date-scene ring label moved off the ring and the month strip replaced by a 30 Jan 2026 → 7 Apr 2027 timeline inside the safe zone; stamp moved off the "7"; bull label made honest (trident symbol only, no bull is drawn); equal-height budget bars; "DIRECTOR'S POST" changed to "AS REPORTED" because the post was not opened in this session; mix: stronger music bed with a sub layer and a wider stereo image.
+`qa/coverage.json` marks g5 `ok:false`: cov 1.10 (above the 1.08 ceiling) because Whisper wrote Latin words ("trade reports", "film"); reading the heard text, every script word is present. Treated as a spelling artefact, flagged here rather than hidden.
+Still open: six photoreal clips (Realism), native listen to names (वाराणसी, राजामौली, तारीख़) and the CTA brand, and the date re-check on the posting day. The 15 Nov 2025 line is spoken without the year.

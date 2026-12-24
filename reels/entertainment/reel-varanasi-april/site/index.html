@@ -21,11 +21,11 @@ html,body{width:1080px;height:1920px;background:#0A0E22;overflow:hidden}
 .plate.dk{background:rgba(27,18,54,.9);color:#F7EEDB;border:2px solid rgba(255,176,46,.7)}
 .tape{background:#FFB02E;color:#1B1236;padding:8px 22px 4px;font-family:BL,BD,sans-serif;font-weight:800;letter-spacing:.12em;font-size:30px;transform-origin:left center;white-space:nowrap}
 .stamp{border:6px solid #E23D4B;color:#E23D4B;border-radius:14px;padding:10px 24px 4px;font-family:AN,BL,sans-serif;font-size:64px;letter-spacing:.06em;white-space:nowrap;background:rgba(247,238,219,.94)}
-#cap{left:150px;width:768px;top:1344px;height:132px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:ND,BD,sans-serif;font-weight:700;font-size:40px;line-height:1.3;text-shadow:0 3px 10px rgba(0,0,0,.9),0 1px 3px rgba(0,0,0,.95)}
+#cap{position:absolute;left:150px;width:768px;top:1344px;height:132px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:ND,BD,sans-serif;font-weight:700;font-size:40px;line-height:1.3;text-shadow:0 3px 10px rgba(0,0,0,.9),0 1px 3px rgba(0,0,0,.95)}
 #cap b{font-weight:700;color:#e9dfc9} #cap b.on{color:#FFB02E} #cap b.nx{color:rgba(247,238,219,.55)}
 #tkw{position:absolute;left:150px;width:768px;top:1204px;height:56px;overflow:hidden;background:rgba(10,14,34,.7);border-top:2px solid rgba(255,176,46,.6);border-bottom:2px solid rgba(255,176,46,.6)}
 #tk{position:absolute;left:0;top:0;white-space:nowrap;font-family:BL,sans-serif;font-weight:800;font-size:30px;letter-spacing:.06em;line-height:56px;color:#FFB02E}
-#lab{left:150px;top:156px;font-family:ND,BD,sans-serif;font-weight:700;font-size:24px;color:#2BC4B4;border:1.5px solid rgba(43,196,180,.7);border-radius:6px;padding:6px 14px 3px;background:rgba(10,14,34,.6);white-space:nowrap}
+#lab{position:absolute;left:150px;top:156px;font-family:ND,BD,sans-serif;font-weight:700;font-size:24px;color:#2BC4B4;border:1.5px solid rgba(43,196,180,.7);border-radius:6px;padding:6px 14px 3px;background:rgba(10,14,34,.6);white-space:nowrap}
 </style></head>
 <body>
 <div id="st">
@@ -88,20 +88,21 @@ function trident(c, cx, by, h, a) {
 }
 var SCN = [
   function (c, lt, t) {   // 0 hook: 7 APR page + question mark
-    bgBase(c, t, 'rgba(255,107,26,.18)'); var p = eb(u(lt, 0, .35)); calPage(c, 130, 170 + (1 - p) * -200, 280, 330, 'APRIL 2027', '7', 'WEDNESDAY', u(lt, 3.2, 3.6), t);
+    bgBase(c, t, 'rgba(255,107,26,.18)'); var p = eb(u(lt, 0, .35)); calPage(c, 130, 170 + (1 - p) * -30, 280, 330, 'APRIL 2027', '7', 'WEDNESDAY', u(lt, 3.2, 3.6), t);
     var q = eb(u(lt, 1.1, 1.5)); c.save(); c.translate(430, 400); c.rotate(-.25 + .06 * Math.sin(t * 3)); c.scale(q, q); c.fillStyle = 'rgba(226,61,75,.95)'; c.font = '150px AN'; c.textAlign = 'center'; c.fillText('?', 0, 0); c.restore();
   },
   function (c, lt, t) {   // 1 date journey: 30 Jan 2026 -> 7 Apr 2027, countdown ring
     bgBase(c, t, 'rgba(43,196,180,.12)'); var prog = ese(u(lt, .2, 3.4));
     c.lineWidth = 12; c.strokeStyle = 'rgba(247,238,219,.14)'; c.beginPath(); c.arc(270, 270, 110, 0, 6.2832); c.stroke();
     c.strokeStyle = '#FFB02E'; c.beginPath(); c.arc(270, 270, 110, -1.5708, -1.5708 + 6.2832 * prog); c.stroke();
-    c.fillStyle = '#F7EEDB'; c.textAlign = 'center'; c.font = '86px AN'; c.fillText(String(Math.round(432 * prog)), 270, 290); c.font = '800 18px BL'; c.fillStyle = '#FFB02E'; c.fillText('DAYS · 30 JAN 2026 → 7 APR 2027', 270, 334);
-    for (var i = 0; i < 8; i++) { var x = 30 + i * 62 - prog * 10, act = Math.abs(i - (prog * 7.2)) < .5; c.fillStyle = act ? '#FFB02E' : 'rgba(247,238,219,.18)'; c.fillRect(x, 520, 54, 70); c.fillStyle = act ? '#1B1236' : 'rgba(247,238,219,.55)'; c.font = '800 20px BL'; c.fillText(MON[i], x + 27, 562); }
-    c.fillStyle = 'rgba(247,238,219,.5)'; c.font = '800 16px BL'; c.fillText('2026 → 2027', 270, 616);
+    c.fillStyle = '#F7EEDB'; c.textAlign = 'center'; c.font = '86px AN'; c.fillText(String(Math.round(432 * prog)), 270, 290); c.font = '800 18px BL'; c.fillStyle = '#FFB02E'; c.fillText('DAYS · ANNOUNCEMENT TO RELEASE DATE', 270, 424);
+    c.strokeStyle = 'rgba(247,238,219,.35)'; c.lineWidth = 4; c.beginPath(); c.moveTo(90, 520); c.lineTo(450, 520); c.stroke(); c.strokeStyle = '#FFB02E'; c.beginPath(); c.moveTo(90, 520); c.lineTo(90 + 360 * prog, 520); c.stroke();
+    c.fillStyle = '#F7EEDB'; c.beginPath(); c.arc(90, 520, 9, 0, 6.2832); c.fill(); c.beginPath(); c.arc(450, 520, 9, 0, 6.2832); c.fill(); c.fillStyle = '#FFB02E'; c.beginPath(); c.arc(90 + 360 * prog, 520, 12, 0, 6.2832); c.fill();
+    c.fillStyle = '#F7EEDB'; c.font = '800 20px BL'; c.fillText('30 JAN 2026', 100, 560); c.fillText('7 APR 2027', 440, 560); c.font = '800 16px BL'; c.fillStyle = 'rgba(247,238,219,.6)'; c.fillText('Rajamouli announces', 100, 584); c.fillText('release date', 440, 584);
   },
   function (c, lt, t) {   // 2 cast: three role rings
     bgBase(c, t, 'rgba(255,107,26,.14)'); var cols = ['#FF6B1A', '#2BC4B4', '#E23D4B'];
-    for (var i = 0; i < 3; i++) { var p = eb(u(lt, .15 + i * .25, .7 + i * .25)), x = 130, y = 250 + i * 190; c.globalAlpha = p; c.strokeStyle = cols[i]; c.lineWidth = 5; c.beginPath(); c.arc(x, y, 62 + 3 * Math.sin(t * 2 + i), 0, 6.2832); c.stroke(); c.lineWidth = 2; c.beginPath(); c.arc(x, y, 80 + 4 * Math.sin(t * 1.6 + i * 2), 0, 6.2832); c.stroke(); c.fillStyle = cols[i]; c.globalAlpha = p * .25; c.beginPath(); c.arc(x, y, 62, 0, 6.2832); c.fill(); c.globalAlpha = 1; }
+    for (var i = 0; i < 3; i++) { var p = eb(u(lt, .15 + i * .25, .7 + i * .25)), x = 165, y = 250 + i * 190; c.globalAlpha = p; c.strokeStyle = cols[i]; c.lineWidth = 5; c.beginPath(); c.arc(x, y, 62 + 3 * Math.sin(t * 2 + i), 0, 6.2832); c.stroke(); c.lineWidth = 2; c.beginPath(); c.arc(x, y, 80 + 4 * Math.sin(t * 1.6 + i * 2), 0, 6.2832); c.stroke(); c.fillStyle = cols[i]; c.globalAlpha = p * .25; c.beginPath(); c.arc(x, y, 62, 0, 6.2832); c.fill(); c.globalAlpha = 1; }
   },
   function (c, lt, t) {   // 3 the glimpse: trident planted on a ghat step, lamps (illustration)
     bgBase(c, t, 'rgba(255,176,46,.18)'); for (var s = 0; s < 6; s++) { c.fillStyle = 'rgba(' + (24 + s * 5) + ',' + (16 + s * 3) + ',' + (46 + s * 6) + ',1)'; c.fillRect(0, 640 + s * 36, 540, 36); c.fillStyle = 'rgba(255,176,46,.12)'; c.fillRect(0, 640 + s * 36, 540, 2); }
@@ -119,7 +120,7 @@ var SCN = [
     bgBase(c, t, 'rgba(43,196,180,.14)'); calPage(c, 130, 170, 280, 330, 'APRIL 2027', '7', 'WEDNESDAY', 0, t);
   },
   function (c, lt, t) {   // 6 budget: conflicting numbers (blurred, no values shown)
-    bgBase(c, t, 'rgba(255,176,46,.1)'); for (var i = 0; i < 3; i++) { var h = 120 + 90 * hash(i + Math.floor(t * 3)) , x = 100 + i * 120, p = eb(u(lt, .2 + i * .2, .8 + i * .2)); c.fillStyle = ['#FF6B1A', '#2BC4B4', '#E23D4B'][i]; c.globalAlpha = .85; c.fillRect(x, 480 - h * p, 90, h * p); c.globalAlpha = 1; c.fillStyle = '#F7EEDB'; c.font = '120px AN'; c.textAlign = 'center'; c.fillText('?', x + 45, 480 - h * p - 14); }
+    bgBase(c, t, 'rgba(255,176,46,.1)'); for (var i = 0; i < 3; i++) { var h = 150 + 8 * Math.sin(t * 5 + i * 2), x = 100 + i * 120, p = eb(u(lt, .2 + i * .2, .8 + i * .2)); c.fillStyle = ['#FF6B1A', '#2BC4B4', '#E23D4B'][i]; c.globalAlpha = .85; c.fillRect(x, 480 - h * p, 90, h * p); c.globalAlpha = 1; c.fillStyle = '#F7EEDB'; c.font = '120px AN'; c.textAlign = 'center'; c.fillText('?', x + 45, 480 - h * p - 14); }
     c.fillStyle = 'rgba(247,238,219,.4)'; c.fillRect(70, 482, 400, 3);
   },
   function (c, lt, t) {   // 7 poll
@@ -137,31 +138,31 @@ function ov(a, b, el, fn) { el.style.display = 'none'; OV.push({ a: a, b: b, el:
 function pos(el, e, dy, x) { el.style.opacity = clamp(e * 1.4, 0, 1); el.style.transform = 'translate(' + (x || 0) + 'px,' + ((1 - e) * dy) + 'px)'; }
 var s;
 // 0 hook
-s = H('div', 'hd', 'वाराणसी', 'left:150px;top:1018px;width:768px;font-size:112px;text-align:left;color:#F7EEDB'); ov(sa(0), sb(0), s, function (t, e) { pos(s, eb(u(t, sa(0) + .25, sa(0) + .8)), 80); });
+s = H('div', 'hd', 'वाराणसी', 'left:150px;top:1018px;width:768px;font-size:112px;text-align:left;color:#F7EEDB'); ov(sa(0), sb(0), s, function (t, e) { pos(s, eb(u(t, sa(0), sa(0) + .4)), 60); });
 s = H('div', 'tape', 'राजामौली की अगली फ़िल्म', 'left:150px;top:1148px;font-size:40px'); ov(sa(0), sb(0), s, function (t, e) { var p = eo(u(t, WS('g1', 1) - .05, WS('g1', 1) + .4)); s.style.opacity = p; s.style.transform = 'scaleX(' + (.2 + .8 * p) + ')'; });
 // 1 date
-s = H('div', 'plate', '<div class="hd" style="font-size:50px;text-align:center">तारीख़ ख़ुद राजामौली ने बताई</div><div class="mono" style="font-size:22px;color:#7a3a2a;text-align:center;margin-top:2px">ANNOUNCED 30 JAN 2026 · DIRECTOR\'S POST</div>', 'left:150px;top:800px;width:768px'); ov(sa(1), sb(1), s, function (t, e) { pos(s, eb(u(t, sa(1) + .3, sa(1) + .9)), 60); });
-s = H('div', 'tape', '7 APRIL 2027', 'left:290px;top:950px;font-size:46px;color:#1B1236'); ov(sa(1), sb(1), s, function (t, e) { var p = eb(u(t, WS('g2', 5) - .1, WS('g2', 5) + .4)); s.style.opacity = clamp(p * 2, 0, 1); s.style.transform = 'scale(' + p + ') rotate(-3deg)'; });
+s = H('div', 'plate', '<div class="hd" style="font-size:50px;text-align:center">तारीख़ ख़ुद राजामौली ने बताई</div><div class="mono" style="font-size:22px;color:#7a3a2a;text-align:center;margin-top:2px">ANNOUNCED 30 JAN 2026 · AS REPORTED</div>', 'left:150px;top:800px;width:768px'); ov(sa(1), sb(1), s, function (t, e) { pos(s, eb(u(t, sa(1) + .3, sa(1) + .9)), 60); });
+s = H('div', 'tape', '7 APRIL 2027', 'left:290px;top:1010px;font-size:46px;color:#1B1236'); ov(sa(1), sb(1), s, function (t, e) { var p = eb(u(t, WS('g2', 5) - .1, WS('g2', 5) + .4)); s.style.opacity = clamp(p * 2, 0, 1); s.style.transform = 'scale(' + p + ') rotate(-3deg)'; });
 // 2 cast plates
 [['रुद्र', 'महेश बाबू', '#FF6B1A', 0, 3], ['मंदाकिनी', 'प्रियंका चोपड़ा जोनस', '#2BC4B4', 1, 6], ['कुंभा', 'पृथ्वीराज सुकुमारन', '#E23D4B', 2, 11]].forEach(function (r) {
-  var y = 250 + r[3] * 190; s = H('div', 'plate dk', '<div class="mono" style="font-size:20px;color:' + r[2] + ';margin-bottom:2px">ROLE · REPORTED</div><div class="hd" style="font-size:42px;line-height:1.1">' + r[1] + '</div><div class="hd" style="font-size:36px;color:' + r[2] + ';line-height:1.1">' + r[0] + '</div>', 'left:150px;top:' + (y + 160) + 'px;width:768px;padding:10px 24px 6px;text-align:center'); s.style.top = (y * 2 - 70) + 'px'; s.style.width = '510px'; s.style.left = '408px';
+  var y = 250 + r[3] * 190; s = H('div', 'plate dk', '<div class="mono" style="font-size:20px;color:' + r[2] + ';margin-bottom:2px">ROLE · REPORTED</div><div class="hd" style="font-size:38px;line-height:1.1">' + r[1] + '</div><div class="hd" style="font-size:36px;color:' + r[2] + ';line-height:1.1">' + r[0] + '</div>', 'left:150px;top:' + (y + 160) + 'px;width:768px;padding:10px 24px 6px;text-align:center'); s.style.top = (y * 2 - 70) + 'px'; s.style.width = '450px'; s.style.left = '468px';
   (function (el, i) { ov(sa(2), sb(2), el, function (t) { pos(el, eb(u(t, WS('g3', r[4]) - .15, WS('g3', r[4]) + .45)), 50); }); })(s, r);
 });
 // 3 glimpse chips
 s = H('div', 'plate', '<div class="hd" style="font-size:44px;text-align:center">पहली झलक · 15 नवंबर 2025</div><div class="mono" style="font-size:20px;color:#7a3a2a;text-align:center">GLOBE TROTTER EVENT · HYDERABAD · AS REPORTED</div>', 'left:150px;top:300px;width:768px'); ov(sa(3), sb(3), s, function (t) { pos(s, eb(u(t, sa(3) + .3, sa(3) + .9)), -60); });
-s = H('div', 'tape', 'बैल + त्रिशूल · रिपोर्ट के मुताबिक़', 'left:170px;top:1010px;font-size:36px'); ov(sa(3), sb(3), s, function (t) { var p = eo(u(t, WS('g4', 8) - .1, WS('g4', 8) + .4)); s.style.opacity = p; s.style.transform = 'scaleX(' + (.2 + .8 * p) + ')'; });
+s = H('div', 'tape', 'त्रिशूल (प्रतीक) · झलक में बैल, रिपोर्ट के मुताबिक़', 'left:170px;top:1010px;font-size:36px'); ov(sa(3), sb(3), s, function (t) { var p = eo(u(t, WS('g4', 8) - .1, WS('g4', 8) + .4)); s.style.opacity = p; s.style.transform = 'scaleX(' + (.2 + .8 * p) + ')'; });
 // 4 the But
 s = H('div', 'tape', 'REPORTED · अटकलें', 'left:150px;top:230px;font-size:34px;background:#E23D4B;color:#F7EEDB'); ov(sa(4), sb(4), s, function (t) { var p = eo(u(t, sa(4) + .25, sa(4) + .7)); s.style.opacity = p; s.style.transform = 'scaleX(' + p + ')'; });
 s = H('div', 'hd', '7 APR <span style="color:#E23D4B">→</span> AUG?', 'left:150px;top:760px;width:768px;font-size:100px;text-align:center'); ov(sa(4), sb(4), s, function (t) { pos(s, eb(u(t, WS('g5', 9) - .1, WS('g5', 9) + .5)), 50); });
 s = H('div', 'plate dk', '<span class="mono" style="font-size:30px">5 AUG ?</span> &nbsp; <span class="mono" style="font-size:30px">12 AUG ?</span>', 'left:210px;top:980px;width:650px;text-align:center'); ov(sa(4), sb(4), s, function (t) { pos(s, eb(u(t, WS('g5', 16) - .1, WS('g5', 15) + .5)), 50); });
 // 5 no official change
-s = H('div', 'stamp', 'NO OFFICIAL CHANGE', 'left:200px;top:560px;transform-origin:center'); ov(sa(5), sb(5), s, function (t) { var p = u(t, WS('g6', 3) - .1, WS('g6', 3) + .25), k = p < 1 ? 1 + (1 - eo(p)) * 1.6 : 1; s.style.opacity = clamp(p * 3, 0, 1); s.style.transform = 'rotate(-6deg) scale(' + k + ')'; });
+s = H('div', 'stamp', 'NO OFFICIAL CHANGE', 'left:200px;top:880px;transform-origin:center'); ov(sa(5), sb(5), s, function (t) { var p = u(t, WS('g6', 3) - .1, WS('g6', 3) + .25), k = p < 1 ? 1 + (1 - eo(p)) * 1.6 : 1; s.style.opacity = clamp(p * 3, 0, 1); s.style.transform = 'rotate(-6deg) scale(' + k + ')'; });
 s = H('div', 'plate', '<div class="hd" style="font-size:44px;text-align:center">आधिकारिक बदलाव की घोषणा नहीं</div>', 'left:150px;top:1040px;width:768px'); ov(sa(5), sb(5), s, function (t) { pos(s, eb(u(t, WS('g6', 8) - .1, WS('g6', 8) + .5)), 50); });
 // 6 budget
 s = H('div', 'plate dk', '<div class="hd" style="font-size:46px;text-align:center">बजट: रिपोर्ट्स आपस में मेल नहीं खातीं</div><div class="mono" style="font-size:20px;color:#FFB02E;text-align:center">NO FIGURE STATED · SOURCES CONFLICT</div>', 'left:150px;top:1040px;width:768px'); ov(sa(6), sb(6), s, function (t) { pos(s, eb(u(t, sa(6) + .6, sa(6) + 1.2)), 60); });
 // 7 poll
 s = H('div', 'hd', 'पहले दिन देखोगे', 'left:430px;top:545px;width:450px;font-size:46px;color:#1B1236;text-shadow:none'); ov(sa(7), sb(7), s, function (t) { pos(s, eb(u(t, WS('g8', 5) - .1, WS('g8', 5) + .4)), 40); });
-s = H('div', 'hd', 'तारीख़ पक्की होने पर', 'left:430px;top:945px;width:450px;font-size:46px;color:#1B1236;text-shadow:none'); ov(sa(7), sb(7), s, function (t) { pos(s, eb(u(t, WS('g8', 9) - .1, WS('g8', 9) + .4)), 40); });
+s = H('div', 'hd', 'तारीख़ पक्की होने पर', 'left:430px;top:945px;width:450px;font-size:46px;color:#1B1236;text-shadow:none'); ov(sa(7), sb(7), s, function (t) { pos(s, eb(u(t, WS('g8', 8) - .1, WS('g8', 8) + .4)), 40); });
 // 8 end card
 var EC = H('div', null, '<img src="nerdlogic-logo.jpg" style="width:260px;height:260px;border-radius:50%;border:8px solid #B4F000;box-shadow:0 0 50px rgba(180,240,0,.45)"><div class="an" style="font-size:78px;color:#F7EEDB;margin-top:22px;letter-spacing:.04em">nerdlogic.co</div><div style="display:flex;gap:16px;justify-content:center;margin-top:22px"><span class="tape" style="font-size:32px">LIKE</span><span class="tape" style="font-size:32px">SHARE</span><span class="tape" style="font-size:32px">SUBSCRIBE</span></div>', 'left:150px;top:420px;width:768px;text-align:center;display:flex;flex-direction:column;align-items:center'); EC.style.display = 'none';
 var ECB = [EC.children[2].children[0], EC.children[2].children[1], EC.children[2].children[2]];
@@ -171,7 +172,7 @@ function caption(t) {
   var gi = -1; for (var i = 0; i < G.length; i++) { if (t >= G[i].start - .05 && t <= G[i].end + .5) gi = i; } var el = $('cap'); if (gi < 0 || t >= END0) { el.innerHTML = ''; return; }
   var w = G[gi].words, cur = 0; for (var k = 0; k < w.length; k++) if (t >= w[k][1] - .02) cur = k;
   var a = cur, b = cur; while (a > 0 && !/[,।?:.]$/.test(w[a - 1][0])) a--; while (b < w.length - 1 && !/[,।?:.]$/.test(w[b][0])) b++;
-  var h = ''; for (var j = a; j <= b; j++) h += '<b class="' + (j === cur ? 'on' : j < cur ? '' : 'nx') + '">' + w[j][0] + '</b> '; el.innerHTML = h;
+  var h = ''; for (var j = a; j <= b; j++) h += '<b class="' + (j === cur ? 'on' : j < cur ? '' : 'nx') + '">' + w[j][0] + '</b> '; el.innerHTML = '<span>' + h + '</span>';
 }
 var TK = 'VARANASI · 7 APR 2027 · DATE OFFICIAL · AUGUST = TRADE REPORTS · MAKERS: NO CHANGE ANNOUNCED · '; var TKW = 0;
 function ticker(t) { var e = $('tk'); if (!TKW) { e.textContent = TK; TKW = e.offsetWidth; e.textContent = TK + TK + TK; } e.style.transform = 'translateX(' + (-((t * 92) % TKW)) + 'px)'; }
@@ -185,7 +186,7 @@ window.__seek = function (t) {
   var dip = Math.max(0, 1 - Math.abs(t - sa(si)) / .09); if (dip > 0 && si > 0) { c.fillStyle = 'rgba(247,238,219,' + (dip * .5).toFixed(3) + ')'; c.fillRect(0, 0, 540, 960); }
   OV.forEach(function (o) { var on = t >= o.a && t < o.b && t < END0; o.el.style.display = on ? '' : 'none'; if (on) o.fn(t, eo(u(t, o.a, o.a + .5))); });
   var ec = t >= sa(8), late = t >= END0; EC.style.display = ec ? 'flex' : 'none'; if (ec) { var p = eb(u(t, sa(8), sa(8) + .5)); EC.style.opacity = clamp(p * 2, 0, 1); EC.style.transform = 'scale(' + (.9 + .1 * p) + ')'; var cue = [WS('g9', 3), WS('g9', 4), WS('g9', 6)]; ECB.forEach(function (b, i) { var q = eb(u(t, cue[i] - .05, cue[i] + .35)); b.style.opacity = clamp(q * 2, 0, 1); b.style.transform = 'scale(' + (.7 + .3 * q) + ')'; }); }
-  ticker(t); caption(t); $('lab').style.display = late ? 'none' : ''; $('tkw').style.display = ec ? 'none' : '';
+  ticker(t); caption(t); $('lab').style.display = late ? 'none' : ''; $('tkw').style.display = (ec || si === 2) ? 'none' : '';
 };
 Promise.all([document.fonts.load('800 40px BL'), document.fonts.load('800 40px BD'), document.fonts.load('40px AN'), document.fonts.load('700 40px ND'), document.fonts.load('800 40px BD', 'वाराणसी')]).then(function () { window.__seek(0); window.__ready = true; });
 </script></body></html>
