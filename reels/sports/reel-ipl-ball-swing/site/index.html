@@ -51,6 +51,12 @@ function ball(x, y, r, rot, o) {
   if (o.rough) { // worn / rough hemisphere: grain + scuffs, no shine
     cx.fillStyle = 'rgba(40,6,10,.35)'; cx.beginPath(); cx.rect(o.rough > 0 ? 0 : -r, -r, r, 2 * r); cx.fill();
     for (var i = 0; i < 90; i++) { var h = (i * 2654435761 % 1000) / 1000, h2 = (i * 40503 % 997) / 997, px = (o.rough > 0 ? 0 : -r) + h * r, py = (h2 * 2 - 1) * r; cx.fillStyle = 'rgba(' + (h > .5 ? '255,210,190' : '30,4,8') + ',.38)'; cx.fillRect(px, py, 2 + h * 3, 2); } }
+  if (o.split) { // flow scenes: top half = seam/rough side (grain), bottom half = smooth side (shine); seam line angled ~20 deg to the flow
+    cx.fillStyle = 'rgba(40,6,10,.38)'; cx.fillRect(-r, -r, 2 * r, r);
+    for (var i2 = 0; i2 < 140; i2++) { var h = (i2 * 2654435761 % 1000) / 1000, h2 = (i2 * 40503 % 997) / 997; cx.fillStyle = 'rgba(' + (h > .5 ? '255,210,190' : '30,4,8') + ',.4)'; cx.fillRect((h * 2 - 1) * r, -h2 * r, 2 + h * 3, 2); }
+    cx.fillStyle = 'rgba(255,255,255,.12)'; cx.fillRect(-r, 0, 2 * r, r);
+    cx.save(); cx.rotate(-.35); cx.strokeStyle = 'rgba(244,241,230,.95)'; cx.lineWidth = Math.max(3, r * .035); cx.setLineDash([r * .09, r * .06]); cx.beginPath(); cx.moveTo(-r, 0); cx.lineTo(r, 0); cx.stroke(); cx.setLineDash([]); cx.restore();
+    cx.restore(); cx.fillStyle = 'rgba(255,255,255,.3)'; cx.beginPath(); cx.ellipse(-r * .38, r * .35, r * .2, r * .09, -.2, 0, 6.3); cx.fill(); cx.restore(); return; }
   // seam: two parallel stitched arcs around the equator, rotating about the vertical axis
   var s = Math.sin(rot); cx.strokeStyle = 'rgba(244,241,230,.9)'; cx.lineWidth = Math.max(2, r * .03);
   for (var k = -1; k <= 1; k += 2) { cx.beginPath(); cx.ellipse(s * r * .1, 0, Math.abs(Math.cos(rot)) * r * .98 + .5, r * .98, 0, -1.5708 + (Math.cos(rot) < 0 ? 3.1416 : 0), 1.5708 + (Math.cos(rot) < 0 ? 3.1416 : 0)); cx.setLineDash([r * .07, r * .05]); cx.stroke(); cx.setLineDash([]); break; }
@@ -74,9 +80,9 @@ function flow(t, cxp, cyp, R, sepTop, sepBot, wakeCol, topLab) {
     // after separation the line leaves along its tangent, then drifts inward (wake)
     if (cut >= 0 && cut < L - 2) { var px = pts[cut][0], py = pts[cut][1], dx = pts[cut][0] - pts[cut - 1][0], dy = pts[cut][1] - pts[cut - 1][1], dl = Math.hypot(dx, dy); dx /= dl; dy /= dl; var n2 = path.length - cut; for (var j = 1; j <= n2; j++) { px += dx * .03; py += dy * .03 + (-Math.sign(py)) * .0012 * j * .6; path[cut + j - 1] = [cxp + px * S, cyp + py * S]; } }
     // faint line
-    cx.strokeStyle = (side < 0 ? 'rgba(255,178,31,.38)' : 'rgba(107,140,255,.38)'); cx.lineWidth = 2; cx.beginPath(); path.forEach(function (p, i) { if (i) cx.lineTo(p[0], p[1]); else cx.moveTo(p[0], p[1]); }); cx.stroke();
+    cx.strokeStyle = (side < 0 ? 'rgba(255,178,31,.65)' : 'rgba(107,140,255,.65)'); cx.lineWidth = 3; cx.beginPath(); path.forEach(function (p, i) { if (i) cx.lineTo(p[0], p[1]); else cx.moveTo(p[0], p[1]); }); cx.stroke();
     // particles riding the line (pure function of t)
-    for (var k = 0; k < 4; k++) { var ph = ((t * .22 + k / 4 + si * .137) % 1), idx = Math.floor(ph * (path.length - 1)); var p = path[idx]; cx.fillStyle = side < 0 ? C.amber : C.lam; cx.beginPath(); cx.arc(p[0], p[1], 5, 0, 6.3); cx.fill(); } });
+    for (var k = 0; k < 4; k++) { var ph = ((t * .22 + k / 4 + si * .137) % 1), idx = Math.floor(ph * (path.length - 1)); var p = path[idx]; cx.fillStyle = side < 0 ? C.amber : C.lam; cx.beginPath(); cx.arc(p[0], p[1], 7, 0, 6.3); cx.fill(); } });
   return; }
 // ---------- trajectories (top view): a ball goes from the bowler (top) to the batter (bottom) ----------
 function trajX(s, amp, rev) { return 540 + amp * (rev ? -1 : 1) * (Math.pow(s, 2.2) * 1.0); }
@@ -87,18 +93,17 @@ function drawTraj(t, s, amp, rev, col, ghost) { cx.save(); cx.strokeStyle = col;
 // ---------- scenes ----------
 var SC = [];
 SC.g1 = function (t, lt, dur) { bg(t); pitch(t); var s = clamp(((t * .45) % 1.25) / 1.0, 0, 1); drawTraj(t, 1, 150, false, 'rgba(244,241,230,.35)', true); drawTraj(t, s, 150, false, C.ball, false);
-  label('बॉलर', 540, 330, C.chalk, 32, 'center'); label('बल्लेबाज़', 540, 1330, C.chalk, 32, 'center');
-  cx.save(); cx.fillStyle = 'rgba(89,208,240,' + (.5 + .5 * Math.sin(t * 6)) + ')'; cx.font = '700 56px Teko'; cx.textAlign = 'center'; cx.fillText('सीधी?  या  मुड़ी?', 540, 1440); cx.restore(); };
+  label('बॉलर', 810, 400, C.chalk, 34, 'center'); label('बल्लेबाज़', 810, 1280, C.chalk, 34, 'center'); arrow(810, 420, 700, 520, C.chalk, 4); arrow(810, 1240, 700, 1150, C.chalk, 4); };
 SC.g2 = function (t, lt, dur) { bg(t); var p = eo(u(lt, 0, .7)); var R = 330 * p; glow(540, 800, 520, 'rgba(255,178,31,A)', .10);
   ball(540, 800, R, lt * .9, { rough: 1 });
   cx.save(); cx.globalAlpha = u(lt, .5, .5); arrow(250, 1230, 400, 960, C.lam, 6); arrow(830, 1230, 700, 960, C.amber, 6); cx.restore();
   label('चमकदार, चिकनी', 250, 1280, C.lam, 38, 'center'); label('खुरदरी', 830, 1280, C.amber, 38, 'center'); };
 SC.g3 = function (t, lt, dur) { bg(t); var R = 150; cx.fillStyle = 'rgba(0,0,0,.25)'; cx.fillRect(0, 380, 1080, 760); flow(t, 540, 760, R * 2.2, 2.3, 1.55); // top side (seam, turbulent) separates later: larger angle sweep
-  ball(540, 760, R * 2.2, lt * .5, { rough: -1 });
-  var a = u(lt, 1.2, .5); cx.save(); cx.globalAlpha = a; label('सीम वाली तरफ़: हवा देर से छूटती', 120, 440, C.amber, 36); label('चिकनी तरफ़: हवा जल्दी छूटती', 120, 1110, C.lam, 36); cx.restore(); };
-SC.g4 = function (t, lt, dur) { bg(t); flow(t, 540, 620, 330, 2.3, 1.55); ball(540, 620, 330, lt * .5, { rough: -1 });
+  ball(540, 760, R * 2.2, lt * .5, { split: true });
+  var a = u(lt, 1.2, .5); cx.save(); cx.globalAlpha = a; label('सीम वाली तरफ़: हवा देर से छूटती', 150, 410, C.amber, 36); label('चिकनी तरफ़: हवा जल्दी छूटती', 120, 1110, C.lam, 36); cx.restore(); };
+SC.g4 = function (t, lt, dur) { bg(t); flow(t, 540, 730, 330, 2.3, 1.55); ball(540, 730, 330, lt * .5, { split: true });
   var p = u(lt, .4, .8); cx.save(); cx.globalAlpha = p; arrow(540, 940, 540 - 40, 940 - 0, 'rgba(0,0,0,0)', 1); arrow(560, 900, 560, 900 + 0, 'rgba(0,0,0,0)', 1); cx.restore();
-  cx.save(); cx.globalAlpha = u(lt, .6, .5); arrow(540, 1010, 540, 760 + 0 * p, C.ball, 10); cx.restore(); label('धक्का', 580, 960, C.ball, 40);
+  cx.save(); cx.globalAlpha = u(lt, .6, .5); arrow(540, 1120, 540, 880, C.ball, 10); cx.restore(); label('धक्का', 590, 1080, C.ball, 40);
   // inset top view: curve grows with time
   cx.save(); cx.globalAlpha = u(lt, 1.6, .5); cx.translate(540, 1200); cx.scale(.34, .34); cx.translate(-540, -800); drawTraj(t, clamp(u(lt, 2, 2.4), 0, 1), 220, false, C.ball, false); cx.restore(); };
 SC.g5 = function (t, lt, dur) { bg(t); // speed gauge
@@ -109,9 +114,9 @@ SC.g5 = function (t, lt, dur) { bg(t); // speed gauge
   cx.save(); cx.font = '700 200px Teko'; cx.fillStyle = v > 137 ? C.ball : C.amber; cx.textAlign = 'center'; cx.fillText(Math.round(v), 540, 520); cx.font = '700 40px JB'; cx.fillStyle = C.chalk; cx.fillText('km/h', 540, 580); cx.restore();
   var f = u(lt, dur * .55, .6); cx.save(); cx.globalAlpha = f; label('स्विंग उल्टी!', 540, 1010, C.ball, 70, 'center'); cx.restore(); pitchMini(t, lt, f); };
 function pitchMini(t, lt, f) { cx.save(); cx.translate(540, 1200); cx.scale(.3, .3); cx.translate(-540, -800); pitch(t, .9); drawTraj(t, 1, 220, false, 'rgba(255,178,31,.9)', true); drawTraj(t, clamp(((t * .5) % 1.2), 0, 1), 220, f > .5, f > .5 ? C.ball : C.amber, false); cx.restore(); }
-SC.g5b = function (t, lt, dur) { bg(t); var R = 270; cx.save(); cx.translate(540, 560); ball(0, 0, R, lt * .6, { rough: 1 }); cx.restore();
-  flow(t, 540, 560, R, 1.9, 2.4); label('खुरदरी तरफ़', 810, 420, C.amber, 36); arrow(800, 440, 700, 520, C.amber, 5);
-  cx.save(); cx.globalAlpha = u(lt, 1.2, .5); cx.translate(540, 1160); cx.scale(.3, .3); cx.translate(-540, -800); pitch(t, .9); drawTraj(t, 1, 220, true, 'rgba(244,241,230,.35)', true); drawTraj(t, clamp(((t * .5) % 1.2), 0, 1), 220, true, C.ball, false); cx.restore(); label('कम रफ़्तार पर भी', 540, 1470 - 20, C.chalk, 38, 'center'); };
+SC.g5b = function (t, lt, dur) { bg(t); var R = 250; cx.save(); cx.translate(540, 700); ball(0, 0, R, lt * .6, { split: true }); cx.restore();
+  flow(t, 540, 700, R, 1.9, 2.4); label('खुरदरी तरफ़', 800, 520, C.amber, 36); arrow(790, 540, 690, 600, C.amber, 5);
+  cx.save(); cx.globalAlpha = u(lt, 1.2, .5); cx.translate(540, 1160); cx.scale(.3, .3); cx.translate(-540, -800); pitch(t, .9); drawTraj(t, 1, 220, true, 'rgba(244,241,230,.35)', true); drawTraj(t, clamp(((t * .5) % 1.2), 0, 1), 220, true, C.ball, false); cx.restore(); };
 SC.g6 = function (t, lt, dur) { bg(t, 'rgba(10,30,60,.25)'); var R = 280; ball(540, 780, R, lt * .4, { rough: 0 });
   for (var i = 0; i < 70; i++) { var h = (i * 2654435761 % 1000) / 1000, h2 = (i * 40503 % 997) / 997, ph = (lt * (.35 + h2 * .3) + h) % 1, X = 140 + h2 * 800, Y = -50 + ph * 1000; var onBall = Math.hypot(X - 540, Y - 780) < R; cx.fillStyle = 'rgba(89,208,240,' + (onBall ? .8 : .45) + ')'; cx.beginPath(); cx.ellipse(X, Y, 3 + h * 4, 6 + h * 8, 0, 0, 6.3); cx.fill(); }
   // wet sheen
@@ -130,7 +135,7 @@ SC.g7 = function (t, lt, dur) { bg(t); // calendar block
 SC.g7b = function (t, lt, dur) { bg(t); var R = 300; ball(540, 760, R, lt * .5, { rough: 1 });
   var sh = u(lt, .5, 1.6); cx.save(); cx.globalAlpha = .9; cx.strokeStyle = C.light; cx.lineWidth = 10; cx.lineCap = 'round'; for (var i = 0; i < 6; i++) { var yy = 560 + i * 60 + 40 * Math.sin(lt * 5 + i), xx = 330 + 40 * sh * Math.sin(lt * 7 + i); cx.beginPath(); cx.moveTo(xx - 90 * sh, yy); cx.lineTo(xx + 90 * sh, yy + 14); cx.stroke(); } cx.restore();
   label('चमकाई जाती तरफ़', 330, 1150, C.light, 36, 'center'); label('बिगाड़ी जाती तरफ़', 760, 1150, C.amber, 36, 'center'); };
-SC.end = function (t, lt, dur) { bg(t); ball(540, 800, 200, lt * .8, { rough: 1 }); };
+SC.end = function (t, lt, dur) { bg(t); };
 // ---------- overlay cards ----------
 var strap = D('strap', '', 'गेंद की चाल'), tag = D('tag', '', 'ILLUSTRATIVE SIMULATION<br>NOT MATCH FOOTAGE · प्रतीकात्मक');
 var c1 = D('card', 'left:150px;top:230px;width:640px', '<div class="lab">IPL · 2027 FINAL TAK</div><div class="big">स्विंग?</div>');
@@ -156,7 +161,7 @@ function render(t) {
   // dip between scenes (sequential: out then in, never double-exposed)
   var dip = Math.max(0, 1 - sc.lt / .22) * .85; if (sc.i > 0 && dip > 0) { cx.fillStyle = 'rgba(7,11,22,' + dip + ')'; cx.fillRect(0, 0, 1080, 1920); }
   var gId = G[0].id; G.forEach(function (g) { if (t >= g.start - .05) gId = g.id; }); var g = Gm[gId];
-  var e0 = WS('g8', 'लाइक') - .2, on = t >= e0; if (on) { cx.fillStyle = 'rgba(7,11,22,' + (.5 * u(t, e0, .5)) + ')'; cx.fillRect(0, 0, 1080, 1920); }
+  var e0 = gs('g8') - .05, on = t >= e0; if (on) { cx.fillStyle = 'rgba(7,11,22,' + (.5 * u(t, e0, .5)) + ')'; cx.fillRect(0, 0, 1080, 1920); }
   // hook jolt: flash + punch on first beat
   var fl = 1 - u(t, 0, .3); show(flash, t < .32); flash.style.opacity = .5 * fl * fl;
   show(strap, !on); show(tag, true);
@@ -171,6 +176,7 @@ function render(t) {
   var pg = pagesOf(gId), pi = 0; for (var q2 = 0; q2 < pg.length; q2++) if (hi >= pg[q2][0]) pi = q2;
   var key = gId + ':' + pi + ':' + hi; if (cap.__k !== key) { cap.__k = key; cap.innerHTML = cw.map(function (w, i) { return (i >= pg[pi][0] && i < pg[pi][1]) ? '<span class="' + (i === hi ? 'on' : '') + '">' + w[0] + '</span>' : ''; }).join(' '); }
 }
+window.__cover = function () { ov.innerHTML = ''; cap.innerHTML = ''; cx.clearRect(0, 0, 1080, 1920); bg(3); flow(1.7, 540, 760, 330, 2.5, 1.4); ball(540, 760, 330, 0, { split: true }); glow(540, 760, 520, 'rgba(255,178,31,A)', .08); };
 window.__seek = function (t) { render(t); return Promise.resolve(); };
 Promise.all(['700 44px Teko', '800 44px Mukta', '700 30px Mukta', '700 26px JB'].map(function (f) { return document.fonts.load(f, 'आज़ाद स्विंग 30 MAY 2027 nerdlogic.co 0123 LIKE → ·'); })).then(function () { window.__ready = true; });
 })();

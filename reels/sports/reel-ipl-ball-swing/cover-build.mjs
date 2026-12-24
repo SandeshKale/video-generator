@@ -1,0 +1,8 @@
+// Cover: split ball (rough top / smooth bottom) in streamlines + 4-word title + logo chip. Drawn by the page's own engine (window.__cover).
+import { chromium } from 'playwright'; import { readFileSync, writeFileSync } from 'node:fs';
+const R = new URL('.', import.meta.url).pathname;
+const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+await pg.goto('file://' + R + 'site/index.html'); await pg.waitForFunction('window.__ready===true'); await pg.evaluate(() => window.__cover());
+const logo = readFileSync(R + 'site/profile.jpg').toString('base64');
+await pg.evaluate(l => { document.getElementById('stage').insertAdjacentHTML('beforeend', `<div style="position:absolute;left:0;right:0;top:1140px;text-align:center;font:700 190px/1 Teko;color:#F4F1E6;text-shadow:0 8px 30px rgba(0,0,0,.8)">बॉल क्यों</div><div style="position:absolute;left:0;right:0;top:1330px;text-align:center"><span style="display:inline-block;font:700 190px/1.05 Teko;background:#FFB21F;color:#070b16;padding:0 36px">मुड़ती है?</span></div><div style="position:absolute;left:150px;top:150px;font:700 22px/1.25 JB;color:#F4F1E6;border:2px solid rgba(244,241,230,.7);padding:8px 12px;background:rgba(7,11,22,.6)">ILLUSTRATIVE SIMULATION</div><div style="position:absolute;left:150px;top:1610px;display:flex;align-items:center;gap:20px;background:rgba(7,11,22,.85);padding:12px 28px 12px 12px;font:800 46px/1 Mukta;color:#F4F1E6"><img src="data:image/jpeg;base64,${l}" style="width:88px;height:88px;border-radius:50%;border:5px solid #B4F000">nerdlogic.co</div>`); }, logo);
+await pg.waitForTimeout(400); await pg.screenshot({ path: R + 'cover.png' }); await b.close(); console.log('cover');

@@ -1,0 +1,1 @@
+earshot files: `earshot-final.json` (final mix, launch-grade 0.914), `earshot-voice.json` (voice stem only), `earshot-C.json` / `earshot-B.json` (candidates). Music bed = `tools/arrange.py` (own synth; no recorded music used, no licence needed).
