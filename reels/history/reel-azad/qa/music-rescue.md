@@ -14,5 +14,7 @@ Measured by earshot, not heard by a person. Finale uses an own-synth arrangement
 | H | tail .3 s, sting 1.0 | 14.1 / 24.1 | 1.00 | launch-grade 0.919 | 0 | final_lu +7.0, end_lu +2.3 (minor) |
 | **I/J (final)** | sting gains .65/.55/.65 | **14.1 / 24.1** (p10 19.3) | **1.00** | **launch-grade 0.914** | **0 critical, 0 major** | final_lu +7.0 LU, end_lu +2.2 LU, crest 3.5; `qa/earshot-I.json` |
 
+| **K (final)** | I + music tail swell x0.45 | **14.1 / 24.1** | **1.00** | **launch-grade 0.914** (`qa/earshot-K.json`) | 0 | crest 2.8, **final_lu +5.1 LU (in refs)**, end_lu +1.8 LU (minor) |
+
 Master: -14.0 LUFS, -1.2 dBTP. Remaining minors: p_real 0.65 (cloned voice; < 0.77), band_sub -22.9 dB (thin bottom), ending +2.2 LU above the body (the user's "within ~1 LU" aim is NOT met: the logo sting is a deliberate accent; lowering it further made the sting vanish).
-Gate status: music presence PASS (100 %), voice margin PASS (14.1 >= 13), ending within ~1 LU **MISS (2.2 LU)**.
+Gate status: music presence PASS (100 %), voice margin PASS (14.1 >= 13), ending: final hit now +5.1 LU (inside earshot refs), ending window +1.8 LU vs the ~1 LU aim: **near-miss**. The ring-out tail swell, not the sting, had set final_lu.

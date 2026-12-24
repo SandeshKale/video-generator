@@ -81,7 +81,7 @@ elif BED:   # recorded CC0 music (audio/ov, see CREDITS.md) replaces the synth b
     for spec in BED.split(','):
         fn, g = spec.split(':'); mix_ += rec({'monk': 'monk-in-the-wind-drums-ethno-choir-monk-cf3eee.mp3', 'tanpura': 'tanpura-drone-3-aif-8976a2.mp3', 'dhol': 'dhol-adibashi-wav-ff4add.mp3', 'action': 'action-music-loop-with-dark-ambient-dron-08409a.mp3'}[fn], float(g) * ref_rms)
     music = mix_
-music = music + mt_
+music = music + .45 * mt_
 fx = {k: n1(load(f'{A}/sfx/{k}.wav')) for k in ('tick_glass', 'tick_metal', 'kick_deep', 'gong_hit', 'slice', 'coins', 'tap', 'whoosh_airy', 'timpani_hit')}
 sfx = np.zeros(N, 'float32')
 def WSf(g, sub, k=0):
