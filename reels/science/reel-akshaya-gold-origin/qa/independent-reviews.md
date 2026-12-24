@@ -25,3 +25,17 @@ Still open (reviewer):
 - Mix: earshot launch-grade 91 % but salient-hit density 2.00/s (limit 1.86); voice over music median 18.7 dB, p10 13.4, min 8.8 dB (13 dB target missed after the sub drone was added); collision SFX faint by design (ducked).
 - Nits: "धीरे-धीरे", "प्रकाश-वर्ष" consistency; narration_qc.json g2/g8 were stale in the review pack (regenerated afterwards).
 User listen needed: कोर, टूटता, न्यूट्रॉनों, मैग्नेटार, the CTA brand, the pause before "सोने" in g2.
+
+## Independent review 4 (rev 6, delivered reel.mp4, fresh agent, 25 Dec 2026): FIX THEN SHIP
+Scores: Hook 7, Story 7, Motion 7, Voice 7 (7 on either rule), Mix 7 strict / 8 if the earshot launch-grade verdict is accepted as the gate, Polish 6, Realism 7. Audio not heard.
+Verified fixed: merge flash now within ~0.15 s of "टकराए" (14.43-14.5 s); wave panel no longer grey; recap cards at ~38 px held until the end card; caption and header legible over the coins; hook shock ring + warm wash at 2.6-3.3 s; g6/g9 hedged in the voice, recap headline and caption; fact check clean apart from two unsourced lines (g2 iron limit = standard physics; g6 old-collision -> gas cloud -> Sun+Earth, hedged "माना जाता है").
+Still open (reviewer):
+- Magnetar plate: second line "कम से कम" is cut off by the plate bottom at 48-50 s (code).
+- Many labels are 18-24 px and unreadable at phone size: "दो NASA पन्ने, अलग-अलग अनुमान" (the hedge), kilonova bar labels, "भारत के घर · WGC", Au-197 chip, p/n counter labels, "तरंग का चित्रण" (code, raise to >= 30 px).
+- Lower 35-45 % of the frame empty in 0-5 s, 9-17 s and 29-35 s; recap has a ~350 px void under its headline (code).
+- Merge flash still band-clipped in the cyan band, white core cut at the band bottom (code: fade or full-frame bloom).
+- Scene-5 Sun+Earth artwork is a flat ball with a tiny Earth sprite and a faint clip rectangle (new render or accept as labelled artwork).
+- Motion: recap cards sit still ~2.5 s; motion gate 3 windows at 1.36-1.49 (16.6-17.1 s, 34.9 s).
+- Mix: earshot launch-grade 91 % with one major (salient hits 1.98/s vs 1.86; narration alone 1.77/s); realness 0.71.
+- Nits: right-edge overruns of 3-7 px past x 918 at 2.7, 4.5, 9.9, 18.8, 24.0 s (the overlay lint reports 0 at its own measuring points); stray "CG रेंडर" tag on the end card; "27 दिसंबर" not in the source pack; Hindi caption far over the 300-700 character template; magnetar line voiced as plain fact rather than attributed to a 2025 study.
+User listen needed: न्यूट्रॉन, प्लैटिनम, मैग्नेटार, पृथ्वियों, the date line, the closing "नर्डलॉजिक डॉट सी ओ".

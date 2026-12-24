@@ -39,3 +39,15 @@ ffprobe: H.264 1080×1920 30 fps yuv420p, AAC stereo 48 kHz, **60.000 s**, 37.1 
 | Polish | 6 | tiny text, sparse recap, caption on bright coins |
 | Realism | 7 | all non-real pictures labelled; own CG Sun/Earth is schematic |
 Commit of the cut: 8b637cc0. Delivered file: 1080x1920 30 fps, 60.000 s, 40.2 MB, -14.1 LUFS, -1.9 dBFS, decodes clean; overlay-lint 0; clip gate 7/7 PASS.
+
+## Rev 6 (25 Dec 2026) independent scores: NOT SHIPPABLE
+| Axis | Score | Note |
+|---|---|---|
+| Hook | 7 | payoff bigger (shock ring, wash) but still in a small panel under four text layers |
+| Story | 7 | g6 and g9 hedged; bridge to heavy elements is only an on-screen chip; g6 step unsourced |
+| Motion | 7 | merge lands on the word; recap cards still; 3 near-threshold motion windows |
+| Voice | 7 | numbers only; never heard |
+| Mix | 7 strict / 8 if earshot accepted | launch-grade 91 %, voice over music median 24.7 / min 13.5 dB, one major (hits 1.98/s) |
+| Polish | 6 | magnetar plate text clipped; many labels < 24 px; empty lower thirds; flash band-clipped |
+| Realism | 7 | all non-real pictures labelled; nebula/Sun artwork weak |
+Cut commit 774c728b. File: 1080x1920 30 fps, 60.000 s, 39.2 MB, -14.1 LUFS, -1.9 dBFS, decodes clean; overlay-lint 0; clip gate 7/7 PASS; Facebook caption 207 chars.
