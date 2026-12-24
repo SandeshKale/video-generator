@@ -64,25 +64,26 @@ def build(ch):          # ch 0 = left, 1 = right: decorrelated pad (phase + 0.35
     return music, arp
 musL, arpL = build(0); musR, arpR = build(1)
 # ---------------- event SFX on the page's own cues ----------------
-sfx = np.zeros(N, 'float32'); ev = []
+sfx = np.zeros(N, 'float32'); hitb = np.zeros(N, 'float32'); ev = []
 def E(t, x, g): put(sfx, x, t, g); ev.append(round(float(t), 2))
 E(.05, sub(1.8), .5); E(.3, bell(880, 1.4), .18)
 for i in range(1, NG):
     a = sa(i); E(a - .12, whoosh(.45), .12)
 E(sa(1) + .35, pop(), .3)
 rate1 = min(1.4, max(.55, 4.9 / (sb(1) - sa(1))))
-for k in range(0, 53, 7): E(sa(1) + (2.9 + .025 * k) / rate1, tick(), .3)                 # beta-decay ticks (every 3rd) on the clip's own timetable
+for k in range(0, 53, 14): E(sa(1) + (2.9 + .025 * k) / rate1, tick(), .3)                 # beta-decay ticks (every 3rd) on the clip's own timetable
 E(W(2, 'सत्रह|17') - .1, pop(), .35); E(W(2, 'तेरह|13') - .1, bell(660, 1.2), .25)
+c0 = W(0, 'टक्कर|टक्क', .1) - .1; E(c0 - 1.0, swell(1.0, 1, 200, 3000), .25); E(c0, crash(1.0), .3); E(c0, sub(1.4), .4)
 a2 = sa(2); flash = W(2, 'टकराए|टकरा') - .05; E(flash - 1.4, swell(1.4, 1, 300, 5000), .3); E(flash, crash(1.4), .35); E(flash, sub(1.8), .5)
 E(W(3, 'सोना') - .15, pop(), .3); E(W(3, 'प्लैटिनम|प्लेटिनम') - .15, pop(), .3)
 E(W(4, 'एक|1') - .1, pop(), .3); E(W(4, 'सैकड़ों|सैकड़') - .2, swell(1.2, 1, 400, 2500), .4)
 for k, w in enumerate(('गैस', 'सूरज', 'अंगूठी')): E(W(5, w) - .2, pop(), .33)
 a6 = sa(6); tn = W(6, 'इकतीस|31')
-for k in range(5): E(a6 + .3 + k * (3.4 / 5) * (1 + .15 * rng.rand()), tick(), .16 + .1 * rng.rand())      # coin clinks while they fall
-for k in range(4): E(tn - .1 + k * 1.3 / 4, tick(), .12)                                                   # odometer ticks
+for k in range(3): E(a6 + .3 + k * (3.4 / 3) * (1 + .15 * rng.rand()), tick(), .16 + .1 * rng.rand())      # coin clinks while they fall
+for k in range(2): E(tn - .1 + k * 1.3 / 2, tick(), .12)                                                   # odometer ticks
 E(W(6, 'अक्षय') - .02, thud(.9), .7); E(W(6, 'अक्षय') - .02, crash(1.0), .25)
 a7 = sa(7); tf = W(7, 'मैग्नेटार', .15) - .2; E(tf - 1.0, swell(1.0, 1, 150, 2000), .35); E(tf, thud(1.0), .5); E(tf, crash(.9), .25); E(tf, sub(1.6), .4)
-te = W(8, 'भेजिए|ये रील', .3) - .25; E(te, bell(880, 2.2), .4); E(te, bell(1320, 2.2), .2)
+te = W(8, 'रील|भेजिए', .3) - .25; E(te, bell(880, 2.2), .4); E(te, bell(1320, 2.2), .2)
 for w in ('लाइक', 'शेयर', 'सब्सक्राइब'): E(W(8, w) - .08, pop(), .38)
 END = GR[-1]['end'] + .35; E(END, thud(1.2), .9); E(END, sub(4.5), 1.0); E(END, bell(587.33, 3.4, 1.0), .5); E(END, bell(880.0, 3.4, 1.0), .3); E(END + .02, crash(1.2), .22)
 # ---------------- duck under voice ----------------
@@ -90,7 +91,8 @@ ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .012
 m_act = uniform_filter1d(act, int(.25 * SR)); m_act = np.maximum(m_act, .9 * uniform_filter1d(maximum_filter1d(act, int(.3 * SR)), int(.15 * SR))); DK = float(os.environ.get('DK', '.9')); duck = 1 - DK * m_act; from scipy.ndimage import maximum_filter1d
 act_h = uniform_filter1d(maximum_filter1d(act, int(.5 * SR)), int(.2 * SR)); arp_duck = 1 - .95 * act_h
 def mkbed(mus, arp): return (mus - .6 * band(mus, 1200, 4500) * m_act) * duck + arp * arp_duck
-bedL = mkbed(musL, arpL); bedR = mkbed(musR, arpR); bed = (bedL + bedR) / 2
+bedL = mkbed(musL, arpL); bedR = mkbed(musR, arpR)
+TT = np.arange(N) / SR; drone = (np.sin(2 * np.pi * 55 * TT) * (.7 + .3 * np.sin(2 * np.pi * TT / 7.0)) * (1 - .5 * m_act) * np.minimum(1, TT / 2.0) * float(os.environ.get('DRN', '.085'))).astype('float32'); bedL = bedL + drone; bedR = bedR + drone; bed = (bedL + bedR) / 2
 from scipy.ndimage import maximum_filter1d
 act_h = uniform_filter1d(maximum_filter1d(act, int(.5 * SR)), int(.2 * SR)); sfx_d = sfx * (1 - .95 * act_h)
 for tt in (W(6, 'अक्षय') - .02,):

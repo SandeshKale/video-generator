@@ -3,10 +3,10 @@
  "true_peak": -2.0,
  "has_voice": true,
  "voice_over_rest_db": {
-  "median": 25.5,
-  "p10": 19.5,
-  "min": 14.1,
-  "n": 195
+  "median": 18.7,
+  "p10": 13.4,
+  "min": 8.8,
+  "n": 201
  },
- "sfx_events": 56
+ "sfx_events": 51
 }

@@ -11,3 +11,5 @@
 Magnetar scene = procedural canvas (no clip). Review file: `qa/semantic-qc/review.json` (self-review; no subagent allowed this session). Contact sheets: `qa/semantic-qc/*/contact-sheet.png`.
 
 **24 Dec update:** `coins.webm` re-rendered at 24 fps (Blender, 576×1024) and encoded at 30 fps by frame duplication (no blending). Scene 5 reuses the 2017 NASA clip as an example and its tag now says "उदाहरण: 2017 की टक्कर". Independent reviewer 2 questioned the Earth, coins, scene-5 and magnetar visuals; see qa/independent-reviews.md. Builder's own PASS verdicts in `qa/semantic-qc/review.json` are therefore not a clearance.
+
+**25 Dec update:** scene 5 now uses our own Blender gas-cloud -> Sun + Earth artwork (`nebula.webm`, `blender/film.py nebula`, 8 s at 24 fps duplicated to 30 fps; tag "CG रेंडर · सौरमंडल बनने की कलाकृति"), replacing the reused 2017 kilonova clip; `n3_band.webm` removed. Clip gate (`scripts/semantic_clip_qc.py`-compatible local copy): 7 of 7 PASS on file sha256.

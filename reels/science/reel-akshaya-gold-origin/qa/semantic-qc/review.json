@@ -1,7 +1,7 @@
 {
  "coins.webm": {
-  "reviewer": "Claude (self-review of contact sheets and fast-second frames, 24 Dec 2026; no subagent allowed this session)",
-  "sha256": "40cc41a90ab0cc2732227ecea14f3fa54b86f9df4fcc9cb7190a69e4134bed71",
+  "reviewer": "Claude (builder self-review of contact sheet + fast-second frames, 25 Dec 2026; an independent reviewer separately questioned the earlier coin and scene-5 visuals)",
+  "sha256": "a3c61c4f91c27c2269b67d34d93d1a38b0a0e2b385ccfee53760b667751f4638",
   "items": {
    "warped_face_hands": {
     "ok": true,
@@ -16,27 +16,27 @@
    "contact_shadows": {
     "ok": true,
     "na": false,
-    "note": "coins show reflections and contact on satin; pile settles"
+    "note": "coins land with reflections and contact on the satin floor, pile settles"
    },
    "physics": {
     "ok": true,
     "na": false,
-    "note": "Blender rigid-body drop, gravity and bounce plausible, coins stack and rest"
+    "note": "Blender rigid-body drop at 24 fps (not blended): gravity, bounce and stacking plausible, no interpenetration seen"
    },
    "likeness_logo_text": {
     "ok": true,
     "na": false,
-    "note": "no logos, no text, no people; no NASA logo in frame"
+    "note": "no text or logos"
    },
    "ultrarealism": {
     "ok": true,
     "na": false,
-    "note": "PBR gold; labelled CG, coins symbolic"
+    "note": "PBR gold, labelled CG; floor edge shows as a dark horizon at the top of frame"
    },
    "temporal_morphing": {
     "ok": true,
     "na": false,
-    "note": "blend ghosting on falling coins reads as motion blur"
+    "note": "frames are duplicated 24->30 fps, no blending, so no double images"
    }
   }
  },
@@ -283,6 +283,47 @@
     "ok": true,
     "na": false,
     "note": "30 fps blend of a 10 fps Cycles render; no morphing, slight ghosting while spinning"
+   }
+  }
+ },
+ "nebula.webm": {
+  "reviewer": "Claude (builder self-review of contact sheet + fast-second frames, 25 Dec 2026; an independent reviewer separately questioned the earlier coin and scene-5 visuals)",
+  "sha256": "d0a4f2f1c55f34fca36f61a933551dace62da71307dab1f8bb76c626b232d3e7",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people or animals in this clip"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people or animals in this clip"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "no ground contact; a gas cloud and a Sun in space, nothing resting on anything"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "particles spiral inward faster toward the centre and flatten into a disc (Kepler-like), Sun ignites after the collapse begins; artwork, not data"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text, no logos"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "stylised CG artwork, labelled \"सौरमंडल बनने की कलाकृति\"; Sun halo is soft but flat, Earth is small and enlarged for visibility"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "smooth analytic motion, no morphing or flicker"
    }
   }
  }

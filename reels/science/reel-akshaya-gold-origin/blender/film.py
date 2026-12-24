@@ -1,6 +1,6 @@
 #!/usr/bin/env /usr/bin/python3
 """Blender hero shots for the Akshaya Tritiya gold-origin reel (bpy 5.x pip module, run with /usr/bin/python3).
-usage: /usr/bin/python3 blender/film.py SHOT OUTDIR W H SAMPLES [FPS=12]    SHOT = ring | nucleus | coins | earth
+usage: /usr/bin/python3 blender/film.py SHOT OUTDIR W H SAMPLES [FPS=12]    SHOT = ring | nucleus | coins | earth | nebula
 Every frame is a pure function of t (ring/nucleus/earth: analytic transforms; coins: a sequentially baked rigid-body drop, same result every run).
 No text in Blender (captions/labels live in the page). Credits: HDRI = Poly Haven CC0 (assets/hdri), Earth = NASA Blue Marble/Black Marble (assets/space)."""
 import bpy, math, os, sys, random
@@ -147,6 +147,45 @@ def shot_earth():
     render_loop(setter)
 
 
+# ------------------------------------------------------------------ NEBULA: an old gas cloud (gold flecks inside) collapses into a young Sun with a small Earth (artwork, not data)
+def shot_nebula():
+    sc = base(None, 1.0, True); sc.cycles.use_denoising = True
+    # tiny star field on the world
+    rng = random.Random(5)
+    ico = bpy.data.meshes.new('pt'); import bmesh; bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0); bm.to_mesh(ico); bm.free()
+    def emat(name, col, st):
+        m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); em = nt.nodes.new('ShaderNodeEmission'); out = nt.nodes.new('ShaderNodeOutputMaterial')
+        em.inputs['Color'].default_value = col; em.inputs['Strength'].default_value = st; nt.links.new(em.outputs[0], out.inputs[0]); return m
+    gas = emat('gas', (0.9, 0.30, 0.07, 1), 0.7); fleck = emat('fleck', (1.0, 0.72, 0.2, 1), 3.2); dust = emat('dust', (0.45, 0.52, 0.85, 1), 0.5)
+    P = []
+    for k in range(2600):
+        r0 = 2.2 + 5.2 * math.sqrt(rng.random()); th0 = rng.uniform(0, 6.283); z0 = rng.uniform(-1, 1) * (0.35 + 0.22 * r0) * rng.choice([1, 1, .6])
+        kind = 'fleck' if rng.random() < .14 else ('dust' if rng.random() < .2 else 'gas'); sz = (0.028 if kind == 'fleck' else 0.04 if kind == 'gas' else 0.022) * rng.uniform(.6, 1.5)
+        o = bpy.data.objects.new('p', ico); o.data.materials.append({'gas': gas, 'fleck': fleck, 'dust': dust}[kind]); sc.collection.objects.link(o); o.scale = (sz, sz, sz); P.append((o, r0, th0, z0))
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=1.0); sun = bpy.context.object; bpy.ops.object.shade_smooth(); sun.data.materials.append(emat('sun', (1.0, 0.5, 0.1, 1), 2.6))
+    sun.visible_shadow = False
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0); halo = bpy.context.object; halo.visible_shadow = False; bpy.ops.object.shade_smooth()
+    hm = bpy.data.materials.new('halo'); hm.use_nodes = True; nt = hm.node_tree; nt.nodes.clear(); em = nt.nodes.new('ShaderNodeEmission'); tr = nt.nodes.new('ShaderNodeBsdfTransparent'); mx = nt.nodes.new('ShaderNodeMixShader'); out = nt.nodes.new('ShaderNodeOutputMaterial')
+    em.inputs['Color'].default_value = (1.0, 0.55, 0.16, 1); em.inputs['Strength'].default_value = 2.2
+    lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.5; inv = nt.nodes.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; pw = nt.nodes.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 2.0; sc2 = nt.nodes.new('ShaderNodeMath'); sc2.operation = 'MULTIPLY'; sc2.inputs[1].default_value = 0.42
+    nt.links.new(lw.outputs['Facing'], inv.inputs[1]); nt.links.new(inv.outputs[0], pw.inputs[0]); nt.links.new(pw.outputs[0], sc2.inputs[0]); nt.links.new(sc2.outputs[0], mx.inputs[0])
+    nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0]); halo.data.materials.append(hm)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=1.0); earth = bpy.context.object; bpy.ops.object.shade_smooth()
+    em_ = bpy.data.materials.new('earth'); em_.use_nodes = True; b = em_.node_tree.nodes['Principled BSDF']; tex = em_.node_tree.nodes.new('ShaderNodeTexImage')
+    tex.image = bpy.data.images.load(os.path.join(REPO, 'assets/space/earth/blue-marble-topo-bathy-5400.jpg')); em_.node_tree.links.new(tex.outputs[0], b.inputs['Base Color']); em_.node_tree.links.new(tex.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 0.55; b.inputs['Roughness'].default_value = 0.7; earth.data.materials.append(em_)
+    light('POINT', (0, 0, 0), 26000, 0.6, (1.0, 0.8, 0.5)); c = cam((0, -17.5, 8.0), (0, 0, 0), lens=42)
+    def setter(t, i):
+        k = t / DUR; cl = ss((k - 0.05) / 0.9)
+        for o, r0, th0, z0 in P:
+            r = r0 * (1 - 0.80 * cl); z = z0 * (1 - 0.92 * cl); om = (2.2 * (5.0 / r0) ** 1.5) * (1 + 2.6 * cl) * 0.5
+            th = th0 + om * t + 1.8 * cl * (5.0 / r0)
+            o.location = (r * math.cos(th), r * math.sin(th), z)
+        ig = ss((k - 0.18) / 0.35); R = 0.05 + 1.25 * ig; sun.scale = (R, R, R) if ig > 0.01 else (0.001,) * 3; halo.scale = (1.9 * R + 0.001,) * 3
+        eg = ss((k - 0.52) / 0.3); ea = 0.12 + 0.10 * t; er = 0.85 * eg + 0.001; earth.scale = (er, er, er); earth.location = (3.65 * math.cos(ea), 3.65 * math.sin(ea), 0.0); earth.rotation_euler[2] = 3.0 * t
+        set_cam(c, (lerp(-2.2, 1.8, ss(k)), lerp(-18.0, -15.5, ss(k)), lerp(8.2, 6.4, ss(k))), (0, 0, 0))
+    render_loop(setter)
+
+
 # ------------------------------------------------------------------ COVER: one still, ring standing with coins resting beside it (not a frame of the reel)
 def shot_cover():
     sc = base('brown_photostudio_02.hdr', 1.3, True)
@@ -162,5 +201,5 @@ def shot_cover():
     c = cam((1.9, -5.2, 2.0), (0.1, 0, 1.0), lens=60, fstop=3.2, focus=5.6)
     sc.render.filepath = f'{OUT}/cover.png'; bpy.ops.render.render(write_still=True); print('cover done')
 
-{'cover': shot_cover, 'ring': shot_ring, 'nucleus': shot_nucleus, 'coins': shot_coins, 'earth': shot_earth}[SHOT]()
+{'cover': shot_cover, 'ring': shot_ring, 'nucleus': shot_nucleus, 'coins': shot_coins, 'earth': shot_earth, 'nebula': shot_nebula}[SHOT]()
 print('done', SHOT)
