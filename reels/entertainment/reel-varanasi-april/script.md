@@ -46,3 +46,6 @@ Question in the first sentence; payoff (official date) by 6 s; reversal (August 
 
 ## Footage plan (missing clips are marked PROXY)
 No Varanasi footage is used (rights: official trailer/glimpse frames are not licensed; Mixkit/Pexels blocked or restricted). Six clips are specified in `clip-prompts.md`; until they exist the cut uses code-motion cards labelled `PROXY — replace with clip N` in the notes only (not on screen). When clips arrive: semantic QC (only PASS enter), swap per slot.
+
+## Build status (24 Dec 2026)
+Voiced, assembled as a proxy cut (all code-drawn, no footage). See `qa/NOTES.md` for gates and the self-review scorecard. Spoken lines match the table above except g5, which now also says the speculated dates ("अटकलें हैं पाँच या बारह अगस्त की").
