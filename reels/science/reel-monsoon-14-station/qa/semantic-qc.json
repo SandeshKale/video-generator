@@ -1,0 +1,6 @@
+{
+ "status": "n/a - no clips exist yet",
+ "reason": "This build is a PROXY CUT made only of code-drawn ink graphics (flow-field streamlines, map, charts); there is no footage, AI or real, so scripts/semantic_clip_qc.py has nothing to check. The 8 owed clips are specified in clip-prompts.md and each must pass the semantic gate (warped faces/hands, floating feet, contact shadows, physics, likeness/logo/text, ultrarealism) before entering assembly.",
+ "clips_checked": 0,
+ "clips_passed": 0
+}

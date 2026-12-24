@@ -1,0 +1,17 @@
+# Owed clips — exact AI-video prompts (Reel: मानसून "आया", ये कौन तय करता है?)
+
+**Why these exist:** the draft in this folder is a PROXY CUT (ink graphics only). The final cut needs real or AI *video* plates (ultrarealistic, motion in every frame, no stills / Ken Burns). The creator generates them (Grok Imagine or similar, 9:16, 6 s, 480×854 or better) and uploads as `monsoon-shotNN.mp4`; every clip then passes `scripts/semantic_clip_qc.py` (only PASS enters assembly) and carries an on-screen "AI वीडियो" tag. Do not ask the generator for text, logos, signboards, faces or crowds: the page draws every label.
+Global style line for every prompt: *photorealistic documentary footage, natural light, handheld-stable camera, 9:16 vertical, no text, no watermark, no logos, no people's faces, real physics (rain falls straight down with gravity, splashes bounce and fade, wind bends plants in one consistent direction).*
+
+| # | Slot (page time) | What it replaces | Prompt |
+|---|---|---|---|
+| 1 | hook 0–5 s | frame 0 coast map + ink rain | Aerial drone shot slowly flying along the Kerala coastline at dawn, dark grey monsoon clouds low over the Arabian Sea, white surf rolling onto a long palm-lined beach, light rain falling in curtains in the distance, coconut palms swaying steadily in one wind direction. Photorealistic, no people, no text. |
+| 2 | 5–12 s | station pins | Close slow-motion shot of a rain gauge (a clear plastic cylinder with a funnel on a post in an open field) catching steady rain, raindrops hitting the funnel rim and splashing, water level slowly rising inside the cylinder. Soft overcast light, shallow depth of field, no text on the gauge. |
+| 3 | 12–18 s | 1 m² tray + bottles | Overhead locked-off shot of a square metal tray on wet ground collecting rain, drops creating expanding ripples, tray slowly filling, puddle ripples overlapping realistically. Photorealistic, grey light, no text. |
+| 4 | 18–24 s | wind + cloud checks | Time-lapse of dense monsoon cloud banks rolling in from the sea over a green coastal village, tall coconut palms bending in a steady westerly wind, tiled roofs and a narrow road with rain starting. No people, no vehicles with readable plates, no text. |
+| 5 | 24–37 s | date charts | (optional inserts behind the chart, dimmed 70%) Slow push through a paddy field in light rain at first-light, rain rings on flooded water between rice seedlings, mist rising. Photorealistic, no people. |
+| 6 | 37–43 s | rain gauge 87% | Macro of rain falling on dry red laterite soil at the first shower: dust puffs from each drop, soil darkening as it soaks, a few drops beading on a green leaf. Real physics: drops accelerate, splash small and fade. |
+| 7 | 43–50 s | front moving north | Slow aerial dolly over farmland with dry fields in the foreground and a wall of grey rain approaching from the horizon, rain curtain edge clearly moving across the land, dust and a few dry leaves blown ahead of it. No people, no text. |
+| 8 | 50–57 s | question card | Tiled Indian roof in the first monsoon rain at dusk, water sheeting off the edge in a steady stream into a courtyard puddle, ripples expanding, warm light from a window glowing out of focus. No people, no text. |
+
+Notes for the generator session: the same cool grey-green grade across all eight (so one grade unifies the cut); avoid repeating a motif within 3 slots; reject any clip where rain falls diagonally against the wind direction of the palms, drops hang or reverse, splash rings expand without drops, or the gauge/tray shows illegible fake text.

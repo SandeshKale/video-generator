@@ -122,7 +122,7 @@ var s1 = H('div', 'src', 'स्रोत: IMD प्रेस विज्ञ�
 // g3: tray and bottles
 var tray = H('div', null, null, 'position:absolute;left:0;top:0;width:1080px;height:1920px'); EL.push({ el: tray, t0: SC.g3[0], t1: SC.g4[0], upd: function (t, e) { e.style.opacity = sceneA('g3', t, .4, .35); } });
 var t3a = T('h', 'एक मीटर × एक मीटर', 'left:150px;top:210px;font-size:60px', SC.g3[0], SC.g4[0], function (t, e) { pop(e, t, WS('g3', 3) - .2); fadeOut(e, t, SC.g4[0]); });
-var t3b = T('n', '2.5 लीटर', 'left:150px;top:1060px;font-size:104px;color:#262C38', SC.g3[0], SC.g4[0], function (t, e) { e.style.opacity = eo(u(t, WS('g3', 10) - .1, WS('g3', 10) + .35)) * (1 - eo(u(t, SC.g4[0] - .3, SC.g4[0]))); e.style.color = '#C83A24'; });
+var t3b = T('n', '2.5 लीटर', 'left:150px;top:1060px;font-size:104px;color:#262C38', SC.g3[0], SC.g4[0], function (t, e) { e.style.opacity = eo(u(t, WS('g3', 11) - .1, WS('g3', 11) + .35)) * (1 - eo(u(t, SC.g4[0] - .3, SC.g4[0]))); e.style.color = '#C83A24'; });
 var t3c = T('i', '1 मिलीमीटर बारिश = हर वर्ग मीटर पर 1 लीटर पानी', 'left:150px;top:1190px;font-size:30px', SC.g3[0], SC.g4[0], function (t, e) { e.style.opacity = eo(u(t, WS('g3', 0) + .3, WS('g3', 0) + .7)) * (1 - eo(u(t, SC.g4[0] - .3, SC.g4[0]))); });
 // g4: checklist cartouche
 var chk = CART('left:150px;top:560px;width:350px;height:228px', SC.g4[0], SC.g5[0], function (t, e) { e.style.opacity = eo(u(t, SC.g4[0] + .1, SC.g4[0] + .5)) * (1 - eo(u(t, SC.g5[0] - .3, SC.g5[0]))); var rows = [WS('g4', 3), WS('g4', 8), WS('g4', 13)]; for (var k = 0; k < 3; k++) { var r = $('ck' + k); if (r) r.style.opacity = eo(u(t, rows[k], rows[k] + .3)); } },
@@ -138,20 +138,20 @@ function RY(k) { return 520 + k * 84; }
 var ttl56 = T('h', 'केरल में मानसून: अनुमान बनाम असल', 'left:150px;top:200px;font-size:48px', SC.g5[0], SC.g7[0], function (t, e) { pop(e, t, SC.g5[0] + .05); fadeOut(e, t, SC.g7[0]); });
 ROWS.forEach(function (r, k) { T('m', String(r[0]), 'left:150px;top:' + (RY(k) - 14) + 'px;font-size:24px', SC.g5[0], SC.g7[0], function (t, e) { var a = k === 5 || k === 3 ? SC.g5[0] + .2 : (WS('g6', 0) - .1 + (k === 6 ? 0 : (k % 5) * .1)); e.style.opacity = eo(u(t, a, a + .25)) * (1 - eo(u(t, SC.g7[0] - .3, SC.g7[0]))); }); });
 [[24, '25 मई'], [32, '1 जून'], [39, '8 जून']].forEach(function (a, k) { T('m', a[1], 'left:' + (DXp(a[0]) - 44) + 'px;top:1100px;width:88px;text-align:center;font-size:22px', SC.g5[0], SC.g7[0], function (t, e) { e.style.opacity = eo(u(t, SC.g5[0] + .1, SC.g5[0] + .5)) * (1 - eo(u(t, SC.g7[0] - .3, SC.g7[0]))); }); });
-var nrm = T('i', 'सामान्य: 1 जून', 'left:' + (DXp(32) - 110) + 'px;top:430px;width:220px;text-align:center;font-size:30px', SC.g5[0], SC.g7[0], function (t, e) { e.style.opacity = eo(u(t, WS('g5', 7), WS('g5', 7) + .35)) * (1 - eo(u(t, SC.g7[0] - .3, SC.g7[0]))); });
+var nrm = T('i', 'सामान्य: 1 जून', 'left:' + (DXp(32) - 110) + 'px;top:430px;width:220px;text-align:center;font-size:30px', SC.g5[0], SC.g7[0], function (t, e) { e.style.opacity = eo(u(t, WS('g5', 8), WS('g5', 8) + .35)) * (1 - eo(u(t, SC.g7[0] - .3, SC.g7[0]))); });
 var br15 = T('n', '15 दिन', 'left:' + (DXp(24) + 70) + 'px;top:1150px;font-size:56px;color:#C83A24', SC.g5[0], SC.g6[0], function (t, e) { e.style.opacity = eo(u(t, WS('g5', 20) + .3, WS('g5', 20) + .7)) * (1 - eo(u(t, SC.g6[0] - .15, SC.g6[0] + .1))); });
-var gap9 = T('n', '9 दिन चूक', 'left:560px;top:1150px;font-size:56px;color:#C83A24', SC.g6[0], SC.g7[0], function (t, e) { e.style.opacity = eo(u(t, WS('g6', 12) + .1, WS('g6', 12) + .5)) * (1 - eo(u(t, SC.g7[0] - .3, SC.g7[0]))); });
+var gap9 = T('n', '9 दिन की चूक', 'left:560px;top:1150px;font-size:56px;color:#C83A24', SC.g6[0], SC.g7[0], function (t, e) { e.style.opacity = eo(u(t, WS('g6', 15) + .1, WS('g6', 15) + .5)) * (1 - eo(u(t, SC.g7[0] - .3, SC.g7[0]))); });
 var s56 = H('div', 'src', 'स्रोत: IMD प्रेस विज्ञप्तियाँ · 2026 की तारीख़: समाचार रिपोर्ट', 'left:150px;top:1290px;font-size:22px'); EL.push({ el: s56, t0: SC.g5[0], t1: SC.g7[0], upd: function (t, e) { e.style.opacity = eo(u(t, SC.g5[0] + .4, SC.g5[0] + .8)) * (1 - eo(u(t, SC.g7[0] - .3, SC.g7[0]))); } });
 // g7: gauge
-var t7 = T('h', 'एल नीनो का साल, 2026', 'left:150px;top:200px;font-size:56px', SC.g7[0], SC.g8[0], function (t, e) { pop(e, t, SC.g7[0] + .05); fadeOut(e, t, SC.g8[0]); });
-var v87 = T('n', '87%', 'left:640px;top:690px;font-size:150px;color:#262C38', SC.g7[0], SC.g8[0], function (t, e) { var k = eo(u(t, WS('g7', 13) - .5, WS('g7', 13) + .6)); e.textContent = Math.round(87 * k) + '%'; e.style.opacity = eo(u(t, SC.g7[0] + .4, SC.g7[0] + .8)) * (1 - eo(u(t, SC.g8[0] - .3, SC.g8[0]))); });
+var t7 = T('h', 'अल नीनो का साल, 2026', 'left:150px;top:200px;font-size:56px', SC.g7[0], SC.g8[0], function (t, e) { pop(e, t, SC.g7[0] + .05); fadeOut(e, t, SC.g8[0]); });
+var v87 = T('n', '87%', 'left:640px;top:690px;font-size:150px;color:#262C38', SC.g7[0], SC.g8[0], function (t, e) { var k = eo(u(t, WS('g7', 8), WS('g7', 12) + .4)); e.textContent = Math.round(87 * k) + '%'; e.style.opacity = eo(u(t, SC.g7[0] + .4, SC.g7[0] + .8)) * (1 - eo(u(t, SC.g8[0] - .3, SC.g8[0]))); });
 var l100 = T('i', 'औसत बारिश = 100', 'left:610px;top:430px;font-size:32px', SC.g7[0], SC.g8[0], function (t, e) { e.style.opacity = eo(u(t, SC.g7[0] + .4, SC.g7[0] + .8)) * (1 - eo(u(t, SC.g8[0] - .3, SC.g8[0]))); });
-var s7 = H('div', 'src', 'स्रोत: IMD मौसम-अंत सारांश, रिपोर्ट के मुताबिक · एल नीनो: NOAA CPC', 'left:150px;top:1290px;font-size:22px'); EL.push({ el: s7, t0: SC.g7[0], t1: SC.g8[0], upd: function (t, e) { e.style.opacity = eo(u(t, SC.g7[0] + .5, SC.g7[0] + .9)) * (1 - eo(u(t, SC.g8[0] - .3, SC.g8[0]))); } });
+var s7 = H('div', 'src', 'स्रोत: IMD मौसम-अंत सारांश, रिपोर्ट के मुताबिक · अल नीनो: NOAA CPC', 'left:150px;top:1290px;font-size:22px'); EL.push({ el: s7, t0: SC.g7[0], t1: SC.g8[0], upd: function (t, e) { e.style.opacity = eo(u(t, SC.g7[0] + .5, SC.g7[0] + .9)) * (1 - eo(u(t, SC.g8[0] - .3, SC.g8[0]))); } });
 // g8: onset front north
-var kl = T('h', 'केरल: मानसून आया', 'left:200px;top:1085px;font-size:44px', SC.g8[0], SC.g9[0], function (t, e) { pop(e, t, SC.g8[0] + .05); fadeOut(e, t, SC.g9[0]); });
+var kl = T('h', 'केरल: मानसून आया', 'left:200px;top:1190px;font-size:44px', SC.g8[0], SC.g9[0], function (t, e) { pop(e, t, SC.g8[0] + .05); fadeOut(e, t, SC.g9[0]); });
 var vlg = T('h', 'आपका गाँव?', 'left:640px;top:420px;font-size:56px', SC.g8[0], SC.g9[0], function (t, e) { e.style.opacity = eo(u(t, WS('g8', 5) - .1, WS('g8', 5) + .3)) * (1 - eo(u(t, SC.g9[0] - .3, SC.g9[0]))); });
 var wk = T('i', 'हफ़्ते', 'left:420px;top:760px;font-size:44px', SC.g8[0], SC.g9[0], function (t, e) { e.style.opacity = eo(u(t, WS('g8', 15) - .1, WS('g8', 15) + .3)) * (1 - eo(u(t, SC.g9[0] - .3, SC.g9[0]))); });
-var s8 = H('div', 'src', 'योजनाकार चित्र: उत्तर की तारीख़ें नहीं दी गई, IMD का नक्शा देखें', 'left:150px;top:1290px;font-size:22px'); EL.push({ el: s8, t0: SC.g8[0], t1: SC.g9[0], upd: function (t, e) { e.style.opacity = eo(u(t, SC.g8[0] + .4, SC.g8[0] + .8)) * (1 - eo(u(t, SC.g9[0] - .3, SC.g9[0]))); } });
+var s8 = H('div', 'src', 'सांकेतिक चित्र: उत्तर भारत की तारीख़ें नहीं दी गई हैं, IMD का नक्शा देखें', 'left:150px;top:1290px;font-size:22px'); EL.push({ el: s8, t0: SC.g8[0], t1: SC.g9[0], upd: function (t, e) { e.style.opacity = eo(u(t, SC.g8[0] + .4, SC.g8[0] + .8)) * (1 - eo(u(t, SC.g9[0] - .3, SC.g9[0]))); } });
 // g9: question bubble, then end card
 var q9 = CART('left:170px;top:360px;width:740px;height:210px', SC.g9[0], 57.6, function (t, e) { pop(e, t, SC.g9[0] + .05); fadeOut(e, t, 57.6); }, '<div class="h" style="font-size:54px;padding:36px 36px 0;line-height:1.25">आपके यहाँ पहली बारिश <span style="color:#C83A24">कब</span> गिरी थी?</div>');
 var END0 = 57.35;
@@ -159,7 +159,7 @@ var card = H('div', null, null, 'left:0;top:0;width:1080px;height:1500px'); card
 var rng = H('div', null, null, 'position:absolute;left:358px;top:330px;width:364px;height:364px;border-radius:50%;background:#10141c;border:12px solid #C83A24;box-shadow:0 0 0 6px #262C38;overflow:hidden', card); H('img', null, null, 'width:100%;height:100%;object-fit:cover;display:block', rng).src = 'nerdlogic-logo.jpg';
 H('div', 'm', 'nerdlogic.co', 'position:absolute;left:150px;top:775px;width:780px;text-align:center;font-size:62px;white-space:nowrap', card);
 var brow = H('div', null, null, 'position:absolute;left:150px;top:900px;width:780px;height:100px;display:flex;justify-content:center;gap:24px', card); var BT = [];
-[['लाइक', 190], ['शेयर', 190], ['सब्सक्राइब', 300]].forEach(function (b, i) { BT.push(H('div', 'h', b[0], 'width:' + b[1] + 'px;height:100px;box-sizing:border-box;border:4px double #262C38;border-radius:8px;padding-top:10px;text-align:center;font-size:44px;background:' + (i === 2 ? '#C83A24;color:#ECE0C4' : '#ECE0C4') + ';white-space:nowrap', brow)); });
+[['लाइक', 190], ['शेयर', 190], ['सब्सक्राइब', 300]].forEach(function (b, i) { BT.push(H('div', 'h', b[0], 'width:' + b[1] + 'px;height:100px;box-sizing:border-box;border:4px double #262C38;border-radius:8px;padding-top:24px;text-align:center;font-size:44px;background:' + (i === 2 ? '#C83A24;color:#ECE0C4' : '#ECE0C4') + ';white-space:nowrap', brow)); });
 var drop9 = []; EL.push({ el: card, t0: END0, t1: DUR + .1, upd: function (t, e) { e.style.opacity = eo(u(t, END0, END0 + .2)); rng.style.transform = 'scale(' + (.88 + .12 * eb(u(t, END0, END0 + .5)) + .012 * Math.sin(t * 3)) + ')'; BT.forEach(function (b, k) { var q = ((t - END0) % 1.8) / .6 - k, p = q >= 0 && q < 1 ? Math.sin(q * Math.PI) : 0; b.style.transform = 'scale(' + (1 + .1 * p) + ')'; }); } });
 
 /* ---------- canvas draw per frame ---------- */
@@ -169,11 +169,11 @@ function drawDates(t) {   // g5-g7 chart
   cx.save(); cx.globalAlpha = A;
   cx.strokeStyle = 'rgba(38,44,56,.5)'; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(DX0, 1075); cx.lineTo(DX1, 1075); cx.stroke();
   for (var d = 20; d <= 41; d++) { cx.beginPath(); cx.moveTo(DXp(d), 1075); cx.lineTo(DXp(d), 1075 + (d % 5 === 0 ? 14 : 7)); cx.stroke(); }
-  var nx = DXp(32), nk = eo(u(t, WS('g5', 7) - .1, WS('g5', 7) + .4)); cx.setLineDash([8, 8]); cx.strokeStyle = 'rgba(38,44,56,.8)'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(nx, 480); cx.lineTo(nx, 480 + 600 * nk); cx.stroke(); cx.setLineDash([]);
+  var nx = DXp(32), nk = eo(u(t, WS('g5', 8) - .1, WS('g5', 8) + .4)); cx.setLineDash([8, 8]); cx.strokeStyle = 'rgba(38,44,56,.8)'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(nx, 480); cx.lineTo(nx, 480 + 600 * nk); cx.stroke(); cx.setLineDash([]);
   ROWS.forEach(function (r, k) {
     var y = RY(k), t6 = WS('g6', 0) - .1; var rowA = (k === 5 || k === 3) ? eo(u(t, SC.g5[0] + .2, SC.g5[0] + .5)) : eo(u(t, t6 + (k === 6 ? 0 : (k % 5) * .1), t6 + .35 + (k % 5) * .1));
     cx.globalAlpha = A * rowA * .5; cx.strokeStyle = 'rgba(38,44,56,.35)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(DX0, y); cx.lineTo(DX1, y); cx.stroke(); cx.globalAlpha = A;
-    var showA = k === 5 ? eo(u(t, WS('g5', 15) - .15, WS('g5', 15) + .3)) : k === 3 ? eo(u(t, WS('g5', 22) - .15, WS('g5', 22) + .3)) : k === 6 ? eo(u(t, WS('g6', 13) - .15, WS('g6', 13) + .3)) : eo(u(t, t6 + .25 + (k % 5) * .12, t6 + .6 + (k % 5) * .12));
+    var showA = k === 5 ? eo(u(t, WS('g5', 15) - .15, WS('g5', 15) + .3)) : k === 3 ? eo(u(t, WS('g5', 22) - .15, WS('g5', 22) + .3)) : k === 6 ? eo(u(t, WS('g6', 14) - .15, WS('g6', 14) + .3)) : eo(u(t, t6 + .25 + (k % 5) * .12, t6 + .6 + (k % 5) * .12));
     var showF = k === 6 ? eo(u(t, WS('g6', 3) - .15, WS('g6', 3) + .3)) : showA;
     var err = Math.abs(r[1] - r[2]), big = err > 4;
     if (k === 6) { cx.fillStyle = 'rgba(38,44,56,.13)'; cx.fillRect(DXp(r[2] - 4), y - 17, DXp(r[2] + 4) - DXp(r[2] - 4), 34 * showF); }   // forecast +/- 4 days
@@ -185,7 +185,7 @@ function drawDates(t) {   // g5-g7 chart
   // 15-day bracket under axis (24 May .. 8 Jun) in g5
   var bk = eo(u(t, WS('g5', 20) + .2, WS('g5', 20) + .6)) * (1 - eo(u(t, SC.g6[0] - .15, SC.g6[0] + .1)));
   if (bk > 0) { cx.globalAlpha = A * bk; cx.strokeStyle = '#C83A24'; cx.lineWidth = 3; var bx0 = DXp(24), bx1 = DXp(24 + (39 - 24) * bk); cx.beginPath(); cx.moveTo(bx0, 1135); cx.lineTo(bx0, 1148); cx.lineTo(bx1, 1148); cx.lineTo(bx1, 1135); cx.stroke(); }
-  var gk = eo(u(t, WS('g6', 12) + .1, WS('g6', 12) + .5));
+  var gk = eo(u(t, WS('g6', 15) + .1, WS('g6', 15) + .5));
   if (gk > 0) { cx.globalAlpha = A * gk; cx.strokeStyle = '#C83A24'; cx.lineWidth = 3; var g0 = DXp(26), g1 = DXp(26 + 9 * gk), yy = RY(6) + 42; cx.beginPath(); cx.moveTo(g0, yy - 10); cx.lineTo(g0, yy); cx.lineTo(g1, yy); cx.lineTo(g1, yy - 10); cx.stroke(); }
   cx.restore();
 }
@@ -195,6 +195,12 @@ function drawTray(t) {   // g3: 1 m x 1 m tray (perspective) filled by 2.5 one-l
   var fill = eo(u(t, WS('g3', 9) - .4, WS('g3', 10) + .5));
   cx.beginPath(); P.forEach(function (p, k) { if (k) cx.lineTo(p[0], p[1]); else cx.moveTo(p[0], p[1]); }); cx.closePath(); cx.fillStyle = 'rgba(62,82,92,' + (.08 + .36 * fill) + ')'; cx.fill(); cx.strokeStyle = INK; cx.lineWidth = 4; cx.stroke();
   cx.fillStyle = INK; cx.font = '600 22px PM'; cx.textAlign = 'center'; cx.fillText('1 मीटर', 540, 765); cx.save(); cx.translate(130, 895); cx.rotate(-Math.PI / 2 * .0); cx.fillText('1 मीटर', 0, 0); cx.restore();
+  for (var q = 0; q < 14; q++) {   // rain landing in the tray: a falling streak, then a ripple ring (pure function of t)
+    var per = 1.15 + .35 * hash(q * 3.7), ph = ((t + hash(q * 7.1) * 3) % per) / per, uu = .08 + .84 * hash(q * 1.9 + Math.floor((t + hash(q * 7.1) * 3) / per) * .37), vv = .12 + .76 * hash(q * 5.3 + Math.floor((t + hash(q * 7.1) * 3) / per) * .73);
+    var rx = (250 + 580 * uu) + ((160 + 760 * uu) - (250 + 580 * uu)) * vv, ry = 780 + 230 * vv;
+    if (ph < .2) { var fy = ry - 150 * (1 - ph / .2); cx.strokeStyle = 'rgba(38,44,56,.55)'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(rx, fy - 22); cx.lineTo(rx, fy); cx.stroke(); }
+    else { var rp = (ph - .2) / .8; cx.strokeStyle = 'rgba(38,44,56,' + (.6 * (1 - rp)).toFixed(3) + ')'; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(rx, ry, 5 + 34 * rp * (.55 + vv * .6), (5 + 34 * rp * (.55 + vv * .6)) * .38, 0, 0, 7); cx.stroke(); }
+  }
   for (var b = 0; b < 3; b++) {   // two full bottles and one half
     var bx = 250 + b * 190, lvl = b < 2 ? 1 : .5, pour = eo(u(t, WS('g3', 9) - .5 + b * .35, WS('g3', 9) + .1 + b * .35)), rem = 1 - pour;
     var by = 420; cx.strokeStyle = INK; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(bx - 40, by + 250); cx.lineTo(bx - 40, by + 90); cx.quadraticCurveTo(bx - 40, by + 50, bx - 18, by + 40); cx.lineTo(bx - 18, by); cx.lineTo(bx + 18, by); cx.lineTo(bx + 18, by + 40); cx.quadraticCurveTo(bx + 40, by + 50, bx + 40, by + 90); cx.lineTo(bx + 40, by + 250); cx.closePath(); cx.stroke();
@@ -206,12 +212,14 @@ function drawTray(t) {   // g3: 1 m x 1 m tray (perspective) filled by 2.5 one-l
 }
 function drawGauge(t) {   // g7: rain gauge cylinder
   var A = sceneA('g7', t, .35, .3); if (A <= 0) return; cx.save(); cx.globalAlpha = A;
-  var gx = 330, gt = 430, gh = 640, k = eo(u(t, WS('g7', 13) - .5, WS('g7', 13) + .6));
+  var gx = 330, gt = 430, gh = 640, k = eo(u(t, WS('g7', 8), WS('g7', 12) + .4));
   cx.strokeStyle = INK; cx.lineWidth = 4; cx.strokeRect(gx - 70, gt, 140, gh);
   cx.fillStyle = 'rgba(62,82,92,.5)'; var fh = gh * .87 * k; cx.fillRect(gx - 66, gt + gh - fh, 132, fh);
   cx.strokeStyle = INK; cx.lineWidth = 2; for (var i = 0; i <= 10; i++) { var y = gt + gh - gh * i / 10 * 1; cx.beginPath(); cx.moveTo(gx - 70, y); cx.lineTo(gx - 70 + (i % 5 === 0 ? 30 : 16), y); cx.stroke(); }
   cx.setLineDash([9, 7]); cx.strokeStyle = 'rgba(38,44,56,.85)'; cx.lineWidth = 2.4; cx.beginPath(); cx.moveTo(gx - 70, gt); cx.lineTo(gx + 270, gt); cx.stroke(); cx.setLineDash([]);
   cx.strokeStyle = '#C83A24'; cx.lineWidth = 3.5; var ly = gt + gh - gh * .87 * k; cx.beginPath(); cx.moveTo(gx - 70, ly); cx.lineTo(gx + 270, ly); cx.stroke();
+  cx.strokeStyle = 'rgba(38,44,56,.7)'; cx.lineWidth = 2.5; cx.beginPath(); for (var wx = -66; wx <= 66; wx += 6) { var wy = ly + 3.5 * Math.sin(wx / 11 + t * 3.2); if (wx === -66) cx.moveTo(gx + wx, wy); else cx.lineTo(gx + wx, wy); } cx.stroke();
+  for (var d = 0; d < 7; d++) { var pp = ((t * .9 + d / 7) % 1), dx = gx - 52 + 104 * hash(d * 2.3 + Math.floor(t * .9 + d / 7) * .41), dy = gt - 160 + (ly - gt + 160) * pp; cx.strokeStyle = 'rgba(38,44,56,.55)'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(dx, dy - 20); cx.lineTo(dx, dy); cx.stroke(); }
   cx.restore();
 }
 function drawFront(t) {   // g8: the onset front climbs from Kerala; schematic, no dates
@@ -233,6 +241,16 @@ function drawCells(t, a) {   // g4: satellite cloud cells darken
   if (a <= 0) return; var k = eo(u(t, WS('g4', 13) - .2, WS('g4', 16) + .8));
   cx.save(); for (var r = 0; r < 9; r++) for (var c = 0; c < 6; c++) { var x = 150 + c * 58, y = 872 + r * 38, d = hash(r * 7 + c * 13); cx.fillStyle = 'rgba(38,44,56,' + (a * (.05 + .5 * k * (.4 + .6 * (1 - Math.abs(c - 3) / 4)) * (.7 + .3 * Math.sin(t * 1.4 + d * 6)))).toFixed(3) + ')'; cx.fillRect(x, y, 50, 30); } cx.restore();
 }
+function drawAsk(t, A) {   // g9: first-rain ripples + a month strip with a sweeping marker (schematic: "when did yours fall?")
+  if (A <= 0) return; cx.save(); cx.globalAlpha = A;
+  for (var k = 0; k < 4; k++) { var ph = ((t * .42 + k / 4) % 1), r = 36 + 330 * ph; cx.strokeStyle = 'rgba(38,44,56,' + (.55 * (1 - ph)).toFixed(3) + ')'; cx.lineWidth = 3 - 1.6 * ph; cx.beginPath(); cx.ellipse(540, 900, r, r * .42, 0, 0, 7); cx.stroke(); }
+  cx.fillStyle = '#C83A24'; cx.beginPath(); cx.arc(540, 900, 14 + 3 * Math.sin(t * 5), 0, 7); cx.fill();
+  cx.strokeStyle = INK; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(190, 1160); cx.lineTo(890, 1160); cx.stroke();
+  cx.fillStyle = INK; cx.font = '800 34px MKd'; cx.textAlign = 'center';
+  [['मई', 290], ['जून', 540], ['जुलाई', 790]].forEach(function (m) { cx.fillText(m[0], m[1], 1218); cx.beginPath(); cx.moveTo(m[1], 1148); cx.lineTo(m[1], 1172); cx.stroke(); });
+  var mx = 540 + 340 * Math.sin(t * 1.05); cx.fillStyle = '#C83A24'; cx.beginPath(); cx.moveTo(mx, 1146); cx.lineTo(mx - 14, 1118); cx.lineTo(mx + 14, 1118); cx.closePath(); cx.fill();
+  cx.restore();
+}
 function drawFrame(t) {
   cx.drawImage(PAPERC, 0, 0);
   var mapA = 1 - sceneA('g3', t, .4, .35) * (t >= SC.g3[0] && t < SC.g4[0] ? 1 : 0); var inMapScene = inS('g1', t) || inS('g2', t) || inS('g4', t);
@@ -242,7 +260,9 @@ function drawFrame(t) {
   var W = .35 + .65 * eo(u(t, WS('g4', 8) - .3, WS('g4', 11) + .6)); if (t < WS('g4', 0)) W = .35 + .08 * eo(u(t, 0, 8));
   if (mA > 0) { drawMap(mA); drawFlow(t, W, mA, true); drawRain(t, mA * (t < WS('g2', 3) ? 1 : t < SC.g3[0] ? .35 : inS('g4', t) ? .2 : 0)); drawCells(t, inS('g4', t) ? mA : 0); drawPins(t, mA); }
   else if (inS('g8', t)) { var a8 = sceneA('g8', t, .3, .3); drawFlow(t, .7, .5 * a8, false); }
-  else if (inS('g9', t) || t >= SC.g9[0]) { var a9 = t < END0 ? sceneA('g9', t, .3, .01) : 1 - eo(u(t, END0, END0 + .3)); drawRain(t, .8 * a9 * (t < END0 + .3 ? 1 : 0)); }
+  else if (inS('g9', t) || t >= SC.g9[0]) { var a9 = t < END0 ? sceneA('g9', t, .3, .01) : 1 - eo(u(t, END0, END0 + .3)); drawRain(t, .8 * a9 * (t < END0 + .3 ? 1 : 0)); drawAsk(t, a9 * (t < END0 + .3 ? 1 : 0)); }
+  var amb = (inS('g3', t) ? sceneA('g3', t, .35, .3) : 0) + (inS('g5', t) ? sceneA('g5', t, .35, .01) : 0) + (inS('g6', t) ? 1 : 0) + (inS('g7', t) ? sceneA('g7', t, .35, .3) : 0);
+  if (amb > 0 && !(mA > 0)) { drawFlow(t, .5, .2 * Math.min(1, amb), false); drawRain(t, .35 * Math.min(1, amb)); }
   if (!(mA > 0)) pinEls.forEach(function (e) { e.style.display = 'none'; });
   drawTray(t); drawDates(t); drawGauge(t); drawFront(t);
 }

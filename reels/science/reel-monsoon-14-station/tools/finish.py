@@ -45,14 +45,13 @@ sfx = np.zeros(N, 'float32')
 # rain bed: band-limited noise, soft, swelling in the first scene and the end card (the proxy has no footage, so the sound carries the place)
 rng = np.random.RandomState(7); rain = band(rng.randn(N).astype('float32'), 1800, 7500); rain = rain / (np.abs(rain).max() + 1e-9)
 rain_env = (.55 + .45 * np.sin(np.arange(N) / SR * .9)) * (np.minimum(1, np.arange(N) / (SR * 1.5)))
-put(music, (rain * rain_env * .06).astype('float32'), 0, 1.0)
+put(music, (rain * rain_env * .045).astype('float32'), 0, 1.0)
 _ve = np.abs(voice); _av = uniform_filter1d(_ve, int(.05 * SR)) > _ve.max() * .012
 ORD = [g for g in ORDER]
 for gi, g in enumerate(ORD[1:], 1):          # scene hand-over: soft tap just before each scene (not on a word), whoosh only when quiet
     t_c = G[g]['start']; seg = _av[int((t_c - .35) * SR):int((t_c + .15) * SR)]; busy = seg.mean() > .25
-    put(sfx, fx['pro_tap_soft'], t_c - .07, .05 if busy else .16)
+    put(sfx, fx['pro_tap_soft'], t_c - .12, .015 if busy else .16)
     if not busy and gi % 2: put(sfx, fx['whoosh_fast_crisp'], t_c - .28, .07)
-put(sfx, fx['pro_shimmer_m2'], .05, .22)                                          # hook: first drops
 for i in range(14): put(sfx, fx['hover_tick_mid'], wt('g1', 13) + .1 + i * .1, .10)   # 14 pins light up, one tick each
 put(sfx, fx['mallet_marimba'], wt('g2', 13), .30)                                 # "9 jagah"
 put(sfx, fx['pro_pop_in_round'], wt('g3', 10) + .05, .20)                         # 2.5 litres
@@ -63,7 +62,7 @@ put(sfx, fx['fit_bell_small_bell'], wt('g7', 13) + .3, .22)                     
 put(sfx, fx['pro_shimmer_m2'], wt('g9', 0), .25)                                  # the question
 put(sfx, fx['logo_sting_soft_bloom'], 57.4, .5)                                   # end card
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .012).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
-m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .78 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
+m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .86 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
 sfx_d = sfx * (1 - .985 * np.minimum(1, 2.2 * uniform_filter1d(act, int(.12 * SR)))); sfx_d[int((G[ORDER[-1]]['end'] + .2) * SR):] = sfx[int((G[ORDER[-1]]['end'] + .2) * SR):]
 d = int(.012 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
 mixL = voice + .19 * (.6 * bed + .4 * bR) + .55 * sfx_d; mixR = voice + .19 * (.4 * bed + .6 * bR) + .55 * sfx_d

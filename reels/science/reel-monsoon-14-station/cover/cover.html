@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MKd;src:url(../site/fonts/mukta-devanagari-800-normal.woff2)}
+@font-face{font-family:MKl;src:url(../site/fonts/mukta-latin-800-normal.woff2)}
+@font-face{font-family:PM;src:url(../site/fonts/ibm-plex-mono-latin-600-normal.woff2)}
+html,body{margin:0;background:#ECE0C4}
+#c{position:relative;width:1080px;height:1920px;background:#ECE0C4;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+.t{position:absolute;left:0;width:1080px;text-align:center;font-family:MKd,MKl,sans-serif;font-weight:800;color:#262C38;line-height:1}
+.badge{position:absolute;left:150px;top:420px;font-family:PM,monospace;font-weight:600;font-size:30px;color:#262C38;background:#ECE0C4;border:3px solid #262C38;padding:6px 16px}
+</style></head><body><div id="c"><canvas id="cv" width="1080" height="1920"></canvas>
+<div class="badge">IMD · 14 STATIONS · 2.5 mm</div>
+<div class="t" style="top:520px;font-size:430px;color:#C83A24;letter-spacing:-.02em">14</div>
+<div class="t" style="top:960px;font-size:128px">मानसून कब</div>
+<div class="t" style="top:1110px;font-size:128px">आया?</div>
+</div>
+<script>
+function hash(n){var x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+var cx=document.getElementById('cv').getContext('2d');
+cx.fillStyle='#ECE0C4';cx.fillRect(0,0,1080,1920);
+for(var i=0;i<3200;i++){var x=hash(i)*1080,y=hash(i+9)*1920,l=6+hash(i+3)*26,a=hash(i+5)*Math.PI;cx.strokeStyle='rgba(112,92,58,'+(.03+.05*hash(i+7)).toFixed(3)+')';cx.lineWidth=.8;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);cx.stroke();}
+// streamlines: westerly flow that bends north over a "coast" at x~620
+function coastX(y){return 640+90*Math.sin(y/420);}
+function f(x,y){var d=x-coastX(y),k=d>0?1/(1+d/170):1;return [ (1+.12*Math.sin(y/130))*k, -.16*Math.sin(x/210+y/300)-(d>0?.55*Math.exp(-Math.abs(d-150)/120):.05*Math.exp(d/160)) ];}
+var RAMP=['#262C38','#2C3A4A','#3E525C','#705C3A','#9E6828','#C46C26','#C83A24'];
+for(var gy=60;gy<1900;gy+=34)for(var gx=-60;gx<1100;gx+=34){
+  var sx=gx+(hash(gx*.13+gy*.71)-.5)*30,sy=gy+(hash(gx*.37+gy*.19)-.5)*30,p=[sx,sy],pts=[p],m=0;
+  for(var s=0;s<40;s++){var v=f(p[0],p[1]),l=Math.hypot(v[0],v[1]);m=l;p=[p[0]+v[0]/l*9,p[1]+v[1]/l*9];pts.push(p);}
+  var q=[sx,sy],bk=[];for(var s2=0;s2<40;s2++){var w=f(q[0],q[1]),l2=Math.hypot(w[0],w[1]);q=[q[0]-w[0]/l2*9,q[1]-w[1]/l2*9];bk.unshift(q);}
+  pts=bk.concat(pts);
+  var dd=Math.abs(sy-1000); var col=RAMP[Math.min(6,Math.floor((1-Math.min(1,Math.abs(sx-coastX(sy))/700))*4+hash(gx+gy)*2))];
+  cx.strokeStyle='rgba(38,44,56,.10)';cx.lineWidth=1.2;cx.beginPath();pts.forEach(function(a,k){if(k)cx.lineTo(a[0],a[1]);else cx.moveTo(a[0],a[1]);});cx.stroke();
+  var a0=Math.floor(hash(gx*3+gy)*60),a1=a0+14;cx.strokeStyle=col;cx.globalAlpha=.8;cx.lineWidth=3;cx.lineCap='round';cx.beginPath();for(var k=a0;k<a1&&k<pts.length;k++){if(k===a0)cx.moveTo(pts[k][0],pts[k][1]);else cx.lineTo(pts[k][0],pts[k][1]);}cx.stroke();cx.globalAlpha=1;
+}
+// paper scrim behind the type so it stays squint-readable
+var g=cx.createRadialGradient(540,860,100,540,860,620);g.addColorStop(0,'rgba(236,224,196,.97)');g.addColorStop(.7,'rgba(236,224,196,.9)');g.addColorStop(1,'rgba(236,224,196,0)');cx.fillStyle=g;cx.fillRect(0,300,1080,1200);
+// 14 dots along the coast
+for(var k=0;k<14;k++){var y=1330+0, x=150+k*60; }
+</script></body></html>

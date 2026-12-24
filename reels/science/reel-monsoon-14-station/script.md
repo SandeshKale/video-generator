@@ -28,12 +28,12 @@ Union Budget (ledger slips over AI footage, variable cuts on word onsets, 3 char
 | g4 | Two more checks: westerly wind, dense cloud on satellite | **Therefore** date is a judgement of three things | so how much does the date vary? |
 | g5 | Normal 1 June; 2025: 24 May, 2023: 8 June (15 days apart) | **But** the forecast is hard too | how good is the forecast? |
 | g6 | 2026: forecast 26 May ±4, actual 4 June (9 days late) | **And** that year... | what kind of year? |
-| g7 | An El Niño year; season at 87% of normal | **But** Kerala is not your village | when does it reach me? |
+| g7 | The year was El Niño; season at 87% of normal | **But** Kerala is not your village | when does it reach me? |
 | g8 | Kerala onset is not your field; north India takes weeks | **So** your own first rain is the real date | ask the viewer |
 | g9 | CTA + loop: "when did your first rain fall?" | loop to hook: rain ≠ monsoon | |
 Mini-payoff at ~25 s (the 15-day swing), second at ~36 s (the 9-day miss), loop = the closing question echoes the hook (rain vs "arrived").
 
-## Script (162 words, `script.json` is the source of truth)
+## Script (162 spoken words, final voice timings in `site/timing.js`; "पिछले साल" = 2026 because the clone mangled the spoken year; the year is on screen, `script.json` is the source of truth)
 | time (target) | line (Hindi, as shown) | picture | families |
 |---|---|---|---|
 | 0.0-5.5 | केरल में बारिश हो जाए, तब भी मानसून आया नहीं माना जाता। सरकार 14 जगह की बारिश गिनती है। | frame 0: printed coast map, ink rain, headline; 14 pins light on "14" | map + streamlines, kinetic type |
@@ -41,8 +41,8 @@ Mini-payoff at ~25 s (the 15-day swing), second at ~36 s (the 9-day miss), loop 
 | 12-18 | 2.5 मिलीमीटर मतलब क्या? 1 मीटर बाई 1 मीटर ज़मीन पर, 2.5 लीटर पानी। | 1 m² tray in perspective; 2 full + 1 half 1-litre bottles pour in | physical unit object |
 | 18-24 | बारिश के साथ दो जाँच और होती हैं। हवा पश्चिम से बहे, और सैटेलाइट में घने बादल दिखें। | westerly streamlines strengthen toward the coast; cloud-cell grid darkens | flow field |
 | 24-31 | इसीलिए तारीख़ हर साल बदलती है। सामान्य तारीख़ 1 जून है। पर 2025 में मानसून 24 मई को आया, और 2023 में 8 जून को। | date axis, normal marker, two dots, "15 दिन" bracket | dot plot |
-| 31-37 | 2026 में अनुमान 26 मई का था, 4 दिन आगे पीछे। मानसून आया 4 जून को। | 7-year forecast vs actual rows build; 2026 band and the 9-day gap in vermilion | dot plot |
-| 37-43 | वो साल एल नीनो का था, और पूरे मौसम में बारिश औसत की 87 प्रतिशत रही। | gauge: 87 of 100 | gauge |
+| 33-39 | पिछले साल अनुमान 26 मई का था, 4 दिन आगे पीछे। पर मानसून आया 4 जून को। | 7-year forecast vs actual rows build; 2026 band and the 9-day gap in vermilion | dot plot |
+| 39-44 | अल नीनो वाला साल था, और पूरे मौसम में बारिश औसत की 87 प्रतिशत रही। | gauge: 87 of 100 | gauge |
 | 43-50 | और केरल में आया, मतलब आपके गाँव में आया नहीं। उत्तर भारत तक पहुँचने में हफ़्ते लग जाते हैं। | onset front line travelling north from Kerala, week ticks | map + front |
 | 50-58 | आपके यहाँ पहली बारिश कब गिरी थी? कमेंट में बताओ। लाइक, शेयर, सब्सक्राइब, nerdlogic.co | comment bubble, then end card (nerdlogic logo) at 57.5 s | type, end card |
 Asset families in the proxy: map/streamline engine, data objects (pins, tray+bottles, dot plot, gauge), kinetic type, audio (cloned voice, score, SFX) = 4 of the 5-6 required; **the real/AI footage families (rain footage, Blender plates) are the owed clips**. This is stated, not hidden.
