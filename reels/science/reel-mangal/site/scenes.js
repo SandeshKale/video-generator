@@ -10,13 +10,15 @@ function halo(par, cx, cy, r1, r2) { var g = S('g', {}, par); S('circle', { cx: 
 function lbl(par, x, y, txt, sz, col, anchor, wt) { var e = S('text', { x: x, y: y, fill: col || C.chalk, 'font-size': sz || 30, 'text-anchor': anchor || 'middle', 'font-family': "'Khd','NotoD'", 'font-weight': wt || 700 }, par); e.textContent = txt; return e; }
 function mlbl(par, x, y, txt, sz, col, anchor) { var e = S('text', { x: x, y: y, fill: col || C.mist, 'font-size': sz || 24, 'text-anchor': anchor || 'start', 'font-family': "'Mono','NotoD'", 'letter-spacing': '.04em' }, par); e.textContent = txt; return e; }
 function ptr(e, a, vis) { e.setAttribute('opacity', vis == null ? a : vis); }
+var HV = (typeof window.HOOKV === 'number') ? window.HOOKV : 0;   // hook variant: 0 shipped, 1 open-loop headline, 2 = 1 + radar pings
 var LX0 = 210, LX1 = 858;   // true-scale lane: Earth centre -> Mars centre = 101,415,244 km
 var KM = 101415244, MOON = 384400;
 
 // ===================== 1. the red dot is not a star (g1) =====================
 shot(0, function () { return gs('g2'); }, function (el, s) {
   eyebrow(el, 'LOG 01 · कल रात');
-  var h1 = head(el, 216, 'सितारा नहीं।', 120, C.chalk), hm = head(el, 352, 'मंगल।', 150, C.rust); hm.setAttribute('data-ov', '1');
+  var h1 = head(el, 216, HV ? 'वो लाल बिंदु' : 'सितारा नहीं।', 120, C.chalk), hm = head(el, 352, HV ? 'सितारा?' : 'मंगल।', 150, HV ? C.chalk : C.rust); hm.setAttribute('data-ov', '1');
+  var tNo = wk('g1', 'नहीं'), stk = HV ? D('', 'position:absolute;left:150px;top:432px;height:10px;width:496px;background:' + C.rust + ';transform-origin:0 50%;transform:scaleX(0);border-radius:4px', '', el) : null, pgs = []; if (HV > 1) for (var pi = 0; pi < 3; pi++) pgs.push(S('circle', { fill: 'none', stroke: C.rust, 'stroke-width': 3, opacity: 0 }, sl.ov));
   var sl = slit(el, { y: 495, h: 845, n: '01', ry: 130, ox: 650, oy: 280, sky: { fade: [60, 72], r0: .01, r1: .5 }, patch: {} });
   var tLock = wk('g1', 'मंगल'), tL = wk('g1', 'लाल'), tSn = wk('g1', 'बिंदु'), ring = lockRing(sl.ov, tLock, 72, 40, true), dg1 = S('g', {}, sl.ov), dgdef = S('defs', {}, sl.ov), dgr = S('radialGradient', { id: 'dotgl' }, dgdef); S('stop', { offset: '0', 'stop-color': '#FF6A3D', 'stop-opacity': .55 }, dgr); S('stop', { offset: '.35', 'stop-color': '#FF6A3D', 'stop-opacity': .38 }, dgr); S('stop', { offset: '.7', 'stop-color': '#E4572E', 'stop-opacity': .12 }, dgr); S('stop', { offset: '1', 'stop-color': '#E4572E', 'stop-opacity': 0 }, dgr);
   var dgl = S('circle', { r: 13, fill: 'url(#dotgl)' }, dg1), dgc = S('circle', { r: 4, fill: '#FF6A3D' }, dg1), dgw = S('circle', { r: 1.3, fill: '#FFF4EA' }, dg1);
@@ -30,6 +32,8 @@ shot(0, function () { return gs('g2'); }, function (el, s) {
     var sw = u(t, .1, 1.1), ax0 = 440, ay0 = 440, ax1 = 150 + px - 30, ay1 = 495 + py - 8, lx = ax0 + (ax1 - ax0) * eo(sw), ly = ay0 + (ay1 - ay0) * eo(sw), fo = 1 - u(t, 1.7, .6); set(rln, { x1: ax0, y1: ay0, x2: lx, y2: ly, opacity: sw > 0 ? .85 * fo : 0 }); set(rcr, { transform: 'translate(' + lx.toFixed(1) + ',' + ly.toFixed(1) + ') rotate(' + (sw * 90).toFixed(0) + ')', opacity: sw > 0 ? fo : 0 });
     set(ld, { x1: px - 22, y1: py + 20, x2: 470, y2: 215, opacity: u(t, tL - .1, .25) });
     pop(lp, t, tL - .1, 16); lt.innerHTML = t < tLock ? 'लाल बिंदु' : 'मंगल · ग्रह'; lt.style.color = t < tLock ? C.chalk : C.rust;
+    if (HV) { var kk = u(t, tLock, .45); hm.innerHTML = t < tLock ? 'सितारा?' : 'मंगल।'; hm.style.color = t < tLock ? C.chalk : C.rust; var sx = t < tLock ? eo(u(t, tNo, .16)) : 0; stk.style.transform = 'scaleX(' + sx.toFixed(3) + ')'; stk.style.opacity = t < tLock ? 1 : 0; hm.style.marginLeft = (t >= tNo && t < tNo + .22 ? Math.sin((t - tNo) * 80) * 5 * (1 - (t - tNo) / .22) : 0) + 'px'; }
+    if (HV > 1) { pgs.forEach(function (c, i) { var ph = ((t * 1.05 + i / 3) % 1), on = t < tLock + .9 ? 1 : clamp(1 - (t - tLock - .9) / .5, 0, 1); set(c, { cx: px.toFixed(1), cy: py.toFixed(1), r: (18 + 118 * ph).toFixed(1), opacity: (.7 * (1 - ph) * (1 - ph) * on).toFixed(3) }); }); }
     var k = u(t, tLock, .45); op(hm, 1); hm.style.transformOrigin = '0 0'; hm.style.transform = 'scale(' + (1 + (k > 0 && k < 1 ? .14 * Math.sin(k * Math.PI) : 0)) + ')'; h1.style.opacity = 1;
     sl.el.style.transform = 'translate(' + ((t >= tLock && t < tLock + .3 ? Math.sin((t - tLock) * 60) * 4 * (1 - (t - tLock) / .3) : 0) + (t >= tSn && t < tSn + .22 ? Math.sin((t - tSn) * 70) * 2.2 * (1 - (t - tSn) / .22) : 0)) + 'px,0)';
   };
