@@ -16,8 +16,8 @@ Previous reel (Dune stillsuit): footage + canvas overlay, 20 shots, 7-axis 8/8/8
 
 ## Honesty rules (hard)
 - Only the reported plot line; every plot/cast fact is tagged "REPORTED" (tier B). **Never voiced:** budget, advance booking, box-office, OTT/deal figures, ending/twists, theories, Léon, runtime, role names, view counts, Deepika/Rani role.
-- Official trailer is the only source; **no fan footage**. The 12 clips are Grok-generated animations of stills (3 of them from official trailer frames: shots 7, 12, 17). **Every clip shot carries "AI VIDEO · ILLUSTRATIVE · NOT FROM THE FILM".** Real people's likenesses are animated: flagged as a rights/likeness risk in the scorecard.
-- The pink-powder, plane-explosion and neon-city looks are NOT confirmed trailer content: the voice never describes them.
+- Sources are press reports and Wikipedia (`research/sources.md`, tier B). **No trailer frames, footage, stills or fan footage.** Every clip is AI-generated (Grok Imagine) with no real person; the top label reads "AI दृश्य · असली फ़ुटेज नहीं".
+- **24 Dec release-day cut (24 Dec 2026):** the trailer came out 15 Dec; 24 Dec is the film's release. The hook is "आज आ गई किंग!" (the film), never "the trailer dropped today".
 
 ## Asset families (≥5)
 | Family | Where |
@@ -31,7 +31,7 @@ Previous reel (Dune stillsuit): footage + canvas overlay, 20 shots, 7-axis 8/8/8
 | 7 Synth score + SFX (code-made), cloned voice | whole |
 
 ## Script (168 words) — see `script.json`
-g1 hook (SRK/rose; 22 Dec rework: "…पर इसमें पक्का क्या है, और सिर्फ़ रिपोर्टेड क्या?" so the hook asks the question the ledger answers) · g2 dates + director (cinema) · g3 assassin/protégé (silhouettes) · g4 first pairing + genre (neon) · g5 Abhishek reported villain · g6 cast · g7 music + languages · g8 reactions split (fans) · g9 AI disclosure · g10 vote question · g11 like/share/subscribe.
+g1 hook (rose and flames; 22 Dec rework: "…पर इसमें पक्का क्या है, और सिर्फ़ रिपोर्टेड क्या?" so the hook asks the question the ledger answers) · g2 dates + director (cinema) · g3 assassin/protégé (silhouettes) · g4 first pairing + genre (neon) · g5 Abhishek reported villain · g6 cast · g7 music + languages · g8 reactions split (fans) · g9 AI disclosure · g10 vote question · g11 like/share/subscribe.
 
 ## Audio brief
 Cue-switching code-made score: tense groove (hook), brass-less stab pad for the cast beats, a "hole" before the vote, bright resolve on the end card; SFX on each slam, ticket-punch ticks, clock ticks. Mix target: voice over bed median ≥ 17 dB, min ≥ 13 dB; −14 LUFS. Not auditioned by ear.

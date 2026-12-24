@@ -1,3 +1,5 @@
+> 24 Dec 2026: g1, g2, g7, g7b, g8 and g11 were re-voiced; current numbers are in `HANDOFF.md` and `audio/qc3.json`. The table below describes the 22 Dec takes for those groups.
+
 # Voice report (King trailer reaction)
 OmniVoice, speed 1.0, every take CLONED from the channel's accepted opening take (`voice/ref_rbi_g1.wav`, the one liked opening take used on RBI/Dune), one voice for the whole reel; breath groups of 1-2 sentences; no tempo change, no cutting words. Pauses injected with matched room tone (`scripts/pause_inject.py`), then premix to exactly 60.000 s, -14 LUFS, 48 kHz stereo. Whisper (medium, digits suppressed; Latin spellings of Devanagari words mapped back).
 

@@ -5,9 +5,10 @@ import subprocess, json, os
 R='reels/entertainment/reel-king-trailer-reaction/'
 S=json.load(open(R+'build/S.json'))['S']; NS=len(S)-1
 # shot number -> (clip file, in-point seconds)
-CL={1:('01',0.0),2:('22',0.0),3:('02',0.0),4:('05',2.4),5:('07',0.0),6:('09',0.0),7:('03',0.0),8:('05',0.0),9:('15',0.0),10:('14',0.0),11:('17',0.0),12:('20',3.0),13:('09',2.45),14:('12',0.0),15:('20',0.0)}
+CL={1:('01-nf',0.0),2:('02',2.0),3:('02',0.0),4:('05',2.4),5:('07-nf',0.0),6:('09a-nf',0.0),7:('03',0.0),8:('05',0.0),9:('15-nf',0.0),10:('14-nf',0.0),11:('17-nf',0.0),12:('20',3.0),13:('09b-nf',0.0),14:('12-nf',0.0),15:('20',0.0)}
 os.makedirs(R+'build/seg',exist_ok=True)
-GRADE="scale=1080:1922:flags=lanczos,crop=1080:1920,unsharp=5:5:0.45:3:3:0.0,eq=contrast=1.04:saturation=0.96:gamma=0.98,fps=30"
+# bottom crop removes the generator watermark from the 416x736 takes
+GRADE="scale=-2:2040:flags=lanczos,crop=1080:1920:(iw-1080)/2:0,unsharp=5:5:0.45:3:3:0.0,eq=contrast=1.04:saturation=0.96:gamma=0.98,fps=30"
 FR=lambda t:round(t*30)
 segs=[]
 for i in range(NS):

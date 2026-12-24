@@ -41,7 +41,7 @@ function chrome(t,n){
   k.rec&&0;
   k.ledger(t,n);
 }
-function aiTag(n){ if(n===NS) return; T('AI VIDEO · ILLUSTRATIVE · NOT FROM THE FILM',150,230,{f:'Mukta',w:800,s:28,c:'#f4ecdc',sh:1,mw:768,ls:1}); }
+function aiTag(n){ if(n===NS) return; T('AI दृश्य · असली फ़ुटेज नहीं',150,232,{f:'Mukta',w:800,s:34,c:'#f4ecdc',sh:1,mw:768,ls:1}); }
 function wipe(t){ // hard cut punctuation: a thin ember slab sweeps across each cut
   for(var i=1;i<S.length-1;i++){ var tb=S[i], p=u(t,tb-.05,.2); if(p>0&&p<1){ var x=-300+1700*p, w=180, sk=120;
     ctx.save(); ctx.fillStyle=C.ember; ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x+w,0); ctx.lineTo(x+w-sk,H); ctx.lineTo(x-sk,H); ctx.closePath(); ctx.fill(); ctx.fillStyle=C.rose; ctx.beginPath(); ctx.moveTo(x+w-50,0); ctx.lineTo(x+w,0); ctx.lineTo(x+w-sk,H); ctx.lineTo(x+w-sk-50,H); ctx.closePath(); ctx.fill(); ctx.restore(); } }

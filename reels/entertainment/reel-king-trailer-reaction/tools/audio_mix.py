@@ -129,9 +129,9 @@ for a, b in WORDS:
 print('LOW', bad); rep = np.array(rep)
 sf.write(A + '/mix_pre.wav', np.stack([mix_pre, mix_pre], 1).astype('float32'), SR, subtype='FLOAT')
 def ln(inp, outp, args=''):
-    p = subprocess.run(['ffmpeg','-hide_banner','-y','-i',inp,'-af','loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json','-f','null','-'], capture_output=True, text=True).stderr
+    p = subprocess.run(['ffmpeg','-hide_banner','-y','-i',inp,'-af','loudnorm=I=-14:TP=-2.0:LRA=11:print_format=json','-f','null','-'], capture_output=True, text=True).stderr
     j = json.loads(p[p.rfind('{'):p.rfind('}')+1])
-    af = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true:print_format=summary,aresample=48000"
+    af = f"loudnorm=I=-14:TP=-2.0:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true:print_format=summary,aresample=48000"
     subprocess.run(['ffmpeg','-hide_banner','-v','error','-y','-i',inp,'-af',af,'-ar','48000','-ac','2','-c:a','pcm_s16le',outp], check=True)
 ln(A + '/mix_pre.wav', A + '/final_mix.wav')
 os.remove(A + '/mix_pre.wav')

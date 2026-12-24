@@ -6,7 +6,7 @@ import json, re
 R='reels/entertainment/reel-king-trailer-reaction/'
 tl=json.load(open(R+'audio/timeline.json')); sc=json.load(open(R+'script.json'))
 G={g['group']:g for g in tl['groups']}
-OV={}
+OV={('g1',0):'पर',('g2',0):'निर्देशक',('g8',0):'किसी'}   # first word of the next sentence in a group
 out={'speech_end':tl['speech_end'],'sentences':[],'words':{}}
 for g in G.values():
     out['words'][g['group']]=[[w[0].strip(),round(w[1],3),round(w[2],3)] for w in g['words']]
@@ -27,7 +27,7 @@ for gid,g in G.items():
         ov=OV.get((gid,i))
         if ov:
             for j,w in enumerate(W):
-                if w[0].strip()==ov: best=j
+                if w[0].strip()==ov: best=j; break
         cuts.append(best)
     cuts.append(len(W))
     for i,s in enumerate(sents):

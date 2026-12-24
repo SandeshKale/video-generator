@@ -61,3 +61,7 @@ EN: "Reportedly Shah Rukh plays an assassin, Suhana is his protege and Abhishek 
 | 2026 | दो हज़ार छब्बीस |
 | nerdlogic.co | नर्डलॉजिक डॉट सी ओ |
 Spell numbers out for TTS; Whisper will hear digits, so allow digit alternates in the gate.
+
+## Update 24 Dec 2026
+- Release date 24 Dec 2026 re-checked by web search (Wikipedia "King (2026 film)", pvrplay.com, movieinsider.com). Wikipedia still listed it as upcoming; no review or box-office figure is used.
+- Music conflict: row 8 says Anirudh Ravichander left (reported); the 22 Dec assignment pack says the title track is reportedly by Anirudh (Open Magazine, The Federal; not re-read here). The voice says only "गाने सचिन जिगर के हैं". Do not add either Anirudh claim without reading a source.
