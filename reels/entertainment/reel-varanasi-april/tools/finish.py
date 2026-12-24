@@ -4,7 +4,7 @@ ducked under the voice, 2-pass loudnorm -14 LUFS / -1.2 dBTP, stereo; then mux o
 import os, sys, json, subprocess, re, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
 from scipy.ndimage import uniform_filter1d
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = R + '/audio'; SR = 48000; DUR = 60.0; N = int(DUR * SR)
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = R + '/audio'; SR = 48000; DUR = json.loads(open(R + '/site/timing.js').read()[len('window.TIMING='):-1])['dur']; N = int(DUR * SR)
 PAGE = sys.argv[1] if len(sys.argv) > 1 else R + '/out/page.mp4'; OUT = sys.argv[2] if len(sys.argv) > 2 else R + '/reel.mp4'
 TM = json.loads(open(R + '/site/timing.js').read()[len('window.TIMING='):-1]); G = {g['id']: g for g in TM['groups']}
 def wt(g, i): w = G[g]['words']; return w[max(0, min(len(w) - 1, i))][1]
@@ -34,11 +34,11 @@ def drum(d=.9, g=1.0, f0=62):  # war drum: pitch-dropping low tom + skin noise
     n = int(d * SR); tt = np.arange(n) / SR; f = f0 + 55 * np.exp(-tt / .05)
     y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / .32) + .18 * np.random.RandomState(11).randn(n) * np.exp(-tt / .02)
     return (y * g).astype('float32')
-NOTE = {'A': 220.0, 'B': 246.94, 'C': 261.63, 'D': 293.66, 'E': 329.63, 'F': 349.23, 'G': 392.0, 'G#': 415.3}
-CHORD = {'Am': ('A', 'C', 'E'), 'F': ('F', 'A', 'C'), 'C': ('C', 'E', 'G'), 'G': ('G', 'B', 'D'), 'Dm': ('D', 'F', 'A'), 'E': ('E', 'G#', 'B')}
-music = np.zeros(N, 'float32'); BPM = 76; beat = 60 / BPM
+NOTE = {'Bb': 233.08, 'C#': 277.18, 'A': 220.0, 'B': 246.94, 'C': 261.63, 'D': 293.66, 'E': 329.63, 'F': 349.23, 'G': 392.0, 'G#': 415.3}
+CHORD = {'Dm': ('D', 'F', 'A'), 'Bb': ('Bb', 'D', 'F'), 'Gm': ('G', 'Bb', 'D'), 'A7': ('A', 'C#', 'E'), 'Am': ('A', 'C', 'E'), 'F': ('F', 'A', 'C'), 'C': ('C', 'E', 'G'), 'G': ('G', 'B', 'D'), 'Dm': ('D', 'F', 'A'), 'E': ('E', 'G#', 'B')}
+music = np.zeros(N, 'float32'); BPM = 84; beat = 60 / BPM
 ORDER = sorted(G, key=lambda k: G[k]['start']); starts = [G[k]['start'] for k in ORDER] + [DUR]
-PROG = ['Am', 'F', 'C', 'G', 'Am', 'Dm', 'F', 'E', 'Am']   # one chord per breath group: romance in a minor key, E (dominant) on the "asli jung" question
+PROG = ['Dm', 'Bb', 'F', 'C', 'Gm', 'Bb', 'Dm', 'A7', 'Dm']   # one chord per breath group: romance in a minor key, E (dominant) on the "asli jung" question
 for si in range(len(ORDER)):
     s0, s1 = starts[si], starts[si + 1]; ch = [NOTE[x] for x in CHORD[PROG[si % len(PROG)]]]
     put(music, strings(ch[0] / 2, s1 - s0 + 1.2), s0, .5); put(music, strings(ch[1] / 2, s1 - s0 + 1.2), s0, .3); put(music, strings(ch[2], s1 - s0 + 1.2), s0, .18)
@@ -48,31 +48,28 @@ for si in range(len(ORDER)):
 put(music, strings(110.0, DUR + 1.0, .5), 0, .22); put(music, strings(164.8, DUR + 1.0, .3), 0, .12)   # steady drone: no hole between group chords
 music[:int(.3 * SR)] *= np.linspace(0, 1, int(.3 * SR))
 tail = strings(110.0, 3.2, .6) + strings(220.0, 3.2, .35); put(music, tail, G[ORDER[-1]]['end'] + .1, 1.0); put(music, pluck(440.0, 2.5, .5), G[ORDER[-1]]['end'] + .1)
-WAR0, WAR1 = G['g4']['start'], G['g8']['end']   # war drums: in under the cast/trailer/budget stretch, heartbeat double-thump in g1 and g8
-for k in range(int(DUR / beat)):
-    tb = k * beat
-    if WAR0 <= tb <= WAR1 and k % 2 == 0: put(music, drum(.9, .55 if k % 4 == 0 else .35), tb)
-for t0 in (G['g1']['start'] + 1.6, G['g8']['start'], G['g8']['start'] + 1.3):
-    put(music, drum(.5, .5, 48), t0); put(music, drum(.4, .35, 48), t0 + .24)
+put(music, drum(.5, .5, 48), G['g5']['words'][min(9, len(G['g5']['words']) - 1)][1] - .05); put(music, drum(.5, .55, 48), G['g6']['words'][min(3, len(G['g6']['words']) - 1)][1])   # the 'but' and the stamp
 fx = {k: n1(load(f'{A}/sfx/{k}.wav')) for k in ('cut_hit_rumble', 'fit_bell_small_bell', 'hover_tick_mid', 'logo_sting_soft_bloom', 'mallet_marimba', 'pro_pop_in_round', 'pro_shimmer_m2', 'pro_sub_drop_soft', 'pro_tap_soft', 'pro_whoosh_big_windy', 'reverse_swell_short', 'whoosh_fast_crisp')}
 sfx = np.zeros(N, 'float32')
-CUT = [0, 1.9, 4.6, 7.0, 10.5, 12.9, 15.1, 17.9, 20.2, 22.4, 25.2, 27.4, 29.9, 32.4, 35.2, 37.6, 40.0, 42.7, 45.2, 47.4, 50.2, 52.2, 55.0, 57.2, 60]   # the picture cuts of the pass-only variant (same list as site/index.html)
 def _spoken(t0, t1): return any(w[1] - .05 < t1 and w[2] + .05 > t0 for k in G for w in G[k]['words'])
-for i in range(1, 24):
-    _T = CUT[i]
+ORD = sorted(G, key=lambda k: G[k]['start']); END0 = G[ORD[-1]]['end'] + .55
+for i in range(1, len(ORD)):
+    _T = G[ORD[i]]['start'] - .12                      # scene cut = a hair before the first word of the next group
     if not _spoken(_T - .03, _T + .1): put(sfx, fx['pro_tap_soft'], _T - .01, .35)
-    if not _spoken(_T - .3, _T - .1): put(sfx, fx['whoosh_fast_crisp'], _T - .28, .16)   # cut-grid sounds never sit on a spoken word   # every 2.5 s picture cut
-put(sfx, fx['cut_hit_rumble'], .05, .35)                                             # hook title lands
-put(sfx, fx['pro_whoosh_big_windy'], CUT[1] - .05, .12)                              # radar card (slot 1)
-put(sfx, fx['pro_whoosh_big_windy'], CUT[11] - .05, .3)                             # sky card (slot 11)
-for i in (0, 1, 3): put(sfx, fx['hover_tick_mid'], wt('g4', i) - .03, .35)          # cast names light up on the marquee
-put(sfx, fx['reverse_swell_short'], wt('g5', 13) - .45, .3)                         # "दोस्ती या प्यार?"
-put(sfx, fx['pro_sub_drop_soft'], wt('g6', 0), .4)                                   # reported budget card
-for i in (5, 7): put(sfx, fx['hover_tick_mid'], wt('g7', i), .35)                   # Christmas / March struck off
-put(sfx, fx['fit_bell_small_bell'], wt('g7', 11), .4)                               # 21 January
-put(sfx, fx['pro_shimmer_m2'], CUT[18] + .1, .3)                                   # trailer-line quote card
-put(sfx, fx['reverse_swell_short'], CUT[21] - .45, .3)                             # loop echo
-put(sfx, fx['logo_sting_soft_bloom'], 57.2 + .05, .55)                          # end card
+    if not _spoken(_T - .3, _T - .1): put(sfx, fx['whoosh_fast_crisp'], _T - .28, .16)
+put(sfx, fx['cut_hit_rumble'], .05, .3)                                              # calendar page slams in
+put(sfx, fx['pro_pop_in_round'], 1.12, .35)                                          # the question mark
+s1 = G['g2']['start'] - .12
+for k in range(8):                                                                   # countdown ticks while the ring fills (g2)
+    if not _spoken(s1 + .3 + k * .45, s1 + .45 + k * .45): put(sfx, fx['hover_tick_mid'], s1 + .3 + k * .45, .3)
+for i in (3, 6, 11): put(sfx, fx['pro_pop_in_round'], wt('g3', i) - .05, .35)       # three role plates
+put(sfx, fx['reverse_swell_short'], G['g4']['start'] - .1, .3)                      # trident rises
+put(sfx, fx['fit_bell_small_bell'], wt('g4', 8), .35)
+put(sfx, fx['pro_whoosh_big_windy'], wt('g5', 9) - .1, .3); put(sfx, fx['pro_sub_drop_soft'], wt('g5', 9), .4)   # the strip slides to August
+put(sfx, fx['cut_hit_rumble'], wt('g6', 3), .35)                                     # NO OFFICIAL CHANGE stamp
+for i in range(3): put(sfx, fx['hover_tick_mid'], G['g7']['start'] + .1 + i * .2, .3)   # three conflicting bars
+put(sfx, fx['pro_pop_in_round'], wt('g8', 5), .3); put(sfx, fx['pro_pop_in_round'], wt('g8', 9), .3)   # poll options
+put(sfx, fx['logo_sting_soft_bloom'], END0 + .05, .55)                              # end card
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.28 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
 m_act = uniform_filter1d(act, int(.25 * SR)); duck = 1 - .72 * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck
 sfx_d = sfx * (1 - .97 * uniform_filter1d(act, int(.12 * SR))); sfx_d[int((G['g9']['end'] + .2) * SR):] = sfx[int((G['g9']['end'] + .2) * SR):]
@@ -107,4 +104,4 @@ lufs = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m2)[-1]); tp = float(re.findall
 rep = dict(lufs=lufs, true_peak=tp, has_voice=bool(voice.any()), voice_over_rest_db=(dict(median=round(float(np.median(rat)), 1), p10=round(float(np.percentile(rat, 10)), 1), min=round(float(np.min(rat)), 1), n=len(rat)) if voice.any() else None), lowest=[(rat_t[i], round(float(rat[i]), 1)) for i in np.argsort(rat)[:14]], auditioned=False)
 json.dump(rep, open(A + '/mix-report.json', 'w'), indent=1); print('mix', rep)
 if not os.path.exists(PAGE): print('no page render yet, mux skipped'); sys.exit(0)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', PAGE, '-i', A + '/final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '22', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-t', '60', '-movflags', '+faststart', OUT], check=True); print('done', OUT)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', PAGE, '-i', A + '/final.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '22', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-t', str(DUR), '-movflags', '+faststart', OUT], check=True); print('done', OUT)
