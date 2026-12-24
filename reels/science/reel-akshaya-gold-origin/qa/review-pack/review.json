@@ -82,43 +82,43 @@
   }
  },
  "n1_band.webm": {
-  "reviewer": "Claude (builder self-review of contact sheet + fast-second frames, 25 Dec 2026, rev 6; independent reviewers separately examined the earlier revisions)",
-  "sha256": "cdbc252d533c5eaeb8f396bf3a5ca635da9b17ef81b90e353fb8ac930c6f133b",
+  "reviewer": "Claude (builder self-review of contact sheet + fast-second frames and 6 frames of the final MP4 around the merge, 25 Dec 2026, rev 7)",
+  "sha256": "d9882e2dbbc94c2a7f70d3bbbeea38a07e679d17862c7c0cb997570d3b3e6c1e",
   "items": {
    "warped_face_hands": {
     "ok": true,
     "na": true,
-    "note": "no people or animals in this clip"
+    "note": "no people or animals"
    },
    "floating_feet": {
     "ok": true,
     "na": true,
-    "note": "no people or animals in this clip"
+    "note": "no people or animals"
    },
    "contact_shadows": {
     "ok": true,
     "na": false,
-    "note": "two glowing stars in space, nothing resting on anything"
+    "note": "two stars in space, nothing resting on anything"
    },
    "physics": {
     "ok": true,
     "na": false,
-    "note": "NASA GSFC/CI Lab simulation, 8.0-16.6 s of \"Blue Kilonova\": inspiral, merger, jets and ejecta; unmodified except cropping and feathering"
+    "note": "NASA GSFC/CI Lab simulation 8.0-16.6 s of Blue Kilonova: inspiral, merger, jets and ejecta; unmodified except full-height crop with feathered top/bottom edges"
    },
    "likeness_logo_text": {
     "ok": true,
     "na": false,
-    "note": "no text; no NASA logo; credited on screen as NASA GSFC/CI Lab simulation"
+    "note": "no text, no NASA logo; credited on screen as NASA GSFC/CI Lab simulation, not real footage"
    },
    "ultrarealism": {
     "ok": true,
     "na": false,
-    "note": "simulation, labelled \"सिमुलेशन · असली फ़ुटेज नहीं\""
+    "note": "simulation, labelled; merge flash is bright cyan-white with a soft feathered band edge"
    },
    "temporal_morphing": {
     "ok": true,
     "na": false,
-    "note": "source animation, smooth; band edges feathered, no seam"
+    "note": "source animation, smooth"
    }
   }
  },
