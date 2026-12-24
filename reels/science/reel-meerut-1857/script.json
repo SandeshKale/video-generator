@@ -1,0 +1,121 @@
+{
+ "sentences": [
+  {
+   "id": "s1",
+   "g": "g1",
+   "B": "एक कारतूस, पचासी सिपाही, और एक शाम, जिसने कंपनी का राज हिला दिया।",
+   "cap": "One cartridge. 85 soldiers. One evening that shook Company rule.",
+   "en": "One cartridge. 85 soldiers. One evening that shook Company rule.",
+   "pause_after": 0.7,
+   "speed": 1.0
+  },
+  {
+   "id": "s2",
+   "g": "g2",
+   "B": "अठारह सौ सत्तावन। नई एनफ़ील्ड राइफ़ल का कारतूस, दाँत से काटकर खोलना पड़ता था।",
+   "cap": "1857. The new Enfield rifle's cartridge had to be bitten open.",
+   "en": "1857. The new Enfield rifle's cartridge had to be bitten open.",
+   "pause_after": 0.6,
+   "speed": 1.0
+  },
+  {
+   "id": "s3",
+   "g": "g3",
+   "B": "अफ़वाह उड़ी कि उस पर गाय या सूअर की चर्बी है, और सिपाही भड़क उठे।",
+   "cap": "A rumour spread that it was greased with cow or pig fat, and the soldiers bristled.",
+   "en": "A rumour spread that it was greased with cow or pig fat, and the soldiers bristled.",
+   "pause_after": 0.6,
+   "speed": 1.0
+  },
+  {
+   "id": "s4a",
+   "g": "g4",
+   "B": "चौबीस अप्रैल, मेरठ। नब्बे घुड़सवारों को कारतूस चलाने का हुक्म मिला।",
+   "cap": "24 April, Meerut. 90 troopers were ordered to fire the cartridges.",
+   "en": "24 April, Meerut. 90 troopers were ordered to fire the cartridges.",
+   "pause_after": 0.35,
+   "speed": 1.0
+  },
+  {
+   "id": "s4b",
+   "g": "g4",
+   "B": "पाँच को छोड़कर, सबने मना कर दिया।",
+   "cap": "All but five refused.",
+   "en": "All but five refused.",
+   "pause_after": 0.7,
+   "speed": 1.0
+  },
+  {
+   "id": "s5",
+   "g": "g5",
+   "B": "नौ मई को पचासी का कोर्ट-मार्शल हुआ, ज़्यादातर को दस साल की सख़्त क़ैद, और परेड में बेड़ियाँ।",
+   "cap": "On 9 May, 85 were court-martialled: mostly ten years of hard labour, shackled on parade.",
+   "en": "On 9 May, 85 were court-martialled: mostly ten years of hard labour, shackled on parade.",
+   "pause_after": 0.7,
+   "speed": 1.0
+  },
+  {
+   "id": "s6",
+   "g": "g6",
+   "B": "अगले दिन, रविवार, दस मई की शाम, सिपाहियों ने जेल से साथियों को छुड़ा लिया, और बग़ावत कर दी।",
+   "cap": "Next day, Sunday 10 May, in the evening, the soldiers freed their comrades from jail and rose in revolt.",
+   "en": "Next day, Sunday 10 May, in the evening, the soldiers freed their comrades from jail and rose in revolt.",
+   "pause_after": 0.7,
+   "speed": 1.0
+  },
+  {
+   "id": "s7",
+   "g": "g7",
+   "B": "ग्यारह मई की सुबह, पहली टुकड़ियाँ दिल्ली पहुँचीं, मेरठ से करीब अस्सी किलोमीटर दूर।",
+   "cap": "On the morning of 11 May, the first troops reached Delhi, about 80 km from Meerut.",
+   "en": "On the morning of 11 May, the first troops reached Delhi, about 80 km from Meerut.",
+   "pause_after": 0.6,
+   "speed": 1.0
+  },
+  {
+   "id": "s8",
+   "g": "g8",
+   "B": "वहाँ इक्यासी साल के बहादुर शाह ज़फ़र को, हिंदुस्तान का बादशाह घोषित किया गया।",
+   "cap": "There, 81-year-old Bahadur Shah Zafar was declared Emperor of Hindustan.",
+   "en": "There, 81-year-old Bahadur Shah Zafar was declared Emperor of Hindustan.",
+   "pause_after": 0.7,
+   "speed": 1.0
+  },
+  {
+   "id": "s9a",
+   "g": "g9",
+   "B": "बग़ावत फैली, पर अठारह सौ अट्ठावन तक दबा दी गई।",
+   "cap": "The revolt spread, but was put down by 1858.",
+   "en": "The revolt spread, but was put down by 1858.",
+   "pause_after": 0.35,
+   "speed": 1.0
+  },
+  {
+   "id": "s9b",
+   "g": "g9",
+   "B": "फिर कंपनी का राज ख़त्म हुआ, और भारत सीधे ब्रिटिश सरकार के हाथ में चला गया।",
+   "cap": "Then Company rule ended and India passed directly to the British Crown.",
+   "en": "Then Company rule ended and India passed directly to the British Crown.",
+   "pause_after": 0.7,
+   "speed": 1.0
+  },
+  {
+   "id": "s10",
+   "g": "g10",
+   "B": "कारतूस अकेली वजह नहीं था, पर वही चिंगारी बना।",
+   "cap": "The cartridge was not the only cause, but it was the spark.",
+   "en": "The cartridge was not the only cause, but it was the spark.",
+   "pause_after": 0.6,
+   "speed": 1.0
+  },
+  {
+   "id": "s11",
+   "g": "g11",
+   "B": "ऐसी और कहानियों के लिए, लाइक, शेयर और सब्सक्राइब कीजिए, नर्डलॉजिक को।",
+   "cap": "For more stories like this: like, share and subscribe to nerdlogic.",
+   "en": "For more stories like this: like, share and subscribe to nerdlogic.",
+   "pause_after": 0.0,
+   "speed": 1.0
+  }
+ ]
+}

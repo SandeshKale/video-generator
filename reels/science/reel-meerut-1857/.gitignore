@@ -1,0 +1,7 @@
+out/
+site/v/
+audio/voice.log
+audio/voice.pid
+__pycache__/
+audio/takes_alt/
+audio/qc3.json
