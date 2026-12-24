@@ -19,6 +19,7 @@ shot(function () { return gs('g1'); }, function () { return gs('g2'); }, functio
   var ind = S('path', { d: '', fill: 'rgba(231,240,249,.10)', stroke: C.paper, 'stroke-width': 3.2, 'stroke-linejoin': 'round' }, sv);
   var lab = D('lb', 'left:' + (CX + 40) + 'px;top:' + 700 + 'px', 'भारत', el), ldr = S('path', { d: '', stroke: C.paper, 'stroke-width': 2, fill: 'none' }, sv);
   var chip = D('chip', 'left:' + (WX + 12) + 'px;top:1296px', 'अंतरिक्ष से भारत?', el); var tInd = cue('g1', 'भारत');
+  var t43 = cue('g1', '43'), cn = D('hd', 'left:' + (WX + WW - 250) + 'px;top:' + (WY + 14) + 'px;font-size:118px;color:' + C.paper, '', el), cs = D('lb', 'left:' + (WX + WW - 228) + 'px;top:' + (WY + 134) + 'px;font-size:36px', 'साल पुराना', el);
   return function (t) {
     var p = u(t, 0, 4.8), lon0 = 22 + 62 * eio(p), lat0 = 24; sphere(cv, 'blue', lon0, lat0, 270, true, 1.08);
     cv.style.transform = 'translate(0,' + (880 - 560 - 320) + 'px) scale(' + (1 + .12 * p) + ')'; cv.style.top = '560px';
@@ -27,6 +28,7 @@ shot(function () { return gs('g1'); }, function () { return gs('g2'); }, functio
     set(ind, { d: dd, opacity: vis && k > 0 ? 1 : 0, 'stroke-dasharray': '1 1.001', 'stroke-dashoffset': (1 - eo(k)).toFixed(3), pathLength: 1 });
     var c = proj(79, 22, lon0, lat0, 270 * (1 + .12 * p)); set(ldr, { d: 'M' + (CX + c.x) + ',' + (880 + c.y) + ' L' + (CX + 40) + ',720 H' + (CX + 40 + 150), opacity: u(t, tInd - .1, .3) }); op(lab, u(t, tInd - .1, .3));
     pop(chip, t, .15, 14, .35);
+    var kn = eio(u(t, .45, Math.max(.8, t43 + .25 - .45))); setCells(cn, String(Math.round(43 * kn)), 66); op(cn, u(t, .35, .2)); op(cs, u(t, t43 - .1, .3));
   };
 });
 

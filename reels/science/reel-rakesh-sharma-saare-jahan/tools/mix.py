@@ -93,13 +93,13 @@ for k, w in enumerate(['लाइक', 'शेयर', 'सब्सक्रा
     except Exception: pass
 add(sfx, 57.0, smp('glass/achievement.mp3', 1.0, 2.4), .45); add(sfx, 58.0, smp('glass/badge.mp3', 1.0, .8), .22); add(sfx, 58.7, smp('glass/check.mp3', 1.0, .8), .22); add(sfx, 59.3, smp('glass/checkpoint.mp3', 1.0, .7), .22)
 # ---- duck + carve ----
-ve = env(voice, 40); ve = ve / (np.percentile(ve, 99) + 1e-6); vad = np.clip((ve - .06) / .2, 0, 1); vad = maximum_filter1d(vad, int(.18 * SR))
+ve = env(voice, 40); ve = ve / (np.percentile(ve, 99) + 1e-6); vad = np.clip((ve - .015) / .05, 0, 1); vad = maximum_filter1d(vad, int(.18 * SR))
 dm = 1 - .90 * uniform_filter1d(maximum_filter1d(vad, int(.35 * SR)), int(.25 * SR))      # pads + SFX: ducked hard under the voice
-dg = 1 - float(os.environ.get('DG', '.9')) * uniform_filter1d(maximum_filter1d(vad, int(.12 * SR)), int(.10 * SR))      # groove (outside the voice band): ducked 7 dB
+dg = 1 - float(os.environ.get('DG', '.93')) * uniform_filter1d(maximum_filter1d(vad, int(.12 * SR)), int(.10 * SR))      # groove (outside the voice band): ducked 7 dB
 sos = butter(2, [1200 / (SR / 2), 4500 / (SR / 2)], 'band', output='sos'); carve = sosfilt(sos, mus + sfx).astype('float32')
 MUSG = float(os.environ.get('MUS', '.3')); GRV = float(os.environ.get('GRV', '.6'))
 midL = (mus + sfx * SFXG - .45 * carve * (vad > .2)) * dm; midR = (musR + sfx * SFXG * .97 - .45 * carve * (vad > .2)) * dm
-dh = 1 - .25 * uniform_filter1d(maximum_filter1d(vad, int(.12 * SR)), int(.10 * SR))
+dh = 1 - float(os.environ.get('DH', '.6')) * uniform_filter1d(maximum_filter1d(vad, int(.12 * SR)), int(.10 * SR))
 bedL = (midL + gL * dg * GRV + hL * dh) * MUSG; bedR = (midR + gR * dg * GRV + hR * dh) * MUSG
 bed = .5 * (bedL + bedR); vbal = float(os.environ.get('VBAL', '0.55'))
 outL = np.tanh((voice * vbal + bedL) * 1.15) / 1.15; outR = np.tanh((voice * vbal + bedR) * 1.15) / 1.15
@@ -113,6 +113,10 @@ fa, _ = sf.read(WORK + '/final.wav'); sf.write(A + '/final.wav', fa, SR)
 # ---- voice over rest on voiced 250 ms windows ----
 fv = env(voice * vbal, 250) ; rest = env(bed, 250); on = ve > .12; idx = np.where(on)[0][::int(SR * .125)]
 ratio = 20 * np.log10((fv[idx] + 1e-9) / (rest[idx] + 1e-9)); worst=sorted(zip(ratio, idx/SR))[:8]; rep = dict(worst=[(round(float(r),1),round(float(t0),2)) for r,t0 in worst], voice_over_rest_db=dict(median=round(float(np.median(ratio)), 1), p10=round(float(np.percentile(ratio, 10)), 1), min=round(float(ratio.min()), 1), n=int(len(ratio))), loudnorm_measured_in=m['input_i'])
+if os.environ.get('DBG'):
+    for _t in (1.84, 3.91, 12.79, 24.93, 40.91, 44.31):
+        i0 = int(_t * SR); sl = slice(i0, i0 + int(.25 * SR)); f = lambda x: round(float(20 * np.log10(np.sqrt(np.mean(x[sl] ** 2)) + 1e-9)), 1)
+        print('DBG', _t, 'voice', f(voice * vbal), 'padL', f(midL), 'groove', f(gL * dg * GRV * MUSG), 'hats', f(hL * dh * MUSG), 'sfx', f(sfx * SFXG * dm * MUSG))
 json.dump(rep, open(A + '/mix-report.json', 'w'), indent=1); print('mix', rep)
 if PAGE != '-':
     subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', PAGE, '-i', A + '/final.wav', '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', str(DUR), '-movflags', '+faststart', OUT], check=True); print('done', OUT)

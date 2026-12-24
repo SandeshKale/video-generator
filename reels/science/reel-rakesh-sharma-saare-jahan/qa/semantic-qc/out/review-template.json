@@ -42,7 +42,7 @@
  },
  "fig01.mp4": {
   "reviewer": "",
-  "sha256": "b277910454961c408c66c8c1dc2d86c77d3a66275d23adaeca05837b092966fc",
+  "sha256": "d9ff757ed3de1af38fd92b0bfb32d8c3f35884374fb05f45ebf26f421d3ac134",
   "items": {
    "warped_face_hands": {
     "ok": null,
@@ -83,7 +83,7 @@
  },
  "fig02.mp4": {
   "reviewer": "",
-  "sha256": "7c9d0279da4cb6025540ef40dc08b67ec59961ad35ee48f08d24806b98a50c02",
+  "sha256": "e918a530d97105f9b38afc3cabc71aab46318d7657345497e2662ff107fc1bb5",
   "items": {
    "warped_face_hands": {
     "ok": null,
@@ -206,7 +206,7 @@
  },
  "fig05.mp4": {
   "reviewer": "",
-  "sha256": "d0b87a2a18178e893cc9130ead501ed3e53d61fb422b8c8672013fbefb7f245a",
+  "sha256": "f7614657949d290a6da12a1ecb34e227b2d22562035354004ca8d128e5949502",
   "items": {
    "warped_face_hands": {
     "ok": null,
@@ -247,7 +247,7 @@
  },
  "fig06.mp4": {
   "reviewer": "",
-  "sha256": "e5dd74267bfad634e4b31cc08b13649033f99d9e9e8c2689d1838816268920bf",
+  "sha256": "3ec094d7bd5d60bb5258b4b648c1a0e843fb2aa834da9e48a2776acf94c1a7d7",
   "items": {
    "warped_face_hands": {
     "ok": null,
@@ -288,7 +288,7 @@
  },
  "fig07.mp4": {
   "reviewer": "",
-  "sha256": "35c128abf1d17557ec5dc2b513979eabc09ce38725038c91b3bebcaecc88d478",
+  "sha256": "1dd112d24ab00b85b4e91074bf77dcaf5e948ad27824b5cb7bb1de91f320efb4",
   "items": {
    "warped_face_hands": {
     "ok": null,

@@ -25,3 +25,16 @@
 - Container: 60.000 s, 1080×1920, 30 fps, h264 + aac stereo, 13.8 MB, clean decode.
 - Voice gates per take: `audio/qc3.json`; earshot: `qa/earshot/`; semantic QC: `qa/semantic-qc/`; lint: overlay-lint 0.
 - Cover: `cover.png` (4 words; checked on the 3:4 grid crop and a 110×196 tile); caption sheet: `caption.md`.
+
+## Round 4 (parked: code-side fixes only, no clips, no spend)
+Self-review again, **not independent**. April 01 is **parked until the ten clips exist**; nothing was generated or sent.
+
+| Change | Before | After |
+|---|---|---|
+| Mix dip at soft word tails (voice-activity duck was too insensitive to quiet tails; hat bus ducked only 25 %) | voice over music+SFX min 1.9 dB, median 17.2, p10 12.6 | **min 7.1 dB, median 18.1, p10 13.6** (−14.0 LUFS, −1.0 dBFS) |
+| Hook (0–3 s): a counter ticks 0 → 43 beside the headline, "साल पुराना" under it, landing on the spoken "43" | no number in the first 4 s | a number-anchored open loop; frame-to-frame motion up; still a drawn frame, no footage |
+| Earshot on the final MP4 (with picture) | close, 0 critical, 1 major (salient hits 2.07/s) | close, 0 critical, 1 major (2.03/s); music presence 83 %; narration "uncertain" p_real 0.67, one window (0:44–0:48) leaning synthesized |
+| Semantic gate on the re-cut windows | 3 PASS / 10 RE-ROLL | 3 PASS / 10 RE-ROLL (the ten proxies) |
+| overlay-lint (0.5 s step, 120 samples) | 0 | 0 |
+
+Scores after round 4: Hook 7, Script 8, Motion 7, Voice 8 (earshot only; **no human has listened**), Mix 7 (earshot's one major, salient-hit density, remains), Polish 8, **Realism 4**. **NOT SHIPPABLE**; the single blocker is unchanged: ten Grok clips (`proxy-map.md`). Hook and Motion cannot reach 8 without real footage; I did not try to game them with extra motion.
