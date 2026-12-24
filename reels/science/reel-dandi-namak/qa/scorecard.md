@@ -45,3 +45,27 @@ Gates on the delivered file: 1080x1920, 30 fps, 60.000 s, 58.2 MB, clean decode,
 
 Blockers (unchanged, none fixable here): (1) period-correct footage for the second half, with re-rolls 05, 10 (owed), 11/13, 07 and a licensed or identified opening photo; prompts are in `qa/reroll-prompts.md` and in the Drive folder; (2) opening-photo source and credit unknown; (3) tier-A sources unreachable from this environment.
 Reviewer's non-blocking notes not applied: dead lower third (it is Instagram's UI zone by design), large cards covering torsos for ~3 s in three scenes, slow cut rate (0.20 events/s).
+
+## Traction/polish rescue round (24 Dec 2026) — existing assets only, no new clips
+
+**What changed (all inside already-QC'd clips, no FAIL clip, no new footage):**
+- *Edit rhythm:* g4 split into a wide hands shot and a hands close-up (s09 2.8-5.9 s, crop `320x569+80+262`); g5 now cuts from the woman (s07, rate .7) to the spinning-wheel clip (s08) instead of 7 s of slow-motion woman; the end card gets a falling-salt-grain layer (46 grains, every position a function of `t`).
+- *Card choreography:* the 5 April / ledger card moved to the top, compacted to 330 px (rows 84 px), and the boy re-framed (s12 crop 1.4x, `oy` 380) so the head sits under the card instead of behind it; the route card scene re-framed (s04 1.4x, `oy` 270) so the walker sits below the card.
+- *Legibility:* card sub-labels raised from 18-21 px to 23-24 px (source line shortened to fit).
+- *Cover:* added the "THE DANDI MARCH · 1930" tag and "ABOUT 385 KM · 24 DAYS" line, moved the logo chip to bottom-centre with `nerdlogic.co` under it (checked full size; fills the 3:4 grid crop).
+- New crops/windows re-QC'd with `scripts/semantic_clip_qc.py` (4/4 PASS, contact sheets `qa/semantic-qc/w2_*.jpg`, review `review-round3.json`). One extension (s12 starts 0.3 s earlier, 1.2 s) sits inside the same clip and framing as the QC'd window and is noted here rather than re-run.
+
+**Delivered file (re-measured):** 1080x1920, 30 fps, 60.000 s, 60.1 MB, -13.9 LUFS, -2.2 dBFS peak, decode clean, motion gate 0 windows < 1.5 (min 3.20), earshot launch-grade (21/23, 0 critical, 0 major), text audit 0 breaches / 100 strings. Frames checked: `qa/sheets/r3-A..D.jpg`.
+
+**Self-score (strict; NOT an independent reviewer: no sub-agent allowed this round):**
+| Axis | Previous | Now | Why |
+|---|---|---|---|
+| Hook | 8 | 8 | unchanged |
+| Story | 8 | 8 | unchanged |
+| Motion | 7 | 7 | cuts every 2.5-4 s in the middle third and an animated end card, but the same gliding walkers are still what moves; more cannot be extracted without new clips |
+| Voice | 8 | 8 | unchanged (earshot launch-grade) |
+| Mix | 8 | 8 | unchanged |
+| Polish | 7 | 8 | cards no longer cover the subject's head/torso for 3 s stretches (one 0.3 s graze of hair at ~44.9 s remains), labels larger, cover rebuilt |
+| Realism | 6 | 6 | cannot change without re-rolled clips (boy as Gandhi, glamorous woman, modern clothing) |
+
+**Still NOT shippable:** Realism 6 and Motion 7 are footage problems. Prompts: `qa/reroll-prompts.md`.

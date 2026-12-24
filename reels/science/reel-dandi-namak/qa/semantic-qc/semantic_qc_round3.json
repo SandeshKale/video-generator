@@ -1,0 +1,429 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-24T01:30:59Z",
+ "out_dir": "/tmp/claude-0/s/177663297010/scratchpad/qc2out",
+ "summary": {
+  "clips": 4,
+  "PASS": 4,
+  "RE-ROLL": 0,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "w2_s04_crop1.4_2.5-5.7.mp4",
+   "path": "/tmp/claude-0/s/177663297010/scratchpad/qcw2/w2_s04_crop1.4_2.5-5.7.mp4",
+   "sha256": "a57abb1d79061dcfee0fd4806fd1010b1ea4c5c4de608107ae071025fb468c6b",
+   "duration_s": 3.208,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 3.21 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 9.57/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 9.57,
+    "median_diff": 8.98,
+    "fastest_second": {
+     "start_s": 0.17,
+     "end_s": 1.17,
+     "mean_diff": 10.82
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s04_crop1.4_2.5-5.7/start.png",
+    "mid": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s04_crop1.4_2.5-5.7/mid.png",
+    "end": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s04_crop1.4_2.5-5.7/end.png",
+    "fast": [
+     "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s04_crop1.4_2.5-5.7/fast_1.png",
+     "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s04_crop1.4_2.5-5.7/fast_2.png",
+     "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s04_crop1.4_2.5-5.7/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.17,
+     1.17
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s04_crop1.4_2.5-5.7/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s04_crop1.4_2.5-5.7/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 24 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "1.4x reframe (walker lowered in frame); over-bright; dark kurta-pyjama walker, back view; no jump inside the window."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "w2_s09_hands_2.8-5.9.mp4",
+   "path": "/tmp/claude-0/s/177663297010/scratchpad/qcw2/w2_s09_hands_2.8-5.9.mp4",
+   "sha256": "df463fbeeca2eb8e0d10dd70f4267800a8550c468924c1a9ba22a5e52e282bcb",
+   "duration_s": 3.167,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 3.17 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 21.54/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 21.54,
+    "median_diff": 20.67,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 25.39
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s09_hands_2.8-5.9/start.png",
+    "mid": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s09_hands_2.8-5.9/mid.png",
+    "end": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s09_hands_2.8-5.9/end.png",
+    "fast": [
+     "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s09_hands_2.8-5.9/fast_1.png",
+     "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s09_hands_2.8-5.9/fast_2.png",
+     "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s09_hands_2.8-5.9/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s09_hands_2.8-5.9/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s09_hands_2.8-5.9/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 24 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Five fingers on the open palm at 0.05, 0.5, 0.92 s; falling grains obey gravity."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Slightly plastic skin."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "w2_s12_close1.4_2.9-4.4.mp4",
+   "path": "/tmp/claude-0/s/177663297010/scratchpad/qcw2/w2_s12_close1.4_2.9-4.4.mp4",
+   "sha256": "e6cd3e1d0c7428f0cffbe9e0127aae36b040b8cf40d580ebec47393b3c7bcb3d",
+   "duration_s": 1.5,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 1.50 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 10.14/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 10.14,
+    "median_diff": 9.86,
+    "fastest_second": {
+     "start_s": 0.42,
+     "end_s": 1.42,
+     "mean_diff": 10.62
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s12_close1.4_2.9-4.4/start.png",
+    "mid": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s12_close1.4_2.9-4.4/mid.png",
+    "end": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s12_close1.4_2.9-4.4/end.png",
+    "fast": [
+     "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s12_close1.4_2.9-4.4/fast_1.png",
+     "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s12_close1.4_2.9-4.4/fast_2.png",
+     "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s12_close1.4_2.9-4.4/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.42,
+     1.42
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s12_close1.4_2.9-4.4/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s12_close1.4_2.9-4.4/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 24 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Bare feet and shadow attached to the salt crust."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Plain modern-looking shirt (acceptable stand-in)."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "w2_s12_crop1.4_1.5-5.9.mp4",
+   "path": "/tmp/claude-0/s/177663297010/scratchpad/qcw2/w2_s12_crop1.4_1.5-5.9.mp4",
+   "sha256": "e1e647fcfc567b00deeaa2519ccb71c8874ff3a25e6aacb09dd625883bef08ae",
+   "duration_s": 4.417,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 4.42 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 11.53/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 11.53,
+    "median_diff": 10.69,
+    "fastest_second": {
+     "start_s": 3.33,
+     "end_s": 4.33,
+     "mean_diff": 14.23
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s12_crop1.4_1.5-5.9/start.png",
+    "mid": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s12_crop1.4_1.5-5.9/mid.png",
+    "end": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s12_crop1.4_1.5-5.9/end.png",
+    "fast": [
+     "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s12_crop1.4_1.5-5.9/fast_1.png",
+     "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s12_crop1.4_1.5-5.9/fast_2.png",
+     "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s12_crop1.4_1.5-5.9/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.33,
+     4.33
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s12_crop1.4_1.5-5.9/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/177663297010/scratchpad/qc2out/w2_s12_crop1.4_1.5-5.9/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 24 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Shadow follows the feet at 0.08 and 2.2 s; gait natural."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Plain modern-looking shirt (acceptable stand-in)."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}

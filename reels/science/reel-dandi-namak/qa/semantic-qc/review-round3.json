@@ -1,0 +1,162 @@
+{
+ "w2_s04_crop1.4_2.5-5.7": {
+  "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 24 Dec 2026",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "1.4x reframe (walker lowered in frame); over-bright; dark kurta-pyjama walker, back view; no jump inside the window."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "w2_s09_hands_2.8-5.9": {
+  "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 24 Dec 2026",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "Five fingers on the open palm at 0.05, 0.5, 0.92 s; falling grains obey gravity."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Slightly plastic skin."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "w2_s12_close1.4_2.9-4.4": {
+  "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 24 Dec 2026",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Bare feet and shadow attached to the salt crust."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Plain modern-looking shirt (acceptable stand-in)."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "w2_s12_crop1.4_1.5-5.9": {
+  "reviewer": "build agent (Claude), contact sheet + 1:1 frames, 24 Dec 2026",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Shadow follows the feet at 0.08 and 2.2 s; gait natural."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Plain modern-looking shirt (acceptable stand-in)."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ }
+}
