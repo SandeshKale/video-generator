@@ -2,15 +2,15 @@
  "method": "OmniVoice, speed 1.0 x per-group factor (0.84-0.9, slower only), every take cloned from the liked opening reference take (audio/takes/ref.wav), 3 candidates max/group, Whisper medium (16 kHz) coverage gate 0.93-1.08 with spoken-number normalisation, <=3.6 words/s, longest internal silence <=0.75 s, pitch/timbre scoring; no tempo change, no pause cutting; designed gaps (pause_after) over room tone; premix at exact offsets in numpy; 2-pass loudnorm -14 LUFS (tools/finish.py).",
  "groups": {
   "g2": {
-   "text": "तारे अंदर लोहे तक ही बना पाते हैं। सोने के लिए चाहिए न्यूट्रॉनों की बारिश।",
-   "heard": " तारे  अंदर  लोहे  तक  ही  बना  पाते  हैं।  सोने  के  लिए  चाहिये  न्यूट्रॉनों  की  बारिश।",
-   "coverage": 1.0,
-   "words_per_s": 3.57,
-   "speed_factor": 0.9,
-   "take_s": 4.24,
-   "f0_hz": 131,
-   "timbre_sim_to_ref": 0.97,
-   "longest_internal_silence_s": 0.49,
+   "text": "तारे अपने कोर में लोहे तक ही बना पाते हैं। सोने के लिए चाहिए न्यूट्रॉनों की बारिश।",
+   "heard": " तारे  अपने  कौर  में  लोहे  तक  ही  बना  पाते  हैं  सोने  के  लिए  चाहिये  निउट्रॉनों  की  बारिश",
+   "coverage": 0.943,
+   "words_per_s": 3.39,
+   "speed_factor": 0.78,
+   "take_s": 5.14,
+   "f0_hz": 156,
+   "timbre_sim_to_ref": 0.957,
+   "longest_internal_silence_s": 0.7,
    "pass_gate": true
   },
   "g4": {
@@ -26,27 +26,27 @@
    "pass_gate": true
   },
   "g8": {
-   "text": "पर बहस जारी है। मैग्नेटार की चमक ने भी भारी तत्व बनाए, कम से कम एक से दस प्रतिशत।",
-   "heard": " पर  भहस  जारी  है।  मैंगने  टार  की  चमक  ने  भी  भारी  तत्व  बनाये  कम  से  कम  एक  से  दस  प्रतिषत।",
-   "coverage": 1.0,
-   "words_per_s": 3.45,
+   "text": "सोना कहाँ बना, इस पर बहस जारी है। मैग्नेटार की चमक ने भी भारी तत्व बनाए, कम से कम एक से दस प्रतिशत।",
+   "heard": " सोना  कहां  बना  इस  पर  भहस  जारी  है।  मैंगनेतार  की  चमकने  भी  भारी  तत्वा  बनाये,  कम  से  कम  एक  से  दस  प्रतिषत।",
+   "coverage": 0.96,
+   "words_per_s": 3.53,
    "speed_factor": 0.9,
-   "take_s": 5.52,
-   "f0_hz": 144,
-   "timbre_sim_to_ref": 0.963,
-   "longest_internal_silence_s": 0.35,
+   "take_s": 6.54,
+   "f0_hz": 136,
+   "timbre_sim_to_ref": 0.962,
+   "longest_internal_silence_s": 0.52,
    "pass_gate": true
   },
   "g9": {
-   "text": "अंगूठी देखिए, वो तारों की राख है। ये रील उस दोस्त को भेजिए। लाइक, शेयर और सब्सक्राइब करें, नर्डलॉजिक डॉट सी ओ।",
-   "heard": " अंगूठी  देखिये  वो  तारों  की  राख  है।  ये  रील  उस  दोस्त  को  भिजिये  लाइक,  शेर  और  सबस्क्राइब  करे  नर्डलोजिक  डौट  सी  ओ.",
-   "coverage": 0.981,
-   "words_per_s": 3.28,
+   "text": "अंगूठी देखिए, उसका सोना शायद तारों की राख है। ये रील उस दोस्त को भेजिए। लाइक, शेयर और सब्सक्राइब करें, नर्डलॉजिक डॉट सी ओ।",
+   "heard": " अंगूठी  देखिये।  उसका  सोना  शायद  तारो  की  राख  है।  ये  रील  उस  दोस्त  को  भेजिये।  लाइक,  शेर  और  सब्स्क्राइब  करे  नर्डलोजिक  डौट  सी  ओ।",
+   "coverage": 0.98,
+   "words_per_s": 3.17,
    "speed_factor": 0.9,
-   "take_s": 6.83,
+   "take_s": 7.61,
    "f0_hz": 138,
-   "timbre_sim_to_ref": 0.973,
-   "longest_internal_silence_s": 0.42,
+   "timbre_sim_to_ref": 0.969,
+   "longest_internal_silence_s": 0.35,
    "pass_gate": true
   },
   "g7": {
@@ -98,15 +98,15 @@
    "pass_gate": true
   },
   "g6": {
-   "text": "ऐसी ही किसी पुरानी टक्कर का सोना गैस के बादल में बिखरा, उसी से सूरज और धरती बनी। आपकी अंगूठी के परमाणु धरती से भी पुराने हैं।",
-   "heard": " ऐसी  ही  किसी  पूरानी  तक्कर  का  सोना  गैस  के  बादल  में  भिख्रा,  उसी  से  सूरज  और  धर्ती  बनी,  आपकी  अंगूठी  के  परमानु  धर्ती  से  भी  पूराने  हैं।",
+   "text": "माना जाता है, ऐसी ही किसी पुरानी टक्कर का सोना गैस के बादल में बिखरा, जिससे सूरज और धरती बने।",
+   "heard": " माना  जाता  है  ऐसी  ही  किसी  पुरानी  तक्कर  का  सोना  गैस  के  बादल  में  बिखरा  जिससे  सूरज  और  धर्ती  बने।",
    "coverage": 1.0,
-   "words_per_s": 3.43,
+   "words_per_s": 3.42,
    "speed_factor": 0.84,
-   "take_s": 7.92,
-   "f0_hz": 141,
-   "timbre_sim_to_ref": 0.954,
-   "longest_internal_silence_s": 0.47,
+   "take_s": 5.9,
+   "f0_hz": 131,
+   "timbre_sim_to_ref": 0.95,
+   "longest_internal_silence_s": 0.08,
    "pass_gate": true
   }
  },
@@ -118,45 +118,45 @@
   },
   {
    "group": "g2",
-   "start": 4.295,
-   "end": 8.298
+   "start": 4.175,
+   "end": 9.052
   },
   {
    "group": "g3",
-   "start": 8.898,
-   "end": 17.319
+   "start": 9.532,
+   "end": 17.953
   },
   {
    "group": "g4",
-   "start": 17.919,
-   "end": 22.765
+   "start": 18.433,
+   "end": 23.279
   },
   {
    "group": "g5",
-   "start": 23.265,
-   "end": 28.746
+   "start": 23.679,
+   "end": 29.16
   },
   {
    "group": "g6",
-   "start": 29.346,
-   "end": 37.032
+   "start": 29.64,
+   "end": 35.296
   },
   {
    "group": "g7",
-   "start": 37.532,
-   "end": 44.366
+   "start": 35.696,
+   "end": 42.53
   },
   {
    "group": "g8",
-   "start": 44.966,
-   "end": 50.238
+   "start": 43.01,
+   "end": 49.287
   },
   {
    "group": "g9",
-   "start": 50.838,
-   "end": 57.432
+   "start": 49.767,
+   "end": 57.119
   }
  ],
- "changes": "24 Dec 2026 rev 3: g1 (hook softened: \"शायद\"), g3 (\"लगभग\", \"गुरुत्वीय तरंगें\"), g5 (two NASA figures voiced separately), g6 (older collisions, atoms older than Earth) and g7 (WGC ~31,000 t) re-recorded after independent review/first-hand source audit; designed gaps tightened to 0.5-0.7 s to keep the end card >=2.5 s. g2, g4, g8, g9 unchanged. Whisper writes some numbers as numerals; coverage computed after number-word normalisation.",
+ "changes": "24 Dec 2026 rev 3: g1 (hook softened: \"शायद\"), g3 (\"लगभग\", \"गुरुत्वीय तरंगें\"), g5 (two NASA figures voiced separately), g6 (older collisions, atoms older than Earth) and g7 (WGC ~31,000 t) re-recorded after independent review/first-hand source audit; designed gaps tightened to 0.5-0.7 s to keep the end card >=2.5 s. g2, g4, g8, g9 unchanged. Whisper writes some numbers as numerals; coverage computed after number-word normalisation. 25 Dec 2026 rev 5: g2 re-recorded (\"तारे अपने कोर में लोहे तक ही बना पाते हैं\", speed factor 0.78, 3.39 w/s, the s-process caveat the reviewer asked for) and g8 re-recorded (\"सोना कहाँ बना, इस पर बहस जारी है। …\" — it now has an antecedent; old text kept in script history); designed gaps trimmed a further ~0.12 s; the last word now ends at 58.39 s, so the voice stops 1.6 s before the end and the end card is visible for ~6.6 s from the share ask. 25 Dec 2026 rev 6: g6 re-recorded with a hedge (\"माना जाता है, ऐसी ही किसी पुरानी टक्कर का सोना गैस के बादल में बिखरा, जिससे सूरज और धरती बने।\"; the unhedged \"atoms older than Earth\" sentence moved to an on-screen hedged plate) and g9 re-recorded (\"उसका सोना शायद तारों की राख है\"); the last word now ends at 57.12 s, the end card holds 2.9 s after it.",
  "unheard": "No person has listened to this narration; earshot (qa/earshot.txt) is the audio check. Words worth one human listen: न्यूट्रॉन, प्लैटिनम, मैग्नेटार, पृथ्वियों, \"सत्रह अगस्त दो हज़ार सत्रह\", and the closing \"नर्डलॉजिक डॉट सी ओ\"."
 }

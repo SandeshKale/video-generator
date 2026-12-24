@@ -82,8 +82,8 @@
   }
  },
  "n1_band.webm": {
-  "reviewer": "Claude (self-review of contact sheets and fast-second frames, 24 Dec 2026; no subagent allowed this session)",
-  "sha256": "2766da1a2f4f0292b49cabea58a999e70bfa685105acd5994e8fa46b38fce559",
+  "reviewer": "Claude (builder self-review of contact sheet + fast-second frames, 25 Dec 2026, rev 6; independent reviewers separately examined the earlier revisions)",
+  "sha256": "cdbc252d533c5eaeb8f396bf3a5ca635da9b17ef81b90e353fb8ac930c6f133b",
   "items": {
    "warped_face_hands": {
     "ok": true,
@@ -97,28 +97,28 @@
    },
    "contact_shadows": {
     "ok": true,
-    "na": true,
-    "note": "space simulation"
+    "na": false,
+    "note": "two glowing stars in space, nothing resting on anything"
    },
    "physics": {
     "ok": true,
     "na": false,
-    "note": "NASA/GSFC simulation: inspiral and merger as published"
+    "note": "NASA GSFC/CI Lab simulation, 8.0-16.6 s of \"Blue Kilonova\": inspiral, merger, jets and ejecta; unmodified except cropping and feathering"
    },
    "likeness_logo_text": {
     "ok": true,
     "na": false,
-    "note": "no logos, no text, no people; no NASA logo in frame"
+    "note": "no text; no NASA logo; credited on screen as NASA GSFC/CI Lab simulation"
    },
    "ultrarealism": {
     "ok": true,
     "na": false,
-    "note": "NASA simulation, labelled not real footage; black bars are intentional (feathered letterbox)"
+    "note": "simulation, labelled \"सिमुलेशन · असली फ़ुटेज नहीं\""
    },
    "temporal_morphing": {
     "ok": true,
     "na": false,
-    "note": "none; original 60 fps animation"
+    "note": "source animation, smooth; band edges feathered, no seam"
    }
   }
  },
@@ -287,8 +287,8 @@
   }
  },
  "nebula.webm": {
-  "reviewer": "Claude (builder self-review of contact sheet + fast-second frames, 25 Dec 2026; an independent reviewer separately questioned the earlier coin and scene-5 visuals)",
-  "sha256": "d0a4f2f1c55f34fca36f61a933551dace62da71307dab1f8bb76c626b232d3e7",
+  "reviewer": "Claude (builder self-review of contact sheet + fast-second frames, 25 Dec 2026, rev 6; independent reviewers separately examined the earlier revisions)",
+  "sha256": "1b85694f8ea988834e20c5a76f31c9426d50fc8b19ad6536e1ac83b575dbbe10",
   "items": {
    "warped_face_hands": {
     "ok": true,
@@ -303,27 +303,27 @@
    "contact_shadows": {
     "ok": true,
     "na": false,
-    "note": "no ground contact; a gas cloud and a Sun in space, nothing resting on anything"
+    "note": "nothing rests on anything; gas, Sun and Earth in space"
    },
    "physics": {
     "ok": true,
     "na": false,
-    "note": "particles spiral inward faster toward the centre and flatten into a disc (Kepler-like), Sun ignites after the collapse begins; artwork, not data"
+    "note": "particles spiral inward faster toward the centre and flatten into a disc; Sun ignites after the collapse begins; Earth orbits at fixed radius; artwork, not data"
    },
    "likeness_logo_text": {
     "ok": true,
     "na": false,
-    "note": "no text, no logos"
+    "note": "no text or logos"
    },
    "ultrarealism": {
     "ok": true,
     "na": false,
-    "note": "stylised CG artwork, labelled \"सौरमंडल बनने की कलाकृति\"; Sun halo is soft but flat, Earth is small and enlarged for visibility"
+    "note": "stylised CG labelled \"CG रेंडर · सौरमंडल बनने की कलाकृति\"; Earth right edge inside the safe zone at the page scale .84"
    },
    "temporal_morphing": {
     "ok": true,
     "na": false,
-    "note": "smooth analytic motion, no morphing or flicker"
+    "note": "analytic motion, no morphing or flicker"
    }
   }
  }

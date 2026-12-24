@@ -1,7 +1,7 @@
 {
  "schema": "semantic_clip_qc/1",
- "generated_utc": "2026-12-24T12:37:24Z",
- "out_dir": "/root/ak/qc3",
+ "generated_utc": "2026-12-24T17:39:46Z",
+ "out_dir": "/root/ak/qc5",
  "summary": {
   "clips": 7,
   "PASS": 7,
@@ -63,21 +63,21 @@
     ]
    },
    "frames": {
-    "start": "/root/ak/qc3/coins/start.png",
-    "mid": "/root/ak/qc3/coins/mid.png",
-    "end": "/root/ak/qc3/coins/end.png",
+    "start": "/root/ak/qc5/coins/start.png",
+    "mid": "/root/ak/qc5/coins/mid.png",
+    "end": "/root/ak/qc5/coins/end.png",
     "fast": [
-     "/root/ak/qc3/coins/fast_1.png",
-     "/root/ak/qc3/coins/fast_2.png",
-     "/root/ak/qc3/coins/fast_3.png"
+     "/root/ak/qc5/coins/fast_1.png",
+     "/root/ak/qc5/coins/fast_2.png",
+     "/root/ak/qc5/coins/fast_3.png"
     ],
     "fast_window_s": [
      0.42,
      1.42
     ]
    },
-   "contact_sheet": "/root/ak/qc3/coins/contact-sheet.png",
-   "review_prompt": "/root/ak/qc3/coins/review-prompt.md",
+   "contact_sheet": "/root/ak/qc5/coins/contact-sheet.png",
+   "review_prompt": "/root/ak/qc5/coins/review-prompt.md",
    "vision_review": {
     "status": "complete",
     "reviewer": "Claude (builder self-review of contact sheet + fast-second frames, 25 Dec 2026; an independent reviewer separately questioned the earlier coin and scene-5 visuals)",
@@ -173,21 +173,21 @@
     "hard_jumps": []
    },
    "frames": {
-    "start": "/root/ak/qc3/earth/start.png",
-    "mid": "/root/ak/qc3/earth/mid.png",
-    "end": "/root/ak/qc3/earth/end.png",
+    "start": "/root/ak/qc5/earth/start.png",
+    "mid": "/root/ak/qc5/earth/mid.png",
+    "end": "/root/ak/qc5/earth/end.png",
     "fast": [
-     "/root/ak/qc3/earth/fast_1.png",
-     "/root/ak/qc3/earth/fast_2.png",
-     "/root/ak/qc3/earth/fast_3.png"
+     "/root/ak/qc5/earth/fast_1.png",
+     "/root/ak/qc5/earth/fast_2.png",
+     "/root/ak/qc5/earth/fast_3.png"
     ],
     "fast_window_s": [
      3.25,
      4.25
     ]
    },
-   "contact_sheet": "/root/ak/qc3/earth/contact-sheet.png",
-   "review_prompt": "/root/ak/qc3/earth/review-prompt.md",
+   "contact_sheet": "/root/ak/qc5/earth/contact-sheet.png",
+   "review_prompt": "/root/ak/qc5/earth/review-prompt.md",
    "vision_review": {
     "status": "complete",
     "reviewer": "Claude (self-review of contact sheets and fast-second frames, 24 Dec 2026; no subagent allowed this session)",
@@ -237,8 +237,8 @@
   {
    "clip": "n1_band.webm",
    "path": "site/v/n1_band.webm",
-   "sha256": "2766da1a2f4f0292b49cabea58a999e70bfa685105acd5994e8fa46b38fce559",
-   "duration_s": 7.6,
+   "sha256": "cdbc252d533c5eaeb8f396bf3a5ca635da9b17ef81b90e353fb8ac930c6f133b",
+   "duration_s": 8.6,
    "fps": 30.0,
    "width": 1080,
    "height": 1920,
@@ -255,52 +255,52 @@
      "id": "resolution",
      "level": "info",
      "ok": true,
-     "detail": "1080x1920, 30.00 fps, 7.60 s, vp9"
+     "detail": "1080x1920, 30.00 fps, 8.60 s, vp9"
     },
     {
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 9.28/255, longest static stretch 0.00 s"
+     "detail": "mean frame difference 4.23/255, longest static stretch 0.92 s"
     },
     {
      "id": "black_bars",
      "level": "warn",
      "ok": false,
-     "detail": "uniform dark edge band(s): top, bottom (letterbox / pillarbox or burned border), crop at assembly"
+     "detail": "uniform dark edge band(s): top, bottom, left, right (letterbox / pillarbox or burned border), crop at assembly"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 9.28,
-    "median_diff": 9.26,
+    "mean_diff": 4.23,
+    "median_diff": 3.82,
     "fastest_second": {
-     "start_s": 5.42,
-     "end_s": 6.42,
-     "mean_diff": 14.72
+     "start_s": 1.75,
+     "end_s": 2.75,
+     "mean_diff": 8.12
     },
-    "longest_static_s": 0.0,
+    "longest_static_s": 0.92,
     "hard_jumps": []
    },
    "frames": {
-    "start": "/root/ak/qc3/n1_band/start.png",
-    "mid": "/root/ak/qc3/n1_band/mid.png",
-    "end": "/root/ak/qc3/n1_band/end.png",
+    "start": "/root/ak/qc5/n1_band/start.png",
+    "mid": "/root/ak/qc5/n1_band/mid.png",
+    "end": "/root/ak/qc5/n1_band/end.png",
     "fast": [
-     "/root/ak/qc3/n1_band/fast_1.png",
-     "/root/ak/qc3/n1_band/fast_2.png",
-     "/root/ak/qc3/n1_band/fast_3.png"
+     "/root/ak/qc5/n1_band/fast_1.png",
+     "/root/ak/qc5/n1_band/fast_2.png",
+     "/root/ak/qc5/n1_band/fast_3.png"
     ],
     "fast_window_s": [
-     5.42,
-     6.42
+     1.75,
+     2.75
     ]
    },
-   "contact_sheet": "/root/ak/qc3/n1_band/contact-sheet.png",
-   "review_prompt": "/root/ak/qc3/n1_band/review-prompt.md",
+   "contact_sheet": "/root/ak/qc5/n1_band/contact-sheet.png",
+   "review_prompt": "/root/ak/qc5/n1_band/review-prompt.md",
    "vision_review": {
     "status": "complete",
-    "reviewer": "Claude (self-review of contact sheets and fast-second frames, 24 Dec 2026; no subagent allowed this session)",
+    "reviewer": "Claude (builder self-review of contact sheet + fast-second frames, 25 Dec 2026, rev 6; independent reviewers separately examined the earlier revisions)",
     "items": {
      "warped_face_hands": {
       "ok": true,
@@ -314,28 +314,28 @@
      },
      "contact_shadows": {
       "ok": true,
-      "na": true,
-      "note": "space simulation"
+      "na": false,
+      "note": "two glowing stars in space, nothing resting on anything"
      },
      "physics": {
       "ok": true,
       "na": false,
-      "note": "NASA/GSFC simulation: inspiral and merger as published"
+      "note": "NASA GSFC/CI Lab simulation, 8.0-16.6 s of \"Blue Kilonova\": inspiral, merger, jets and ejecta; unmodified except cropping and feathering"
      },
      "likeness_logo_text": {
       "ok": true,
       "na": false,
-      "note": "no logos, no text, no people; no NASA logo in frame"
+      "note": "no text; no NASA logo; credited on screen as NASA GSFC/CI Lab simulation"
      },
      "ultrarealism": {
       "ok": true,
       "na": false,
-      "note": "NASA simulation, labelled not real footage; black bars are intentional (feathered letterbox)"
+      "note": "simulation, labelled \"सिमुलेशन · असली फ़ुटेज नहीं\""
      },
      "temporal_morphing": {
       "ok": true,
       "na": false,
-      "note": "none; original 60 fps animation"
+      "note": "source animation, smooth; band edges feathered, no seam"
      }
     }
    },
@@ -406,21 +406,21 @@
     ]
    },
    "frames": {
-    "start": "/root/ak/qc3/n2_tall/start.png",
-    "mid": "/root/ak/qc3/n2_tall/mid.png",
-    "end": "/root/ak/qc3/n2_tall/end.png",
+    "start": "/root/ak/qc5/n2_tall/start.png",
+    "mid": "/root/ak/qc5/n2_tall/mid.png",
+    "end": "/root/ak/qc5/n2_tall/end.png",
     "fast": [
-     "/root/ak/qc3/n2_tall/fast_1.png",
-     "/root/ak/qc3/n2_tall/fast_2.png",
-     "/root/ak/qc3/n2_tall/fast_3.png"
+     "/root/ak/qc5/n2_tall/fast_1.png",
+     "/root/ak/qc5/n2_tall/fast_2.png",
+     "/root/ak/qc5/n2_tall/fast_3.png"
     ],
     "fast_window_s": [
      0.0,
      1.0
     ]
    },
-   "contact_sheet": "/root/ak/qc3/n2_tall/contact-sheet.png",
-   "review_prompt": "/root/ak/qc3/n2_tall/review-prompt.md",
+   "contact_sheet": "/root/ak/qc5/n2_tall/contact-sheet.png",
+   "review_prompt": "/root/ak/qc5/n2_tall/review-prompt.md",
    "vision_review": {
     "status": "complete",
     "reviewer": "Claude (self-review of contact sheets and fast-second frames, 24 Dec 2026; no subagent allowed this session)",
@@ -470,7 +470,7 @@
   {
    "clip": "nebula.webm",
    "path": "site/v/nebula.webm",
-   "sha256": "d0a4f2f1c55f34fca36f61a933551dace62da71307dab1f8bb76c626b232d3e7",
+   "sha256": "1b85694f8ea988834e20c5a76f31c9426d50fc8b19ad6536e1ac83b575dbbe10",
    "duration_s": 8.0,
    "fps": 30.0,
    "width": 576,
@@ -494,7 +494,7 @@
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 6.67/255, longest static stretch 0.00 s"
+     "detail": "mean frame difference 6.63/255, longest static stretch 0.08 s"
     },
     {
      "id": "black_bars",
@@ -505,35 +505,35 @@
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 6.67,
+    "mean_diff": 6.63,
     "median_diff": 7.9,
     "fastest_second": {
      "start_s": 2.0,
      "end_s": 3.0,
      "mean_diff": 12.23
     },
-    "longest_static_s": 0.0,
+    "longest_static_s": 0.08,
     "hard_jumps": []
    },
    "frames": {
-    "start": "/root/ak/qc3/nebula/start.png",
-    "mid": "/root/ak/qc3/nebula/mid.png",
-    "end": "/root/ak/qc3/nebula/end.png",
+    "start": "/root/ak/qc5/nebula/start.png",
+    "mid": "/root/ak/qc5/nebula/mid.png",
+    "end": "/root/ak/qc5/nebula/end.png",
     "fast": [
-     "/root/ak/qc3/nebula/fast_1.png",
-     "/root/ak/qc3/nebula/fast_2.png",
-     "/root/ak/qc3/nebula/fast_3.png"
+     "/root/ak/qc5/nebula/fast_1.png",
+     "/root/ak/qc5/nebula/fast_2.png",
+     "/root/ak/qc5/nebula/fast_3.png"
     ],
     "fast_window_s": [
      2.0,
      3.0
     ]
    },
-   "contact_sheet": "/root/ak/qc3/nebula/contact-sheet.png",
-   "review_prompt": "/root/ak/qc3/nebula/review-prompt.md",
+   "contact_sheet": "/root/ak/qc5/nebula/contact-sheet.png",
+   "review_prompt": "/root/ak/qc5/nebula/review-prompt.md",
    "vision_review": {
     "status": "complete",
-    "reviewer": "Claude (builder self-review of contact sheet + fast-second frames, 25 Dec 2026; an independent reviewer separately questioned the earlier coin and scene-5 visuals)",
+    "reviewer": "Claude (builder self-review of contact sheet + fast-second frames, 25 Dec 2026, rev 6; independent reviewers separately examined the earlier revisions)",
     "items": {
      "warped_face_hands": {
       "ok": true,
@@ -548,27 +548,27 @@
      "contact_shadows": {
       "ok": true,
       "na": false,
-      "note": "no ground contact; a gas cloud and a Sun in space, nothing resting on anything"
+      "note": "nothing rests on anything; gas, Sun and Earth in space"
      },
      "physics": {
       "ok": true,
       "na": false,
-      "note": "particles spiral inward faster toward the centre and flatten into a disc (Kepler-like), Sun ignites after the collapse begins; artwork, not data"
+      "note": "particles spiral inward faster toward the centre and flatten into a disc; Sun ignites after the collapse begins; Earth orbits at fixed radius; artwork, not data"
      },
      "likeness_logo_text": {
       "ok": true,
       "na": false,
-      "note": "no text, no logos"
+      "note": "no text or logos"
      },
      "ultrarealism": {
       "ok": true,
       "na": false,
-      "note": "stylised CG artwork, labelled \"सौरमंडल बनने की कलाकृति\"; Sun halo is soft but flat, Earth is small and enlarged for visibility"
+      "note": "stylised CG labelled \"CG रेंडर · सौरमंडल बनने की कलाकृति\"; Earth right edge inside the safe zone at the page scale .84"
      },
      "temporal_morphing": {
       "ok": true,
       "na": false,
-      "note": "smooth analytic motion, no morphing or flicker"
+      "note": "analytic motion, no morphing or flicker"
      }
     }
    },
@@ -620,21 +620,21 @@
     "hard_jumps": []
    },
    "frames": {
-    "start": "/root/ak/qc3/nucleus/start.png",
-    "mid": "/root/ak/qc3/nucleus/mid.png",
-    "end": "/root/ak/qc3/nucleus/end.png",
+    "start": "/root/ak/qc5/nucleus/start.png",
+    "mid": "/root/ak/qc5/nucleus/mid.png",
+    "end": "/root/ak/qc5/nucleus/end.png",
     "fast": [
-     "/root/ak/qc3/nucleus/fast_1.png",
-     "/root/ak/qc3/nucleus/fast_2.png",
-     "/root/ak/qc3/nucleus/fast_3.png"
+     "/root/ak/qc5/nucleus/fast_1.png",
+     "/root/ak/qc5/nucleus/fast_2.png",
+     "/root/ak/qc5/nucleus/fast_3.png"
     ],
     "fast_window_s": [
      1.17,
      2.17
     ]
    },
-   "contact_sheet": "/root/ak/qc3/nucleus/contact-sheet.png",
-   "review_prompt": "/root/ak/qc3/nucleus/review-prompt.md",
+   "contact_sheet": "/root/ak/qc5/nucleus/contact-sheet.png",
+   "review_prompt": "/root/ak/qc5/nucleus/review-prompt.md",
    "vision_review": {
     "status": "complete",
     "reviewer": "Claude (self-review of contact sheets and fast-second frames, 24 Dec 2026; no subagent allowed this session)",
@@ -735,21 +735,21 @@
     ]
    },
    "frames": {
-    "start": "/root/ak/qc3/ring/start.png",
-    "mid": "/root/ak/qc3/ring/mid.png",
-    "end": "/root/ak/qc3/ring/end.png",
+    "start": "/root/ak/qc5/ring/start.png",
+    "mid": "/root/ak/qc5/ring/mid.png",
+    "end": "/root/ak/qc5/ring/end.png",
     "fast": [
-     "/root/ak/qc3/ring/fast_1.png",
-     "/root/ak/qc3/ring/fast_2.png",
-     "/root/ak/qc3/ring/fast_3.png"
+     "/root/ak/qc5/ring/fast_1.png",
+     "/root/ak/qc5/ring/fast_2.png",
+     "/root/ak/qc5/ring/fast_3.png"
     ],
     "fast_window_s": [
      0.25,
      1.25
     ]
    },
-   "contact_sheet": "/root/ak/qc3/ring/contact-sheet.png",
-   "review_prompt": "/root/ak/qc3/ring/review-prompt.md",
+   "contact_sheet": "/root/ak/qc5/ring/contact-sheet.png",
+   "review_prompt": "/root/ak/qc5/ring/review-prompt.md",
    "vision_review": {
     "status": "complete",
     "reviewer": "Claude (self-review of contact sheets and fast-second frames, 24 Dec 2026; no subagent allowed this session)",

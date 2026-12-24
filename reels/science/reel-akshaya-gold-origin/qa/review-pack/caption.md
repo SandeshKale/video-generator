@@ -1,7 +1,7 @@
 # Caption sheet — DRAFT ONLY (nothing posted). Publish target Fri 7 May 2027; Akshaya Tritiya = Sun 9 May 2027.
 
 ## Instagram caption (Hindi)
-आपकी अंगूठी का सोना तारों की राख है ✨
+आपकी अंगूठी का सोना शायद तारों की राख है ✨
 LIGO (2017) के मुताबिक भारी तत्वों का करीब आधा हिस्सा ऐसी टक्करों में बनता माना गया, इसलिए आपके सोने का बड़ा हिस्सा शायद दो मरे हुए न्यूट्रॉन तारों की टक्कर से आया। 17 अगस्त 2017 को वैज्ञानिकों ने ऐसी ही एक टक्कर पकड़ी: लगभग तेरह करोड़ प्रकाश-वर्ष दूर, और उसकी लाल पड़ती रोशनी भारी तत्वों की निशानी थी।
 कितना सोना? दो NASA पन्ने अलग-अलग कहते हैं: HEASARC के हिसाब से सोना "शायद एक पृथ्वी के वज़न तक", Goddard के हिसाब से सोना + प्लैटिनम "सैकड़ों पृथ्वियाँ"। भारत के घरों में WGC के अनुमान से करीब 31,000 टन सोना है, और सोने का एक ही स्थिर रूप (सोना-197) है, "अक्षय" जैसा। (माना जाता है कि पुरानी टक्करों का सोना उस गैस के बादल में मिला जिससे सूरज और धरती बने; यानी आपकी अंगूठी के परमाणु धरती से भी पुराने होंगे। पूरी रील में दिखे NASA फ़ुटेज 2017 की टक्कर के सिमुलेशन हैं, उदाहरण के तौर पर।)
 बहस जारी है: मैग्नेटार की चमक भी कम से कम 1–10% भारी तत्व बनाती दिखी।
@@ -17,7 +17,7 @@ Much of the gold in your ring is thought to be the ash of two dead stars (LIGO 2
 Voice: an AI clone of my voice; the script, research and edit are mine, built with Claude's help. #AkshayaTritiya #GoldScience #NeutronStar #Kilonova #nerdlogic
 
 ## Facebook caption (< 250 chars incl. hashtags)
-आपकी अंगूठी का सोना तारों की राख है: दो मरे न्यूट्रॉन तारों की टक्कर से बना माना जाता है। अक्षय तृतीया से पहले दोस्त को भेजिए। nerdlogic.co #AkshayaTritiya #GoldScience #NeutronStar #Kilonova #nerdlogic
+आपकी अंगूठी का सोना शायद तारों की राख है: दो मरे न्यूट्रॉन तारों की टक्कर से बना माना जाता है। अक्षय तृतीया से पहले दोस्त को भेजिए। nerdlogic.co #AkshayaTritiya #GoldScience #NeutronStar #Kilonova #nerdlogic
 
 ## Draft title / description / hashtags (YouTube Shorts)
 **Title (≤100):** आपका सोना तारों की राख है? अक्षय तृतीया का विज्ञान #shorts
