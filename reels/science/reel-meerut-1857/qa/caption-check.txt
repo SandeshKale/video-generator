@@ -1,0 +1,3 @@
+Facebook caption: 205 characters (limit <250), hashtags included
+Instagram hashtags in caption block: 5 (must be 5)
+Alt text: 939 characters (limit 1000)

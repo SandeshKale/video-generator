@@ -18,10 +18,10 @@
 |---|---|---|---|
 | s1 | एक कारतूस, पचासी सिपाही, और एक शाम, जिसने कंपनी का राज हिला दिया। | One cartridge. 85 soldiers. One evening that shook Company rule. | 4,5,8 |
 | s2 | अठारह सौ सत्तावन। नई एनफ़ील्ड राइफ़ल का कारतूस, दाँत से काटकर खोलना पड़ता था। | 1857. The new Enfield rifle's cartridge had to be bitten open. | 1 |
-| s3 | अफ़वाह उड़ी कि उस पर गाय या सूअर की चर्बी है, और सिपाही भड़क उठे। | A rumour spread that it was greased with cow or pig fat, and the soldiers bristled. | 2 |
+| s3a+s3b | बात फैली कि कारतूस पर, गाय या सूअर की चर्बी लगी है। इसी डर से सिपाही भड़क उठे। | Word spread that the cartridge was greased with cow or pig fat. That fear made the soldiers bristle. |
 | s4a/b | चौबीस अप्रैल, मेरठ। नब्बे घुड़सवारों को कारतूस चलाने का हुक्म मिला। पाँच को छोड़कर, सबने मना कर दिया। | 24 April, Meerut. 90 troopers were ordered to fire the cartridges. All but five refused. | 3 |
 | s5 | नौ मई को पचासी का कोर्ट-मार्शल हुआ, ज़्यादातर को दस साल की सख़्त क़ैद, और परेड में बेड़ियाँ। | On 9 May, 85 were court-martialled: mostly ten years of hard labour, shackled on parade. | 4 |
-| s6 | अगले दिन, रविवार, दस मई की शाम, सिपाहियों ने जेल से साथियों को छुड़ा लिया, और बग़ावत कर दी। | Next day, Sunday 10 May, in the evening, the soldiers freed their comrades from jail and rose in revolt. | 5 |
+| s6a+s6b | अगले दिन, रविवार, दस मई। शाम को, सिपाहियों ने जेल से साथियों को छुड़ा लिया, और बग़ावत कर दी। | Next day, Sunday 10 May. In the evening the soldiers freed their comrades from jail and rose in revolt. |
 | s7 | ग्यारह मई की सुबह, पहली टुकड़ियाँ दिल्ली पहुँचीं, मेरठ से करीब अस्सी किलोमीटर दूर। | On the morning of 11 May, the first troops reached Delhi, about 80 km from Meerut. | 6 |
 | s8 | वहाँ इक्यासी साल के बहादुर शाह ज़फ़र को, हिंदुस्तान का बादशाह घोषित किया गया। | There, 81-year-old Bahadur Shah Zafar was declared Emperor of Hindustan. | 7 |
 | s9a/b | बग़ावत फैली, पर अठारह सौ अट्ठावन तक दबा दी गई। फिर कंपनी का राज ख़त्म हुआ, और भारत सीधे ब्रिटिश सरकार के हाथ में चला गया। | The revolt spread, but was put down by 1858. Then Company rule ended and India passed directly to the British Crown. | 8 |
@@ -53,3 +53,7 @@ Global constraints for **every** prompt: *1850s north India; single continuous a
 - **A6 (road):** "Dawn on a dusty road, a column of horsemen in plain period dress rides away from camera toward a distant sandstone city wall and a dome, haze; horses' legs, hooves and shadows correct; locked camera."
 - **A7 (arch, no likeness):** "Interior of a carved sandstone palace arch with an empty cushioned seat; an elderly man's hands (no face) rest on the carved arm; dust in a shaft of morning light; locked camera."
 - **A8 (spark):** "Macro: a candle flame touches the edge of a sheet of paper; the paper curls and glows, a few sparks lift; black background; locked camera."
+
+
+## Final-build note (24 Dec 2026)
+The table above is the final spoken text (the model swallowed the word "अफ़वाह", so s3a now says "बात फैली कि"; s3 and s6 were split into two sentences each so the pauses land). This build is a **proxy-graphic workprint**: there is no video footage, every clip prompt A1-A8 is still owed. See `qa/scorecard.md`.

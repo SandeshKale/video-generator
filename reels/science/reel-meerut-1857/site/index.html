@@ -120,15 +120,15 @@ var cg = new THREE.Group(); cg.add(body); cg.add(cap); cg.add(thr); var tipG = n
 var sp = []; var spG = new THREE.Group(); for (var i = 0; i < 46; i++) { var m = new THREE.Mesh(new THREE.SphereGeometry(.045 + hash(i) * .035, 6, 6), new THREE.MeshBasicMaterial({ color: 0x2a2220 })); spG.add(m); sp.push(m); } scn.add(spG);
 function pose(t) {
   /* returns [x, y, scale, visible] and sets rotations */
-  var vis = 1, x = 0, y = .62, s = .5, rx = .3, ry = t * .9, rz = -.18, tip_t = 0;
-  if (t < GS('g2') - .4) { s = .5 + .025 * Math.sin(t * 1.4); y = .62; }
+  var vis = 1, x = 0, y = .3, s = .42, rx = .3, ry = t * .9, rz = -.18, tip_t = 0;
+  if (t < GS('g2') - .4) { s = .42 + .02 * Math.sin(t * 1.4); y = .3; }
   else if (t < T.g4 - .2) {   /* g2-g3: closer, tilts, tip tears on the word "bite" */
-    var a = u(t, GS('g2') - .4, GS('g2') + .5); s = lerp(.5, .56, eio(a)); y = lerp(.62, .5, a); rz = lerp(-.18, -.62, eio(u(t, T.bite - .5, T.bite)));
+    var a = u(t, GS('g2') - .4, GS('g2') + .5); s = lerp(.42, .5, eio(a)); y = lerp(.3, .26, a); rz = lerp(-.18, -.62, eio(u(t, T.bite - .5, T.bite)));
     tip_t = u(t, T.bite, T.bite + 1.4);
     var out = u(t, T.g3 - .1, T.g3 + .5); x = lerp(0, 0, out); s = lerp(s, .0, eio(u(t, T.fat + .3, T.fat + .9)));
   } else vis = 0;
-  if (t > T.g10 - .4 && t < tE + .1) { vis = 1; var b = u(t, T.g10 - .4, T.g10 + .4); s = eo(b) * .55; y = .5; rz = -.18; ry = (t - T.g10) * .9 + 2.1; tip_t = 0; x = 0; rx = .35 + .05 * Math.sin(t * 2); if (t > tE - .1) s = lerp(.55, 0, u(t, tE - .1, tE + .1)); }
-  var L = DUR - .8; if (t > L) { vis = 1; var q = u(t, L, DUR - .1); x = 0; y = .62; s = eo(q) * .5; rx = .3; ry = (t - DUR) * .9; rz = -.18; tip_t = 0; }
+  if (t > T.g10 - .4 && t < tE + .1) { vis = 1; var b = u(t, T.g10 - .4, T.g10 + .4); s = eo(b) * .5; y = .22; rz = -.18; ry = (t - T.g10) * .9 + 2.1; tip_t = 0; x = 0; rx = .35 + .05 * Math.sin(t * 2); if (t > tE - .1) s = lerp(.5, 0, u(t, tE - .1, tE + .1)); }
+  var L = DUR - .8; if (t > L) { vis = 1; var q = u(t, L, DUR - .1); x = 0; y = .3; s = eo(q) * .42; rx = .3; ry = (t - DUR) * .9; rz = -.18; tip_t = 0; }
   return { x: x, y: y, s: s, vis: vis, rx: rx, ry: ry, rz: rz, tip: tip_t, t: t };
 }
 function draw3d(t) {
@@ -167,7 +167,7 @@ function drawFx(t) {
       if (!five_i && run > 0) { var h = hash(i * 2.3), sx = 1080 + 80 + h * 160, sy = 950 + (h - .5) * 160; x = lerp(x, sx, run); y = lerp(y, sy, run); }
       var jit = (t > T.g3 && t < T.g4 + .1) ? 0 : 0;
       fx.fillStyle = col; fx.beginPath(); fx.arc(x + jit, y, rr, 0, 6.2832); fx.fill();
-      if (!five_i && refuse > 0 && grey < .5) { fx.strokeStyle = 'rgba(216,57,43,' + refuse.toFixed(2) + ')'; fx.lineWidth = 4; fx.beginPath(); fx.arc(x, y, rr + 5 + 3 * Math.sin(t * 6 + i), 0, 6.2832); fx.stroke(); }
+      if (!five_i && refuse > 0 && grey < .5) { fx.strokeStyle = 'rgba(216,57,43,' + (refuse * (1 - u(t, T.g5 - .1, T.g5 + .25))).toFixed(2) + ')'; fx.lineWidth = 4; fx.beginPath(); fx.arc(x, y, rr + 5 + 3 * Math.sin(t * 6 + i), 0, 6.2832); fx.stroke(); }
       if (!five_i && yng > 0 && YOUNG.indexOf(i) >= 0 && free == 0) { fx.strokeStyle = 'rgba(210,169,63,' + yng.toFixed(2) + ')'; fx.lineWidth = 5; fx.beginPath(); fx.arc(x, y, rr + 6, 0, 6.2832); fx.stroke(); }
     }
     /* shackle chain: links drawn between neighbouring grey dots, row by row, as the word "chains" is spoken */
@@ -208,15 +208,17 @@ H('div', 'cp', 'MEERUT · 1857', 'position:absolute;left:0;top:-12px;font-size:1
 function updHud(t) { var x; if (t < DT[0][1]) x = 0; else { var i = 0; while (i < 3 && t >= DT[i + 1][1]) i++; var a = DT[i][1], b = i < 3 ? DT[i + 1][1] : a + 5; x = 40 + i * 230 + (i < 3 ? eio(u(t, b - .8, b)) * 0 : 0); if (i < 3) x = lerp(40 + i * 230, 40 + (i + 1) * 230, eio(u(t, b - 1.0, b))); } hdot.style.left = (x - 8) + 'px'; hf.style.width = x + 'px'; DT.forEach(function (d, i) { HT[i].style.color = t >= d[1] ? 'var(--brass)' : 'rgba(251,243,226,.6)'; }); hr.textContent = t < T.g4 ? 'RISING OF 1857' : t < T.g7 ? '' : t < tE ? '' : ''; }
 
 /* ---------- scenes: cards and labels (DOM), each on its word ---------- */
-/* S1 (g1): the hook chain */
-(function () {
-  var a = GS('g1'), b = GE('g1') + .5, c = card(150, 1010, 768, 220);
-  var L = [['1', 'CARTRIDGE', 'FR', .12], ['85', 'SOLDIERS', 'FR', .5], ['1', 'EVENING', 'FR', .82]];
+/* S1 (g1): the hook chain; built twice: at the start (fully composed at t=0) and again in the last 0.8 s so the reel flows into its first frame */
+function hookSet(a, b, lead) {
+  var c = card(150, 1010, 768, 220);
+  var L = [['1', 'CARTRIDGE'], ['85', 'SOLDIERS'], ['1', 'EVENING']];
   L.forEach(function (x, i) { var w = 228, l = 18 + i * 245; H('div', 'bs', x[0], 'left:' + l + 'px;top:22px;width:' + w + 'px;text-align:center;font-size:92px;color:' + (i == 1 ? 'var(--red)' : 'var(--ink)'), c); H('div', 'cp', x[1], 'left:' + l + 'px;top:128px;width:' + w + 'px;text-align:center;font-size:26px;color:var(--ink)', c); if (i < 2) H('div', 'bs', '→', 'left:' + (l + 226) + 'px;top:40px;width:30px;font-size:62px;color:var(--brass)', c); });
-  ovEl(a + .0, b, c, function (t, e) { pop(e, t, a + .05, .45, 30); for (var i = 0; i < 3; i++) { var ch = e.children[i * 2 + (i > 0 ? i - 0 : 0)]; } var k = 0; for (var j = 0; j < e.children.length; j++) { } exitF(e, t, b); });
-  var hl = H('div', 'bs', 'ONE EVENING.<br>ONE REVOLT.', 'left:150px;top:300px;width:768px;text-align:left;font-size:130px;color:var(--smoke);text-shadow:0 6px 0 rgba(0,0,0,.6)'); hl.innerHTML = 'ONE <span style="background:var(--brass);color:var(--ink);padding:0 14px">CARTRIDGE</span>';
-  ovEl(a, b, hl, function (t, e) { pop(e, t, a, .4, 24); exitF(e, t, b); });
-})();
+  ovEl(a, b, c, function (t, e) { pop(e, t, a + lead, .45, 30); exitF(e, t, b); }, lead < 0 ? 'pop' : false);
+  var hl = H('div', 'bs', 'ONE <span style="background:var(--brass);color:var(--ink);padding:0 14px">CARTRIDGE</span>', 'left:150px;top:300px;width:768px;text-align:left;font-size:130px;color:var(--smoke);text-shadow:0 6px 0 rgba(0,0,0,.6)');
+  ovEl(a, b, hl, function (t, e) { pop(e, t, a + lead, .4, 24); exitF(e, t, b); }, false);
+}
+hookSet(GS('g1') - .02, GE('g1') + .5, -.6);
+hookSet(DUR - .8, DUR + 1, 0);
 /* S2 (g2): 1857, the Enfield, bite to open */
 (function () {
   var a = GS('g2') - .3, b = GE('g2') + .6, c = card(150, 300, 768, 190);
@@ -232,23 +234,23 @@ function updHud(t) { var x; if (t < DT[0][1]) x = 0; else { var i = 0; while (i 
   H('div', 'bs', 'COW FAT?', 'left:28px;top:84px;font-size:104px;color:var(--ink)', c); H('div', 'bs', 'PIG FAT?', 'left:28px;top:196px;font-size:104px;color:var(--ink)', c);
   H('div', 'cp', 'REPORTED AS A RUMOUR · WIKIPEDIA (TIER B)', 'left:28px;top:360px;font-size:21px;color:rgba(26,18,16,.75);white-space:nowrap', c);
   ovEl(a, b, c, function (t, e) { pop(e, t, a, .4, 26); exitF(e, t, b); });
-  var st = H('div', 'stp', 'RUMOUR', 'left:430px;top:330px;font-size:64px'); ovEl(T.fat, b, st, function (t, e) { slam(e, t, T.fat, -8); exitF(e, t, b); }, 'stamp');
+  var st = H('div', 'stp', 'RUMOUR', 'left:520px;top:560px;font-size:52px'); ovEl(T.fat, b, st, function (t, e) { slam(e, t, T.fat, -8); exitF(e, t, b); }, 'stamp');
 })();
 /* S4 (g4): 90 on parade, five step forward */
 (function () {
-  var a = T.g4 - .1, b = GE('g4') + .4;
+  var a = T.g4 - .1, b = T.g5 - .12;
   var c = card(150, 300, 768, 190); H('div', 'cp', '24 APRIL 1857 · MEERUT', 'left:28px;top:22px;font-size:26px;color:var(--red)', c); var n1 = H('div', 'bs', '90 TROOPERS', 'left:28px;top:60px;font-size:84px;color:var(--ink)', c);
   ovEl(a, b, c, function (t, e) { pop(e, t, a, .4, 26); exitF(e, t, b); });
-  var ct = card(150, 1130, 768, 120); var cs = H('div', 'bs', '', 'left:28px;top:18px;font-size:76px;color:var(--ink);white-space:nowrap', ct); H('div', 'cp', 'ORDERED TO FIRE THE NEW CARTRIDGES', 'left:28px;top:90px;font-size:19px;color:rgba(26,18,16,.8);white-space:nowrap', ct);
-  ovEl(a + .3, T.g5 + .5, ct, function (t, e) { pop(e, t, a + .3, .4, 20); cs.innerHTML = t < T.five ? '90 <span style="font-size:34px">STAND</span>' : t < T.refuse ? '5 <span style="font-size:34px">STEP FORWARD</span>' : '<span style="color:var(--red)">85</span> <span style="font-size:34px">REFUSE</span>'; });
+  var ct = card(150, 1130, 768, 120); var cs = H('div', 'bs', '', 'left:28px;top:10px;font-size:64px;color:var(--ink);white-space:nowrap', ct); H('div', 'cp', 'ORDERED TO FIRE THE NEW CARTRIDGES', 'left:28px;top:86px;font-size:19px;color:rgba(26,18,16,.8);white-space:nowrap', ct);
+  ovEl(a + .3, T.g5 - .12, ct, function (t, e) { pop(e, t, a + .3, .4, 20); cs.innerHTML = t < T.five ? '90 <span style="font-size:34px">STAND</span>' : t < T.refuse ? '5 <span style="font-size:34px">STEP FORWARD</span>' : '<span style="color:var(--red)">85</span> <span style="font-size:34px">REFUSE</span>'; });
 })();
 /* S5 (g5): 9 May: the court-martial */
 (function () {
   var a = T.g5 - .1, b = GE('g5') + .5;
   var c = card(150, 300, 768, 190); H('div', 'cp', '9 MAY 1857 · COURT-MARTIAL', 'left:28px;top:22px;font-size:26px;color:var(--red)', c); H('div', 'bs', '85 SENTENCED', 'left:28px;top:60px;font-size:84px;color:var(--ink)', c);
   ovEl(a, b, c, function (t, e) { pop(e, t, a, .4, 26); exitF(e, t, b); });
-  var bc = card(150, 1000, 768, 250); H('div', 'cp', 'MOST · HARD LABOUR', 'left:28px;top:20px;font-size:22px;color:var(--ink)', bc); var b1 = H('div', null, null, 'left:28px;top:52px;height:54px;width:0;background:var(--red)', bc); H('div', 'bs', '10 YEARS', 'left:36px;top:50px;font-size:50px;color:var(--smoke)', bc);
-  H('div', 'cp', '11 YOUNGER MEN', 'left:28px;top:132px;font-size:22px;color:var(--ink)', bc); var b2 = H('div', null, null, 'left:28px;top:164px;height:54px;width:0;background:var(--brass)', bc); H('div', 'bs', '5 YEARS', 'left:36px;top:162px;font-size:50px;color:var(--ink)', bc);
+  var bc = card(150, 1090, 768, 165); H('div', 'cp', 'MOST · HARD LABOUR', 'left:28px;top:10px;font-size:20px;color:var(--ink)', bc); var b1 = H('div', null, null, 'left:28px;top:34px;height:42px;width:0;background:var(--red)', bc); H('div', 'bs', '10 YEARS', 'left:36px;top:34px;font-size:40px;color:var(--smoke)', bc);
+  H('div', 'cp', '11 YOUNGER MEN', 'left:28px;top:84px;font-size:20px;color:var(--ink)', bc); var b2 = H('div', null, null, 'left:28px;top:108px;height:42px;width:0;background:var(--brass)', bc); H('div', 'bs', '5 YEARS', 'left:36px;top:108px;font-size:40px;color:var(--ink)', bc);
   ovEl(T.tenyr - .2, b, bc, function (t, e) { pop(e, t, T.tenyr - .2, .4, 24); b1.style.width = (712 * eio(u(t, T.tenyr, T.tenyr + .9))) + 'px'; b2.style.width = (356 * eio(u(t, T.tenyr + .5, T.tenyr + 1.3))) + 'px'; exitF(e, t, b); });
 })();
 /* S6 (g6): Sunday 10 May, the evening */
@@ -256,17 +258,17 @@ function updHud(t) { var x; if (t < DT[0][1]) x = 0; else { var i = 0; while (i 
   var a = T.g6 - .1, b = GE('g6') + .5;
   var c = card(150, 300, 768, 230); H('div', 'cp', 'SUNDAY', 'left:28px;top:20px;font-size:30px;color:var(--red)', c); H('div', 'bs', '10 MAY 1857', 'left:28px;top:56px;font-size:110px;color:var(--ink)', c); H('div', 'cp', 'EVENING', 'left:560px;top:28px;font-size:30px;color:var(--ink)', c);
   ovEl(a, b, c, function (t, e) { pop(e, t, a, .4, 26); exitF(e, t, b); });
-  var st = H('div', 'stp', 'FREED · REVOLT', 'left:240px;top:1080px;font-size:54px'); ovEl(T.revolt, b, st, function (t, e) { slam(e, t, T.revolt, -5); exitF(e, t, b); }, 'stamp');
+  var st = H('div', 'stp', 'FREED · REVOLT', 'left:270px;top:1090px;font-size:46px'); ovEl(T.revolt, b, st, function (t, e) { slam(e, t, T.revolt, -5); exitF(e, t, b); }, 'stamp');
 })();
 /* S7 (g7): the road to Delhi */
 (function () {
   var a = T.g7 - .1, b = GE('g7') + .5;
   var c = card(150, 300, 768, 190); H('div', 'cp', '11 MAY 1857 · EARLY MORNING', 'left:28px;top:22px;font-size:26px;color:var(--red)', c); H('div', 'bs', 'MEERUT → DELHI', 'left:28px;top:60px;font-size:84px;color:var(--ink)', c);
   ovEl(a, b, c, function (t, e) { pop(e, t, a, .4, 26); exitF(e, t, b); });
-  var km = card(150, 1130, 768, 120); var kn = H('div', 'bs', '', 'left:28px;top:14px;font-size:84px;color:var(--ink);white-space:nowrap', km); H('div', 'cp', 'ABOUT · TODAY\'S ROAD DISTANCE · SCHEMATIC MAP', 'left:300px;top:46px;font-size:19px;color:rgba(26,18,16,.8);white-space:nowrap', km);
+  var km = card(150, 1130, 768, 120); var kn = H('div', 'bs', '', 'left:28px;top:14px;font-size:84px;color:var(--ink);white-space:nowrap', km); H('div', 'cp', 'ROAD DISTANCE TODAY · SCHEMATIC', 'left:300px;top:46px;font-size:19px;color:rgba(26,18,16,.8);white-space:nowrap', km);
   ovEl(T.km - .5, b, km, function (t, e) { pop(e, t, T.km - .5, .4, 20); kn.textContent = Math.round(80 * eio(u(t, T.km - .3, T.km + .7))) + ' KM'; exitF(e, t, b); });
   var m1 = H('div', 'cp', 'MEERUT', 'left:690px;top:632px;font-size:28px;color:var(--brass)'), m2 = H('div', 'cp', 'DELHI', 'left:210px;top:1060px;font-size:28px;color:var(--parch)'), m3 = H('div', 'cp', 'YAMUNA', 'left:548px;top:820px;font-size:20px;color:rgba(110,180,205,.9)');
-  [m1, m2, m3].forEach(function (m) { ovEl(a + .3, GE('g9') + .5, m, function (t, e) { e.style.opacity = u(t, a + .3, a + .8) * (1 - u(t, T.g10 - .2, T.g10 + .2)); }, false); });
+  [m1, m2, m3].forEach(function (m) { ovEl(a + .3, GE('g9') + .5, m, function (t, e) { e.style.opacity = u(t, a + .3, a + .8) * (1 - u(t, T.g8 - .35, T.g8 + .05) * (1 - u(t, T.g9 - .1, T.g9 + .3))) * (1 - u(t, T.g10 - .2, T.g10 + .2)); }, false); });
 })();
 /* S8 (g8): declared Emperor of Hindustan */
 (function () {
@@ -274,7 +276,7 @@ function updHud(t) { var x; if (t < DT[0][1]) x = 0; else { var i = 0; while (i 
   var c = card(150, 300, 768, 280); H('div', 'cp', 'DELHI · 11 MAY 1857', 'left:28px;top:20px;font-size:26px;color:var(--red)', c); var age = H('div', 'bs', '81', 'left:28px;top:52px;font-size:150px;color:var(--ink)', c); H('div', 'cp', 'YEARS OLD', 'left:200px;top:86px;font-size:30px;color:var(--ink)', c);
   H('div', 'cp', 'BAHADUR SHAH ZAFAR', 'left:28px;top:204px;font-size:30px;color:var(--ink);white-space:nowrap', c); H('div', 'cp', 'DECLARED EMPEROR OF HINDUSTAN', 'left:28px;top:238px;font-size:24px;color:var(--red);white-space:nowrap', c);
   ovEl(a, b, c, function (t, e) { pop(e, t, a, .4, 26); age.textContent = Math.round(81 * eio(u(t, T.age - .1, T.age + .8))); exitF(e, t, b); });
-  var st = H('div', 'stp', 'DECLARED', 'left:560px;top:1060px;font-size:52px'); ovEl(T.emp, b, st, function (t, e) { slam(e, t, T.emp, 6); exitF(e, t, b); }, 'stamp');
+  var st = H('div', 'stp', 'DECLARED', 'left:470px;top:1060px;font-size:46px'); ovEl(T.emp, b, st, function (t, e) { slam(e, t, T.emp, 6); exitF(e, t, b); }, 'stamp');
 })();
 /* S9 (g9): put down, then the Crown */
 (function () {

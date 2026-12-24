@@ -40,3 +40,21 @@ Sources (read 24 Dec 2026; only Wikipedia could be opened here; tier B; re-open 
 - Meerut is about 80 km north-east of Delhi (today's road): Wikipedia "Meerut".
 - Not claimed: casualties, who "started" the war, whether the grease was real, any name for the event (historians call it a mutiny, a rebellion or a first war of independence).
 Visuals: proxy graphics made for this film (no real footage; the 3D cartridge and all maps are schematic, not to scale).
+
+## Alt text (≤ 1000 characters)
+A 60-second vertical Hindi history reel with English captions, made only of motion graphics (no real footage). It opens on a 3D paper cartridge under the headline "One cartridge" and a card: 1 cartridge, 85 soldiers, 1 evening. The cartridge's tip tears off beside "Bite to open", then a card asks "Cow fat? Pig fat?" under a RUMOUR stamp. Ninety green dots stand in rows; five step forward, 85 stay ringed in red, then turn grey and are chained, with bars for 10 years and 5 years. A card reads Sunday 10 May 1857 as jail-gate panels slide open and red dots pour out. A schematic map shows a dotted route from Meerut to Delhi, with a river between and 80 km. An arch over an empty seat appears with 81 years and "declared Emperor of Hindustan". Rings spread from Meerut, then "Put down by 1858" and "Company rule ends, British Crown". The cartridge returns with "But the spark", then the nerdlogic.co end card with Like, Share, Subscribe.
+*(count: 939 characters)*
+
+## YouTube Shorts sheet
+- **Title:** एक कारतूस, 85 सिपाही और एक शाम: मेरठ, 10 मई 1857 🔥
+- **Description:** अठारह सौ सत्तावन में एनफ़ील्ड राइफ़ल का कारतूस दाँत से काटकर खोलना पड़ता था, और सिपाहियों में अफ़वाह फैली कि उस पर गाय या सूअर की चर्बी लगी है। 24 अप्रैल को मेरठ में 90 घुड़सवारों में से 85 ने कारतूस छूने से मना किया; 9 मई को उनका कोर्ट-मार्शल हुआ; 10 मई, रविवार की शाम सिपाहियों ने जेल से साथियों को छुड़ाया और बग़ावत कर दी। 11 मई की सुबह वे दिल्ली पहुँचे।
+  स्रोत: विकिपीडिया (Indian Rebellion of 1857, Meerut, Pattern 1853 Enfield), tier B। इस संस्करण में सारे दृश्य प्रॉक्सी ग्राफ़िक्स हैं (कोई असली फ़ुटेज नहीं)। आवाज़ मेरी अपनी रिकॉर्डिंग से बनी AI आवाज़ है; स्क्रिप्ट, रिसर्च और एडिट मेरे हैं।
+  लाइक, शेयर और सब्सक्राइब करें — nerdlogic.co  #1857Revolt #IndianHistory #nerdlogic
+- **Tags:** 1857, 1857 revolt, Meerut, 10 May 1857, Enfield rifle, cartridge, Bahadur Shah Zafar, Indian history, history in Hindi, nerdlogic
+- **Visibility & schedule:** the director posts (target Mon 10 May 2027); this file schedules nothing
+- **Audience:** No, not made for kids
+- **Altered or synthetic content:** **Yes** (AI-cloned voice; in the final build also AI-animated stand-in scenes)
+- **Category:** Education; **Language:** Hindi (English captions burned in)
+- **Comments:** On, hold potentially-spam for review
+- **Pinned first comment:** the sources block above
+- **Remixing / licence:** Standard licence; paid promotion: No

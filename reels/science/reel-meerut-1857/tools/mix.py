@@ -40,7 +40,7 @@ def lvl(pairs):
 A1 = 73.42
 def pad(f, ph, det=0.0):
     y = sum(np.sin(2 * np.pi * (f * (1 + det)) * k * t + ph * k) / k ** 1.6 for k in range(1, 5)); y *= (1 + .22 * np.sin(2 * np.pi * (.09 + f / 5000) * t + ph)); return (y / 2.0).astype('float32')
-pad_lv = lvl([(0, .8), (GS_['g2'], .7), (GS_['g3'] - .3, 1.0), (GS_['g4'], 1.1), (GS_['g6'], .9), (GS_['g8'], 1.0), (GS_['g9'], .9), (GS_['g10'], 1.0), (GS_['g11'] - .3, 1.2), (DUR, 1.0)])
+pad_lv = lvl([(0, 1.0), (GS_['g2'], .95), (GS_['g3'] - .3, 1.0), (GS_['g4'], 1.1), (GS_['g6'], .9), (GS_['g8'], 1.0), (GS_['g9'], .9), (GS_['g10'], 1.0), (GS_['g11'] - .3, 1.2), (DUR, 1.0)])
 fif = lvl([(0, 0), (GS_['g2'], 0), (GS_['g3'], 1), (GS_['g5'] - .2, 1), (GS_['g6'], 0), (DUR, 0)])        # the fifth lifts while the opposition and the distance are explained
 mL += .12 * pad(A1, 0) * pad_lv + .08 * pad(A1 * 2, 1.0, .002) * pad_lv + .05 * pad(A1 * 3 / 2 * 2, 2.1) * pad_lv * (.4 + .6 * fif)
 mR += .12 * pad(A1, .6) * pad_lv + .08 * pad(A1 * 2, 2.0, -.002) * pad_lv + .05 * pad(A1 * 3 / 2 * 2, 3.0) * pad_lv * (.4 + .6 * fif)
@@ -49,7 +49,7 @@ def tick(g=1.0, hi=False):
     n = int(.26 * SR); tt = np.arange(n) / SR; x = filt(rng.standard_normal(n).astype('float32'), 'band', [180, 1800]) * np.exp(-tt / .05) * .9 + 1.0 * np.sin(2 * np.pi * (96 if hi else 78) * tt) * np.exp(-tt / .09)
     x[:int(.002 * SR)] *= np.linspace(0, 1, int(.002 * SR)); return (n1(x) * g).astype('float32')
 FREE = hw('g6', 'छुड़ा', .62)
-clk = lvl([(0, .0), (GS_['g3'] + .5, .0), (GS_['g4'] - .2, .9), (GS_['g5'], 1.0), (GS_['g6'] - .1, .6), (FREE - .35, .0), (FREE, .0), (FREE + .1, 1.2), (GS_['g8'] - .3, .8), (GS_['g8'], .0), (GS_['g9'], .6), (GS_['g10'] - .2, .0), (DUR, 0)])
+clk = lvl([(0, .45), (GS_['g3'] + .5, .55), (GS_['g4'] - .2, .9), (GS_['g5'], 1.0), (GS_['g6'] - .1, .6), (FREE - .35, .0), (FREE, .0), (FREE + .1, 1.2), (GS_['g8'] - .3, .8), (GS_['g8'], .0), (GS_['g9'], .6), (GS_['g10'] - .2, .5), (GS_['g11'] - .3, .35), (DUR, .3)])
 tt = 0.0; k = 0
 while tt < DUR - .1:
     cv = clk[min(N - 1, int(tt * SR))]; bt = beat * (.55 if (FREE <= tt < GS_['g8']) else 1.0)
@@ -60,7 +60,7 @@ def bellp(f, d=1.6, g=1.0):
     y[:int(.004 * SR)] *= np.linspace(0, 1, int(.004 * SR)); return (y * g).astype('float32')
 SC = [0, 3, 5, 7, 10]   # A minor pentatonic
 ARP = [0, 2, 4, 3, 2, 1, 0, 2, 3, 4, 3, 2]
-arp_lv = lvl([(0, .0), (GS_['g2'], .0), (GS_['g3'] - .2, .9), (GS_['g5'], 1.1), (GS_['g6'] - .2, .5), (GS_['g8'], .7), (GS_['g9'], .5), (GS_['g10'] - .2, .9), (GS_['g11'] - .3, 1.2), (DUR, 1.0)])
+arp_lv = lvl([(0, .55), (GS_['g2'], .55), (GS_['g3'] - .2, .9), (GS_['g5'], 1.1), (GS_['g6'] - .2, .5), (GS_['g8'], .7), (GS_['g9'], .5), (GS_['g10'] - .2, .9), (GS_['g11'] - .3, 1.2), (DUR, 1.0)])
 tt = 0.0; k = 0; step2 = beat / 2
 while tt < DUR - .1:
     ml = arp_lv[min(N - 1, int(tt * SR))]
@@ -108,17 +108,17 @@ while tp < DUR - .9: ev('pro_tap_soft', tp, K(.18), 0.0); tp += 1.5
 ev('fit_bell_small_bell', DUR - .7, K(.35), -.1); ev('pro_sub_drop_soft', DUR - .7, K(.4))
 
 # ---------- duck + carve music under the voice ----------
-duck = 1 - .65 * vad   # ~ -9 dB
+duck = 1 - .52 * vad   # ~ -6 dB
 for m in (mL, mR):
     band = filt(m, 'band', [1200, 4500]); m -= band * .55 * vad; m *= duck
 rain_duck = 1 - .6 * vad; L *= rain_duck; Rr *= rain_duck     # SFX bus ducks a little too
-dl = int(.013 * SR); mR[:] = np.r_[np.zeros(dl, 'float32'), mR[:-dl]] * .9 + mR * .1
+dl = int(.024 * SR); mR[:] = np.r_[np.zeros(dl, 'float32'), mR[:-dl]] * .9 + mR * .1
 VG = float(os.environ.get('VG', '1.35'))
 MUS = float(os.environ.get('MUS', '.16')); L *= float(os.environ.get('AMB', '.30')); Rr *= float(os.environ.get('AMB', '.30'))
 # sub weight under the reveals (thin sub band in the last review): a short 49 Hz swell on the question, the tonnage, the tower count, the payoff
 def subhit(g=1.0, d=1.2):
     n = int(d * SR); tt = np.arange(n) / SR; y = np.sin(2 * np.pi * 49 * tt) * np.minimum(1, tt / .03) * np.exp(-tt / .45); return (y * g).astype('float32')
-for tt0 in (FREE, hw('g8', 'बादशाह', .6)):
+for tt0 in (FREE, hw('g8', 'बादशाह', .6), hw('g4', 'पाँच', .55), hw('g5', 'बेड़ि', .78), hw('g10', 'चिंगारी', .78), G['g1']['w0'] + .2):
     x = subhit(.22); put(x, tt0, 1, 0, MB)
 # voice protect: music + rain + SFX held >= 16 dB under the voice on every 100 ms of speech (house rule: min >= 13 dB on the report)
 mL *= MUS; mR *= MUS
