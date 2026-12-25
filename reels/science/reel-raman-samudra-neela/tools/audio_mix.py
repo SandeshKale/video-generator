@@ -125,7 +125,7 @@ carve = sosfiltfilt(butter(2, [1200/(SR/2), 4500/(SR/2)], btype='band', output='
 mus = music - carve*.5*duck
 MUS_GAIN = .74; DUCK = .62   # raised bed (was .6 / .88: voice over bed median 29.5 dB, too quiet); a limiter below keeps it >= BED_MIN dB under the voice
 mus = mus*MUS_GAIN*(1-DUCK*duck)
-sfx_g = .42*(1-.8*duck)   # earshot: salient-hit density was 1.93/s (ceiling 1.86): soften the SFX layer
+sfx_g = .36*(1-.8*duck)   # earshot: salient-hit density was 1.93/s (ceiling 1.86): soften the SFX layer
 BED_MIN = 17.5
 def rms_env(x, w=.25): return np.sqrt(np.maximum(0, uniform_filter1d(x.astype('float64')**2, sec(w)))).astype('float32')
 rv_ = rms_env(voice); rb_ = rms_env(mus + sfx*sfx_g)
