@@ -1,0 +1,175 @@
+{
+ "sentences": [
+  {
+   "id": "s1",
+   "g": "g1",
+   "B": "दो हज़ार पाँच सौ नवासी साल पहले, एक राजकुमार महल छोड़कर रात में क्यों निकला?",
+   "cap": "2,589 years ago, why did a prince leave his palace at night?",
+   "en": "2,589 years ago, why did a prince leave his palace at night?",
+   "pause_after": 0.6,
+   "speed": 1.0
+  },
+  {
+   "id": "s2",
+   "g": "g2",
+   "B": "सिद्धार्थ के पास महल था, दौलत थी।",
+   "cap": "Siddhartha had a palace and wealth. Yet he gave it all up.",
+   "en": "Siddhartha had a palace and wealth. Yet he gave it all up.",
+   "pause_after": 0.35,
+   "speed": 0.88
+  },
+  {
+   "id": "s3",
+   "g": "g2",
+   "B": "फिर भी उसने सब छोड़ दिया।",
+   "cap": "",
+   "en": "",
+   "pause_after": 0.5,
+   "speed": 0.88
+  },
+  {
+   "id": "s4",
+   "g": "g3",
+   "B": "कहानी कहती है, उसने एक बीमार, एक लाश और एक साधु देखा।",
+   "cap": "The story says he saw a sick man, a corpse, and a monk.",
+   "en": "The story says he saw a sick man, a corpse, and a monk.",
+   "pause_after": 0.6,
+   "speed": 1.0
+  },
+  {
+   "id": "s5",
+   "g": "g4",
+   "B": "यहीं से खोज शुरू हुई।",
+   "cap": "That is where the search began. At last he reached Bodh Gaya and sat under a peepal tree.",
+   "en": "That is where the search began. At last he reached Bodh Gaya and sat under a peepal tree.",
+   "pause_after": 0.35,
+   "speed": 0.88
+  },
+  {
+   "id": "s6",
+   "g": "g4",
+   "B": "आख़िर वो बोधगया पहुँचा, और पीपल के नीचे बैठ गया।",
+   "cap": "",
+   "en": "",
+   "pause_after": 0.6,
+   "speed": 0.88
+  },
+  {
+   "id": "s7",
+   "g": "g5",
+   "B": "परंपरा कहती है, वो वैशाख पूर्णिमा की रात थी।",
+   "cap": "Tradition says it was the night of Vaishakh Purnima. A full moon, and one man under a tree.",
+   "en": "Tradition says it was the night of Vaishakh Purnima. A full moon, and one man under a tree.",
+   "pause_after": 0.35,
+   "speed": 0.88
+  },
+  {
+   "id": "s8",
+   "g": "g5",
+   "B": "पूरा चाँद, और पेड़ के नीचे बैठा एक इंसान।",
+   "cap": "",
+   "en": "",
+   "pause_after": 0.7,
+   "speed": 0.88
+  },
+  {
+   "id": "s9",
+   "g": "g6",
+   "B": "फिर सारनाथ में उसने पाँच संन्यासियों को सिखाया।",
+   "cap": "Then at Sarnath he taught five ascetics for the first time. At eighty, at Kushinagar, his journey ended.",
+   "en": "Then at Sarnath he taught five ascetics for the first time. At eighty, at Kushinagar, his journey ended.",
+   "pause_after": 0.35,
+   "speed": 1.0
+  },
+  {
+   "id": "s10",
+   "g": "g6",
+   "B": "अस्सी साल की उम्र में, कुशीनगर में, उसकी यात्रा पूरी हुई।",
+   "cap": "",
+   "en": "",
+   "pause_after": 0.7,
+   "speed": 1.0
+  },
+  {
+   "id": "s11",
+   "g": "g7",
+   "B": "अब हिसाब देखिए।",
+   "cap": "Now the sum. 2027 plus 563 minus 1 is 2,589.",
+   "en": "Now the sum. 2027 plus 563 minus 1 is 2,589.",
+   "pause_after": 0.35,
+   "speed": 0.88
+  },
+  {
+   "id": "s12",
+   "g": "g7",
+   "B": "दो हज़ार सत्ताईस, जमा पाँच सौ तिरसठ, घटा एक, यानी दो हज़ार पाँच सौ नवासी।",
+   "cap": "",
+   "en": "",
+   "pause_after": 0.5,
+   "speed": 0.88
+  },
+  {
+   "id": "s13",
+   "g": "g8",
+   "B": "एक घटाया, क्योंकि कैलेंडर में शून्य वाला साल होता ही नहीं।",
+   "cap": "We subtract one because the calendar has no year zero.",
+   "en": "We subtract one because the calendar has no year zero.",
+   "pause_after": 0.6,
+   "speed": 0.88
+  },
+  {
+   "id": "s14",
+   "g": "g9",
+   "B": "ये परंपरा वाली तारीख़ है।",
+   "cap": "That is the traditional date. Scholars place the birth in the fifth century BCE.",
+   "en": "That is the traditional date. Scholars place the birth in the fifth century BCE.",
+   "pause_after": 0.35,
+   "speed": 1.0
+  },
+  {
+   "id": "s15",
+   "g": "g9",
+   "B": "विद्वान इसे पाँचवीं सदी ईसा पूर्व मानते हैं।",
+   "cap": "",
+   "en": "",
+   "pause_after": 0.6,
+   "speed": 1.0
+  },
+  {
+   "id": "s16",
+   "g": "g10",
+   "B": "बीस मई, दो हज़ार सत्ताईस को वही पूर्णिमा फिर आएगी।",
+   "cap": "On 20 May 2027 that full moon returns. People will light lamps.",
+   "en": "On 20 May 2027 that full moon returns. People will light lamps.",
+   "pause_after": 0.35,
+   "speed": 1.0
+  },
+  {
+   "id": "s17",
+   "g": "g10",
+   "B": "लोग दीप जलाएँगे।",
+   "cap": "",
+   "en": "",
+   "pause_after": 0.6,
+   "speed": 1.0
+  },
+  {
+   "id": "s18",
+   "g": "g11",
+   "B": "सीख आज भी वही है। दुख की वजह है चाह, और शांति मिलती है भीतर से।",
+   "cap": "The lesson still stands: craving is the root of suffering, and peace comes from within.",
+   "en": "The lesson still stands: craving is the root of suffering, and peace comes from within.",
+   "pause_after": 0.7,
+   "speed": 0.78
+  },
+  {
+   "id": "s19",
+   "g": "g12",
+   "B": "ऐसी कहानियों के लिए लाइक, शेयर और सब्सक्राइब करिए, नर्डलॉजिक डॉट सी ओ को।",
+   "cap": "For more stories like this: like, share and subscribe to nerdlogic dot co.",
+   "en": "For more stories like this: like, share and subscribe to nerdlogic dot co.",
+   "pause_after": 0,
+   "speed": 1.0
+  }
+ ]
+}

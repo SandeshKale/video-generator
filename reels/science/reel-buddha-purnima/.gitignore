@@ -1,0 +1,8 @@
+out/
+site/clips/
+audio/takes_alt/
+audio/voice_v*.wav
+audio/*.wav
+audio/takes/
+audio/sfx/
+audio/*.log

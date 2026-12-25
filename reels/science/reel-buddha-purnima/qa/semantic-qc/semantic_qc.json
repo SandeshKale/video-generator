@@ -1,0 +1,1261 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-25T13:23:30Z",
+ "out_dir": "qa/semantic-qc",
+ "summary": {
+  "clips": 12,
+  "PASS": 12,
+  "RE-ROLL": 0,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "shot01.mp4",
+   "path": "clips/shot01.mp4",
+   "sha256": "d03397c19bc4d19d36a9387cc533e3d4d768d34fe12f6ff46322ecd7bee918f7",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.84/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.84,
+    "median_diff": 4.96,
+    "fastest_second": {
+     "start_s": 1.58,
+     "end_s": 2.58,
+     "mean_diff": 5.4
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/shot01/start.png",
+    "mid": "qa/semantic-qc/shot01/mid.png",
+    "end": "qa/semantic-qc/shot01/end.png",
+    "fast": [
+     "qa/semantic-qc/shot01/fast_1.png",
+     "qa/semantic-qc/shot01/fast_2.png",
+     "qa/semantic-qc/shot01/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.58,
+     2.58
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/shot01/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/shot01/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text; small generator mark bottom-right is cropped on the page"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "AI scene: prince seen from behind in blue-and-gold robe leaving a stone gate under a full moon; moon is behind him and shadows fall toward the camera, consistent"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot02.mp4",
+   "path": "clips/shot02.mp4",
+   "sha256": "a3f59aec293a277b9c2664b74d0b1bc43636ada88eb356c5c9cf214165d7c9c3",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 13.52/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 13.52,
+    "median_diff": 12.49,
+    "fastest_second": {
+     "start_s": 2.67,
+     "end_s": 3.67,
+     "mean_diff": 14.13
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/shot02/start.png",
+    "mid": "qa/semantic-qc/shot02/mid.png",
+    "end": "qa/semantic-qc/shot02/end.png",
+    "fast": [
+     "qa/semantic-qc/shot02/fast_1.png",
+     "qa/semantic-qc/shot02/fast_2.png",
+     "qa/semantic-qc/shot02/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.67,
+     3.67
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/shot02/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/shot02/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "flags carry no readable text"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "prayer flags are Tibetan/modern: used only as present-day devotion, not as the 5th-century scene"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot03.mp4",
+   "path": "clips/shot03.mp4",
+   "sha256": "62672e2e2c7a2eb440503838fad9dd4bdead9b661ecd8489f1f0f0b8dce25185",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 2.68/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 2.68,
+    "median_diff": 2.61,
+    "fastest_second": {
+     "start_s": 3.25,
+     "end_s": 4.25,
+     "mean_diff": 3.27
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/shot03/start.png",
+    "mid": "qa/semantic-qc/shot03/mid.png",
+    "end": "qa/semantic-qc/shot03/end.png",
+    "fast": [
+     "qa/semantic-qc/shot03/fast_1.png",
+     "qa/semantic-qc/shot03/fast_2.png",
+     "qa/semantic-qc/shot03/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.25,
+     4.25
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/shot03/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/shot03/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "moon climbs behind the stupa tip, lamp flames flicker, monk stands still (back to camera)"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "generator mark bottom-right is cropped on the page"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot04.mp4",
+   "path": "clips/shot04.mp4",
+   "sha256": "cf391126e6287c3f1711b03790c287fe53681c03b681eddfadf4bdba5eecc2a5",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 7.11/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 7.11,
+    "median_diff": 7.0,
+    "fastest_second": {
+     "start_s": 1.42,
+     "end_s": 2.42,
+     "mean_diff": 8.47
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/shot04/start.png",
+    "mid": "qa/semantic-qc/shot04/mid.png",
+    "end": "qa/semantic-qc/shot04/end.png",
+    "fast": [
+     "qa/semantic-qc/shot04/fast_1.png",
+     "qa/semantic-qc/shot04/fast_2.png",
+     "qa/semantic-qc/shot04/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.42,
+     2.42
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/shot04/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/shot04/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "soft dawn light, feet on the dirt path, no hard shadows expected"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Thai-style monks, a modern setting: used as present-day monastic life"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot05.mp4",
+   "path": "clips/shot05.mp4",
+   "sha256": "e19d8505c608ad4d4b8ffbc7862dee7e978973780cf3e0d2e9bc4e0ef1d6b0de",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.73/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.73,
+    "median_diff": 4.94,
+    "fastest_second": {
+     "start_s": 5.0,
+     "end_s": 6.0,
+     "mean_diff": 6.48
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/shot05/start.png",
+    "mid": "qa/semantic-qc/shot05/mid.png",
+    "end": "qa/semantic-qc/shot05/end.png",
+    "fast": [
+     "qa/semantic-qc/shot05/fast_1.png",
+     "qa/semantic-qc/shot05/fast_2.png",
+     "qa/semantic-qc/shot05/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.0,
+     6.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/shot05/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/shot05/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "mudra hands read correctly across the clip, no extra fingers; the incense stick leans into the fold of the hand"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot06.mp4",
+   "path": "clips/shot06.mp4",
+   "sha256": "b758690cf27412c240f0961d31b248aa0d73fcac932ea10e00fbcb4978aecca9",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 7.62/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 7.62,
+    "median_diff": 7.42,
+    "fastest_second": {
+     "start_s": 4.33,
+     "end_s": 5.33,
+     "mean_diff": 9.29
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/shot06/start.png",
+    "mid": "qa/semantic-qc/shot06/mid.png",
+    "end": "qa/semantic-qc/shot06/end.png",
+    "fast": [
+     "qa/semantic-qc/shot06/fast_1.png",
+     "qa/semantic-qc/shot06/fast_2.png",
+     "qa/semantic-qc/shot06/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.33,
+     5.33
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/shot06/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/shot06/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "USE 0-5.0 s ONLY: after ~5.2 s the devotee bends into the statue and his head merges with the statue shoulder"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "window limited to 0-5.0 s"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot07.mp4",
+   "path": "clips/shot07.mp4",
+   "sha256": "bf41d05c26f94333cdcc6e8786bf30313e92451956d5d109e079f1637442e4f7",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 2.36/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 2.36,
+    "median_diff": 2.26,
+    "fastest_second": {
+     "start_s": 1.33,
+     "end_s": 2.33,
+     "mean_diff": 2.73
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/shot07/start.png",
+    "mid": "qa/semantic-qc/shot07/mid.png",
+    "end": "qa/semantic-qc/shot07/end.png",
+    "fast": [
+     "qa/semantic-qc/shot07/fast_1.png",
+     "qa/semantic-qc/shot07/fast_2.png",
+     "qa/semantic-qc/shot07/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.33,
+     2.33
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/shot07/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/shot07/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "a man sits in the drifting boat at the end; reflections and mist are consistent"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot08.mp4",
+   "path": "clips/shot08.mp4",
+   "sha256": "8f3c2d36967a40ba0e928d93345f09e1331a6ff0c6676789eae99acbab7d0a04",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 10.77/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 10.77,
+    "median_diff": 9.35,
+    "fastest_second": {
+     "start_s": 3.0,
+     "end_s": 4.0,
+     "mean_diff": 20.89
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/shot08/start.png",
+    "mid": "qa/semantic-qc/shot08/mid.png",
+    "end": "qa/semantic-qc/shot08/end.png",
+    "fast": [
+     "qa/semantic-qc/shot08/fast_1.png",
+     "qa/semantic-qc/shot08/fast_2.png",
+     "qa/semantic-qc/shot08/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.0,
+     4.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/shot08/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/shot08/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "child and statue read East-Asian: generic devotion, labelled illustrative, not Bodh Gaya specific"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "camera pushes in near 5 s; hand and flowers hold up"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot09.mp4",
+   "path": "clips/shot09.mp4",
+   "sha256": "c57497e9a5473af4a49a4b5243505b772a65c6a7db4ba54b7776f6f9d68d7d15",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 12.91/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 12.91,
+    "median_diff": 12.7,
+    "fastest_second": {
+     "start_s": 4.25,
+     "end_s": 5.25,
+     "mean_diff": 16.57
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/shot09/start.png",
+    "mid": "qa/semantic-qc/shot09/mid.png",
+    "end": "qa/semantic-qc/shot09/end.png",
+    "fast": [
+     "qa/semantic-qc/shot09/fast_1.png",
+     "qa/semantic-qc/shot09/fast_2.png",
+     "qa/semantic-qc/shot09/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.25,
+     5.25
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/shot09/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/shot09/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "USE 0-3.5 s ONLY: after ~4.3 s the two hands overlap into a smear"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Tibetan prayer wheels: only in the present-day section"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot10.mp4",
+   "path": "clips/shot10.mp4",
+   "sha256": "a935a44cccd5de8e8da04ae8e0300d8bb64934dac289c4d70e7e07287e71eee8",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 5.21/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 5.21,
+    "median_diff": 5.07,
+    "fastest_second": {
+     "start_s": 2.58,
+     "end_s": 3.58,
+     "mean_diff": 7.49
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/shot10/start.png",
+    "mid": "qa/semantic-qc/shot10/mid.png",
+    "end": "qa/semantic-qc/shot10/end.png",
+    "fast": [
+     "qa/semantic-qc/shot10/fast_1.png",
+     "qa/semantic-qc/shot10/fast_2.png",
+     "qa/semantic-qc/shot10/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.58,
+     3.58
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/shot10/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/shot10/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "lotus buds open in time-lapse, stems stay rooted"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot11.mp4",
+   "path": "clips/shot11.mp4",
+   "sha256": "5eed89157c6a6ccf6d9f00419e0868ba4750a15a54330a13d09e47df9562484b",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 10.54/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 10.54,
+    "median_diff": 10.69,
+    "fastest_second": {
+     "start_s": 2.92,
+     "end_s": 3.92,
+     "mean_diff": 13.02
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/shot11/start.png",
+    "mid": "qa/semantic-qc/shot11/mid.png",
+    "end": "qa/semantic-qc/shot11/end.png",
+    "fast": [
+     "qa/semantic-qc/shot11/fast_1.png",
+     "qa/semantic-qc/shot11/fast_2.png",
+     "qa/semantic-qc/shot11/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.92,
+     3.92
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/shot11/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/shot11/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "foreground faces hold up; distant faces are soft, acceptable in a crowd"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "modern clothing: present-day pilgrimage only"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot12.mp4",
+   "path": "clips/shot12.mp4",
+   "sha256": "8224bb8c0ce4e520f2f9d35945db0926c9c1f3fc0ac2b014f72d8930016d2840",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 3.07/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 3.07,
+    "median_diff": 2.65,
+    "fastest_second": {
+     "start_s": 1.17,
+     "end_s": 2.17,
+     "mean_diff": 4.68
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/shot12/start.png",
+    "mid": "qa/semantic-qc/shot12/mid.png",
+    "end": "qa/semantic-qc/shot12/end.png",
+    "fast": [
+     "qa/semantic-qc/shot12/fast_1.png",
+     "qa/semantic-qc/shot12/fast_2.png",
+     "qa/semantic-qc/shot12/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.17,
+     2.17
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/shot12/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/shot12/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "sun rises behind the right turret, birds flap and cross, tower is steady"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}

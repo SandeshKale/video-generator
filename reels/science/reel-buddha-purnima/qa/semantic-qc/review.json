@@ -1,0 +1,494 @@
+{
+ "shot01.mp4": {
+  "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+  "sha256": "d03397c19bc4d19d36a9387cc533e3d4d768d34fe12f6ff46322ecd7bee918f7",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text; small generator mark bottom-right is cropped on the page"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "AI scene: prince seen from behind in blue-and-gold robe leaving a stone gate under a full moon; moon is behind him and shadows fall toward the camera, consistent"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot02.mp4": {
+  "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+  "sha256": "a3f59aec293a277b9c2664b74d0b1bc43636ada88eb356c5c9cf214165d7c9c3",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "flags carry no readable text"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "prayer flags are Tibetan/modern: used only as present-day devotion, not as the 5th-century scene"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot03.mp4": {
+  "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+  "sha256": "62672e2e2c7a2eb440503838fad9dd4bdead9b661ecd8489f1f0f0b8dce25185",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "moon climbs behind the stupa tip, lamp flames flicker, monk stands still (back to camera)"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "generator mark bottom-right is cropped on the page"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot04.mp4": {
+  "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+  "sha256": "cf391126e6287c3f1711b03790c287fe53681c03b681eddfadf4bdba5eecc2a5",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "soft dawn light, feet on the dirt path, no hard shadows expected"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Thai-style monks, a modern setting: used as present-day monastic life"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot05.mp4": {
+  "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+  "sha256": "e19d8505c608ad4d4b8ffbc7862dee7e978973780cf3e0d2e9bc4e0ef1d6b0de",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "mudra hands read correctly across the clip, no extra fingers; the incense stick leans into the fold of the hand"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot06.mp4": {
+  "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+  "sha256": "b758690cf27412c240f0961d31b248aa0d73fcac932ea10e00fbcb4978aecca9",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "USE 0-5.0 s ONLY: after ~5.2 s the devotee bends into the statue and his head merges with the statue shoulder"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "window limited to 0-5.0 s"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot07.mp4": {
+  "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+  "sha256": "bf41d05c26f94333cdcc6e8786bf30313e92451956d5d109e079f1637442e4f7",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "a man sits in the drifting boat at the end; reflections and mist are consistent"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot08.mp4": {
+  "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+  "sha256": "8f3c2d36967a40ba0e928d93345f09e1331a6ff0c6676789eae99acbab7d0a04",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "child and statue read East-Asian: generic devotion, labelled illustrative, not Bodh Gaya specific"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "camera pushes in near 5 s; hand and flowers hold up"
+   }
+  }
+ },
+ "shot09.mp4": {
+  "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+  "sha256": "c57497e9a5473af4a49a4b5243505b772a65c6a7db4ba54b7776f6f9d68d7d15",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "USE 0-3.5 s ONLY: after ~4.3 s the two hands overlap into a smear"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Tibetan prayer wheels: only in the present-day section"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot10.mp4": {
+  "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+  "sha256": "a935a44cccd5de8e8da04ae8e0300d8bb64934dac289c4d70e7e07287e71eee8",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "lotus buds open in time-lapse, stems stay rooted"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot11.mp4": {
+  "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+  "sha256": "5eed89157c6a6ccf6d9f00419e0868ba4750a15a54330a13d09e47df9562484b",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "foreground faces hold up; distant faces are soft, acceptable in a crowd"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "modern clothing: present-day pilgrimage only"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot12.mp4": {
+  "reviewer": "Claude (frame strips + contact sheet, 25 Dec 2026)",
+  "sha256": "8224bb8c0ce4e520f2f9d35945db0926c9c1f3fc0ac2b014f72d8930016d2840",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable (no walking figure / no cast shadow subject in frame)"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "sun rises behind the right turret, birds flap and cross, tower is steady"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ }
+}

@@ -1,0 +1,272 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<style>
+@font-face{font-family:'Yatra';font-weight:400;src:url(fonts/yatra-one-devanagari-400-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;font-display:block}
+@font-face{font-family:'Yatra';font-weight:400;src:url(fonts/yatra-one-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:block}
+@font-face{font-family:'NotoD';font-weight:700;src:url(fonts/noto-sans-devanagari-devanagari-700-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;font-display:block}
+@font-face{font-family:'NotoD';font-weight:600;src:url(fonts/noto-sans-devanagari-devanagari-600-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;font-display:block}
+@font-face{font-family:'InterB';font-weight:800;src:url(fonts/inter-latin-800-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:'InterB';font-weight:700;src:url(fonts/inter-latin-700-normal.woff2) format('woff2');font-display:block}
+:root{--ink:#0b0d24;--ink2:#141a3d;--ink3:#27306a;--moon:#f4ecd6;--saf:#f08a24;--saf2:#c76a10;--lot:#e9588f;--bod:#7fbf6a;--mist:#a3abd6;--lime:#b4f000}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-family:'NotoD','InterB',sans-serif;color:var(--moon)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+canvas,svg{position:absolute;left:0;top:0}
+.card svg,.chip svg{position:static}
+.clip{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;opacity:0}
+#scrim{position:absolute;left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,rgba(11,13,36,.78) 0%,rgba(11,13,36,.45) 14%,rgba(11,13,36,.08) 32%,rgba(11,13,36,.04) 55%,rgba(11,13,36,.5) 72%,rgba(11,13,36,.86) 82%,rgba(11,13,36,.96) 100%);pointer-events:none}
+#grade{position:absolute;left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,rgba(60,50,150,.22),rgba(240,138,36,.12));mix-blend-mode:soft-light;pointer-events:none}
+#flash{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#fff3d6;opacity:0;pointer-events:none;z-index:6}
+.o{text-shadow:-2px -2px 0 rgba(8,9,28,.92),2px -2px 0 rgba(8,9,28,.92),-2px 2px 0 rgba(8,9,28,.92),2px 2px 0 rgba(8,9,28,.92),0 4px 14px rgba(0,0,0,.55)}
+.g{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+.t{position:absolute;white-space:nowrap;font-family:'Yatra','NotoD';font-weight:400;line-height:1.12}
+.eb{position:absolute;left:150px;top:160px;font:700 31px/1 'NotoD','InterB';letter-spacing:.03em;display:flex;align-items:center;gap:12px;color:var(--moon)}
+.eb i{display:block;width:16px;height:16px;border-radius:50%;background:var(--saf)}
+.card{position:absolute;border-radius:70px 70px 16px 16px;border:4px solid;display:flex;align-items:center;justify-content:center;font-family:'Yatra','NotoD';text-align:center;line-height:1.14;background:rgba(11,13,36,.82)}
+.chip{position:absolute;border-radius:40px;border:3px solid;display:flex;align-items:center;justify-content:center;font:700 30px/1 'NotoD','InterB';background:rgba(11,13,36,.82);white-space:nowrap}
+#cap{position:absolute;left:150px;width:768px;top:1346px;height:122px;text-align:center;font:700 44px/1.34 'NotoD','InterB';color:var(--moon);z-index:5}
+#cap span{display:inline-block;margin:0 .12em}
+#cap .on{color:#ffc15e}
+#aitag{position:absolute;left:150px;width:768px;top:1296px;font:600 27px/1.2 'NotoD','InterB';color:#c9cdea;white-space:nowrap;opacity:0;z-index:4}
+.mt{position:absolute;white-space:nowrap;font:700 26px/1 'NotoD','InterB';color:var(--mist)}
+</style></head><body><div id="stage">
+<canvas id="bgc" width="1080" height="1920"></canvas>
+<div id="clips"></div><div id="grade"></div><div id="scrim"></div>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div id="ov"></div>
+<div id="flash"></div>
+<div id="aitag" class="o">वीडियो: AI से बना, सांकेतिक दृश्य (असली फ़ुटेज नहीं)</div><div id="cap" class="o"></div>
+</div>
+<script src="timing.js"></script>
+<script>
+(function () {
+var T = window.TIMING, G = T.groups, DUR = T.dur, NS = 'http://www.w3.org/2000/svg';
+window.__reelDurationSec = DUR; window.__ready = false; window.__miss = [];
+var C = { ink: '#0b0d24', ink2: '#141a3d', ink3: '#27306a', moon: '#f4ecd6', saf: '#f08a24', saf2: '#c76a10', lot: '#e9588f', bod: '#7fbf6a', mist: '#a3abd6', lime: '#b4f000' };
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function u(t, t0, d) { return clamp((t - t0) / d, 0, 1); }
+function eo(x) { return 1 - Math.pow(1 - x, 3); }
+function eio(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function back(x) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+function hash(n) { var h = (n * 2654435761) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; h ^= h >>> 13; return (h & 0xffff) / 65535; }
+var Gm = {}; G.forEach(function (g) { Gm[g.id] = g; });
+function gs(id) { return Gm[id].start; } function ge(id) { return Gm[id].end; }
+// cue = time of the first spoken word whose heard text (or, failing that, script text) contains any of the alternatives a|b|c
+function K(id, alts, nth) {
+  var g = Gm[id], A = alts.split('|'), n = nth || 0, c = 0, k, i;
+  for (i = 0; i < g.hw.length; i++) for (k = 0; k < A.length; k++) if (g.hw[i][0].indexOf(A[k]) >= 0) { if (c++ === n) return g.hw[i][1]; break; }
+  c = 0; for (i = 0; i < g.words.length; i++) for (k = 0; k < A.length; k++) if (g.words[i][0].indexOf(A[k]) >= 0) { if (c++ === n) return g.words[i][1]; break; }
+  window.__miss.push(id + ':' + alts); return g.start + .5;
+}
+var NSS = NS, sv = document.getElementById('sv'), ov = document.getElementById('ov');
+function S(tag, at, par) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); (par || sv).appendChild(e); return e; }
+function D(cls, css, html, par) { var e = document.createElement('div'); e.className = cls; e.style.cssText = css || ''; e.innerHTML = html || ''; (par || ov).appendChild(e); return e; }
+function show(e, a, dy, sc) { e.style.opacity = a; e.style.transform = 'translateY(' + (dy || 0) + 'px)' + (sc != null ? ' scale(' + sc + ')' : ''); }
+function pop(e, t, t0, dy) { var k = u(t, t0, .4); show(e, eo(k), (1 - eo(k)) * (dy == null ? 28 : dy)); return k; }
+function fmt(n) { var s = String(Math.round(n)); return s.length > 3 ? s.slice(0, -3) + ',' + s.slice(-3) : s; }
+
+// ---------- groups (scenes): each owns a container; visibility = its voice window with a short crossfade ----------
+var IDS = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9', 'g10', 'g11', 'g12'], GC = {};
+var SCW = IDS.map(function (id, i) { return { id: id, a: i ? gs(id) - .14 : -1, b: i < IDS.length - 1 ? gs(IDS[i + 1]) - .14 : 99 }; });
+IDS.forEach(function (id) { var d = document.createElement('div'); d.className = 'g'; d.id = 'o_' + id; ov.appendChild(d); GC[id] = d; });
+function vis(id, t) { var s = SCW.filter(function (x) { return x.id === id; })[0], XF = .24; var a = s.a < 0 ? 1 : eo(u(t, s.a + .02, XF)), b = id === 'g12' ? 1 : 1 - eo(u(t, s.b - XF, XF)); return a * b; }
+function cur(t) { for (var i = SCW.length - 1; i >= 0; i--) if (t >= SCW[i].a) return SCW[i].id; return 'g1'; }
+function P(id) { return GC[id]; }
+var SVG = {}; IDS.forEach(function (id) { var e = document.createElementNS(NS, 'svg'); e.setAttribute('width', 1080); e.setAttribute('height', 1920); e.setAttribute('viewBox', '0 0 1080 1920'); e.style.cssText = 'position:absolute;left:0;top:0'; GC[id].appendChild(e); SVG[id] = e; });
+var EB = { g1: '2,589 साल का हिसाब', g2: 'सिद्धार्थ · शाक्य राजकुमार', g3: 'महल के बाहर · तीन दृश्य', g4: 'बोधगया · बिहार', g5: 'वैशाख पूर्णिमा · परंपरा', g6: 'सारनाथ से कुशीनगर', g7: 'तारीख़ का गणित', g8: 'कैलेंडर में शून्य नहीं', g9: 'परंपरा बनाम विद्वान', g10: '20 मई 2027', g11: 'तृष्णा से शांति तक', g12: 'nerdlogic.co' };
+var EC = { g1: C.saf, g2: C.saf, g3: C.lot, g4: C.bod, g5: C.moon, g6: C.bod, g7: C.saf, g8: C.lot, g9: C.mist, g10: C.saf, g11: C.bod, g12: C.lime };
+var eb = D('eb o', '', '<i></i><span></span>', ov), ebDot = eb.firstChild, ebTxt = eb.lastChild; eb.style.opacity = 0;
+function head(id, html, css) { return D('t o', 'left:150px;top:206px;font-size:80px;color:' + C.moon + ';' + (css || ''), html, P(id)); }
+function key(txt, col) { return '<span style="background:' + col + ';color:#190c02;padding:0 .2em .04em;border-radius:14px;text-shadow:none;display:inline-block;line-height:1.05;margin-top:-4px">' + txt + '</span>'; }
+
+// ---------- the moon that waxes through the story (tracker + through-line) ----------
+var MX = 852, MY = 196, MR = 44;
+S('circle', { cx: MX, cy: MY, r: MR + 6, fill: 'rgba(11,13,36,.7)', stroke: 'rgba(244,236,214,.35)', 'stroke-width': 2 });
+var mDark = S('circle', { cx: MX, cy: MY, r: MR, fill: '#1b2050' }), mLit = S('path', { d: '', fill: '#f4ecd6' }), mGlow = S('circle', { cx: MX, cy: MY, r: MR + 22, fill: 'none', stroke: '#ffe3a1', 'stroke-width': 3, opacity: 0 });
+function moonPath(f) {   // illuminated fraction f (0..1) lit from the right
+  var R = MR, k = Math.abs(1 - 2 * f) * R, top = MX + ',' + (MY - R), bot = MX + ',' + (MY + R);
+  if (f >= .995) return 'M' + (MX - R) + ',' + MY + ' a' + R + ',' + R + ' 0 1 0 ' + (2 * R) + ',0 a' + R + ',' + R + ' 0 1 0 ' + (-2 * R) + ',0';
+  if (f <= .01) return '';
+  return 'M' + top + ' A' + R + ',' + R + ' 0 0 1 ' + bot + ' A' + k.toFixed(2) + ',' + R + ' 0 0 ' + (f < .5 ? 0 : 1) + ' ' + top + ' Z';
+}
+var fullT = 0;   // set below: moon reaches full on "पूरा चाँद"
+function moonF(t) { var f0 = .1, tf = fullT; if (t >= tf) return 1; var x = (t - 0) / Math.max(.1, tf); return f0 + (1 - f0) * eio(clamp(x, 0, 1)); }
+
+// ---------- clips ----------
+var WIN = [];
+function addWin(f, g0, a, b, o) { o = o || {}; var at = (typeof g0 === 'string' ? gs(g0) : 0) + a, end = (typeof g0 === 'string' ? gs(g0) : 0) + b; WIN.push({ f: f, at: at, end: end, off: o.off || 0, rate: o.rate || 1, sc: o.sc || 1.07, org: o.org || '50% 0%', dim: o.dim == null ? .9 : o.dim, flip: o.flip, a0: o.a0, a1: o.a1 }); }
+function fitRate(src, a, b) { return Math.min(1, src / Math.max(.5, b - a)); }
+var gLen = function (g) { return ge(g) - gs(g); };
+// windows are built after the groups exist (voice-timed, so a re-voice re-times everything)
+(function () {
+  var e1 = ge('g1') + .26;   addWin('s01', 0, 0, e1, { rate: fitRate(5.9, 0, e1), a0: 1, dim: .95 });
+  addWin('s03', 'g2', -.12, gLen('g2') + .3, { off: .3, rate: fitRate(5.4, 0, gLen('g2')), dim: .8 });
+  addWin('s04', 'g3', -.12, gLen('g3') + .3, { off: .4, rate: fitRate(5.4, 0, gLen('g3')), dim: .85, sc: 1.1, org: '50% 15%' });
+  addWin('s02', 'g4', -.12, gLen('g4') + .3, { off: 0, rate: fitRate(5.9, 0, gLen('g4')), dim: .88 });
+  addWin('s03', 'g5', -.12, gLen('g5') + .3, { off: 1.4, rate: .9, dim: .9, sc: 1.2, org: '50% 30%', flip: 1 });
+  var h6 = gLen('g6') * .55; addWin('s05', 'g6', -.12, h6, { off: .2, rate: .85, dim: .8 });
+  addWin('s07', 'g6', h6 - .12, gLen('g6') + .3, { off: .6, rate: .9, dim: .85, sc: 1.1, org: '50% 35%' });
+  addWin('s10', 'g7', -.12, gLen('g7') + .3, { off: 0, rate: fitRate(5.9, 0, gLen('g7')), dim: .55 });
+  addWin('s09', 'g8', -.12, gLen('g8') + .3, { off: 0, rate: fitRate(3.4, 0, gLen('g8')), dim: .5, sc: 1.12, org: '50% 30%' });
+  addWin('s06', 'g9', -.12, gLen('g9') + .3, { off: 0, rate: fitRate(4.9, 0, gLen('g9')), dim: .6 });
+  addWin('s11', 'g10', -.12, gLen('g10') + .3, { off: 0, rate: fitRate(5.9, 0, gLen('g10')), dim: .85 });
+  addWin('s08', 'g11', -.12, gLen('g11') + .3, { off: 0, rate: fitRate(5.9, 0, gLen('g11')), dim: .8 });
+  addWin('s12', 'g12', -.12, 99, { off: 0, rate: .9, dim: .75, a1: 1 });
+})();
+var clipsEl = document.getElementById('clips');
+WIN.forEach(function (w) { var v = document.createElement('video'); v.className = 'clip'; v.muted = true; v.preload = 'auto'; v.src = 'clips/' + w.f + '.webm'; v.style.transformOrigin = w.org; v.style.filter = 'brightness(' + w.dim + ') saturate(1.02) contrast(1.04)'; v.style.transform = 'scale(' + (w.flip ? -w.sc : w.sc) + ',' + w.sc + ')'; clipsEl.appendChild(v); w.v = v; });
+function seekVid(v, tt) { return new Promise(function (res) { if (!v.duration) { res(); return; } tt = Math.min(tt, v.duration - .05); if (Math.abs(v.currentTime - tt) < 1e-3) { res(); return; } var f = function () { v.removeEventListener('seeked', f); res(); }; v.addEventListener('seeked', f); v.currentTime = tt; }); }
+
+// ---------- background (only visible in the cross-fades): night gradient + drifting dust ----------
+var bgc = document.getElementById('bgc').getContext('2d');
+function drawBg(t) {
+  var g = bgc.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, '#0b0d24'); g.addColorStop(.6, '#141a3d'); g.addColorStop(1, '#0b0d24'); bgc.fillStyle = g; bgc.fillRect(0, 0, 1080, 1920);
+  for (var i = 0; i < 70; i++) { var x = hash(i * 7 + 1) * 1080, y = (hash(i * 7 + 2) * 1920 - t * (10 + hash(i * 7 + 3) * 16) + 1920 * 4) % 1920, a = .25 + .55 * (.5 + .5 * Math.sin(t * (.8 + hash(i * 7 + 4) * 1.6) + i)); bgc.fillStyle = 'rgba(244,236,214,' + a.toFixed(3) + ')'; bgc.fillRect(x, y, 2.4, 2.4); }
+}
+
+// =================== g1: the number ===================
+var g1n = D('t o', 'left:150px;top:214px;font-size:196px;letter-spacing:-.02em;background:linear-gradient(180deg,#fff0c9 0%,#f6b756 55%,#d97a14 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.65))', '2,589', P('g1'));
+var g1s = D('t o', 'left:150px;top:424px;font-size:70px;color:' + C.moon, 'साल पहले…', P('g1'));
+var g1c = D('card o', 'left:150px;top:560px;width:560px;height:92px;border-color:' + C.saf + ';font-size:36px;border-radius:46px 46px 12px 12px', '563 ई.पू. · परंपरागत जन्म वर्ष', P('g1'));
+var g1q = D('card o', 'left:420px;top:700px;width:498px;height:96px;border-color:' + C.lot + ';font-size:42px;border-radius:48px 48px 12px 12px', 'राजकुमार · रात · खुला दरवाज़ा', P('g1'));
+// =================== g2: palace, wealth, given up ===================
+var pal = '<svg width="150" height="130" viewBox="0 0 150 130"><path d="M15 118V62h120v56z" fill="#f4ecd6"/><path d="M5 62L75 18l70 44z" fill="#e9c27a"/><circle cx="75" cy="12" r="9" fill="#f08a24"/><path d="M33 118V86a14 14 0 0 1 28 0v32zM89 118V86a14 14 0 0 1 28 0v32z" fill="#0b0d24"/></svg>';
+var coin = '<svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="56" fill="#d9dce8"/><circle cx="65" cy="65" r="46" fill="none" stroke="#7d83a8" stroke-width="4"/><g fill="#7d83a8"><rect x="50" y="46" width="12" height="12"/><rect x="70" y="46" width="12" height="12"/><rect x="50" y="68" width="12" height="12"/><rect x="70" y="68" width="12" height="12"/></g></svg>';
+var g2a = D('card o', 'left:150px;top:300px;width:768px;height:190px;border-color:' + C.saf + ';gap:34px;font-size:84px', pal + '<span>महल</span>', P('g2'));
+var g2b = D('card o', 'left:150px;top:540px;width:768px;height:190px;border-color:' + C.saf + ';gap:34px;font-size:84px', coin + '<span>दौलत</span>', P('g2'));
+var g2sa = D('', 'position:absolute;left:150px;top:394px;width:0;height:10px;border-radius:5px;background:' + C.lot + ';box-shadow:0 0 14px ' + C.lot, '', P('g2'));
+var g2sb = D('', 'position:absolute;left:150px;top:634px;width:0;height:10px;border-radius:5px;background:' + C.lot + ';box-shadow:0 0 14px ' + C.lot, '', P('g2'));
+var g2c = D('card o', 'left:290px;top:786px;width:488px;height:104px;border-color:' + C.lot + ';font-size:54px;background:rgba(233,88,143,.92);color:#2a0716;border-radius:52px 52px 14px 14px', 'सब छोड़ दिया', P('g2'));
+// =================== g3: three sights ===================
+var tri = [['बीमार आदमी', C.lot], ['मृत्यु', C.mist], ['साधु', C.saf]], g3c = [];
+tri.forEach(function (x, i) { var d = D('card o', 'left:150px;top:' + (330 + i * 200) + 'px;width:768px;height:160px;border-color:' + x[1] + ';font-size:76px;justify-content:flex-start;padding-left:40px;gap:34px', '<span style="display:inline-flex;width:84px;height:84px;border-radius:50%;border:5px solid ' + x[1] + ';align-items:center;justify-content:center;font:400 52px/1 Yatra;color:' + x[1] + '">' + (i + 1) + '</span><span>' + x[0] + '</span>', P('g3')); g3c.push(d); });
+// =================== g4: Bodh Gaya + peepal ===================
+var pinS = '<svg width="76" height="96" viewBox="0 0 76 96"><path d="M38 4C20 4 6 18 6 36c0 24 32 56 32 56s32-32 32-56C70 18 56 4 38 4z" fill="#7fbf6a"/><circle cx="38" cy="36" r="13" fill="#0b0d24"/></svg>';
+var leafS = '<svg width="96" height="96" viewBox="0 0 96 96"><path d="M48 6C22 20 12 46 28 66c8 10 18 14 20 24 2-10 12-14 20-24 16-20 6-46-20-60z" fill="#7fbf6a"/><path d="M48 24v62M48 44l-14-10M48 56l16-12M48 68l-12-10" stroke="#0b0d24" stroke-width="4" fill="none"/></svg>';
+var g4a = D('card o', 'left:150px;top:310px;width:768px;height:210px;border-color:' + C.bod + ';gap:30px;font-size:86px', pinS + '<span>बोधगया</span>', P('g4'));
+var g4b = D('card o', 'left:150px;top:572px;width:768px;height:190px;border-color:' + C.bod + ';gap:30px;font-size:76px', leafS + '<span>पीपल का पेड़</span>', P('g4'));
+var g4t = D('mt o', 'left:150px;top:788px', 'बोधि वृक्ष · Ficus religiosa', P('g4'));
+// =================== g5: the full moon ===================
+var g5d = S('circle', { cx: 540, cy: 560, r: 150, fill: 'rgba(244,236,214,.06)', stroke: 'rgba(244,236,214,.35)', 'stroke-width': 3, opacity: 0 }, SVG.g5), g5l = S('path', { d: '', fill: '#f4ecd6', opacity: 0 }, SVG.g5), g5g = S('circle', { cx: 540, cy: 560, r: 190, fill: 'none', stroke: '#ffe3a1', 'stroke-width': 5, opacity: 0 }, SVG.g5);
+var defs = S('defs', {}, SVG.g5); var rg = S('radialGradient', { id: 'moonG', cx: '42%', cy: '40%', r: '70%' }, defs); S('stop', { offset: '0', 'stop-color': '#fffaf0' }, rg); S('stop', { offset: '.7', 'stop-color': '#efe6cc' }, rg); S('stop', { offset: '1', 'stop-color': '#cfc5a6' }, rg);
+var cp = S('clipPath', { id: 'cp5' }, defs), cpP = S('path', { d: '' }, cp), mar = S('g', { 'clip-path': 'url(#cp5)', opacity: 0 }, SVG.g5);
+[[505, 520, 46, 34, .2], [585, 585, 58, 40, .17], [540, 640, 40, 26, .15], [470, 600, 30, 24, .14], [600, 505, 24, 18, .13], [520, 470, 22, 16, .12]].forEach(function (m) { S('ellipse', { cx: m[0], cy: m[1], rx: m[2], ry: m[3], fill: '#8d866f', opacity: m[4] }, mar); });
+g5l.setAttribute('fill', 'url(#moonG)');
+var g5c = D('card o', 'left:150px;top:790px;width:768px;height:130px;border-color:' + C.moon + ';font-size:70px', 'वैशाख पूर्णिमा', P('g5'));
+var g5t = D('chip o', 'left:250px;top:944px;width:568px;height:64px;border-color:' + C.mist + ';color:' + C.mist, 'परंपरा के अनुसार', P('g5'));
+function bigMoon(f) { var R = 150, cx = 540, cy = 560, k = Math.abs(1 - 2 * f) * R, top = cx + ',' + (cy - R), bot = cx + ',' + (cy + R); if (f >= .995) return 'M' + (cx - R) + ',' + cy + ' a' + R + ',' + R + ' 0 1 0 ' + (2 * R) + ',0 a' + R + ',' + R + ' 0 1 0 ' + (-2 * R) + ',0'; if (f <= .01) return ''; return 'M' + top + ' A' + R + ',' + R + ' 0 0 1 ' + bot + ' A' + k.toFixed(2) + ',' + R + ' 0 0 ' + (f < .5 ? 0 : 1) + ' ' + top + ' Z'; }
+// =================== g6: route of a life ===================
+var rx = [190, 540, 890], ry = 560, rt = [['बोधगया', 'बोध'], ['सारनाथ', '5 संन्यासी'], ['कुशीनगर', '80 साल']];
+var rpath = S('path', { d: 'M190,560 C300,470 420,650 540,560 S780,470 890,560', fill: 'none', stroke: 'rgba(244,236,214,.28)', 'stroke-width': 6, 'stroke-dasharray': '4 14', 'stroke-linecap': 'round', opacity: 0 }, SVG.g6);
+var rdone = S('path', { d: 'M190,560 C300,470 420,650 540,560 S780,470 890,560', fill: 'none', stroke: C.bod, 'stroke-width': 8, 'stroke-linecap': 'round', opacity: 0 }, SVG.g6);
+var rdot = S('circle', { cx: 190, cy: 560, r: 16, fill: '#fff3d6', opacity: 0 }, SVG.g6);
+var rn = rt.map(function (x, i) { var c = S('circle', { cx: rx[i], cy: ry, r: 22, fill: C.ink, stroke: C.mist, 'stroke-width': 5, opacity: 0 }, SVG.g6); var l = D('t o', 'left:' + (rx[i] - 150) + 'px;width:300px;text-align:center;top:' + (i === 1 ? 640 : 440) + 'px;font-size:46px;color:' + C.moon, x[0], P('g6')); var s2 = D('chip o', 'left:' + (rx[i] - 120) + 'px;width:240px;height:60px;top:' + (i === 1 ? 712 : 508 - 0) + 'px;border-color:' + C.bod + ';color:' + C.bod + ';font-size:28px', x[1], P('g6')); s2.style.top = (i === 1 ? 712 : 380) + 'px'; l.style.top = (i === 1 ? 650 : 440) + 'px'; return { c: c, l: l, s: s2 }; });
+rn[0].l.style.top = '444px'; rn[0].s.style.top = '380px'; rn[2].l.style.top = '444px'; rn[2].s.style.top = '380px';
+// =================== g7: the sum ===================
+var sumR = [['2027', 'आज का साल', C.moon], ['+ 563', 'जन्म वर्ष (ई.पू.)', C.saf], ['− 1', 'शून्य वाला साल नहीं', C.lot], ['= 2,589', 'बीते साल', C.bod]], g7e = [];
+sumR.forEach(function (x, i) { var y = 290 + i * 170; var a = D('t o', 'left:150px;top:' + y + 'px;font-size:104px;color:' + x[2], x[0], P('g7')); var b = D('mt o', 'left:150px;top:' + (y + 116) + 'px;font-size:30px;color:#c9cdea', x[1], P('g7')); g7e.push([a, b]); });
+// =================== g8: the missing zero ===================
+var yrs = ['3 ई.पू.', '2 ई.पू.', '1 ई.पू.', '', '1 ई.', '2 ई.', '3 ई.'], g8t = [], axX = function (i) { return 190 + i * 118; };
+var g8ax = S('line', { x1: 160, y1: 600, x2: 920, y2: 600, stroke: 'rgba(244,236,214,.5)', 'stroke-width': 5, opacity: 0 }, SVG.g8);
+yrs.forEach(function (y, i) { if (!y) return; var tk = S('line', { x1: axX(i), y1: 580, x2: axX(i), y2: 620, stroke: C.moon, 'stroke-width': 5, opacity: 0 }, SVG.g8); var l = D('mt o', 'left:' + (axX(i) - 50) + 'px;width:100px;text-align:center;top:640px;font-size:24px;color:' + C.moon, y, P('g8')); g8t.push([tk, l]); });
+var g8z = S('rect', { x: axX(3) - 38, y: 548, width: 76, height: 104, rx: 14, fill: 'rgba(233,88,143,.15)', stroke: C.lot, 'stroke-width': 5, 'stroke-dasharray': '10 8', opacity: 0 }, SVG.g8);
+var g8zt = D('t o', 'left:' + (axX(3) - 40) + 'px;width:80px;text-align:center;top:556px;font-size:78px;color:' + C.lot, '0', P('g8'));
+var g8x1 = S('line', { x1: axX(3) - 46, y1: 540, x2: axX(3) + 46, y2: 660, stroke: C.lot, 'stroke-width': 10, 'stroke-linecap': 'round', opacity: 0 }, SVG.g8), g8x2 = S('line', { x1: axX(3) + 46, y1: 540, x2: axX(3) - 46, y2: 660, stroke: C.lot, 'stroke-width': 10, 'stroke-linecap': 'round', opacity: 0 }, SVG.g8);
+var g8c = D('card o', 'left:150px;top:310px;width:768px;height:130px;border-color:' + C.lot + ';font-size:58px', '1 ई.पू. के बाद सीधा 1 ई.', P('g8'));
+var g8f = D('card o', 'left:150px;top:790px;width:768px;height:130px;border-color:' + C.saf + ';font-size:56px', '563 + 2027 = 2,590 → −1 = 2,589', P('g8'));
+// =================== g9: tradition vs scholars ===================
+var bx0 = 190, bx1 = 890, yr0 = 650, yr1 = 350;   // BCE years mapped left (650) to right (350)
+function bX(y) { return bx0 + (yr0 - y) / (yr0 - yr1) * (bx1 - bx0); }
+var g9ax = S('line', { x1: bx0, y1: 640, x2: bx1, y2: 640, stroke: 'rgba(244,236,214,.5)', 'stroke-width': 5, opacity: 0 }, SVG.g9);
+var g9band = S('rect', { x: bX(500), y: 580, width: bX(401) - bX(500), height: 120, rx: 14, fill: 'rgba(233,88,143,.55)', stroke: C.lot, 'stroke-width': 4, opacity: 0 }, SVG.g9);
+var g9m = S('path', { d: 'M' + bX(563) + ',628 l-18,-34 h36 z', fill: C.saf, opacity: 0 }, SVG.g9), g9ml = D('card o', 'left:' + (bX(563) - 150) + 'px;top:470px;width:300px;height:100px;border-color:' + C.saf + ';font-size:36px;border-radius:50px 50px 12px 12px', 'परंपरा<br>563 ई.पू.', P('g9'));
+var g9bl = D('card o', 'left:' + (bX(450) - 190) + 'px;top:722px;width:380px;height:100px;border-color:' + C.lot + ';font-size:34px;border-radius:50px 50px 12px 12px', 'विद्वान: 5वीं सदी ई.पू.', P('g9'));
+var g9t = [650, 600, 550, 500, 450, 400].map(function (y) { return D('mt o', 'left:' + (bX(y) - 40) + 'px;width:80px;text-align:center;top:652px;font-size:23px', y, P('g9')); });
+var g9n = D('mt o', 'left:150px;top:860px;font-size:25px;color:' + C.mist, 'सदी = 500 से 401 ई.पू. · स्रोत: Wikipedia', P('g9'));
+// =================== g10: the date ===================
+var cal = D('card o', 'left:150px;top:300px;width:768px;height:560px;border-color:' + C.saf + ';border-radius:90px 90px 18px 18px;flex-direction:column;justify-content:flex-start;padding-top:34px', '', P('g10'));
+var calH = D('', 'font:400 54px/1 Yatra;color:' + C.saf + ';margin-bottom:22px', 'मई 2027', cal), calG = D('', 'display:grid;grid-template-columns:repeat(7,84px);gap:10px 8px;font:700 30px/60px InterB;color:' + C.moon + ';text-align:center', '', cal), g10d = [];
+for (var di = 1; di <= 28; di++) { var c = D('', 'height:60px;border-radius:12px;position:relative', String(di), calG); g10d.push(c); }
+var g10m = S('circle', { cx: 540, cy: 700, r: 0, fill: 'none', stroke: '#ffe3a1', 'stroke-width': 6, opacity: 0 }, SVG.g10);
+var g10t = D('chip o', 'left:150px;top:884px;width:768px;height:62px;border-color:' + C.mist + ';color:' + C.mist + ';font-size:26px', 'पूर्णिमा तिथि: Drik Panchang · अपने पंचांग से मिलाएँ', P('g10'));
+// =================== g11: craving -> suffering, peace within ===================
+var g11a = D('card o', 'left:150px;top:262px;width:448px;height:130px;border-color:' + C.lot + ';font-size:50px', 'दुख की वजह', P('g11')), g11b = D('card o', 'left:630px;top:262px;width:288px;height:130px;border-color:' + C.lot + ';font-size:78px;background:rgba(233,88,143,.92);color:#2a0716', 'चाह', P('g11'));
+var g11c = D('card o', 'left:150px;top:1080px;width:768px;height:130px;border-color:' + C.bod + ';font-size:62px', 'शांति · भीतर से', P('g11'));
+var g11ar = S('path', { d: 'M604,327 h0 m-8,0 l26,0 m-14,-14 l14,14 l-14,14', fill: 'none', stroke: C.mist, 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0 }, SVG.g11);
+// =================== g12: end card ===================
+var ring = D('', 'position:absolute;left:380px;top:300px;width:320px;height:320px;border-radius:50%;background:' + C.ink + ';border:10px solid ' + C.lime + ';box-shadow:0 0 0 8px rgba(11,13,36,.9),0 0 60px rgba(180,240,0,.45);overflow:hidden', '<img src="profile.jpg" style="width:100%;height:100%;object-fit:cover">', P('g12'));
+var g12h = D('t o', 'left:0;width:1080px;text-align:center;top:660px;font-size:76px;color:' + C.moon, 'nerdlogic.co', P('g12'));
+var g12b = ['लाइक', 'शेयर', 'सब्सक्राइब'].map(function (x, i) { return D('card o', 'left:' + (150 + i * 262) + 'px;top:810px;width:244px;height:110px;border-color:' + C.lime + ';font:800 34px/1 NotoD;color:' + C.lime + ';border-radius:55px 55px 14px 14px', x, P('g12')); });
+var g12t = D('mt o', 'left:150px;width:768px;text-align:center;top:950px;font-size:30px;color:' + C.moon, 'ऐसी और कहानियों के लिए', P('g12'));
+
+// ---------- captions (Devanagari script words, exactly as spoken; plain text, no box) ----------
+var cap = document.getElementById('cap'), aitag = document.getElementById('aitag');
+var CH = []; G.forEach(function (g) { var cur = []; g.words.forEach(function (w, i) { cur.push(i); if ((/[,।?!;:]$/.test(w[0]) && cur.length >= 3) || cur.length >= 6) { CH.push([g.id, cur]); cur = []; } }); if (cur.length) CH.push([g.id, cur]); });
+function caption(t) {
+  var best = null; CH.forEach(function (c) { var w = Gm[c[0]].words, a = w[c[1][0]][1] - .12, b = w[c[1][c[1].length - 1]][2] + .35; if (t >= a && t <= b) best = c; });
+  if (!best) { cap.innerHTML = ''; return; } var w = Gm[best[0]].words;
+  cap.innerHTML = best[1].map(function (i, k) { return '<span class="' + (t >= w[i][1] && t < w[i][2] + .05 ? 'on' : '') + '">' + w[i][0] + '</span>'; }).join(' ');
+}
+fullT = K('g5', 'पूरा|पुरा|पूर') - .1;
+
+window.__seek = function (t) {
+  var proms = [], V = {}; IDS.forEach(function (id) { V[id] = vis(id, t); var a = V[id]; GC[id].style.opacity = a; GC[id].style.display = a > .003 ? '' : 'none'; });
+  drawBg(t);
+  WIN.forEach(function (w) { var a = (w.a0 || t >= w.at ? (w.a0 ? 1 : eo(u(t, w.at, .3))) : 0) * (w.a1 ? 1 : 1 - eo(u(t, w.end - .3, .3))); if (t < w.at || t > w.end) a = 0; w.v.style.opacity = a.toFixed(3); w.v.style.display = a > .002 ? '' : 'none'; if (a > .002) proms.push(seekVid(w.v, Math.max(0, Math.min(w.v.duration - .06, w.off + (t - w.at) * w.rate)))); });
+  var sc = cur(t); ebTxt.textContent = EB[sc]; ebDot.style.background = EC[sc]; eb.style.color = EC[sc] === C.lime ? C.lime : C.moon; ebDot.style.opacity = .55 + .45 * Math.abs(Math.sin(t * 3.1)); eb.style.opacity = V[sc];
+  // moon tracker
+  var f = moonF(t); mLit.setAttribute('d', moonPath(f)); mGlow.setAttribute('opacity', (u(t, fullT, .5) * (.5 + .5 * Math.sin((t - fullT) * 4))).toFixed(3));
+  // ---- g1
+  var s1 = gs('g1'); var k1 = u(t, 0, .01); pop(g1s, t, K('g1', 'साल', 0) - .1, 20); g1s.style.opacity = Math.max(.0, eo(u(t, K('g1', 'साल') - .15, .35))); g1n.style.transform = 'scale(' + (1 + .035 * Math.sin(t * 2.2)) + ')'; g1n.style.transformOrigin = '0 60%';
+  pop(g1c, t, K('g1', 'राजकुमार') - .1); pop(g1q, t, K('g1', 'रात|निकला') - .1);
+  // ---- g2
+  pop(g2a, t, K('g2', 'महल')); pop(g2b, t, K('g2', 'दौलत'));
+  var kk = u(t, K('g2', 'छोड़|छोड') - .1, .5); g2sa.style.width = (768 * eo(kk)) + 'px'; g2sb.style.width = (768 * eo(u(t, K('g2', 'छोड़|छोड') + .1, .5))) + 'px'; g2a.style.filter = 'saturate(' + (1 - .7 * kk) + ')'; g2b.style.filter = 'saturate(' + (1 - .7 * kk) + ')';
+  var kc = u(t, K('g2', 'छोड़|छोड') + .2, .45); show(g2c, eo(kc), (1 - eo(kc)) * 30, .85 + .15 * back(kc));
+  // ---- g3
+  [K('g3', 'बीमार'), K('g3', 'लाश|लास'), K('g3', 'साधु')].forEach(function (tt, i) { var k = u(t, tt - .08, .4); show(g3c[i], eo(k), (1 - eo(k)) * 34 + (i === 2 ? -6 * Math.sin(t * 4) : 0), .92 + .08 * back(k)); });
+  // ---- g4
+  pop(g4a, t, K('g4', 'बोधगया|बोध|गया')); pop(g4b, t, K('g4', 'पीपल')); pop(g4t, t, K('g4', 'पीपल') + .3, 14);
+  // ---- g5 (the moon fills to full)
+  var f5 = clamp((t - (K('g5', 'वैशाख|पूर्णिमा') - .3)) / (fullT + .15 - (K('g5', 'वैशाख|पूर्णिमा') - .3)), 0, 1), a5 = eo(u(t, gs('g5') - .1, .35)); g5d.setAttribute('opacity', a5.toFixed(3)); g5l.setAttribute('opacity', a5.toFixed(3)); var bd = bigMoon(.04 + .96 * eio(f5)); g5l.setAttribute('d', bd); cpP.setAttribute('d', bd); mar.setAttribute('opacity', a5.toFixed(3));
+  g5g.setAttribute('opacity', (u(t, fullT, .3) * (.55 + .35 * Math.sin((t - fullT) * 5))).toFixed(3)); g5g.setAttribute('r', 190 + 10 * Math.sin((t - fullT) * 3));
+  pop(g5c, t, K('g5', 'वैशाख') - .1); pop(g5t, t, K('g5', 'परंपरा') - .05, 14);
+  // ---- g6
+  var a6 = eo(u(t, gs('g6') - .05, .3)); rpath.setAttribute('opacity', a6.toFixed(3)); var tB = K('g6', 'सारनाथ'), tC = K('g6', 'कुशीनगर'), tE = K('g6', 'अस्सी') - .1; var seg = t < tB ? 0 : (t < tC ? 1 : 2);
+  var prog = t < tB ? u(t, gs('g6'), tB - gs('g6')) * .02 : (t < tE ? .02 + .48 * eio(u(t, tB - .5, .9)) : .5 + .5 * eio(u(t, tE, tC - tE + .5)));   // 0..1 along the path
+  var pl = rpath.getTotalLength(); var pp = rpath.getPointAtLength(pl * clamp(prog, 0, 1)); rdot.setAttribute('cx', pp.x); rdot.setAttribute('cy', pp.y); rdot.setAttribute('opacity', a6.toFixed(3)); rdot.setAttribute('r', 14 + 4 * Math.sin(t * 6));
+  rdone.setAttribute('stroke-dasharray', (pl * clamp(prog, 0, 1)) + ' ' + pl); rdone.setAttribute('opacity', a6.toFixed(3));
+  var tl = [gs('g6'), tB - .2, tC - .2]; rn.forEach(function (n, i) { var k = u(t, tl[i], .4); n.c.setAttribute('opacity', a6.toFixed(3)); n.c.setAttribute('fill', t >= tl[i] ? C.bod : C.ink); n.c.setAttribute('r', 22 + 6 * (1 - eo(k)) * (t >= tl[i] ? 1 : 0)); show(n.l, eo(k), (1 - eo(k)) * 16); show(n.s, eo(u(t, tl[i] + .15, .4)), (1 - eo(u(t, tl[i] + .15, .4))) * 16); });
+  // ---- g7 (sum builds token by token)
+  [K('g7', 'सत्ताईस|27'), K('g7', 'जमा|पाँच|पांच'), K('g7', 'घटा'), K('g7', 'यानी|नवासी|89')].forEach(function (tt, i) { var k = u(t, tt - .08, .4); show(g7e[i][0], eo(k), (1 - eo(k)) * 26, .94 + .06 * back(k)); show(g7e[i][1], eo(u(t, tt + .08, .4)), 0); });
+  // ---- g8 (axis, zero is not there)
+  var a8 = eo(u(t, gs('g8') - .05, .3)); g8ax.setAttribute('opacity', a8.toFixed(3)); g8t.forEach(function (x, i) { var k = u(t, gs('g8') + .1 + i * .08, .3); x[0].setAttribute('opacity', eo(k).toFixed(3)); show(x[1], eo(k), 0); });
+  var tz = K('g8', 'शून्य|सुन्य|0'); var kz = u(t, tz - .15, .35); g8z.setAttribute('opacity', eo(kz).toFixed(3)); show(g8zt, eo(kz) * (.55 + .0), 0, .7 + .3 * back(kz)); g8zt.style.opacity = eo(kz) * .6;
+  var kx = u(t, tz + .45, .35); g8x1.setAttribute('opacity', eo(kx).toFixed(3)); g8x2.setAttribute('opacity', eo(u(t, tz + .6, .3)).toFixed(3));
+  pop(g8c, t, K('g8', 'एक') - .05); pop(g8f, t, K('g8', 'कैलेंडर|साल') + .1);
+  // ---- g9 (two dates on one ruler)
+  var a9 = eo(u(t, gs('g9') - .05, .3)); g9ax.setAttribute('opacity', a9.toFixed(3)); g9t.forEach(function (e, i) { show(e, a9, 0); });
+  var tp = K('g9', 'परंपरा|तारीख'), tv = K('g9', 'विद्वान|पाँचवीं|पांचवीं');
+  g9m.setAttribute('opacity', eo(u(t, tp - .1, .3)).toFixed(3)); pop(g9ml, t, tp - .1, 18); g9band.setAttribute('opacity', eo(u(t, tv - .1, .4)).toFixed(3)); g9band.setAttribute('width', ((bX(401) - bX(500)) * eo(u(t, tv - .1, .6))).toFixed(1)); pop(g9bl, t, tv, 18); show(g9n, eo(u(t, tv + .5, .4)), 0);
+  // ---- g10 (the date, the moon)
+  pop(cal, t, gs('g10') - .05, 22); g10d.forEach(function (c, i) { var d = i + 1, hit = d === 20, k = hit ? u(t, K('g10', 'बीस|20') - .05, .35) : 0; c.style.background = hit ? 'rgba(240,138,36,' + (.15 + .85 * eo(k)) + ')' : 'rgba(255,255,255,.045)'; c.style.color = hit && k > .5 ? '#1a0d03' : C.moon; c.style.transform = hit ? 'scale(' + (1 + .12 * eo(k) * (.6 + .4 * Math.sin(t * 6))) + ')' : ''; });
+  var km = u(t, K('g10', 'बीस|20') + .1, .6); g10m.setAttribute('opacity', (eo(km) * (.5 + .5 * Math.sin(t * 5))).toFixed(3)); pop(g10t, t, K('g10', 'वही|पूर्णिमा') + .2, 12);
+  (function () { var d20 = g10d[19], r = d20.getBoundingClientRect(); g10m.setAttribute('cx', r.left + r.width / 2); g10m.setAttribute('cy', r.top + r.height / 2); g10m.setAttribute('r', 46 + 12 * eo(km)); })();
+  // ---- g11
+  pop(g11a, t, K('g11', 'सीख|सबक़|सबक|दुख|दुक') - .05); pop(g11b, t, K('g11', 'चाह') - .1); g11ar.setAttribute('opacity', eo(u(t, K('g11', 'वजह|वज') , .3)).toFixed(3)); pop(g11c, t, K('g11', 'शांति|शान्ति') - .1);
+  // ---- g12
+  show(ring, eo(u(t, gs('g12') - .05, .4)), 0, .82 + .18 * back(u(t, gs('g12') - .05, .5))); pop(g12h, t, gs('g12') + .2); pop(g12t, t, gs('g12') + .1, 12);
+  [K('g12', 'लाइक'), K('g12', 'शेयर'), K('g12', 'सब्सक्राइब|सबस्क्राइब')].forEach(function (tt, i) { var k = u(t, tt - .05, .35); var pulse = t > tt + .6 ? 1 + .045 * Math.max(0, Math.sin((t - tt) * 4.2)) : 1; show(g12b[i], eo(k), (1 - eo(k)) * 22, (.9 + .1 * back(k)) * pulse); });
+  // hook flash on 'full moon', ambient light-sweep removed on purpose (the clips already move)
+  document.getElementById('flash').style.opacity = (.32 * Math.max(0, 1 - Math.abs(t - fullT) / .16)).toFixed(3);
+  var clipOn = 0; WIN.forEach(function (w) { clipOn = Math.max(clipOn, +w.v.style.opacity || 0); }); aitag.style.opacity = (clipOn > .5 && sc !== 'g12') ? 1 : (sc === 'g12' ? 1 : 0);
+  caption(t);
+  return Promise.all(proms);
+};
+var faces = ['400 40px Yatra', '700 40px NotoD', '600 40px NotoD', '800 40px InterB', '700 40px InterB'];
+var txt = 'दो हज़ार पाँच सौ नवासी साल 0123456789 बोधगया पूर्णिमा ई.पू. मई 2027 nerdlogic.co';
+Promise.all(faces.map(function (f) { return document.fonts.load(f, txt); })).catch(function () { }).then(function () { return document.fonts.ready; })
+ .then(function () { return Promise.all(WIN.map(function (c) { return new Promise(function (r) { if (c.v.readyState >= 1) r(); else { c.v.addEventListener('loadedmetadata', r); c.v.addEventListener('error', r); } }); })); })
+ .then(function () { var im = document.querySelector('#ov img'); return im && im.decode ? im.decode().catch(function () { }) : null; })
+ .then(function () { window.__seek(0); window.__ready = true; });
+})();
+</script></body></html>
