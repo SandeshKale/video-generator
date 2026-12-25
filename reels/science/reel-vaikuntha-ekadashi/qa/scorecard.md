@@ -69,3 +69,11 @@ Changes: script lines g3/g8-g11 reworded and every sentence re-timed with design
 | Realism | 7 | 6-7 |
 Verdict: **not shippable at all-axes >= 8.** Single blocker: Realism = the two generic AI clips (blank card, family with phone) plus unresolved per-author CC BY-SA credits for 8 source photos; Voice/Polish need a human listen and a larger-type/lower-content layout pass, which would need new clips or a redesign.
 Exact re-roll prompts for the clips: see verify-on-19-dec.md. Open creator actions: supply Wikimedia authors/file names; listen once (g3 "ई-डिप", "वैकुंठ द्वार", "तारीख़ें", brand name in the CTA); 19 Dec morning checklist.
+
+## Round 4 (25 Dec 2026): mix fix (see `qa/mix-fix.md`)
+The 24 Dec earshot sweep had found a critical music-coverage failure (33 %) and a major sound-on-picture failure on the round-3 file. Fixed in `tools/mix.py`; earshot on the new `reel.mp4`: launch-grade, 0 critical, 0 major, music 83 %, picture-event sync 56 %; voice over music + SFX median 22.4 dB, min 14.0 dB. Picture stream bit-identical, no clip changed.
+| Axis | Round 3 | Round 4 (self-scored, not independent) |
+|---|---|---|
+| Mix | 8 | 9 (measured) |
+| all others | unchanged | Hook 8, Story 8, Motion 8, Voice 7, Polish 7, Realism 6-7 |
+Verdict: still **not shippable at all-axes >= 8**; blockers unchanged (Realism: two generic AI clips and unresolved CC BY-SA credits; Voice/Polish need a human listen and a layout pass).
