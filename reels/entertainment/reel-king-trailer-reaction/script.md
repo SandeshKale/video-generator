@@ -17,7 +17,7 @@ Previous reel (Dune stillsuit): footage + canvas overlay, 20 shots, 7-axis 8/8/8
 ## Honesty rules (hard)
 - Only the reported plot line; every plot/cast fact is tagged "REPORTED" (tier B). **Never voiced:** budget, advance booking, box-office, OTT/deal figures, ending/twists, theories, Léon, runtime, role names, view counts, Deepika/Rani role.
 - Sources are press reports and Wikipedia (`research/sources.md`, tier B). **No trailer frames, footage, stills or fan footage.** Every clip is AI-generated (Grok Imagine) with no real person; the top label reads "AI दृश्य · असली फ़ुटेज नहीं".
-- **24 Dec release-day cut (24 Dec 2026):** the trailer came out 15 Dec; 24 Dec is the film's release. The hook is "आज आ गई किंग!" (the film), never "the trailer dropped today".
+- **Date-open cut (25 Dec 2026):** the trailer came out 15 Dec and the film on 24 Dec. The hook is "किंग आ गई!"; no "आज" about the film.
 
 ## Asset families (≥5)
 | Family | Where |

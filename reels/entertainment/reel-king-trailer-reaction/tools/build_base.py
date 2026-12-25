@@ -5,7 +5,9 @@ import subprocess, json, os
 R='reels/entertainment/reel-king-trailer-reaction/'
 S=json.load(open(R+'build/S.json'))['S']; NS=len(S)-1
 # shot number -> (clip file, in-point seconds)
-CL={1:('01-nf',0.0),2:('02',2.0),3:('02',0.0),4:('05',2.4),5:('07-nf',0.0),6:('09a-nf',0.0),7:('03',0.0),8:('05',0.0),9:('15-nf',0.0),10:('14-nf',0.0),11:('17-nf',0.0),12:('20',3.0),13:('09b-nf',0.0),14:('12-nf',0.0),15:('20',0.0)}
+CL={1:('01-nf',0.0),2:('02',2.0),3:('02',0.0),4:('05',2.4),5:('07-nf',0.0),6:('09a-nf',0.0),7:('09a-nf',0.0),8:('05',0.0),9:('15-nf',0.0),10:('14-nf',0.0),11:('17-nf',0.0),12:('09b-nf',3.0),13:('09b-nf',0.0),14:('12-nf',0.0),15:('15-nf',0.0)}
+# shots 7 and 15 are mirrored so they do not repeat shots 6 and 9 exactly
+FLIP={7,15}
 os.makedirs(R+'build/seg',exist_ok=True)
 # bottom crop removes the generator watermark from the 416x736 takes
 GRADE="scale=-2:2040:flags=lanczos,crop=1080:1920:(iw-1080)/2:0,unsharp=5:5:0.45:3:3:0.0,eq=contrast=1.04:saturation=0.96:gamma=0.98,fps=30"
@@ -17,6 +19,7 @@ for i in range(NS):
     out=R+f'build/seg/s{n:02d}.mp4'; segs.append(out)
     if n in CL:
         f,ss=CL[n]; vf=GRADE
+        if n in FLIP: vf='hflip,'+vf
         cmd=['ffmpeg','-v','error','-y','-ss',str(ss),'-i',R+f'clips/src/king-shot{f}.mp4','-an','-vf',vf,'-frames:v',str(N),'-r','30','-c:v','libx264','-crf','12','-preset','fast','-pix_fmt','yuv420p',out]
     else:
         cmd=['ffmpeg','-v','error','-y','-f','lavfi','-i','color=c=0x0d0a0b:s=1080x1920:r=30','-frames:v',str(N),'-c:v','libx264','-crf','12','-preset','fast','-pix_fmt','yuv420p',out]

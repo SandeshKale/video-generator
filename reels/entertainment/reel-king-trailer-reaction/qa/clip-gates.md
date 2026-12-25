@@ -1,4 +1,4 @@
-# Clip gates, 24 Dec 2026 cut (checked on frame strips and the delivered MP4)
+# Clip gates, 25 Dec 2026 cut (checked on frame strips and the delivered MP4)
 
 | clip (shots) | shows | result |
 |---|---|---|
@@ -7,11 +7,14 @@
 | 05 (4, 8) | rainy neon street, umbrella figure | pass |
 | 07-nf (5) | gloved hand on a case | pass |
 | 09a-nf (6) | woman from behind at dusk | pass |
-| 03 (7) | two invented figures walking forward, faces visible at the end | kept; creator to confirm no resemblance |
+| 03 (not used) | two invented figures walking forward | dropped: a face shows from about 1.6 s |
+| 09a-nf mirrored (7) | woman from behind at dusk | pass |
 | 15-nf (9) | chess kings, one falls | pass |
 | 14-nf (10) | director chairs | pass |
 | 17-nf (11) | mixing desk and mic | pass (tiny illegible scale marks) |
-| 20 (12, 15) | invented cheering crowd | kept; slight face warp near 5.5 s |
+| 20 (not used) | cheering crowd | dropped: sharp faces |
+| 09b-nf from 3.0 s (12) | hands with blank phones | faint faces at bottom edge |
+| 15-nf mirrored (15) | chess kings | pass |
 | 09b-nf (13) | hands with blank phones, unrecognisable faces | pass |
 | 12-nf (14) | blank cinema screen and seats | pass |
 | 22-nf (not used) | marquee | fail: small posters with figures and fake lettering |

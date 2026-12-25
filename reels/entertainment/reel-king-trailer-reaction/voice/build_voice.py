@@ -93,12 +93,12 @@ else:
     for gi, (gid, ids) in enumerate(GROUPS):
         if (gid in qc and os.path.exists(f'{TK}/{gid}.wav')): continue
         text = ' '.join(S[i]['B'] for i in ids); best = None
-        for tr in (range(int(PICK[gid]), int(PICK[gid]) + 1) if gid in PICK else range(10 if gid in RETRY else 5)):
+        for tr in (range(int(PICK[gid]), int(PICK[gid]) + 1) if gid in PICK else range(int(os.environ.get('TRIES', 10)) if gid in RETRY else 5)):
             t0 = time.time(); torch.manual_seed(2000 + 41*gi + tr)
             a = np.asarray(m.generate(text=text, language='hi', num_step=32, speed=SPEED, voice_clone_prompt=PROMPT)[0]).astype('float32')
             q, _w = analyse(gid, a, REF_F0, REF_T)
             print(gid, tr, {x: q[x] for x in ('score', 'ratio', 'cov', 'miss', 'f0', 'sim', 'rate', 'longest_silence', 'dur', 'ok')}, '|', q['heard'], f'({time.time()-t0:.0f}s)', flush=True)
             if best is None or q['score'] > best[0]['score']: best = (q, a)
-            if gid in PICK or (q['ok'] and q['ratio'] >= 78 and q['sim'] >= 0.90 and abs(q['f0'] - REF_F0) <= 18): break
+            if gid in PICK or (not os.environ.get('ALL') and q['ok'] and q['ratio'] >= 78 and q['sim'] >= 0.90 and abs(q['f0'] - REF_F0) <= 18): break
         sf.write(f'{TK}/{gid}.wav', best[1], SR); qc[gid] = best[0]; json.dump(qc, open(qp, 'w'), ensure_ascii=False, indent=1)
     print('rest done', flush=True)

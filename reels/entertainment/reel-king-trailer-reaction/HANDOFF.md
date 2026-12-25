@@ -50,3 +50,24 @@ Block 1 of the 22 Dec assignment pack, run on 24 Dec after the creator overrode 
 3. All 9 new takes are 416x736, under the pack's 480x854 floor, and are upscaled.
 4. No independent review was done. `qa/scorecard.md` is the builder's self-review, so the pack's review step is still owed.
 5. Compare with your own brief (not reachable from here). Release-day web check: no review or box-office figure is used.
+
+## 25 Dec 2026: faces and date fix (build only; nothing posted or scheduled)
+Requested from the creator's other Claude chat, from 9492a95d. This supersedes the 24 Dec cut.
+
+- Faces: shot 7 uses `09a-nf` mirrored (clip 03 shows a face from about 1.6 s, so it could not fill the shot). It follows shot 6, the same clip unmirrored, so the two look alike. Shot 12 uses `09b-nf` from 3.0 s, shot 15 `15-nf` mirrored. Clips 03 and 20 are no longer used. Faint, dim invented faces remain at the bottom edge of the two phone shots (12, 13).
+- Date: hook "किंग आ गई!", date line "…चौबीस दिसंबर को सिनेमाघरों में आ गई", no "आज" on screen, in the voice or in the caption. g1 and g2 re-voiced from 6 seeds each (g1 seed 2, best score; g2 seed 3, chosen over the top score for the clearer "निर्देशक हैं").
+
+| Gate | Result |
+|---|---|
+| G1 words <= 165 | 152 |
+| G2 rate (g1, g2) | 3.31, 2.93 w/s; other takes unchanged |
+| G3 speed 1.0, no tempo change or cutting | pass |
+| G4 g1, g2 | coverage 1.0 / 1.019, terms >= 86, internal pause <= 0.55 s |
+| G5 Devanagari lint | 1 accepted BR-4; on the subtitle copy also 8 deliberate CV-1 |
+| G6 credits and AI label | in caption.md |
+| G7 render | 60.000 s, 1080x1920, 30 fps, -14.1 LUFS, -1.8 dBFS, lint.mjs 0, motion_audit PASS, frames at cuts and end card |
+| G8 captions | FB 238 characters; IG 5 hashtags |
+| Mix | voice over bed median 18.8 dB, min 13.9 dB |
+| earshot | "needs work": 1 critical (music presence), 1 major (quiet ending). Not acted on |
+
+Still open: nobody has listened to it; no independent review; new takes are 416x736, upscaled.

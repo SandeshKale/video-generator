@@ -9,7 +9,7 @@ var CLIPS={};for(var q=1;q<=15;q++)CLIPS[q]=1;
 // ---- ledger: facts appear on their spoken word and stack (newest at the bottom) ----
 var LED=[
  {t:TKN('g2a',1),tag:'ट्रेलर',tc:C.ember,txt:'15 दिसंबर 2026'},
- {t:TKN('g2a',8),tag:'रिलीज़',tc:C.ember,txt:'आज, 24 दिसंबर'},
+ {t:TKN('g2a',8),tag:'रिलीज़',tc:C.ember,txt:'24 दिसंबर'},
  {t:TKN('g2b',2),tag:'निर्देशक',tc:C.ember,txt:'सिद्धार्थ आनंद'},
  {t:TKN('g3a',5),tag:'रिपोर्टेड',tc:C.rose,txt:'शाहरुख़: असैसिन'},
  {t:TKN('g3a',11),tag:'रिपोर्टेड',tc:C.rose,txt:'सुहाना: शागिर्द'},
@@ -55,8 +55,8 @@ function ticket(x,y,w,h,top,big,t,t0,col){
 var SC={};
 // 1 hook: frame 0 already composed (clip 01) -----------------------------------------------------------------------------------------------
 SC[1]=function(t,l){
-  k.head([[{t:'आज आ गई'}],[{t:'किंग!',k:1}]],t,-.5,{y:420,s:128});
-  X(CX,710,1,0,clamp(u(t,0,.1)+.9),function(){ T('फ़िल्म आज रिलीज़ · 24 दिसंबर',150,710,{f:'Mukta',w:800,s:44,c:C.bone,sh:1,mw:768}); });
+  k.head([[{t:'किंग'}],[{t:'आ गई!',k:1}]],t,-.5,{y:420,s:128});
+  X(CX,710,1,0,clamp(u(t,0,.1)+.9),function(){ T('फ़िल्म रिलीज़ · 24 दिसंबर',150,710,{f:'Mukta',w:800,s:44,c:C.bone,sh:1,mw:768}); });
   var p=pop(t,.5,.3); X(CX,830,p.s,0,p.a,function(){ chip('प्रेस रिपोर्ट्स पर आधारित',150,800,{s:32,fill:C.ember,shade:C.emberS,c:C.ink,pw:24}); });
 };
 // 2 what is solid vs reported (the through-line legend) ------------------------------------------------------------------------------------
@@ -67,7 +67,7 @@ SC[2]=function(t,l){
 };
 // 3 dates -------------------------------------------------------------------------------------------------------------------------------
 SC[3]=function(t,l){
-  var T0=S[2]; k.head([[{t:'सिनेमाघरों में'}],[{t:'आज से',k:1}]],t,T0+.05,{y:380,s:104});
+  var T0=S[2]; k.head([[{t:'सिनेमाघरों में'}],[{t:'24 दिसंबर से',k:1}]],t,T0+.05,{y:380,s:104});
   ticket(150,640,360,230,'ट्रेलर आया','15 DEC',t,TKN('g2a',1)-.05,C.ember);
   ticket(558,640,360,230,'सिनेमाघरों में','24 DEC',t,TKN('g2a',8)-.05,C.rose);
   src('स्रोत: प्रेस रिपोर्ट्स · Wikipedia (टियर B)',t,T0+.6);
