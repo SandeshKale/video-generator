@@ -1,6 +1,6 @@
-# Buddha Purnima — "2,589 साल पहले, महल छोड़कर रात में क्यों निकला?" (60 s, Hindi voice-over, English facts on the ledger)
+# Buddha Purnima — "2,589 साल पहले एक राजकुमार का जन्म हुआ। उसने महल क्यों छोड़ा?" (60 s, Hindi voice-over, English facts on the ledger)
 
-**Two-sentence line:** A prince walks out of a palace at night because he saw a sick man, a corpse and a monk, and the count of years since then is a sum you can do on screen. The date is a tradition, the full moon returns on 20 May 2027, and the lesson is still one line long.
+**Two-sentence line:** A prince born (by tradition) 2,589 years ago left his palace after he saw a sick man, a corpse and a monk, and the count of years since his birth year is a sum you can do on screen. The date is a tradition, the full moon returns on 20 May 2027, and the lesson is still one line long.
 
 ## Slot
 Highest-value unclaimed May history/heritage slot with a finished clip folder: **Thu 20 May 2027 (Buddha Purnima)**. Folder `Buddha Purnima - 2589 saal` (12/12 clips, uploaded 25 Dec). The Meerut-1857 slot (10 May) is still waiting for its A1–A8 period clips; this reel does not replace it.
@@ -40,3 +40,8 @@ Every moving picture is AI-generated and labelled on screen ("वीडियो
 
 ## Benchmark to beat
 Previous reel (Govardhan clips build): Realism 7, hero was a silhouette. This reel: every scene has a clip that is on topic (a prince, a Bodhi tree, a stupa, monks), no stills, and a different bespoke data object per beat.
+
+## Revision after the independent review (25 Dec 2026)
+- **Hook reworded.** The first draft said "2,589 साल पहले एक राजकुमार महल छोड़कर रात में क्यों निकला?", but 563 BCE → 2027 CE counts from the traditional *birth* year, and the departure was years later. The voice line is now "दो हज़ार पाँच सौ नवासी साल पहले, एक राजकुमार का जन्म हुआ। उसने महल क्यों छोड़ा?", the chip says "563 ई.पू. · परंपरागत जन्म वर्ष", and the cover reads "2,589 साल पुराना सवाल".
+- **Page fixes from the same review:** full May 2027 calendar (weekday headers, 29–31 added, 1 May = Saturday), the sum box no longer wraps, the route chips moved inside the safe zone, the g3 cards follow the heard words (बीमार → भीमार etc.), the moon tracker no longer fills before the full-moon line.
+- **Not fixable with the assets we have (the single blocker):** present-day details in the clips (prayer flags and wheels, East-Asian child and statue, Thai-style monks, modern crowd clothing). Re-roll prompts: `qa/reroll-prompts.md`.

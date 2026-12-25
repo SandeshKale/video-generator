@@ -1,0 +1,5 @@
+alt text chars: 966 (limit 1000)
+facebook caption chars: 210 (limit <250, hashtags included)
+hashtags: 5 (exactly 5: #BuddhaPurnima #बुद्धपूर्णिमा #IndianHistory #HistoryExplained #nerdlogic)
+instagram caption chars (without hashtag block): 1151
+cover words: 4 (2,589 | साल | पुराना | सवाल) <= 5

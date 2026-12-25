@@ -9,7 +9,7 @@ Source: 12 AI-generated clips (`shot01-12.mp4`, 416×736, 24 fps, 6.04 s, with a
 | shot03 | g2; g5 (mirrored, zoomed) | moon climbs behind a stupa tip, lamp flames flicker, a monk stands with his back to the camera; watermark cropped |
 | shot04 | g3 | monks with alms bowls walk a dirt path at dawn, bare feet grounded, soft dawn light so no hard shadows; the monks are Thai-style (modern) |
 | shot05 | g6 first half | mudra hands, incense smoke curling; no extra fingers across the clip |
-| shot06 | g9 | cave with ancient paintings and a stone Buddha, lamp flicker. **Window limited to the first 5.0 s**: afterwards the devotee bends into the statue and his head merges with the statue's shoulder |
+| shot06 | g9 | cave with ancient paintings and a stone Buddha, lamp flicker. **Window limited to the first 2.2 s of source (played in slow motion)**: from ~2.4 s a man walks in from the left edge with a smeared arm and later bends into the statue so his head merges with it |
 | shot07 | g6 second half | river at sunrise, mist, a boat drifts in and a man sits in it; reflections hold |
 | shot08 | g11 | child offering flowers to a Buddha statue; child and statue read East-Asian, so the clip is generic devotion, labelled illustrative; camera push near 5 s is clean |
 | shot09 | g8 (dim, behind the number line) | prayer wheels turned by hands. **Window limited to the first 3.5 s**: after ~4.3 s the two hands overlap into a smear. Tibetan prayer wheels are present-day practice |

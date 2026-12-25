@@ -1,13 +1,13 @@
 {
- "lufs": -13.99,
- "true_peak": -1.99,
+ "lufs": -14.0,
+ "true_peak": -1.87,
  "voice_over_rest_db": {
   "median": 16.5,
-  "p10": 14.5,
-  "min": 12.9,
-  "n": 186
+  "p10": 14.4,
+  "min": 9.4,
+  "n": 188
  },
- "sfx_events": 52,
+ "sfx_events": 63,
  "music": "one continuous synth score (low drone chord, muffled parade drum that drops out at the gate and rushes after it, glassy bell arpeggio in D minor pentatonic)",
  "auditioned": false
 }

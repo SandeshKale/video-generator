@@ -147,6 +147,8 @@ for i0 in range(0, N - win1, win1 // 2):
 ride = uniform_filter1d(minimum_filter1d(ride, int(.1 * SR)), int(.08 * SR)); mL += hiL * (ride - 1); mR += hiR * (ride - 1)
 # image cuts (painting/photo scene changes): a soft tap + low mallet on the cut itself, added after the protect so the duck can't swallow it
 L += mL + voice * VG; Rr += mR + voice * VG
+for i_, g_ in enumerate(['g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9', 'g10', 'g11', 'g12']):   # accents on each scene change, added after the duck so it cannot swallow them (earshot sync)
+    put(fx[('cut_hit_rumble', 'hover_tick_mid', 'pro_tap_soft')[i_ % 3]], GS_[g_] - .14, (.17, .13, .14)[i_ % 3] * (.45 if g_ in ('g2', 'g7', 'g8', 'g11') else 1) * AMBG / .35, -.15 + .03 * i_); EV.append((round(GS_[g_] - .1, 3), 'accent'))
 # end: let it ring, short fade in the last 0.4 s
 # no end fade: the ring-out of the final bell + pulse carries the close
 mix = np.stack([L, Rr], 1); mix /= np.abs(mix).max() * 1.05

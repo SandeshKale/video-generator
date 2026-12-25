@@ -3,9 +3,9 @@
   {
    "id": "s1",
    "g": "g1",
-   "B": "दो हज़ार पाँच सौ नवासी साल पहले, एक राजकुमार महल छोड़कर रात में क्यों निकला?",
-   "cap": "2,589 years ago, why did a prince leave his palace at night?",
-   "en": "2,589 years ago, why did a prince leave his palace at night?",
+   "B": "दो हज़ार पाँच सौ नवासी साल पहले, एक राजकुमार का जन्म हुआ। उसने महल क्यों छोड़ा?",
+   "cap": "A prince was born 2,589 years ago (by tradition). Why did he leave his palace?",
+   "en": "A prince was born 2,589 years ago (by tradition). Why did he leave his palace?",
    "pause_after": 0.6,
    "speed": 1.0
   },
