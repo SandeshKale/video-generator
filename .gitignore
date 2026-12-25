@@ -23,3 +23,7 @@ assets/models/.families.md
 
 __pycache__/
 *.pyc
+
+# dream pass: raw hook notes and temp files stay local
+memory/inbox/local/
+memory/**/*.tmp

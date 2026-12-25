@@ -1,0 +1,60 @@
+# Deterministic half of the dream pass (no LLM, no session harvest).
+# Schedules only run from the default branch. The schedule is off until the repo
+# variable DREAM_ACTIONS is "true"; "Run workflow" (manual) works without it.
+name: dream-pass
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Report only; write and commit nothing"
+        type: boolean
+        default: false
+
+concurrency:
+  group: dream-pass
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  dream:
+    if: github.event_name == 'workflow_dispatch' || vars.DREAM_ACTIONS == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python3 -m unittest discover -s tests -p "test_dream.py"
+      - name: Dream pass
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 scripts/dream/dream.py run --fetch --dry-run
+          else
+            python3 scripts/dream/dream.py run --fetch
+            python3 scripts/dream/dream.py validate
+          fi
+      - name: Commit memory
+        if: inputs.dry_run != true
+        env:
+          GIT_NAME: ${{ vars.DREAM_GIT_NAME || 'github-actions[bot]' }}
+          GIT_EMAIL: ${{ vars.DREAM_GIT_EMAIL || '41898282+github-actions[bot]@users.noreply.github.com' }}
+        run: |
+          [ -z "$(git status --porcelain memory)" ] && exit 0
+          git config user.name "$GIT_NAME"
+          git config user.email "$GIT_EMAIL"
+          git add memory
+          git commit -m "Dream pass: scheduled memory consolidation"
+          # If someone else pushed meanwhile, fail; the next run redoes the work (it is idempotent).
+          git push origin "HEAD:${GITHUB_REF_NAME}"
