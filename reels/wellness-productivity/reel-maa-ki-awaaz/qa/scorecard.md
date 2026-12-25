@@ -18,6 +18,9 @@ Build-only; nothing posted, scheduled or uploaded. All scores are **my own self-
 | Polish | 8 | overlay lint 0 findings; end card = nerdlogic atom logo + LIKE · SHARE · SUBSCRIBE checked on frames at 57.5, 58.5, 59.8 s; Devanagari audited. g5 is the sparse scene; two short fade dips at 11.5 s and 40.3 s |
 | Realism | **7** | the footage is mother-and-child scenes that passed the gate and moves naturally, but the sources are **416×736** (2.6× upscale, soft) and sit under a paper wash of ~0.6–0.8 so the text stays legible, so the picture reads hazy; g5 has no footage |
 
+## Decision (user, 25 Dec 2026)
+**Ship as-is: the user accepts Realism 7 and said not to regenerate the clips.** The Reel is therefore cleared by the user's decision, not by the all-≥8 bar (Realism stays 7). No re-render was done after this decision. Posting is not done here: Muse schedules it. The open items below (native listen, independent review, the 19710-baar-khana overlap, publish-day checks) are unchanged and were not part of that decision.
+
 ## Verdict
 **Not shippable by the all-≥8 bar: single blocker Realism 7.** The fix is generation-side: re-roll the nine used clips at 1080×1920 (the tool's output here is 416×736) so the wash can come down to ~0.4. `qa/reroll-prompts.md` has the optional prompts (g5 corridor, tiffin, hands). Everything else passes.
 

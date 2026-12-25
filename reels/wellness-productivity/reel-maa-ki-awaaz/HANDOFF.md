@@ -1,5 +1,7 @@
 # HANDOFF — Maa ki awaaz (Mother's Day, Sun 9 May 2027). Build-only: nothing posted.
 
+**Decision (user, 25 Dec): ship as-is with Realism 7; do not regenerate the clips. Muse schedules the post; nothing was posted from this session.**
+
 **State (25 Dec, v4):** footage in 9 of 10 content scenes (Drive folder "Mothers Day - 19710 baar khana", semantic gate PASS-only; plus three earlier PASS clips). g5 is a drawn grid. Scores in `qa/scorecard.md` (Realism 7 is the single blocker). Clip verdicts: `qa/semantic-qc.md`.
 
 ## Re-rolling or swapping a clip
