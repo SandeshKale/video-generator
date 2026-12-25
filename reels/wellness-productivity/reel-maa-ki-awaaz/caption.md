@@ -10,7 +10,7 @@
 
 👉 इसे उस इंसान को भेजिए जिसे आप हमेशा टेक्स्ट करते हैं। लाइक, शेयर और सब्सक्राइब करें।
 
-🤖 कुछ दृश्य AI से बने सामान्य वीडियो हैं (अध्ययन के असली लोग या उनकी फ़ुटेज नहीं); बाक़ी प्रतीकात्मक चित्र हैं।
+🤖 ज़्यादातर दृश्य AI से बने सामान्य वीडियो हैं (अध्ययन के असली लोग या उनकी फ़ुटेज नहीं); बाक़ी प्रतीकात्मक चित्र हैं।
 
 ## English caption
 A text from mum and the sound of mum's voice: are they the same thing to a brain?
@@ -20,7 +20,7 @@ In a Stanford study, 24 children (aged 7-12) were scanned: their mother's voice,
 Honest limits: two small studies, young girls, no hard rule. Texting is not useless.
 Mother's Day is Sunday 9 May. This time, one call instead of a text, just 5 minutes.
 
-🤖 Some scenes are AI-generated generic video (not the people or footage of the studies); the rest are drawn diagrams.
+🤖 Most scenes are AI-generated generic video (not the people or footage of the studies); the rest are drawn diagrams.
 
 ## Hashtags (exactly 5)
 | Tag | Role | Why |
@@ -37,12 +37,12 @@ Mother's Day is Sunday 9 May. This time, one call instead of a text, just 5 minu
 - Seltzer, Prososki, Ziegler & Pollak, "Instant messages vs. speech: hormones and why we still need to hear each other", Evolution and Human Behavior 33(1):42-45: https://pmc.ncbi.nlm.nih.gov/articles/PMC3277914
 - Both studies are small and about children/girls; this is not medical advice or a rule for adults.
 
-## Alt text (359 characters, limit 1000)
-ड्राफ़्ट वीडियो, प्रतीकात्मक चित्र: हल्की गुलाबी पृष्ठभूमि पर एक स्टील-ग्रे टेक्स्ट बबल और एक गुलाबी वॉइस-नोट। फिर 24 बच्चों का ग्रिड, दो दिमाग़ के चित्र जिनमें माँ की आवाज़ पर हिस्से जगमगाते हैं, 68 लड़कियों के बिंदु, और ऑक्सीटोसिन के तीन बार: आमने-सामने और फ़ोन में ऊँचे, मैसेज में सपाट। अंत में 9 मई का कैलेंडर, 5 मिनट का कॉल टाइमर और nerdlogic.co का लोगो।
+## Alt text (368 characters, limit 1000)
+एआई से बनाए गए सामान्य वीडियो के ऊपर प्रतीकात्मक चित्र: माँ बच्चे को जगाती और खाना खिलाती हुई, गुलाबी वॉइस-नोट और टेक्स्ट बबल, 24 बच्चों का ग्रिड, दो दिमाग़ के चित्र (असली स्कैन नहीं), 68 लड़कियों के पीले बिंदु, ऑक्सीटोसिन के दो गुलाबी बार, घर के दरवाज़े पर इंतज़ार करती माँ, 9 मई मदर्स डे का कैलेंडर और कॉल बटन। अंत में nerdlogic.co का लोगो, लाइक, शेयर और सब्सक्राइब।
 
 ## YouTube Shorts sheet
 - Title: माँ की आवाज़ vs मैसेज: दिमाग़ में क्या फ़र्क़? #Shorts
-- Description: first two lines of the Hindi caption + sources above. Altered or synthetic content: **Yes** (six scenes use AI-generated generic footage, labelled "AI VIDEO" on screen; the rest are drawn diagrams).
+- Description: first two lines of the Hindi caption + sources above. Altered or synthetic content: **Yes** (nine of ten content scenes use AI-generated generic footage, labelled "AI VIDEO" on screen; the 68-girls scene is a drawn diagram).
 - Tags: mothers day, माँ की आवाज़, oxytocin, brain science, hindi explainer, nerdlogic
 
 ## Facebook caption (180 characters, limit 250)

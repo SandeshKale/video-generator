@@ -1,13 +1,12 @@
-# HANDOFF — Maa ki awaaz (Mother's Day, Sun 9 May 2027). DRAFT, build-only: nothing posted.
+# HANDOFF — Maa ki awaaz (Mother's Day, Sun 9 May 2027). Build-only: nothing posted.
 
-**State (25 Dec):** real clips integrated for 6 of 10 content scenes (g1, g3, g7, g8, g9, g10); g2/g4/g5/g6 are drawn diagrams. Marked on screen "DRAFT · PROXY + PARTIAL CLIPS" and "AI VIDEO · जेनेरिक दृश्य". See `qa/scorecard.md`, `qa/semantic-qc.md`, `qa/reroll-prompts.md`.
+**State (25 Dec, v4):** footage in 9 of 10 content scenes (Drive folder "Mothers Day - 19710 baar khana", semantic gate PASS-only; plus three earlier PASS clips). g5 is a drawn grid. Scores in `qa/scorecard.md` (Realism 7 is the single blocker). Clip verdicts: `qa/semantic-qc.md`.
 
-## Adding the missing clips
-1. Put `maa-shotNN.mp4` in `clips/` (prompts: `SHOTS.md`, rows 3-7).
-2. `python3 tools/semantic_clip_qc.py clips/ --out qa/semantic --review qa/semantic/review.json` (re-review the new files; only PASS continues).
-3. `bash tools/prep_clips.sh NN` (crops the Grok mark, VP9, audio dropped) → `site/v/sNN.webm`.
-4. Add `['gN', 'NN']` to `FOOT` in `site/index.html`; remove the DRAFT tag once every scene has footage.
-5. `REEL_FPS=30 bun scripts/render.mjs site out/page.mp4`, `python3 tools/finish.py out/page.mp4 reel.mp4`, then overlay-lint, motion gate, earshot, re-score.
+## Re-rolling or swapping a clip
+1. Put `mday-shotNN.mp4` in `clips/`; run `python3 tools/semantic_clip_qc.py clips/ --out qa/semantic-mday --review qa/semantic-review-mday.json` and review the new file's contact sheet (only PASS continues).
+2. `bash tools/prep_mday.sh NN` → `site/v/mNN.webm` (crops the Grok mark, VP9, audio dropped).
+3. Change the `FOOT` list in `site/index.html` (`['g4','m04']` = scene id + file stem under `site/v/`); if a clip is 1080p, lower the wash gradient next to `FL.push`.
+4. `REEL_FPS=30 bun scripts/render.mjs site out/page.mp4` (≈25 min), `python3 tools/finish.py out/page.mp4 reel.mp4`, overlay lint (`bun tools/overlay-lint.mjs site 0.25`), `python3 tools/motion_gate.py reel.mp4`, `earshot critique reel.mp4 --video reel.mp4`.
 
 ## Publish-day checks
-Mother's Day in India = second Sunday of May = **9 May 2027** (computed; confirm). Two small studies only. Voice/mix never heard by a human.
+9 May 2027 = Mother's Day in India (second Sunday of May; computed, confirm). Two small studies only, about children/girls. Audio not heard by a human. The Drive folder "Mothers Day - 19710 baar khana" holds a competing script for the same date.

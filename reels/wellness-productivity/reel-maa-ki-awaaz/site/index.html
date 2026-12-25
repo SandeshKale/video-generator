@@ -51,7 +51,7 @@ html,body{width:1080px;height:1920px;background:#fbe7dd;overflow:hidden}
  <canvas id="bg" class="abs" width="540" height="960"></canvas>
  <div id="foot" class="abs"></div>
  <div id="ov" class="abs"></div>
- <div id="draft" class="abs"><span>DRAFT · PROXY + PARTIAL CLIPS</span></div>
+ <div id="draft" class="abs"><span>EXPLAINER · AI VIDEO + DIAGRAMS</span></div>
  <div id="series" class="abs">MOTHER'S DAY · 9 MAY 2027</div>
  <div id="cap" class="abs"></div>
  <canvas id="grain" class="abs" width="270" height="480" style="width:1160px;height:2000px"></canvas>
@@ -97,9 +97,9 @@ function drawBg(t) {
 var gcx = $('grain').getContext('2d'), gimg = gcx.createImageData(270, 480);
 function drawGrain(t) { var f = Math.floor(t * 24), d = gimg.data; for (var i = 0; i < 270 * 480; i++) { var v = hash(i * .37 + f * 91.7) * 255; d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v; d[i * 4 + 3] = 255; } gcx.putImageData(gimg, 0, 0); }
 /* ====================== FOOTAGE: real (AI-generated) clips behind six scenes, under a paper wash; pure function of t ====================== */
-var FOOT = [['g1', '01'], ['g3', '07'], ['g7', '08'], ['g8', '06'], ['g9', '11'], ['g10', '12']], footEl = $('foot'), FL = [];
+var FOOT = [['g1', 'm03'], ['g2', 'm01'], ['g3', 's07'], ['g4', 'm04'], ['g6', 'm07'], ['g7', 's08'], ['g8', 'm06'], ['g9', 'm12'], ['g10', 's12']], footEl = $('foot'), FL = [];
 FOOT.forEach(function (f) {
-  var d = H('div', 'pl', null, null, footEl), v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = 'v/s' + f[1] + '.webm'; d.appendChild(v);
+  var d = H('div', 'pl', null, null, footEl), v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = 'v/' + f[1] + '.webm'; d.appendChild(v);
   H('div', null, null, 'position:absolute;inset:0;background:linear-gradient(180deg,rgba(251,231,221,.80) 0%,rgba(251,231,221,.77) 60%,rgba(251,231,221,.52) 80%,rgba(251,231,221,.14) 100%)', d);
   FL.push({ d: d, v: v, a: SC[f[0]][0], b: f[0] === 'g10' ? DUR - 3.0 + .2 : SC[f[0]][1] });
 });
