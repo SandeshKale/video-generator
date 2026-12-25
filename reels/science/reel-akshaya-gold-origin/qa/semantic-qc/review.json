@@ -82,8 +82,8 @@
   }
  },
  "n1_band.webm": {
-  "reviewer": "Claude (builder self-review of contact sheet + fast-second frames and 6 frames of the final MP4 around the merge, 25 Dec 2026, rev 7)",
-  "sha256": "d9882e2dbbc94c2a7f70d3bbbeea38a07e679d17862c7c0cb997570d3b3e6c1e",
+  "reviewer": "Claude (builder self-review of contact sheet + fast-second frames and frames of the final MP4, 25 Dec 2026, rev 8)",
+  "sha256": "83246ffeeb484db53eabf1ab0d2fcd4d3791c8694dfa8ce46f84422c03c91b62",
   "items": {
    "warped_face_hands": {
     "ok": true,
@@ -103,7 +103,7 @@
    "physics": {
     "ok": true,
     "na": false,
-    "note": "NASA GSFC/CI Lab simulation 8.0-16.6 s of Blue Kilonova: inspiral, merger, jets and ejecta; unmodified except full-height crop with feathered top/bottom edges"
+    "note": "NASA GSFC/CI Lab simulation 8.0-16.6 s of Blue Kilonova, unmodified; a stretched, blurred copy of the same frames is screen-blended behind it as an anamorphic light spill (no double stars, no slab)"
    },
    "likeness_logo_text": {
     "ok": true,
@@ -113,7 +113,7 @@
    "ultrarealism": {
     "ok": true,
     "na": false,
-    "note": "simulation, labelled; merge flash is bright cyan-white with a soft feathered band edge"
+    "note": "simulation, labelled; the light spill is a compositing glow"
    },
    "temporal_morphing": {
     "ok": true,
@@ -287,18 +287,18 @@
   }
  },
  "nebula.webm": {
-  "reviewer": "Claude (builder self-review of contact sheet + fast-second frames, 25 Dec 2026, rev 6; independent reviewers separately examined the earlier revisions)",
-  "sha256": "1b85694f8ea988834e20c5a76f31c9426d50fc8b19ad6536e1ac83b575dbbe10",
+  "reviewer": "Claude (builder self-review of contact sheet + fast-second frames and frames of the final MP4, 25 Dec 2026, rev 8)",
+  "sha256": "75d0547cd5afcf6f29da66c0dcf42650c394da43a6ddb99243317a93c72bde7f",
   "items": {
    "warped_face_hands": {
     "ok": true,
     "na": true,
-    "note": "no people or animals in this clip"
+    "note": "no people or animals"
    },
    "floating_feet": {
     "ok": true,
     "na": true,
-    "note": "no people or animals in this clip"
+    "note": "no people or animals"
    },
    "contact_shadows": {
     "ok": true,
@@ -308,7 +308,7 @@
    "physics": {
     "ok": true,
     "na": false,
-    "note": "particles spiral inward faster toward the centre and flatten into a disc; Sun ignites after the collapse begins; Earth orbits at fixed radius; artwork, not data"
+    "note": "particles spiral inward faster toward the centre and flatten into a disc; Sun ignites after the collapse begins; Earth orbits at a fixed radius; artwork, not data"
    },
    "likeness_logo_text": {
     "ok": true,
@@ -318,12 +318,12 @@
    "ultrarealism": {
     "ok": true,
     "na": false,
-    "note": "stylised CG labelled \"CG रेंडर · सौरमंडल बनने की कलाकृति\"; Earth right edge inside the safe zone at the page scale .84"
+    "note": "stylised CG labelled \"CG रेंडर · सौरमंडल बनने की कलाकृति\"; screen-blended gaussian glow added; page applies a feathered edge mask"
    },
    "temporal_morphing": {
     "ok": true,
     "na": false,
-    "note": "analytic motion, no morphing or flicker"
+    "note": "analytic motion, no morphing"
    }
   }
  }

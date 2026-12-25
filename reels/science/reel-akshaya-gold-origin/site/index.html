@@ -92,7 +92,7 @@ var SHOTS = [ // scene, file, source offset, fit mode
  { s: 2, f: 'n1_band', off: .1, sc: 1.0, drift: .15 },
  { s: 3, f: 'n2_tall', off: .75, sc: 1.0, drift: .03 },
  { s: 4, f: 'earth', off: 0, sc: .74, oy: -215, drift: .04, mask: 1 },
- { s: 5, f: 'nebula', off: 0, sc: 1.0, ox: -66, drift: .05 },
+ { s: 5, f: 'nebula', off: 0, sc: 1.0, drift: .03, mask: 1 },
  { s: 6, f: 'coins', off: 0, sc: 1.0, drift: .03, grad: 1 },
  { s: 8, f: 'ring', off: 2.2, rmin: .2, sc: 1.1, drift: .03, dark: .62, last: true }
 ];
@@ -190,8 +190,8 @@ function odo(v, dec) { var s = (dec ? v.toFixed(dec) : Math.round(v) + ''); retu
   var i = 1, a = sa(i), b = sb(i);
   var fe = tile('26', 'Fe', '55.85', 'az', 'left:150px;top:290px'), au = tile('79', 'Au', '196.97', '', 'left:728px;top:290px');
   H('div', 'mk', 'तारे यहीं<br>रुकते हैं', 'position:absolute;left:-2px;top:264px;width:194px;text-align:center;font-size:27px;color:#9fe0ff;text-shadow:0 2px 8px #000', fe);
-  var ar = H('div', null, '<div style="height:4px;margin-top:111px;background:linear-gradient(90deg,#3CC8FF,#FFD97A);box-shadow:0 0 12px #F2B33D;width:0" id="arbar"></div><div class="mm" style="margin-top:20px;font-size:28px;color:#c9d6da;text-align:center">न्यूट्रॉनों की बारिश</div>', 'left:356px;top:262px;width:354px');
-  var cnt = plate('', 768, 132, 'left:150px;top:1106px', '<div class="mm" style="position:absolute;left:30px;top:6px;font-size:28px;color:#c9d6da">प्रोटॉन p⁺</div><div class="rz" id="cp" style="position:absolute;left:30px;top:50px;font-size:56px;color:#FFD97A">26</div><div class="mm" style="position:absolute;left:400px;top:6px;font-size:28px;color:#c9d6da">न्यूट्रॉन n⁰</div><div class="rz" id="cn" style="position:absolute;left:400px;top:50px;font-size:56px;color:#7fd8ff">30</div><div class="mm" style="position:absolute;right:26px;top:48px;font-size:34px;color:#F3EBD8" id="cs">197</div>');
+  var ar = H('div', null, '<div style="height:4px;margin-top:111px;background:linear-gradient(90deg,#3CC8FF,#FFD97A);box-shadow:0 0 12px #F2B33D;width:0" id="arbar"></div><div class="mm" style="margin-top:20px;font-size:30px;color:#F3EBD8;text-align:center;text-shadow:0 2px 8px #000">न्यूट्रॉनों की बारिश</div>', 'left:356px;top:262px;width:354px');
+  var cnt = plate('', 768, 132, 'left:150px;top:1106px', '<div class="mm" style="position:absolute;left:30px;top:6px;font-size:28px;color:#c9d6da">प्रोटॉन p⁺</div><div class="rz" id="cp" style="position:absolute;left:30px;top:50px;font-size:56px;color:#FFD97A">26</div><div class="mm" style="position:absolute;left:400px;top:6px;font-size:28px;color:#c9d6da">न्यूट्रॉन n⁰</div><div class="rz" id="cn" style="position:absolute;left:400px;top:50px;font-size:56px;color:#7fd8ff">30</div><div class="mm" style="position:absolute;right:26px;top:48px;font-size:30px;color:#F3EBD8" id="cs">कुल 197</div>');
   ovEl(a, b, fe, function (t, e) { pop(e, t, a + .1, .4, 24); exitF(e, t, b); });
   ovEl(a, b, au, function (t, e) { var x = pop(e, t, a + .5, .45, 24); e.style.filter = 'drop-shadow(0 0 ' + (30 * clamp((t - a - 3.3) / 1.2, 0, 1)) + 'px rgba(242,179,61,.95))'; exitF(e, t, b); });
   ovEl(a, b, ar, function (t, e) { e.style.opacity = u(t, a + .3, a + .8) * (1 - u(t, b - .15, b)); $('arbar').style.width = (100 * eo(u(t, a + .5, a + 3.9))) + '%'; });
@@ -200,7 +200,7 @@ function odo(v, dec) { var s = (dec ? v.toFixed(dec) : Math.round(v) + ''); retu
     var lt = (t - a) * (G[i].end - G[i].start > 0 ? 1 : 1), cl = Math.min(lt, 4.9);                // clip time (rate 1 at 5 s scenes; scaled below)
     var rate = PL[1].rate || 1; cl = Math.min(4.9, Math.max(0, (t - a)) * rate);
     var arrived = clamp(Math.floor((cl - .6) / 2.0 * 140) + 1, 0, 141), dec = clamp(Math.floor((cl - 2.9) / .025) + 1, 0, 53);
-    var p = 26 + dec, n = 30 + arrived - dec; $('cp').textContent = p; $('cn').textContent = n; $('cs').textContent = (p + n);
+    var p = 26 + dec, n = 30 + arrived - dec; $('cp').textContent = p; $('cn').textContent = n; $('cs').textContent = 'कुल ' + (p + n);
   });
 })();
 
@@ -238,15 +238,15 @@ function odo(v, dec) { var s = (dec ? v.toFixed(dec) : Math.round(v) + ''); retu
 /* ---------------- scene 4: how much? log-scale range bar (Earth masses) ---------------- */
 (function () {
   var i = 4, a = sa(i), b = sb(i), tw = W(i, 'एक|1'), th = W(i, 'सैकड़ों|सैकड़'), L = Math.log(1000);
-  function X(v) { return 50 + 668 * Math.log(v) / L; }
+  function X(v) { return 50 + 630 * Math.log(v) / L; }
   var ttl = H('div', 'rz', 'एक टक्कर,<br><span style="color:#FFD97A">कितना सोना?</span>', 'left:150px;top:296px;width:560px;font-size:56px;text-shadow:0 4px 18px rgba(0,0,0,.9)');
-  var bar = plate('', 768, 246, 'left:150px;top:1006px', '<div id="rg0" style="position:absolute;left:' + (X(1) - 9) + 'px;top:58px;width:18px;height:38px;border-radius:5px;background:#FFD97A;box-shadow:0 0 16px rgba(242,179,61,.8);opacity:0"></div><div id="rg" style="position:absolute;left:' + X(100) + 'px;top:62px;height:30px;width:0;border-radius:6px;background:linear-gradient(90deg,rgba(255,217,122,.95),rgba(242,179,61,.45));box-shadow:0 0 18px rgba(242,179,61,.55)"></div><div style="position:absolute;left:50px;right:50px;top:77px;height:2px;background:rgba(243,235,216,.4)"></div>');
+  var bar = plate('', 768, 286, 'left:150px;top:972px', '<div id="rg0" style="position:absolute;left:' + (X(1) - 9) + 'px;top:58px;width:18px;height:38px;border-radius:5px;background:#FFD97A;box-shadow:0 0 16px rgba(242,179,61,.8);opacity:0"></div><div id="rg" style="position:absolute;left:' + X(100) + 'px;top:62px;height:30px;width:0;border-radius:6px;background:linear-gradient(90deg,rgba(255,217,122,.95),rgba(242,179,61,.45));box-shadow:0 0 18px rgba(242,179,61,.55)"></div><div style="position:absolute;left:50px;right:50px;top:77px;height:2px;background:rgba(243,235,216,.4)"></div>');
   var inn = bar.firstChild;
   [[1, '1'], [10, '10'], [100, '100'], [1000, '1000']].forEach(function (v) { H('div', null, null, 'position:absolute;left:' + (X(v[0]) - 1) + 'px;top:70px;width:2px;height:16px;background:#F3EBD8', inn); H('div', 'mm', v[1], 'position:absolute;left:' + (X(v[0]) - 30) + 'px;top:96px;width:60px;text-align:center;font-size:26px;color:#F3EBD8', inn); });
   H('div', 'mm', 'पृथ्वी-वज़न का कितना गुना · लॉग पैमाना', 'position:absolute;left:30px;top:20px;font-size:28px;color:#c9d6da', inn);
   var t1 = H('div', 'mk', 'HEASARC: ≈ 1 तक<br>(सिर्फ़ सोना)', 'position:absolute;left:' + (X(1) - 40) + 'px;top:134px;font-size:28px;color:#fff0c4;line-height:1.2', inn);
   var t2 = H('div', 'mk', 'Goddard: सैकड़ों<br>(सोना + प्लैटिनम)', 'position:absolute;right:30px;top:134px;font-size:28px;color:#fff0c4;line-height:1.2;text-align:right', inn);
-  H('div', 'mm', 'दो NASA पन्ने, अलग-अलग अनुमान', 'position:absolute;left:30px;bottom:16px;font-size:28px;color:#c9d6da', inn);
+  H('div', 'mk', 'दो NASA पन्ने, अलग-अलग अनुमान', 'position:absolute;left:30px;bottom:12px;font-size:29px;color:#F3EBD8;text-shadow:0 2px 8px #000', inn);
   ovEl(a, b, ttl, function (t, e) { pop(e, t, a + .05, .45, 20); exitF(e, t, b); });
   ovEl(a, b, bar, function (t, e) {
     pop(e, t, a + .2, .4, 26); exitF(e, t, b);
@@ -307,7 +307,7 @@ function drawMag(t, a, b, tf) {
   var i = 7, a = sa(i), b = sb(i), tf = W(i, 'मैग्नेटार', .15) - .2, tp = W(i, 'एक|1');
   var ttl = H('div', 'rz', 'सोने के स्रोत पर<br><span style="color:#FFD97A">बहस जारी है</span>', 'left:150px;top:296px;width:520px;font-size:56px;text-shadow:0 4px 18px rgba(0,0,0,.9)');
   var tag = H('div', 'mm', 'SGR 1806-20 · 27 दिसंबर 2004', 'left:150px;top:456px;font-size:30px;color:#bfeaff;text-shadow:0 2px 8px #000');
-  var ring = plate('rb', 360, 350, 'left:558px;top:930px;background:rgba(5,13,18,.84)', '<svg width="354" height="308" viewBox="0 0 354 294" style="position:absolute;left:0;top:0"><circle cx="177" cy="130" r="92" fill="none" stroke="rgba(243,235,216,.18)" stroke-width="22"/><circle id="arc1" cx="177" cy="130" r="92" fill="none" stroke="#FF4D5E" stroke-width="22" stroke-dasharray="0 578" transform="rotate(-90 177 130)" stroke-linecap="butt"/><circle id="arc2" cx="177" cy="130" r="92" fill="none" stroke="#FFD97A" stroke-width="22" stroke-dasharray="0 578" transform="rotate(-90 177 130)"/></svg><div class="rz" style="position:absolute;left:0;right:0;top:92px;text-align:center;font-size:44px;color:#F3EBD8">1–10%</div><div class="mk" style="position:absolute;left:0;right:0;top:238px;text-align:center;font-size:29px;color:#ffe3e6">भारी (r-प्रक्रिया) तत्वों का,<br>कम से कम</div>');
+  var ring = plate('rb', 360, 350, 'left:558px;top:932px;background:rgba(5,13,18,.5)', '<svg width="354" height="308" viewBox="0 0 354 294" style="position:absolute;left:0;top:0"><circle cx="177" cy="130" r="92" fill="none" stroke="rgba(243,235,216,.18)" stroke-width="22"/><circle id="arc1" cx="177" cy="130" r="92" fill="none" stroke="#FF4D5E" stroke-width="22" stroke-dasharray="0 578" transform="rotate(-90 177 130)" stroke-linecap="butt"/><circle id="arc2" cx="177" cy="130" r="92" fill="none" stroke="#FFD97A" stroke-width="22" stroke-dasharray="0 578" transform="rotate(-90 177 130)"/></svg><div class="rz" style="position:absolute;left:0;right:0;top:92px;text-align:center;font-size:44px;color:#F3EBD8">1–10%</div><div class="mk" style="position:absolute;left:0;right:0;top:238px;text-align:center;font-size:29px;color:#ffe3e6">भारी (r-प्रक्रिया) तत्वों का,<br>कम से कम</div>');
   ovEl(a, b, ttl, function (t, e) { pop(e, t, a + .05, .45, 20); exitF(e, t, b); });
   ovEl(a, b, tag, function (t, e) { e.style.opacity = u(t, a + .3, a + .7) * (1 - u(t, b - .15, b)); });
   ovEl(a, b, ring, function (t, e) { pop(e, t, Math.max(a + 1, tp - .2), .45, 26); exitF(e, t, b); var k = eo(u(t, tp, tp + 1.2)); $('arc1').setAttribute('stroke-dasharray', (k * .10 * 578) + ' 578'); $('arc2').setAttribute('stroke-dasharray', (k * .01 * 578) + ' 578'); });

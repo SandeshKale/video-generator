@@ -159,8 +159,8 @@ def shot_nebula():
     gas = emat('gas', (0.9, 0.30, 0.07, 1), 0.7); fleck = emat('fleck', (1.0, 0.72, 0.2, 1), 3.2); dust = emat('dust', (0.45, 0.52, 0.85, 1), 0.5)
     P = []
     for k in range(2600):
-        r0 = 2.2 + 5.2 * math.sqrt(rng.random()); th0 = rng.uniform(0, 6.283); z0 = rng.uniform(-1, 1) * (0.35 + 0.22 * r0) * rng.choice([1, 1, .6])
-        kind = 'fleck' if rng.random() < .14 else ('dust' if rng.random() < .2 else 'gas'); sz = (0.028 if kind == 'fleck' else 0.04 if kind == 'gas' else 0.022) * rng.uniform(.6, 1.5)
+        r0 = 2.2 + 3.9 * math.sqrt(rng.random()); th0 = rng.uniform(0, 6.283); z0 = rng.uniform(-1, 1) * (0.3 + 0.16 * r0) * rng.choice([1, 1, .6])
+        kind = 'fleck' if rng.random() < .14 else ('dust' if rng.random() < .2 else 'gas'); sz = (0.032 if kind == 'fleck' else 0.06 if kind == 'gas' else 0.026) * rng.uniform(.6, 1.5)
         o = bpy.data.objects.new('p', ico); o.data.materials.append({'gas': gas, 'fleck': fleck, 'dust': dust}[kind]); sc.collection.objects.link(o); o.scale = (sz, sz, sz); P.append((o, r0, th0, z0))
     bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=1.0); sun = bpy.context.object; bpy.ops.object.shade_smooth(); sun.data.materials.append(emat('sun', (1.0, 0.5, 0.1, 1), 2.6))
     sun.visible_shadow = False
@@ -181,7 +181,7 @@ def shot_nebula():
             th = th0 + om * t + 1.8 * cl * (5.0 / r0)
             o.location = (r * math.cos(th), r * math.sin(th), z)
         ig = ss((k - 0.18) / 0.35); R = 0.05 + 1.25 * ig; sun.scale = (R, R, R) if ig > 0.01 else (0.001,) * 3; halo.scale = (1.9 * R + 0.001,) * 3
-        eg = ss((k - 0.52) / 0.3); ea = 0.12 + 0.10 * t; er = 0.85 * eg + 0.001; earth.scale = (er, er, er); earth.location = (3.65 * math.cos(ea), 3.65 * math.sin(ea), 0.0); earth.rotation_euler[2] = 3.0 * t
+        eg = ss((k - 0.52) / 0.3); ea = 0.12 + 0.10 * t; er = 0.75 * eg + 0.001; earth.scale = (er, er, er); earth.location = (3.25 * math.cos(ea), 3.25 * math.sin(ea), 0.0); earth.rotation_euler[2] = 3.0 * t
         set_cam(c, (lerp(-2.2, 1.8, ss(k)), lerp(-18.0, -15.5, ss(k)), lerp(8.2, 6.4, ss(k))), (0, 0, 0))
     render_loop(setter)
 
