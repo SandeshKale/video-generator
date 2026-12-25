@@ -17,7 +17,7 @@ Evidence per reel (slim JSON, clip verdicts with reasons, earshot results) is in
 | **King trailer** | 12 | 4 | **8** (01, 07, 09, 12, 14, 15, 17, 22) | **all 8 used** (code-verified) | CLOSE: salient hits 1.95/s (ceiling 1.86) | PASS (2 minors) | **No** |
 | **Cold Supermoon** | 12 | 10 | 2 (09, 22) | **none used**: 09 replaced by a NASA SVS render, 22 has a zero-length window | CLOSE: salient hits 2.13/s | PASS (2 minors) | **No**: see rights flag |
 | **Dune stillsuit** | 12 | 5 | **7** (03, 09, 12, 14, 15, 17, 20) | **all 7 used** (code-verified, windows from 1.0 s) | CLOSE: 2 majors (final moment 7.2 LU below body; hits 1.88/s) | CLOSE: 3.2 s dead air after the voice ends, p_real 0.76 | **No** |
-| Vaikuntha Ekadashi | 12 | 12 | 0 | none | **FAIL**: music in only 33 % of windows (critical), 6 of 9 visual events without a sound onset | not run (no stem in repo) | No (mix) |
+| Vaikuntha Ekadashi | 12 | 12 | 0 | none | **FAIL** at the sweep (music in only 33 % of windows, 6 of 9 picture events without a sound onset). **Fixed 25 Dec on `claude/reel-vaikuntha-mix-fix` (`a2eba362`): launch-grade, 0 critical / 0 major, music 83 %, sync 56 %, voice over bed median 22.4 / min 14.0 dB, picture bit-identical** | stem CLOSE (4 s end-card hold counted as dead air; p_real 0.58) | No (Voice 7, Polish 7, Realism 6-7 in its own scorecard) |
 | RBI repo hike | 12 | 10 | 2 (07, 15) | 07 and 15 in the folder; the reel's own brief already flagged both | PASS (launch-grade, 2 minors) | PASS (2 minors) | No (clips) |
 | IPL 2027 auction | 12 | 10 | 2 (02, 17) | in folder (the build references all 11 clips it uses) | PASS | not run | No (likeness) |
 | Gukesh / Shannon | 12 | 9 | 3 (02, 03, 17) | in folder | PASS | not run | No (likeness) |
@@ -45,10 +45,12 @@ Totals: 156 files across 12 reels (144 unique clips: Makar Sankranti ships every
 ## Flags that are not clip defects but block shipping
 1. **Cold Supermoon: CC BY attribution gap.** The brief says shots 01, 02, 07, 12, 14 and 17 are animations of Flickr CC BY photos; `caption.md` credits NASA and Grok but no Flickr authors. Add the author credits (or replace the clips) before posting.
 2. **Dune:** `caption.md` already says the animated photos need a creator keep-or-swap decision; the verdict here is that clips 03, 12, 15, 17 are not cleared.
-3. **Vaikuntha mix:** a critical earshot finding (no music in two thirds of the film, a score that stops and starts).
+3. ~~Vaikuntha mix~~ fixed on `claude/reel-vaikuntha-mix-fix` (see `qa/mix-fix.md` there); the reel still fails the all-axes >= 8 rule on Voice, Polish and Realism.
 4. **Narration is not a clean human check anywhere.** Earshot is trusted for voice (user, 23 Dec); this report states which earshot commands ran and does not claim a listen.
 
-## Raman (this session's reel, separate branch)
+## Raman (this session's reel, separate branches)
+25 Dec: mid-reel diagram scenes 5, 7, 9 re-laid out full-bleed on `claude/reel-raman-relayout` (`31dc492f`); earshot launch-grade 0 major; self-scored Hook 7 / Motion 8 / Mix 8 / Polish 8 / Realism 7, still not shippable (Hook and Realism need new clips).
+
 Rescue variant "Prism Burst" shipped on `claude/reel-raman-hook-rescue`: earshot mix launch-grade (0 major), changed clip windows semantic-QC PASS, lint 0, self-scored (not independent) Hook 7 / Motion 7 / Mix 8 / Polish 7 / Realism 7: **not shippable by the all-8 rule.**
 
 ## Hardening done in this branch
