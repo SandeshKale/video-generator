@@ -20,6 +20,10 @@ Why does a cricket ball curve? Two sides, air that lets go at different points, 
 ## Alt text (cover)
 A red cricket ball with a white seam, one half glossy and one half scuffed, with glowing air streamlines bending around it on a dark floodlit navy background; Hindi title asking why a cricket ball curves; small nerdlogic logo.
 
+## Credits (put in the caption / first comment)
+Video clips: AI-generated with Grok Imagine (xAI), edited by nerdlogic.co; airflow, gauge, dew and calendar graphics are our own simulation. Not match footage; no real players shown.
+xAI terms (consumer FAQ / enterprise terms, checked 26 Dec via search, not the video-specific page): the user may use outputs commercially and owns them, xAI keeps a licence; using xAI's name/logo needs permission and attribution to the Service. Output must not be presented as human-made. **Not verified:** whether Grok Imagine *video* has separate terms — re-read https://x.ai/legal/terms-of-service before posting.
+
 ## Sources
 - IPL 2027 window 27 Mar–30 May, final 30 May, venue TBC (reported): https://www.outlookindia.com/sports/cricket/indian-premier-league-2027-to-start-on-march-27-ipl-final-may-30-report , https://www.crictracker.com/cricket-news/ipl-2027-to-run-from-march-27-to-may-30-9457/
 - Swing / reverse swing aerodynamics: Cambridge, "Review and reassessment of the aerodynamics of cricket ball swing" https://www.cambridge.org/core/product/389B2E66A420FF51FAB3EC2186AFE0AE/core-reader ; Physics World https://physicsworld.com/a/cricket-and-the-physics-behind-swing-bowling/ ; ESPNcricinfo "truth conventional reverse contrast swing" https://africa.espn.com/cricket/story/_/id/23193364/truth-conventional-reverse-contrast-swing

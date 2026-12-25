@@ -15,7 +15,7 @@
 .tag{position:absolute;right:162px;top:150px;font:700 20px/1.25 JB;letter-spacing:.04em;color:#F4F1E6;border:2px solid rgba(244,241,230,.7);padding:8px 12px;background:rgba(7,11,22,.6);text-align:right}
 .card{position:absolute;background:rgba(7,11,22,.8);border-top:6px solid #FFB21F;padding:20px 26px;color:#F4F1E6;clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
 .lab{font:700 22px/1 JB;letter-spacing:.12em;color:#59D0F0}
-.big{font:700 120px/1 Teko;color:#F4F1E6}.hd{font:800 56px/1.2 Mukta;color:#F4F1E6}.sm{font:700 32px/1.3 Mukta;color:#F4F1E6}
+.big{margin-top:12px;font:700 120px/1.05 Teko;color:#F4F1E6}.hd{font:800 56px/1.2 Mukta;color:#F4F1E6}.sm{font:700 32px/1.3 Mukta;color:#F4F1E6}
 .blk{display:inline-block;background:#FFB21F;color:#070b16;padding:0 14px}
 .pill{display:inline-block;font:800 34px/1 Mukta;padding:14px 26px;border-radius:40px;margin:0 8px;color:#070b16}
 </style></head><body><div id="stage"><div id="vl"></div><canvas id="cv" width="1080" height="1920"></canvas><div id="vs"></div><div id="ov"></div><div id="cap"></div></div>
@@ -28,7 +28,7 @@ function eo(x) { return 1 - Math.pow(1 - x, 3); } function eio(x) { return x < .
 function back(x) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
 var Gm = {}; G.forEach(function (g) { Gm[g.id] = g; }); function gs(id) { return Gm[id].start; } function ge(id) { return Gm[id].end; }
 function WS(id, sub, k) { var w = Gm[id].words, n = 0; for (var i = 0; i < w.length; i++) if (w[i][0].indexOf(sub) >= 0) { if (n === (k || 0)) return w[i][1]; n++; } window.__ws = (window.__ws || []).concat([id + ':' + sub]); return Gm[id].start; }
-var CLIPMAP = { g1: [['a01', 0, 99]], g4: [['a03', 0, 99]], g5: [['a05', 0, 99]], g5b: [['b04', 0, 99]], g6: [['b07', 0, 99]], g6b: [['b03', 0, 99]], g7: [['b02', 0, 99]], g7b: [['a06', 2.6, 99]], end: [['b01', 0, 6], ['b10', 0, 4], ['b05', 0, 2.5]] }, SKIP = { g1: 1, g4: 1, g5b: 1, g7b: 1, end: 1 }, VID = {}, vl = document.getElementById('vl'), vs = document.getElementById('vs'), CLIPON = false;
+var CLIPMAP = { g1: [['a01', 0, 99]], g4: [['a03', 0, 99]], g5: [['a05', 0, 99]], g5b: [['b04', 0, 99]], g6: [['b07', 0, 99]], g6b: [['b03', 0, 99]], g7: [['b02', 0, 99]], g7b: [['a06', 2.6, 99]], end: [['b10', 0, 6.0, 0], ['b10', 0, 6.6, 1]] }, SKIP = { g1: 1, g4: 1, g5b: 1, g7b: 1, end: 1 }, VID = {}, vl = document.getElementById('vl'), vs = document.getElementById('vs'), CLIPON = false;
 ['a01', 'a03', 'a05', 'a06', 'b01', 'b02', 'b03', 'b04', 'b05', 'b07', 'b10'].forEach(function (n) { var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = 'clips/' + n + '.webm'; vl.appendChild(v); VID[n] = v; });
 function whenReady(v) { return new Promise(function (res) { if (v.readyState >= 1) return res(); v.addEventListener('loadedmetadata', function () { res(); }, { once: true }); setTimeout(res, 8000); }); }
 function seekVid(v, tt) { return new Promise(function (res) { var done = false; function f() { if (done) return; done = true; v.removeEventListener('seeked', f); requestAnimationFrame(function () { requestAnimationFrame(res); }); } if (Math.abs(v.currentTime - tt) < 0.002 && v.readyState >= 2) return f(); v.addEventListener('seeked', f); v.currentTime = tt; setTimeout(f, 2500); }); }
@@ -164,7 +164,7 @@ function pagesOf(g) { var n = Gm[g].words.length, out = [], i = 0; while (i < n)
 function WE_(id) { return Gm[id].words[Gm[id].words.length - 1][2]; }
 var RENDER_CLIP = null;
 function render(t) {
-  var sc = sceneAt(t); cx.clearRect(0, 0, 1080, 1920); var cm = CLIPMAP[sc.fn]; CLIPON = !!cm; if (!SKIP[sc.fn]) SC[sc.fn](t, sc.lt, sc.dur); RENDER_CLIP = null; if (cm) { var acc = 0, sg = cm[cm.length - 1], ci = cm.length - 1; for (var q = 0; q < cm.length; q++) { if (sc.lt < acc + cm[q][2]) { sg = cm[q]; ci = q; break; } acc += cm[q][2]; } RENDER_CLIP = { n: sg[0], tt: sg[1] + Math.min(sc.lt - acc, sg[2]) }; }
+  var sc = sceneAt(t); cx.clearRect(0, 0, 1080, 1920); var cm = CLIPMAP[sc.fn]; CLIPON = !!cm; if (!SKIP[sc.fn]) SC[sc.fn](t, sc.lt, sc.dur); RENDER_CLIP = null; if (cm) { var acc = 0, sg = cm[cm.length - 1], ci = cm.length - 1; for (var q = 0; q < cm.length; q++) { if (sc.lt < acc + cm[q][2]) { sg = cm[q]; ci = q; break; } acc += cm[q][2]; } var lq = Math.min(sc.lt - acc, sg[2]); RENDER_CLIP = { n: sg[0], tt: sg[3] ? Math.max(0, 6.0 - lq) : sg[1] + lq }; }
   // dip between scenes (sequential: out then in, never double-exposed)
   var dip = Math.max(0, 1 - sc.lt / .22) * .85; if (sc.i > 0 && dip > 0) { cx.fillStyle = 'rgba(7,11,22,' + dip + ')'; cx.fillRect(0, 0, 1080, 1920); }
   var gId = G[0].id; G.forEach(function (g) { if (t >= g.start - .05) gId = g.id; }); var g = Gm[gId];
