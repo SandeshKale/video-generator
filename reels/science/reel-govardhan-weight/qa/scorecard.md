@@ -1,3 +1,45 @@
+# QA scorecard — Govardhan कितना भारी? (round 10, 25 Dec 2026: the AI clips are in)
+
+**Self-scored from measurements and frames of the delivered `reel.mp4`; no independent reviewer agent was used (this assignment said no subagents). Voice and mix are measured, not heard (earshot stands in per the 23 Dec ruling).**
+
+## Measured on the delivered file
+| Check | Result |
+|---|---|
+| Format | 1080x1920, 30 fps, **60.000 s**, h264 + AAC stereo, 27.9 MB, faststart |
+| Loudness | **-14.0 LUFS**, true peak -1.8 dBFS; voice over bed: median 21.6 dB, min 13.9 dB (house rule >= 13) |
+| Decode | clean (`ffmpeg -xerror`, video + audio) |
+| Motion gate | 0 windows with a 0.4 s pixel diff below 1.5 (min 2.04, median 7.2) |
+| Earshot | **launch-grade**, 21 of 23 in range, 0 critical, 0 major (`qa/earshot-clips.txt`); minors: realness 0.68 (< 0.77 line, nothing synthetic found), thin sub band |
+| Text audit | 145 strings, 0 breaches (`qa/text-audit-clips.txt`) |
+| Semantic clip QC | 8/8 PASS; 7 used, shot01 unused (`qa/clip-gates.md`, `qa/semantic-qc/`) |
+| Voice gates (unchanged takes) | coverage 13/13 in 0.93-1.03 (`qa/coverage.json`); Whisper heard "सात" as "साथ" in g1, g3, g10, flagged for a person |
+| Cover | `cover.png`: 5 words ("पहाड़ कितना भारी? 13 करोड़ टन"), AI-image tag, logo chip |
+| Caption | Hindi + English, 5 hashtags, Facebook 204 chars, alt 925 chars, YouTube sheet says AI voice + AI video (`caption.md`, `qa/caption-check.txt`) |
+| End card | nerdlogic logo ring, nerdlogic.co, लाइक / शेयर / सब्सक्राइब, over the hill silhouette (viewed on frames at 52-60 s) |
+
+## What changed this round
+Every painting/photo background was replaced by video: the hook is the hill-on-one-hand clip from frame 0 (slowed 0.78x so it fills its 8 s); the storm, rain run and cattle-under-rock clips carry the "seven days of rain" beats; the pilgrim clip carries "the real hill"; dimmed, mirrored clip windows sit behind the data scenes; the Eiffel photo is a translucent overlay on clearing storm clouds; a sunlit offering clip carries faith-vs-calculation; the hill silhouette returns under the send/CTA card. Cards were moved off faces (the faith/calculation cards sit under the faces, on the plate). The rain overlay was cut back to a light touch. A small AI tag shows on every clip scene.
+
+## Scores (strict)
+| Axis | R10 | Prior | Why |
+|---|---|---|---|
+| Hook | 8 | 6 | frame 0 is already the hill on one hand, headline + chips, voice from 0.00 s |
+| Story / clarity | 8 | 8 | unchanged cause chain; the picture now matches each line (mute test passes) |
+| Motion | 8 | 4 | real video behind every scene; gate min 2.04; data scenes keep ambient clip motion |
+| Voice | 8 | - | gates pass (coverage, pace) and earshot launch-grade; "सात"/"साथ" flag open |
+| Mix | 8 | 7 | -14.0 LUFS, min 13.9 dB, earshot 0 major |
+| Polish | 8 | 7 | 0 text breaches, safe zones hold, cards off faces; credit and AI tag lines clean |
+| Realism | **7** | 3 | clips are AI video at 416x736 upscaled 2.6x (soft), the hero is a silhouette adult for "7 साल", the Eiffel is a photo overlay, the pilgrim hill is AI-made and labelled |
+
+**NOT SHIPPABLE by the all-axes-8 bar: single blocker is Realism 7.** Everything else is at 8. Exact fix: re-roll shot05 at higher resolution as the child (blue skin, yellow dhoti, peacock feather, hero-lock line in `script.md`) plus a real-looking Govardhan hill/Vraj sequence (shot02 as an actual low rocky ridge, not a grassy hill); prompts are in the Drive folder's `GROK-PROMPTS.md` — keep the same filenames and the page swaps them in (`site/clips/sNN.webm`, windows in `WIN` in `site/index.html`).
+
+## Open items
+- A person should hear "सात" in g1, g3, g10.
+- Tier-A: Bhagavata Purana is read from vedabase; the 25 m height and 8 km length are Wikipedia (tier B), the 500 m width is our assumption, said on screen.
+- AI-video disclosure is on screen, in the caption and in the YouTube altered-content answer.
+
+---
+# (earlier rounds follow)
 # Scorecard — reel-govardhan-weight
 
 ## Rounds 4–9 (5–6 Dec 2026): fresh independent reviewer each round, audio judged from earshot only (not auditioned)

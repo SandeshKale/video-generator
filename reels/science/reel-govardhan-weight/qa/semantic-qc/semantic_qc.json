@@ -1,0 +1,845 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-25T09:35:49Z",
+ "out_dir": "qc",
+ "summary": {
+  "clips": 8,
+  "PASS": 8,
+  "RE-ROLL": 0,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "shot01.mp4",
+   "path": "src/shot01.mp4",
+   "sha256": "88123f0621f31ce1788c1930c42f05b8d1ad08c75d11f1562e3b5730114fce18",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.73/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.73,
+    "median_diff": 8.29,
+    "fastest_second": {
+     "start_s": 3.83,
+     "end_s": 4.83,
+     "mean_diff": 9.63
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qc/shot01/start.png",
+    "mid": "qc/shot01/mid.png",
+    "end": "qc/shot01/end.png",
+    "fast": [
+     "qc/shot01/fast_1.png",
+     "qc/shot01/fast_2.png",
+     "qc/shot01/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.83,
+     4.83
+    ]
+   },
+   "contact_sheet": "qc/shot01/contact-sheet.png",
+   "review_prompt": "qc/shot01/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + fastest second), 25 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "A small generator watermark sits bottom-right; the page crops the bottom ~7% (scale 1.07, anchor top), verified on frames of the render. No other text/logos. No real-person likeness."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Modern Meerut street (cars, towers, e-rickshaws): clean motion, grounded shadows, no warped faces; not part of the Govardhan script, so not used here; wrong period for the 1857 reel."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot02.mp4",
+   "path": "src/shot02.mp4",
+   "sha256": "c089b2e5390be5dd6a0d28d660a0aa507105f926494b814a03bea6c77fb09371",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.28/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.28,
+    "median_diff": 6.12,
+    "fastest_second": {
+     "start_s": 2.0,
+     "end_s": 3.0,
+     "mean_diff": 6.99
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qc/shot02/start.png",
+    "mid": "qc/shot02/mid.png",
+    "end": "qc/shot02/end.png",
+    "fast": [
+     "qc/shot02/fast_1.png",
+     "qc/shot02/fast_2.png",
+     "qc/shot02/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.0,
+     3.0
+    ]
+   },
+   "contact_sheet": "qc/shot02/contact-sheet.png",
+   "review_prompt": "qc/shot02/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + fastest second), 25 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "A small generator watermark sits bottom-right; the page crops the bottom ~7% (scale 1.07, anchor top), verified on frames of the render. No other text/logos. No real-person likeness."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Pilgrims walk a grass path up a hill; feet contact the path, shadows consistent, no warped faces (backs to camera)."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot03.mp4",
+   "path": "src/shot03.mp4",
+   "sha256": "df58d665044b354ca7d2b6977c98cceb74d0ab8011b3ef5e845c6a1c6742874c",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.46/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.46,
+    "median_diff": 7.11,
+    "fastest_second": {
+     "start_s": 1.83,
+     "end_s": 2.83,
+     "mean_diff": 9.82
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qc/shot03/start.png",
+    "mid": "qc/shot03/mid.png",
+    "end": "qc/shot03/end.png",
+    "fast": [
+     "qc/shot03/fast_1.png",
+     "qc/shot03/fast_2.png",
+     "qc/shot03/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.83,
+     2.83
+    ]
+   },
+   "contact_sheet": "qc/shot03/contact-sheet.png",
+   "review_prompt": "qc/shot03/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + fastest second), 25 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "A small generator watermark sits bottom-right; the page crops the bottom ~7% (scale 1.07, anchor top), verified on frames of the render. No other text/logos. No real-person likeness."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Wind-bent tree, mud huts, a man and woman walk in; faces read as real, cloth moves with wind; feet grounded."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot04.mp4",
+   "path": "src/shot04.mp4",
+   "sha256": "a90270f03037fe82f60aaba4e74d6ef707f7de496ef773c54e324d48ce5ebccd",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 11.40/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 11.4,
+    "median_diff": 10.18,
+    "fastest_second": {
+     "start_s": 1.67,
+     "end_s": 2.67,
+     "mean_diff": 17.41
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qc/shot04/start.png",
+    "mid": "qc/shot04/mid.png",
+    "end": "qc/shot04/end.png",
+    "fast": [
+     "qc/shot04/fast_1.png",
+     "qc/shot04/fast_2.png",
+     "qc/shot04/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.67,
+     2.67
+    ]
+   },
+   "contact_sheet": "qc/shot04/contact-sheet.png",
+   "review_prompt": "qc/shot04/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + fastest second), 25 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "A small generator watermark sits bottom-right; the page crops the bottom ~7% (scale 1.07, anchor top), verified on frames of the render. No other text/logos. No real-person likeness."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Villagers run barefoot through rain; splashes and ripples match contact; figures mostly from behind. Tile-roof style looks East-Asian rather than Braj: used only as brief generic village rain, and not claimed as Vraj architecture."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot05.mp4",
+   "path": "src/shot05.mp4",
+   "sha256": "ad9bf14c1570dde17a67b2be3b85ffec86e17a9ad2c7c1e3609e6d5f40bfd32d",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 3.65/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 3.65,
+    "median_diff": 3.46,
+    "fastest_second": {
+     "start_s": 3.58,
+     "end_s": 4.58,
+     "mean_diff": 4.52
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qc/shot05/start.png",
+    "mid": "qc/shot05/mid.png",
+    "end": "qc/shot05/end.png",
+    "fast": [
+     "qc/shot05/fast_1.png",
+     "qc/shot05/fast_2.png",
+     "qc/shot05/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.58,
+     4.58
+    ]
+   },
+   "contact_sheet": "qc/shot05/contact-sheet.png",
+   "review_prompt": "qc/shot05/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + fastest second), 25 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Silhouette of a figure holding a hill on one raised hand with crowd below; mythic act shown as an AI-animated story picture (not real footage, labelled). Hand-to-underside contact, rim light and crowd shadows consistent. Figure is an adult silhouette, so the 7-year-old age is carried by voice and the 7 SAAL chip."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "A small generator watermark sits bottom-right; the page crops the bottom ~7% (scale 1.07, anchor top), verified on frames of the render. No other text/logos. No real-person likeness."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Silhouette of a figure holding a hill on one raised hand with crowd below; mythic act shown as an AI-animated story picture (not real footage, labelled). Hand-to-underside contact, rim light and crowd shadows consistent. Figure is an adult silhouette, so the 7-year-old age is carried by voice and the 7 SAAL chip."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot06.mp4",
+   "path": "src/shot06.mp4",
+   "sha256": "879516a2069c8e98c4fda34323a68a344be23abcca402f1354254f067888afda",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.70/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.7,
+    "median_diff": 6.66,
+    "fastest_second": {
+     "start_s": 3.83,
+     "end_s": 4.83,
+     "mean_diff": 7.7
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qc/shot06/start.png",
+    "mid": "qc/shot06/mid.png",
+    "end": "qc/shot06/end.png",
+    "fast": [
+     "qc/shot06/fast_1.png",
+     "qc/shot06/fast_2.png",
+     "qc/shot06/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.83,
+     4.83
+    ]
+   },
+   "contact_sheet": "qc/shot06/contact-sheet.png",
+   "review_prompt": "qc/shot06/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + fastest second), 25 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "A small generator watermark sits bottom-right; the page crops the bottom ~7% (scale 1.07, anchor top), verified on frames of the render. No other text/logos. No real-person likeness."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Cattle and villagers under a rock overhang with a rain curtain; hooves on wet ground with reflections; faces plausible; one cow slightly thin but anatomically correct."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot07.mp4",
+   "path": "src/shot07.mp4",
+   "sha256": "5e32b5002175ed359f985c1bdd11bf998b21a1ea88f5b6776918863e739d5895",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.22/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.22,
+    "median_diff": 4.13,
+    "fastest_second": {
+     "start_s": 4.92,
+     "end_s": 5.92,
+     "mean_diff": 5.19
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qc/shot07/start.png",
+    "mid": "qc/shot07/mid.png",
+    "end": "qc/shot07/end.png",
+    "fast": [
+     "qc/shot07/fast_1.png",
+     "qc/shot07/fast_2.png",
+     "qc/shot07/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.92,
+     5.92
+    ]
+   },
+   "contact_sheet": "qc/shot07/contact-sheet.png",
+   "review_prompt": "qc/shot07/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + fastest second), 25 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "A small generator watermark sits bottom-right; the page crops the bottom ~7% (scale 1.07, anchor top), verified on frames of the render. No other text/logos. No real-person likeness."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Storm clouds part to a sun starburst over wet fields; light and reflections consistent; no people."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot08.mp4",
+   "path": "src/shot08.mp4",
+   "sha256": "f0c86fa3a867e5aff4eae3188df426553c9474b6e058c60d520c4da77a587055",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 13.80/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 13.8,
+    "median_diff": 13.69,
+    "fastest_second": {
+     "start_s": 4.5,
+     "end_s": 5.5,
+     "mean_diff": 16.0
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qc/shot08/start.png",
+    "mid": "qc/shot08/mid.png",
+    "end": "qc/shot08/end.png",
+    "fast": [
+     "qc/shot08/fast_1.png",
+     "qc/shot08/fast_2.png",
+     "qc/shot08/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.5,
+     5.5
+    ]
+   },
+   "contact_sheet": "qc/shot08/contact-sheet.png",
+   "review_prompt": "qc/shot08/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + fastest second), 25 Dec 2026",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "A small generator watermark sits bottom-right; the page crops the bottom ~7% (scale 1.07, anchor top), verified on frames of the render. No other text/logos. No real-person likeness."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Offering of food on a thali at a stone temple, hands and faces hold up across the strip; generic temple (not Braj-specific), no legible text."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}
