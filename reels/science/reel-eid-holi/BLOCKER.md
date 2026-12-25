@@ -6,3 +6,5 @@ Prepared clip-independent: script.md, style.md, assembly.json, overlays.md, capt
 Retry 23 Dec (afternoon): shot01 and shot12 again returned sign-in HTML (920,005 / 919,909 B). Dates re-checked by search (tier B): Eid ~10 Mar 2027, Holi 22 or 23 Mar 2027; script updated to say so. docs/SEMANTIC-CLIP-QC.md exists on claude/semantic-clip-qc; not applied (no clips).
 
 Retry 23 Dec (evening): all 12 fetches again returned sign-in HTML (919,153–920,392 B); no mp4 on the remote branch. Nothing new buildable.
+
+Unblocked 25 Dec 2026: all 12 clips are now in `clips/` (eid-holi-calendar-shot01..12.mp4, 480x854, 24 fps, 6.06 s each, 1.7-8.6 MB), copied byte for byte from the Drive folder "Eid Holi calendar - 11 din" (checksums in clips/SHA256SUMS). Drive sharing was not changed. Next: `bash build.sh` (check_clips, semantic QC, then voice/render per HANDOFF).
