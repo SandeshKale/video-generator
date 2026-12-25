@@ -45,6 +45,7 @@ def vs(i, sub, n=0):
 # ---- bed: low D drone + slow open-fifth pad that opens with the story, a sparse bell, a soft pulse in the clock act. No groove: the topic is solemn. ----
 base = 73.42
 drone = (np.sin(2 * np.pi * base * t) + .5 * np.sin(2 * np.pi * base * 2.003 * t) + .25 * np.sin(2 * np.pi * base * 3.01 * t)) * (.8 + .2 * np.sin(2 * np.pi * .07 * t)); mus += drone * .24
+mus += np.sin(2 * np.pi * 36.71 * t).astype('float32') * (.55 + .45 * np.sin(2 * np.pi * .05 * t)) * .22      # sub, D1
 acts = [(0, (1, 1.5)), (gs('v3'), (1, 1.5, 2)), (gs('v5'), (1, 1.5, 2, 2.25)), (gs('v7'), (1.19, 1.78, 2.38)), (gs('v11'), (1, 1.5, 2, 3)), (gs('v13'), (1.12, 1.68, 2.24, 3.36)), (gs('v14'), (1, 1.5, 2, 3)), (gs('v17'), (1, 1.5, 2, 2.5, 3))]
 musR = np.zeros(N, 'float32')
 for i, (a0, ch) in enumerate(acts):
@@ -55,6 +56,8 @@ for i, (a0, ch) in enumerate(acts):
         yl = (np.sin(2 * np.pi * f * tt) + .4 * np.sin(2 * np.pi * f * 1.004 * tt)).astype('float32'); yr = (np.sin(2 * np.pi * f * 1.003 * tt + 1.1) + .4 * np.sin(2 * np.pi * f * .997 * tt)).astype('float32')
         add(mus, max(0, a0 - .7), yl * e.astype('float32'), .08 / (1 + j * .3)); add(musR, max(0, a0 - .7), yr * e.astype('float32'), .08 / (1 + j * .3))
 musR += drone * .24
+musR += np.sin(2 * np.pi * 36.71 * t).astype('float32') * (.55 + .45 * np.sin(2 * np.pi * .05 * t)) * .22
+musR = np.roll(musR, 780)      # ~16 ms offset: a little width
 def bell(f, d=1.6):
     tt = np.arange(int(d * SR)) / SR; return ((np.sin(2 * np.pi * f * tt) + .45 * np.sin(2 * np.pi * f * 2.76 * tt) + .2 * np.sin(2 * np.pi * f * 5.4 * tt)) * np.exp(-tt * 2.6)).astype('float32')
 for k, a0 in enumerate(np.arange(1.0, 52.0, 6.2)): add(mus, a0, bell(base * 8 * (1, 1.5, 1.333, 1.125)[k % 4]), .035); add(musR, a0 + .05, bell(base * 8 * (1, 1.5, 1.333, 1.125)[k % 4]), .035)
@@ -75,31 +78,37 @@ tE = vs('v14', 'दिन'); add(sfx, tE - .03, thud(58, .7), .8); add(sfx, tE, 
 a = gs('v15'); add(sfx, a + .1, swell(2.0, 200, 3000, .6), .15)                                                                  # year counter swell
 a = gs('v16'); [add(sfx, a + 1.0 + k * .09, tone(2600, .012, .0003, .005), .03) for k in range(11)]                              # typing the tribute word
 for w in ['लाइक', 'शेयर', 'सब्सक्राइब']: add(sfx, vs('v17', w), smp('glass/badge.mp3', 1.0, .6), .25)
+
+cfx = np.zeros(N, 'float32'); UW = json.load(open(R + '/qa/used-windows.json')); CUTS = [o['shot_start'] for o in UW[1:]] + [55.7]
+for k, c in enumerate(CUTS):
+    add(sfx, c - .32, swell(.5, 500, 5200, 1.6), .26); add(sfx, c - .02, thud(70 + 6 * (k % 3), .35), .55); add(sfx, c, smp('glass/check.mp3' if k % 2 else 'glass/checkpoint.mp3', 1.0, .9), .24)
 add(sfx, 55.75, smp('glass/achievement.mp3', 1.0, 2.4), .4); add(sfx, 56.9, smp('glass/badge.mp3', 1.0, .8), .2); add(sfx, 57.7, smp('glass/checkpoint.mp3', 1.0, .7), .2)
 
 # ---- duck + carve ----
-ve = env(voice, 40); ve = ve / (np.percentile(ve, 99) + 1e-6); vad = np.clip((ve - .015) / .05, 0, 1); vad = maximum_filter1d(vad, int(.18 * SR))
-dm = 1 - .90 * uniform_filter1d(maximum_filter1d(vad, int(.35 * SR)), int(.25 * SR))      # pads + SFX: ducked hard under the voice
-dg = 1 - float(os.environ.get('DG', '.93')) * uniform_filter1d(maximum_filter1d(vad, int(.12 * SR)), int(.10 * SR))      # groove (outside the voice band): ducked 7 dB
+ve = env(voice, 40); ve = ve / (np.percentile(ve, 99) + 1e-6); vad = np.clip((ve - .005) / .03, 0, 1); vad = maximum_filter1d(vad, int(.30 * SR))
+vpres = uniform_filter1d(maximum_filter1d(vad, int(.25 * SR)), int(.2 * SR)); vbal = float(os.environ.get('VBAL', '0.55'))
+MUSG = float(os.environ.get('MUS', '.3')); GRV = float(os.environ.get('GRV', '.6')); RATIO = float(os.environ.get('RATIO', '22'))
 sos = butter(2, [1200 / (SR / 2), 4500 / (SR / 2)], 'band', output='sos'); carve = sosfilt(sos, mus + sfx).astype('float32')
-MUSG = float(os.environ.get('MUS', '.3')); GRV = float(os.environ.get('GRV', '.6'))
+raw = .5 * ((mus + sfx * SFXG) + (musR + sfx * SFXG * .97)) * MUSG; be = env(raw, 250) + 1e-7; vsm = maximum_filter1d(env(voice * vbal, 250), int(.15 * SR))
+gdyn = np.minimum(1.0, 10 ** (-RATIO / 20) * vsm / be); g = vpres * gdyn + (1 - vpres) * 1.0; g = uniform_filter1d(g, int(.06 * SR)).astype('float32')
+dm = g; dg = g; dh = g
 midL = (mus + sfx * SFXG - .45 * carve * (vad > .2)) * dm; midR = (musR + sfx * SFXG * .97 - .45 * carve * (vad > .2)) * dm
-dh = 1 - float(os.environ.get('DH', '.6')) * uniform_filter1d(maximum_filter1d(vad, int(.12 * SR)), int(.10 * SR))
-bedL = (midL + gL * dg * GRV + hL * dh) * MUSG; bedR = (midR + gR * dg * GRV + hR * dh) * MUSG
-bed = .5 * (bedL + bedR); vbal = float(os.environ.get('VBAL', '0.55'))
+CF = (1 - vpres) * float(os.environ.get('CFXG', '.5'))
+bedL = (midL + gL * dg * GRV + hL * dh) * MUSG + cfx * CF; bedR = (midR + gR * dg * GRV + hR * dh) * MUSG + cfx * CF
+bed = .5 * (bedL + bedR)
 outL = np.tanh((voice * vbal + bedL) * 1.15) / 1.15; outR = np.tanh((voice * vbal + bedR) * 1.15) / 1.15
 mix = .5 * (outL + outR)
 sf.write(WORK + '/premix.wav', np.stack([outL, outR], 1), SR)
-sp = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', WORK + '/premix.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+sp = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', WORK + '/premix.wav', '-af', 'loudnorm=I=-14:TP=-2.0:LRA=9:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 m = json.loads(sp[sp.rindex('{'):sp.rindex('}') + 1])
-af = f"loudnorm=I=-14:TP=-1.2:LRA=9:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,atrim=0:{DUR},apad,atrim=0:{DUR}"
+af = f"loudnorm=I=-14:TP=-2.0:LRA=9:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,atrim=0:{DUR},apad,atrim=0:{DUR}"
 subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', WORK + '/premix.wav', '-af', af, '-ar', '48000', '-ac', '2', WORK + '/final.wav'], check=True)
 fa, _ = sf.read(WORK + '/final.wav'); sf.write(A + '/final.wav', fa, SR)
 # ---- voice over rest on voiced 250 ms windows ----
 fv = env(voice * vbal, 250) ; rest = env(bed, 250); on = ve > .12; idx = np.where(on)[0][::int(SR * .125)]
 ratio = 20 * np.log10((fv[idx] + 1e-9) / (rest[idx] + 1e-9)); worst=sorted(zip(ratio, idx/SR))[:8]; rep = dict(worst=[(round(float(r),1),round(float(t0),2)) for r,t0 in worst], voice_over_rest_db=dict(median=round(float(np.median(ratio)), 1), p10=round(float(np.percentile(ratio, 10)), 1), min=round(float(ratio.min()), 1), n=int(len(ratio))), loudnorm_measured_in=m['input_i'])
 if os.environ.get('DBG'):
-    for _t in (1.84, 3.91, 12.79, 24.93, 40.91, 44.31):
+    for _t in (19.89, 16.39, 50.29, 29.55, 9.8, 30.1, 52.46, 11.1):
         i0 = int(_t * SR); sl = slice(i0, i0 + int(.25 * SR)); f = lambda x: round(float(20 * np.log10(np.sqrt(np.mean(x[sl] ** 2)) + 1e-9)), 1)
         print('DBG', _t, 'voice', f(voice * vbal), 'padL', f(midL), 'groove', f(gL * dg * GRV * MUSG), 'hats', f(hL * dh * MUSG), 'sfx', f(sfx * SFXG * dm * MUSG))
 json.dump(rep, open(A + '/mix-report.json', 'w'), indent=1); print('mix', rep)

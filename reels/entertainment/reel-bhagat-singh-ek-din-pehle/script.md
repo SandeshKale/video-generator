@@ -20,7 +20,7 @@ New here: (1) a through-line date strip that changes state at the story's pivot;
 | g2 who | v3–v4 | shot02 (silhouette walking a barred corridor) | three name cards, location + year cards | AI video, cards |
 | g3 age | v5–v6 | shot11 (empty railway platform, a walker) | day odometer to ~8,577 | AI video, counter |
 | g4 1929 | v7–v8 | shot05 re-roll (assembly-style building, push-in) | date headline + "उनका कहना था" quote card | AI video, type |
-| g5 leaflet | v9–v10 | shot10 re-roll (hands on a typewriter) | quote lit word by word + loudness trace | AI video, kinetic type, generative bars |
+| g5 leaflet | v9 (quote and lead-in in one take) | shot10 re-roll (hands on a typewriter) | quote lit word by word + loudness trace | AI video, kinetic type, generative bars |
 | g6 arrest | v11 | shot12 (a young man walks through a mustard field; stands in for the missing crowd shot) | "भाग जाना" crossed out, pin that stays, "गिरफ़्तारी दी" stamp | AI video, SVG/DOM |
 | g7 fast | v12 | shot06 re-roll (a man seated, back to camera, untouched plate) | 116-cell day tracker | AI video, grid counter |
 | g8 day | v13 | shot03 re-roll (man at barred window, sunset) | clock dial, 7:15–7:30 arc | AI video, SVG dial |
@@ -34,3 +34,6 @@ Families used: AI video, DOM/SVG data objects, kinetic type, counters, generativ
 ## Known deviations from the Drive script
 - shot04 (shot list slot ARREST) was delivered as a sepia close-up of an elderly speaker, not a crowd seen from behind: **RE-ROLL** (see `qa/semantic-qc.md`); ARREST uses shot12 instead, and shot04's re-roll prompt is in `qa/reroll-prompts.md`.
 - The hook line was split into two voice takes (v1, v2) and the long leaflet sentence into v9/v10, because the 22-word hook take ran at 3.9–4.3 words/s at speed 1.0.
+
+## Voice record (25 Dec)
+OmniVoice clone of the liked opening take (`voice/ref/h1_ref.wav`), 16 breath-group takes (`audio/qc3.json`), gate: Whisper coverage 0.93-1.08, terms, pitch/timbre, no internal gap > 0.75 s, <= 3.6 script words/s. **Deviation:** four takes (v2 hook line, v8, v9 leaflet quote, v14) could not reach <= 3.6 words/s at speed 1.0 (they ran 4.0-4.7 because the lines are made of short function words) and were generated with the model's own speed parameter at **0.74** (slower, never faster); reworded alternatives, dandas and ellipses did not change the pace. v1 (hook) kept the take with the closer pitch although Whisper spelled "फाँसी" as "पासी" (ratio 71). Nothing was sped up or pause-cut after generation.
