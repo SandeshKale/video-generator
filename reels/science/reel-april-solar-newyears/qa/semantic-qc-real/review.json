@@ -1,0 +1,482 @@
+{
+ "shot01.mp4": {
+  "reviewer": "Claude (frames at 1:1 + contact sheets, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no feet in frame"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok mark bottom-right: crop bottom 70 px at assembly"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot02.mp4": {
+  "reviewer": "Claude (frames at 1:1 + contact sheets, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": false,
+    "na": false,
+    "note": "burst of streaks looks like a firework/zoom, not meteors radiating from a radiant (0-6 s)"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok mark bottom-right: crop bottom 70 px at assembly"
+   },
+   "ultrarealism": {
+    "ok": false,
+    "na": false,
+    "note": "reads as CGI/firework"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot03.mp4": {
+  "reviewer": "Claude (frames at 1:1 + contact sheets, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok mark bottom-right: crop bottom 70 px at assembly"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot04.mp4": {
+  "reviewer": "Claude (frames at 1:1 + contact sheets, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "feet planted, shadow on ground"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok mark bottom-right: crop bottom 70 px at assembly"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot05.mp4": {
+  "reviewer": "Claude (frames at 1:1 + contact sheets, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": false,
+    "na": false,
+    "note": "dust trail streams like smoke in an atmosphere, impossible for a body in vacuum (2-6 s)"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok mark bottom-right: crop bottom 70 px at assembly"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot06.mp4": {
+  "reviewer": "Claude (frames at 1:1 + contact sheets, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": false,
+    "na": false,
+    "note": "scale and ablation not physical"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok mark bottom-right: crop bottom 70 px at assembly"
+   },
+   "ultrarealism": {
+    "ok": false,
+    "na": false,
+    "note": "fireball is a cartoon-like blob far too large for a meteor, cloud texture morphs (3-6 s)"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot07.mp4": {
+  "reviewer": "Claude (frames at 1:1 + contact sheets, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no feet in frame"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok mark bottom-right: crop bottom 70 px at assembly"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot08.mp4": {
+  "reviewer": "Claude (frames at 1:1 + contact sheets, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": false,
+    "na": false,
+    "note": "toddler face close-up, soft/warped features; hands merge (0-6 s)"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": false,
+    "na": false,
+    "note": "cartoon star icon in the sky is a graphic, not a meteor"
+   },
+   "ultrarealism": {
+    "ok": false,
+    "na": false,
+    "note": "AI look"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot09.mp4": {
+  "reviewer": "Claude (frames at 1:1 + contact sheets, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no feet in frame"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok mark bottom-right: crop bottom 70 px at assembly"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot10.mp4": {
+  "reviewer": "Claude (frames at 1:1 + contact sheets, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": false,
+    "na": false,
+    "note": "reflections do not follow the streaks consistently"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok mark bottom-right: crop bottom 70 px at assembly"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": false,
+    "na": false,
+    "note": "last 1 s dissolves into a person's legs standing on the lake (5-6 s)"
+   }
+  }
+ },
+ "shot11.mp4": {
+  "reviewer": "Claude (frames at 1:1 + contact sheets, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok mark bottom-right: crop bottom 70 px at assembly"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot12.mp4": {
+  "reviewer": "Claude (frames at 1:1 + contact sheets, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no feet in frame"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok mark bottom-right: crop bottom 70 px at assembly"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ }
+}
