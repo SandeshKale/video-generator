@@ -52,3 +52,16 @@ Still open (reviewer):
 - g1, g2, g6, g7, g8 run 3.4-3.5 words/s (cap 3.6); the Akshaya Tritiya tie is never spoken; g7 packs three unrelated facts (voice re-take).
 - Unsourced: g2 iron limit (textbook, ignores the s-process), g6 gas cloud/Sun/Earth step (hedged).
 - User listen: g9 Whisper heard "शेर/करे" (possible "शेयर" mispronunciation), g2 "कौर" for "कोर", the CTA "नर्डलॉजिक". Verify the WGC 31,000 t attribution before posting.
+
+## Independent review 6 (rev 8, delivered reel.mp4, fresh agent, 25 Dec 2026): FIX THEN SHIP
+Scores (strict): Hook 7, Story 7, Motion 7, Voice 7, Mix 7, Polish 6, Realism 7. If the earshot launch-grade verdict (91 %) is accepted as the audio gate: Voice 8, Mix 8. Audio not heard. Voice over music median 24.7 / p10 19.2 / min 13.5 dB (mix-report.json).
+Verified fixed: merge flash is a soft rounded glow, no slab (14.43-14.6 s; residual: faint vertical strip in the core, a 5-frame big-small-big flicker, caption briefly washed out); labels ("1000" tick inside its panel, hedge label bright and clear of the HEASARC line, "कुल 197", brighter "न्यूट्रॉनों की बारिश").
+Partly fixed / open (reviewer):
+- Gas-cloud/Sun/Earth scene (29.6-35 s): no seam now, but at 29.6-31.3 s the cloud spans x 10-1070 (outside the safe zone, clipped at the frame edges), lower dots sit behind the caption (y 1380-1480), the Sun has a torn horizontal band at 34.9 s, the Earth is a tiny clipped sliver at the right edge (code: mask to x 150-918 and y < 1330, fix the Sun disc, enlarge the Earth).
+- Magnetar plate: reads as an opaque dark box over the right half of the star's glow at 48.5 s even at 50 % alpha (code: move to lower left or lower alpha).
+- Recap and end-card lower halves empty; "प्रकाश वर्ष" orphan wrap (code layout).
+- Earth scene near-static 24-29 s (add a travelling highlight/pulse); Goddard band appears ~0.5 s after "सैकड़ों".
+- Nucleus counter "Fe 26 p + 171 n" is physically wrong (neutron drip) and only tagged "CG model": label it schematic.
+- Captions sit over busy art at 7 s, 14.5 s, 38 s.
+- Quietest stretches by frame difference: 24-29 s (~2.8), 33-35 s, 46-51 s (2-4).
+Unchanged blockers (user/new voice): human listen (कोर, टूटता, न्यूट्रॉन, the CTA brand); earshot major (hits 1.98/s vs 1.86); Akshaya tie unvoiced; g7 packs three facts; g3 "उसकी गुरुत्वीय तरंगें" ambiguous; tagline draft; "27 दिसंबर 2004" untiered; 31,000 t attribution.

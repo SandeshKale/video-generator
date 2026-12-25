@@ -63,3 +63,15 @@ Cut commit 774c728b. File: 1080x1920 30 fps, 60.000 s, 39.2 MB, -14.1 LUFS, -1.9
 | Polish | 6 | flash slab, magnetar plate occludes glow, nebula seam, dim labels |
 | Realism | 7 | nebula dot cloud reads as noise |
 Cut commit 318f4c62.
+
+## Rev 8 (25 Dec 2026) independent scores: NOT SHIPPABLE
+| Axis | Score | Note |
+|---|---|---|
+| Hook | 7 | text-heavy opening; first NASA picture at 9.5 s |
+| Story | 7 | clear and hedged; g7 packs three facts; Akshaya tie unvoiced; nucleus counter needs "schematic" |
+| Motion | 7 | quietest 24-29 s, 33-35 s, 46-51 s |
+| Voice | 7 (8 if earshot accepted) | never heard |
+| Mix | 7 (8 if earshot accepted) | launch-grade 91 %, voice over music median 24.7 / min 13.5 dB, one major (hits 1.98/s) |
+| Polish | 6 | gas-cloud scene still weak, magnetar plate, empty lower halves of recap and end card |
+| Realism | 7 | gas cloud/Sun/Earth artwork looks amateur |
+Cut commit 55c87bf6.
