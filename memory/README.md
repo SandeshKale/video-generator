@@ -11,6 +11,13 @@ all origin branches: HANDOFF, scorecard, CLAIM, NOTES, CLAUDE.md, fix commits
    store/ (records) ─► DIGEST.md (SessionStart hook) + topics/ + log/DREAM-LOG.md
 ```
 
+## How memory reaches main
+Each scheduled run syncs the memory branch with `main`, runs the pass, and if `memory/`
+changed, `scripts/dream/publish.py publish` opens a PR and merges it. The PR may only touch
+`memory/`: anything else in the diff, a licence file, a closed `opuscar-licence` record, a
+merge conflict or a red check stops it, with the PR left open or not opened. Nothing is
+force-pushed. No change means no PR and no commit.
+
 **This repo is public.** Only repo work goes in. Emails and tokens are redacted and
 `validate` fails on them; transcript lines from hooks are never committed directly.
 
@@ -22,6 +29,8 @@ all origin branches: HANDOFF, scorecard, CLAIM, NOTES, CLAUDE.md, fix commits
 | Check files | `python3 scripts/dream/dream.py validate` |
 | Record a lesson | `python3 scripts/dream/dream.py note --type lesson "…"` |
 | Search | `python3 scripts/dream/dream.py search caption` |
+| Sync the memory branch with main | `python3 scripts/dream/publish.py sync` |
+| Open and merge the memory-only PR | `python3 scripts/dream/publish.py publish` |
 | Full procedure (with session harvest) | skill `dream-pass` |
 
 ## Record (one JSON object per line in `store/`)

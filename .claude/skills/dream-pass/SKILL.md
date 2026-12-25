@@ -1,17 +1,22 @@
 ---
 name: dream-pass
-description: Run the 6-hourly memory consolidation ("dream pass") for this repo - harvest what other sessions learned, merge it into memory/, resolve or surface contradictions, commit and push. Use for the scheduled routine or when asked to run or update the subconscious memory.
+description: Run the 6-hourly memory consolidation ("dream pass") for this repo - harvest what other sessions learned, merge it into memory/, resolve or surface contradictions, then land memory/ on main through a memory-only pull request. Use for the scheduled routine or when asked to run or update the subconscious memory.
 ---
 
 # Dream pass
 
-Build-only. Never post, publish, send, merge or open a PR. **This repo is public**: nothing
-private goes into `memory/`.
+Build-only: nothing is posted or published outside this repo. The one pull request a run may
+open and merge is the memory-only one that `publish.py` makes (owner approved, 25 Dec 2026).
+**This repo is public**, and what you commit reaches `main` without review: nothing private
+goes into `memory/`.
 
-Branch that holds memory: `claude/confident-carson-ex1akp` (after it is merged, use the
-branch the user names; do not invent one).
+Branch that holds memory: `claude/confident-carson-ex1akp`. Push nowhere else.
 
-1. `git fetch origin claude/confident-carson-ex1akp && git checkout claude/confident-carson-ex1akp && git pull --ff-only origin claude/confident-carson-ex1akp`
+0. Set the commit identity that CLAUDE.md's git identity rule names.
+1. Sync with latest `main` before anything else:
+   `git fetch origin claude/confident-carson-ex1akp && git checkout claude/confident-carson-ex1akp`, then
+   `python3 scripts/dream/publish.py sync --trailer "<each commit trailer of this session>"`
+   (it fast-forwards or merges; it never rebases or force-pushes). If it prints `STOP`, report that and end.
 2. **Harvest sessions** (skip if the session tools are unavailable, and say so):
    - `list_sessions` (mine: true). Take those updated since the newest entry in `memory/log/DREAM-LOG.md`.
    - Keep ONLY sessions whose work is on this repository. Confirm with `get_session`
@@ -29,11 +34,21 @@ branch the user names; do not invent one).
    - contradiction: `{"op":"resolve","contradiction":"<facet id>","winner":"<exact label>","resolution":"why","by":"…","date":"YYYY-MM-DD"}`
      **only** when the repo or the user states which side wins. Otherwise leave it open.
    - a new conflict: add a facet to `memory/config.json` (one regex per side).
+   Read `memory/inbox/local/*.jsonl` too (raw hook captures): delete any line that is not repo
+   work or that holds personal details.
    Then run step 3 again.
 5. `python3 scripts/dream/dream.py validate && python3 -m unittest discover -s tests`
-6. If `git status --porcelain memory` is empty, stop without committing. Otherwise commit only
-   `memory/` ("Dream pass: <added> added, <merged> merged, <archived> archived"), using the
-   repo's configured identity and the session's commit trailers, and push to the memory branch.
-   On rejection: `git pull --no-rebase origin <branch>`; on a conflict in generated files, take
-   the remote `memory/`, rerun step 3 (your notes are still in `memory/inbox/` or curation), push.
-7. Report in two or three lines: counts, new contradictions, anything that needs the user.
+6. Publish:
+   `python3 scripts/dream/publish.py publish --trailer "<each commit trailer>" --footer "<the PR footer your session instructions give>"`
+   It commits only `memory/`, merges latest `main` again and re-runs the pass, and if `memory/`
+   differs from `main` it pushes, opens (or updates) a PR titled as an automated dream-pass
+   update with the counts and any newly opened contradictions, and merges it. No difference:
+   no PR, no commit. It does **not** merge if the diff leaves `memory/`, includes a licence file,
+   closes `opuscar-licence`, conflicts with `main`, or has checks that are not green.
+   On `STOP`, do not work around it: no hand merge, no force-push, no edit to `publish.py`,
+   no conflict resolution outside `memory/`. Report what it printed.
+7. Report in two or three lines: counts, the PR and merge commit (or why none), new
+   contradictions, anything that needs the user.
+
+`opuscar-licence` is the owner's open decision. Never add a `resolve` op for it and never edit
+either licence statement.
