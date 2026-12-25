@@ -9,7 +9,7 @@ T = json.loads(open(R + '/site/timing.js').read()[len('window.TIMING='):-1]); G 
 SM = {'g1': ['v1', 'v2'], 'g2': ['v3', 'v4'], 'g3': ['v5', 'v6'], 'g4': ['v7', 'v8'], 'g5': ['v9'], 'g6': ['v11'], 'g7': ['v12'], 'g8': ['v13'], 'g9': ['v14'], 'g10': ['v15'], 'g11': ['v16'], 'g12': ['v17']}
 st = [G[SM[k][0]]['start'] for k in sorted(SM, key=lambda x: int(x[1:]))]; en = [G[SM[k][-1]]['end'] for k in sorted(SM, key=lambda x: int(x[1:]))]
 A = lambda i: 0.0 if i == 0 else (en[i - 1] + st[i]) / 2
-B = lambda i: 55.7 if i == 11 else A(i + 1)
+B = lambda i: 54.4 if i == 11 else A(i + 1)
 os.makedirs(R + '/qa/windows', exist_ok=True); out = []
 for i, (n, t0, t1) in enumerate(FT):
     d = B(i) - A(i); rate = min(1.0, (t1 - t0) / d); used = d * rate; name = f'g{i+1:02d}_shot{n}'

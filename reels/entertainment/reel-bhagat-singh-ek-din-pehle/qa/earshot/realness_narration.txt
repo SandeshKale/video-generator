@@ -1,19 +1,19 @@
-voice.wav: uncertain (p_real 0.56, mean of 15 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 4 of 15 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.3. Leaning synthesized: 0:08.00-0:12.00, 0:40.00-0:44.00, 0:52.00-0:57.00; none at or below the 4 s-window threshold 0.17.
-  - evidence below is from the most real-sounding window, 0:20.00-0:24.00 (p_real 0.77)
-  - CLAP head (decides p_real): score +1.1 (toward real); closest reference prompt 'a cheap synthesized beep' (synth side, cos 0.08; best on the other side 'a professionally produced music track', cos -0.01; prompt cosines are weak context, not the decision)
+voice.wav: uncertain (p_real 0.58, mean of 14 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 4 of 14 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.4. Leaning synthesized: 0:08.00-0:12.00, 0:40.00-0:48.00, 0:52.00-0:56.00; 1 at or below the 4 s-window threshold 0.17 (code-synthesized): 0:52.00-0:56.00.
+  - evidence below is from the most real-sounding window, 0:24.00-0:28.00 (p_real 0.84)
+  - CLAP head (decides p_real): score +1.5 (toward real); closest reference prompt 'a cheap synthesized beep' (synth side, cos 0.05; best on the other side 'a professionally produced music track', cos 0.02; prompt cosines are weak context, not the decision)
   0:00.00-0:04.00  p_real 0.62  uncertain
   0:04.00-0:08.00  p_real 0.62  uncertain
   0:08.00-0:12.00  p_real 0.39  uncertain, leans synthesized
   0:12.00-0:16.00  p_real 0.61  uncertain
   0:16.00-0:20.00  p_real 0.51  uncertain
-  0:20.00-0:24.00  p_real 0.77  real or pro-produced
-  0:24.00-0:28.00  p_real 0.77  uncertain
-  0:28.00-0:32.00  p_real 0.77  uncertain
-  0:32.00-0:36.00  p_real 0.73  uncertain
-  0:36.00-0:40.00  p_real 0.57  uncertain
-  0:40.00-0:44.00  p_real 0.42  uncertain, leans synthesized
-  0:44.00-0:48.00  p_real 0.51  uncertain
-  0:48.00-0:52.00  p_real 0.55  uncertain
-  0:52.00-0:56.00  p_real 0.30  uncertain, leans synthesized
-  0:53.00-0:57.00  p_real 0.20  uncertain, leans synthesized
+  0:20.00-0:24.00  p_real 0.76  uncertain
+  0:24.00-0:28.00  p_real 0.84  real or pro-produced
+  0:28.00-0:32.00  p_real 0.73  uncertain
+  0:32.00-0:36.00  p_real 0.67  uncertain
+  0:36.00-0:40.00  p_real 0.62  uncertain
+  0:40.00-0:44.00  p_real 0.47  uncertain, leans synthesized
+  0:44.00-0:48.00  p_real 0.47  uncertain, leans synthesized
+  0:48.00-0:52.00  p_real 0.79  real or pro-produced
+  0:52.00-0:56.00  p_real 0.04  likely code-synthesized
+  0:53.00-0:57.00  p_real   -    silent
   note: a long file's p_real is the mean of its window probabilities; its verdict uses file-level thresholds lo 0.4 / hi 0.77 read from held-out long files (119 files, only 23 synthesized: weak calibration). Each window is calibrated on held-out 4 s clips (lo 0.17 / hi 0.77). Windows find stretches made entirely of code synthesis; a code-made layer under a louder real mix is usually missed, so judge the source files and stems too. It hears how a sound sounds, not where it came from (clean pro-synthesized UI tones read as code-synthesized): see eval/realness/RESULTS.md

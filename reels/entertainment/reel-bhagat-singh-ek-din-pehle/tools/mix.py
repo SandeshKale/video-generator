@@ -79,10 +79,10 @@ a = gs('v15'); add(sfx, a + .1, swell(2.0, 200, 3000, .6), .15)                 
 a = gs('v16'); [add(sfx, a + 1.0 + k * .09, tone(2600, .012, .0003, .005), .03) for k in range(11)]                              # typing the tribute word
 for w in ['लाइक', 'शेयर', 'सब्सक्राइब']: add(sfx, vs('v17', w), smp('glass/badge.mp3', 1.0, .6), .25)
 
-cfx = np.zeros(N, 'float32'); UW = json.load(open(R + '/qa/used-windows.json')); CUTS = [o['shot_start'] for o in UW[1:]] + [55.7]
+cfx = np.zeros(N, 'float32'); UW = json.load(open(R + '/qa/used-windows.json')); CUTS = [o['shot_start'] for o in UW[1:]] + [54.4]
 for k, c in enumerate(CUTS):
     add(sfx, c - .32, swell(.5, 500, 5200, 1.6), .26); add(sfx, c - .02, thud(70 + 6 * (k % 3), .35), .55); add(sfx, c, smp('glass/check.mp3' if k % 2 else 'glass/checkpoint.mp3', 1.0, .9), .24)
-add(sfx, 55.75, smp('glass/achievement.mp3', 1.0, 2.4), .4); add(sfx, 56.9, smp('glass/badge.mp3', 1.0, .8), .2); add(sfx, 57.7, smp('glass/checkpoint.mp3', 1.0, .7), .2)
+add(sfx, 54.45, smp('glass/achievement.mp3', 1.0, 2.4), .4); add(sfx, 55.6, smp('glass/badge.mp3', 1.0, .8), .2); add(sfx, 56.4, smp('glass/checkpoint.mp3', 1.0, .7), .2)
 
 # ---- duck + carve ----
 ve = env(voice, 40); ve = ve / (np.percentile(ve, 99) + 1e-6); vad = np.clip((ve - .005) / .03, 0, 1); vad = maximum_filter1d(vad, int(.30 * SR))

@@ -2,7 +2,7 @@
 
 ## Instagram caption (Hindi)
 फाँसी की तारीख़ तय थी 24 मार्च। भगत सिंह, राजगुरु और सुखदेव को 23 मार्च 1931 की शाम, एक दिन पहले, लाहौर जेल में फाँसी दे दी गई।
-भगत सिंह की उम्र तब करीब 23 साल 6 महीने थी, यानी करीब साढ़े आठ हज़ार दिन। 8 अप्रैल 1929 को असेंबली में बम (उनके अनुसार किसी की जान लेने के लिए नहीं), पर्चे की पहली बात: "बहरों को सुनाने के लिए बहुत ऊँची आवाज़ की आवश्यकता होती है।" वो भागे नहीं, वहीं गिरफ़्तारी दी। जेल में 116 दिन का अनशन।
+भगत सिंह की उम्र तब करीब 23 साल 6 महीने थी, यानी करीब साढ़े आठ हज़ार दिन। 8 अप्रैल 1929 को असेंबली में बम (उनके अनुसार किसी की जान लेने के लिए नहीं), पर्चे में लिखा था: "बहरों को सुनाने के लिए बहुत ऊँची आवाज़ की आवश्यकता होती है।" वो भागे नहीं, वहीं गिरफ़्तारी दी। जेल में 116 दिन का अनशन।
 समय को लेकर स्रोतों में थोड़ा फ़र्क है (शाम 7:15 से 7:30 के बीच), इसलिए हमने दायरा बताया है।
 🙏 कमेंट में उन तीनों को श्रद्धांजलि लिखिए।
 🎬 वीडियो के दृश्य AI से बने सांकेतिक चित्रण हैं, असली तस्वीरें या फ़ुटेज नहीं। चेहरे नहीं दिखाए गए। आवाज़ मेरी AI क्लोन आवाज़ है; स्क्रिप्ट और रिसर्च मेरी।
@@ -11,7 +11,7 @@
 #ShaheedDiwas #BhagatSingh #Rajguru #Sukhdev #nerdlogic
 
 ## English caption
-The hanging was fixed for 24 March. Bhagat Singh, Rajguru and Sukhdev were hanged in the evening of 23 March 1931 in Lahore jail, a day early. Bhagat Singh was about 23 years 6 months old (roughly 8,500 days). On 8 April 1929 he and Batukeshwar Dutt threw bombs in the Delhi Assembly (by their own account, not to kill) and stayed to be arrested instead of running. The leaflet's first line: "It takes a loud voice to make the deaf hear." 116 days on hunger strike in jail. Sources differ on the hour (7:15–7:30 pm), so the reel gives the range. Visuals are symbolic AI video, labelled on screen; no faces shown. Comment a tribute for the three.
+The hanging was fixed for 24 March. Bhagat Singh, Rajguru and Sukhdev were hanged in the evening of 23 March 1931 in Lahore jail, a day early. Bhagat Singh was about 23 years 6 months old (roughly 8,500 days). On 8 April 1929 he and Batukeshwar Dutt threw bombs in the Delhi Assembly (by their own account, not to kill) and stayed to be arrested instead of running. The leaflet said: "It takes a loud voice to make the deaf hear." 116 days on hunger strike in jail. Sources differ on the hour (7:15–7:30 pm), so the reel gives the range. Visuals are symbolic AI video, labelled on screen; no faces shown. Comment a tribute for the three.
 
 #ShaheedDiwas #BhagatSingh #Rajguru #Sukhdev #nerdlogic
 
@@ -26,5 +26,5 @@ A vertical Hindi explainer about the hanging of Bhagat Singh, Rajguru and Sukhde
 
 ## YouTube Shorts sheet
 Title: भगत सिंह को 24 नहीं, 23 मार्च को फाँसी क्यों? एक दिन पहले | Shaheed Diwas
-Description: 23 मार्च 1931, शाम। फाँसी की तारीख़ 24 मार्च थी, पर भगत सिंह, राजगुरु और सुखदेव को एक दिन पहले फाँसी दे दी गई। उम्र, 1929 का असेंबली धमाका, पर्चे की पहली बात, 116 दिन का अनशन, और समय को लेकर स्रोतों का फ़र्क। दृश्य AI से बने सांकेतिक चित्रण हैं। लाइक, शेयर और सब्सक्राइब करें: nerdlogic.co
+Description: 23 मार्च 1931, शाम। फाँसी की तारीख़ 24 मार्च थी, पर भगत सिंह, राजगुरु और सुखदेव को एक दिन पहले फाँसी दे दी गई। उम्र, 1929 का असेंबली धमाका, पर्चे में लिखी बात, 116 दिन का अनशन, और समय को लेकर स्रोतों का फ़र्क। दृश्य AI से बने सांकेतिक चित्रण हैं। लाइक, शेयर और सब्सक्राइब करें: nerdlogic.co
 Tags: bhagat singh, shaheed diwas, rajguru, sukhdev, 23 march 1931, lahore jail, nerdlogic

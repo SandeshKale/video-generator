@@ -43,10 +43,10 @@
   "shot": "g5",
   "clip": "shot10",
   "src_start": 0,
-  "src_len": 6.0,
+  "src_len": 5.51,
   "shot_start": 23.688,
-  "shot_len": 6.92,
-  "play_rate": 0.867,
+  "shot_len": 5.51,
+  "play_rate": 1.0,
   "window": "g05_shot10.mp4"
  },
  {
@@ -54,7 +54,7 @@
   "clip": "shot12",
   "src_start": 0.8,
   "src_len": 3.753,
-  "shot_start": 30.608,
+  "shot_start": 29.198,
   "shot_len": 3.753,
   "play_rate": 1.0,
   "window": "g06_shot12.mp4"
@@ -63,9 +63,9 @@
   "shot": "g7",
   "clip": "shot06",
   "src_start": 0.4,
-  "src_len": 3.402,
-  "shot_start": 34.361,
-  "shot_len": 3.402,
+  "src_len": 3.403,
+  "shot_start": 32.951,
+  "shot_len": 3.403,
   "play_rate": 1.0,
   "window": "g07_shot06.mp4"
  },
@@ -74,7 +74,7 @@
   "clip": "shot03",
   "src_start": 0.6,
   "src_len": 4.109,
-  "shot_start": 37.763,
+  "shot_start": 36.354,
   "shot_len": 4.109,
   "play_rate": 1.0,
   "window": "g08_shot03.mp4"
@@ -84,7 +84,7 @@
   "clip": "shot08",
   "src_start": 2.3,
   "src_len": 3.7,
-  "shot_start": 41.872,
+  "shot_start": 40.463,
   "shot_len": 4.011,
   "play_rate": 0.922,
   "window": "g09_shot08.mp4"
@@ -94,7 +94,7 @@
   "clip": "shot09",
   "src_start": 0,
   "src_len": 2.439,
-  "shot_start": 45.883,
+  "shot_start": 44.474,
   "shot_len": 2.439,
   "play_rate": 1.0,
   "window": "g10_shot09.mp4"
@@ -104,7 +104,7 @@
   "clip": "shot07",
   "src_start": 1.6,
   "src_len": 1.4,
-  "shot_start": 48.322,
+  "shot_start": 46.913,
   "shot_len": 2.417,
   "play_rate": 0.579,
   "window": "g11_shot07.mp4"
@@ -114,9 +114,9 @@
   "clip": "shot07",
   "src_start": 2.9,
   "src_len": 3.14,
-  "shot_start": 50.739,
-  "shot_len": 4.961,
-  "play_rate": 0.633,
+  "shot_start": 49.33,
+  "shot_len": 5.07,
+  "play_rate": 0.619,
   "window": "g12_shot07.mp4"
  }
 ]

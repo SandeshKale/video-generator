@@ -1,6 +1,6 @@
 {
  "schema": "semantic_clip_qc/1",
- "generated_utc": "2026-12-25T14:49:51Z",
+ "generated_utc": "2026-12-25T23:25:59Z",
  "out_dir": "qa/semantic-qc/out",
  "summary": {
   "clips": 12,
@@ -428,8 +428,8 @@
   {
    "clip": "g05_shot10.mp4",
    "path": "qa/windows/g05_shot10.mp4",
-   "sha256": "59ad3bfdc13f30a2e03a61b7144d6ea638f2a4923cdc9d5d7f32700a8b0e93d6",
-   "duration_s": 6.0,
+   "sha256": "e5239da84b1c837a9b668b35934ab2dfd525b5b3063902a04175b62eeef53127",
+   "duration_s": 5.542,
    "fps": 24.0,
    "width": 416,
    "height": 688,
@@ -446,19 +446,19 @@
      "id": "resolution",
      "level": "info",
      "ok": true,
-     "detail": "416x688, 24.00 fps, 6.00 s, h264"
+     "detail": "416x688, 24.00 fps, 5.54 s, h264"
     },
     {
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 8.73/255, longest static stretch 0.00 s"
+     "detail": "mean frame difference 8.80/255, longest static stretch 0.00 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 8.73,
-    "median_diff": 8.57,
+    "mean_diff": 8.8,
+    "median_diff": 8.58,
     "fastest_second": {
      "start_s": 1.0,
      "end_s": 2.0,
@@ -599,7 +599,7 @@
      "floating_feet": {
       "ok": true,
       "na": false,
-      "note": "feet hidden by crop/crops in the mustard crop; he walks through the field with believable body bob"
+      "note": "feet are hidden by the crop and the mustard plants; the body bobs believably as he walks"
      },
      "contact_shadows": {
       "ok": true,

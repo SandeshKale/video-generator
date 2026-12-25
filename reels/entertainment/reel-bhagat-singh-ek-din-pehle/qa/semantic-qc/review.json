@@ -165,7 +165,7 @@
  },
  "g05_shot10.mp4": {
   "reviewer": "Claude build session SELF-review (not independent, no subagents): viewed contact sheet + frames per window",
-  "sha256": "59ad3bfdc13f30a2e03a61b7144d6ea638f2a4923cdc9d5d7f32700a8b0e93d6",
+  "sha256": "e5239da84b1c837a9b668b35934ab2dfd525b5b3063902a04175b62eeef53127",
   "items": {
    "warped_face_hands": {
     "ok": true,
@@ -216,7 +216,7 @@
    "floating_feet": {
     "ok": true,
     "na": false,
-    "note": "feet hidden by crop/crops in the mustard crop; he walks through the field with believable body bob"
+    "note": "feet are hidden by the crop and the mustard plants; the body bobs believably as he walks"
    },
    "contact_shadows": {
     "ok": true,

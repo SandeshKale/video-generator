@@ -18,6 +18,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);color
 .eb{position:absolute;font:600 26px/1.1 'Plex','NotoD';letter-spacing:.1em;color:var(--brass);white-space:nowrap}
 .hd{position:absolute;left:150px;width:768px;font:400 68px/1.16 'Tiro';color:var(--cream);text-shadow:0 4px 14px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.9)}
 .hd b{font-weight:400;color:#fff;background:var(--red);padding:0 14px 6px;margin:0 -4px;display:inline-block;line-height:1.18;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.hd b:first-child{margin-left:0}
 .pl{position:absolute;background:rgba(15,11,8,.78);border:2px solid rgba(201,162,74,.75);box-shadow:0 18px 50px rgba(0,0,0,.55)}
 .sheet{position:absolute;background:#EADFC6;color:#1A130C;box-shadow:0 22px 50px rgba(0,0,0,.6);overflow:hidden}
 .sheet:before{content:'';position:absolute;left:0;right:0;top:0;height:20px;background:repeating-linear-gradient(90deg,#17130F 0 14px,transparent 14px 26px)}
@@ -92,8 +93,10 @@ function head(par, html, y) { return D('hd', 'top:' + (y || 336) + 'px', html, p
 // ---------- shot boundaries come from the voice: a cut sits in the middle of the pause between two groups ----------
 var IDS = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9', 'g10', 'g11', 'g12'];
 function A(i) { return i === 0 ? 0 : (ge(IDS[i - 1]) + gs(IDS[i])) / 2; }
-function B(i) { return i === 11 ? 55.7 : A(i + 1); }
+function B(i) { return i === 11 ? 54.4 : A(i + 1); }
 var FT = [['01', 0, 6.0], ['02', 1.0, 6.0], ['11', 0, 5.6], ['05', 0, 6.0], ['10', 0, 6.0], ['12', .8, 5.2], ['06', .4, 5.2], ['03', .6, 5.6], ['08', 2.3, 6.0], ['09', 0, 3.6], ['07', 1.6, 3.0], ['07', 2.9, 6.04]];
+// designed shot moves on the near-static footage: [amount, +1 push in / -1 pull out, origin]; one eased move per shot, locked at its ends
+var ZM = { 0: [.14, 1, '50% 44%'], 1: [.05, 1, '50% 55%'], 4: [.05, -1, '55% 70%'], 6: [.10, 1, '50% 40%'], 7: [.07, 1, '50% 45%'], 8: [.08, 1, '50% 60%'], 10: [.06, -1, '50% 60%'], 11: [.05, 1, '50% 70%'] };
 var DIM = [.34, .3, .36, .3, .34, .3, .34, .24, .3, .26, .34, .36];
 function fshot(i, build, o) {
   return shot(function () { return A(i); }, function () { return B(i); }, function (el, s) {
@@ -109,7 +112,9 @@ fshot(0, function (el, s) {
   var sh2 = D('sheet', 'left:578px;top:560px;width:340px;height:420px;background:#E0482F;color:#FFF3E6', '<div style="position:absolute;top:44px;width:100%;text-align:center;font:600 24px/1 Plex;letter-spacing:.12em;color:#FFD9C7">हुआ · मार्च 1931</div><div style="position:absolute;top:96px;width:100%;text-align:center;font:400 190px/1 Tiro">23</div><div style="position:absolute;top:330px;width:100%;text-align:center;font:700 34px/1 NotoD;color:#FFE5D6">शाम को</div>', el, true);
   var chip = D('pl', 'left:150px;top:1040px;width:768px;height:84px;display:flex;align-items:center;justify-content:center;font:600 34px/1 NotoD', 'तय: 24 मार्च <span style="color:#C9A24A;margin:0 18px">→</span> हुआ: 23 मार्च', el, true);
   var h = head(el, 'तय तारीख़: <b>24 मार्च</b>', 336); var eb = eyebrow(el, '● एक तारीख़, दो दिन', 292);
+  var sweep = D('', 'position:absolute;left:-420px;top:0;width:380px;height:1920px;background:linear-gradient(90deg,rgba(255,226,170,0),rgba(255,226,170,.20),rgba(255,226,170,0));mix-blend-mode:screen;pointer-events:none', '', el);
   return function (t) {
+    sweep.style.transform = 'translateX(' + (u(t, .1, 2.8) * 1650) + 'px) skewX(-12deg)';
     var tf = wk('g1', 'दिन'); op(h, 1); pop(sh1, t, 0, 0, .01); op(sh1, 1);
     op(ph1, 1 - u(t, tf - .1, .2)); var p = eo(u(t, tf - .3, .5)); xs.style.transform = 'rotate(-24deg) scaleX(' + p + ')';
     var q = u(t, tf - .1, .55); op(sh2, Math.min(1, q * 3)); sh2.style.transform = 'translate(' + ((1 - eo(q)) * 220) + 'px,' + ((1 - eo(q)) * -40) + 'px) rotate(' + ((1 - back(q)) * 6) + 'deg)';
@@ -223,16 +228,16 @@ fshot(11, function (el, s) {
   var row = D('', 'position:absolute;left:150px;top:700px;width:768px;text-align:center', '', el, true), bs = ['LIKE', 'SHARE', 'SUBSCRIBE'].map(function (x) { return D('btn', 'transform:scale(0)', x, row); });
   return function (t) { var g = 'g12'; popS(bs[0], t, wk(g, 'लाइक')); popS(bs[1], t, wk(g, 'शेयर')); popS(bs[2], t, wk(g, 'सब्सक्राइब')); bs.forEach(function (b, i) { b.classList.toggle('on', t > [wk(g, 'लाइक'), wk(g, 'शेयर'), wk(g, 'सब्सक्राइब')][i] + .15 && t < ge(g) + .6); }); };
 }, { pos: '50% 50%', sat: .8 });
-// 13 END CARD (55.7-60 s)
-shot(55.7, 60.5, function (el, s) {
+// 13 END CARD (54.4-60 s)
+shot(54.4, 60.5, function (el, s) {
   D('', 'position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 40%,#2A1D10 0%,#0B0A0C 70%)', '', el, true);
   var em = []; for (var i = 0; i < 46; i++) em.push(D('', 'position:absolute;width:6px;height:6px;border-radius:50%;background:#F2B95A', '', el, true));
   var ring = D('', 'position:absolute;left:380px;top:560px;width:320px;height:320px;border-radius:50%;border:8px solid #B4F000;box-shadow:0 0 60px rgba(180,240,0,.35);overflow:hidden;background:#0B0A0C', '<img src="img/profile.jpg" style="width:100%;height:100%;object-fit:cover">', el, true);
   var hd = D('', 'position:absolute;left:150px;top:940px;width:768px;text-align:center;font:600 62px/1 Plex;color:#EADFC6', 'nerdlogic.co', el, true);
   var row = D('', 'position:absolute;left:150px;top:1060px;width:768px;text-align:center', '', el, true), bs = ['LIKE', 'SHARE', 'SUBSCRIBE'].map(function (x) { return D('btn on', '', x, row); });
   var ln = D('', 'position:absolute;left:150px;top:1180px;width:768px;text-align:center;font:400 46px/1.2 Tiro;color:#EADFC6', 'तय 24 मार्च · हुआ 23 मार्च 1931', el, true);
-  return function (t) { var k = t - 55.7; em.forEach(function (e, i) { var sp = .12 + (i % 7) * .03, ph = (i * 0.137) % 1; var y = 1700 - ((k * sp + ph) % 1) * 1500; e.style.left = (140 + (i * 83) % 800 + 20 * Math.sin(k * 1.3 + i)) + 'px'; e.style.top = y + 'px'; e.style.opacity = .15 + .6 * Math.abs(Math.sin(k * 2 + i)); });
-    popS(ring, t, 55.75); pop(hd, t, 55.95, 18); bs.forEach(function (b, i) { b.style.transform = 'scale(' + (1 + .05 * Math.sin(t * 6 + i)) + ')'; }); pop(row, t, 56.15, 14); pop(ln, t, 56.5, 12); };
+  return function (t) { var k = t - 54.4; em.forEach(function (e, i) { var sp = .12 + (i % 7) * .03, ph = (i * 0.137) % 1; var y = 1700 - ((k * sp + ph) % 1) * 1500; e.style.left = (140 + (i * 83) % 800 + 20 * Math.sin(k * 1.3 + i)) + 'px'; e.style.top = y + 'px'; e.style.opacity = .15 + .6 * Math.abs(Math.sin(k * 2 + i)); });
+    popS(ring, t, 54.45); pop(hd, t, 54.65, 18); bs.forEach(function (b, i) { b.style.transform = 'scale(' + (1 + .05 * Math.sin(t * 6 + i)) + ')'; }); pop(row, t, 54.85, 14); pop(ln, t, 55.2, 12); };
 });
 // ---------- captions: small, plain, no background ----------
 var capEl = document.getElementById('cap'), lastCap = -1, CH = [];
@@ -249,7 +254,7 @@ var capEl = document.getElementById('cap'), lastCap = -1, CH = [];
   });
 })();
 function capAt(t) {
-  var k = -1; for (var i = 0; i < CH.length; i++) if (t >= CH[i].a && t < CH[i].b) k = i; if (t >= 55.7) k = -1;
+  var k = -1; for (var i = 0; i < CH.length; i++) if (t >= CH[i].a && t < CH[i].b) k = i; if (t >= 54.4) k = -1;
   if (k !== lastCap) { lastCap = k; capEl.innerHTML = ''; capEl.__sp = null; if (k >= 0) { var d = document.createElement('div'); capEl.__sp = CH[k].w.map(function (w) { var s = document.createElement('span'); s.textContent = w[0]; d.appendChild(s); return s; }); capEl.appendChild(d); } }
   if (capEl.__sp) { var W = CH[k].w; capEl.__sp.forEach(function (s, i) { s.className = (t >= W[i][1] && t < W[i][2] + .08) ? 'on' : ''; }); }
 }
@@ -258,13 +263,13 @@ var c22 = document.getElementById('c22'), c23 = document.getElementById('c23'), 
 function stripAt(t) {
   var tf = wk('g1', 'दिन'), k = eo(u(t, tf - .1, .5));
   x24.style.transform = 'rotate(-18deg) scaleX(' + k + ')'; c24.style.opacity = 1 - .45 * k; c23.style.background = 'rgba(224,72,47,' + (.82 * k + .0) + ')'; c23.style.borderColor = k > .01 ? '#E0482F' : 'rgba(201,162,74,.55)'; c22.style.opacity = .55;
-  c23.style.transform = 'scale(' + (1 + .08 * Math.sin(Math.PI * u(t, tf, .5))) + ')'; strip.style.display = t >= 55.7 ? 'none' : 'block';
+  c23.style.transform = 'scale(' + (1 + .08 * Math.sin(Math.PI * u(t, tf, .5))) + ')'; strip.style.display = t >= 54.4 ? 'none' : 'block';
 }
 window.__seek = function (t) {
   var TR = .2;
   SH.forEach(function (s, i) { var a = shotA(s), b = shotB(s), vis = t >= a - (i ? TR / 2 : 0) && t < b + (i < SH.length - 1 ? 0 : 1); if (!vis) { s.el.style.display = 'none'; return; } s.el.style.display = 'block';
     var din = i ? u(t, a - TR / 2, TR) : 1; s.el.style.opacity = din; s.el.style.transform = 'scale(' + (1 + .035 * (1 - eo(din))) + ')'; s.f(t);
-    if (s.el.__vids) s.el.__vids.forEach(function (o) { var d = Math.max(.1, b - a), rate = Math.min(1, (o.t1 - o.t0) / d); vseek(o, o.t0 + clamp(t - a, 0, d) * rate); }); });
+    if (s.el.__vids) s.el.__vids.forEach(function (o) { var d = Math.max(.1, b - a), rate = Math.min(1, (o.t1 - o.t0) / d); vseek(o, o.t0 + clamp(t - a, 0, d) * rate); var zm = ZM[s.i]; if (zm) { var uu = eio(clamp((t - a) / d, 0, 1)), sc = 1 + zm[0] * (zm[1] > 0 ? uu : 1 - uu); o.wrap.firstChild.style.transformOrigin = zm[2]; o.wrap.firstChild.style.transform = 'scale(' + sc.toFixed(5) + ')'; } }); });
   var fl = 0; SH.forEach(function (s, i) { if (i) { var d = t - shotA(s); if (d >= 0 && d < .22) fl = Math.max(fl, .2 * (1 - d / .22)); } }); flash.style.opacity = fl;
   stripAt(t); capAt(t);
   var pp = pend; pend = []; return Promise.all(pp);

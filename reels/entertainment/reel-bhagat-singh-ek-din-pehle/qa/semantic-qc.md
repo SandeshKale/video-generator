@@ -12,6 +12,8 @@ Only the 12 windows the page plays were fed to the gate (`qa/windows/`, built by
 | shot05 (reroll) domed building, slow push | PASS | 1931/1929 beat |
 | shot06 (reroll) man seated from behind with a thali | PASS | hunger-strike beat; near-static, symbolic |
 | shot07 gilded book cover dissolving to blank pages, then pages turned | PASS as two windows | 1.6-3.0 s (after the cover dissolve, which is excluded as unphysical) and 2.9-6.04 s (page turn, slowed to ~0.6) |
+
+Second pass: the page now adds an eased 5-14 % push-in or pull-out on eight windows (a page-level shot move, one per shot); the gate judged the raw windows and the final-MP4 frames at every cut were checked by eye.
 | shot08 candle | PASS as a window | 2.3-6.0 s; the first ~2 s fade in over a US-flag plaza |
 | shot09 modern tricolour at the Red Fort | PASS | only on "आज, छियानवे साल बाद" (it is 2027, not 1931) |
 | shot10 (reroll) hands on a typewriter, blank keys | PASS | leaflet quote beat |
