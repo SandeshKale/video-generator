@@ -38,9 +38,9 @@ NOT SCORED (style choices, shown for context):
   final hit ring-out                                             1.10 s   refs p10-p90 1.06 s .. 3.58 s
   stop-downs                                                  22.0 /min   refs p10-p90 0.0 /min .. 9.1 /min
   visual events (cuts, big changes)                             0.15 /s   refs p10-p90 0.31 /s .. 1.42 /s
-  visual events with a salient hit +-100 ms            67% (chance 36%)   refs p10-p90 8% .. 49%
+  visual events with a salient hit +-100 ms            67% (chance 37%)   refs p10-p90 8% .. 49%
   visual events with an onset +-1 frame                44% (chance 42%)   refs p10-p90 34% .. 59%
-  visual events on the beat grid +-70 ms               22% (chance 30%)   refs p10-p90 20% .. 45%
+  visual events on the beat grid +-70 ms               22% (chance 28%)   refs p10-p90 20% .. 45%
   brightness (median spectral centroid)                         1533 Hz   refs p10-p90 1183 Hz .. 3030 Hz
   L/R correlation                                                  0.92   refs p10-p90 0.58 .. 0.86
 realness: reel.mp4: uncertain (p_real 0.68, mean of 15 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 1 of 15 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.8. Leaning synthesized: 0:08.00-0:12.00; none at or below the 4 s-window threshold 0.17.

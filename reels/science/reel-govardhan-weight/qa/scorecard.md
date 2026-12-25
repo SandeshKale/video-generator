@@ -5,10 +5,10 @@
 ## Measured on the delivered file
 | Check | Result |
 |---|---|
-| Format | 1080x1920, 30 fps, **60.000 s**, h264 + AAC stereo, 27.9 MB, faststart |
+| Format | 1080x1920, 30 fps, **60.000 s**, h264 + AAC stereo, 31.8 MB, faststart |
 | Loudness | **-14.0 LUFS**, true peak -1.8 dBFS; voice over bed: median 21.6 dB, min 13.9 dB (house rule >= 13) |
 | Decode | clean (`ffmpeg -xerror`, video + audio) |
-| Motion gate | 0 windows with a 0.4 s pixel diff below 1.5 (min 2.04, median 7.2) |
+| Motion gate | 0 windows with a 0.4 s pixel diff below 1.5 (min 2.13, median 7.3) |
 | Earshot | **launch-grade**, 21 of 23 in range, 0 critical, 0 major (`qa/earshot-clips.txt`); minors: realness 0.68 (< 0.77 line, nothing synthetic found), thin sub band |
 | Text audit | 145 strings, 0 breaches (`qa/text-audit-clips.txt`) |
 | Semantic clip QC | 8/8 PASS; 7 used, shot01 unused (`qa/clip-gates.md`, `qa/semantic-qc/`) |
@@ -18,7 +18,7 @@
 | End card | nerdlogic logo ring, nerdlogic.co, लाइक / शेयर / सब्सक्राइब, over the hill silhouette (viewed on frames at 52-60 s) |
 
 ## What changed this round
-Every painting/photo background was replaced by video: the hook is the hill-on-one-hand clip from frame 0 (slowed 0.78x so it fills its 8 s); the storm, rain run and cattle-under-rock clips carry the "seven days of rain" beats; the pilgrim clip carries "the real hill"; dimmed, mirrored clip windows sit behind the data scenes; the Eiffel photo is a translucent overlay on clearing storm clouds; a sunlit offering clip carries faith-vs-calculation; the hill silhouette returns under the send/CTA card. Cards were moved off faces (the faith/calculation cards sit under the faces, on the plate). The rain overlay was cut back to a light touch. A small AI tag shows on every clip scene.
+Every painting/photo background was replaced by video: the hook is the hill-on-one-hand clip from frame 0 (slowed 0.78x so it fills its 8 s); the storm, rain run and cattle-under-rock clips carry the "seven days of rain" beats; the pilgrim clip carries "the real hill"; dimmed, mirrored clip windows sit behind the data scenes; the Eiffel photo is a translucent overlay on clearing storm clouds; a sunlit offering clip carries faith-vs-calculation; the hill silhouette returns under the send/CTA card. Cards were moved off faces (the faith/calculation cards sit under the faces, on the plate). The rain overlay was cut back to a light touch. A small AI tag shows on every clip scene. Clips get a light unsharp + fine temporal grain at prep (`tools/prep_clips.sh`, `site/clips/` is regenerated, not committed) so the soft 416x736 sources read as one photographed look.
 
 ## Scores (strict)
 | Axis | R10 | Prior | Why |
