@@ -16,6 +16,7 @@ import common  # noqa: E402
 import consolidate as cons  # noqa: E402
 import dream  # noqa: E402
 import ingest  # noqa: E402
+import publish as pub  # noqa: E402
 import render  # noqa: E402
 
 TODAY = "2026-12-25"
@@ -167,6 +168,129 @@ class Hooks(unittest.TestCase):
             notes = (root / "memory/inbox/local/s1.jsonl").read_text().splitlines()
             self.assertEqual(len(notes), 1)
             self.assertNotIn("a@b.co", notes[0])
+
+
+class Publish(unittest.TestCase):
+    """publish.py against a local bare origin and a fake GitHub API."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.origin, self.root = Path(tmp.name) / "origin.git", Path(tmp.name) / "work"
+        self.other = Path(tmp.name) / "other"
+        subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(self.origin)], check=True)
+        self.clone(self.root)
+        self.write(self.root, "memory/store/contradictions.json",
+                   json.dumps([{"id": "opuscar-licence", "status": "open", "question": "licence"}]))
+        self.write(self.root, "memory/store/items.jsonl", "")
+        self.write(self.root, "code.py", "1\n")
+        self.commit(self.root, "init")
+        self.git(self.root, "push", "-q", "origin", "HEAD:main")
+        self.git(self.root, "checkout", "-q", "-b", pub.BRANCH)
+        self.git(self.root, "push", "-q", "origin", pub.BRANCH)
+        self.calls, self.extra_files, self.conflict = [], [], False
+
+    def git(self, root, *args):
+        return subprocess.run(["git", "-C", str(root), *args], check=True,
+                              capture_output=True, text=True).stdout.strip()
+
+    def clone(self, path):
+        subprocess.run(["git", "clone", "-q", str(self.origin), str(path)], check=True, capture_output=True)
+        self.git(path, "config", "user.name", "t")
+        self.git(path, "config", "user.email", "t@invalid")
+
+    def write(self, root, name, text):
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_text(text)
+
+    def commit(self, root, msg):
+        self.git(root, "add", "-A")
+        self.git(root, "commit", "-q", "-m", msg)
+
+    def move_main(self, name, text):
+        self.clone(self.other)
+        self.write(self.other, name, text)
+        self.commit(self.other, "other work")
+        self.git(self.other, "push", "-q", "origin", "HEAD:main")
+
+    def api(self, method, path, body=None):
+        self.calls.append((method, path, body))
+        head = self.git(self.origin, "rev-parse", f"refs/heads/{pub.BRANCH}")
+        names = self.git(self.origin, "diff", "--name-only", f"main...{head}").split() + self.extra_files
+        if "check-runs" in path:
+            return {"check_runs": []}
+        if "/files?" in path:
+            return [{"filename": n} for n in names]
+        if path.endswith("/merge"):
+            self.merger = Path(str(self.root) + "-merger")
+            self.clone(self.merger)
+            self.git(self.merger, "merge", "-q", "--no-ff", "-m", "merge", head)
+            self.git(self.merger, "push", "-q", "origin", "main")
+            return {"sha": self.git(self.merger, "rev-parse", "HEAD")}
+        if method == "POST":
+            return {"number": 7}
+        if "?state=open" in path:
+            return []
+        return {"head": {"sha": head}, "mergeable": True, "changed_files": len(names)}
+
+    def publish(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            return pub.publish(self.root, api=self.api, pass_fn=lambda root: None, sleep=lambda s: None)
+
+    def merged(self):
+        return any(m == "PUT" for m, _, _ in self.calls)
+
+    def stops(self, code):
+        with self.assertRaises(pub.Stop) as caught:
+            self.publish()
+        self.assertEqual(caught.exception.code, code, str(caught.exception))
+        self.assertFalse(self.merged())
+        return str(caught.exception)
+
+    def test_nothing_changed_means_no_pr_and_no_commit(self):
+        before = self.git(self.root, "rev-parse", "HEAD")
+        self.assertEqual(self.publish(), 0)
+        self.assertEqual(self.calls, [])
+        self.assertEqual(self.git(self.root, "rev-parse", "HEAD"), before)
+
+    def test_memory_change_is_merged_after_picking_up_new_main(self):
+        self.write(self.root, "memory/store/items.jsonl", '{"id": "a", "sources": []}\n')
+        self.write(self.root, "stray.txt", "not memory\n")
+        self.move_main("code.py", "2\n")
+        self.assertEqual(self.publish(), 0)
+        self.assertTrue(self.merged())
+        title = next(b["title"] for m, _, b in self.calls if m == "POST")
+        self.assertIn("automated", title)
+        self.assertIn("1 added", title)
+        self.assertEqual(self.git(self.origin, "show", "main:code.py"), "2")
+        self.assertNotIn("stray.txt", self.git(self.origin, "ls-tree", "-r", "--name-only", "main"))
+
+    def test_path_outside_memory_is_not_pushed_or_opened(self):
+        self.write(self.root, "code.py", "changed\n")
+        self.commit(self.root, "code on the memory branch")
+        self.assertIn("code.py", self.stops(3))
+        self.assertEqual(self.calls, [])
+
+    def test_extra_file_reported_by_github_blocks_the_merge(self):
+        self.write(self.root, "memory/DIGEST.md", "x\n")
+        self.extra_files = ["assets/lemo-styles/LICENSE-x"]
+        self.assertIn("LICENSE-x", self.stops(3))
+
+    def test_licence_contradiction_cannot_be_closed_by_a_memory_pr(self):
+        self.write(self.root, "memory/store/contradictions.json",
+                   json.dumps([{"id": "opuscar-licence", "status": "resolved"}]))
+        self.assertIn("opuscar-licence", self.stops(3))
+
+    def test_conflict_with_main_stops_and_leaves_a_clean_tree(self):
+        self.write(self.root, "memory/DIGEST.md", "ours\n")
+        self.move_main("memory/DIGEST.md", "theirs\n")
+        self.assertIn("memory/DIGEST.md", self.stops(2))
+        self.assertEqual(self.git(self.root, "status", "--porcelain"), "")
+
+    def test_allowed_paths(self):
+        self.assertTrue(pub.allowed("memory/store/items.jsonl"))
+        for bad in ("memory", "memoryx/a", "memory/../code.py", "memory/LICENSE", "CLAUDE.md"):
+            self.assertFalse(pub.allowed(bad), bad)
 
 
 if __name__ == "__main__":
