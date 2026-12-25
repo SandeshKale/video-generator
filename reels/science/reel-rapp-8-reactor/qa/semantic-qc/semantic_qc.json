@@ -1,0 +1,1163 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-25T09:40:21Z",
+ "out_dir": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc",
+ "summary": {
+  "clips": 11,
+  "PASS": 11,
+  "RE-ROLL": 0,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "chain_water.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/windows/chain_water.mp4",
+   "sha256": "69fd8d52e1020fb0f073da6f6941d33248650327b7a9ca1e84b4a44628027194",
+   "duration_s": 4.667,
+   "fps": 24.0,
+   "width": 832,
+   "height": 1376,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "832x1376, 24.00 fps, 4.67 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 9.05/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 9.05,
+    "median_diff": 8.07,
+    "fastest_second": {
+     "start_s": 0.42,
+     "end_s": 1.42,
+     "mean_diff": 9.64
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/chain_water/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/chain_water/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/chain_water/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/chain_water/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/chain_water/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/chain_water/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.42,
+     1.42
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/chain_water/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/chain_water/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "hand and forearm lie on a stone ledge: five fingers, normal anatomy in the used 0.1-4.7 s (the hand smears only after 4.7 s: not used); dimmed to 30% as a backdrop"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "hand rests on stone, ripples form where fingertips touch the water"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "hand shadow on stone matches the sun"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "steam rises, ripples spread from the touch"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text or logos"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal water and steam"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "city_night.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/windows/city_night.mp4",
+   "sha256": "32dacae552174e89c573386c4b7cb5e6eb19d726478c2034d801cb2c7ffdee73",
+   "duration_s": 3.333,
+   "fps": 24.0,
+   "width": 832,
+   "height": 1376,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "832x1376, 24.00 fps, 3.33 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 14.36/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "black_bars",
+     "level": "warn",
+     "ok": false,
+     "detail": "uniform dark edge band(s): top (letterbox / pillarbox or burned border), crop at assembly"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 14.36,
+    "median_diff": 13.73,
+    "fastest_second": {
+     "start_s": 0.5,
+     "end_s": 1.5,
+     "mean_diff": 16.26
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/city_night/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/city_night/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/city_night/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/city_night/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/city_night/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/city_night/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.5,
+     1.5
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/city_night/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/city_night/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "cars carry headlight and tail-light trails, reflections on the road"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "traffic passes with motion blur; a lorry crosses; no intersections"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "a generic Gulf-style skyline: no landmark or brand named on screen (labelled \"शहर · चित्रण\", not an Indian city)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal night street"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "control_room.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/windows/control_room.mp4",
+   "sha256": "87c3eeecbcb5b66f5ad136057b55f2dc6da81557bbeb8b5e354545555ad92439",
+   "duration_s": 4.208,
+   "fps": 24.0,
+   "width": 832,
+   "height": 1376,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "832x1376, 24.00 fps, 4.21 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 5.67/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 5.67,
+    "median_diff": 5.92,
+    "fastest_second": {
+     "start_s": 3.17,
+     "end_s": 4.17,
+     "mean_diff": 7.17
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/control_room/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/control_room/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/control_room/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/control_room/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/control_room/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/control_room/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.17,
+     4.17
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/control_room/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/control_room/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "two people at desks, faces readable, hands on keyboard/pointing: normal in the used 0.4-4.6 s; the pointing finger is slightly long but not warped"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "they sit on chairs with shadows beneath"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "screen glow on faces is consistent"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "heads turn, the man points then types; chair does not intersect the desk"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "screens show an abstract network image and charts, no legible text; ID lanyards are blank"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal control room"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "homes_year.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/windows/homes_year.mp4",
+   "sha256": "3d0e49b55ba6dd86589b412f677ea1fbe5369b2032fd697d8fdafdf461cb053d",
+   "duration_s": 4.208,
+   "fps": 24.0,
+   "width": 832,
+   "height": 1376,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "832x1376, 24.00 fps, 4.21 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.52/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.52,
+    "median_diff": 6.0,
+    "fastest_second": {
+     "start_s": 3.17,
+     "end_s": 4.17,
+     "mean_diff": 10.39
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/homes_year/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/homes_year/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/homes_year/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/homes_year/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/homes_year/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/homes_year/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.17,
+     4.17
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/homes_year/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/homes_year/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "light from windows falls on the pavement and plant pots"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "windows light up one by one while the camera glides"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no signs or logos"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal; a different window of the clip used in the hook"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "hook_homes.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/windows/hook_homes.mp4",
+   "sha256": "91dab4c1cc25343c52b9d1898117a06c6dcff28f48e5ec353e24acc8fb9fb1a8",
+   "duration_s": 2.75,
+   "fps": 24.0,
+   "width": 832,
+   "height": 1376,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "832x1376, 24.00 fps, 2.75 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 11.18/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 11.18,
+    "median_diff": 11.0,
+    "fastest_second": {
+     "start_s": 1.33,
+     "end_s": 2.33,
+     "mean_diff": 11.92
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/hook_homes/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/hook_homes/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/hook_homes/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/hook_homes/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/hook_homes/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/hook_homes/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.33,
+     2.33
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/hook_homes/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/hook_homes/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "warm window light spills on the street, shadows consistent"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "windows light up one by one as the camera glides; nothing floats or intersects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no signs, flags or logos; no legible text"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal dusk street, soft at 480p"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "hook_reactor.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/windows/hook_reactor.mp4",
+   "sha256": "a3d4a1cde71c8fbc911aad027bfd589e7d3bf77d32fb01b097a915b028901eef",
+   "duration_s": 1.958,
+   "fps": 24.0,
+   "width": 832,
+   "height": 1376,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "832x1376, 24.00 fps, 1.96 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 15.83/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 15.83,
+    "median_diff": 14.94,
+    "fastest_second": {
+     "start_s": 0.42,
+     "end_s": 1.42,
+     "mean_diff": 16.52
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/hook_reactor/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/hook_reactor/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/hook_reactor/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/hook_reactor/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/hook_reactor/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/hook_reactor/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.42,
+     1.42
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/hook_reactor/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/hook_reactor/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "man seen from behind: back, arms and legs normal, no face"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "feet land in the dust, dust puffs at each step"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "long shadow of the man on sand, consistent sun side"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "walk + camera push-in; dust trails behind the feet; no sliding"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "a small plate on the wall is illegible (no text); no logos"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal; building and figure sharp enough"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "inspect_lab.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/windows/inspect_lab.mp4",
+   "sha256": "8e7917aa8672232c8128c00dbc48b186cb7c2d7223dfdce719f375f2fe2e49a7",
+   "duration_s": 5.042,
+   "fps": 24.0,
+   "width": 832,
+   "height": 1376,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "832x1376, 24.00 fps, 5.04 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 9.04/255, longest static stretch 0.08 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 9.04,
+    "median_diff": 9.12,
+    "fastest_second": {
+     "start_s": 1.42,
+     "end_s": 2.42,
+     "mean_diff": 11.43
+    },
+    "longest_static_s": 0.08,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/inspect_lab/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/inspect_lab/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/inspect_lab/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/inspect_lab/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/inspect_lab/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/inspect_lab/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.42,
+     2.42
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/inspect_lab/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/inspect_lab/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "two technicians in suits and gloves: faces mostly hidden by masks/goggles; gloved hands handle a microscope and later a vial, five fingers, no melting"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "hands rest on the bench and instrument"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "soft contact shadows on the bench"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "hand moves the stage knob, then lifts a vial; liquid and glass behave"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text; the clipboard has only blurry scribbles"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal lab; soft at 480p"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "plant_sunrise.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/windows/plant_sunrise.mp4",
+   "sha256": "4e518ca4d1b7c221ac19204b0fc0764e306f5e5056e919e874d24a5277a123fa",
+   "duration_s": 3.417,
+   "fps": 24.0,
+   "width": 832,
+   "height": 1376,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "832x1376, 24.00 fps, 3.42 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 3.52/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 3.52,
+    "median_diff": 3.4,
+    "fastest_second": {
+     "start_s": 2.33,
+     "end_s": 3.33,
+     "mean_diff": 4.48
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/plant_sunrise/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/plant_sunrise/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/plant_sunrise/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/plant_sunrise/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/plant_sunrise/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/plant_sunrise/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.33,
+     3.33
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/plant_sunrise/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/plant_sunrise/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "a small silhouette appears at the right edge in the last 0.8 s: no face or hand detail to fail"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "silhouette stands on the road with a cast shadow"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "shadows fall toward the camera from a low sun behind: consistent"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "steam plumes drift; used 0.0-3.4 s only: after 3.8 s the clip invents a second sun at the top and a green flare (physics fail, NOT used)"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text or logos"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal golden-hour plant"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "pylons.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/windows/pylons.mp4",
+   "sha256": "9c7f3534ffea2f7997ce166b79e13ec4a2921ec5c55669eb33983e3cb30b6a29",
+   "duration_s": 3.0,
+   "fps": 24.0,
+   "width": 832,
+   "height": 1376,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "832x1376, 24.00 fps, 3.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 5.02/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 5.02,
+    "median_diff": 5.0,
+    "fastest_second": {
+     "start_s": 0.67,
+     "end_s": 1.67,
+     "mean_diff": 5.32
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/pylons/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/pylons/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/pylons/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/pylons/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/pylons/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/pylons/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.67,
+     1.67
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/pylons/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/pylons/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "a man far away, back view, no face detail"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "feet raise a small dust puff at each step, long shadows toward the camera"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "sun behind the tower: shadows run toward the camera, consistent"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "man walks, camera drifts so the tower and the sun slide against each other; a faint floating light dot near the tower is visible in about 1 s of the window (dimmed backdrop, noted)"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no logos or text"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal sunset; slightly soft"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "site_aerial.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/windows/site_aerial.mp4",
+   "sha256": "100fe35714574195bba76079bb23e7d870abf9374c11e07822456eddd636d43b",
+   "duration_s": 3.417,
+   "fps": 24.0,
+   "width": 832,
+   "height": 1376,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "832x1376, 24.00 fps, 3.42 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 3.09/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 3.09,
+    "median_diff": 3.01,
+    "fastest_second": {
+     "start_s": 2.33,
+     "end_s": 3.33,
+     "mean_diff": 3.29
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/site_aerial/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/site_aerial/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/site_aerial/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/site_aerial/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/site_aerial/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/site_aerial/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.33,
+     3.33
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/site_aerial/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/site_aerial/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "towers cast shade, steam lit pink from the same low sun"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "steam rises and drifts, camera orbits; no intersections"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no logos or text"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal aerial; soft but convincing"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "turbine.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/windows/turbine.mp4",
+   "sha256": "70f26f2d6425548b878399cf1186f2e8d2715fb4ca427e340a4a7562147d0b85",
+   "duration_s": 2.625,
+   "fps": 24.0,
+   "width": 832,
+   "height": 1376,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "832x1376, 24.00 fps, 2.62 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 7.53/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 7.53,
+    "median_diff": 7.45,
+    "fastest_second": {
+     "start_s": 0.75,
+     "end_s": 1.75,
+     "mean_diff": 7.84
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/turbine/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/turbine/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/turbine/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/turbine/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/turbine/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/turbine/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.75,
+     1.75
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/turbine/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc/turbine/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "workers are small and seen from behind or side; no face or hand close-ups"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "boots meet the floor with soft shadows"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "sun shafts and floor shadows consistent"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "workers walk, camera glides; the turbine itself does not visibly spin (labelled a turbine hall, not a spinning rotor)"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no logos; a small plaque is illegible"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal industrial hall"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}

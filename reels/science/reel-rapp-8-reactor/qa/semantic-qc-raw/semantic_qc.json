@@ -1,0 +1,705 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-25T09:30:34Z",
+ "out_dir": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw",
+ "summary": {
+  "clips": 10,
+  "PASS": 0,
+  "RE-ROLL": 0,
+  "PENDING_REVIEW": 10
+ },
+ "results": [
+  {
+   "clip": "shot02.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/clips/raw/shot02.mp4",
+   "sha256": "69418693a25fc05e30962928fa6a4570765ec94cce43223f1a0bdbc3e47d2685",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 3.15/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 3.15,
+    "median_diff": 2.79,
+    "fastest_second": {
+     "start_s": 3.5,
+     "end_s": 4.5,
+     "mean_diff": 3.45
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot02/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot02/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot02/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot02/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot02/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot02/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.5,
+     4.5
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot02/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot02/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot03.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/clips/raw/shot03.mp4",
+   "sha256": "76f5fbd39e1c97a98a4661f297fda9f35a31e1cca708fb0e042e8bdf60f3aaec",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 11.47/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 11.47,
+    "median_diff": 10.96,
+    "fastest_second": {
+     "start_s": 4.5,
+     "end_s": 5.5,
+     "mean_diff": 15.97
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot03/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot03/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot03/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot03/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot03/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot03/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.5,
+     5.5
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot03/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot03/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot04.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/clips/raw/shot04.mp4",
+   "sha256": "6459dec24c942fb312f8cd3f9cc8c8567baeb90aa04221f3380f76c2a1a497de",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 5.16/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "black_bars",
+     "level": "warn",
+     "ok": false,
+     "detail": "uniform dark edge band(s): bottom (letterbox / pillarbox or burned border), crop at assembly"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 5.16,
+    "median_diff": 5.44,
+    "fastest_second": {
+     "start_s": 3.58,
+     "end_s": 4.58,
+     "mean_diff": 6.73
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot04/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot04/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot04/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot04/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot04/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot04/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.58,
+     4.58
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot04/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot04/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot05.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/clips/raw/shot05.mp4",
+   "sha256": "2ba482d0a6fe083b7c31ae1fa3cda7af34048dcb994b7dbd9976a93e070ac6f0",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 7.02/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 7.02,
+    "median_diff": 6.91,
+    "fastest_second": {
+     "start_s": 3.0,
+     "end_s": 4.0,
+     "mean_diff": 7.46
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot05/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot05/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot05/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot05/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot05/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot05/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.0,
+     4.0
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot05/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot05/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot06.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/clips/raw/shot06.mp4",
+   "sha256": "9e7af4067b8e02c78e62f5df9ec001e74db256bb77345c1cf035852a055ba001",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.77/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.77,
+    "median_diff": 4.71,
+    "fastest_second": {
+     "start_s": 1.08,
+     "end_s": 2.08,
+     "mean_diff": 5.36
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot06/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot06/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot06/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot06/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot06/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot06/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.08,
+     2.08
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot06/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot06/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot07.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/clips/raw/shot07.mp4",
+   "sha256": "ba6d01b9e3d71629714a225edea5f0eab2b4e6b06913dadf1a31bf4c628c6ecb",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 7.72/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 7.72,
+    "median_diff": 7.97,
+    "fastest_second": {
+     "start_s": 4.67,
+     "end_s": 5.67,
+     "mean_diff": 11.42
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot07/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot07/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot07/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot07/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot07/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot07/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.67,
+     5.67
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot07/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot07/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot08.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/clips/raw/shot08.mp4",
+   "sha256": "87e587a198ea1df06b099f470844f6471f9e93f8b547ef2ba2bcdb3ab3102fdd",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.49/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.49,
+    "median_diff": 7.64,
+    "fastest_second": {
+     "start_s": 0.5,
+     "end_s": 1.5,
+     "mean_diff": 9.15
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot08/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot08/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot08/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot08/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot08/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot08/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.5,
+     1.5
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot08/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot08/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot09.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/clips/raw/shot09.mp4",
+   "sha256": "18b18b027e7cd1223423cb9e2aa5d394929d145afcb54e07f7aa0cb84adb1d31",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.35/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.35,
+    "median_diff": 8.14,
+    "fastest_second": {
+     "start_s": 2.0,
+     "end_s": 3.0,
+     "mean_diff": 11.03
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot09/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot09/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot09/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot09/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot09/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot09/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.0,
+     3.0
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot09/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot09/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot10.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/clips/raw/shot10.mp4",
+   "sha256": "e0270d52dcdeafce748a4005697cda9ba298d608ca5334ef5afbe9e941e64d3e",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 14.10/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "black_bars",
+     "level": "warn",
+     "ok": false,
+     "detail": "uniform dark edge band(s): top (letterbox / pillarbox or burned border), crop at assembly"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 14.1,
+    "median_diff": 13.48,
+    "fastest_second": {
+     "start_s": 2.33,
+     "end_s": 3.33,
+     "mean_diff": 17.27
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot10/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot10/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot10/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot10/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot10/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot10/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.33,
+     3.33
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot10/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot10/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot11.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/clips/raw/shot11.mp4",
+   "sha256": "04fc14897c150dcbd0841001b303b73e6ca70d8fbad59c14eb312ddbbfd7ad5f",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 3.69/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 3.69,
+    "median_diff": 3.58,
+    "fastest_second": {
+     "start_s": 2.75,
+     "end_s": 3.75,
+     "mean_diff": 4.76
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot11/start.png",
+    "mid": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot11/mid.png",
+    "end": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot11/end.png",
+    "fast": [
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot11/fast_1.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot11/fast_2.png",
+     "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot11/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.75,
+     3.75
+    ]
+   },
+   "contact_sheet": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot11/contact-sheet.png",
+   "review_prompt": "/tmp/claude-0/s/697901682895/scratchpad/rapp/reels/science/reel-rapp-8-reactor/qa/semantic-qc-raw/shot11/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  }
+ ]
+}

@@ -96,7 +96,7 @@ for c in CUTS: put(sfx, fx['tap'], c, .14); put(sfx, lp(fx['whoosh'], 3000), c -
 ve = uniform_filter1d(np.abs(voice), int(.05 * SR)); act = (ve > ve.max() * .03).astype('float32'); la = int(.12 * SR); act = np.maximum(act, np.concatenate([act[la:], np.zeros(la, 'float32')]))
 def _sh(x, n): return np.concatenate([x[n:], np.zeros(n, 'float32')]) if n > 0 else np.concatenate([np.zeros(-n, 'float32'), x[:n]])
 act_d = np.maximum.reduce([act, _sh(act, int(.12 * SR)), _sh(act, int(.25 * SR)), _sh(act, -int(.12 * SR))])   # duck starts 0.25 s before a word and holds 0.12 s after
-m_act = uniform_filter1d(act_d, int(.14 * SR)); duck = 1 - float(os.environ.get("DUCK", ".62")) * m_act; dk = np.where(np.arange(N) / SR > DUR - 1.0, 1.0, duck).astype('float32'); bedL = (musL - .7 * band(musL, 1200, 4500) * m_act) * dk; bedR = (musR - .7 * band(musR, 1200, 4500) * m_act) * dk; bed = (bedL + bedR) / 2
+m_act = uniform_filter1d(act_d, int(.14 * SR)); duck = 1 - float(os.environ.get("DUCK", ".8")) * m_act; dk = np.where(np.arange(N) / SR > DUR - 1.0, 1.0, duck).astype('float32'); bedL = (musL - .7 * band(musL, 1200, 4500) * m_act) * dk; bedR = (musR - .7 * band(musR, 1200, 4500) * m_act) * dk; bed = (bedL + bedR) / 2
 # stereo width (earshot: nearly mono): a decorrelated, high-passed 17 ms copy of the bed goes +side on L, -side on R
 _side = np.concatenate([np.zeros(int(.017 * SR), 'float32'), bed[:-int(.017 * SR)]]); _side = _side - lp(_side, 400); bedL = bedL + .55 * _side; bedR = bedR - .55 * _side
 sfx_d = sfx * (1 - .97 * uniform_filter1d(act_d, int(.06 * SR)))   # SFX also duck 0.25 s ahead of a word (cut whooshes must not touch a first syllable)

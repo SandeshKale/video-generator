@@ -1,0 +1,3 @@
+qa/earshot/*.wav
+qa/windows/
+qa/semantic-qc/*/frames

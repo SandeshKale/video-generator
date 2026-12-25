@@ -1,0 +1,453 @@
+{
+ "chain_water.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+  "sha256": "69fd8d52e1020fb0f073da6f6941d33248650327b7a9ca1e84b4a44628027194",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "hand and forearm lie on a stone ledge: five fingers, normal anatomy in the used 0.1-4.7 s (the hand smears only after 4.7 s: not used); dimmed to 30% as a backdrop"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "hand rests on stone, ripples form where fingertips touch the water"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "hand shadow on stone matches the sun"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "steam rises, ripples spread from the touch"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text or logos"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "photoreal water and steam"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+   }
+  }
+ },
+ "city_night.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+  "sha256": "32dacae552174e89c573386c4b7cb5e6eb19d726478c2034d801cb2c7ffdee73",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "cars carry headlight and tail-light trails, reflections on the road"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "traffic passes with motion blur; a lorry crosses; no intersections"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "a generic Gulf-style skyline: no landmark or brand named on screen (labelled \"शहर · चित्रण\", not an Indian city)"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "photoreal night street"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+   }
+  }
+ },
+ "control_room.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+  "sha256": "87c3eeecbcb5b66f5ad136057b55f2dc6da81557bbeb8b5e354545555ad92439",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "two people at desks, faces readable, hands on keyboard/pointing: normal in the used 0.4-4.6 s; the pointing finger is slightly long but not warped"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "they sit on chairs with shadows beneath"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "screen glow on faces is consistent"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "heads turn, the man points then types; chair does not intersect the desk"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "screens show an abstract network image and charts, no legible text; ID lanyards are blank"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "photoreal control room"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+   }
+  }
+ },
+ "homes_year.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+  "sha256": "3d0e49b55ba6dd86589b412f677ea1fbe5369b2032fd697d8fdafdf461cb053d",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "light from windows falls on the pavement and plant pots"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "windows light up one by one while the camera glides"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no signs or logos"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "photoreal; a different window of the clip used in the hook"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+   }
+  }
+ },
+ "hook_homes.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+  "sha256": "91dab4c1cc25343c52b9d1898117a06c6dcff28f48e5ec353e24acc8fb9fb1a8",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "warm window light spills on the street, shadows consistent"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "windows light up one by one as the camera glides; nothing floats or intersects"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no signs, flags or logos; no legible text"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "photoreal dusk street, soft at 480p"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+   }
+  }
+ },
+ "hook_reactor.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+  "sha256": "a3d4a1cde71c8fbc911aad027bfd589e7d3bf77d32fb01b097a915b028901eef",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "man seen from behind: back, arms and legs normal, no face"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "feet land in the dust, dust puffs at each step"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "long shadow of the man on sand, consistent sun side"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "walk + camera push-in; dust trails behind the feet; no sliding"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "a small plate on the wall is illegible (no text); no logos"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "photoreal; building and figure sharp enough"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+   }
+  }
+ },
+ "inspect_lab.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+  "sha256": "8e7917aa8672232c8128c00dbc48b186cb7c2d7223dfdce719f375f2fe2e49a7",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "two technicians in suits and gloves: faces mostly hidden by masks/goggles; gloved hands handle a microscope and later a vial, five fingers, no melting"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "hands rest on the bench and instrument"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "soft contact shadows on the bench"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "hand moves the stage knob, then lifts a vial; liquid and glass behave"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text; the clipboard has only blurry scribbles"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "photoreal lab; soft at 480p"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+   }
+  }
+ },
+ "plant_sunrise.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+  "sha256": "4e518ca4d1b7c221ac19204b0fc0764e306f5e5056e919e874d24a5277a123fa",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "a small silhouette appears at the right edge in the last 0.8 s: no face or hand detail to fail"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "silhouette stands on the road with a cast shadow"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "shadows fall toward the camera from a low sun behind: consistent"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "steam plumes drift; used 0.0-3.4 s only: after 3.8 s the clip invents a second sun at the top and a green flare (physics fail, NOT used)"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text or logos"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "photoreal golden-hour plant"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+   }
+  }
+ },
+ "pylons.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+  "sha256": "9c7f3534ffea2f7997ce166b79e13ec4a2921ec5c55669eb33983e3cb30b6a29",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "a man far away, back view, no face detail"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "feet raise a small dust puff at each step, long shadows toward the camera"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "sun behind the tower: shadows run toward the camera, consistent"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "man walks, camera drifts so the tower and the sun slide against each other; a faint floating light dot near the tower is visible in about 1 s of the window (dimmed backdrop, noted)"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no logos or text"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "photoreal sunset; slightly soft"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+   }
+  }
+ },
+ "site_aerial.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+  "sha256": "100fe35714574195bba76079bb23e7d870abf9374c11e07822456eddd636d43b",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "towers cast shade, steam lit pink from the same low sun"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "steam rises and drifts, camera orbits; no intersections"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no logos or text"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "photoreal aerial; soft but convincing"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+   }
+  }
+ },
+ "turbine.mp4": {
+  "reviewer": "Claude build session self-review (NOT independent; no subagents this round): viewed contact sheets (start/mid/end + fastest second) of the raw clip and 5-frame strips of the used window",
+  "sha256": "70f26f2d6425548b878399cf1186f2e8d2715fb4ca427e340a4a7562147d0b85",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "workers are small and seen from behind or side; no face or hand close-ups"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "boots meet the floor with soft shadows"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "sun shafts and floor shadows consistent"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "workers walk, camera glides; the turbine itself does not visibly spin (labelled a turbine hall, not a spinning rotor)"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no logos; a small plaque is illegible"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "photoreal industrial hall"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "no morphing seen in the used window; buildings, bodies and plumes keep their shape"
+   }
+  }
+ }
+}

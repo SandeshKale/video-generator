@@ -22,7 +22,7 @@ Previous Hindi reel in this repo: `reel-hanuman-chalisa-sun-distance` (video cli
 | 44.6-50.4 | ग्रिड के नुकसान से पहले की गिनती, फिर भी लाखों घर; दोस्त को भेजिए | power line with lost packets, recap card, "भेजिए" | caveat + send prompt |
 | 51.0-55.1 | लाइक, शेयर, सब्सक्राइब, nerdlogic.co; पूरा साल, सात सेकंड | profile photo, LIKE · SHARE · SUBSCRIBE, loop echo ring | CTA |
 
-Asset families (≥5): (1) real photography (Commons, NASA, Unsplash) with Ken Burns, (2) bespoke SVG/DOM data objects, (3) kinetic type and odometers, (4) NASA Black Marble map composite with a located pin, (5) cloned voice + room-tone pause design, (6) earshot SFX + synth score. 3D and mocap were not used (no suitable asset for a reactor; see notes).
+Asset families (≥5): (1) **AI-generated video footage** (Grok Imagine, 10 clips / 11 windows, all gated by `semantic_clip_qc.py`, tagged on screen "AI वीडियो · चित्रण"), (2) bespoke SVG/DOM data objects (365-day strip, gauge, bars, odometer, neutron cascade), (3) kinetic type and counters, (4) NASA Black Marble map (real data, the one still-image scene), (5) cloned voice + room-tone pause design, (6) earshot SFX + synth score. The earlier photo-with-Ken-Burns scenes (bulb, dam, model, Kakrapar, city, meter) were replaced by the footage windows on 25 Dec.
 
 ## Facts and honesty
 Ledger: `research/sources.md` (tiers, calculation, sensitivity). Everything voiced is tier B (secondary reports of NPCIL/WNN/PIB/Wikipedia/Data for India); the primary pages should be opened once before posting. The reel never says RAPP-8 is generating power. Diagram scenes are labelled as illustrations. Voice: AI clone of the creator's voice.
@@ -30,3 +30,6 @@ Ledger: `research/sources.md` (tiers, calculation, sensitivity). Everything voic
 ## Notes
 - The scene-change cadence is ~3.4 s average (15 cuts in 51 s); the longest hold is the chain-reaction cascade (5.6 s), which keeps moving.
 - "7 सेकंड" = 1,200 kWh ÷ 630,000 kW = 6.86 s at full net power; the top meter runs this in real time.
+
+## Build 25 Dec 2026 — footage pass (branch `claude/rapp-8-reactor-clips`)
+The creator generated all ten clips (shot02–shot11) from `GROK-PROMPTS.md`. Mapping and windows: `qa/used-windows.json`; gate record: `qa/semantic-qc.md`. Photos are gone from every scene except the NASA map; audio, voice and timing are unchanged from the 7th review build; the mix is re-run with `DUCK=.8` (voice over music+SFX median 23.7 dB, min 13.4 dB). Not auditioned.

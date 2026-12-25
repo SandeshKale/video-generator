@@ -1,0 +1,79 @@
+{
+ "hook_homes": {
+  "clip": "shot07",
+  "t0": 3.3,
+  "len": 2.7,
+  "scene": "1A hook (0-2.64 s)",
+  "note": "houses lighting up at dusk"
+ },
+ "hook_reactor": {
+  "clip": "shot03",
+  "t0": 4.1,
+  "len": 1.9,
+  "scene": "1B stopwatch (2.64-4.36 s)",
+  "note": "man walks toward the reactor building, camera pushes in"
+ },
+ "site_aerial": {
+  "clip": "shot02",
+  "t0": 0.4,
+  "len": 3.4,
+  "scene": "2A name+place (4.36-7.37 s)",
+  "note": "aerial cooling towers, steam"
+ },
+ "chain_water": {
+  "clip": "shot08",
+  "t0": 0.1,
+  "len": 4.6,
+  "scene": "2B chain reaction backdrop (7.37-11.84 s)",
+  "note": "steaming water channel, dimmed backdrop; clip end 4.7-6.0 s (hand smear) NOT used"
+ },
+ "turbine": {
+  "clip": "shot05",
+  "t0": 0.9,
+  "len": 2.6,
+  "scene": "3A (11.84-14.02 s)",
+  "note": "turbine hall, workers walking"
+ },
+ "plant_sunrise": {
+  "clip": "shot11",
+  "t0": 0.0,
+  "len": 3.4,
+  "scene": "3B (14.02-17.11 s)",
+  "note": "plant at sunrise; clip 3.8-6.0 s (second sun + green flare) NOT used"
+ },
+ "city_night": {
+  "clip": "shot10",
+  "t0": 1.9,
+  "len": 3.3,
+  "scene": "4 question (17.11-20.2 s)",
+  "note": "night skyline, traffic trails"
+ },
+ "inspect_lab": {
+  "clip": "shot09",
+  "t0": 0.6,
+  "len": 5.0,
+  "scene": "5A backdrop (20.2-24.88 s)",
+  "note": "technicians inspecting equipment, dimmed backdrop"
+ },
+ "control_room": {
+  "clip": "shot04",
+  "t0": 0.4,
+  "len": 4.2,
+  "scene": "5B backdrop (24.88-28.77 s)",
+  "note": "engineers at screens, dimmed backdrop"
+ },
+ "homes_year": {
+  "clip": "shot07",
+  "t0": 0.0,
+  "len": 4.2,
+  "scene": "7 average home backdrop (35.94-39.9 s)",
+  "note": "different window of the same clip as the hook"
+ },
+ "pylons": {
+  "clip": "shot06",
+  "t0": 0.4,
+  "len": 3.0,
+  "scene": "9A grid losses backdrop (44.07-46.4 s)",
+  "note": "transmission tower at sunset, dimmed backdrop"
+ }
+}
