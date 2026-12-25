@@ -129,7 +129,7 @@ shot(function () { return t1b; }, function () { return gs('g2'); }, function (el
   var ring = S('circle', { cx: 540, cy: 960, r: 210, fill: 'none', stroke: C.amb, 'stroke-width': 26, 'stroke-linecap': 'round', transform: 'rotate(-90 540 960)', 'stroke-dasharray': '0 2000' }, sv);
   var num = D('ctr', 'position:absolute;left:390px;width:300px;top:880px;font:700 150px/1 Teko;color:#F3EEE4', '', el);
   var lb = D('lbl ctr', 'left:150px;width:768px;top:1206px', 'पूरी ताकत पर: 1,200 kWh ÷ 6,30,000 kW ≈ 6.9 s', el); lb.style.fontSize = '27px'; lb.style.color = '#F3EEE4';
-  var idl = D('lbl ctr', 'left:150px;width:768px;top:1252px;color:#FFB443;font-size:25px;background:rgba(10,19,17,.92);padding:6px 8px;width:768px;text-align:center;white-space:nowrap', 'AI वीडियो · चित्रण · यह RAPP-8 नहीं<br><span style="font-size:19px;color:#B9CCC6">' + kcr + '</span>', el); idl.setAttribute('data-ov', '1');
+  var idl = D('lbl ctr', 'left:150px;width:768px;top:1252px;color:#FFB443;font-size:25px;background:rgba(10,19,17,.92);padding:6px 8px;width:768px;text-align:center;white-space:nowrap', 'AI वीडियो · चित्रण · यह RAPP-8 नहीं<br><span style="font-size:22px;color:#B9CCC6">' + kcr + '</span>', el); idl.setAttribute('data-ov', '1');
   return function (t) { kbAt(p, t, t1b, gs('g2')); op(eb, 1); pop(h, t, t1b - .05); pop(big, t, wt('g1', 10) - .1, 20); var x = clamp(t / 6.857, 0, 1); set(ring, { 'stroke-dasharray': (2 * Math.PI * 210 * x) + ' 2000' }); num.textContent = Math.min(t, 6.857).toFixed(1); pop(lb, t, t1b + .3); pop(idl, t, t1b + .5); };
 });
 // 2A name + place
@@ -144,7 +144,7 @@ shot(function () { return gs('g2'); }, function () { return t2b; }, function (el
   var pin = D('', 'position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#2EE6C5;box-shadow:0 0 0 6px rgba(46,230,197,.3),0 0 22px #2EE6C5', '', mapw); pin.style.left = (-60 + 437 * 600 / 1502 - 12) + 'px'; pin.style.top = (-110 + 574 * 600 / 1502 - 12) + 'px';
   var tag = D('chip', 'left:150px;top:1290px;font-size:44px', 'रावतभाटा · ज़िला चित्तौड़गढ़', el);
   var dl = D('lbl', 'left:150px;top:1168px;color:#F3EEE4;background:rgba(10,19,17,.82);padding:4px 10px', '', el); dl.setAttribute('data-ov', '1'); dl.style.display = 'none';
-  var ml = D('', 'position:absolute;left:0;bottom:0;width:100%;background:rgba(10,19,17,.85);font:600 17px/1.5 Plex,NotoD;color:#9DB3AC;padding:2px 8px', 'NASA Black Marble · रात की रोशनी', mapw);
+  var ml = D('', 'position:absolute;left:0;bottom:0;width:100%;background:rgba(10,19,17,.85);font:600 22px/1.35 Plex,NotoD;color:#9DB3AC;padding:2px 8px', 'NASA Black Marble · रात की रोशनी', mapw);
   return function (t) { var a = gs('g2'); kbAt(p, t, a, t2b); pop(eb, t, a); pop(nm, t, a + .05, 40); pop(sub, t, a + .25); pop(mapw, t, wt('g2', 2) - .2); pin.style.transform = 'scale(' + (1 + .25 * Math.sin(t * 6)) + ')'; pop(tag, t, wt('g2', 2)); pop(dl, t, a + .4); };
 });
 // 2B first criticality: chain reaction
