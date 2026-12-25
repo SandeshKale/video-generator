@@ -53,7 +53,7 @@ function eio(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 
 function back(x) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
 var Gm = {}, Vg = {}; T.groups.forEach(function (g) { Vg[g.id] = g; });
 // shots are made of one or two voice groups (v1..v17)
-var SM = { g1: ['v1', 'v2'], g2: ['v3', 'v4'], g3: ['v5', 'v6'], g4: ['v7', 'v8'], g5: ['v9', 'v10'], g6: ['v11'], g7: ['v12'], g8: ['v13'], g9: ['v14'], g10: ['v15'], g11: ['v16'], g12: ['v17'] };
+var SM = { g1: ['v1', 'v2'], g2: ['v3', 'v4'], g3: ['v5', 'v6'], g4: ['v7', 'v8'], g5: ['v9'], g6: ['v11'], g7: ['v12'], g8: ['v13'], g9: ['v14'], g10: ['v15'], g11: ['v16'], g12: ['v17'] };
 Object.keys(SM).forEach(function (k) { var gg = SM[k].map(function (id) { return Vg[id]; }); Gm[k] = { id: k, start: gg[0].start, end: gg[gg.length - 1].end, words: [].concat.apply([], gg.map(function (g) { return g.words; })) }; });
 function gs(id) { return Gm[id].start; } function ge(id) { return Gm[id].end; }
 function wk(id, sub, n) { var w = Gm[id].words, k = n || 0; for (var i = 0; i < w.length; i++) if (w[i][0].indexOf(sub) >= 0) { if (k === 0) return w[i][1]; k--; } window.__miss.push(id + ':' + sub); return Gm[id].start + .5; }
@@ -92,8 +92,8 @@ function head(par, html, y) { return D('hd', 'top:' + (y || 336) + 'px', html, p
 // ---------- shot boundaries come from the voice: a cut sits in the middle of the pause between two groups ----------
 var IDS = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9', 'g10', 'g11', 'g12'];
 function A(i) { return i === 0 ? 0 : (ge(IDS[i - 1]) + gs(IDS[i])) / 2; }
-function B(i) { return i === 11 ? 57 : A(i + 1); }
-var FT = [['01', 0, 6.0], ['02', 1.0, 6.0], ['11', 0, 5.6], ['05', 0, 6.0], ['10', 0, 6.0], ['12', .8, 5.2], ['06', .4, 5.2], ['03', .6, 5.6], ['08', 2.3, 6.0], ['09', 0, 3.6], ['07', 0, 2.9], ['07', 3.0, 5.9]];
+function B(i) { return i === 11 ? 55.7 : A(i + 1); }
+var FT = [['01', 0, 6.0], ['02', 1.0, 6.0], ['11', 0, 5.6], ['05', 0, 6.0], ['10', 0, 6.0], ['12', .8, 5.2], ['06', .4, 5.2], ['03', .6, 5.6], ['08', 2.3, 6.0], ['09', 0, 3.6], ['07', 1.6, 3.0], ['07', 2.9, 6.04]];
 var DIM = [.34, .3, .36, .3, .34, .3, .34, .24, .3, .26, .34, .36];
 function fshot(i, build, o) {
   return shot(function () { return A(i); }, function () { return B(i); }, function (el, s) {
@@ -223,16 +223,16 @@ fshot(11, function (el, s) {
   var row = D('', 'position:absolute;left:150px;top:700px;width:768px;text-align:center', '', el, true), bs = ['LIKE', 'SHARE', 'SUBSCRIBE'].map(function (x) { return D('btn', 'transform:scale(0)', x, row); });
   return function (t) { var g = 'g12'; popS(bs[0], t, wk(g, 'लाइक')); popS(bs[1], t, wk(g, 'शेयर')); popS(bs[2], t, wk(g, 'सब्सक्राइब')); bs.forEach(function (b, i) { b.classList.toggle('on', t > [wk(g, 'लाइक'), wk(g, 'शेयर'), wk(g, 'सब्सक्राइब')][i] + .15 && t < ge(g) + .6); }); };
 }, { pos: '50% 50%', sat: .8 });
-// 13 END CARD (57-60 s)
-shot(57, 60.5, function (el, s) {
+// 13 END CARD (55.7-60 s)
+shot(55.7, 60.5, function (el, s) {
   D('', 'position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 40%,#2A1D10 0%,#0B0A0C 70%)', '', el, true);
   var em = []; for (var i = 0; i < 46; i++) em.push(D('', 'position:absolute;width:6px;height:6px;border-radius:50%;background:#F2B95A', '', el, true));
   var ring = D('', 'position:absolute;left:380px;top:560px;width:320px;height:320px;border-radius:50%;border:8px solid #B4F000;box-shadow:0 0 60px rgba(180,240,0,.35);overflow:hidden;background:#0B0A0C', '<img src="img/profile.jpg" style="width:100%;height:100%;object-fit:cover">', el, true);
   var hd = D('', 'position:absolute;left:150px;top:940px;width:768px;text-align:center;font:600 62px/1 Plex;color:#EADFC6', 'nerdlogic.co', el, true);
   var row = D('', 'position:absolute;left:150px;top:1060px;width:768px;text-align:center', '', el, true), bs = ['LIKE', 'SHARE', 'SUBSCRIBE'].map(function (x) { return D('btn on', '', x, row); });
   var ln = D('', 'position:absolute;left:150px;top:1180px;width:768px;text-align:center;font:400 46px/1.2 Tiro;color:#EADFC6', 'तय 24 मार्च · हुआ 23 मार्च 1931', el, true);
-  return function (t) { var k = t - 57; em.forEach(function (e, i) { var sp = .12 + (i % 7) * .03, ph = (i * 0.137) % 1; var y = 1700 - ((k * sp + ph) % 1) * 1500; e.style.left = (140 + (i * 83) % 800 + 20 * Math.sin(k * 1.3 + i)) + 'px'; e.style.top = y + 'px'; e.style.opacity = .15 + .6 * Math.abs(Math.sin(k * 2 + i)); });
-    popS(ring, t, 57.05); pop(hd, t, 57.25, 18); bs.forEach(function (b, i) { b.style.transform = 'scale(' + (1 + .05 * Math.sin(t * 6 + i)) + ')'; }); pop(row, t, 57.45, 14); pop(ln, t, 57.8, 12); };
+  return function (t) { var k = t - 55.7; em.forEach(function (e, i) { var sp = .12 + (i % 7) * .03, ph = (i * 0.137) % 1; var y = 1700 - ((k * sp + ph) % 1) * 1500; e.style.left = (140 + (i * 83) % 800 + 20 * Math.sin(k * 1.3 + i)) + 'px'; e.style.top = y + 'px'; e.style.opacity = .15 + .6 * Math.abs(Math.sin(k * 2 + i)); });
+    popS(ring, t, 55.75); pop(hd, t, 55.95, 18); bs.forEach(function (b, i) { b.style.transform = 'scale(' + (1 + .05 * Math.sin(t * 6 + i)) + ')'; }); pop(row, t, 56.15, 14); pop(ln, t, 56.5, 12); };
 });
 // ---------- captions: small, plain, no background ----------
 var capEl = document.getElementById('cap'), lastCap = -1, CH = [];
@@ -249,7 +249,7 @@ var capEl = document.getElementById('cap'), lastCap = -1, CH = [];
   });
 })();
 function capAt(t) {
-  var k = -1; for (var i = 0; i < CH.length; i++) if (t >= CH[i].a && t < CH[i].b) k = i; if (t >= 57) k = -1;
+  var k = -1; for (var i = 0; i < CH.length; i++) if (t >= CH[i].a && t < CH[i].b) k = i; if (t >= 55.7) k = -1;
   if (k !== lastCap) { lastCap = k; capEl.innerHTML = ''; capEl.__sp = null; if (k >= 0) { var d = document.createElement('div'); capEl.__sp = CH[k].w.map(function (w) { var s = document.createElement('span'); s.textContent = w[0]; d.appendChild(s); return s; }); capEl.appendChild(d); } }
   if (capEl.__sp) { var W = CH[k].w; capEl.__sp.forEach(function (s, i) { s.className = (t >= W[i][1] && t < W[i][2] + .08) ? 'on' : ''; }); }
 }
@@ -258,7 +258,7 @@ var c22 = document.getElementById('c22'), c23 = document.getElementById('c23'), 
 function stripAt(t) {
   var tf = wk('g1', 'दिन'), k = eo(u(t, tf - .1, .5));
   x24.style.transform = 'rotate(-18deg) scaleX(' + k + ')'; c24.style.opacity = 1 - .45 * k; c23.style.background = 'rgba(224,72,47,' + (.82 * k + .0) + ')'; c23.style.borderColor = k > .01 ? '#E0482F' : 'rgba(201,162,74,.55)'; c22.style.opacity = .55;
-  c23.style.transform = 'scale(' + (1 + .08 * Math.sin(Math.PI * u(t, tf, .5))) + ')'; strip.style.display = t >= 57 ? 'none' : 'block';
+  c23.style.transform = 'scale(' + (1 + .08 * Math.sin(Math.PI * u(t, tf, .5))) + ')'; strip.style.display = t >= 55.7 ? 'none' : 'block';
 }
 window.__seek = function (t) {
   var TR = .2;

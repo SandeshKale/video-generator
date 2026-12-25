@@ -1,0 +1,122 @@
+[
+ {
+  "shot": "g1",
+  "clip": "shot01",
+  "src_start": 0,
+  "src_len": 6.0,
+  "shot_start": 0.0,
+  "shot_len": 7.134,
+  "play_rate": 0.841,
+  "window": "g01_shot01.mp4"
+ },
+ {
+  "shot": "g2",
+  "clip": "shot02",
+  "src_start": 1.0,
+  "src_len": 4.781,
+  "shot_start": 7.134,
+  "shot_len": 4.781,
+  "play_rate": 1.0,
+  "window": "g02_shot02.mp4"
+ },
+ {
+  "shot": "g3",
+  "clip": "shot11",
+  "src_start": 0,
+  "src_len": 4.96,
+  "shot_start": 11.915,
+  "shot_len": 4.96,
+  "play_rate": 1.0,
+  "window": "g03_shot11.mp4"
+ },
+ {
+  "shot": "g4",
+  "clip": "shot05",
+  "src_start": 0,
+  "src_len": 6.0,
+  "shot_start": 16.875,
+  "shot_len": 6.813,
+  "play_rate": 0.881,
+  "window": "g04_shot05.mp4"
+ },
+ {
+  "shot": "g5",
+  "clip": "shot10",
+  "src_start": 0,
+  "src_len": 6.0,
+  "shot_start": 23.688,
+  "shot_len": 6.92,
+  "play_rate": 0.867,
+  "window": "g05_shot10.mp4"
+ },
+ {
+  "shot": "g6",
+  "clip": "shot12",
+  "src_start": 0.8,
+  "src_len": 3.753,
+  "shot_start": 30.608,
+  "shot_len": 3.753,
+  "play_rate": 1.0,
+  "window": "g06_shot12.mp4"
+ },
+ {
+  "shot": "g7",
+  "clip": "shot06",
+  "src_start": 0.4,
+  "src_len": 3.402,
+  "shot_start": 34.361,
+  "shot_len": 3.402,
+  "play_rate": 1.0,
+  "window": "g07_shot06.mp4"
+ },
+ {
+  "shot": "g8",
+  "clip": "shot03",
+  "src_start": 0.6,
+  "src_len": 4.109,
+  "shot_start": 37.763,
+  "shot_len": 4.109,
+  "play_rate": 1.0,
+  "window": "g08_shot03.mp4"
+ },
+ {
+  "shot": "g9",
+  "clip": "shot08",
+  "src_start": 2.3,
+  "src_len": 3.7,
+  "shot_start": 41.872,
+  "shot_len": 4.011,
+  "play_rate": 0.922,
+  "window": "g09_shot08.mp4"
+ },
+ {
+  "shot": "g10",
+  "clip": "shot09",
+  "src_start": 0,
+  "src_len": 2.439,
+  "shot_start": 45.883,
+  "shot_len": 2.439,
+  "play_rate": 1.0,
+  "window": "g10_shot09.mp4"
+ },
+ {
+  "shot": "g11",
+  "clip": "shot07",
+  "src_start": 1.6,
+  "src_len": 1.4,
+  "shot_start": 48.322,
+  "shot_len": 2.417,
+  "play_rate": 0.579,
+  "window": "g11_shot07.mp4"
+ },
+ {
+  "shot": "g12",
+  "clip": "shot07",
+  "src_start": 2.9,
+  "src_len": 3.14,
+  "shot_start": 50.739,
+  "shot_len": 4.961,
+  "play_rate": 0.633,
+  "window": "g12_shot07.mp4"
+ }
+]

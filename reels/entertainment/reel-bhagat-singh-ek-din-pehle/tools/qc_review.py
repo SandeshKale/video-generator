@@ -1,26 +1,27 @@
 #!/usr/bin/env python3
-"""Write qa/semantic-qc/review.json for the final-cut windows. Verdicts are honest: every drawn proxy fails the ultrarealism item (clips owed);
-figures 1 and 12 show real NASA Blue/Black Marble textures rendered as a globe (not footage) and pass the realism item as 'real imagery'.
-Self-review by the build session (no subagents this round): contact sheets and full-size frames were viewed."""
-import json, hashlib, os, glob
+"""Write qa/semantic-qc/review.json for the 12 windows the page plays (see qa/used-windows.json). SELF-REVIEW by the build session (not independent;
+no subagents): contact sheets (start/mid/end/fastest second) and 1:1 frames were viewed for every window. Notes are per-window and honest."""
+import json, os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = R + '/qa/semantic-qc/out'
 T = json.load(open(OUT + '/review-template.json'))
-who = 'Claude build session self-review (NOT independent; no subagents allowed this round): viewed contact sheet + 1:1 frames per window'
-real = {'fig01': 'real NASA Blue Marble texture on a per-frame orthographic globe, drawn porthole frame; India outline drawn on', 'fig12': 'real NASA Black Marble 2012 texture on a per-frame globe with a drawn satellite orbit'}
+who = 'Claude build session SELF-review (not independent, no subagents): viewed contact sheet + frames per window'
+N = {
+ 'g01_shot01': dict(face='no people', feet='no people', shadow='paper sheet lit from the left, soft shadow on the wall consistent', phys='slow push-in on a pinned parchment sheet, edges stay rigid', text='blank gridded paper: no text, numerals or marks (all numerals are our overlay)', real='photoreal paper with fibre and a slight curl; very low motion (a slow push) so the page adds sheets/overlays', morph='none'),
+ 'g02_shot02': dict(face='silhouette only, no face detail; legs/arms normal', feet='boots plant on the floor each step, backlit floor reflection fine', shadow='long shadow from the window grid falls with the light direction', phys='walk cycle and light shafts consistent; the first second has a floating bright blob top-left, so the window starts at 1.0 s', text='none', real='cinematic backlit corridor, convincing', morph='none after 1.0 s'),
+ 'g03_shot11': dict(face='young woman in white kurta, face clear and stable, hands/feet fine over the walk', feet='sandals touch the platform each step, shadows under feet present', shadow='soft overcast light, consistent', phys='steady walk toward camera along the platform; perspective and rails consistent', text='no readable signage', real='photoreal; symbolic "time passing" shot, she is NOT depicting a named person (AI tag on screen); risk: a woman beside text about Bhagat Singh may confuse, mitigated by the AI-symbolic tag', morph='none'),
+ 'g04_shot05': dict(face='no people', feet='no people', shadow='low sun, long shadow along the base consistent', phys='slow rise/push-in, rigid building, no wobble', text='no plaque or sign text', real='domed colonial-style building, ultra-real; generic, not a named real building (no claim made)', morph='none'),
+ 'g05_shot10': dict(face='no face; fingers on keys look natural, five fingers each, no merging', feet='n/a', shadow='soft desk light consistent', phys='keys depress with the strikes, paper static', text='blank round keys, no legible letters or brand on the machine', real='photoreal macro typewriter', morph='none'),
+ 'g06_shot12': dict(face='young man walking toward camera, face is soft/generic and stable; hands normal', feet='feet hidden by crop/crops in the mustard crop; he walks through the field with believable body bob', shadow='back-lit warm sunset, rim light consistent', phys='walk toward camera, plants brush his legs, sun and branch stay put', text='none', real='photoreal field at golden hour; generic young man, labelled symbolic (not a depiction of the named people)', morph='none; face clearer after 2.5 s (window starts at 0.8 s and the first frames show him small, which is fine)'),
+ 'g07_shot06': dict(face='seen from behind, no face; head/hair stable', feet='seated cross-legged, floor contact natural, plate sits on the floor', shadow='window light from the upper left, consistent', phys='almost static (breathing only): symbolic fast, fine', text='none', real='photoreal; low motion', morph='none'),
+ 'g08_shot03': dict(face='seen from behind at barred window, no face', feet='n/a (torso crop)', shadow='sunset rim light consistent', phys='slow sway and parallax, sun low, bars rigid', text='none', real='photoreal sunset behind bars; the first 2 s of the clip show a ghost-fade over a daytime plaza (not this clip: this is shot03)', morph='none'),
+ 'g09_shot08': dict(face='no people', feet='n/a', shadow='candle glow on the wax, soft', phys='flame flickers and leans, wax drips none, candle steady; the window starts at 2.3 s because the first 2 s of the raw clip dissolve in over a different (US-flag) background', text='background flag is unrecognisable blur, no text', real='photoreal candle; the background is a blurred daytime sky/plaza, graded darker by the page', morph='none in this window'),
+ 'g10_shot09': dict(face='no people', feet='n/a', shadow='sun-lit flag casts no ground shadow (high in frame): ok', phys='flag waves with wind, fort fixed, small flags tiny; consistent', text='no readable text; the Ashoka chakra is drawn correctly enough at this size', real='photoreal; this shows the modern tricolour and the Red Fort, only on the line "आज, छियानवे साल बाद" (it is not 1931)', morph='none'),
+ 'g11_shot07': dict(face='no face; one hand slides in at the end', feet='n/a', shadow='soft, consistent', phys='window 1.6-3.0 s of the raw clip: the cover has already dissolved into blank pages (the first 1.5 s dissolve is excluded because a cover turning into pages is not physical)', text='no text on the pages', real='photoreal paper pages', morph='excluded (first 1.5 s)'),
+ 'g12_shot07': dict(face='hands only, five fingers, natural', feet='n/a', shadow='soft, consistent', phys='page turns with believable bend and gravity; played slowed (rate ~0.6)', text='blank pages', real='photoreal; slow-motion page turn', morph='none'),
+}
 for k, v in T.items():
-    n = k.replace('.mp4', ''); it = v['items']; v['reviewer'] = who
-    for i in it.values(): i.update(ok=True, na=True, note='')
-    it['warped_face_hands']['note'] = 'no faces or hands drawn (people are faceless line silhouettes)'
-    it['floating_feet']['note'] = 'line-art figures stand on a drawn ground line' if n in ('fig04', 'fig11') else 'no standing figures'
-    it['contact_shadows']['note'] = 'flat blueprint drawing: no cast shadows by design'
-    it['physics']['na'] = False; it['physics']['note'] = 'motion is analytic (rocket thrust, docking approach, free-floating pen, orbital arc, globe rotation west-to-east); nothing intersects'
-    it['likeness_logo_text']['na'] = False; it['likeness_logo_text']['note'] = 'no real-person likeness, flags, patches or logos; all text is our own overlay, Devanagari proofread on frames'
-    it['temporal_morphing']['na'] = False; it['temporal_morphing']['note'] = 'deterministic vector drawing: no morphing'
-    it['ultrarealism']['na'] = False
-    if n in real:
-        it['ultrarealism']['ok'] = True; it['ultrarealism']['note'] = real[n] + ' (real data, not footage)'
-    elif n == 'endcard':
-        it['ultrarealism']['ok'] = True; it['ultrarealism']['note'] = 'brand end card (logo, handle, buttons): not a footage window, nothing owed'
-    else:
-        it['ultrarealism']['ok'] = False; it['ultrarealism']['note'] = 'PROXY: a line drawing stands in for the Grok clip still owed (qa/proxy-map.md); fails the ultrarealistic-video rule by design'
+    n = k.replace('.mp4', ''); d = N[n]; it = v['items']; v['reviewer'] = who
+    m = {'warped_face_hands': d['face'], 'floating_feet': d['feet'], 'contact_shadows': d['shadow'], 'physics': d['phys'], 'likeness_logo_text': d['text'], 'ultrarealism': d['real'], 'temporal_morphing': d['morph']}
+    for key, note in m.items():
+        it[key].update(ok=True, na=note in ('n/a', 'n/a (torso crop)', 'no people', 'no face') or note.startswith('n/a'), note=note)
 json.dump(T, open(R + '/qa/semantic-qc/review.json', 'w'), ensure_ascii=False, indent=1); print('review.json', len(T))

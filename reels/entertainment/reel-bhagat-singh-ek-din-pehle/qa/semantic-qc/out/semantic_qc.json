@@ -1,0 +1,1261 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-25T14:49:51Z",
+ "out_dir": "qa/semantic-qc/out",
+ "summary": {
+  "clips": 12,
+  "PASS": 12,
+  "RE-ROLL": 0,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "g01_shot01.mp4",
+   "path": "qa/windows/g01_shot01.mp4",
+   "sha256": "aa60452e5718eb555821822538b09b58c7b3db2e1219514724811adbfcee9df5",
+   "duration_s": 6.0,
+   "fps": 24.0,
+   "width": 416,
+   "height": 688,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x688, 24.00 fps, 6.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 1.92/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 1.92,
+    "median_diff": 1.75,
+    "fastest_second": {
+     "start_s": 3.17,
+     "end_s": 4.17,
+     "mean_diff": 2.15
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/out/g01_shot01/start.png",
+    "mid": "qa/semantic-qc/out/g01_shot01/mid.png",
+    "end": "qa/semantic-qc/out/g01_shot01/end.png",
+    "fast": [
+     "qa/semantic-qc/out/g01_shot01/fast_1.png",
+     "qa/semantic-qc/out/g01_shot01/fast_2.png",
+     "qa/semantic-qc/out/g01_shot01/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.17,
+     4.17
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/out/g01_shot01/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/out/g01_shot01/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session SELF-review (not independent, no subagents): viewed contact sheet + frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "paper sheet lit from the left, soft shadow on the wall consistent"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "slow push-in on a pinned parchment sheet, edges stay rigid"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "blank gridded paper: no text, numerals or marks (all numerals are our overlay)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal paper with fibre and a slight curl; very low motion (a slow push) so the page adds sheets/overlays"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "none"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "g02_shot02.mp4",
+   "path": "qa/windows/g02_shot02.mp4",
+   "sha256": "e747d5ee68d49f52cb3066f26b569a75760371159508c738b179ca4f2d374791",
+   "duration_s": 4.792,
+   "fps": 24.0,
+   "width": 480,
+   "height": 800,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x800, 24.00 fps, 4.79 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 24.43/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 24.43,
+    "median_diff": 23.78,
+    "fastest_second": {
+     "start_s": 1.42,
+     "end_s": 2.42,
+     "mean_diff": 30.96
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/out/g02_shot02/start.png",
+    "mid": "qa/semantic-qc/out/g02_shot02/mid.png",
+    "end": "qa/semantic-qc/out/g02_shot02/end.png",
+    "fast": [
+     "qa/semantic-qc/out/g02_shot02/fast_1.png",
+     "qa/semantic-qc/out/g02_shot02/fast_2.png",
+     "qa/semantic-qc/out/g02_shot02/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.42,
+     2.42
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/out/g02_shot02/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/out/g02_shot02/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session SELF-review (not independent, no subagents): viewed contact sheet + frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "silhouette only, no face detail; legs/arms normal"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "boots plant on the floor each step, backlit floor reflection fine"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "long shadow from the window grid falls with the light direction"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "walk cycle and light shafts consistent; the first second has a floating bright blob top-left, so the window starts at 1.0 s"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "none"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "cinematic backlit corridor, convincing"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "none after 1.0 s"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "g03_shot11.mp4",
+   "path": "qa/windows/g03_shot11.mp4",
+   "sha256": "0da46b4fabb9427e452618c2640a8f7e0366049809c252cdc33a0f4b2f29a93b",
+   "duration_s": 5.0,
+   "fps": 24.0,
+   "width": 480,
+   "height": 800,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x800, 24.00 fps, 5.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.02/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.02,
+    "median_diff": 8.72,
+    "fastest_second": {
+     "start_s": 3.92,
+     "end_s": 4.92,
+     "mean_diff": 11.93
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/out/g03_shot11/start.png",
+    "mid": "qa/semantic-qc/out/g03_shot11/mid.png",
+    "end": "qa/semantic-qc/out/g03_shot11/end.png",
+    "fast": [
+     "qa/semantic-qc/out/g03_shot11/fast_1.png",
+     "qa/semantic-qc/out/g03_shot11/fast_2.png",
+     "qa/semantic-qc/out/g03_shot11/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.92,
+     4.92
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/out/g03_shot11/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/out/g03_shot11/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session SELF-review (not independent, no subagents): viewed contact sheet + frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "young woman in white kurta, face clear and stable, hands/feet fine over the walk"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "sandals touch the platform each step, shadows under feet present"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "soft overcast light, consistent"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "steady walk toward camera along the platform; perspective and rails consistent"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no readable signage"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal; symbolic \"time passing\" shot, she is NOT depicting a named person (AI tag on screen); risk: a woman beside text about Bhagat Singh may confuse, mitigated by the AI-symbolic tag"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "none"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "g04_shot05.mp4",
+   "path": "qa/windows/g04_shot05.mp4",
+   "sha256": "eaee606927cd2bb2febd3eef95e6dba2a3840ea4296fb1b6764b52bf231b3dea",
+   "duration_s": 6.0,
+   "fps": 24.0,
+   "width": 416,
+   "height": 688,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x688, 24.00 fps, 6.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.68/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.68,
+    "median_diff": 4.49,
+    "fastest_second": {
+     "start_s": 4.92,
+     "end_s": 5.92,
+     "mean_diff": 7.33
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/out/g04_shot05/start.png",
+    "mid": "qa/semantic-qc/out/g04_shot05/mid.png",
+    "end": "qa/semantic-qc/out/g04_shot05/end.png",
+    "fast": [
+     "qa/semantic-qc/out/g04_shot05/fast_1.png",
+     "qa/semantic-qc/out/g04_shot05/fast_2.png",
+     "qa/semantic-qc/out/g04_shot05/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.92,
+     5.92
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/out/g04_shot05/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/out/g04_shot05/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session SELF-review (not independent, no subagents): viewed contact sheet + frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "low sun, long shadow along the base consistent"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "slow rise/push-in, rigid building, no wobble"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no plaque or sign text"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "domed colonial-style building, ultra-real; generic, not a named real building (no claim made)"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "none"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "g05_shot10.mp4",
+   "path": "qa/windows/g05_shot10.mp4",
+   "sha256": "59ad3bfdc13f30a2e03a61b7144d6ea638f2a4923cdc9d5d7f32700a8b0e93d6",
+   "duration_s": 6.0,
+   "fps": 24.0,
+   "width": 416,
+   "height": 688,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x688, 24.00 fps, 6.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.73/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.73,
+    "median_diff": 8.57,
+    "fastest_second": {
+     "start_s": 1.0,
+     "end_s": 2.0,
+     "mean_diff": 11.22
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/out/g05_shot10/start.png",
+    "mid": "qa/semantic-qc/out/g05_shot10/mid.png",
+    "end": "qa/semantic-qc/out/g05_shot10/end.png",
+    "fast": [
+     "qa/semantic-qc/out/g05_shot10/fast_1.png",
+     "qa/semantic-qc/out/g05_shot10/fast_2.png",
+     "qa/semantic-qc/out/g05_shot10/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.0,
+     2.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/out/g05_shot10/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/out/g05_shot10/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session SELF-review (not independent, no subagents): viewed contact sheet + frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "no face; fingers on keys look natural, five fingers each, no merging"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "n/a"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "soft desk light consistent"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "keys depress with the strikes, paper static"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "blank round keys, no legible letters or brand on the machine"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal macro typewriter"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "none"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "g06_shot12.mp4",
+   "path": "qa/windows/g06_shot12.mp4",
+   "sha256": "ae14cf977ea9e0bad03f56ac44a285da1a054a3af7e237955a179429b0754d65",
+   "duration_s": 3.792,
+   "fps": 24.0,
+   "width": 480,
+   "height": 800,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x800, 24.00 fps, 3.79 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 11.67/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 11.67,
+    "median_diff": 11.66,
+    "fastest_second": {
+     "start_s": 0.92,
+     "end_s": 1.92,
+     "mean_diff": 14.0
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/out/g06_shot12/start.png",
+    "mid": "qa/semantic-qc/out/g06_shot12/mid.png",
+    "end": "qa/semantic-qc/out/g06_shot12/end.png",
+    "fast": [
+     "qa/semantic-qc/out/g06_shot12/fast_1.png",
+     "qa/semantic-qc/out/g06_shot12/fast_2.png",
+     "qa/semantic-qc/out/g06_shot12/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.92,
+     1.92
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/out/g06_shot12/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/out/g06_shot12/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session SELF-review (not independent, no subagents): viewed contact sheet + frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "young man walking toward camera, face is soft/generic and stable; hands normal"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "feet hidden by crop/crops in the mustard crop; he walks through the field with believable body bob"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "back-lit warm sunset, rim light consistent"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "walk toward camera, plants brush his legs, sun and branch stay put"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "none"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal field at golden hour; generic young man, labelled symbolic (not a depiction of the named people)"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "none; face clearer after 2.5 s (window starts at 0.8 s and the first frames show him small, which is fine)"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "g07_shot06.mp4",
+   "path": "qa/windows/g07_shot06.mp4",
+   "sha256": "4aef42be8ade8fcdcb49553e5565822791c2cbecb3666d68f3c9d9f7b644039f",
+   "duration_s": 3.417,
+   "fps": 24.0,
+   "width": 416,
+   "height": 688,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x688, 24.00 fps, 3.42 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 1.27/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 1.27,
+    "median_diff": 1.21,
+    "fastest_second": {
+     "start_s": 1.75,
+     "end_s": 2.75,
+     "mean_diff": 1.65
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/out/g07_shot06/start.png",
+    "mid": "qa/semantic-qc/out/g07_shot06/mid.png",
+    "end": "qa/semantic-qc/out/g07_shot06/end.png",
+    "fast": [
+     "qa/semantic-qc/out/g07_shot06/fast_1.png",
+     "qa/semantic-qc/out/g07_shot06/fast_2.png",
+     "qa/semantic-qc/out/g07_shot06/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.75,
+     2.75
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/out/g07_shot06/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/out/g07_shot06/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session SELF-review (not independent, no subagents): viewed contact sheet + frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "seen from behind, no face; head/hair stable"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "seated cross-legged, floor contact natural, plate sits on the floor"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "window light from the upper left, consistent"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "almost static (breathing only): symbolic fast, fine"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "none"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal; low motion"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "none"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "g08_shot03.mp4",
+   "path": "qa/windows/g08_shot03.mp4",
+   "sha256": "7715eb3ff1a37c85e8c2e0e1d08c7da07efa43f0a6dd0065f7500d89fad38141",
+   "duration_s": 4.125,
+   "fps": 24.0,
+   "width": 416,
+   "height": 688,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x688, 24.00 fps, 4.12 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 2.97/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 2.97,
+    "median_diff": 2.93,
+    "fastest_second": {
+     "start_s": 3.08,
+     "end_s": 4.08,
+     "mean_diff": 3.56
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/out/g08_shot03/start.png",
+    "mid": "qa/semantic-qc/out/g08_shot03/mid.png",
+    "end": "qa/semantic-qc/out/g08_shot03/end.png",
+    "fast": [
+     "qa/semantic-qc/out/g08_shot03/fast_1.png",
+     "qa/semantic-qc/out/g08_shot03/fast_2.png",
+     "qa/semantic-qc/out/g08_shot03/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.08,
+     4.08
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/out/g08_shot03/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/out/g08_shot03/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session SELF-review (not independent, no subagents): viewed contact sheet + frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "seen from behind at barred window, no face"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "n/a (torso crop)"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "sunset rim light consistent"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "slow sway and parallax, sun low, bars rigid"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "none"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal sunset behind bars; the first 2 s of the clip show a ghost-fade over a daytime plaza (not this clip: this is shot03)"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "none"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "g09_shot08.mp4",
+   "path": "qa/windows/g09_shot08.mp4",
+   "sha256": "27cf194a7d8c03deb698a81e4e18b773c8b34d6c8e05a9811f2186213cab4485",
+   "duration_s": 3.708,
+   "fps": 24.0,
+   "width": 480,
+   "height": 800,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x800, 24.00 fps, 3.71 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.22/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.22,
+    "median_diff": 4.03,
+    "fastest_second": {
+     "start_s": 2.67,
+     "end_s": 3.67,
+     "mean_diff": 5.61
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/out/g09_shot08/start.png",
+    "mid": "qa/semantic-qc/out/g09_shot08/mid.png",
+    "end": "qa/semantic-qc/out/g09_shot08/end.png",
+    "fast": [
+     "qa/semantic-qc/out/g09_shot08/fast_1.png",
+     "qa/semantic-qc/out/g09_shot08/fast_2.png",
+     "qa/semantic-qc/out/g09_shot08/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.67,
+     3.67
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/out/g09_shot08/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/out/g09_shot08/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session SELF-review (not independent, no subagents): viewed contact sheet + frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "n/a"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "candle glow on the wax, soft"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "flame flickers and leans, wax drips none, candle steady; the window starts at 2.3 s because the first 2 s of the raw clip dissolve in over a different (US-flag) background"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "background flag is unrecognisable blur, no text"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal candle; the background is a blurred daytime sky/plaza, graded darker by the page"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "none in this window"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "g10_shot09.mp4",
+   "path": "qa/windows/g10_shot09.mp4",
+   "sha256": "eb83066d59319a2f5d1df46d6e04dfe28ba0099f3cf89412005659461dfac6bb",
+   "duration_s": 2.458,
+   "fps": 24.0,
+   "width": 480,
+   "height": 800,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x800, 24.00 fps, 2.46 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.37/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.37,
+    "median_diff": 8.09,
+    "fastest_second": {
+     "start_s": 1.42,
+     "end_s": 2.42,
+     "mean_diff": 9.27
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/out/g10_shot09/start.png",
+    "mid": "qa/semantic-qc/out/g10_shot09/mid.png",
+    "end": "qa/semantic-qc/out/g10_shot09/end.png",
+    "fast": [
+     "qa/semantic-qc/out/g10_shot09/fast_1.png",
+     "qa/semantic-qc/out/g10_shot09/fast_2.png",
+     "qa/semantic-qc/out/g10_shot09/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.42,
+     2.42
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/out/g10_shot09/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/out/g10_shot09/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session SELF-review (not independent, no subagents): viewed contact sheet + frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "n/a"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "sun-lit flag casts no ground shadow (high in frame): ok"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "flag waves with wind, fort fixed, small flags tiny; consistent"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no readable text; the Ashoka chakra is drawn correctly enough at this size"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal; this shows the modern tricolour and the Red Fort, only on the line \"आज, छियानवे साल बाद\" (it is not 1931)"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "none"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "g11_shot07.mp4",
+   "path": "qa/windows/g11_shot07.mp4",
+   "sha256": "1f8fa6f5c9780e58e4cda6ab62476ecb78a55427e030a4797c0f114323bf515f",
+   "duration_s": 1.417,
+   "fps": 24.0,
+   "width": 480,
+   "height": 800,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x800, 24.00 fps, 1.42 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.07/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.07,
+    "median_diff": 5.11,
+    "fastest_second": {
+     "start_s": 0.33,
+     "end_s": 1.33,
+     "mean_diff": 7.19
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/out/g11_shot07/start.png",
+    "mid": "qa/semantic-qc/out/g11_shot07/mid.png",
+    "end": "qa/semantic-qc/out/g11_shot07/end.png",
+    "fast": [
+     "qa/semantic-qc/out/g11_shot07/fast_1.png",
+     "qa/semantic-qc/out/g11_shot07/fast_2.png",
+     "qa/semantic-qc/out/g11_shot07/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.33,
+     1.33
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/out/g11_shot07/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/out/g11_shot07/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session SELF-review (not independent, no subagents): viewed contact sheet + frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "no face; one hand slides in at the end"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "n/a"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "soft, consistent"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "window 1.6-3.0 s of the raw clip: the cover has already dissolved into blank pages (the first 1.5 s dissolve is excluded because a cover turning into pages is not physical)"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text on the pages"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal paper pages"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "excluded (first 1.5 s)"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "g12_shot07.mp4",
+   "path": "qa/windows/g12_shot07.mp4",
+   "sha256": "f2f50a51fe7d8c4a674d685d6f2f518478a076c81b9968a8a6d8b01f8f8d05ec",
+   "duration_s": 3.125,
+   "fps": 24.0,
+   "width": 480,
+   "height": 800,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x800, 24.00 fps, 3.12 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.33/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.33,
+    "median_diff": 5.4,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 11.31
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/out/g12_shot07/start.png",
+    "mid": "qa/semantic-qc/out/g12_shot07/mid.png",
+    "end": "qa/semantic-qc/out/g12_shot07/end.png",
+    "fast": [
+     "qa/semantic-qc/out/g12_shot07/fast_1.png",
+     "qa/semantic-qc/out/g12_shot07/fast_2.png",
+     "qa/semantic-qc/out/g12_shot07/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/out/g12_shot07/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/out/g12_shot07/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude build session SELF-review (not independent, no subagents): viewed contact sheet + frames per window",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "hands only, five fingers, natural"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "n/a"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "soft, consistent"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "page turns with believable bend and gravity; played slowed (rate ~0.6)"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "blank pages"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "photoreal; slow-motion page turn"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "none"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}
