@@ -1,0 +1,9 @@
+# Re-rolls owed / optional (Grok Imagine, vertical 9:16, 6 s, ultrarealistic video, continuous motion; no text, no watermark, no logo, no recognisable face)
+
+## Owed: shot04 (ARREST, "crowd of the era from behind") — the delivered file is RE-ROLL
+Reason: it is a sepia close-up of an elderly bespectacled speaker in a cap with his face filling the frame (identity/likeness risk, mouth morphs on the fast second) and it does not match the shot list (crowd from behind). The cut uses shot12 as a stand-in for this beat.
+Prompt: "Ultrarealistic cinematic video, vertical 9:16, 6 seconds, continuous motion: a crowd of men in plain white kurtas and caps seen only from behind, standing close together in a dusty street in 1920s North India, a few raised hands moving slowly, warm low sun, shallow depth of field. Nobody faces the camera, no faces visible, no signs, no flags, no readable text. Natural physics, grounded feet and shadows, no watermark, no logo."
+
+## Optional (would raise Hook/Realism; not required for the cut)
+1. shot01 hook: a legible-free calendar that visibly flips — "Ultrarealistic cinematic video, vertical 9:16, 6 seconds: a tear-off wall calendar page on an old stone wall in a dim corridor, a hand tears the top sheet away and the sheet below is revealed, dust in a narrow shaft of light. The numerals are large and simple and read '24' then '23' (no other text, no brand). Natural physics, no watermark, no logo."
+2. shot08 candle: a candle in a dim stone corridor (the delivered clip is a candle in daylight on a memorial plaza) — "Ultrarealistic cinematic video, vertical 9:16, 6 seconds: three small oil lamps burning on a stone ledge in a dim jail corridor at dusk, flames steady with slight flicker, long soft shadows on the wall, no people, no text. Natural physics, no watermark, no logo."

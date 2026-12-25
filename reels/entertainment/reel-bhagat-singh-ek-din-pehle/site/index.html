@@ -1,38 +1,275 @@
 <!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
 <style>
-@font-face{font-family:'Hd';font-weight:800;src:url(fonts/mukta-devanagari-800-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC;font-display:block}
-@font-face{font-family:'Hd';font-weight:800;src:url(fonts/mukta-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2212;font-display:block}
-@font-face{font-family:'Lb';font-weight:600;src:url(fonts/hind-devanagari-600-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC;font-display:block}
-@font-face{font-family:'Lb';font-weight:600;src:url(fonts/hind-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2212;font-display:block}
-@font-face{font-family:'Mn';font-weight:400;src:url(fonts/share-tech-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2212;font-display:block}
-@font-face{font-family:'Mn';font-weight:400;src:url(fonts/noto-sans-devanagari-devanagari-600-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
-@font-face{font-family:'NotoD';font-weight:700;src:url(fonts/noto-sans-devanagari-devanagari-700-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
-@font-face{font-family:'NotoD';font-weight:700;src:url(fonts/inter-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212;font-display:block}
-@font-face{font-family:'NotoD';font-weight:600;src:url(fonts/noto-sans-devanagari-devanagari-600-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
-@font-face{font-family:'NotoD';font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212;font-display:block}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;overflow:hidden;background:#0D1116;color:#E7F0F9;font-family:'NotoD',sans-serif}
-#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#0D1116}
-svg{position:absolute;left:0;top:0;overflow:visible}
-canvas{position:absolute}
-#sheet{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:0}
-#shots{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:2}
+@font-face{font-family:'Tiro';font-weight:400;src:url(fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'Tiro';font-weight:400;src:url(fonts/tiro-devanagari-hindi-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212,U+00D7,U+2192;font-display:block}
+@font-face{font-family:'NotoD';font-weight:700;src:url(fonts/noto-sans-devanagari-devanagari-700-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:'NotoD';font-weight:600;src:url(fonts/noto-sans-devanagari-devanagari-600-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:'InterL';font-weight:700;src:url(fonts/inter-latin-700-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:'InterL';font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Plex';font-weight:600;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2) format('woff2');font-display:block}
+:root{--ink:#0B0A0C;--plate:#17130F;--cream:#EADFC6;--brass:#C9A24A;--red:#E0482F;--ash:#9A9183}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);color:var(--cream);font-family:'InterL','NotoD',sans-serif}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
 .shot{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
-.hd{position:absolute;font:800 96px/1.04 'Hd','NotoD';color:#E7F0F9;white-space:nowrap;letter-spacing:-.01em;text-shadow:0 2px 0 rgba(10,24,60,.6)}
-.hd em{font-style:normal;color:#FFFFFF}
-.lb{position:absolute;font:600 34px/1.15 'Lb','NotoD';color:#E7F0F9;white-space:nowrap}
-.mn{position:absolute;font:400 24px/1.2 'Mn','NotoD';letter-spacing:.06em;color:#BCD3EC;white-space:nowrap}
-.chip{position:absolute;font:600 36px/1.2 'Lb','NotoD';color:#E7F0F9;white-space:nowrap;padding:8px 16px;border-top:2px solid #E7F0F9;border-bottom:2px solid #E7F0F9}
-#cap{position:absolute;left:150px;top:1372px;width:768px;height:150px;display:flex;align-items:center;justify-content:center;z-index:9}
-#cap div{text-align:center;text-wrap:balance;font:700 40px/1.4 'NotoD',sans-serif;color:#E7F0F9;text-shadow:0 3px 12px rgba(5,14,40,.9),0 1px 3px rgba(5,14,40,.95)}
-#cap span{display:inline-block;margin:0 .1em}
-#cap span.on{color:#FFFFFF;transform:scale(1.06);text-shadow:0 0 14px rgba(180,220,255,.9),0 3px 12px rgba(5,14,40,.9)}
-#cap .nw{font:inherit;font-style:normal;white-space:nowrap;display:inline}
-.btn{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border:3px solid #E7F0F9;font:800 34px/1 'Hd';letter-spacing:.06em;color:#E7F0F9;background:rgba(10,30,80,.5)}
+.vw{position:absolute;overflow:hidden}
+.abs{position:absolute}
+.tag{position:absolute;font:600 24px/1 'Plex','NotoD';letter-spacing:.05em;color:var(--cream);background:rgba(11,10,12,.84);border:2px solid var(--brass);padding:6px 11px;white-space:nowrap;z-index:5}
+.eb{position:absolute;font:600 26px/1.1 'Plex','NotoD';letter-spacing:.1em;color:var(--brass);white-space:nowrap}
+.hd{position:absolute;left:150px;width:768px;font:400 68px/1.16 'Tiro';color:var(--cream);text-shadow:0 4px 14px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.9)}
+.hd b{font-weight:400;color:#fff;background:var(--red);padding:0 14px 6px;margin:0 -4px;display:inline-block;line-height:1.18;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.pl{position:absolute;background:rgba(15,11,8,.78);border:2px solid rgba(201,162,74,.75);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.sheet{position:absolute;background:#EADFC6;color:#1A130C;box-shadow:0 22px 50px rgba(0,0,0,.6);overflow:hidden}
+.sheet:before{content:'';position:absolute;left:0;right:0;top:0;height:20px;background:repeating-linear-gradient(90deg,#17130F 0 14px,transparent 14px 26px)}
+.num{font:600 38px/1 'Plex'}
+.btn{display:inline-block;padding:12px 24px;margin:0 8px;border:3px solid var(--brass);font:600 36px/1 'Plex';color:var(--cream);letter-spacing:.06em;background:rgba(11,10,12,.7)}
+.btn.on{background:var(--brass);color:#1A130C}
+#cap{position:absolute;left:150px;width:768px;top:1336px;height:120px;display:flex;align-items:center;justify-content:center;z-index:6}
+#cap div{text-wrap:balance;text-align:center;font:700 40px/1.38 'NotoD','InterL';color:var(--cream);text-shadow:0 3px 10px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.95)}
+#cap span{display:inline-block;margin:0 .13em}#cap span.on{color:#F2B95A}
+#flash{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#EADFC6;opacity:0;z-index:8;pointer-events:none}
+#strip{position:absolute;left:150px;top:172px;width:420px;height:84px;z-index:5}
+.cell{position:absolute;top:0;width:118px;height:84px;background:rgba(15,11,8,.82);border:2px solid rgba(201,162,74,.55);text-align:center;overflow:hidden}
+.cell i{display:block;font:600 17px/1 'NotoD';font-style:normal;color:var(--ash);margin-top:7px}
+.cell b{display:block;font:400 46px/1 'Tiro';margin-top:3px;color:var(--cream)}
+.cell s{position:absolute;left:-10px;top:42px;height:5px;width:150px;background:var(--red);transform-origin:0 50%}
+svg{position:absolute;left:0;top:0;overflow:visible}
 </style></head><body><div id="stage">
-<canvas id="sheet" width="1080" height="1920"></canvas>
+<svg width="0" height="0" style="position:absolute" data-ov="1"><defs><filter id="kSharp" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feConvolveMatrix order="3" kernelMatrix="0 -0.4 0 -0.4 2.6 -0.4 0 -0.4 0" preserveAlpha="true" edgeMode="duplicate"/></filter></defs></svg>
 <div id="shots"></div>
-<div id="cap"></div>
+<div id="strip"><div class="cell" id="c22" style="left:0"><i>मार्च 1931</i><b>22</b></div><div class="cell" id="c23" style="left:138px"><i>हुआ</i><b>23</b></div><div class="cell" id="c24" style="left:276px"><i>तय</i><b>24</b><s id="x24"></s></div></div>
+<div id="cap"></div><div id="flash"></div>
 </div>
-<script src="timing.js"></script><script src="core.js"></script><script src="scenes.js"></script>
-</body></html>
+<script src="timing.js"></script>
+<script>
+(function () {
+var T = window.TIMING, DUR = T.dur, NS = 'http://www.w3.org/2000/svg';
+window.__reelDurationSec = DUR; window.__ready = false; window.__miss = [];
+var C = { ink: '#0B0A0C', plate: '#17130F', cream: '#EADFC6', brass: '#C9A24A', red: '#E0482F', ash: '#9A9183', amber: '#F2B95A' };
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function u(t, t0, d) { return clamp((t - t0) / d, 0, 1); }
+function eo(x) { return 1 - Math.pow(1 - x, 3); }
+function eio(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function back(x) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+var Gm = {}, Vg = {}; T.groups.forEach(function (g) { Vg[g.id] = g; });
+// shots are made of one or two voice groups (v1..v17)
+var SM = { g1: ['v1', 'v2'], g2: ['v3', 'v4'], g3: ['v5', 'v6'], g4: ['v7', 'v8'], g5: ['v9', 'v10'], g6: ['v11'], g7: ['v12'], g8: ['v13'], g9: ['v14'], g10: ['v15'], g11: ['v16'], g12: ['v17'] };
+Object.keys(SM).forEach(function (k) { var gg = SM[k].map(function (id) { return Vg[id]; }); Gm[k] = { id: k, start: gg[0].start, end: gg[gg.length - 1].end, words: [].concat.apply([], gg.map(function (g) { return g.words; })) }; });
+function gs(id) { return Gm[id].start; } function ge(id) { return Gm[id].end; }
+function wk(id, sub, n) { var w = Gm[id].words, k = n || 0; for (var i = 0; i < w.length; i++) if (w[i][0].indexOf(sub) >= 0) { if (k === 0) return w[i][1]; k--; } window.__miss.push(id + ':' + sub); return Gm[id].start + .5; }
+var root = document.getElementById('shots');
+function D(cls, css, html, par, ov) { var e = document.createElement('div'); e.className = cls || ''; if (ov) e.setAttribute('data-ov', '1'); e.style.cssText = css || ''; e.innerHTML = html || ''; (par || root).appendChild(e); return e; }
+function S(tag, at, par) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); par.appendChild(e); return e; }
+function set(e, at) { for (var k in at) e.setAttribute(k, at[k]); }
+function op(e, a) { e.style.opacity = a; e.style.visibility = a < .01 ? 'hidden' : 'visible'; }
+function pop(e, t, t0, dy, d) { var x = eo(u(t, t0, d || .4)); op(e, x); e.style.transform = 'translateY(' + ((1 - x) * (dy == null ? 26 : dy)) + 'px)'; return x; }
+function popS(e, t, t0) { var x = u(t, t0, .45); op(e, Math.min(1, x * 3)); e.style.transform = 'scale(' + (.55 + .45 * back(x)) + ')'; return x; }
+function fmtIN(n) { n = Math.round(n); var s = String(n); if (s.length <= 3) return s; var last = s.slice(-3), rest = s.slice(0, -3); return rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last; }
+var SH = []; window.__SH = SH;
+function shot(a, b, f) { var el = D('shot'); var s = { a: a, b: b, el: el, f: null }; SH.push(s); s.f = f(el, s); return s; }
+function shotA(s) { return typeof s.a === 'function' ? s.a() : s.a; } function shotB(s) { return typeof s.b === 'function' ? s.b() : s.b; }
+// ---------- footage windows (AI video, seeked per frame: a pure function of t) ----------
+var VIDS = [], pend = [];
+function VID(par, n, t0, t1, dim, o) {
+  o = o || {};
+  var wrap = D('vw', 'left:0;top:0;width:1080px;height:1920px', '', par, true);
+  var inner = D('', 'position:absolute;left:0;top:0;width:100%;height:100%;filter:url(#kSharp) sepia(' + (o.sep == null ? .22 : o.sep) + ') saturate(' + (o.sat || .86) + ') contrast(' + (o.con || 1.08) + ') brightness(' + (o.bri || .92) + ')', '', wrap);
+  var v = document.createElement('video'); v.muted = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = 'clips/shot' + n + '.webm';
+  v.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:' + (o.pos || '50% 50%'); inner.appendChild(v); VIDS.push(v);
+  D('', 'position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(11,10,12,' + (dim + .22) + ') 0%,rgba(11,10,12,' + dim + ') 30%,rgba(11,10,12,' + dim + ') 62%,rgba(11,10,12,' + (dim + .3) + ') 100%)', '', wrap);
+  D('', 'position:absolute;left:0;top:0;width:100%;height:100%;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 45%,rgba(0,0,0,.5) 100%)', '', wrap);
+  var vo = { v: v, last: -1, t0: t0, t1: t1, wrap: wrap }; par.__vids = (par.__vids || []).concat([vo]); return vo;
+}
+function vseek(o, x) {
+  var v = o.v; x = clamp(x, 0, 6.0);
+  if (Math.abs(x - o.last) < 1e-4) return; o.last = x;
+  pend.push(new Promise(function (res) { var done = false; function f() { if (done) return; done = true; v.removeEventListener('seeked', f); res(); } v.addEventListener('seeked', f); v.currentTime = x; setTimeout(f, 1500); }));
+}
+var AIT = 'AI दृश्य · सांकेतिक';
+function aitag(par) { return D('tag', 'right:162px;top:190px', AIT, par); }
+function eyebrow(par, txt, y) { return D('eb', 'left:150px;top:' + (y || 296) + 'px', txt, par); }
+function head(par, html, y) { return D('hd', 'top:' + (y || 336) + 'px', html, par); }
+// ---------- shot boundaries come from the voice: a cut sits in the middle of the pause between two groups ----------
+var IDS = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9', 'g10', 'g11', 'g12'];
+function A(i) { return i === 0 ? 0 : (ge(IDS[i - 1]) + gs(IDS[i])) / 2; }
+function B(i) { return i === 11 ? 57 : A(i + 1); }
+var FT = [['01', 0, 6.0], ['02', 1.0, 6.0], ['11', 0, 5.6], ['05', 0, 6.0], ['10', 0, 6.0], ['12', .8, 5.2], ['06', .4, 5.2], ['03', .6, 5.6], ['08', 2.3, 6.0], ['09', 0, 3.6], ['07', 0, 2.9], ['07', 3.0, 5.9]];
+var DIM = [.34, .3, .36, .3, .34, .3, .34, .24, .3, .26, .34, .36];
+function fshot(i, build, o) {
+  return shot(function () { return A(i); }, function () { return B(i); }, function (el, s) {
+    var vo = VID(el, FT[i][0], FT[i][1], FT[i][2], DIM[i], o); s.i = i; aitag(el); return build(el, s);
+  });
+}
+// ================= SCENES =================
+// 1 HOOK: the planned date, then the day before
+fshot(0, function (el, s) {
+  var sh1 = D('sheet', 'left:150px;top:560px;width:340px;height:420px', '<div style="position:absolute;top:44px;width:100%;text-align:center;font:600 24px/1 Plex;letter-spacing:.12em;color:#6B5A3F">तय · मार्च 1931</div><div style="position:absolute;top:96px;width:100%;text-align:center;font:400 190px/1 Tiro">24</div><div style="position:absolute;top:330px;width:100%;text-align:center;font:700 34px/1 NotoD;color:#6B5A3F">फाँसी की तारीख़</div>', el, true);
+  var ph1 = D('', 'position:absolute;left:578px;top:560px;width:340px;height:420px;border:5px dashed rgba(234,223,198,.55);display:flex;align-items:center;justify-content:center;font:400 150px/1 Tiro;color:rgba(234,223,198,.5)', '?', el, true);
+  var xs = D('', 'position:absolute;left:150px;top:742px;width:340px;height:10px;background:#E0482F;transform-origin:0 50%;transform:rotate(-24deg) scaleX(0)', '', el, true);
+  var sh2 = D('sheet', 'left:578px;top:560px;width:340px;height:420px;background:#E0482F;color:#FFF3E6', '<div style="position:absolute;top:44px;width:100%;text-align:center;font:600 24px/1 Plex;letter-spacing:.12em;color:#FFD9C7">हुआ · मार्च 1931</div><div style="position:absolute;top:96px;width:100%;text-align:center;font:400 190px/1 Tiro">23</div><div style="position:absolute;top:330px;width:100%;text-align:center;font:700 34px/1 NotoD;color:#FFE5D6">शाम को</div>', el, true);
+  var chip = D('pl', 'left:150px;top:1040px;width:768px;height:84px;display:flex;align-items:center;justify-content:center;font:600 34px/1 NotoD', 'तय: 24 मार्च <span style="color:#C9A24A;margin:0 18px">→</span> हुआ: 23 मार्च', el, true);
+  var h = head(el, 'तय तारीख़: <b>24 मार्च</b>', 336); var eb = eyebrow(el, '● एक तारीख़, दो दिन', 292);
+  return function (t) {
+    var tf = wk('g1', 'दिन'); op(h, 1); pop(sh1, t, 0, 0, .01); op(sh1, 1);
+    op(ph1, 1 - u(t, tf - .1, .2)); var p = eo(u(t, tf - .3, .5)); xs.style.transform = 'rotate(-24deg) scaleX(' + p + ')';
+    var q = u(t, tf - .1, .55); op(sh2, Math.min(1, q * 3)); sh2.style.transform = 'translate(' + ((1 - eo(q)) * 220) + 'px,' + ((1 - eo(q)) * -40) + 'px) rotate(' + ((1 - back(q)) * 6) + 'deg)';
+    pop(chip, t, wk('g1', 'शाम') - .1, 24); h.innerHTML = t < tf - .2 ? 'तय तारीख़: <b>24 मार्च</b>' : 'एक दिन <b>पहले</b> ही';
+  };
+});
+// 2 WHO / WHERE / WHEN
+fshot(1, function (el, s) {
+  var eb = eyebrow(el, '● तीन नाम · एक जेल', 292), h = head(el, 'साथ में थे <b>तीन</b>', 336);
+  var names = ['भगत सिंह', 'राजगुरु', 'सुखदेव'], cards = names.map(function (n, i) { return D('pl', 'left:150px;top:' + (560 + i * 128) + 'px;width:768px;height:104px;display:flex;align-items:center;padding:0 34px;font:400 52px/1 Tiro', '<span style="font:600 26px/1 Plex;color:#C9A24A;margin-right:28px">0' + (i + 1) + '</span>' + n, el, true); });
+  var loc = D('pl', 'left:150px;top:960px;width:370px;height:84px;display:flex;align-items:center;justify-content:center;font:700 36px/1 NotoD', 'लाहौर जेल', el, true);
+  var yr = D('pl', 'left:548px;top:960px;width:370px;height:84px;display:flex;align-items:center;justify-content:center;font:600 44px/1 Plex;color:#E0482F', '1931', el, true);
+  return function (t) { var g = 'g2'; pop(cards[0], t, gs(g) - .3); pop(cards[1], t, wk(g, 'राजगुरु') - .2); pop(cards[2], t, wk(g, 'सुखदेव') - .2); pop(loc, t, wk(g, 'लाहौर') - .2); pop(yr, t, wk(g, '1931') - .2); };
+});
+// 3 AGE: the day counter
+fshot(2, function (el, s) {
+  var eb = eyebrow(el, '● उम्र, दिनों में', 292), h = head(el, 'करीब <b>23 साल 6 महीने</b>', 336);
+  var box = D('pl', 'left:150px;top:640px;width:768px;height:330px', '<div style="position:absolute;top:34px;width:100%;text-align:center;font:600 24px/1 Plex;letter-spacing:.14em;color:#9A9183">AGE IN DAYS · अनुमान</div>', el, true);
+  var cnt = D('', 'position:absolute;left:0;top:96px;width:100%;text-align:center;font:600 132px/1 Plex;color:#EADFC6;letter-spacing:-.02em', '0', box);
+  var unit = D('', 'position:absolute;left:0;top:250px;width:100%;text-align:center;font:700 40px/1 NotoD;color:#C9A24A', 'दिन', box);
+  var bar = D('', 'position:absolute;left:150px;top:1040px;width:768px;height:14px;background:rgba(234,223,198,.18)', '', el, true), fill = D('', 'position:absolute;left:0;top:0;height:100%;width:0;background:#C9A24A', '', bar);
+  return function (t) { pop(box, t, gs('g3') - .1); pop(bar, t, gs('g3') + .1, 10); var q = eo(u(t, wk('g3', 'साढ़े') - .6, 1.6)); cnt.textContent = fmtIN(8577 * q); fill.style.width = (q * 100) + '%'; };
+}, { pos: '50% 40%' });
+// 4 1929
+fshot(3, function (el, s) {
+  var eb = eyebrow(el, '● असेंबली · दिल्ली', 292), h = head(el, '<b>8 अप्रैल</b> 1929', 336);
+  var q = D('pl', 'left:150px;top:740px;width:768px;height:290px;padding:34px 38px', '<div style="font:600 24px/1 Plex;letter-spacing:.12em;color:#C9A24A;margin-bottom:22px">उनके शब्दों में · उनका कहना था</div><div id="q4" style="font:400 50px/1.28 Tiro;color:#EADFC6">मकसद किसी की जान लेना नहीं था।</div>', el, true);
+  return function (t) { pop(q, t, wk('g4', 'कहना') - .3, 26); };
+});
+// 5 THE LEAFLET: the quote is lit word by word
+fshot(4, function (el, s) {
+  var eb = eyebrow(el, '● पर्चा · अप्रैल 1929', 292);
+  var words = 'बहरों को सुनाने के लिए बहुत ऊँची आवाज़ की आवश्यकता होती है'.split(' ');
+  var box = D('pl', 'left:150px;top:480px;width:768px;height:610px;padding:40px 38px', '', el, true);
+  var spans = words.map(function (w) { var e = document.createElement('span'); e.textContent = w; e.style.cssText = 'display:inline-block;margin:0 .22em .1em 0;color:rgba(234,223,198,.28)'; return e; });
+  var qt = D('', 'font:400 64px/1.3 Tiro', '', box); spans.forEach(function (e) { qt.appendChild(e); });
+  var bars = D('', 'position:absolute;left:38px;bottom:30px;width:692px;height:84px', '', box), bb = []; for (var i = 0; i < 40; i++) bb.push(D('', 'position:absolute;bottom:0;left:' + (i * 17.6) + 'px;width:9px;height:6px;background:#C9A24A', '', bars));
+  var src = D('', 'position:absolute;left:150px;top:1112px;width:768px;font:600 24px/1.3 Plex;color:#9A9183', 'पर्चे का हिंदी पाठ · marxists.org', el, true);
+  var wt = []; ['बहरों', 'सुनाने', 'ऊँची', 'आवाज़', 'आवश्यकता'].forEach(function () { });
+  return function (t) {
+    pop(box, t, gs('g5') - .2); pop(src, t, gs('g5') + .3, 10); var gsx = Gm.g5.words, n = words.length;
+    spans.forEach(function (e, i) { var w = gsx[Math.min(gsx.length - 1, Math.round(i * (gsx.length - 1) / (n - 1)))]; var on = u(t, w[1] - .05, .18); e.style.color = on > 0 ? 'rgba(234,223,198,' + (.28 + .72 * on) + ')' : 'rgba(234,223,198,.28)'; if (i >= 5 && i <= 6) e.style.color = on > 0 ? (on > .5 ? '#F2B95A' : '#EADFC6') : 'rgba(234,223,198,.28)'; });
+    var loud = u(t, wk('g5', 'ऊँची') - .2, .5) * (1 - u(t, wk('g5', 'आवश्यकता') + .6, .5)); bb.forEach(function (e, i) { var a = .3 + .7 * Math.abs(Math.sin(t * 7 + i * .8)) * Math.abs(Math.sin(t * 2.3 + i * .37)); e.style.height = (6 + 78 * loud * a) + 'px'; });
+  };
+});
+// 6 ARREST: they did not run
+fshot(5, function (el, s) {
+  var eb = eyebrow(el, '● संसद भवन में · 8 अप्रैल 1929', 292), h = head(el, 'वो <b>भागे नहीं</b>', 336);
+  var ln = D('', 'position:absolute;left:150px;top:800px;width:768px;height:6px;background:rgba(234,223,198,.55)', '', el, true);
+  var run = D('pl', 'left:150px;top:600px;width:360px;height:130px;display:flex;align-items:center;justify-content:center;font:700 40px/1 NotoD;color:#9A9183;text-decoration:line-through;text-decoration-color:#E0482F;text-decoration-thickness:6px', 'भाग जाना', el, true);
+  var stay = D('pl', 'left:558px;top:600px;width:360px;height:130px;display:flex;align-items:center;justify-content:center;font:700 40px/1 NotoD;border-color:#C9A24A', 'वहीं खड़े रहे', el, true);
+  var pin = D('', 'position:absolute;left:0;top:0;width:60px;height:60px;border:5px solid #E0482F;border-radius:50%', '', el, true);
+  var stamp = D('', 'position:absolute;left:300px;top:900px;width:480px;height:120px;border:7px solid #E0482F;color:#E0482F;font:700 62px/106px NotoD;text-align:center;transform:rotate(-5deg);background:rgba(11,10,12,.5)', 'गिरफ़्तारी दी', el, true);
+  return function (t) { pop(run, t, gs('g6') - .2); pop(stay, t, wk('g6', 'भागे') + .3); var x = wk('g6', 'वहाँ'); var k = u(t, x, 1.4); pin.style.left = (150 + 20 + 700 * eio(k) ) + 'px'; pin.style.top = '770px'; op(pin, u(t, x - .1, .2)); pin.style.transform = 'scale(' + (1 + .3 * Math.abs(Math.sin(t * 5))) + ')';
+    var st = u(t, wk('g6', 'गिरफ़्तारी') - .05, .3); op(stamp, st); stamp.style.transform = 'rotate(-5deg) scale(' + (1.5 - .5 * eo(st)) + ')'; op(ln, 1); };
+}, { pos: '50% 40%' });
+// 7 HUNGER STRIKE: 116 days
+fshot(6, function (el, s) {
+  var eb = eyebrow(el, '● जेल में अनशन', 292), h = head(el, '<b>116</b> दिन', 336);
+  var grid = D('pl', 'left:150px;top:560px;width:768px;height:430px;padding:30px', '', el, true), cells = [];
+  for (var i = 0; i < 116; i++) cells.push(D('', 'position:absolute;left:' + (30 + (i % 20) * 35.5) + 'px;top:' + (30 + Math.floor(i / 20) * 40) + 'px;width:28px;height:32px;background:rgba(234,223,198,.14)', '', grid));
+  var cnt = D('pl', 'left:150px;top:1020px;width:768px;height:92px;display:flex;align-items:center;justify-content:center;font:600 40px/1 Plex', '0 / 116 दिन · ≈ 4 महीने', el, true);
+  return function (t) { pop(grid, t, gs('g7') - .1); pop(cnt, t, gs('g7') + .1, 14); var k = eo(u(t, wk('g7', '116') - .5, 1.9)), n = Math.round(116 * k); cells.forEach(function (e, i) { e.style.background = i < n ? '#C9A24A' : 'rgba(234,223,198,.14)'; }); cnt.innerHTML = n + ' / 116 दिन <span style="color:#C9A24A;margin-left:18px">≈ 4 महीने</span>'; };
+}, { pos: '50% 30%' });
+// 8 THE DAY: the clock
+fshot(7, function (el, s) {
+  var eb = eyebrow(el, '● लाहौर जेल · शाम', 292), h = head(el, '<b>23 मार्च</b> 1931', 336);
+  var sv = S('svg', { width: 1080, height: 1920 }, el); sv.setAttribute('data-ov', '1');
+  var cx = 540, cy = 790, R = 230; S('circle', { cx: cx, cy: cy, r: R + 16, fill: 'rgba(15,11,8,.84)', stroke: C.brass, 'stroke-width': 3 }, sv);
+  for (var i = 0; i < 60; i++) { var a = i * 6 * Math.PI / 180, l = i % 5 ? 10 : 26; S('line', { x1: cx + Math.sin(a) * (R - l), y1: cy - Math.cos(a) * (R - l), x2: cx + Math.sin(a) * R, y2: cy - Math.cos(a) * R, stroke: i % 5 ? 'rgba(234,223,198,.35)' : C.cream, 'stroke-width': i % 5 ? 2 : 4 }, sv); }
+  function arcP(r, a0, a1) { var p0 = [cx + Math.sin(a0) * r, cy - Math.cos(a0) * r], p1 = [cx + Math.sin(a1) * r, cy - Math.cos(a1) * r]; return 'M' + p0 + ' A' + r + ' ' + r + ' 0 0 1 ' + p1; }
+  var rng = S('path', { d: arcP(R - 40, 15 * 6 * Math.PI / 180, 30 * 6 * Math.PI / 180), fill: 'none', stroke: C.red, 'stroke-width': 18, 'stroke-linecap': 'butt', opacity: 0 }, sv);
+  var hh = S('line', { x1: cx, y1: cy, x2: cx, y2: cy - 120, stroke: C.cream, 'stroke-width': 12, 'stroke-linecap': 'round' }, sv), mh = S('line', { x1: cx, y1: cy, x2: cx, y2: cy - 190, stroke: C.brass, 'stroke-width': 7, 'stroke-linecap': 'round' }, sv); S('circle', { cx: cx, cy: cy, r: 12, fill: C.red }, sv);
+  var lab = D('pl', 'left:150px;top:1070px;width:768px;height:84px;display:flex;align-items:center;justify-content:center;font:600 36px/1 Plex', 'शाम 7:15 से 7:30 के बीच', el, true);
+  var src = D('', 'position:absolute;left:150px;top:1170px;width:768px;text-align:center;font:600 22px/1.3 Plex;color:#9A9183', 'स्रोतों में 7:15 और 7:30 दोनों मिलते हैं', el, true);
+  return function (t) { var k = eo(u(t, wk('g8', '7') - .3, 1.6)), m = 4 + 11 * k + 15 * eo(u(t, wk('g8', 'साढ़े') - .3, 1.2)); var hr = (7 + m / 60) * 30, mn = m * 6; set(hh, { transform: 'rotate(' + hr + ' ' + cx + ' ' + cy + ')' }); set(mh, { transform: 'rotate(' + mn + ' ' + cx + ' ' + cy + ')' }); set(rng, { opacity: u(t, wk('g8', '7') + .2, .5) }); pop(lab, t, gs('g8') + .1, 14); pop(src, t, gs('g8') + .5, 8); };
+}, { pos: '50% 35%' });
+// 9 PAYOFF: the date moves back one day
+fshot(8, function (el, s) {
+  var eb = eyebrow(el, '● एक दिन पहले', 292), h = head(el, 'तीन <b>नौजवान</b>', 336);
+  var sh1 = D('sheet', 'left:150px;top:560px;width:300px;height:370px', '<div style="position:absolute;top:44px;width:100%;text-align:center;font:600 22px/1 Plex;letter-spacing:.1em;color:#6B5A3F">तय · मार्च 1931</div><div style="position:absolute;top:92px;width:100%;text-align:center;font:400 160px/1 Tiro">24</div><div style="position:absolute;top:300px;width:100%;text-align:center;font:700 30px/1 NotoD;color:#6B5A3F">फाँसी की तारीख़</div>', el, true);
+  var xs = D('', 'position:absolute;left:150px;top:720px;width:300px;height:9px;background:#E0482F;transform-origin:0 50%;transform:rotate(-24deg) scaleX(0)', '', el, true);
+  var sh2 = D('sheet', 'left:618px;top:560px;width:300px;height:370px;background:#E0482F;color:#FFF3E6', '<div style="position:absolute;top:44px;width:100%;text-align:center;font:600 22px/1 Plex;letter-spacing:.1em;color:#FFD9C7">हुआ · मार्च 1931</div><div style="position:absolute;top:92px;width:100%;text-align:center;font:400 160px/1 Tiro">23</div><div style="position:absolute;top:300px;width:100%;text-align:center;font:700 30px/1 NotoD;color:#FFE5D6">एक दिन पहले</div>', el, true);
+  var arr = D('', 'position:absolute;left:462px;top:690px;width:144px;text-align:center;font:600 40px/1.1 Plex;color:#F2B95A', '← 1<br><span style="font-size:26px">दिन</span>', el, true);
+  var dots = D('', 'position:absolute;left:150px;top:1000px;width:768px;text-align:center;font:600 30px/1 Plex;color:#EADFC6;letter-spacing:.12em', '', el, true);
+  return function (t) {
+    var g = 'g9'; pop(sh1, t, gs(g) - .1); var tk = wk(g, 'एक'); op(xs, 1); xs.style.transform = 'rotate(-24deg) scaleX(' + eo(u(t, tk - .1, .45)) + ')';
+    var q = u(t, tk, .6); op(sh2, Math.min(1, q * 3)); sh2.style.transform = 'translate(' + ((1 - eo(q)) * 260) + 'px,0) rotate(' + ((1 - back(q)) * 5) + 'deg)'; op(arr, u(t, tk + .15, .3));
+    var n = t < wk(g, 'तीन') ? 0 : t < wk(g, 'नौजवान') ? 1 : t < wk(g, 'और') ? 2 : 3; op(dots, 1); dots.innerHTML = '<span style="color:' + (n > 0 ? '#F2B95A' : '#6B5A3F') + '">●</span> &nbsp; <span style="color:' + (n > 1 ? '#F2B95A' : '#6B5A3F') + '">●</span> &nbsp; <span style="color:' + (n > 2 ? '#F2B95A' : '#6B5A3F') + '">●</span> &nbsp; भगत सिंह · राजगुरु · सुखदेव';
+  };
+});
+// 10 PEG: 96 years
+fshot(9, function (el, s) {
+  var eb = eyebrow(el, '● शहीद दिवस · 23 मार्च', 292), h = head(el, 'आज, <b>96 साल</b> बाद', 336);
+  var box = D('pl', 'left:150px;top:620px;width:768px;height:300px', '<div style="position:absolute;top:34px;width:100%;text-align:center;font:600 24px/1 Plex;letter-spacing:.14em;color:#9A9183">1931 → 2027</div>', el, true);
+  var yr = D('', 'position:absolute;left:0;top:92px;width:100%;text-align:center;font:600 150px/1 Plex', '1931', box);
+  var bar = D('', 'position:absolute;left:60px;top:268px;width:648px;height:8px;background:rgba(234,223,198,.2)', '', box), fill = D('', 'position:absolute;left:0;top:0;height:100%;width:0;background:#C9A24A', '', bar);
+  return function (t) { pop(box, t, gs('g10') - .1); var k = eo(u(t, wk('g10', 'आज') + .1, 1.5)); var y = Math.round(1931 + 96 * k); yr.textContent = y; yr.style.color = k > .98 ? '#F2B95A' : '#EADFC6'; fill.style.width = (k * 100) + '%'; };
+}, { pos: '50% 50%' });
+// 11 ASK: the comment box
+fshot(10, function (el, s) {
+  var eb = eyebrow(el, '● आपकी बारी', 292), h = head(el, 'कमेंट में <b>श्रद्धांजलि</b>', 336);
+  var bx = D('pl', 'left:150px;top:640px;width:768px;height:130px;display:flex;align-items:center;padding:0 34px;font:700 52px/1 NotoD', '', el, true), ty = D('', '', '', bx), cur = D('', 'display:inline-block;width:5px;height:56px;background:#C9A24A;margin-left:8px;vertical-align:middle', '', bx);
+  var sd = D('pl', 'left:698px;top:800px;width:220px;height:78px;display:flex;align-items:center;justify-content:center;font:700 34px/1 NotoD;background:#C9A24A;color:#1A130C;border-color:#C9A24A', 'पोस्ट', el, true);
+  var cl = ['श्र', 'द्धां', 'ज', 'लि'];
+  return function (t) { pop(bx, t, gs('g11') - .1); pop(sd, t, gs('g11') + .8, 12); var k = Math.floor(4.999 * u(t, wk('g11', 'श्रद्धांजलि') - .6, 1.2)); ty.textContent = cl.slice(0, k).join(''); cur.style.opacity = Math.sin(t * 9) > 0 ? 1 : .2; };
+}, { pos: '50% 40%' });
+// 12 CTA
+fshot(11, function (el, s) {
+  var eb = eyebrow(el, '● nerdlogic.co', 292), h = head(el, '<b>लाइक</b> · शेयर · सब्सक्राइब', 336);
+  var row = D('', 'position:absolute;left:150px;top:700px;width:768px;text-align:center', '', el, true), bs = ['LIKE', 'SHARE', 'SUBSCRIBE'].map(function (x) { return D('btn', 'transform:scale(0)', x, row); });
+  return function (t) { var g = 'g12'; popS(bs[0], t, wk(g, 'लाइक')); popS(bs[1], t, wk(g, 'शेयर')); popS(bs[2], t, wk(g, 'सब्सक्राइब')); bs.forEach(function (b, i) { b.classList.toggle('on', t > [wk(g, 'लाइक'), wk(g, 'शेयर'), wk(g, 'सब्सक्राइब')][i] + .15 && t < ge(g) + .6); }); };
+}, { pos: '50% 50%', sat: .8 });
+// 13 END CARD (57-60 s)
+shot(57, 60.5, function (el, s) {
+  D('', 'position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 40%,#2A1D10 0%,#0B0A0C 70%)', '', el, true);
+  var em = []; for (var i = 0; i < 46; i++) em.push(D('', 'position:absolute;width:6px;height:6px;border-radius:50%;background:#F2B95A', '', el, true));
+  var ring = D('', 'position:absolute;left:380px;top:560px;width:320px;height:320px;border-radius:50%;border:8px solid #B4F000;box-shadow:0 0 60px rgba(180,240,0,.35);overflow:hidden;background:#0B0A0C', '<img src="img/profile.jpg" style="width:100%;height:100%;object-fit:cover">', el, true);
+  var hd = D('', 'position:absolute;left:150px;top:940px;width:768px;text-align:center;font:600 62px/1 Plex;color:#EADFC6', 'nerdlogic.co', el, true);
+  var row = D('', 'position:absolute;left:150px;top:1060px;width:768px;text-align:center', '', el, true), bs = ['LIKE', 'SHARE', 'SUBSCRIBE'].map(function (x) { return D('btn on', '', x, row); });
+  var ln = D('', 'position:absolute;left:150px;top:1180px;width:768px;text-align:center;font:400 46px/1.2 Tiro;color:#EADFC6', 'तय 24 मार्च · हुआ 23 मार्च 1931', el, true);
+  return function (t) { var k = t - 57; em.forEach(function (e, i) { var sp = .12 + (i % 7) * .03, ph = (i * 0.137) % 1; var y = 1700 - ((k * sp + ph) % 1) * 1500; e.style.left = (140 + (i * 83) % 800 + 20 * Math.sin(k * 1.3 + i)) + 'px'; e.style.top = y + 'px'; e.style.opacity = .15 + .6 * Math.abs(Math.sin(k * 2 + i)); });
+    popS(ring, t, 57.05); pop(hd, t, 57.25, 18); bs.forEach(function (b, i) { b.style.transform = 'scale(' + (1 + .05 * Math.sin(t * 6 + i)) + ')'; }); pop(row, t, 57.45, 14); pop(ln, t, 57.8, 12); };
+});
+// ---------- captions: small, plain, no background ----------
+var capEl = document.getElementById('cap'), lastCap = -1, CH = [];
+(function () {
+  var MAXC = 62;
+  T.groups.forEach(function (g, gi) {
+    var cur = [], len = 0, chunks = [];
+    function flush() { if (cur.length) { chunks.push(cur); cur = []; len = 0; } }
+    g.words.forEach(function (w, i) {
+      cur.push(w); len += w[0].length + 1; var end = /[।?!]$/.test(w[0]), comma = /,$/.test(w[0]);
+      if (end && i < g.words.length - 1) flush(); else if (comma && len > 24) { var rest = g.words.slice(i + 1).reduce(function (a, x) { return a + x[0].length + 1; }, 0); if (len + rest > MAXC) flush(); }
+    }); flush();
+    chunks.forEach(function (c, k) { var a = k === 0 ? g.start - .05 : c[0][1] - .12, nx = chunks[k + 1], b = nx ? nx[0][1] - .12 : g.end + .35; CH.push({ w: c, a: a, b: b }); });
+  });
+})();
+function capAt(t) {
+  var k = -1; for (var i = 0; i < CH.length; i++) if (t >= CH[i].a && t < CH[i].b) k = i; if (t >= 57) k = -1;
+  if (k !== lastCap) { lastCap = k; capEl.innerHTML = ''; capEl.__sp = null; if (k >= 0) { var d = document.createElement('div'); capEl.__sp = CH[k].w.map(function (w) { var s = document.createElement('span'); s.textContent = w[0]; d.appendChild(s); return s; }); capEl.appendChild(d); } }
+  if (capEl.__sp) { var W = CH[k].w; capEl.__sp.forEach(function (s, i) { s.className = (t >= W[i][1] && t < W[i][2] + .08) ? 'on' : ''; }); }
+}
+// ---------- the date strip (the through-line): 24 planned, 23 happened ----------
+var c22 = document.getElementById('c22'), c23 = document.getElementById('c23'), c24 = document.getElementById('c24'), x24 = document.getElementById('x24'), strip = document.getElementById('strip'), flash = document.getElementById('flash');
+function stripAt(t) {
+  var tf = wk('g1', 'दिन'), k = eo(u(t, tf - .1, .5));
+  x24.style.transform = 'rotate(-18deg) scaleX(' + k + ')'; c24.style.opacity = 1 - .45 * k; c23.style.background = 'rgba(224,72,47,' + (.82 * k + .0) + ')'; c23.style.borderColor = k > .01 ? '#E0482F' : 'rgba(201,162,74,.55)'; c22.style.opacity = .55;
+  c23.style.transform = 'scale(' + (1 + .08 * Math.sin(Math.PI * u(t, tf, .5))) + ')'; strip.style.display = t >= 57 ? 'none' : 'block';
+}
+window.__seek = function (t) {
+  var TR = .2;
+  SH.forEach(function (s, i) { var a = shotA(s), b = shotB(s), vis = t >= a - (i ? TR / 2 : 0) && t < b + (i < SH.length - 1 ? 0 : 1); if (!vis) { s.el.style.display = 'none'; return; } s.el.style.display = 'block';
+    var din = i ? u(t, a - TR / 2, TR) : 1; s.el.style.opacity = din; s.el.style.transform = 'scale(' + (1 + .035 * (1 - eo(din))) + ')'; s.f(t);
+    if (s.el.__vids) s.el.__vids.forEach(function (o) { var d = Math.max(.1, b - a), rate = Math.min(1, (o.t1 - o.t0) / d); vseek(o, o.t0 + clamp(t - a, 0, d) * rate); }); });
+  var fl = 0; SH.forEach(function (s, i) { if (i) { var d = t - shotA(s); if (d >= 0 && d < .22) fl = Math.max(fl, .2 * (1 - d / .22)); } }); flash.style.opacity = fl;
+  stripAt(t); capAt(t);
+  var pp = pend; pend = []; return Promise.all(pp);
+};
+var faces = ['400 68px Tiro', '700 40px NotoD', '600 26px NotoD', '600 26px Plex', '700 30px InterL', '600 30px InterL'];
+Promise.all(faces.map(function (f) { return document.fonts.load(f, 'अआ 0123 RAPP'); })).catch(function () {}).then(function () { return Promise.all(Array.prototype.map.call(document.images, function (im) { return im.complete ? 0 : new Promise(function (r) { im.onload = im.onerror = r; }); })); }).then(function () { return Promise.all(VIDS.map(function (v) { return v.readyState >= 2 ? 0 : new Promise(function (r) { v.addEventListener('loadeddata', r); v.addEventListener('error', r); setTimeout(r, 15000); }); })); }).then(function () { window.__seek(0); window.__ready = true; });
+})();
+</script></body></html>
