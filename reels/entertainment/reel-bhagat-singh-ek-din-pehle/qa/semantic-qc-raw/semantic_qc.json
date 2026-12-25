@@ -1,0 +1,829 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-25T13:16:57Z",
+ "out_dir": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw",
+ "summary": {
+  "clips": 12,
+  "PASS": 0,
+  "RE-ROLL": 0,
+  "PENDING_REVIEW": 12
+ },
+ "results": [
+  {
+   "clip": "shot01.mp4",
+   "path": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/clips/raw/shot01.mp4",
+   "sha256": "47e34171ca4fc19deb52c2b6d93b1ee4f849536ead11f0f77ada248fb7b74c2e",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 2.01/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 2.01,
+    "median_diff": 1.84,
+    "fastest_second": {
+     "start_s": 3.0,
+     "end_s": 4.0,
+     "mean_diff": 2.26
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot01/start.png",
+    "mid": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot01/mid.png",
+    "end": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot01/end.png",
+    "fast": [
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot01/fast_1.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot01/fast_2.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot01/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.0,
+     4.0
+    ]
+   },
+   "contact_sheet": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot01/contact-sheet.png",
+   "review_prompt": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot01/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot02.mp4",
+   "path": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/clips/raw/shot02.mp4",
+   "sha256": "f1e07fbfc0190232be80b8e4a3ad43115132c560fffabd46de19954253eaf5e8",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 23.09/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 23.09,
+    "median_diff": 23.38,
+    "fastest_second": {
+     "start_s": 2.33,
+     "end_s": 3.33,
+     "mean_diff": 30.08
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot02/start.png",
+    "mid": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot02/mid.png",
+    "end": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot02/end.png",
+    "fast": [
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot02/fast_1.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot02/fast_2.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot02/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.33,
+     3.33
+    ]
+   },
+   "contact_sheet": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot02/contact-sheet.png",
+   "review_prompt": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot02/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot03.mp4",
+   "path": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/clips/raw/shot03.mp4",
+   "sha256": "6e7cde0d3ea54fe468eb32b766efbf35df73441c3a653962c1bd8d7f4aff39f6",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 3.13/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 3.13,
+    "median_diff": 3.07,
+    "fastest_second": {
+     "start_s": 4.67,
+     "end_s": 5.67,
+     "mean_diff": 4.12
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot03/start.png",
+    "mid": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot03/mid.png",
+    "end": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot03/end.png",
+    "fast": [
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot03/fast_1.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot03/fast_2.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot03/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.67,
+     5.67
+    ]
+   },
+   "contact_sheet": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot03/contact-sheet.png",
+   "review_prompt": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot03/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot04.mp4",
+   "path": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/clips/raw/shot04.mp4",
+   "sha256": "52e6f2779130d12e7fec0d5b884827b39e83f6ac9ab5ebb7bd54eae327010c3b",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 12.34/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 12.34,
+    "median_diff": 12.11,
+    "fastest_second": {
+     "start_s": 4.92,
+     "end_s": 5.92,
+     "mean_diff": 17.7
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot04/start.png",
+    "mid": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot04/mid.png",
+    "end": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot04/end.png",
+    "fast": [
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot04/fast_1.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot04/fast_2.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot04/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.92,
+     5.92
+    ]
+   },
+   "contact_sheet": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot04/contact-sheet.png",
+   "review_prompt": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot04/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot05.mp4",
+   "path": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/clips/raw/shot05.mp4",
+   "sha256": "d3a919f2df1730ce935a61d66f4d55da70f1f3b82df73937f21f430bb0b8d090",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.62/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.62,
+    "median_diff": 4.5,
+    "fastest_second": {
+     "start_s": 5.0,
+     "end_s": 6.0,
+     "mean_diff": 7.21
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot05/start.png",
+    "mid": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot05/mid.png",
+    "end": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot05/end.png",
+    "fast": [
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot05/fast_1.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot05/fast_2.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot05/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.0,
+     6.0
+    ]
+   },
+   "contact_sheet": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot05/contact-sheet.png",
+   "review_prompt": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot05/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot06.mp4",
+   "path": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/clips/raw/shot06.mp4",
+   "sha256": "ef48c50a9c1171f8c7261ac9273a3481af9f3a99ae19205b9eab36220a08b8f7",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 1.57/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 1.57,
+    "median_diff": 1.48,
+    "fastest_second": {
+     "start_s": 4.75,
+     "end_s": 5.75,
+     "mean_diff": 2.53
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot06/start.png",
+    "mid": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot06/mid.png",
+    "end": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot06/end.png",
+    "fast": [
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot06/fast_1.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot06/fast_2.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot06/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.75,
+     5.75
+    ]
+   },
+   "contact_sheet": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot06/contact-sheet.png",
+   "review_prompt": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot06/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot07.mp4",
+   "path": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/clips/raw/shot07.mp4",
+   "sha256": "775270933bf6d1e110d7fab2529a52ad611e0df1356c7a400c5f11ca40f48c83",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.85/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.85,
+    "median_diff": 6.25,
+    "fastest_second": {
+     "start_s": 2.67,
+     "end_s": 3.67,
+     "mean_diff": 13.1
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot07/start.png",
+    "mid": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot07/mid.png",
+    "end": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot07/end.png",
+    "fast": [
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot07/fast_1.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot07/fast_2.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot07/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.67,
+     3.67
+    ]
+   },
+   "contact_sheet": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot07/contact-sheet.png",
+   "review_prompt": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot07/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot08.mp4",
+   "path": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/clips/raw/shot08.mp4",
+   "sha256": "e45d957fa6076ab8832e76513cf4519ff289329c893e9e4e9ba1602e3a152027",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.08/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.08,
+    "median_diff": 3.59,
+    "fastest_second": {
+     "start_s": 4.92,
+     "end_s": 5.92,
+     "mean_diff": 5.72
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot08/start.png",
+    "mid": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot08/mid.png",
+    "end": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot08/end.png",
+    "fast": [
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot08/fast_1.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot08/fast_2.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot08/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.92,
+     5.92
+    ]
+   },
+   "contact_sheet": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot08/contact-sheet.png",
+   "review_prompt": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot08/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot09.mp4",
+   "path": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/clips/raw/shot09.mp4",
+   "sha256": "fe825be3c03301156bc69b8cf58c0a8e68036576e41064e70d80443c902daf59",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 11.31/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 11.31,
+    "median_diff": 11.17,
+    "fastest_second": {
+     "start_s": 4.25,
+     "end_s": 5.25,
+     "mean_diff": 14.63
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot09/start.png",
+    "mid": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot09/mid.png",
+    "end": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot09/end.png",
+    "fast": [
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot09/fast_1.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot09/fast_2.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot09/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.25,
+     5.25
+    ]
+   },
+   "contact_sheet": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot09/contact-sheet.png",
+   "review_prompt": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot09/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot10.mp4",
+   "path": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/clips/raw/shot10.mp4",
+   "sha256": "33b8fedd5effbb2686bac0ea5d39987b1075b13ee638d633dd95c3a0d8b92ba2",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.55/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.55,
+    "median_diff": 8.39,
+    "fastest_second": {
+     "start_s": 1.0,
+     "end_s": 2.0,
+     "mean_diff": 11.01
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot10/start.png",
+    "mid": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot10/mid.png",
+    "end": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot10/end.png",
+    "fast": [
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot10/fast_1.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot10/fast_2.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot10/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.0,
+     2.0
+    ]
+   },
+   "contact_sheet": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot10/contact-sheet.png",
+   "review_prompt": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot10/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot11.mp4",
+   "path": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/clips/raw/shot11.mp4",
+   "sha256": "27cbdf2d93126a57d3a0e19bfd8f7f5f5c2f90661263afce0c238b4102c554b1",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 10.27/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 10.27,
+    "median_diff": 9.13,
+    "fastest_second": {
+     "start_s": 5.0,
+     "end_s": 6.0,
+     "mean_diff": 20.84
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot11/start.png",
+    "mid": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot11/mid.png",
+    "end": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot11/end.png",
+    "fast": [
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot11/fast_1.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot11/fast_2.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot11/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.0,
+     6.0
+    ]
+   },
+   "contact_sheet": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot11/contact-sheet.png",
+   "review_prompt": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot11/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  },
+  {
+   "clip": "shot12.mp4",
+   "path": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/clips/raw/shot12.mp4",
+   "sha256": "436ddf77878d9b9f41e8455d749fbb220dc83a35875a855d574bc9782a3dc8cc",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 12.17/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 12.17,
+    "median_diff": 12.07,
+    "fastest_second": {
+     "start_s": 4.92,
+     "end_s": 5.92,
+     "mean_diff": 14.14
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot12/start.png",
+    "mid": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot12/mid.png",
+    "end": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot12/end.png",
+    "fast": [
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot12/fast_1.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot12/fast_2.png",
+     "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot12/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.92,
+     5.92
+    ]
+   },
+   "contact_sheet": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot12/contact-sheet.png",
+   "review_prompt": "bhagat/reels/entertainment/reel-bhagat-singh-ek-din-pehle/qa/semantic-qc-raw/shot12/review-prompt.md",
+   "vision_review": {
+    "status": "missing",
+    "reviewer": null,
+    "items": {}
+   },
+   "verdict": "PENDING_REVIEW",
+   "reasons": [
+    "vision review not recorded for this file"
+   ]
+  }
+ ]
+}

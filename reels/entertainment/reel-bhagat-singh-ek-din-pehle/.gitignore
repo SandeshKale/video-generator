@@ -1,0 +1,7 @@
+audio/takes/
+audio/voice_run*.log
+audio/voice.pid
+qa/semantic-qc*/*/frames
+qa/windows/
+qa/earshot/*.wav
+__pycache__/

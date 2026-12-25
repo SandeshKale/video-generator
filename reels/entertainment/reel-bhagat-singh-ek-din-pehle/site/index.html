@@ -1,0 +1,38 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<style>
+@font-face{font-family:'Hd';font-weight:800;src:url(fonts/mukta-devanagari-800-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC;font-display:block}
+@font-face{font-family:'Hd';font-weight:800;src:url(fonts/mukta-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2212;font-display:block}
+@font-face{font-family:'Lb';font-weight:600;src:url(fonts/hind-devanagari-600-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC;font-display:block}
+@font-face{font-family:'Lb';font-weight:600;src:url(fonts/hind-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2212;font-display:block}
+@font-face{font-family:'Mn';font-weight:400;src:url(fonts/share-tech-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2212;font-display:block}
+@font-face{font-family:'Mn';font-weight:400;src:url(fonts/noto-sans-devanagari-devanagari-600-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'NotoD';font-weight:700;src:url(fonts/noto-sans-devanagari-devanagari-700-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'NotoD';font-weight:700;src:url(fonts/inter-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212;font-display:block}
+@font-face{font-family:'NotoD';font-weight:600;src:url(fonts/noto-sans-devanagari-devanagari-600-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'NotoD';font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212;font-display:block}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0D1116;color:#E7F0F9;font-family:'NotoD',sans-serif}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#0D1116}
+svg{position:absolute;left:0;top:0;overflow:visible}
+canvas{position:absolute}
+#sheet{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:0}
+#shots{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:2}
+.shot{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
+.hd{position:absolute;font:800 96px/1.04 'Hd','NotoD';color:#E7F0F9;white-space:nowrap;letter-spacing:-.01em;text-shadow:0 2px 0 rgba(10,24,60,.6)}
+.hd em{font-style:normal;color:#FFFFFF}
+.lb{position:absolute;font:600 34px/1.15 'Lb','NotoD';color:#E7F0F9;white-space:nowrap}
+.mn{position:absolute;font:400 24px/1.2 'Mn','NotoD';letter-spacing:.06em;color:#BCD3EC;white-space:nowrap}
+.chip{position:absolute;font:600 36px/1.2 'Lb','NotoD';color:#E7F0F9;white-space:nowrap;padding:8px 16px;border-top:2px solid #E7F0F9;border-bottom:2px solid #E7F0F9}
+#cap{position:absolute;left:150px;top:1372px;width:768px;height:150px;display:flex;align-items:center;justify-content:center;z-index:9}
+#cap div{text-align:center;text-wrap:balance;font:700 40px/1.4 'NotoD',sans-serif;color:#E7F0F9;text-shadow:0 3px 12px rgba(5,14,40,.9),0 1px 3px rgba(5,14,40,.95)}
+#cap span{display:inline-block;margin:0 .1em}
+#cap span.on{color:#FFFFFF;transform:scale(1.06);text-shadow:0 0 14px rgba(180,220,255,.9),0 3px 12px rgba(5,14,40,.9)}
+#cap .nw{font:inherit;font-style:normal;white-space:nowrap;display:inline}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border:3px solid #E7F0F9;font:800 34px/1 'Hd';letter-spacing:.06em;color:#E7F0F9;background:rgba(10,30,80,.5)}
+</style></head><body><div id="stage">
+<canvas id="sheet" width="1080" height="1920"></canvas>
+<div id="shots"></div>
+<div id="cap"></div>
+</div>
+<script src="timing.js"></script><script src="core.js"></script><script src="scenes.js"></script>
+</body></html>
