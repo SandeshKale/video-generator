@@ -1,3 +1,5 @@
+> **Superseded 25 Dec 2026:** the creator generated a different set of 8 clips from the Drive folder's GROK-PROMPTS.md (El Nino/monsoon scenes). 6 passed semantic QC and are in the cut; the 2 re-roll prompts are in `qa/reroll-prompts.md`. The table below is the original wish-list and is no longer the working list.
+
 # Owed clips — exact AI-video prompts (Reel: मानसून "आया", ये कौन तय करता है?)
 
 **Why these exist:** the draft in this folder is a PROXY CUT (ink graphics only). The final cut needs real or AI *video* plates (ultrarealistic, motion in every frame, no stills / Ken Burns). The creator generates them (Grok Imagine or similar, 9:16, 6 s, 480×854 or better) and uploads as `monsoon-shotNN.mp4`; every clip then passes `scripts/semantic_clip_qc.py` (only PASS enters assembly) and carries an on-screen "AI वीडियो" tag. Do not ask the generator for text, logos, signboards, faces or crowds: the page draws every label.

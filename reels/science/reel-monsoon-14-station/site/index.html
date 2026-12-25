@@ -22,7 +22,7 @@ canvas{position:absolute;left:0;top:0}
 #cap b{font-weight:800}#cap b.on{color:var(--ochre)}#cap b.done{color:#4a5160}
 #tag{position:absolute;left:150px;top:156px;font-family:PM,monospace;font-weight:600;font-size:22px;color:var(--ink);opacity:.8;letter-spacing:.06em}
 </style></head><body>
-<div id="st"><canvas id="cv" width="1080" height="1920"></canvas><div id="ov" style="position:absolute;inset:0"></div><div id="tag">PROXY CUT · ग्राफ़िक ड्राफ़्ट, क्लिप बाक़ी</div><div id="cap"></div></div>
+<div id="st"><canvas id="cv" width="1080" height="1920"></canvas><div id="ov" style="position:absolute;inset:0"></div><div id="vids" style="position:absolute;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:0"></div><div id="tag"></div><div id="cap"></div></div>
 <script src="timing.js"></script>
 <script>
 /* ===== Monsoon 14-station reel, PROXY CUT: flow-field (ink streamlines on paper) adaptation. Every moving thing is a pure function of t. ===== */
@@ -108,7 +108,7 @@ function sceneA(g, t, fin, fout) { var a = SC[g][0], b = SC[g][1]; return eo(u(t
 /* ---------- scenes: each draws on canvas (cvDraw) and has DOM labels ---------- */
 var CVD = [];   // draw funcs (t) in order
 // headline (g1-g2)
-var hl1 = T('h', 'बारिश हुई, <span style="color:#C83A24">मानसून</span> नहीं?', 'left:150px;top:206px;font-size:74px', 0, WS('g2', 0) + .2, function (t, e) { pop(e, t, -.3); fadeOut(e, t, WS('g2', 0) + .2); });
+var hl1 = T('h', 'बारिश हुई, <span style="color:#C83A24">मानसून</span> नहीं?', 'left:150px;top:196px;font-size:70px;background:rgba(236,224,196,.93);border:3px solid #262C38;padding:10px 24px 12px', 0, WS('g2', 0) + .2, function (t, e) { pop(e, t, -.3); fadeOut(e, t, WS('g2', 0) + .2); });
 var pinEls = STN.map(function (s, k) { var e = H('div', 't m', String(k + 1), 'left:' + (PX(s[1]) - 17) + 'px;top:' + (PY(s[2]) - 17) + 'px;width:34px;height:34px;line-height:34px;text-align:center;font-size:17px;color:#ECE0C4;display:none'); return e; });
 // station table (g2)
 var tbl = CART('left:150px;top:340px;width:330px;height:132px', WS('g1', 13), SC.g3[0], function (t, e) { e.style.opacity = eo(u(t, WS('g1', 13), WS('g1', 13) + .4)) * (1 - eo(u(t, SC.g3[0] - .3, SC.g3[0]))); },
@@ -251,8 +251,12 @@ function drawAsk(t, A) {   // g9: first-rain ripples + a month strip with a swee
   var mx = 540 + 340 * Math.sin(t * 1.05); cx.fillStyle = '#C83A24'; cx.beginPath(); cx.moveTo(mx, 1146); cx.lineTo(mx - 14, 1118); cx.lineTo(mx + 14, 1118); cx.closePath(); cx.fill();
   cx.restore();
 }
+function drawEnd(t) {   // end card ambience: ink rain and ripples spreading from the logo ring (keeps the hold alive)
+  if (t < END0) return; var k = eo(u(t, END0, END0 + .5)); drawRain(t, .5 * k);
+  cx.save(); for (var r = 0; r < 4; r++) { var ph = ((t - END0) * .5 + r / 4) % 1; cx.strokeStyle = 'rgba(200,58,36,' + (.5 * (1 - ph) * k).toFixed(3) + ')'; cx.lineWidth = 4 - 2.5 * ph; cx.beginPath(); cx.arc(540, 512, 196 + 330 * ph, 0, 7); cx.stroke(); } cx.restore();
+}
 function drawFrame(t) {
-  cx.drawImage(PAPERC, 0, 0);
+  cx.drawImage(PAPERC, 0, 0); drawPlates(t);
   var mapA = 1 - sceneA('g3', t, .4, .35) * (t >= SC.g3[0] && t < SC.g4[0] ? 1 : 0); var inMapScene = inS('g1', t) || inS('g2', t) || inS('g4', t);
   var mA = inMapScene ? 1 : (inS('g3', t) ? 0 : (inS('g5', t) || inS('g6', t) || inS('g7', t) ? 0 : 0));
   var fadeG3 = inS('g2', t) ? 1 - eo(u(t, SC.g3[0] - .35, SC.g3[0])) : inS('g4', t) ? eo(u(t, SC.g4[0], SC.g4[0] + .35)) : 1;
@@ -264,7 +268,7 @@ function drawFrame(t) {
   var amb = (inS('g3', t) ? sceneA('g3', t, .35, .3) : 0) + (inS('g5', t) ? sceneA('g5', t, .35, .01) : 0) + (inS('g6', t) ? 1 : 0) + (inS('g7', t) ? sceneA('g7', t, .35, .3) : 0);
   if (amb > 0 && !(mA > 0)) { drawFlow(t, .5, .2 * Math.min(1, amb), false); drawRain(t, .35 * Math.min(1, amb)); }
   if (!(mA > 0)) pinEls.forEach(function (e) { e.style.display = 'none'; });
-  drawTray(t); drawDates(t); drawGauge(t); drawFront(t);
+  drawTray(t); drawDates(t); drawGauge(t); drawFront(t); drawEnd(t);
 }
 function drawPins(t, A) {
   var t0 = WS('g1', 13), n9 = eo(u(t, WS('g2', 13) - .2, WS('g2', 13) + .5));
@@ -279,6 +283,31 @@ function drawPins(t, A) {
   var d2 = eo(u(t, WS('g2', 16) - .1, WS('g2', 16) + .4)) * (inS('g2', t) ? 1 - eo(u(t, SC.g3[0] - .3, SC.g3[0])) : 0);
   if (d2 > 0) { cx.save(); cx.globalAlpha = A * d2; for (var d = 0; d < 2; d++) { var q = eo(u(t, WS('g2', 16) + d * .35, WS('g2', 16) + d * .35 + .3)); cx.strokeStyle = INK; cx.lineWidth = 3; cx.fillStyle = 'rgba(62,82,92,' + (.55 * q) + ')'; cx.fillRect(440 + d * 96, 970, 84, 80); cx.strokeRect(440 + d * 96, 970, 84, 80); cx.fillStyle = INK; cx.font = '600 20px PM'; cx.textAlign = 'center'; cx.fillText('दिन ' + (d + 1), 482 + d * 96, 1068); } cx.restore(); }
 }
+/* ---------- video plates: six semantic-QC PASS AI clips drawn into the canvas (multiply on the paper, ink on top), seeked per frame ---------- */
+var PLATES = [
+  { id: 'p1', src: 'v/shot04.webm', t0: 0, dur: 5.95, op: .78, off: 0, fi: 0 },
+  { id: 'p2', src: 'v/shot01.webm', t0: SC.g2[0], dur: 6.0, op: .55, off: 0 },
+  { id: 'p3', src: 'v/shot08.webm', t0: SC.g3[0], dur: 4.4, op: .55, off: 0 },      // clip window stops at 4.4 s: a figure materialises from 4.8 s (semantic QC)
+  { id: 'p4', src: 'v/shot02.webm', t0: SC.g4[0], dur: 6.0, op: .6, off: 0 },
+  { id: 'p5', src: 'v/shot06.webm', t0: SC.g5[0], dur: 6.0, op: .34, off: 0 },
+  { id: 'p6', src: 'v/shot03.webm', t0: SC.g7[0], dur: 4.9, op: .42, off: .3 },
+  { id: 'p7', src: 'v/shot06.webm', t0: SC.g8[0], dur: 6.0, op: .34, off: 0 },
+  { id: 'p8', src: 'v/shot04.webm', t0: SC.g9[0], dur: 6.0, op: .6, off: 0 }
+];
+var PC = document.createElement('canvas'); PC.width = 1080; PC.height = 1920; var pcx = PC.getContext('2d');
+var PMASK = pcx.createLinearGradient(0, 0, 0, 1920); PMASK.addColorStop(0, 'rgba(0,0,0,1)'); PMASK.addColorStop(.56, 'rgba(0,0,0,1)'); PMASK.addColorStop(.69, 'rgba(0,0,0,0)'); PMASK.addColorStop(1, 'rgba(0,0,0,0)');
+PLATES.forEach(function (p) { var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = p.src; $('vids').appendChild(v); p.v = v; });
+function plateFade(p, t) { return (p.fi === 0 ? 1 : eo(u(t, p.t0, p.t0 + .4))) * (1 - eo(u(t, p.t0 + p.dur - .6, p.t0 + p.dur))); }
+function seekV(v, tt) { return new Promise(function (res) { if (v.readyState >= 2 && Math.abs(v.currentTime - tt) < 1e-3) return res(); var done = false; function f() { if (done) return; done = true; v.removeEventListener('seeked', f); res(); } v.addEventListener('seeked', f); v.currentTime = tt; setTimeout(f, 2500); }); }
+function seekPlates(t) { var jobs = []; PLATES.forEach(function (p) { var vis = t >= p.t0 - .02 && t < p.t0 + p.dur; p.on = vis; if (vis) { var tl = clamp(p.off + (t - p.t0), 0, 5.95); jobs.push(seekV(p.v, Math.floor(tl * 24) / 24 + .5 / 24)); } }); return Promise.all(jobs); }
+function drawPlates(t) {
+  var tg = '';
+  PLATES.forEach(function (p) { if (!p.on) return; var f = plateFade(p, t); if (f <= .003) return;
+    pcx.clearRect(0, 0, 1080, 1920); pcx.filter = 'grayscale(.45) sepia(.3) contrast(1.06) brightness(1.04)'; pcx.drawImage(p.v, 0, 0, 1080, 1920); pcx.filter = 'none';
+    pcx.globalCompositeOperation = 'destination-in'; pcx.fillStyle = PMASK; pcx.fillRect(0, 0, 1080, 1920); pcx.globalCompositeOperation = 'source-over';
+    cx.save(); cx.globalCompositeOperation = 'multiply'; cx.globalAlpha = p.op * f; cx.drawImage(PC, 0, 0); cx.restore(); tg = 'on'; });
+  $('tag').textContent = tg ? 'AI वीडियो · सांकेतिक चित्र' : (t < END0 ? 'ग्राफ़िक' : '');
+}
 /* ---------- captions ---------- */
 var PAGES = [];
 G.forEach(function (g, gi) { var cur = [], len = 0; g.words.forEach(function (w) { var l = w[0].length + 1; if (len + l > 30 && cur.length) { PAGES.push({ g: gi, ws: cur }); cur = []; len = 0; } cur.push(w); len += l; }); if (cur.length) PAGES.push({ g: gi, ws: cur }); });
@@ -290,12 +319,12 @@ function updCaps(t) {
   if (capKey !== pi) { capKey = pi; capEl.innerHTML = '<div id="cw"></div>'; var cw = $('cw'); pg.ws.forEach(function (w) { H('b', null, w[0] + ' ', null, cw); }); }
   var cw2 = $('cw'); pg.ws.forEach(function (w, i) { cw2.children[i].className = t >= w[2] ? 'done' : t >= w[1] ? 'on' : ''; });
 }
-window.__seek = function (t) {
-  t = Math.max(0, Math.min(DUR, t)); cx.clearRect(0, 0, 1080, 1920); drawFrame(t);
+window.__seek = async function (t) {
+  t = Math.max(0, Math.min(DUR, t)); await seekPlates(t); cx.clearRect(0, 0, 1080, 1920); drawFrame(t);
   EL.forEach(function (a) { var on = t >= a.t0 - .02 && t <= a.t1; a.el.style.display = on ? 'block' : 'none'; if (on && a.upd) a.upd(t, a.el); });
   updCaps(t); st_tray(t);
 };
 function st_tray(t) { tray.style.display = 'none'; }
 Promise.all(['400 30px TDd', '800 30px MKd', '600 20px PM', 'italic 600 30px NI', '400 30px TDl', '800 30px MKl'].map(function (f) { return document.fonts.load(f, 'आबकम 0123 ab'); }))
-  .then(function () { return document.fonts.ready; }).then(function () { window.__seek(0); window.__ready = true; });
+  .then(function () { return document.fonts.ready; }).then(function () { return Promise.all(PLATES.map(function (p) { return new Promise(function (r) { if (p.v.readyState >= 2) return r(); p.v.addEventListener('loadeddata', r); setTimeout(r, 15000); }); })); }).then(function () { return window.__seek(0); }).then(function () { window.__ready = true; });
 </script></body></html>

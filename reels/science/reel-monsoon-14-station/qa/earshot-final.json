@@ -1097,7 +1097,7 @@
   ],
   "summary": "final-mix.wav: uncertain (p_real 0.61, mean of 15 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 3 of 15 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.5. Leaning synthesized: 0:04.00-0:08.00, 0:52.00-1:00.00; none at or below the 4 s-window threshold 0.17."
  },
- "seconds": 13.2,
+ "seconds": 140.6,
  "not_measured": {
   "no picture: pass --video film.mp4": [
    "cuts_with_sound"

@@ -1,6 +1,81 @@
 {
- "status": "n/a - no clips exist yet",
- "reason": "This build is a PROXY CUT made only of code-drawn ink graphics (flow-field streamlines, map, charts); there is no footage, AI or real, so scripts/semantic_clip_qc.py has nothing to check. The 8 owed clips are specified in clip-prompts.md and each must pass the semantic gate (warped faces/hands, floating feet, contact shadows, physics, likeness/logo/text, ultrarealism) before entering assembly.",
- "clips_checked": 0,
- "clips_passed": 0
+ "schema": "semantic_clip_qc/1 (summary)",
+ "source": "Drive folder 1_wulNyczD4FpB041s-RhTxs1ze6UgYDV, generated 25 Dec 2026 from GROK-PROMPTS.md (416x736, 24 fps, 6.04 s, each with an AAC track that is dropped)",
+ "tool": "scripts/semantic_clip_qc.py (branch claude/semantic-clip-qc, 3649ace6) + vision review in qa/semantic-review.json",
+ "summary": {
+  "clips": 8,
+  "PASS": 6,
+  "RE-ROLL": 2,
+  "PENDING_REVIEW": 0
+ },
+ "assembly_rule": "only PASS clips enter the page; the bottom 48 px (corner 'Grok' mark) is cropped, audio dropped",
+ "clips": {
+  "shot01.mp4": {
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "used_in": "g2 (6.0 s, map scene, Arabian Sea)",
+   "sha256": "586cb3ff9517e3b4"
+  },
+  "shot02.mp4": {
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "used_in": "g4 (6.0 s, wind and cloud checks)",
+   "sha256": "705f224055670bdd"
+  },
+  "shot03.mp4": {
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "used_in": "g7 (4.9 s from 0.3 s, El Nino year; labelled illustrative)",
+   "sha256": "1e5441c37557be20"
+  },
+  "shot04.mp4": {
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "used_in": "g1 hook (5.95 s) and g9 loop echo (6.0 s)",
+   "sha256": "d43439db905b0a02"
+  },
+  "shot05.mp4": {
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Warped face / hands: medium close-up of one man: the hand at 5.25 s smears into a blob and the raised hand at 4.83 s loses its fingers",
+    "review item Likeness, logo and text errors: a large, identifiable-looking face (generated) on a reel about India: a misleading depiction",
+    "review item Ultrarealism: the man and village look East/West-African while the reel is about Indian farmers (context mismatch)"
+   ],
+   "used_in": "NOT USED",
+   "sha256": "c0cdbcf069dd47a0"
+  },
+  "shot06.mp4": {
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "used_in": "g5 chart (6.0 s) and g8 (6.0 s)",
+   "sha256": "bff35e38afc34d68"
+  },
+  "shot07.mp4": {
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: reads as molten lava or dunes, not warm ocean water: wrong semantic for 'ocean temperature'; not photoreal",
+    "review item Temporal consistency / morphing: a rounded blob appears and swells at the top between 5.0 and 5.9 s"
+   ],
+   "used_in": "NOT USED",
+   "sha256": "268baa401a3ca105"
+  },
+  "shot08.mp4": {
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "used_in": "g3 (window 0-4.4 s only)",
+   "sha256": "1c2e3a02b539cd30"
+  }
+ }
 }

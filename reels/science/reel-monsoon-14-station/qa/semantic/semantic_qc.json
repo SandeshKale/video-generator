@@ -1,0 +1,848 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-25T09:28:26Z",
+ "out_dir": "qa/semantic",
+ "summary": {
+  "clips": 8,
+  "PASS": 6,
+  "RE-ROLL": 2,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "shot01.mp4",
+   "path": "source/clips_raw/shot01.mp4",
+   "sha256": "586cb3ff9517e3b4b7434895758f64cfe15b708fb206780332ba39fc31dc19e3",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 12.75/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 12.75,
+    "median_diff": 13.07,
+    "fastest_second": {
+     "start_s": 4.33,
+     "end_s": 5.33,
+     "mean_diff": 17.2
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/shot01/start.png",
+    "mid": "qa/semantic/shot01/mid.png",
+    "end": "qa/semantic/shot01/end.png",
+    "fast": [
+     "qa/semantic/shot01/fast_1.png",
+     "qa/semantic/shot01/fast_2.png",
+     "qa/semantic/shot01/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.33,
+     5.33
+    ]
+   },
+   "contact_sheet": "qa/semantic/shot01/contact-sheet.png",
+   "review_prompt": "qa/semantic/shot01/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (vision review of contact sheet + full-size frames, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "tiny 'Grok' corner mark bottom-right: cropped out in assembly"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot02.mp4",
+   "path": "source/clips_raw/shot02.mp4",
+   "sha256": "705f224055670bdd6808073a703ac911ce6a716dd44c3d3840b5f6d54e607ccd",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.72/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.72,
+    "median_diff": 6.63,
+    "fastest_second": {
+     "start_s": 0.58,
+     "end_s": 1.58,
+     "mean_diff": 7.82
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/shot02/start.png",
+    "mid": "qa/semantic/shot02/mid.png",
+    "end": "qa/semantic/shot02/end.png",
+    "fast": [
+     "qa/semantic/shot02/fast_1.png",
+     "qa/semantic/shot02/fast_2.png",
+     "qa/semantic/shot02/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.58,
+     1.58
+    ]
+   },
+   "contact_sheet": "qa/semantic/shot02/contact-sheet.png",
+   "review_prompt": "qa/semantic/shot02/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (vision review of contact sheet + full-size frames, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "tiny corner mark bottom-right: cropped out in assembly"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot03.mp4",
+   "path": "source/clips_raw/shot03.mp4",
+   "sha256": "1e5441c37557be209d09304b5d00ac5c8eaaa7f842bf9819f996dca5ce15e521",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 9.94/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 9.94,
+    "median_diff": 10.04,
+    "fastest_second": {
+     "start_s": 0.83,
+     "end_s": 1.83,
+     "mean_diff": 10.62
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/shot03/start.png",
+    "mid": "qa/semantic/shot03/mid.png",
+    "end": "qa/semantic/shot03/end.png",
+    "fast": [
+     "qa/semantic/shot03/fast_1.png",
+     "qa/semantic/shot03/fast_2.png",
+     "qa/semantic/shot03/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.83,
+     1.83
+    ]
+   },
+   "contact_sheet": "qa/semantic/shot03/contact-sheet.png",
+   "review_prompt": "qa/semantic/shot03/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (vision review of contact sheet + full-size frames, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "faces are 20-30 px at native size and unrecognisable; hands hold the net in all six frames"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "men stand inside boats; boats sit in the water with reflections"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "corner mark cropped out"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot04.mp4",
+   "path": "source/clips_raw/shot04.mp4",
+   "sha256": "d43439db905b0a021fe2a2a3069d6c827da0e2021c95a10ac1a1de761b34d87b",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 2.18/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 2.18,
+    "median_diff": 2.22,
+    "fastest_second": {
+     "start_s": 4.75,
+     "end_s": 5.75,
+     "mean_diff": 2.6
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/shot04/start.png",
+    "mid": "qa/semantic/shot04/mid.png",
+    "end": "qa/semantic/shot04/end.png",
+    "fast": [
+     "qa/semantic/shot04/fast_1.png",
+     "qa/semantic/shot04/fast_2.png",
+     "qa/semantic/shot04/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.75,
+     5.75
+    ]
+   },
+   "contact_sheet": "qa/semantic/shot04/contact-sheet.png",
+   "review_prompt": "qa/semantic/shot04/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (vision review of contact sheet + full-size frames, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "corner mark cropped out"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot05.mp4",
+   "path": "source/clips_raw/shot05.mp4",
+   "sha256": "c0cdbcf069dd47a04924ff83986d121ecf8eabc4891cf166a752288c647bc045",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 10.85/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 10.85,
+    "median_diff": 10.47,
+    "fastest_second": {
+     "start_s": 4.33,
+     "end_s": 5.33,
+     "mean_diff": 12.49
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/shot05/start.png",
+    "mid": "qa/semantic/shot05/mid.png",
+    "end": "qa/semantic/shot05/end.png",
+    "fast": [
+     "qa/semantic/shot05/fast_1.png",
+     "qa/semantic/shot05/fast_2.png",
+     "qa/semantic/shot05/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.33,
+     5.33
+    ]
+   },
+   "contact_sheet": "qa/semantic/shot05/contact-sheet.png",
+   "review_prompt": "qa/semantic/shot05/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (vision review of contact sheet + full-size frames, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": false,
+      "na": false,
+      "note": "medium close-up of one man: the hand at 5.25 s smears into a blob and the raised hand at 4.83 s loses its fingers"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": false,
+      "na": false,
+      "note": "a large, identifiable-looking face (generated) on a reel about India: a misleading depiction"
+     },
+     "ultrarealism": {
+      "ok": false,
+      "na": false,
+      "note": "the man and village look East/West-African while the reel is about Indian farmers (context mismatch)"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Warped face / hands: medium close-up of one man: the hand at 5.25 s smears into a blob and the raised hand at 4.83 s loses its fingers",
+    "review item Likeness, logo and text errors: a large, identifiable-looking face (generated) on a reel about India: a misleading depiction",
+    "review item Ultrarealism: the man and village look East/West-African while the reel is about Indian farmers (context mismatch)"
+   ]
+  },
+  {
+   "clip": "shot06.mp4",
+   "path": "source/clips_raw/shot06.mp4",
+   "sha256": "bff35e38afc34d68b84f699dc39fa6255b6cb7a3729d83040694667c00060f1b",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 11.22/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 11.22,
+    "median_diff": 11.18,
+    "fastest_second": {
+     "start_s": 4.67,
+     "end_s": 5.67,
+     "mean_diff": 15.41
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/shot06/start.png",
+    "mid": "qa/semantic/shot06/mid.png",
+    "end": "qa/semantic/shot06/end.png",
+    "fast": [
+     "qa/semantic/shot06/fast_1.png",
+     "qa/semantic/shot06/fast_2.png",
+     "qa/semantic/shot06/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.67,
+     5.67
+    ]
+   },
+   "contact_sheet": "qa/semantic/shot06/contact-sheet.png",
+   "review_prompt": "qa/semantic/shot06/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (vision review of contact sheet + full-size frames, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "faces medium-sized and stable; hands on umbrella handles plausible"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "feet reach the road, sandals touch, cast shadows follow each walker"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "long hard shadows consistent with the low sun, autos and scooters grounded"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "shop sign glyphs are unreadable gibberish but small and out of focus; no brand or readable text; corner mark cropped"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot07.mp4",
+   "path": "source/clips_raw/shot07.mp4",
+   "sha256": "268baa401a3ca1053e689817a0b292cb2f1aa0b156a38f50dd99f95e789e78e7",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 3.23/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 3.23,
+    "median_diff": 2.98,
+    "fastest_second": {
+     "start_s": 5.0,
+     "end_s": 6.0,
+     "mean_diff": 3.84
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/shot07/start.png",
+    "mid": "qa/semantic/shot07/mid.png",
+    "end": "qa/semantic/shot07/end.png",
+    "fast": [
+     "qa/semantic/shot07/fast_1.png",
+     "qa/semantic/shot07/fast_2.png",
+     "qa/semantic/shot07/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.0,
+     6.0
+    ]
+   },
+   "contact_sheet": "qa/semantic/shot07/contact-sheet.png",
+   "review_prompt": "qa/semantic/shot07/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (vision review of contact sheet + full-size frames, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": false,
+      "na": false,
+      "note": "reads as molten lava or dunes, not warm ocean water: wrong semantic for 'ocean temperature'; not photoreal"
+     },
+     "temporal_morphing": {
+      "ok": false,
+      "na": false,
+      "note": "a rounded blob appears and swells at the top between 5.0 and 5.9 s"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: reads as molten lava or dunes, not warm ocean water: wrong semantic for 'ocean temperature'; not photoreal",
+    "review item Temporal consistency / morphing: a rounded blob appears and swells at the top between 5.0 and 5.9 s"
+   ]
+  },
+  {
+   "clip": "shot08.mp4",
+   "path": "source/clips_raw/shot08.mp4",
+   "sha256": "1c2e3a02b539cd30b3a48bcf106edb9fd12557c7cfc104298f1171020be3b7a5",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 3.56/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 3.56,
+    "median_diff": 3.54,
+    "fastest_second": {
+     "start_s": 4.0,
+     "end_s": 5.0,
+     "mean_diff": 4.93
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/shot08/start.png",
+    "mid": "qa/semantic/shot08/mid.png",
+    "end": "qa/semantic/shot08/end.png",
+    "fast": [
+     "qa/semantic/shot08/fast_1.png",
+     "qa/semantic/shot08/fast_2.png",
+     "qa/semantic/shot08/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.0,
+     5.0
+    ]
+   },
+   "contact_sheet": "qa/semantic/shot08/contact-sheet.png",
+   "review_prompt": "qa/semantic/shot08/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (vision review of contact sheet + full-size frames, 25 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "corner mark cropped"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "landscape reads as upland grass hills, not India: shown only labelled 'सांकेतिक चित्र'"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "windowed to 0-4.5 s: from 4.8 s a brown blob and then a human torso materialise in the river, so frames after 4.5 s must not be used"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}

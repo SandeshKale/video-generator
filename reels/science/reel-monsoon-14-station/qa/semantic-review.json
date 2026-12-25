@@ -1,0 +1,322 @@
+{
+ "shot01.mp4": {
+  "reviewer": "Claude (vision review of contact sheet + full-size frames, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "tiny 'Grok' corner mark bottom-right: cropped out in assembly"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot02.mp4": {
+  "reviewer": "Claude (vision review of contact sheet + full-size frames, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "tiny corner mark bottom-right: cropped out in assembly"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot03.mp4": {
+  "reviewer": "Claude (vision review of contact sheet + full-size frames, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "faces are 20-30 px at native size and unrecognisable; hands hold the net in all six frames"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "men stand inside boats; boats sit in the water with reflections"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "corner mark cropped out"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot04.mp4": {
+  "reviewer": "Claude (vision review of contact sheet + full-size frames, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "corner mark cropped out"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot05.mp4": {
+  "reviewer": "Claude (vision review of contact sheet + full-size frames, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": false,
+    "na": false,
+    "note": "medium close-up of one man: the hand at 5.25 s smears into a blob and the raised hand at 4.83 s loses its fingers"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": false,
+    "na": false,
+    "note": "a large, identifiable-looking face (generated) on a reel about India: a misleading depiction"
+   },
+   "ultrarealism": {
+    "ok": false,
+    "na": false,
+    "note": "the man and village look East/West-African while the reel is about Indian farmers (context mismatch)"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot06.mp4": {
+  "reviewer": "Claude (vision review of contact sheet + full-size frames, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "faces medium-sized and stable; hands on umbrella handles plausible"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "feet reach the road, sandals touch, cast shadows follow each walker"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "long hard shadows consistent with the low sun, autos and scooters grounded"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "shop sign glyphs are unreadable gibberish but small and out of focus; no brand or readable text; corner mark cropped"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot07.mp4": {
+  "reviewer": "Claude (vision review of contact sheet + full-size frames, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": false,
+    "na": false,
+    "note": "reads as molten lava or dunes, not warm ocean water: wrong semantic for 'ocean temperature'; not photoreal"
+   },
+   "temporal_morphing": {
+    "ok": false,
+    "na": false,
+    "note": "a rounded blob appears and swells at the top between 5.0 and 5.9 s"
+   }
+  }
+ },
+ "shot08.mp4": {
+  "reviewer": "Claude (vision review of contact sheet + full-size frames, 25 Dec 2026)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "corner mark cropped"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "landscape reads as upland grass hills, not India: shown only labelled 'सांकेतिक चित्र'"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "windowed to 0-4.5 s: from 4.8 s a brown blob and then a human torso materialise in the river, so frames after 4.5 s must not be used"
+   }
+  }
+ }
+}

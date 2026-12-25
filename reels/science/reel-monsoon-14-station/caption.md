@@ -1,4 +1,5 @@
 # caption.md — DRAFT METADATA ONLY (nothing posted)
+AI disclosure (add to every platform caption): background video clips are AI-generated (Grok Imagine) and labelled on screen; voice is an AI clone of the creator's voice; graphics, data and script are ours.
 
 ## Instagram caption (Hindi)
 केरल में बारिश हुई, तो क्या मानसून आ गया? नहीं। IMD तब कहता है "मानसून आया" जब 14 तय जगहों में से कम से कम 9 (60%) पर लगातार 2 दिन 2.5 मिमी बारिश गिरे, साथ में पश्चिमी हवा और सैटेलाइट पर घने बादल भी हों।
@@ -29,8 +30,8 @@ Draft: re-check every figure against IMD before posting. No forecast for 2027 is
 ## Facebook caption (176 chars incl. hashtags, limit 250)
 केरल में बारिश = मानसून? नहीं। IMD 14 जगहों में से 9 पर 2 दिन 2.5 मिमी गिनता है। 2025: 24 मई, 2023: 8 जून। आपकी पहली बारिश कब गिरी? #मानसून #Kerala #IMD #मौसमविज्ञान #nerdlogic
 
-## Alt text (412 chars, limit 1000)
-Draft proxy cut, ink-on-paper graphics, no footage. A printed map of Kerala's coast with 14 numbered station dots; a 60% ring; a 1 metre by 1 metre tray filled by two and a half one-litre bottles; a seven-year chart of forecast versus actual monsoon onset dates (2020 to 2026) with the 2026 gap of 9 days in red; a rain gauge at 87 percent; a red front moving north from Kerala; end card with the nerdlogic logo.
+## Alt text (627 chars, limit 1000)
+Video, 60 seconds, ink-on-paper style. Storm clouds over green fields (AI-generated clip, illustrative) under the headline 'Rain fell, monsoon not?'. A printed map of Kerala's coast with 14 numbered station dots and a 60% ring; a 1 metre by 1 metre tray filling with 2.5 litres; wind lines and cloud cells; a seven-year chart of forecast versus actual monsoon onset dates (2020-2026) with the 2026 gap of 9 days in red; a rain gauge reaching 87 percent over a faint fishing-boat scene; a red front moving north; a question card over rain clouds; end card with the nerdlogic logo. Footage is AI-generated and labelled on screen.
 
 ## YouTube Shorts sheet
 TITLE: मानसून 'आया' ये कौन तय करता है? 14 स्टेशन का नियम | nerdlogic.co
@@ -43,7 +44,8 @@ Sources (first comment, paste-ready):
 - IMD forecast and onset dates 2020-2026: IMD press releases (2026 forecast 26 May +/-4 days issued 15 May 2026; onset declared 4 June 2026), season 87% of LPA per IMD end-of-season summary as reported. Verify before posting.
 - 1 mm of rain = 1 litre per m2 (standard unit equivalence).
 - El Nino 2026: NOAA CPC ENSO Diagnostic Discussion.
-Our arithmetic (labelled on screen): "at least 9" = 60% x 14 = 8.4 rounded up; 15-day swing (24 May to 8 June); 9-day miss (26 May to 4 June). Map and wind lines are schematic. Draft proxy cut: no footage yet.
+Video plates: AI-generated clips (Grok Imagine), labelled 'AI वीडियो · सांकेतिक चित्र' on screen; not real footage of the places named.
+Our arithmetic (labelled on screen): "at least 9" = 60% x 14 = 8.4 rounded up; 15-day swing (24 May to 8 June); 9-day miss (26 May to 4 June). Map and wind lines are schematic. Draft: clips shot05 and shot07 failed QC and are not used.
 
 ## Hashtags (exactly 5, roles: topic / niche / authority / audience / brand)
 #मानसून · #Kerala · #IMD · #मौसमविज्ञान · #nerdlogic
