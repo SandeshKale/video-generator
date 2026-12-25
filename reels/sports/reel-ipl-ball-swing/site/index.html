@@ -111,13 +111,14 @@ SC.g4 = function (t, lt, dur) { bg(t); flow(t, 540, 730, 330, 2.3, 1.55); ball(5
   cx.save(); cx.globalAlpha = u(lt, .6, .5); arrow(540, 1120, 540, 880, C.ball, 10); cx.restore(); label('धक्का', 590, 1080, C.ball, 40);
   // inset top view: curve grows with time
   cx.save(); cx.globalAlpha = u(lt, 1.6, .5); cx.translate(540, 1200); cx.scale(.34, .34); cx.translate(-540, -800); drawTraj(t, clamp(u(lt, 2, 2.4), 0, 1), 220, false, C.ball, false); cx.restore(); };
-SC.g5 = function (t, lt, dur) { bg(t); // speed gauge
-  var v = 100 + 50 * eio(u(lt, .2, dur * .8)); var x0 = 150, x1 = 930, y = 760; cx.fillStyle = 'rgba(244,241,230,.12)'; cx.fillRect(x0, y - 30, x1 - x0, 60);
+SC.g5 = function (t, lt, dur) { bg(t); // speed gauge, kept in the lower half so the batter's face stays clear
+  var v = 100 + 50 * eio(u(lt, .2, dur * .8)); var x0 = 150, x1 = 930, y = 1160; cx.fillStyle = 'rgba(7,11,22,.6)'; cx.fillRect(x0 - 20, y - 150, x1 - x0 + 40, 330);
+  cx.fillStyle = 'rgba(244,241,230,.18)'; cx.fillRect(x0, y - 30, x1 - x0, 60);
   var xv = x0 + (v - 100) / 60 * (x1 - x0), xs = x0 + (137 - 100) / 60 * (x1 - x0); cx.fillStyle = C.amber; cx.fillRect(x0, y - 30, Math.min(xv, xs) - x0, 60); if (xv > xs) { cx.fillStyle = C.ball; cx.fillRect(xs, y - 30, xv - xs, 60); }
-  cx.strokeStyle = C.chalk; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(xs, y - 60); cx.lineTo(xs, y + 60); cx.stroke(); label('≈ 137 km/h (85 mph)', xs, y - 80, C.chalk, 30, 'center'); label('स्रोत अलग-अलग', xs, y + 110, C.dew, 26, 'center');
-  [100, 120, 140, 160].forEach(function (k) { var xx = x0 + (k - 100) / 60 * (x1 - x0); label(k, xx, y + 70, C.chalk, 26, 'center'); });
-  cx.save(); cx.font = '700 200px Teko'; cx.fillStyle = v > 137 ? C.ball : C.amber; cx.textAlign = 'center'; cx.fillText(Math.round(v), 540, 520); cx.font = '700 40px JB'; cx.fillStyle = C.chalk; cx.fillText('km/h', 540, 580); cx.restore();
-  var f = u(lt, dur * .55, .6); cx.save(); cx.globalAlpha = f; label('स्विंग उल्टी!', 540, 1010, C.ball, 70, 'center'); cx.restore(); pitchMini(t, lt, f); };
+  cx.strokeStyle = C.chalk; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(xs, y - 50); cx.lineTo(xs, y + 50); cx.stroke(); label('≈ 137 km/h (85 mph) · स्रोत अलग-अलग', xs, y + 100, C.chalk, 26, 'center');
+  [100, 120, 140, 160].forEach(function (k) { var xx = x0 + (k - 100) / 60 * (x1 - x0); label(k, xx, y + 62, C.chalk, 24, 'center'); });
+  cx.save(); cx.font = '700 130px Teko'; cx.fillStyle = v > 137 ? C.ball : C.amber; cx.textAlign = 'left'; cx.fillText(Math.round(v), x0, y - 60); cx.font = '700 36px JB'; cx.fillStyle = C.chalk; cx.fillText('km/h', x0 + 170, y - 60); cx.restore();
+  var f = u(lt, dur * .55, .6); cx.save(); cx.globalAlpha = f; label('स्विंग उल्टी!', x1, y - 60, C.ball, 60, 'right'); cx.restore(); };
 function pitchMini(t, lt, f) { cx.save(); cx.translate(540, 1200); cx.scale(.3, .3); cx.translate(-540, -800); pitch(t, .9); drawTraj(t, 1, 220, false, 'rgba(255,178,31,.9)', true); drawTraj(t, clamp(((t * .5) % 1.2), 0, 1), 220, f > .5, f > .5 ? C.ball : C.amber, false); cx.restore(); }
 SC.g5b = function (t, lt, dur) { bg(t); var R = 250; cx.save(); cx.translate(540, 700); ball(0, 0, R, lt * .6, { split: true }); cx.restore();
   flow(t, 540, 700, R, 1.9, 2.4); label('खुरदरी तरफ़', 800, 520, C.amber, 36); arrow(790, 540, 690, 600, C.amber, 5);

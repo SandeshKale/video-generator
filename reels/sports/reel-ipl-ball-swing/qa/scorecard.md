@@ -1,3 +1,4 @@
+# Scorecard v3.1 (gauge moved off the batter's face, re-rendered; earshot re-run launch-grade 0.919)
 # Scorecard v3 — IPL ball swing (May 2027 sports slot) — 26 Dec 2026
 `reel.mp4`: 1080×1920, 30 fps, **60.000 s**, stereo, −14.1 LUFS / −1.6 dBTP, decodes clean. **Nothing posted.** Self-scored (no new subagent); voice/mix measured by earshot, not heard by a person.
 
@@ -16,7 +17,7 @@ Voice over music+SFX: median 24.4 / p10 18.7 / min 14.0 dB (≥ 13). Music prese
 | Motion | 8 | video in ~81 % of runtime, streamlines/particles in the rest |
 | Voice | 7 | earshot trusted per ruling, but stem realness 0.65 < 0.77 |
 | Mix | 8 | launch-grade 0.919, margin 14.0 dB |
-| Polish | 7 | clips soft at 416 px; the speed gauge sits over the batter's face (g5); end card cycles three unrelated clips |
+| Polish | 7.5 | gauge now in the lower half, face clear (fixed); clips still soft at 416 px; end card cycles three unrelated clips |
 | Realism | 7 | AI video, 416 px sources, two physics scenes still drawn |
 
-**Shippable: NO.** Axes below 8: Voice 7, Polish 7, Realism 7. Single blocker: footage resolution and the two diagram scenes — native-1080 re-rolls of the clips plus two airflow shots (prompts in `qa/reroll-prompts.md`), and a voice take with higher realness.
+**Shippable: NO.** Axes below 8: Voice 7, Polish 7.5, Realism 7. Single blocker: footage resolution and the two diagram scenes — native-1080 re-rolls of the clips plus two airflow shots (prompts in `qa/reroll-prompts.md`), and a voice take with higher realness.
