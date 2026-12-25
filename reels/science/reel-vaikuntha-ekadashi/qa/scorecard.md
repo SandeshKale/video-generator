@@ -77,3 +77,16 @@ The 24 Dec earshot sweep had found a critical music-coverage failure (33 %) and 
 | Mix | 8 | 9 (measured) |
 | all others | unchanged | Hook 8, Story 8, Motion 8, Voice 7, Polish 7, Realism 6-7 |
 Verdict: still **not shippable at all-axes >= 8**; blockers unchanged (Realism: two generic AI clips and unresolved CC BY-SA credits; Voice/Polish need a human listen and a layout pass).
+
+## Round 5 (25 Dec 2026): voice cap lifted on earshot, remaining blockers stated (self-scored, not independent)
+- **Voice 7 to 8.** Per the 23 Dec rule, earshot is the accepted voice check, so "unheard" no longer caps the score. Evidence: all 12 sentences at 3.33-3.52 script words/s (below the 3.6 ceiling, never sped up), Whisper coverage 0.938-1.049 (gate 0.93-1.08), earshot voice stem CLOSE with no spoken-quality finding (its one major is the 4 s end-card hold counted as dead air; realness p_real 0.58, minor). A second pass with Whisper *medium* on `audio/voice.wav` hears "द्वार" as "दौर" and "तारीख़ें" as "तारिक", but it also misspells plain words in the same take ("टोकन" as "तोकन", "वैकुंठ" as "वैकुन"), so this is ASR noise, not a finding. It is a note, not a gate.
+- **Polish stays 7.** The layout pass (larger micro-tags at phone size, scene-D slip label alignment, bigger marigold dots, a sparse lower-middle band in scenes B and C) is not done. `check.mjs` still reports 55 OVERLAP findings, all counter-vs-label line-box artefacts (checked on frames at 16.0, 28.5, 40.5 and 44.5 s: no visible overlap), 0 safe-zone or caption-band findings.
+- **Realism stays 6-7:** two generic AI clips (blank card 28-36 s, family with phone 44-50 s) need re-rolls (prompts in `verify-on-19-dec.md`).
+| Axis | Round 4 | Round 5 (self) |
+|---|---|---|
+| Hook / Story / Motion | 8 / 8 / 8 | 8 / 8 / 8 |
+| Voice | 7 | 8 |
+| Mix | 9 | 9 |
+| Polish | 7 | 7 |
+| Realism | 6-7 | 6-7 |
+Verdict: **not shippable.** Needs you: (1) the two clip re-rolls; (2) per-author credits for the 8 Wikimedia photos (CC BY-SA); (3) a decision whether to publish at all now: the reel was built for 19 Dec and every figure is search-snippet level (tier B/C), the 20-29 Dec window it describes is already running, so the facts need re-checking against TTD before any post.
