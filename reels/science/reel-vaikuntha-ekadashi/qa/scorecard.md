@@ -90,3 +90,14 @@ Verdict: still **not shippable at all-axes >= 8**; blockers unchanged (Realism: 
 | Polish | 7 | 7 |
 | Realism | 6-7 | 6-7 |
 Verdict: **not shippable.** Needs you: (1) the two clip re-rolls; (2) per-author credits for the 8 Wikimedia photos (CC BY-SA); (3) a decision whether to publish at all now: the reel was built for 19 Dec and every figure is search-snippet level (tier B/C), the 20-29 Dec window it describes is already running, so the facts need re-checking against TTD before any post.
+
+## Round 6 (25 Dec 2026, evening): layout pass (see `qa/layout-pass.md`; self-scored, not independent)
+Micro-tags enlarged (22 to 26 px, legend/assumption tags 30-32 px), scene-D slip labels centred on their values, marigold token dots enlarged with a dark halo, re-rendered and re-muxed with the unchanged mix. Lint: 0 safe-zone / caption-band / overflow findings; the 55 OVERLAP findings are line-box false positives (documented per group, checked on frames). earshot on the new file: launch-grade, 0 critical / 0 major.
+| Axis | Round 5 | Round 6 (self) |
+|---|---|---|
+| Hook / Story / Motion | 8 / 8 / 8 | 8 / 8 / 8 |
+| Voice | 8 | 8 |
+| Mix | 9 | 9 |
+| Polish | 7 | 7-8 (tags and slips fixed; top-weighted composition and the empty band in scenes B and C remain) |
+| Realism | 6-7 | 6-7 (unchanged: two generic AI clips) |
+Verdict: still **not shippable at all-axes >= 8** (Realism; Polish borderline). No human has listened.

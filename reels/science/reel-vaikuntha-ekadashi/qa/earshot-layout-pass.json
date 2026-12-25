@@ -1,0 +1,177 @@
+{
+ "schema": "earshot_gate/1",
+ "status": "PASS",
+ "verdict": "launch-grade",
+ "counts": {
+  "critical": 0,
+  "major": 0,
+  "minor": 0
+ },
+ "metrics_in_range": [
+  22,
+  23
+ ],
+ "scorecard": [
+  {
+   "group": "loudness",
+   "name": "integrated loudness",
+   "value": "-14.0 LUFS",
+   "range": "-16.0 LUFS .. -9.0 LUFS (web)",
+   "status": "ok"
+  },
+  {
+   "group": "loudness",
+   "name": "true peak",
+   "value": "-1.4 dBTP",
+   "range": "<= -1.0 dBTP (web)",
+   "status": "ok"
+  },
+  {
+   "group": "realness",
+   "name": "realness (p_real)",
+   "value": "0.63",
+   "range": ">= 0.77 (realness model)                    low (minor)",
+   "status": "ok"
+  },
+  {
+   "group": "sync",
+   "name": "onset on visual events +-100ms",
+   "value": "56%",
+   "range": ">= 45%",
+   "status": "ok"
+  },
+  {
+   "group": "loudness",
+   "name": "loudness range",
+   "value": "2.5 LU",
+   "range": "0.7 LU .. 13.2 LU",
+   "status": "ok"
+  },
+  {
+   "group": "loudness",
+   "name": "loudest 3 s above integrated",
+   "value": "1.4 LU",
+   "range": "0.6 LU .. 4.0 LU",
+   "status": "ok"
+  },
+  {
+   "group": "arc",
+   "name": "time to first sound",
+   "value": "0.05 s",
+   "range": "<= 0.58 s",
+   "status": "ok"
+  },
+  {
+   "group": "ending",
+   "name": "dead air at the end",
+   "value": "0.03 s",
+   "range": "<= 2.15 s",
+   "status": "ok"
+  },
+  {
+   "group": "arc",
+   "name": "longest silent gap inside",
+   "value": "0.02 s",
+   "range": "<= 1.91 s",
+   "status": "ok"
+  },
+  {
+   "group": "ending",
+   "name": "final moment vs integrated",
+   "value": "3.0 LU",
+   "range": "-3.7 LU .. 7.1 LU",
+   "status": "ok"
+  },
+  {
+   "group": "density",
+   "name": "onset density",
+   "value": "4.97 /s",
+   "range": "2.16 /s .. 8.52 /s",
+   "status": "ok"
+  },
+  {
+   "group": "density",
+   "name": "salient hit density",
+   "value": "1.53 /s",
+   "range": "0.05 /s .. 1.86 /s",
+   "status": "ok"
+  },
+  {
+   "group": "arc",
+   "name": "opening level (first 10%)",
+   "value": "0.1 LU",
+   "range": "-19.0 LU .. 3.7 LU",
+   "status": "ok"
+  },
+  {
+   "group": "arc",
+   "name": "closing level (last 10%)",
+   "value": "0.3 LU",
+   "range": "-15.8 LU .. 1.2 LU",
+   "status": "ok"
+  },
+  {
+   "group": "ending",
+   "name": "final fade / ring-out length",
+   "value": "0.18 s",
+   "range": "<= 3.04 s",
+   "status": "ok"
+  },
+  {
+   "group": "spectrum",
+   "name": "sub 20-60 Hz share",
+   "value": "-11.5 dB",
+   "range": "-17.7 dB .. -2.6 dB",
+   "status": "ok"
+  },
+  {
+   "group": "spectrum",
+   "name": "low 60-250 Hz share",
+   "value": "-5.6 dB",
+   "range": "-8.2 dB .. -0.6 dB",
+   "status": "ok"
+  },
+  {
+   "group": "spectrum",
+   "name": "low-mid 250-1k share",
+   "value": "-2.5 dB",
+   "range": "-18.3 dB .. -0.2 dB",
+   "status": "ok"
+  },
+  {
+   "group": "spectrum",
+   "name": "mid 1-4 kHz share",
+   "value": "-11.2 dB",
+   "range": "-20.6 dB .. -9.0 dB",
+   "status": "ok"
+  },
+  {
+   "group": "spectrum",
+   "name": "presence 4-8 kHz share",
+   "value": "-20.6 dB",
+   "range": "-31.8 dB .. -11.6 dB",
+   "status": "ok"
+  },
+  {
+   "group": "spectrum",
+   "name": "air 8-16 kHz share",
+   "value": "-24.7 dB",
+   "range": "-35.7 dB .. -9.7 dB",
+   "status": "ok"
+  },
+  {
+   "group": "stereo",
+   "name": "stereo width (side vs mid)",
+   "value": "-6.2 dB",
+   "range": "-15.5 dB .. -4.0 dB",
+   "status": "ok"
+  }
+ ],
+ "fix_first": [],
+ "ran": {
+  "critique": true,
+  "video": true
+ },
+ "notes": [],
+ "input": "/tmp/claude-0/s/668941297527/scratchpad/vkr/reel_new.mp4"
+}
