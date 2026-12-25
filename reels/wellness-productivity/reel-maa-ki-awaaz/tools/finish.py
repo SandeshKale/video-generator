@@ -55,10 +55,13 @@ while tt < DUR - 3:
     tt += beat; k += 1
 music[:int(.3 * SR)] *= np.linspace(0, 1, int(.3 * SR))
 put(music, pad(C3 * 2, 4.2, .5) + pad(C3 * 3, 4.2, .3), G[ORDER[-1]]['end'] + .05, 1.0)
-fx = {k: n1(load(f'{A}/sfx/{k}.wav')) for k in ('bell_desk', 'heal_chime', 'hover_tick_mid', 'logo_sting_soft_bloom', 'pro_pop_in_round', 'pro_sub_drop_soft', 'pro_tap_soft')}
+fx = {k: n1(load(f'{A}/sfx/{k}.wav')) for k in ('bell_desk', 'heal_chime', 'hover_tick_mid', 'logo_sting_soft_bloom', 'swipe_hand', 'pro_pop_in_round', 'pro_sub_drop_soft', 'pro_tap_soft')}
 sfx = np.zeros(N, 'float32')
 put(sfx, fx['pro_sub_drop_soft'], .05, .30)                                                    # hook lands
-for gid in ORDER[1:]: put(sfx, fx['pro_tap_soft'], G[gid]['start'] - .1, .22)                  # scene changes: a soft tap
+for gid in ORDER[1:]: put(sfx, fx['pro_tap_soft'], G[gid]['start'] - .1, .22); pass           # scene changes: a soft tap + a hand-swipe whoosh that peaks on the dissolve
+for gid in ('g2', 'g4', 'g8', 'g9', 'g10'): put(sfx, fx['swipe_hand'], G[gid]['start'] - .46, .5)      # footage scene fading out
+for gid in ('g3', 'g7', 'g8', 'g9', 'g10'): put(sfx, fx['swipe_hand'], G[gid]['start'] - .12, .5)      # footage scene dissolving in
+put(sfx, fx['swipe_hand'], DUR - 3.0 - .03, .5)                                                          # end card                                                                                                  # into the end card                  # scene changes: a soft tap
 put(sfx, fx['pro_pop_in_round'], wf('g1', 'मैसेज') - .05, .3); put(sfx, fx['pro_pop_in_round'], wf('g1', 'आवाज़') - .05, .3)
 for i in range(8): put(sfx, fx['hover_tick_mid'], wf('g2', 'स्कैन', G['g2']['start'] + 3) + i * .3, .16)   # fMRI scan ticks
 put(sfx, fx['heal_chime'], wf('g4', 'माँ', G['g4']['start'] + 2.6) - .05, .3)                  # the mother's-voice brain lights up

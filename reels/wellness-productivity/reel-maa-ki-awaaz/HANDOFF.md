@@ -1,15 +1,13 @@
 # HANDOFF — Maa ki awaaz (Mother's Day, Sun 9 May 2027). DRAFT, build-only: nothing posted.
 
-**State:** complete assembly with **PROXY visuals** (drawn chat bubbles, participant dot grids, brain diagrams, bar gauges, a calendar and a call timer). It is marked on screen ("DRAFT · PROXY VISUALS · क्लिप्स बाकी") and cannot be mistaken for finished footage. Voice, captions, mix, cover, caption/metadata are real and gated.
+**State (25 Dec):** real clips integrated for 6 of 10 content scenes (g1, g3, g7, g8, g9, g10); g2/g4/g5/g6 are drawn diagrams. Marked on screen "DRAFT · PROXY + PARTIAL CLIPS" and "AI VIDEO · जेनेरिक दृश्य". See `qa/scorecard.md`, `qa/semantic-qc.md`, `qa/reroll-prompts.md`.
 
-## Swapping proxies for clips (when the 12 Grok clips exist)
-1. Put `maa-shot01.mp4 ... maa-shot12.mp4` in `clips/` (prompts: `SHOTS.md`).
-2. Run the mandatory gate: `python3 tools/semantic_clip_qc.py clips/` then fill the review and re-run with `--review`. Only PASS clips continue (people: hands only, no faces).
-3. `bash tools/prep_clips.sh` (VP9 webm, audio dropped) -> `site/v/sNN.webm`.
-4. In `site/index.html` set `HAVE` (top of the scene section) to the clip names that exist; each scene then shows its clip behind the drawn objects with a paper wash. Remove the DRAFT tag (`#draft`) once every scene has a PASS clip.
-5. Re-render: `REEL_FPS=30 bun scripts/render.mjs site out/page.mp4`, `python3 tools/finish.py out/page.mp4 reel.mp4`, run `tools/overlay-lint.mjs`, `tools/motion_gate.py`, earshot, and re-score.
+## Adding the missing clips
+1. Put `maa-shotNN.mp4` in `clips/` (prompts: `SHOTS.md`, rows 3-7).
+2. `python3 tools/semantic_clip_qc.py clips/ --out qa/semantic --review qa/semantic/review.json` (re-review the new files; only PASS continues).
+3. `bash tools/prep_clips.sh NN` (crops the Grok mark, VP9, audio dropped) → `site/v/sNN.webm`.
+4. Add `['gN', 'NN']` to `FOOT` in `site/index.html`; remove the DRAFT tag once every scene has footage.
+5. `REEL_FPS=30 bun scripts/render.mjs site out/page.mp4`, `python3 tools/finish.py out/page.mp4 reel.mp4`, then overlay-lint, motion gate, earshot, re-score.
 
 ## Publish-day checks
-- Mother's Day in India = second Sunday of May = **9 May 2027** (computed; confirm, and confirm no other session published it).
-- The voiced facts are the two studies only (see `script.md`); nothing time-sensitive besides the date.
-- Voice not heard by a human (earshot/Whisper only, per the 23 Dec ruling).
+Mother's Day in India = second Sunday of May = **9 May 2027** (computed; confirm). Two small studies only. Voice/mix never heard by a human.

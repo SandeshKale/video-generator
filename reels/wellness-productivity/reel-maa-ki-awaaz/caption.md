@@ -10,7 +10,7 @@
 
 👉 इसे उस इंसान को भेजिए जिसे आप हमेशा टेक्स्ट करते हैं। लाइक, शेयर और सब्सक्राइब करें।
 
-🤖 दृश्य अभी ड्राफ़्ट हैं (प्रतीकात्मक चित्र)। असली और जनरेटेड वीडियो को हमेशा अलग से लेबल किया जाता है।
+🤖 कुछ दृश्य AI से बने सामान्य वीडियो हैं (अध्ययन के असली लोग या उनकी फ़ुटेज नहीं); बाक़ी प्रतीकात्मक चित्र हैं।
 
 ## English caption
 A text from mum and the sound of mum's voice: are they the same thing to a brain?
@@ -19,6 +19,8 @@ In a Stanford study, 24 children (aged 7-12) were scanned: their mother's voice,
 
 Honest limits: two small studies, young girls, no hard rule. Texting is not useless.
 Mother's Day is Sunday 9 May. This time, one call instead of a text, just 5 minutes.
+
+🤖 Some scenes are AI-generated generic video (not the people or footage of the studies); the rest are drawn diagrams.
 
 ## Hashtags (exactly 5)
 | Tag | Role | Why |
@@ -30,7 +32,7 @@ Mother's Day is Sunday 9 May. This time, one call instead of a text, just 5 minu
 | #nerdlogic | series / brand | channel tag |
 
 ## Sources (paste as first comment)
-- Abrams et al., "Distinct mechanisms of a mother's voice in children", PNAS, May 2016: https://pmc.ncbi.nlm.nih.gov/articles/PMC4896719
+- Abrams et al., "Neural circuits underlying mother's voice perception predict social communication abilities in children", PNAS, May 2016: https://pmc.ncbi.nlm.nih.gov/articles/PMC4896719
 - Stanford Medicine news, 2016: https://med.stanford.edu/news/all-news/2016/05/moms-voice-activates-different-regions-in-children-brains.html
 - Seltzer, Prososki, Ziegler & Pollak, "Instant messages vs. speech: hormones and why we still need to hear each other", Evolution and Human Behavior 33(1):42-45: https://pmc.ncbi.nlm.nih.gov/articles/PMC3277914
 - Both studies are small and about children/girls; this is not medical advice or a rule for adults.
@@ -40,7 +42,7 @@ Mother's Day is Sunday 9 May. This time, one call instead of a text, just 5 minu
 
 ## YouTube Shorts sheet
 - Title: माँ की आवाज़ vs मैसेज: दिमाग़ में क्या फ़र्क़? #Shorts
-- Description: first two lines of the Hindi caption + sources above. Altered or synthetic content: **Yes** (AI-generated visuals when the clips are added; the draft uses drawn visuals).
+- Description: first two lines of the Hindi caption + sources above. Altered or synthetic content: **Yes** (six scenes use AI-generated generic footage, labelled "AI VIDEO" on screen; the rest are drawn diagrams).
 - Tags: mothers day, माँ की आवाज़, oxytocin, brain science, hindi explainer, nerdlogic
 
 ## Facebook caption (180 characters, limit 250)

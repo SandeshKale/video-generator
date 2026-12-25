@@ -1,0 +1,1275 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-25T09:28:45Z",
+ "out_dir": "qa/semantic",
+ "summary": {
+  "clips": 12,
+  "PASS": 9,
+  "RE-ROLL": 3,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "maa-shot01.mp4",
+   "path": "clips/maa-shot01.mp4",
+   "sha256": "11aaec46dc4ab6cea10aad27f78b853c205b6e3fb45b032025cab2887fa0c3e8",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 5.82/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 5.82,
+    "median_diff": 4.49,
+    "fastest_second": {
+     "start_s": 4.0,
+     "end_s": 5.0,
+     "mean_diff": 10.49
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/maa-shot01/start.png",
+    "mid": "qa/semantic/maa-shot01/mid.png",
+    "end": "qa/semantic/maa-shot01/end.png",
+    "fast": [
+     "qa/semantic/maa-shot01/fast_1.png",
+     "qa/semantic/maa-shot01/fast_2.png",
+     "qa/semantic/maa-shot01/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.0,
+     5.0
+    ]
+   },
+   "contact_sheet": "qa/semantic/maa-shot01/contact-sheet.png",
+   "review_prompt": "qa/semantic/maa-shot01/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + 3 fastest-motion frames; contact sheets read at full size)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "Grok corner mark cropped at assembly (bottom 36 px)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "maa-shot02.mp4",
+   "path": "clips/maa-shot02.mp4",
+   "sha256": "ef55c2d731774b1f0a872b3679ab45c10a16139a440d25913c67644229cc418c",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 13.02/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 13.02,
+    "median_diff": 13.07,
+    "fastest_second": {
+     "start_s": 2.5,
+     "end_s": 3.5,
+     "mean_diff": 14.15
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/maa-shot02/start.png",
+    "mid": "qa/semantic/maa-shot02/mid.png",
+    "end": "qa/semantic/maa-shot02/end.png",
+    "fast": [
+     "qa/semantic/maa-shot02/fast_1.png",
+     "qa/semantic/maa-shot02/fast_2.png",
+     "qa/semantic/maa-shot02/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.5,
+     3.5
+    ]
+   },
+   "contact_sheet": "qa/semantic/maa-shot02/contact-sheet.png",
+   "review_prompt": "qa/semantic/maa-shot02/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + 3 fastest-motion frames; contact sheets read at full size)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "many small background faces, no visible warp"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "Grok corner mark cropped at assembly (bottom 36 px)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "maa-shot03.mp4",
+   "path": "clips/maa-shot03.mp4",
+   "sha256": "e1ca9b61aedb46c5521ab6e4a6ba3e126dc7df615b5e9d4027d535147daeb32b",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 3.29/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 3.29,
+    "median_diff": 2.85,
+    "fastest_second": {
+     "start_s": 2.92,
+     "end_s": 3.92,
+     "mean_diff": 5.09
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/maa-shot03/start.png",
+    "mid": "qa/semantic/maa-shot03/mid.png",
+    "end": "qa/semantic/maa-shot03/end.png",
+    "fast": [
+     "qa/semantic/maa-shot03/fast_1.png",
+     "qa/semantic/maa-shot03/fast_2.png",
+     "qa/semantic/maa-shot03/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.92,
+     3.92
+    ]
+   },
+   "contact_sheet": "qa/semantic/maa-shot03/contact-sheet.png",
+   "review_prompt": "qa/semantic/maa-shot03/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + 3 fastest-motion frames; contact sheets read at full size)",
+    "items": {
+     "warped_face_hands": {
+      "ok": false,
+      "na": false,
+      "note": "uncanny wide-eyed close-up; at 2.97 s the two eyes point in slightly different directions"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "Grok corner mark cropped at assembly (bottom 36 px)"
+     },
+     "ultrarealism": {
+      "ok": false,
+      "na": false,
+      "note": "exaggerated shocked expression reads as AI face"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Warped face / hands: uncanny wide-eyed close-up; at 2.97 s the two eyes point in slightly different directions",
+    "review item Ultrarealism: exaggerated shocked expression reads as AI face"
+   ]
+  },
+  {
+   "clip": "maa-shot04.mp4",
+   "path": "clips/maa-shot04.mp4",
+   "sha256": "efcd15ffb437acf349f3758f3bd9f2f537a82a229c4945030528ef791f000363",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 25.01/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 25.01,
+    "median_diff": 27.99,
+    "fastest_second": {
+     "start_s": 1.83,
+     "end_s": 2.83,
+     "mean_diff": 32.98
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/maa-shot04/start.png",
+    "mid": "qa/semantic/maa-shot04/mid.png",
+    "end": "qa/semantic/maa-shot04/end.png",
+    "fast": [
+     "qa/semantic/maa-shot04/fast_1.png",
+     "qa/semantic/maa-shot04/fast_2.png",
+     "qa/semantic/maa-shot04/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.83,
+     2.83
+    ]
+   },
+   "contact_sheet": "qa/semantic/maa-shot04/contact-sheet.png",
+   "review_prompt": "qa/semantic/maa-shot04/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + 3 fastest-motion frames; contact sheets read at full size)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": false,
+      "na": false,
+      "note": "Devanagari-like gibberish shop signboards at 0.08 s and 1.88 s"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: Devanagari-like gibberish shop signboards at 0.08 s and 1.88 s"
+   ]
+  },
+  {
+   "clip": "maa-shot05.mp4",
+   "path": "clips/maa-shot05.mp4",
+   "sha256": "0f35d6c1fde6db786855d14b82f46becb2e95b70fb9ef2339f6c51c99129d6b8",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.89/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.89,
+    "median_diff": 8.83,
+    "fastest_second": {
+     "start_s": 0.33,
+     "end_s": 1.33,
+     "mean_diff": 12.58
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/maa-shot05/start.png",
+    "mid": "qa/semantic/maa-shot05/mid.png",
+    "end": "qa/semantic/maa-shot05/end.png",
+    "fast": [
+     "qa/semantic/maa-shot05/fast_1.png",
+     "qa/semantic/maa-shot05/fast_2.png",
+     "qa/semantic/maa-shot05/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.33,
+     1.33
+    ]
+   },
+   "contact_sheet": "qa/semantic/maa-shot05/contact-sheet.png",
+   "review_prompt": "qa/semantic/maa-shot05/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + 3 fastest-motion frames; contact sheets read at full size)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "Grok corner mark cropped at assembly (bottom 36 px)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "maa-shot06.mp4",
+   "path": "clips/maa-shot06.mp4",
+   "sha256": "939369dab5f4fb2211196d894ea018cef07e93b5aa25b915d42646eaf98d804d",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.99/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.99,
+    "median_diff": 3.99,
+    "fastest_second": {
+     "start_s": 5.0,
+     "end_s": 6.0,
+     "mean_diff": 17.11
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/maa-shot06/start.png",
+    "mid": "qa/semantic/maa-shot06/mid.png",
+    "end": "qa/semantic/maa-shot06/end.png",
+    "fast": [
+     "qa/semantic/maa-shot06/fast_1.png",
+     "qa/semantic/maa-shot06/fast_2.png",
+     "qa/semantic/maa-shot06/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.0,
+     6.0
+    ]
+   },
+   "contact_sheet": "qa/semantic/maa-shot06/contact-sheet.png",
+   "review_prompt": "qa/semantic/maa-shot06/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + 3 fastest-motion frames; contact sheets read at full size)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "Grok corner mark cropped at assembly (bottom 36 px)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "maa-shot07.mp4",
+   "path": "clips/maa-shot07.mp4",
+   "sha256": "eb5ef28c399abe4dfc517a238fcdef65f8a1a3508f9ee9a15a1a9a6a7e430f58",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 9.80/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 9.8,
+    "median_diff": 10.16,
+    "fastest_second": {
+     "start_s": 2.5,
+     "end_s": 3.5,
+     "mean_diff": 13.11
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/maa-shot07/start.png",
+    "mid": "qa/semantic/maa-shot07/mid.png",
+    "end": "qa/semantic/maa-shot07/end.png",
+    "fast": [
+     "qa/semantic/maa-shot07/fast_1.png",
+     "qa/semantic/maa-shot07/fast_2.png",
+     "qa/semantic/maa-shot07/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.5,
+     3.5
+    ]
+   },
+   "contact_sheet": "qa/semantic/maa-shot07/contact-sheet.png",
+   "review_prompt": "qa/semantic/maa-shot07/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + 3 fastest-motion frames; contact sheets read at full size)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "Grok corner mark cropped at assembly (bottom 36 px)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "glowing wave is an openly abstract overlay on a real speaker; hands/speaker are real-looking"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "maa-shot08.mp4",
+   "path": "clips/maa-shot08.mp4",
+   "sha256": "de4628a5a618475a5b8e59d384f083cb14735ec83bb5d94877a17eaae6ddeb22",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.16/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.16,
+    "median_diff": 6.05,
+    "fastest_second": {
+     "start_s": 2.83,
+     "end_s": 3.83,
+     "mean_diff": 8.77
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/maa-shot08/start.png",
+    "mid": "qa/semantic/maa-shot08/mid.png",
+    "end": "qa/semantic/maa-shot08/end.png",
+    "fast": [
+     "qa/semantic/maa-shot08/fast_1.png",
+     "qa/semantic/maa-shot08/fast_2.png",
+     "qa/semantic/maa-shot08/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.83,
+     3.83
+    ]
+   },
+   "contact_sheet": "qa/semantic/maa-shot08/contact-sheet.png",
+   "review_prompt": "qa/semantic/maa-shot08/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + 3 fastest-motion frames; contact sheets read at full size)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "Grok corner mark cropped at assembly (bottom 36 px)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "maa-shot09.mp4",
+   "path": "clips/maa-shot09.mp4",
+   "sha256": "1ee0588bd0c60138ed8ea770831a7fb844c0472a4e27122769e3c320c8214749",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.49/255, longest static stretch 0.25 s"
+    },
+    {
+     "id": "black_bars",
+     "level": "warn",
+     "ok": false,
+     "detail": "uniform dark edge band(s): top (letterbox / pillarbox or burned border), crop at assembly"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.49,
+    "median_diff": 4.38,
+    "fastest_second": {
+     "start_s": 4.5,
+     "end_s": 5.5,
+     "mean_diff": 6.92
+    },
+    "longest_static_s": 0.25,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/maa-shot09/start.png",
+    "mid": "qa/semantic/maa-shot09/mid.png",
+    "end": "qa/semantic/maa-shot09/end.png",
+    "fast": [
+     "qa/semantic/maa-shot09/fast_1.png",
+     "qa/semantic/maa-shot09/fast_2.png",
+     "qa/semantic/maa-shot09/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.5,
+     5.5
+    ]
+   },
+   "contact_sheet": "qa/semantic/maa-shot09/contact-sheet.png",
+   "review_prompt": "qa/semantic/maa-shot09/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + 3 fastest-motion frames; contact sheets read at full size)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": false,
+      "na": false,
+      "note": "charts float in a void with cast light-shafts that have no surface; the first ~1 s is almost black"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "Grok corner mark cropped at assembly (bottom 36 px)"
+     },
+     "ultrarealism": {
+      "ok": false,
+      "na": false,
+      "note": "2D chart shapes with a real hand pointing: collage look"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Physics: gravity, momentum, optics: charts float in a void with cast light-shafts that have no surface; the first ~1 s is almost black",
+    "review item Ultrarealism: 2D chart shapes with a real hand pointing: collage look"
+   ]
+  },
+  {
+   "clip": "maa-shot10.mp4",
+   "path": "clips/maa-shot10.mp4",
+   "sha256": "c70f391cc19065602fa2f39f1351a1455527fdd5b2526fdc6aaf00c7034cc653",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 5.80/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "black_bars",
+     "level": "warn",
+     "ok": false,
+     "detail": "uniform dark edge band(s): top (letterbox / pillarbox or burned border), crop at assembly"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 5.8,
+    "median_diff": 5.83,
+    "fastest_second": {
+     "start_s": 1.33,
+     "end_s": 2.33,
+     "mean_diff": 8.76
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/maa-shot10/start.png",
+    "mid": "qa/semantic/maa-shot10/mid.png",
+    "end": "qa/semantic/maa-shot10/end.png",
+    "fast": [
+     "qa/semantic/maa-shot10/fast_1.png",
+     "qa/semantic/maa-shot10/fast_2.png",
+     "qa/semantic/maa-shot10/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.33,
+     2.33
+    ]
+   },
+   "contact_sheet": "qa/semantic/maa-shot10/contact-sheet.png",
+   "review_prompt": "qa/semantic/maa-shot10/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + 3 fastest-motion frames; contact sheets read at full size)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "Grok corner mark cropped at assembly (bottom 36 px)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "glossy AI skin, but no structural defect"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "maa-shot11.mp4",
+   "path": "clips/maa-shot11.mp4",
+   "sha256": "5584b65378593743c914786391a4a9799fc737bf858e0a6bf66db48aecb3c3e6",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 5.42/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 5.42,
+    "median_diff": 5.36,
+    "fastest_second": {
+     "start_s": 3.33,
+     "end_s": 4.33,
+     "mean_diff": 7.3
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/maa-shot11/start.png",
+    "mid": "qa/semantic/maa-shot11/mid.png",
+    "end": "qa/semantic/maa-shot11/end.png",
+    "fast": [
+     "qa/semantic/maa-shot11/fast_1.png",
+     "qa/semantic/maa-shot11/fast_2.png",
+     "qa/semantic/maa-shot11/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.33,
+     4.33
+    ]
+   },
+   "contact_sheet": "qa/semantic/maa-shot11/contact-sheet.png",
+   "review_prompt": "qa/semantic/maa-shot11/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + 3 fastest-motion frames; contact sheets read at full size)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "blue gradient orb on the phone is a generic UI blob, not a brand mark"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "maa-shot12.mp4",
+   "path": "clips/maa-shot12.mp4",
+   "sha256": "6b7f6381333e0d74bb3ec1b14eaa076aeb1147f3b4f9e172b122c52aa836653d",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.16/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.16,
+    "median_diff": 8.23,
+    "fastest_second": {
+     "start_s": 4.83,
+     "end_s": 5.83,
+     "mean_diff": 8.97
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic/maa-shot12/start.png",
+    "mid": "qa/semantic/maa-shot12/mid.png",
+    "end": "qa/semantic/maa-shot12/end.png",
+    "fast": [
+     "qa/semantic/maa-shot12/fast_1.png",
+     "qa/semantic/maa-shot12/fast_2.png",
+     "qa/semantic/maa-shot12/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.83,
+     5.83
+    ]
+   },
+   "contact_sheet": "qa/semantic/maa-shot12/contact-sheet.png",
+   "review_prompt": "qa/semantic/maa-shot12/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame strips: start/mid/end + 3 fastest-motion frames; contact sheets read at full size)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "Grok corner mark cropped at assembly (bottom 36 px)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}

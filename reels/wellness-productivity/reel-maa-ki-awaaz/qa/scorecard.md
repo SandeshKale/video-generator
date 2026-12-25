@@ -1,33 +1,27 @@
-# Scorecard v2 (after the polish pass) — "माँ को कॉल करो" (Maa ki awaaz, Mother's Day Sun 9 May 2027)
+# Scorecard v3 — "माँ को कॉल करो" (Maa ki awaaz, Mother's Day Sun 9 May 2027) — with the 25 Dec clips
 
-**Status: DRAFT with PROXY visuals — NOT SHIPPABLE.** Blockers: (1) the 12 Grok clips in `SHOTS.md` do not exist, so there is no footage and Realism cannot be scored; (2) **Voice and Mix are NOT cleared**: no human has heard the audio (including a native Hindi listen), only Whisper/earshot/measurements; (3) scores below are **self-scores**: the independent-reviewer subagent was blocked by auto mode, so no independent review ran. Build-only; nothing posted, scheduled or uploaded. No generation spend: the traction gate (Polish ≥ 8) is met only on a self-score and must be confirmed by an independent reviewer before any spend.
+**NOT SHIPPABLE.** Build-only; nothing posted, scheduled or uploaded. All scores are **my own self-scores** (an independent reviewer subagent was blocked by auto mode earlier in this session, so none ran). Voice and Mix rest on Whisper/earshot/measurements; **no human has heard the audio**.
 
-## What the polish pass changed (all in `site/index.html`)
-- **Empty middle band:** g3 chips 30→58 px with dashed placeholders until each word and the voice pill moved up; g4 brains enlarged and two region meters (सुनना / भावना, labelled symbolic) added under each; g5 dot grid enlarged (r 25, 12×6) with a stress frame, splitting into two pink/steel clusters of the same size, chips moved up to sit under them; g7 chips 42→56 px in three dashed slots plus a "message ✓" bubble that answers "नहीं"; g9 phone card now appears at the start (dim) instead of 3 s late.
-- **Small tags:** `.tagl` 26→30 px, g4/g5/g6/g8 tags 22–26→28–30 px (shortened to fit), DRAFT tag 21→25 px, series line 22→24 px.
-- Two real collisions found by the lint and fixed (g3 tag vs wrapped chips; g4 tag vs headline).
+## What the clips are
+The 12 files in the Drive folder were generated from the folder's own `GROK-PROMPTS.md`, a generic *creator-reel* list, **not** from this Reel's `SHOTS.md`. Semantic gate (`qa/semantic-qc.md`): 9 PASS / 3 RE-ROLL (03 uncanny eyes, 04 gibberish signs, 09 floating charts). **Only 6 clips fit the story and are assembled: 01 (g1), 07 (g3), 08 (g7), 06 (g8), 11 (g9), 12 (g10)**, behind the drawn objects under a paper wash, labelled "AI VIDEO · जेनेरिक दृश्य". The Grok mark is cropped at assembly. **g2, g4, g5, g6 (the study scenes) have no footage** and remain drawn diagrams. The clips are 416×736 and look soft after the 2.6× upscale.
 
-## Scores (self-scored, **not independent**)
-| Axis | Score | Note |
+## Scores
+| Axis | Score | Evidence |
 |---|---|---|
-| Hook | 8 | Frame 0 composed, voice at 0.00 s, question answered by 5 s |
-| Story / Script | 8 | One question, two small studies, honest limits, one action; unchanged |
-| Motion | 8 | Motion gate min 1.69 (35.2 s), median 3.45, 0 windows under 1.5; proxy motion, not footage |
-| Voice | **not cleared** (measured: coverage 0.96–1.03, all ≤ 3.6 w/s, nothing sped up) | unheard by a human / native speaker |
-| Mix | **not cleared** (measured: −14.2 LUFS, TP −1.6 dBFS, voice over rest median 23.1 / min 14.9 dB; earshot launch-grade, 0 critical / 0 major) | unheard by a human |
-| Polish | 8 (self) | middle band filled in g3–g5, g7, g9; legible tags. Remaining: bottom of g3 and g10's first ~1 s are still airy, mono micro-labels (DRAFT line, date line, ribbon tag) are 24–30 px, a few mid-scene gaps of ~150–200 px above the waveform ribbon |
-| Realism | N/A | no footage; semantic clip gate (`tools/semantic_clip_qc.py`) waits for clips |
+| Hook | 8 | frame 0 composed over real footage (a hand writing beside a phone), voice at 0.00 s, question answered by 5 s |
+| Story / Script | 8 | unchanged script; footage only where it fits; honest-limits beat; two small studies stated as such |
+| Motion | 8 | motion gate min 1.87 (33.4 s), median 6.09, 0 windows < 1.5 |
+| Voice | 8 by measurement, **not human-cleared** | coverage 0.96–1.03, every take ≤ 3.6 w/s, nothing sped up (only slowed to 0.82–0.95), pronunciation read |
+| Mix | 8 by measurement, **not human-cleared** | −14.2 LUFS, TP −1.6 dBFS, voice over rest median 23.1 / min 14.9 dB; earshot **launch-grade, 0 critical, 0 major** (sync 64%; swipe whooshes added on the dissolves, which cleared a major flag) |
+| Polish | 8 | overlay lint 0 findings, tags 28–30 px, captions legible over footage, end card checked on frames; remaining: the footage is washed (0.77 paper) so it reads as a soft backdrop |
+| Realism | **6** | the ultrarealistic-footage bar is met only in 6 of 10 content scenes, at 416p upscaled to 1080p; 4 study scenes are drawn diagrams; the sets are generic (a man at a mic, a family at dinner), not the story's mother/child |
+
+## Single blocker: Realism
+Fixing it needs the four study-scene clips (MRI room, water ripple, school corridor, hand with phone at the ear) at the story's own prompts in `SHOTS.md` / `qa/reroll-prompts.md`, ideally at 1080×1920. Even then the 416p-class source caps Realism near 7–8.
 
 ## Gates on the delivered `reel.mp4`
-- 1080×1920, 30 fps, **60.000 s**, stereo AAC, 39.3 MB, clean decode.
-- Loudness: −14.2 LUFS (file), true peak −1.6 dBFS.
-- Earshot: launch-grade, 19/22 metrics, 0 critical, 0 major, music presence 75%.
-- Overlay lint: 0 findings (240 samples @ 0.25 s). Motion gate: 0 windows < 1.5.
-- Hindi on-screen text re-audited (`qa/onscreen-text.txt`) and read on delivered frames; no spelling defects found by me (not a native check).
-- End card: nerdlogic atom logo, nerdlogic.co, LIKE · SHARE · SUBSCRIBE, held ≥ 2.5 s; verified on frames at 57.5 s, 58.5 s and 59.8 s (never a personal photo).
+1080×1920, 30 fps, **60.000 s**, stereo AAC, 37.2 MB, clean decode · −14.2 LUFS, TP −1.6 dBFS · overlay lint 0 · motion gate 0 windows < 1.5 · earshot launch-grade · semantic clip gate PASS-only (6 assembled, all PASS) · Hindi on-screen text audited (`qa/onscreen-text.txt`) · end card = nerdlogic atom logo (never a personal photo), LIKE · SHARE · SUBSCRIBE, ≥ 2.5 s.
+Corrected a source title in `caption.md` (the 2016 PNAS paper is "Neural circuits underlying mother's voice perception predict social communication abilities in children") and added the AI-footage disclosure.
 
-## Open before this can ship
-1. 12 clips (`SHOTS.md`) → semantic gate → swap-in (`HANDOFF.md`) → re-render, re-mix, re-score.
-2. A human listen (native Hindi): g1, g2 "स्टैनफ़र्ड", g6 "ऑक्सीटोसिन", g9 "नौ मई", g10 "नर्डलॉजिक डॉट सी ओ".
-3. An independent review of the visuals (the only review so far is mine).
-4. Publish day: confirm Mother's Day = 9 May 2027 and that no other session covers it.
+## Still needed before shipping
+1. The four study-scene clips (and the semantic gate on them). 2. A native Hindi listen (g2 "स्टैनफ़र्ड", g6 "ऑक्सीटोसिन", g9 "नौ मई", g10 "नर्डलॉजिक डॉट सी ओ"). 3. An independent visual review. 4. Publish day: confirm 9 May 2027 and that no other session covers Mother's Day; re-check the Abrams/Seltzer sources.

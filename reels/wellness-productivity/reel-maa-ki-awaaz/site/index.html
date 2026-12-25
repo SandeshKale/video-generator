@@ -19,6 +19,9 @@ html,body{width:1080px;height:1920px;background:#fbe7dd;overflow:hidden}
 #st{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--paper);font-family:MK,MKL,IN,sans-serif;color:var(--ink)}
 .abs{position:absolute}
 #bg{inset:0;width:1080px;height:1920px}
+#foot{inset:0;pointer-events:none;overflow:hidden}
+#foot .pl{position:absolute;inset:0;overflow:hidden;background:#fbe7dd}
+#foot video{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;filter:saturate(.92)}
 #ov{inset:0;pointer-events:none}
 #ov>*{position:absolute}
 .disp{font-family:BL,BLL,sans-serif;font-weight:800;line-height:1.12;letter-spacing:0}
@@ -46,8 +49,9 @@ html,body{width:1080px;height:1920px;background:#fbe7dd;overflow:hidden}
 <body>
 <div id="st">
  <canvas id="bg" class="abs" width="540" height="960"></canvas>
+ <div id="foot" class="abs"></div>
  <div id="ov" class="abs"></div>
- <div id="draft" class="abs"><span>DRAFT · PROXY VISUALS · क्लिप्स बाकी</span></div>
+ <div id="draft" class="abs"><span>DRAFT · PROXY + PARTIAL CLIPS</span></div>
  <div id="series" class="abs">MOTHER'S DAY · 9 MAY 2027</div>
  <div id="cap" class="abs"></div>
  <canvas id="grain" class="abs" width="270" height="480" style="width:1160px;height:2000px"></canvas>
@@ -92,6 +96,26 @@ function drawBg(t) {
 }
 var gcx = $('grain').getContext('2d'), gimg = gcx.createImageData(270, 480);
 function drawGrain(t) { var f = Math.floor(t * 24), d = gimg.data; for (var i = 0; i < 270 * 480; i++) { var v = hash(i * .37 + f * 91.7) * 255; d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v; d[i * 4 + 3] = 255; } gcx.putImageData(gimg, 0, 0); }
+/* ====================== FOOTAGE: real (AI-generated) clips behind six scenes, under a paper wash; pure function of t ====================== */
+var FOOT = [['g1', '01'], ['g3', '07'], ['g7', '08'], ['g8', '06'], ['g9', '11'], ['g10', '12']], footEl = $('foot'), FL = [];
+FOOT.forEach(function (f) {
+  var d = H('div', 'pl', null, null, footEl), v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = 'v/s' + f[1] + '.webm'; d.appendChild(v);
+  H('div', null, null, 'position:absolute;inset:0;background:linear-gradient(180deg,rgba(251,231,221,.80) 0%,rgba(251,231,221,.77) 60%,rgba(251,231,221,.52) 80%,rgba(251,231,221,.14) 100%)', d);
+  FL.push({ d: d, v: v, a: SC[f[0]][0], b: f[0] === 'g10' ? DUR - 3.0 + .2 : SC[f[0]][1] });
+});
+function seekVid(v, tt) { return new Promise(function (res) { if (!v.duration) { res(); return; } tt = Math.min(Math.max(tt, 0), v.duration - .06); if (Math.abs(v.currentTime - tt) < 1e-3) { res(); return; } var f = function () { v.removeEventListener('seeked', f); res(); }; v.addEventListener('seeked', f); v.currentTime = tt; setTimeout(res, 4000); }); }
+function updFoot(t) {
+  var jobs = [], any = false;
+  FL.forEach(function (p) {
+    var on = t >= p.a - .02 && t <= p.b + .02;
+    if (!on) { p.d.style.display = 'none'; return; }
+    any = true; p.d.style.display = 'block';
+    p.d.style.opacity = (eo(u(t, p.a, p.a + .3)) * (1 - eo(u(t, p.b - .3, p.b)))).toFixed(3); if (p.a === 0) p.d.style.opacity = (1 - eo(u(t, p.b - .3, p.b))).toFixed(3);
+    var x = Math.min(Math.max(0, t - p.a), 5.9), tt = Math.floor(x * 30 + 1e-6) / 30 + 1 / 60; jobs.push(seekVid(p.v, tt));
+  });
+  $('series').textContent = any ? "9 MAY 2027 · AI VIDEO · जेनेरिक दृश्य" : "MOTHER'S DAY · 9 MAY 2027";
+  return Promise.all(jobs);
+}
 /* ====================== THROUGH-LINE: the narration's own waveform ====================== */
 (function () {
   var box = H('div', null, null, 'left:150px;top:1196px;width:768px;height:120px'); var svg = SV('svg', { width: 768, height: 120, viewBox: '0 0 768 120' }, box); svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
@@ -304,10 +328,10 @@ window.__seek = function (t) {
   ACT.forEach(function (a) { var on = t >= a.t0 - .02 && t <= a.t1; a.el.style.display = on ? (a.el.dataset.d || 'block') : 'none'; if (on) a.upd(t, a.el); });
   $('draft').style.display = t >= DUR - 3.0 ? 'none' : 'block'; $('series').style.display = t >= DUR - 3.0 ? 'none' : 'block';
   updCaps(t);
-  return Promise.resolve();
+  return updFoot(t);
 };
 var txt = 'मम्मी का मैसेज पढ़ना आवाज़ सुनना स्टैनफ़र्ड ऑक्सीटोसिन आमने-सामने फ़ोन बेमतलब अनजान भावनाओं हिस्से चित्र प्रतीकात्मक अध्ययन बच्चियाँ नियम मदर्स डे रविवार लाइक शेयर सब्सक्राइब विज्ञान टेक कहानियाँ ज़रूर कॉल मिनट अड़सठ लड़कियाँ तनाव टेस्ट बँटवारा ऊँचाई बढ़ा नहीं सुर ठहराव गर्माहट कोई पक्का फ़ेफ़े क्लिप्स बाकी ०१२३४५६७८९';
 Promise.all([document.fonts.load('800 40px BL'), document.fonts.load('700 40px BL'), document.fonts.load('800 40px BLL', 'nerdlogic'), document.fonts.load('700 40px MK', txt), document.fonts.load('800 40px MK', txt), document.fonts.load('700 40px MKL', 'AB'), document.fonts.load('600 20px IN', 'AB'), document.fonts.load('500 20px JM', 'AB'), document.fonts.load('700 20px JM', 'AB')])
-  .then(function () { return document.fonts.ready; }).then(function () { return new Promise(function (r) { var im = document.querySelector('img'); if (!im || im.complete) r(); else { im.onload = r; im.onerror = r; } }); })
+  .then(function () { return document.fonts.ready; }).then(function () { return Promise.all(FL.map(function (p) { return new Promise(function (r) { if (p.v.readyState >= 1) r(); else p.v.addEventListener('loadedmetadata', r, { once: true }); setTimeout(r, 20000); }); })); }).then(function () { return new Promise(function (r) { var im = document.querySelector('img'); if (!im || im.complete) r(); else { im.onload = r; im.onerror = r; } }); })
   .then(function () { return window.__seek(0); }).then(function () { window.__ready = true; });
 </script></body></html>
