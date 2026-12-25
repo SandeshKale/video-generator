@@ -189,10 +189,10 @@ B.chip1 = D('o', 'left:150px;top:300px;width:768px;text-align:center', '<div cla
 B.chip2 = D('o', 'left:150px;top:300px;width:768px;text-align:center', '<div class="chip" style="display:inline-block;font-size:44px;padding:14px 34px;border-color:#B9A8EA;color:#FFF1D2;background:rgba(15,10,34,.78)">10 दिन · 20–29 दिसंबर</div><div class="tag" style="display:inline-block;margin-top:14px;color:#FFF1D2;text-shadow:0 2px 8px #000">प्रतीकात्मक छवि · मंदिर का गोपुरम</div>');
 var DAYS = ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि', 'रवि', 'सोम', 'मंगल'];
 B.sl = []; for (var di = 0; di < 10; di++) {
-  var cx0 = 150 + (di % 5) * 157.5, cy0 = 470 + Math.floor(di / 5) * 200;
-  B.sl.push(D('slip n', 'left:' + cx0 + 'px;top:' + cy0 + 'px;width:138px;height:176px;text-align:center', '<div style="font:600 26px/1 Hind;margin-top:20px;color:#B9A8EA">' + DAYS[di] + '</div><div style="font:400 78px/1.05 Yatra;margin-top:12px;color:#FFF1D2">' + (20 + di) + '</div><div class="mono" style="font-size:18px;margin-top:6px;letter-spacing:.1em">DEC</div>'));
+  var cx0 = 150 + (di % 5) * 157.5, cy0 = 470 + Math.floor(di / 5) * 240;
+  B.sl.push(D('slip n', 'left:' + cx0 + 'px;top:' + cy0 + 'px;width:138px;height:212px;text-align:center', '<div style="font:600 28px/1 Hind;margin-top:26px;color:#B9A8EA">' + DAYS[di] + '</div><div style="font:400 92px/1.05 Yatra;margin-top:14px;color:#FFF1D2">' + (20 + di) + '</div><div class="mono" style="font-size:18px;margin-top:6px;letter-spacing:.1em">DEC</div>'));
 }
-B.cap1 = D('o', 'left:150px;top:900px;width:768px;text-align:center', '<div class="lab" style="font-size:44px">वैकुंठ द्वार <span style="color:#FFB32C">दस दिन</span> खुला रहेगा</div>');
+B.cap1 = D('o', 'left:150px;top:960px;width:768px;text-align:center', '<div class="lab" style="font-size:44px">वैकुंठ द्वार <span style="color:#FFB32C">दस दिन</span> खुला रहेगा</div>');
 
 // ================= C: e-DIP =================
 var C = {};
@@ -226,18 +226,18 @@ E.st = stamp('left:220px;top:1066px;width:628px', '≈ 21 में सिर्
 var F = {};
 F.big = D('o', 'left:150px;top:260px;width:768px;text-align:center', '<div class="big gm" style="font-size:190px">4.8%</div>');
 F.grid = []; for (var gi = 0; gi < 100; gi++) F.grid.push(S('circle', { cx: 270 + (gi % 10) * 60, cy: 590 + Math.floor(gi / 10) * 52, r: 17, fill: '#3B2D70' }));
-F.k1 = D('o', 'left:150px;top:1135px;width:768px;text-align:center', '<span class="lab" style="font-size:40px"><span style="color:#FFB32C">5 को मिला</span> &nbsp;·&nbsp; <span style="color:#FF6A58">95 को नहीं</span></span>');
+F.k1 = D('o', 'left:150px;top:1092px;width:768px;text-align:center', '<span class="lab" style="font-size:40px"><span style="color:#FFB32C">5 को मिला</span> &nbsp;·&nbsp; <span style="color:#FF6A58">95 को नहीं</span></span>');
 F.tg = D('', 'left:150px;top:1226px;width:768px;text-align:center', '<span class="tag">4.8% ≈ 100 में 5 · औसत चांस</span>');
 
 // ================= H: calendar, token vs no token =================
 var H = {};
 H.sl = []; for (var hi = 0; hi < 10; hi++) {
-  var hx = 150 + (hi % 5) * 157.5, hy = 420 + Math.floor(hi / 5) * 200;
-  H.sl.push(D('slip ' + (hi < 2 ? 'm' : 'n'), 'left:' + hx + 'px;top:' + hy + 'px;width:138px;height:176px;text-align:center', '<div style="font:600 26px/1 Hind;margin-top:20px;color:' + (hi < 2 ? '#4A2A06' : '#B9A8EA') + '">' + DAYS[hi] + '</div><div style="font:400 78px/1.05 Yatra;margin-top:12px">' + (20 + hi) + '</div><div style="font:600 25px/1.1 Hind;margin-top:8px;color:' + (hi < 2 ? '#4A2A06' : '#B9A8EA') + '">' + (hi < 2 ? 'लॉटरी' : 'टोकन नहीं') + '</div>'));
+  var hx = 150 + (hi % 5) * 157.5, hy = 420 + Math.floor(hi / 5) * 240;
+  H.sl.push(D('slip ' + (hi < 2 ? 'm' : 'n'), 'left:' + hx + 'px;top:' + hy + 'px;width:138px;height:212px;text-align:center', '<div style="font:600 28px/1 Hind;margin-top:26px;color:' + (hi < 2 ? '#4A2A06' : '#B9A8EA') + '">' + DAYS[hi] + '</div><div style="font:400 92px/1.05 Yatra;margin-top:14px">' + (20 + hi) + '</div><div style="font:600 25px/1.1 Hind;margin-top:8px;color:' + (hi < 2 ? '#4A2A06' : '#B9A8EA') + '">' + (hi < 2 ? 'लॉटरी' : 'टोकन नहीं') + '</div>'));
 }
-H.l1 = D('o', 'left:150px;top:830px;width:768px;text-align:center', '<div class="lab" style="font-size:40px"><span style="color:#FFB32C">20–21 दिसंबर</span> : ई-डिप टोकन</div>');
-H.l2 = D('o', 'left:150px;top:900px;width:768px;text-align:center', '<div class="lab" style="font-size:40px"><span style="color:#D9CFF2">22–29 दिसंबर</span> : सर्व दर्शन, बिना टोकन</div>');
-H.tg = D('', 'left:150px;top:990px;width:768px;text-align:center', '<span class="tag">रिपोर्टों के अनुसार · TTD की घोषणा से मिलाएँ</span>');
+H.l1 = D('o', 'left:150px;top:896px;width:768px;text-align:center', '<div class="lab" style="font-size:40px"><span style="color:#FFB32C">20–21 दिसंबर</span> : ई-डिप टोकन</div>');
+H.l2 = D('o', 'left:150px;top:966px;width:768px;text-align:center', '<div class="lab" style="font-size:40px"><span style="color:#D9CFF2">22–29 दिसंबर</span> : सर्व दर्शन, बिना टोकन</div>');
+H.tg = D('', 'left:150px;top:1052px;width:768px;text-align:center', '<span class="tag">रिपोर्टों के अनुसार · TTD की घोषणा से मिलाएँ</span>');
 
 // ================= I: the caveat =================
 var I = {};

@@ -25,3 +25,9 @@ Compositions are top-weighted; the band between the diya row (y ~1200) and the c
 
 ## Gates on the new `reel.mp4`
 60.000 s, 1080x1920, 30 fps, H.264 + AAC, decodes clean (`ffmpeg -xerror`), 34.0 MB, -14.0 LUFS, -1.4 dBFS peak. earshot (`scripts/earshot_gate.py reel.mp4 --video reel.mp4`): PASS launch-grade, 22/23 in range, 0 critical, 0 major, 0 minor (`qa/earshot-layout-pass.json`). End card checked by eye on a frame at 56.5 s: nerdlogic atom-bracket logo ring, `nerdlogic.co`, LIKE / SHARE / SUBSCRIBE; no personal photo. Clip QC: the 12 clips are the same files as in the 24 Dec sweep (12 PASS); no clip was added or changed.
+
+## Second layout pass (25 Dec, later): filling the empty band, one real collision
+- **Calendar scenes (10-day strip at 6-8 s, token / no-token strip at 28-30 s):** cards grown from 138x176 to 138x212, row pitch 200 to 240, date numbers 78 to 92 px, weekday 26 to 28 px. The captions below move down to match (B caption y 900 to 960; H lines y 830/900 to 896/966, tag 990 to 1052). The empty band between the cards and the diya row shrinks by about 120 px.
+- **Real collision fixed:** in the 4.8 % scene the "5 को मिला · 95 को नहीं" line (y 1135) sat on the lit diya's flame (y ~1170-1200); moved to y 1092, 22 px under the dot grid.
+- Lint after: still 0 SAFE / CAPBAND / OVERFLOW, 55 line-box OVERLAP findings (same four groups). Frames checked at 6.8, 7.6, 23.0, 29.0 s in the page and 7.2, 22.8, 29.0, 56.5 s in the final file: no touching items.
+- New `reel.mp4`: 60.000 s, decodes clean, 34.0 MB, -14.0 LUFS, -1.4 dBFS; earshot launch-grade 22/23, 0 critical, 0 major (`qa/earshot-layout-pass2.json`). Audio unchanged. End card frame at 56.5 s: nerdlogic logo ring, nerdlogic.co, LIKE / SHARE / SUBSCRIBE.

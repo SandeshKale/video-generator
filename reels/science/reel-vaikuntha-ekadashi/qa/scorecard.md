@@ -101,3 +101,14 @@ Micro-tags enlarged (22 to 26 px, legend/assumption tags 30-32 px), scene-D slip
 | Polish | 7 | 7-8 (tags and slips fixed; top-weighted composition and the empty band in scenes B and C remain) |
 | Realism | 6-7 | 6-7 (unchanged: two generic AI clips) |
 Verdict: still **not shippable at all-axes >= 8** (Realism; Polish borderline). No human has listened.
+
+## Round 7 (25 Dec 2026, night): second layout pass (see `qa/layout-pass.md`; self-scored, not independent)
+Calendar cards enlarged and the strips moved down so the empty band above the diya row shrinks; a real collision fixed (the "5 को मिला · 95 को नहीं" line sat on the lit diya flame). Same audio; earshot launch-grade, 0 critical / 0 major.
+| Axis | Round 6 | Round 7 (self) |
+|---|---|---|
+| Hook / Story / Motion | 8 / 8 / 8 | 8 / 8 / 8 |
+| Voice | 8 | 8 |
+| Mix | 9 | 9 |
+| Polish | 7-8 | 8 (small type and slips fixed, band filled in the two calendar scenes, one collision fixed; hero visuals in the other scenes are still top-weighted) |
+| Realism | 6-7 | 6-7 (unchanged: two generic AI clips) |
+Verdict: still **not shippable**: Realism is below 8 and only new clips for shots 15 and 20 can lift it. No human has listened.
