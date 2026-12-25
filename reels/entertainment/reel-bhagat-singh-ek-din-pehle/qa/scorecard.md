@@ -18,3 +18,11 @@
 
 ## Single blocker, and what clears it
 The picture does not move enough in the hook and four other shots, and the voice/mix are not launch-grade by earshot. Concretely: (1) re-roll shot01 as a calendar that visibly flips (prompt in `qa/reroll-prompts.md`) to lift Hook/Motion; (2) one human listen to the hook (v1/v2) and the 52-57 s CTA, or re-record those takes after rewording to heavier words so they pass at speed 1.0; (3) the leaflet line against the marxists.org Hindi archive. Also publish-day re-checks listed in `research/sources.md`.
+
+## Follow-up pass (25 Dec, after the first push): mix experiments, no change to the shipped render
+Goal was Mix/Voice 8 through earshot "launch-grade". Tried, each measured with `earshot critique` on the muxed file:
+- Proportional sidechain (bed held RATIO dB under the voice) instead of a fixed hard duck: keeps soft word tails clear (voice over music median 21 dB, min 14 dB) and is what the shipped mix uses.
+- A transient (click) on every picture cut and on the flash that follows it: fixes the "no sound onset at the visual events" major issue (11 of 15 misses to 1), but pushed AAC true peak up unless kept quiet (click gain 0.22).
+- A 72 bpm low frame-drum/pluck groove kept out of the voice band: music presence in 5 s windows moved between 25 % and 62 % with tiny level changes (a pass is >= 62 %). Best stable result was 50-58 %: either 1 critical (50 %) or 2 majors (58 % plus no onsets).
+None reached "launch-grade", so the shipped mix (commit 760476e3: "close", 0 critical, 2 major) stays and Mix/Voice stay 7. The experiment scripts were not kept (tools/mix.py is the shipped version). Not tried: re-recording the four slowed takes (v2, v8, v9, v14) with heavier-syllable wording at speed 1.0, and designed push-ins on the footage for Hook/Motion; both need a re-render and re-mix, and Voice/Mix would still be capped by the music-presence result.
+Blockers that are not mine to clear: shot01 re-roll (calendar flip) for Hook/Motion, a human listen to the hook and CTA, the leaflet wording against the Hindi archive (marxists.org is not reachable from the build machine).
