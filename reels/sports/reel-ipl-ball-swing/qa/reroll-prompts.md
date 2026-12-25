@@ -8,3 +8,10 @@ The build is a clearly labelled **illustrative simulation** (no video clips exis
 5. **g6b ball change** — "Night match, empty bowler's end, an umpire's hand (no face) holds out a fresh red ball beside a damp used ball on a towel, floodlight haze, shallow depth of field."
 6. **g7b polish** — "Close-up of hands rubbing one side of a red cricket ball on a white trouser leg, shine appearing on one side while the other stays rough, floodlit night, no faces."
 Install with the repo's clip pipeline (`tools/swap_clip.sh`-style: encode to 1080x1920 VP9, then set the scene to play the clip instead of the canvas simulation).
+
+---
+## 25 Dec 2026 — clips received (Drive folder, 6/6) and verdicts
+The six clips in `clips-src/` were generated from the generic prompts in `clips-src/GROK-PROMPTS.md` (the Bumrah April file), not from the six prompts above. Semantic QC (`qa/semantic-qc/semantic_qc.json`): **PASS shot01, shot03, shot05, shot06 (use from 2.6 s); RE-ROLL shot02, shot04.** All clips are 416×736 (soft after 2.6× upscale): ask for the highest resolution Grok offers.
+- **shot02 re-roll (ball hovered above the hand for 6 s, no support):** "Ultra realistic slow-motion close-up, cricket ball released from a bowler's fingers with backspin, flying away from camera-left to right across the frame in a clear parabola, seam rotating visibly, dust particles, shallow depth of field, no hovering, no text, no watermark, vertical 9:16, 6 s."
+- **shot04 re-roll (wrong-sport goalposts on the blurred screen):** "Ultra realistic video, IPL-style night stadium, close shots of cheering crowd members in blue and yellow shirts with no logos, a cricket sight screen behind, ball hit boundary reaction, hands raised, no football goalposts, no readable text, no watermark, vertical 9:16, 6 s."
+- **Still owed for the dew / ball-change / "two sides" scenes (prompts 3–5 above), plus a 12 s hold for the end card.**

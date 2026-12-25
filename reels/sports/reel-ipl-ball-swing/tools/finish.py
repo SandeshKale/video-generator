@@ -99,9 +99,10 @@ def WEf(g, sub, k=0):
             n += 1
     return G[g]['end']
 gs_ = lambda g: G[g]['start']
-CUTS = [G[k]['start'] - .12 for k in ORDER[1:]]
+cutfx = np.zeros(N, 'float32'); CUTS = [G[k]['start'] - .12 for k in ORDER[1:]]
 for c in CUTS:
-    put(sfx, fx['whoosh_airy'], c - .25, .22)          # soft air under each dip cut, no hit
+    put(sfx, fx['whoosh_airy'], c - .25, .22)          # soft air under each dip cut
+    put(cutfx, fx['tap'], c + .02, .6); put(cutfx, fx['kick_deep'], c + .02, .3)   # a clear onset on the cut (earshot cuts_with_sound), only lightly ducked
 put(sfx, fx['kick_deep'], .02, .55); put(sfx, fx['timpani_hit'], .02, .4); put(sfx, fx['slice'], .08, .3)   # hook jolt on the first beat
 # object sounds land on their words
 put(sfx, fx['tick_glass'], WSf('g1', 'मुड़ती') - .1, .35)
@@ -120,6 +121,7 @@ from scipy.ndimage import maximum_filter1d
 act_h = maximum_filter1d(act, int(float(__import__('os').environ.get('HOLD', '.34')) * SR)); m_act = uniform_filter1d(act_h, int(.12 * SR)); ENDSW = np.clip((np.arange(N) / SR - (G['g8']['end'] + .1)) / .5, 0, 1).astype('float32'); music = music * (1 + .6 * ENDSW)   # swell after the last word so the film ends on its loudest music
 DK = float(__import__('os').environ.get('DUCKD', '.9')); duck = 1 - DK * m_act; bed = (music - .6 * band(music, 1200, 4500) * m_act) * duck + gl_ * float(__import__('os').environ.get('GLK', '0')) * (1 - .55 * m_act)
 sfx_d = sfx * (1 - .97 * uniform_filter1d(act_h, int(.08 * SR))); sfx_d[int((G['g8']['end'] + .2) * SR):] = sfx[int((G['g8']['end'] + .2) * SR):]
+sfx_d = sfx_d + cutfx * (1 - .6 * uniform_filter1d(act_h, int(.08 * SR)))
 np.savez('/tmp/azt/stems.npz', voice=voice, sfx_d=sfx_d, act_h=act_h, music=music); d = int(.040 * SR); bR = np.concatenate([np.zeros(d, 'float32'), bed[:-d]])
 MG = float(__import__('os').environ.get('MUSG', '1')); WD = float(__import__('os').environ.get('WIDE', '0'))
 mixL = voice + MG * ((1 - .5 * WD * .5) * bed + .25 * WD * bR) + .30 * sfx_d; mixR = voice + MG * (.25 * WD * bed + (1 - .5 * WD * .5) * bR) + .30 * sfx_d

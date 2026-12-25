@@ -1,0 +1,639 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-25T09:32:13Z",
+ "out_dir": "qa/semantic-qc",
+ "summary": {
+  "clips": 6,
+  "PASS": 4,
+  "RE-ROLL": 2,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "shot01.mp4",
+   "path": "clips-src/shot01.mp4",
+   "sha256": "351fbc6a2fdbfb1c1e27d2a5328fe0dd284fb99736ad98e21ee1fe0103504d2c",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 10.53/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 10.53,
+    "median_diff": 10.43,
+    "fastest_second": {
+     "start_s": 3.08,
+     "end_s": 4.08,
+     "mean_diff": 15.1
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/shot01/start.png",
+    "mid": "qa/semantic-qc/shot01/mid.png",
+    "end": "qa/semantic-qc/shot01/end.png",
+    "fast": [
+     "qa/semantic-qc/shot01/fast_1.png",
+     "qa/semantic-qc/shot01/fast_2.png",
+     "qa/semantic-qc/shot01/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.08,
+     4.08
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/shot01/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/shot01/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame review of contact sheet + strips)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "generic bowler; tiny corner watermark cropped out in assembly"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "good at 416x736, soft after upscale"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot02.mp4",
+   "path": "clips-src/shot02.mp4",
+   "sha256": "faaef57e93cd632160e06686850802a65a5ce01290b99686f74a6d4ae6b26146",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.02/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.02,
+    "median_diff": 6.0,
+    "fastest_second": {
+     "start_s": 4.92,
+     "end_s": 5.92,
+     "mean_diff": 7.45
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/shot02/start.png",
+    "mid": "qa/semantic-qc/shot02/mid.png",
+    "end": "qa/semantic-qc/shot02/end.png",
+    "fast": [
+     "qa/semantic-qc/shot02/fast_1.png",
+     "qa/semantic-qc/shot02/fast_2.png",
+     "qa/semantic-qc/shot02/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.92,
+     5.92
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/shot02/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/shot02/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame review of contact sheet + strips)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": false,
+      "na": false,
+      "note": "no shadow/contact between ball and hand"
+     },
+     "physics": {
+      "ok": false,
+      "na": false,
+      "note": "ball hovers above an open hand for the whole clip (no throw, no support): fails gravity"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Contact shadows and light direction: no shadow/contact between ball and hand",
+    "review item Physics: gravity, momentum, optics: ball hovers above an open hand for the whole clip (no throw, no support): fails gravity"
+   ]
+  },
+  {
+   "clip": "shot03.mp4",
+   "path": "clips-src/shot03.mp4",
+   "sha256": "0b42bebaed6c06e049249e5ac1c83cb45db0c8205643c58d2ad2b4ee1712f790",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.73/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.73,
+    "median_diff": 7.61,
+    "fastest_second": {
+     "start_s": 2.75,
+     "end_s": 3.75,
+     "mean_diff": 18.1
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/shot03/start.png",
+    "mid": "qa/semantic-qc/shot03/mid.png",
+    "end": "qa/semantic-qc/shot03/end.png",
+    "fast": [
+     "qa/semantic-qc/shot03/fast_1.png",
+     "qa/semantic-qc/shot03/fast_2.png",
+     "qa/semantic-qc/shot03/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.75,
+     3.75
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/shot03/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/shot03/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame review of contact sheet + strips)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "ball released, pitches, bails fly; plausible"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "generic players; watermark cropped"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot04.mp4",
+   "path": "clips-src/shot04.mp4",
+   "sha256": "b0c327b688df8bdac9b49ab3bbd026025e193b12e90072f02d8b9cf7cec11105",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 21.40/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 21.4,
+    "median_diff": 22.17,
+    "fastest_second": {
+     "start_s": 1.42,
+     "end_s": 2.42,
+     "mean_diff": 26.51
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/shot04/start.png",
+    "mid": "qa/semantic-qc/shot04/mid.png",
+    "end": "qa/semantic-qc/shot04/end.png",
+    "fast": [
+     "qa/semantic-qc/shot04/fast_1.png",
+     "qa/semantic-qc/shot04/fast_2.png",
+     "qa/semantic-qc/shot04/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.42,
+     2.42
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/shot04/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/shot04/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame review of contact sheet + strips)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": false,
+      "na": false,
+      "note": "blurred screen shows yellow goalposts (wrong sport) and an invented jersey emblem"
+     },
+     "ultrarealism": {
+      "ok": false,
+      "na": false,
+      "note": "half the frame is an unreadable blur panel"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: blurred screen shows yellow goalposts (wrong sport) and an invented jersey emblem",
+    "review item Ultrarealism: half the frame is an unreadable blur panel"
+   ]
+  },
+  {
+   "clip": "shot05.mp4",
+   "path": "clips-src/shot05.mp4",
+   "sha256": "ace8ccc68153c59f83fd026573386d29359cf9624ebf07d9b460b95e604fca8d",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 11.95/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 11.95,
+    "median_diff": 11.19,
+    "fastest_second": {
+     "start_s": 4.08,
+     "end_s": 5.08,
+     "mean_diff": 17.18
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/shot05/start.png",
+    "mid": "qa/semantic-qc/shot05/mid.png",
+    "end": "qa/semantic-qc/shot05/end.png",
+    "fast": [
+     "qa/semantic-qc/shot05/fast_1.png",
+     "qa/semantic-qc/shot05/fast_2.png",
+     "qa/semantic-qc/shot05/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.08,
+     5.08
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/shot05/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/shot05/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame review of contact sheet + strips)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "ball passes the head, batter ducks; ok"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot06.mp4",
+   "path": "clips-src/shot06.mp4",
+   "sha256": "9f52a31a62ce16b864fbff7d3aea2725fb058ecbd61a9d52927e372b5269a1ea",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 25.91/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 25.91,
+    "median_diff": 22.79,
+    "fastest_second": {
+     "start_s": 1.17,
+     "end_s": 2.17,
+     "mean_diff": 37.73
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/shot06/start.png",
+    "mid": "qa/semantic-qc/shot06/mid.png",
+    "end": "qa/semantic-qc/shot06/end.png",
+    "fast": [
+     "qa/semantic-qc/shot06/fast_1.png",
+     "qa/semantic-qc/shot06/fast_2.png",
+     "qa/semantic-qc/shot06/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.17,
+     2.17
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/shot06/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/shot06/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame review of contact sheet + strips)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "invented flags, no text"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": ""
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "first 2.5 s have painterly/warped faces: assembly uses 2.6 s onward only"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}

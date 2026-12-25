@@ -8,7 +8,7 @@
 @font-face{font-family:'JB';font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2022,U+2026,U+2192;font-display:block}
 *{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#070b16}
 #stage{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#070b16}
-#cv{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#cv{position:absolute;left:0;top:0;width:1080px;height:1920px}#vl{position:absolute;inset:0}#vl video{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;display:none}#vs{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,22,.55) 0,rgba(7,11,22,.05) 25%,rgba(7,11,22,0) 50%,rgba(7,11,22,.35) 72%,rgba(7,11,22,.85) 100%);display:none}
 #ov{position:absolute;inset:0}#cap{position:absolute;left:150px;width:768px;top:1356px;text-align:center;font:700 40px/1.4 Mukta;color:#F4F1E6;text-shadow:0 2px 10px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.9)}
 #cap .on{color:#FFB21F}#cap span{display:inline-block;margin:0 5px}
 .strap{position:absolute;left:150px;top:150px;font:700 28px/1 Teko;letter-spacing:.14em;color:#070b16;background:#FFB21F;padding:8px 18px 4px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
@@ -18,7 +18,7 @@
 .big{font:700 120px/1 Teko;color:#F4F1E6}.hd{font:800 56px/1.2 Mukta;color:#F4F1E6}.sm{font:700 32px/1.3 Mukta;color:#F4F1E6}
 .blk{display:inline-block;background:#FFB21F;color:#070b16;padding:0 14px}
 .pill{display:inline-block;font:800 34px/1 Mukta;padding:14px 26px;border-radius:40px;margin:0 8px;color:#070b16}
-</style></head><body><div id="stage"><canvas id="cv" width="1080" height="1920"></canvas><div id="ov"></div><div id="cap"></div></div>
+</style></head><body><div id="stage"><div id="vl"></div><canvas id="cv" width="1080" height="1920"></canvas><div id="vs"></div><div id="ov"></div><div id="cap"></div></div>
 <script src="timing.js"></script>
 <script>
 (function () {
@@ -28,6 +28,10 @@ function eo(x) { return 1 - Math.pow(1 - x, 3); } function eio(x) { return x < .
 function back(x) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
 var Gm = {}; G.forEach(function (g) { Gm[g.id] = g; }); function gs(id) { return Gm[id].start; } function ge(id) { return Gm[id].end; }
 function WS(id, sub, k) { var w = Gm[id].words, n = 0; for (var i = 0; i < w.length; i++) if (w[i][0].indexOf(sub) >= 0) { if (n === (k || 0)) return w[i][1]; n++; } window.__ws = (window.__ws || []).concat([id + ':' + sub]); return Gm[id].start; }
+var CLIPMAP = { g1: ['01', 0], g4: ['03', 0], g5: ['05', 0], g7b: ['06', 2.6] }, VID = {}, vl = document.getElementById('vl'), vs = document.getElementById('vs'), CLIPON = false;
+['01', '03', '05', '06'].forEach(function (n) { var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = 'clips/shot' + n + '.webm'; vl.appendChild(v); VID[n] = v; });
+function whenReady(v) { return new Promise(function (res) { if (v.readyState >= 1) return res(); v.addEventListener('loadedmetadata', function () { res(); }, { once: true }); setTimeout(res, 8000); }); }
+function seekVid(v, tt) { return new Promise(function (res) { var done = false; function f() { if (done) return; done = true; v.removeEventListener('seeked', f); requestAnimationFrame(function () { requestAnimationFrame(res); }); } if (Math.abs(v.currentTime - tt) < 0.002 && v.readyState >= 2) return f(); v.addEventListener('seeked', f); v.currentTime = tt; setTimeout(f, 2500); }); }
 var cv = document.getElementById('cv'), cx = cv.getContext('2d'), ov = document.getElementById('ov'), cap = document.getElementById('cap');
 function D(cls, css, html) { var e = document.createElement('div'); e.className = cls; e.style.cssText = css || ''; e.innerHTML = html || ''; ov.appendChild(e); e.__d = ''; return e; }
 function show(e, v) { e.style.display = v ? '' : 'none'; }
@@ -36,6 +40,7 @@ function at(e, t, t0, t1) { var on = t >= t0 && t < t1; show(e, on); if (!on) re
 var C = { night: '#070b16', ball: '#D0202E', ballD: '#8d111c', light: '#FFF2CF', dew: '#59D0F0', amber: '#FFB21F', lam: '#6B8CFF', chalk: '#F4F1E6', grass: '#17402b' };
 // ---------- shared drawing ----------
 function bg(t, tint) {
+  if (CLIPON) return;
   var g = cx.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, '#0b1226'); g.addColorStop(.55, '#070b16'); g.addColorStop(1, '#04060d'); cx.fillStyle = g; cx.fillRect(0, 0, 1080, 1920);
   // floodlight cones sweeping slowly
   cx.save(); cx.globalCompositeOperation = 'lighter';
@@ -137,7 +142,7 @@ SC.g7b = function (t, lt, dur) { bg(t); var R = 300; ball(540, 760, R, lt * .5, 
   label('चमकाई जाती तरफ़', 330, 1150, C.light, 36, 'center'); label('बिगाड़ी जाती तरफ़', 760, 1150, C.amber, 36, 'center'); };
 SC.end = function (t, lt, dur) { bg(t); };
 // ---------- overlay cards ----------
-var strap = D('strap', '', 'गेंद की चाल'), tag = D('tag', '', 'ILLUSTRATIVE SIMULATION<br>NOT MATCH FOOTAGE · प्रतीकात्मक');
+var strap = D('strap', '', 'गेंद की चाल'), tag = D('tag', '', 'AI VIDEO + SIMULATION<br>NOT MATCH FOOTAGE · प्रतीकात्मक');
 var c1 = D('card', 'left:150px;top:230px;width:640px', '<div class="lab">IPL · 2027 FINAL TAK</div><div class="big">स्विंग?</div>');
 var c3 = D('card', 'left:150px;top:230px;width:700px', '<div class="lab">SEAM</div><div class="hd">हवा <span class="blk">देर से</span> छूटती है</div>');
 var c4 = D('card', 'left:150px;top:230px;width:640px', '<div class="lab">असमान धक्का</div><div class="hd"><span class="blk">स्विंग</span> = असंतुलन</div>');
@@ -156,8 +161,9 @@ var SCN = [['g1', 'g1'], ['g2', 'g2'], ['g3', 'g3'], ['g4', 'g4'], ['g5', 'g5'],
 function sceneAt(t) { var cur = SCN[0], i0 = 0; for (var i = 0; i < SCN.length; i++) if (t >= gs(SCN[i][0]) - .12) { cur = SCN[i]; i0 = i; } var nxt = SCN[i0 + 1] ? gs(SCN[i0 + 1][0]) - .12 : DUR; var st = i0 === 0 ? 0 : gs(cur[0]) - .12; return { fn: cur[1], st: st, en: nxt, lt: t - st, dur: nxt - st, i: i0 }; }
 function pagesOf(g) { var n = Gm[g].words.length, out = [], i = 0; while (i < n) { var k = Math.min(6, n - i); if (n - i - k === 1) k = n - i; out.push([i, i + k]); i += k; } return out; }
 function WE_(id) { return Gm[id].words[Gm[id].words.length - 1][2]; }
+var RENDER_CLIP = null;
 function render(t) {
-  var sc = sceneAt(t); cx.clearRect(0, 0, 1080, 1920); SC[sc.fn](t, sc.lt, sc.dur);
+  var sc = sceneAt(t); cx.clearRect(0, 0, 1080, 1920); var cm = CLIPMAP[sc.fn]; CLIPON = !!cm; if (!(cm && (sc.fn === 'g1' || sc.fn === 'g4' || sc.fn === 'g7b'))) SC[sc.fn](t, sc.lt, sc.dur); RENDER_CLIP = cm ? { n: cm[0], tt: cm[1] + sc.lt } : null;
   // dip between scenes (sequential: out then in, never double-exposed)
   var dip = Math.max(0, 1 - sc.lt / .22) * .85; if (sc.i > 0 && dip > 0) { cx.fillStyle = 'rgba(7,11,22,' + dip + ')'; cx.fillRect(0, 0, 1080, 1920); }
   var gId = G[0].id; G.forEach(function (g) { if (t >= g.start - .05) gId = g.id; }); var g = Gm[gId];
@@ -177,7 +183,7 @@ function render(t) {
   var key = gId + ':' + pi + ':' + hi; if (cap.__k !== key) { cap.__k = key; cap.innerHTML = cw.map(function (w, i) { return (i >= pg[pi][0] && i < pg[pi][1]) ? '<span class="' + (i === hi ? 'on' : '') + '">' + w[0] + '</span>' : ''; }).join(' '); }
 }
 window.__cover = function () { ov.innerHTML = ''; cap.innerHTML = ''; cx.clearRect(0, 0, 1080, 1920); bg(3); flow(1.7, 540, 760, 330, 2.5, 1.4); ball(540, 760, 330, 0, { split: true }); glow(540, 760, 520, 'rgba(255,178,31,A)', .08); };
-window.__seek = function (t) { render(t); return Promise.resolve(); };
-Promise.all(['700 44px Teko', '800 44px Mukta', '700 30px Mukta', '700 26px JB'].map(function (f) { return document.fonts.load(f, 'आज़ाद स्विंग 30 MAY 2027 nerdlogic.co 0123 LIKE → ·'); })).then(function () { window.__ready = true; });
+window.__seek = function (t) { render(t); var rc = RENDER_CLIP; Object.keys(VID).forEach(function (n) { VID[n].style.display = (rc && rc.n === n) ? 'block' : 'none'; }); vs.style.display = rc ? 'block' : 'none'; if (!rc) return Promise.resolve(); var v = VID[rc.n]; return seekVid(v, Math.min(rc.tt, (v.duration || 6) - .05)); };
+Promise.all(Object.keys(VID).map(function (n) { return whenReady(VID[n]); }).concat(['700 44px Teko', '800 44px Mukta', '700 30px Mukta', '700 26px JB'].map(function (f) { return document.fonts.load(f, 'आज़ाद स्विंग 30 MAY 2027 nerdlogic.co 0123 LIKE → ·'); }))).then(function () { window.__ready = true; });
 })();
 </script></body></html>
