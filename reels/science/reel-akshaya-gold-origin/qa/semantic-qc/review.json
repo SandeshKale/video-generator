@@ -287,8 +287,8 @@
   }
  },
  "nebula.webm": {
-  "reviewer": "Claude (builder self-review of contact sheet + fast-second frames and frames of the final MP4, 25 Dec 2026, rev 8)",
-  "sha256": "75d0547cd5afcf6f29da66c0dcf42650c394da43a6ddb99243317a93c72bde7f",
+  "reviewer": "Claude (builder self-review of contact sheet + page frames at 30/31.5/33/34.5 s, 25 Dec 2026, rev 9)",
+  "sha256": "b44e2436af68be8667e4d95a3803433e63aa604d0a0dd0d3d9d755c405ddc08c",
   "items": {
    "warped_face_hands": {
     "ok": true,
@@ -303,12 +303,12 @@
    "contact_shadows": {
     "ok": true,
     "na": false,
-    "note": "nothing rests on anything; gas, Sun and Earth in space"
+    "note": "nothing rests on anything; objects in space"
    },
    "physics": {
     "ok": true,
     "na": false,
-    "note": "particles spiral inward faster toward the centre and flatten into a disc; Sun ignites after the collapse begins; Earth orbits at a fixed radius; artwork, not data"
+    "note": "dust ring spirals inward faster toward the centre, Sun ignites after the collapse is under way, pulses slowly; Earth orbits at fixed radius; artwork not data"
    },
    "likeness_logo_text": {
     "ok": true,
@@ -318,12 +318,12 @@
    "ultrarealism": {
     "ok": true,
     "na": false,
-    "note": "stylised CG labelled \"CG रेंडर · सौरमंडल बनने की कलाकृति\"; screen-blended gaussian glow added; page applies a feathered edge mask"
+    "note": "stylised CG, labelled \"CG रेंडर · सौरमंडल बनने की कलाकृति\"; glow blended in; page crops it inside the safe zone with a feathered mask"
    },
    "temporal_morphing": {
     "ok": true,
     "na": false,
-    "note": "analytic motion, no morphing"
+    "note": "analytic motion"
    }
   }
  }

@@ -159,9 +159,9 @@ def shot_nebula():
     gas = emat('gas', (0.9, 0.30, 0.07, 1), 0.7); fleck = emat('fleck', (1.0, 0.72, 0.2, 1), 3.2); dust = emat('dust', (0.45, 0.52, 0.85, 1), 0.5)
     P = []
     for k in range(2600):
-        r0 = 2.2 + 3.9 * math.sqrt(rng.random()); th0 = rng.uniform(0, 6.283); z0 = rng.uniform(-1, 1) * (0.3 + 0.16 * r0) * rng.choice([1, 1, .6])
+        r0 = 1.9 + 2.0 * math.sqrt(rng.random()); th0 = rng.uniform(0, 6.283); z0 = rng.uniform(-1, 1) * (0.3 + 0.16 * r0) * rng.choice([1, 1, .6])
         kind = 'fleck' if rng.random() < .14 else ('dust' if rng.random() < .2 else 'gas'); sz = (0.032 if kind == 'fleck' else 0.06 if kind == 'gas' else 0.026) * rng.uniform(.6, 1.5)
-        o = bpy.data.objects.new('p', ico); o.data.materials.append({'gas': gas, 'fleck': fleck, 'dust': dust}[kind]); sc.collection.objects.link(o); o.scale = (sz, sz, sz); P.append((o, r0, th0, z0))
+        o = bpy.data.objects.new('p', ico); o.data.materials.append({'gas': gas, 'fleck': fleck, 'dust': dust}[kind]); sc.collection.objects.link(o); o.scale = (sz, sz, sz); P.append((o, r0, th0, z0, sz))
     bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=1.0); sun = bpy.context.object; bpy.ops.object.shade_smooth(); sun.data.materials.append(emat('sun', (1.0, 0.5, 0.1, 1), 2.6))
     sun.visible_shadow = False
     bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0); halo = bpy.context.object; halo.visible_shadow = False; bpy.ops.object.shade_smooth()
@@ -176,12 +176,13 @@ def shot_nebula():
     light('POINT', (0, 0, 0), 26000, 0.6, (1.0, 0.8, 0.5)); c = cam((0, -17.5, 8.0), (0, 0, 0), lens=42)
     def setter(t, i):
         k = t / DUR; cl = ss((k - 0.05) / 0.9)
-        for o, r0, th0, z0 in P:
+        for o, r0, th0, z0, sz0 in P:
             r = r0 * (1 - 0.80 * cl); z = z0 * (1 - 0.92 * cl); om = (2.2 * (5.0 / r0) ** 1.5) * (1 + 2.6 * cl) * 0.5
             th = th0 + om * t + 1.8 * cl * (5.0 / r0)
             o.location = (r * math.cos(th), r * math.sin(th), z)
-        ig = ss((k - 0.18) / 0.35); R = 0.05 + 1.25 * ig; sun.scale = (R, R, R) if ig > 0.01 else (0.001,) * 3; halo.scale = (1.9 * R + 0.001,) * 3
-        eg = ss((k - 0.52) / 0.3); ea = 0.12 + 0.10 * t; er = 0.75 * eg + 0.001; earth.scale = (er, er, er); earth.location = (3.25 * math.cos(ea), 3.25 * math.sin(ea), 0.0); earth.rotation_euler[2] = 3.0 * t
+            sh = 0.001 if (ss((k - 0.30) / 0.45) > 0.3 and r < 1.0 + 1.55 * ss((k - 0.30) / 0.45)) else sz0; o.scale = (sh, sh, sh)
+        ig = ss((k - 0.30) / 0.45); R = 0.05 + 1.25 * ig; sun.scale = (R, R, R) if ig > 0.01 else (0.001,) * 3; halo.scale = (1.9 * R * (1 + 0.05 * math.sin(2.6 * t)) + 0.001,) * 3
+        eg = ss((k - 0.66) / 0.22); ea = -0.5 + 0.14 * t; er = 0.8 * eg + 0.001; earth.scale = (er, er, er); earth.location = (2.75 * math.cos(ea), 2.75 * math.sin(ea), 0.0); earth.rotation_euler[2] = 3.0 * t
         set_cam(c, (lerp(-2.2, 1.8, ss(k)), lerp(-18.0, -15.5, ss(k)), lerp(8.2, 6.4, ss(k))), (0, 0, 0))
     render_loop(setter)
 

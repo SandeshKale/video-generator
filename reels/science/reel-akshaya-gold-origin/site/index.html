@@ -37,6 +37,7 @@ html,body{width:1080px;height:1920px;background:#050d12;overflow:hidden}
 .plate>.in{margin:3px;background:rgba(5,13,18,.88);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);height:calc(100% - 6px)}
 .plate.az{background:linear-gradient(135deg,#bdeeff,#3CC8FF 45%,#0b6c93)}
 .plate.rb{background:linear-gradient(135deg,#ffb1b9,#FF4D5E 45%,#8c1f2b)}
+.plate.ghost>.in{background:rgba(5,13,18,.4)}
 .plate.iv{background:linear-gradient(135deg,#fff,#d9cdb2 45%,#8f8368)}
 .rz{font-family:RZ,MK,serif;font-weight:400;line-height:1.14}
 .mk{font-family:MK,sans-serif;font-weight:800;line-height:1.18}
@@ -47,7 +48,7 @@ html,body{width:1080px;height:1920px;background:#050d12;overflow:hidden}
 .tile .s{position:absolute;left:0;right:0;top:56px;font:400 108px RZ,serif;line-height:1}
 .tile .m{position:absolute;left:0;right:0;bottom:12px;font:500 24px MM,monospace;color:var(--mute)}
 #cap{left:150px;width:768px;top:1342px;height:128px;display:flex;align-items:center;justify-content:center;z-index:7}
-#cap .w{text-align:center;font-family:MK,sans-serif;font-weight:800;font-size:42px;line-height:1.34;color:var(--ivory);text-shadow:0 3px 10px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.8)}
+#cap .w{text-align:center;font-family:MK,sans-serif;font-weight:800;font-size:42px;line-height:1.34;color:var(--ivory);text-shadow:0 3px 10px rgba(0,0,0,.98),0 0 3px rgba(0,0,0,.95),0 0 16px rgba(0,0,0,.9),0 0 30px rgba(0,0,0,.75)}
 #cap .w b{font-weight:800}
 #cap .w b.on{color:var(--goldhi)}
 #cap .w b.done{color:#e4dac4}
@@ -92,7 +93,7 @@ var SHOTS = [ // scene, file, source offset, fit mode
  { s: 2, f: 'n1_band', off: .1, sc: 1.0, drift: .15 },
  { s: 3, f: 'n2_tall', off: .75, sc: 1.0, drift: .03 },
  { s: 4, f: 'earth', off: 0, sc: .74, oy: -215, drift: .04, mask: 1 },
- { s: 5, f: 'nebula', off: 0, sc: 1.0, drift: .03, mask: 1 },
+ { s: 5, f: 'nebula', off: 0, sc: .85, drift: .02, mask: 2 },
  { s: 6, f: 'coins', off: 0, sc: 1.0, drift: .03, grad: 1 },
  { s: 8, f: 'ring', off: 2.2, rmin: .2, sc: 1.1, drift: .03, dark: .62, last: true }
 ];
@@ -101,7 +102,8 @@ SHOTS.forEach(function (o, i) {
   var d = H('div', 'pl', null, null, foot), v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = 'v/' + o.f + '.webm'; d.appendChild(v);
   if (o.dark) H('div', 'dim', null, 'opacity:' + o.dark, d);
   if (o.grad) H('div', null, null, 'position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;background:linear-gradient(180deg,rgba(5,13,18,.85) 0,rgba(5,13,18,.4) 9%,rgba(5,13,18,0) 16%,rgba(5,13,18,0) 62%,rgba(5,13,18,.6) 74%,rgba(5,13,18,.88) 100%)', d);
-  if (o.mask) { var mk = 'linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 90%,transparent 100%)'; v.style.webkitMaskImage = mk; v.style.maskImage = mk; v.style.webkitMaskComposite = 'source-in'; v.style.maskComposite = 'intersect'; }
+  if (o.mask === 2) { var mk2 = 'linear-gradient(90deg,transparent 2%,#000 6%,#000 94%,transparent 98%),linear-gradient(180deg,#000 0,#000 72%,transparent 80%)'; v.style.webkitMaskImage = mk2; v.style.maskImage = mk2; v.style.webkitMaskComposite = 'source-in'; v.style.maskComposite = 'intersect'; }
+  if (o.mask === 1) { var mk = 'linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 90%,transparent 100%)'; v.style.webkitMaskImage = mk; v.style.maskImage = mk; v.style.webkitMaskComposite = 'source-in'; v.style.maskComposite = 'intersect'; }
   PL.push({ d: d, v: v, o: o, loaded: new Promise(function (r) { v.addEventListener('loadedmetadata', r, { once: true }); v.addEventListener('error', r, { once: true }); setTimeout(r, 9000); }) });
 });
 function seekVid(v, tt) { return new Promise(function (res) { if (!v.duration) { res(); return; } tt = Math.min(Math.max(tt, 0), v.duration - .06); if (Math.abs(v.currentTime - tt) < 1e-3) { res(); return; } var f = function () { v.removeEventListener('seeked', f); res(); }; v.addEventListener('seeked', f); v.currentTime = tt; }); }
@@ -142,7 +144,7 @@ function drawGrain(t) { var f = Math.floor(t * 24), d = gimg.data; for (var i = 
 /* ================= assay track (progress through the 9 scenes) + honesty tag ================= */
 var trk = $('trk'), TK = [];
 (function () { var w = (768 - 8 * 8) / 9; for (var i = 0; i < N; i++) { var s = H('i', null, null, 'left:' + (i * (w + 8)) + 'px;width:' + w + 'px', trk); TK.push(H('b', null, null, null, s)); } })();
-var TAGS = ['CG रेंडर · असली अंगूठी नहीं', 'CG रेंडर · परमाणु-नाभिक का मॉडल', 'NASA GSFC/CI Lab सिमुलेशन · असली फ़ुटेज नहीं', 'NASA GSFC/CI Lab सिमुलेशन · असली फ़ुटेज नहीं', 'CG रेंडर · NASA Blue Marble', 'CG रेंडर · सौरमंडल बनने की कलाकृति', 'CG रेंडर · सिक्के प्रतीकात्मक', 'कलाकृति · असली फ़ुटेज नहीं', 'CG रेंडर'];
+var TAGS = ['CG रेंडर · असली अंगूठी नहीं', 'CG रेंडर · नाभिक का योजनात्मक चित्र (गिनती सांकेतिक)', 'NASA GSFC/CI Lab सिमुलेशन · असली फ़ुटेज नहीं', 'NASA GSFC/CI Lab सिमुलेशन · असली फ़ुटेज नहीं', 'CG रेंडर · NASA Blue Marble', 'CG रेंडर · सौरमंडल बनने की कलाकृति', 'CG रेंडर · सिक्के प्रतीकात्मक', 'कलाकृति · असली फ़ुटेज नहीं', 'CG रेंडर'];
 function updTrack(t) {
   for (var i = 0; i < N; i++) TK[i].style.width = (100 * u(t, sa(i), sb(i))) + '%';
   var s = 0; for (var j = 0; j < N; j++) if (t >= sa(j) - 1e-6) s = j; var tx = TAGS[s]; if ($('aitx').textContent !== tx) $('aitx').textContent = tx;
@@ -247,11 +249,13 @@ function odo(v, dec) { var s = (dec ? v.toFixed(dec) : Math.round(v) + ''); retu
   var t1 = H('div', 'mk', 'HEASARC: ≈ 1 तक<br>(सिर्फ़ सोना)', 'position:absolute;left:' + (X(1) - 40) + 'px;top:134px;font-size:28px;color:#fff0c4;line-height:1.2', inn);
   var t2 = H('div', 'mk', 'Goddard: सैकड़ों<br>(सोना + प्लैटिनम)', 'position:absolute;right:30px;top:134px;font-size:28px;color:#fff0c4;line-height:1.2;text-align:right', inn);
   H('div', 'mk', 'दो NASA पन्ने, अलग-अलग अनुमान', 'position:absolute;left:30px;bottom:12px;font-size:29px;color:#F3EBD8;text-shadow:0 2px 8px #000', inn);
+  var shn = H('div', null, null, 'left:0;top:330px;width:240px;height:640px;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(190,225,255,.22),rgba(255,255,255,0));transform:skewX(-16deg);opacity:0');
+  ovEl(a, b, shn, function (t, e) { var q = ((t - a) % 2.2) / 2.2; e.style.left = (60 + q * 880) + 'px'; e.style.opacity = (u(t, a + .3, a + .8) * (1 - u(t, b - .3, b)) * Math.sin(Math.PI * q)).toFixed(3); });
   ovEl(a, b, ttl, function (t, e) { pop(e, t, a + .05, .45, 20); exitF(e, t, b); });
   ovEl(a, b, bar, function (t, e) {
     pop(e, t, a + .2, .4, 26); exitF(e, t, b);
-    $('rg').style.width = ((X(500) - X(100)) * eo(u(t, th - .1, th + .9))) + 'px'; $('rg0').style.opacity = u(t, tw - .1, tw + .2); $('rg0').style.transform = 'scale(' + (1 + .35 * Math.sin(6 * Math.max(0, t - tw)) * (1 - u(t, tw, tw + 1.2))) + ')';
-    t1.style.opacity = u(t, tw, tw + .3); t2.style.opacity = u(t, th, th + .3);
+    $('rg').style.width = ((X(500) - X(100)) * eo(u(t, th - .55, th + .45))) + 'px'; $('rg0').style.opacity = u(t, tw - .1, tw + .2); $('rg0').style.transform = 'scale(' + (1 + .35 * Math.sin(6 * Math.max(0, t - tw)) * (1 - u(t, tw, tw + 1.2))) + ')';
+    t1.style.opacity = u(t, tw, tw + .3); t2.style.opacity = u(t, th - .35, th - .05);
   });
 })();
 
@@ -307,7 +311,7 @@ function drawMag(t, a, b, tf) {
   var i = 7, a = sa(i), b = sb(i), tf = W(i, 'मैग्नेटार', .15) - .2, tp = W(i, 'एक|1');
   var ttl = H('div', 'rz', 'सोने के स्रोत पर<br><span style="color:#FFD97A">बहस जारी है</span>', 'left:150px;top:296px;width:520px;font-size:56px;text-shadow:0 4px 18px rgba(0,0,0,.9)');
   var tag = H('div', 'mm', 'SGR 1806-20 · 27 दिसंबर 2004', 'left:150px;top:456px;font-size:30px;color:#bfeaff;text-shadow:0 2px 8px #000');
-  var ring = plate('rb', 360, 350, 'left:558px;top:932px;background:rgba(5,13,18,.5)', '<svg width="354" height="308" viewBox="0 0 354 294" style="position:absolute;left:0;top:0"><circle cx="177" cy="130" r="92" fill="none" stroke="rgba(243,235,216,.18)" stroke-width="22"/><circle id="arc1" cx="177" cy="130" r="92" fill="none" stroke="#FF4D5E" stroke-width="22" stroke-dasharray="0 578" transform="rotate(-90 177 130)" stroke-linecap="butt"/><circle id="arc2" cx="177" cy="130" r="92" fill="none" stroke="#FFD97A" stroke-width="22" stroke-dasharray="0 578" transform="rotate(-90 177 130)"/></svg><div class="rz" style="position:absolute;left:0;right:0;top:92px;text-align:center;font-size:44px;color:#F3EBD8">1–10%</div><div class="mk" style="position:absolute;left:0;right:0;top:238px;text-align:center;font-size:29px;color:#ffe3e6">भारी (r-प्रक्रिया) तत्वों का,<br>कम से कम</div>');
+  var ring = plate('rb ghost', 360, 350, 'left:558px;top:932px', '<svg width="354" height="308" viewBox="0 0 354 294" style="position:absolute;left:0;top:0"><circle cx="177" cy="130" r="92" fill="none" stroke="rgba(243,235,216,.18)" stroke-width="22"/><circle id="arc1" cx="177" cy="130" r="92" fill="none" stroke="#FF4D5E" stroke-width="22" stroke-dasharray="0 578" transform="rotate(-90 177 130)" stroke-linecap="butt"/><circle id="arc2" cx="177" cy="130" r="92" fill="none" stroke="#FFD97A" stroke-width="22" stroke-dasharray="0 578" transform="rotate(-90 177 130)"/></svg><div class="rz" style="position:absolute;left:0;right:0;top:92px;text-align:center;font-size:44px;color:#F3EBD8">1–10%</div><div class="mk" style="position:absolute;left:0;right:0;top:238px;text-align:center;font-size:29px;color:#ffe3e6">भारी (r-प्रक्रिया) तत्वों का,<br>कम से कम</div>');
   ovEl(a, b, ttl, function (t, e) { pop(e, t, a + .05, .45, 20); exitF(e, t, b); });
   ovEl(a, b, tag, function (t, e) { e.style.opacity = u(t, a + .3, a + .7) * (1 - u(t, b - .15, b)); });
   ovEl(a, b, ring, function (t, e) { pop(e, t, Math.max(a + 1, tp - .2), .45, 26); exitF(e, t, b); var k = eo(u(t, tp, tp + 1.2)); $('arc1').setAttribute('stroke-dasharray', (k * .10 * 578) + ' 578'); $('arc2').setAttribute('stroke-dasharray', (k * .01 * 578) + ' 578'); });
@@ -319,9 +323,9 @@ function drawMag(t, a, b, tf) {
   var i = 8, a = sa(i), b = DUR, te = W(i, 'रील|भेजिए', .3) - .25, tl = W(i, 'लाइक'), tsh = W(i, 'शेयर'), tsu = W(i, 'सब्सक्राइब');
   var hl = H('div', 'rz', 'आपकी अंगूठी का सोना<br><span style="color:#FFD97A">शायद तारों की राख है</span>', 'left:150px;top:296px;width:620px;font-size:54px;text-shadow:0 4px 18px rgba(0,0,0,.9)');
   ovEl(a, te - .05, hl, function (t, e) { pop(e, t, a + .05, .45, 20); exitF(e, t, te - .05); });
-  var rc = ['दो न्यूट्रॉन तारे · 2017 की टक्कर · ≈ 13 करोड़ प्रकाश वर्ष', 'सोना: 79 प्रोटॉन · एक ही स्थिर रूप', 'सोना कहाँ बना: बहस जारी'].map(function (tx, k) { return H('div', 'mk', tx, 'left:150px;top:' + (540 + k * 245) + 'px;width:700px;font-size:40px;line-height:1.3;color:#F3EBD8;padding:20px 24px;border:2px solid rgba(242,179,61,.75);border-radius:6px;background:rgba(5,13,18,.74);text-shadow:0 2px 8px #000'); });
+  var rc = ['दो न्यूट्रॉन तारे · 2017 की टक्कर<br>≈ 13 करोड़ प्रकाश-वर्ष दूर', 'सोना: 79 प्रोटॉन · एक ही स्थिर रूप', 'सोना कहाँ बना: बहस जारी'].map(function (tx, k) { return H('div', 'mk', tx, 'left:150px;top:' + (600 + k * 255) + 'px;width:700px;font-size:40px;line-height:1.3;color:#F3EBD8;padding:20px 24px;border:2px solid rgba(242,179,61,.75);border-radius:6px;background:rgba(5,13,18,.74);text-shadow:0 2px 8px #000'); });
   rc.forEach(function (el, k) { ovEl(a, te - .05, el, function (t, e) { pop(e, t, a + .15 + .3 * k, .4, 18); e.style.transform += ' translateY(' + (7 * Math.sin(t * 2.4 + k * 1.7)).toFixed(1) + 'px)'; exitF(e, t, te - .05); }); });
-  var card = H('div', null, null, 'left:150px;top:300px;width:768px;height:1050px');
+  var card = H('div', null, null, 'left:150px;top:400px;width:768px;height:1050px');
   var ringw = H('div', null, null, 'position:absolute;left:259px;top:60px;width:250px;height:250px;border-radius:50%;padding:7px;background:conic-gradient(from 0deg,#FFD97A,#F2B33D,#9c6a16,#FFD97A);box-shadow:0 0 50px rgba(242,179,61,.55)', card);
   H('img', null, null, 'width:236px;height:236px;border-radius:50%;display:block;object-fit:cover;background:#050d12', ringw).src = 'nerdlogic-profile.jpg';
   H('div', 'rz', 'nerdlogic.co', 'position:absolute;left:0;width:768px;top:350px;text-align:center;font-size:76px;color:#FFD97A;text-shadow:0 4px 18px rgba(0,0,0,.8)', card);

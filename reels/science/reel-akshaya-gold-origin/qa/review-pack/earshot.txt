@@ -1,4 +1,4 @@
-=== DELIVERED reel.mp4 audio, earshot critique (rev 8 final) ===
+=== DELIVERED reel.mp4 audio, earshot critique (rev 9 final) ===
 earshot critique: delivered_audio.wav (60.0 s) vs 7 reference films (bundled launch films)
 VERDICT: launch-grade - 20 of 22 scored metrics in range (weighted 91%), 0 critical and 1 major issues.
 FIX FIRST (most important first):
@@ -43,7 +43,7 @@ NOT SCORED (style choices, shown for context):
   L/R correlation                                                  0.93   refs p10-p90 0.58 .. 0.86
 realness: delivered_audio.wav: uncertain (p_real 0.71, mean of 15 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 2 of 15 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.9. Leaning synthesized: 0:40.00-0:44.00, 0:56.00-1:00.00; none at or below the 4 s-window threshold 0.17.
 
-=== NARRATION ALONE (audio/voice.wav) ===
+=== NARRATION ALONE ===
 earshot critique: voice.wav (60.0 s) vs 7 reference films (bundled launch films)
 VERDICT: needs work - 16 of 22 scored metrics in range (weighted 71%), 1 critical and 2 major issues.
 FIX FIRST (most important first):
