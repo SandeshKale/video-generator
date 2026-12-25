@@ -65,3 +65,13 @@ Partly fixed / open (reviewer):
 - Captions sit over busy art at 7 s, 14.5 s, 38 s.
 - Quietest stretches by frame difference: 24-29 s (~2.8), 33-35 s, 46-51 s (2-4).
 Unchanged blockers (user/new voice): human listen (कोर, टूटता, न्यूट्रॉन, the CTA brand); earshot major (hits 1.98/s vs 1.86); Akshaya tie unvoiced; g7 packs three facts; g3 "उसकी गुरुत्वीय तरंगें" ambiguous; tagline draft; "27 दिसंबर 2004" untiered; 31,000 t attribution.
+
+## Independent review 7 (rev 9, delivered reel.mp4, fresh agent, 25 Dec 2026): FIX THEN SHIP
+Scores (strict): Hook 7, Story 7, Motion 7, Voice 7, Mix 7, Polish 7, Realism 6. With the channel rule (earshot launch-grade = audio gate): Voice 8, Mix 8. Audio not heard.
+Verified fixed: gas-cloud scene inside the safe zone (no seam, no dots behind caption, Sun pulses, Earth unclipped; cloud ring overshoots 918 by ~10 px, Earth limb ~935 at 34.5-35.2 s); magnetar plate no longer hides the glow; recap cards moved and "प्रकाश-वर्ष" on one line; nucleus tag "योजनात्मक चित्र (गिनती सांकेतिक)"; caption halo; merge flash is an acceptable bloom; labels, "कुल 197"; Earth-scene sweep (subtle) and Goddard band aligned to "सैकड़ों".
+Open (reviewer):
+- Human listen (शेयर, नर्डलॉजिक डॉट सी ओ, सत्रह अगस्त, मैग्नेटार; pitch jump 131-136 Hz on g6/g8 vs 152-156 Hz on g2/g3/g5; g2 0.70 s internal silence).
+- Earshot salient-hit density 1.98/s vs 1.86 (soften 6-8 SFX by 3-6 dB; 40-44 s and 56-60 s windows score synthetic).
+- Blue-to-red marker at 20.5 s crosses "चित्रण"; magnetar ring (x 5-1075) crosses the SGR date line at 44.5-46 s; hard rectangular wipe edge at 23.3-23.5 s; sparse 33-35 s frame; empty lower halves of recap/end card (y 1100-1350); faint scrim edge behind the frame-0 headline.
+- Story: voice says "लाल हुई" at 18-22 s over blue-phase footage (label says so); 31,000 t / "अक्षय" link and the unvoiced Akshaya tie are script items; g7 packs three facts.
+- Realism 6: Sun and gas cloud are flat glow discs and flake confetti; needs real volumetric/Blender gas or new footage.
