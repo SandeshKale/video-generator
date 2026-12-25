@@ -1,0 +1,48 @@
+{
+ "base_ref": "origin/main",
+ "ingest_local_spool": true,
+ "limits": {"contradictions": 8, "rules": 12, "lessons": 8, "blockers": 8, "max_bytes": 9000},
+ "facets": [
+  {"id": "opuscar-licence", "question": "Licence of the vendored Lemo-Opuscar style docs",
+   "paths": "CLAUDE\\.md|DELEGATE-NOTICE|LEMO-STYLE-INDEX",
+   "positions": [
+    {"label": "MIT code and docs, vendored for use", "pattern": "code(/| and )docs( are)? MIT"},
+    {"label": "CC BY-NC 4.0, reference only, never vendor or copy", "pattern": "opuscar.*CC BY-NC"}
+   ]},
+  {"id": "brand-handle", "question": "Which handle goes on new work",
+   "paths": "CLAUDE\\.md|HANDOFF|scorecard",
+   "positions": [
+    {"label": "@sandesh_explains", "pattern": "new handle is `?@sandesh_explains"},
+    {"label": "nerdlogic.co", "pattern": "handle `?nerdlogic\\.co|reels will have handle as nerdlogic"}
+   ]},
+  {"id": "two-second-rule", "question": "Is the 2-second visual change rule a shipping gate",
+   "paths": "CLAUDE\\.md|docs/QUALITY",
+   "positions": [
+    {"label": "Yes: 0 stretches over 2 s before render", "pattern": "It must report 0 stretches over 2 s"},
+    {"label": "No: removed, change-cadence is advisory", "pattern": "2-second change rule is REMOVED"}
+   ]},
+  {"id": "caption-style", "question": "Do captions get a scrim or pill behind them",
+   "paths": "CLAUDE\\.md",
+   "positions": [
+    {"label": "Yes: dark scrim or pill", "pattern": "give captions a dark scrim/pill"},
+    {"label": "No: plain small text, no background or border", "pattern": "Plain text only:\\*\\* no scrim"}
+   ]},
+  {"id": "voice-over-music-target", "question": "Voice-over-music level target",
+   "paths": "CLAUDE\\.md",
+   "positions": [
+    {"label": "Median >= 19 dB, minimum >= 13 dB", "pattern": "voice over music \\(median\\) ≥ 19 dB"},
+    {"label": "Clearly audible bed: median 15-19 dB (old >= 19 target made music vanish)", "pattern": "old ≥ 19 dB median target made it disappear"}
+   ]},
+  {"id": "voice-listen-gate", "question": "Does a reel need a human listen before it can pass on voice",
+   "positions": [
+    {"label": "Yes: voice cannot score 8 until a person listens", "pattern": "cannot honestly exceed|Voice 6[^|]*cannot be raised without a listen|voice cannot be cleared by any tool|Native listen\\*\\* to"},
+    {"label": "No: earshot is trusted, not a blocker (user, 23 Dec)", "pattern": "earshot\\*\\* is accepted|earshot is trusted for voice"}
+   ]},
+  {"id": "animation-engine", "question": "What renders the moving picture",
+   "paths": "CLAUDE\\.md",
+   "positions": [
+    {"label": "Blender renders everything that moves (user, 19 Nov)", "pattern": "Blender renders everything that moves"},
+    {"label": "AI video clips are an accepted footage source (user, 1 Dec route)", "pattern": "hero shots per reel from \\*\\*Grok Imagine"}
+   ]}
+ ]
+}

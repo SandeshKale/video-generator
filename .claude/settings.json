@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "timeout": 10, "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/dream/hooks.py\" session-start || true" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "timeout": 15, "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/dream/hooks.py\" capture || true" } ] }
+    ],
+    "PreCompact": [
+      { "hooks": [ { "type": "command", "timeout": 15, "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/dream/hooks.py\" capture || true" } ] }
+    ],
+    "SessionEnd": [
+      { "hooks": [ { "type": "command", "timeout": 15, "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/dream/hooks.py\" capture || true" } ] }
+    ]
+  }
+}

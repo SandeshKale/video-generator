@@ -1,0 +1,298 @@
+[
+ {
+  "id": "opuscar-licence",
+  "question": "Licence of the vendored Lemo-Opuscar style docs",
+  "positions": [
+   {
+    "label": "CC BY-NC 4.0, reference only, never vendor or copy",
+    "last_date": "2026-12-19",
+    "evidence_count": 1,
+    "sources": [
+     {
+      "kind": "file",
+      "ref": "DELEGATE-NOTICE-vendored-latest.md",
+      "date": "2026-12-19",
+      "line": 8
+     }
+    ]
+   },
+   {
+    "label": "MIT code and docs, vendored for use",
+    "last_date": "2026-11-18",
+    "evidence_count": 2,
+    "sources": [
+     {
+      "kind": "file",
+      "ref": "docs/LEMO-STYLE-INDEX.md",
+      "date": "2026-11-18",
+      "line": 4
+     },
+     {
+      "kind": "file",
+      "ref": "CLAUDE.md",
+      "date": "2026-11-18",
+      "line": 1679
+     }
+    ]
+   }
+  ],
+  "status": "open",
+  "newest_position": "CC BY-NC 4.0, reference only, never vendor or copy"
+ },
+ {
+  "id": "brand-handle",
+  "question": "Which handle goes on new work",
+  "positions": [
+   {
+    "label": "nerdlogic.co",
+    "last_date": "2026-11-12",
+    "evidence_count": 1,
+    "sources": [
+     {
+      "kind": "file",
+      "ref": "CLAUDE.md",
+      "date": "2026-11-12",
+      "line": 1686
+     }
+    ]
+   },
+   {
+    "label": "@sandesh_explains",
+    "last_date": "2026-10-14",
+    "evidence_count": 1,
+    "sources": [
+     {
+      "kind": "file",
+      "ref": "CLAUDE.md",
+      "date": "2026-10-14",
+      "line": 1373
+     }
+    ]
+   }
+  ],
+  "status": "resolved",
+  "newest_position": "nerdlogic.co",
+  "resolution": "nerdlogic.co supersedes every earlier handle and photo (CLAUDE.md standing rule, user 12 Nov 2026).",
+  "resolved_by": "seed pass, from the rule text",
+  "resolved_on": "2026-11-12",
+  "known": [
+   "CLAUDE.md"
+  ]
+ },
+ {
+  "id": "two-second-rule",
+  "question": "Is the 2-second visual change rule a shipping gate",
+  "positions": [
+   {
+    "label": "No: removed, change-cadence is advisory",
+    "last_date": "2026-11-01",
+    "evidence_count": 2,
+    "sources": [
+     {
+      "kind": "file",
+      "ref": "docs/QUALITY-FLOOR.md",
+      "date": "2026-11-01",
+      "line": 16
+     },
+     {
+      "kind": "file",
+      "ref": "CLAUDE.md",
+      "date": "2026-11-01",
+      "line": 1593
+     }
+    ]
+   },
+   {
+    "label": "Yes: 0 stretches over 2 s before render",
+    "last_date": "2026-10-13",
+    "evidence_count": 1,
+    "sources": [
+     {
+      "kind": "file",
+      "ref": "CLAUDE.md",
+      "date": "2026-10-13",
+      "line": 1350
+     }
+    ]
+   }
+  ],
+  "status": "resolved",
+  "newest_position": "No: removed, change-cadence is advisory",
+  "resolution": "Rule removed by the user on 1 Nov 2026; the newer text says it supersedes every earlier mention.",
+  "resolved_by": "seed pass, from the rule text",
+  "resolved_on": "2026-11-01",
+  "known": [
+   "CLAUDE.md"
+  ]
+ },
+ {
+  "id": "caption-style",
+  "question": "Do captions get a scrim or pill behind them",
+  "positions": [
+   {
+    "label": "Yes: dark scrim or pill",
+    "last_date": "2026-12-05",
+    "evidence_count": 1,
+    "sources": [
+     {
+      "kind": "file",
+      "ref": "CLAUDE.md",
+      "date": "2026-12-05",
+      "line": 1024
+     }
+    ]
+   },
+   {
+    "label": "No: plain small text, no background or border",
+    "last_date": "2026-11-12",
+    "evidence_count": 1,
+    "sources": [
+     {
+      "kind": "file",
+      "ref": "CLAUDE.md",
+      "date": "2026-11-12",
+      "line": 1715
+     }
+    ]
+   }
+  ],
+  "status": "resolved",
+  "newest_position": "Yes: dark scrim or pill",
+  "resolution": "Plain captions per the 12 Nov 2026 standing rule; earlier scrim advice is superseded.",
+  "resolved_by": "seed pass, from the rule text",
+  "resolved_on": "2026-11-12",
+  "known": [
+   "CLAUDE.md"
+  ]
+ },
+ {
+  "id": "voice-over-music-target",
+  "question": "Voice-over-music level target",
+  "positions": [
+   {
+    "label": "Clearly audible bed: median 15-19 dB (old >= 19 target made music vanish)",
+    "last_date": "2026-12-05",
+    "evidence_count": 1,
+    "sources": [
+     {
+      "kind": "file",
+      "ref": "CLAUDE.md",
+      "date": "2026-12-05",
+      "line": 1758
+     }
+    ]
+   },
+   {
+    "label": "Median >= 19 dB, minimum >= 13 dB",
+    "last_date": "2026-10-14",
+    "evidence_count": 1,
+    "sources": [
+     {
+      "kind": "file",
+      "ref": "CLAUDE.md",
+      "date": "2026-10-14",
+      "line": 1395
+     }
+    ]
+   }
+  ],
+  "status": "open",
+  "newest_position": "Clearly audible bed: median 15-19 dB (old >= 19 target made music vanish)"
+ },
+ {
+  "id": "voice-listen-gate",
+  "question": "Does a reel need a human listen before it can pass on voice",
+  "positions": [
+   {
+    "label": "Yes: voice cannot score 8 until a person listens",
+    "last_date": "2026-12-25",
+    "evidence_count": 3,
+    "sources": [
+     {
+      "kind": "file",
+      "ref": "reels/science/reel-akshaya-gold-origin/qa/scorecard.md",
+      "date": "2026-12-25",
+      "branch": "claude/reel-akshaya-gold-origin",
+      "line": 23
+     },
+     {
+      "kind": "file",
+      "ref": "reels/science/reel-geminids/qa/scorecard.md",
+      "date": "2026-12-11",
+      "line": 23
+     },
+     {
+      "kind": "file",
+      "ref": "reels/science/reel-bumrah-ball/qa/scorecard.md",
+      "date": "2026-12-11",
+      "line": 16
+     }
+    ]
+   },
+   {
+    "label": "No: earshot is trusted, not a blocker (user, 23 Dec)",
+    "last_date": "2026-12-25",
+    "evidence_count": 5,
+    "sources": [
+     {
+      "kind": "file",
+      "ref": "reels/wellness-productivity/reel-maa-ki-awaaz/qa/scorecard.md",
+      "date": "2026-12-25",
+      "branch": "claude/reel-maa-ki-awaaz",
+      "line": 3
+     },
+     {
+      "kind": "file",
+      "ref": "reels/science/reel-raman-samudra-neela/qa/scorecard.md",
+      "date": "2026-12-23",
+      "branch": "claude/reel-raman",
+      "line": 73
+     },
+     {
+      "kind": "file",
+      "ref": "reels/science/reel-kalpana-24-saal/qa/scorecard.md",
+      "date": "2026-12-23",
+      "branch": "claude/kalpana-realism-rescue",
+      "line": 4
+     }
+    ]
+   }
+  ],
+  "status": "open",
+  "newest_position": "Yes: voice cannot score 8 until a person listens"
+ },
+ {
+  "id": "animation-engine",
+  "question": "What renders the moving picture",
+  "positions": [
+   {
+    "label": "AI video clips are an accepted footage source (user, 1 Dec route)",
+    "last_date": "2026-12-01",
+    "evidence_count": 1,
+    "sources": [
+     {
+      "kind": "file",
+      "ref": "CLAUDE.md",
+      "date": "2026-12-01",
+      "line": 1903
+     }
+    ]
+   },
+   {
+    "label": "Blender renders everything that moves (user, 19 Nov)",
+    "last_date": "2026-11-19",
+    "evidence_count": 1,
+    "sources": [
+     {
+      "kind": "file",
+      "ref": "CLAUDE.md",
+      "date": "2026-11-19",
+      "line": 1843
+     }
+    ]
+   }
+  ],
+  "status": "open",
+  "newest_position": "AI video clips are an accepted footage source (user, 1 Dec route)"
+ }
+]
