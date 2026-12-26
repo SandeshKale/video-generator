@@ -73,7 +73,7 @@ def layout(desc):
         c[:, 0] = (i % 45 - 22) * P; c[:, 1] = (22 - i // 45) * P; c[:, 2] = CS / 2
         col = np.where(((i // n) % 2 == 0)[:, None], TEAL, MINT)
         lo = i >= n * q; j = i[lo] - n * q
-        c[lo, 0] = (j - (nl - 1) / 2.0) * P * 2.3; c[lo, 1] = -6.6; col[lo] = VERM; sz[lo] = CS * 1.9; c[lo, 2] = sz[lo] / 2     # tray cubes are drawn 1.9x so the count can be read; labelled on screen
+        c[lo, 0] = (j - (nl - 1) / 2.0) * P * 2.3; c[lo, 1] = -5.2; col[lo] = VERM; sz[lo] = CS * 1.9; c[lo, 2] = sz[lo] / 2     # tray cubes are drawn 1.9x so the count can be read; labelled on screen
     elif desc[0] == 'line':
         ps = P; c[:, 0] = IDX * ps - 4.0; c[:, 1] = 0; c[:, 2] = CS / 2; col[:] = BRASS
     elif desc[0] == 'cal':   # 73 columns x 5 rows = 365 cubes; the rest sink into the paper
@@ -122,16 +122,27 @@ def yrs_state(t):
     ty = [s for d, s in STAGES if d == ('yrs',)][0]; tc = [s for d, s in STAGES if d == ('cal',)][0]
     cen = np.zeros((len(YEARS), 3)); sc = np.zeros((len(YEARS), 3))
     for j, y in enumerate(YEARS):
-        x = (y - 2028) * .62
+        x = (y - 2028) * .5
         pr = isp(y); d = ty + .5 + (y - 2017) * .045
         g = sm((t - d) / .5) * (1 - sm((t - (tc - .3)) / .6))
-        h = (2.6 if pr else .28) * g
-        cen[j] = (x, 0, h / 2 - .02); sc[j] = (.24 * (1.0 if pr else .8), .24 * (1.0 if pr else .8), max(h, .001))
+        h = (7.0 if pr else .6) * g
+        cen[j] = (x, 0, h / 2 - .02); sc[j] = (.30 * (1.0 if pr else .85), .30 * (1.0 if pr else .85), max(h, .001))
     return cen, sc
 
 # ---------- camera
 def look(pos, tgt, roll=0.0):
     d = Vector(tgt) - Vector(pos); q = d.to_track_quat('-Z', 'Y'); return q
+def _trial_w(t):
+    """0 outside the row trials, 1 inside; eased in at the first trial and out when the square returns (sq2)"""
+    e = lambda x: (lambda u: u * u * (3 - 2 * u))(min(1.0, max(0.0, x)))
+    return e((t - t2) / .7) - e((t - cue('sq2', 28.0)) / .7)
+def SCALE_L(t): return 1.0 - .36 * _trial_w(t)
+def _yrs_w(t):
+    e = lambda x: (lambda u: u * u * (3 - 2 * u))(min(1.0, max(0.0, x)))
+    ty = [ts for d, ts in STAGES if d == ('yrs',)][0]; tc = [ts for d, ts in STAGES if d == ('cal',)][0]
+    return e((t - ty) / .5) - e((t - tc) / .5)
+def SHIFT_Y(t): return -.15 * _trial_w(t) - .12 * _yrs_w(t)
+
 def cam_pose(t):
     """authored shots; returns (pos, target, lens)."""
     i = 0
@@ -158,10 +169,9 @@ def cam_pose(t):
     if d[0] == 'line':
         u = sm2((t - ts) / max(.8, w))
         return (-4.0 + u * 160.0, -5.2, 2.4 + 1.2 * u), (-1.5 + u * 160.0 + 10, 0, .1), 28
-    if d[0] == 'yrs':
+    if d[0] == 'yrs':     # one wide, nearly static shot: the whole number line 2017..2039 inside the safe zone, so every label sits on its pillar
         u = sm((t - ts) / max(1.0, w))
-        x0 = (2017 - 2028) * .62 - 1.0; x1 = (2039 - 2028) * .62 + 1.0
-        return (x0 + (x1 - x0) * u - .5, -6.8, 3.4 + .6 * u), ((x0 + (x1 - x0) * u) + 1.0, 0, 1.0), 34
+        return (-.35 + .7 * u, -19.4 + 1.0 * u, 5.6), (0.0, 0, 3.0), 24
     if d[0] == 'cal':
         u = sm((t - ts) / 2.2)
         return (-3.0 + 3.0 * u, -8.2 + 1.2 * u, 7.5 + 1.0 * u), (0, 0, 0), 33
@@ -230,10 +240,10 @@ def world_pts(t, c, i_stage_desc):
     pts['sqcorner'] = Vector((22 * P, -22 * P, CS))
     d = i_stage_desc
     if d[0] == 'strip':
-        pts['end'] = Vector((0, -6.6, 1.05))
+        pts['end'] = Vector((0, -5.2, 1.05))
     for j, y in enumerate(YEARS):
-        if isp(y): pts['y%d' % y] = Vector(((y - 2028) * .62, 0, 2.9))
-    pts['gap1'] = Vector((((2017 + 2027) / 2 - 2028) * .62, 0, 2.9)); pts['gap2'] = Vector((((2027 + 2029) / 2 - 2028) * .62, 0, 2.9)); pts['gap3'] = Vector((((2029 + 2039) / 2 - 2028) * .62, 0, 2.9))
+        if isp(y): pts['y%d' % y] = Vector(((y - 2028) * .5, 0, 7.4))
+    pts['gap1'] = Vector((((2017 + 2027) / 2 - 2028) * .5, 0, 7.4)); pts['gap2'] = Vector((((2027 + 2029) / 2 - 2028) * .5, 0, 7.4)); pts['gap3'] = Vector((((2029 + 2039) / 2 - 2028) * .5, 0, 7.4))
     pts['cal'] = Vector((0, 0, .5))
     return pts
 
@@ -258,7 +268,7 @@ def set_frame(f):
     d = stage_desc(t)
     frame.hide_render = not (d == ('sq',) and t < cue('sq3', 1e9) + 6)
     pos, tgt, lens = cam_pose(t)
-    cam.location = pos; cam.rotation_mode = 'QUATERNION'; cam.rotation_quaternion = look(pos, tgt); camd.lens = lens
+    cam.location = pos; cam.rotation_mode = 'QUATERNION'; cam.rotation_quaternion = look(pos, tgt); camd.lens = lens * SCALE_L(t); camd.shift_y = SHIFT_Y(t)
     bpy.context.view_layer.update()
     pts = world_pts(t, c, d); lab = {}
     for k, p in pts.items():
