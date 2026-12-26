@@ -59,7 +59,7 @@ Each scene is exported as `overlays/NN-name.png` (all layers merged) and as sepa
 | 3 | 5.6 s | 1.5 | first couplet half, then (+3.2 s) the second half; the centre diamond rule draws between them |
 | 4 | 5.0 s | 1.5 | honorific 'चि.' → name (0.5 s) → degrees (1.2 s) → parents/place block (1.9 s) → 'यांचे सुपुत्र' (3.1 s) |
 | 5 | 5.0 s | 1.5 | honorific → name (0.5 s) → degree (1.2 s) → parents/place block (1.9 s) → 'यांची सुकन्या' (3.1 s) |
-| 6 | 6.0 s | 2 | title 0 → tithi/shake 0.9 → date 1.8 (rings sparkle) → time 2.8 → 'या शुभ मुहूर्तावर' 3.6 |
+| 6 | 6.0 s | 2 | title 0 → tithi/shake 0.9 → date 1.8 (rings sparkle) → time 2.8 → 'या शुभमुहूर्तावर' 3.6 |
 | 7 | 1.6 s | 7 | 'शुभ मंगल' 0 → 'सावधान' 0.6 with a 1.2 s punch (scale 1.07→1.0, ease-out) ; petal burst of 40 at 0.7 s, rings sparkle twice |
 | 8 | 5.6 s | 1.5 | card 1 (साखरपुडा) at 0; card 2 (हळदी समारंभ) at +3.4 s, card 1 dims to 72 % when card 2 arrives |
 | 9 | 4.6 s | 1.5 | heading 0 → venue name 0.8 → address lines 1.6 (road line, then the two address lines) |

@@ -1,0 +1,412 @@
+{
+ "shot01.mp4": {
+  "reviewer": "Claude (vision review of contact sheet + native frames)",
+  "sha256": "fac07356c6da61ff1aea76e38a98fa8749888c90edd405d9a45689eaceebc3e2",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok corner watermark present on some clips; no text or logo errors otherwise."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Ganesha idol, lamps and falling petals; idol stable across frames."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot02.mp4": {
+  "reviewer": "Claude (vision review of contact sheet + native frames)",
+  "sha256": "bb84702b996f9d6dc42f0e75e7c5090cd28f0c1cf3e6afb776a5cf3abbe60db5",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok corner watermark present on some clips; no text or logo errors otherwise."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Temple doors open with a push-in; low source resolution (416x736), soft when upscaled."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot03.mp4": {
+  "reviewer": "Claude (vision review of contact sheet + native frames)",
+  "sha256": "5b7844b2524f21dc8b6fbd0b19d3d377021feb434d4dd82d553cca9aa67e3f1e",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok corner watermark present on some clips; no text or logo errors otherwise."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Groom walks forward; face, glasses, beard and both hands consistent; feet on carpet in start/mid frames."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot04.mp4": {
+  "reviewer": "Claude (vision review of contact sheet + native frames)",
+  "sha256": "c6558a5d37451eb4df7c5e47448ff4b9eebf47f674dd8693a8c1451b6260d94c",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok corner watermark present on some clips; no text or logo errors otherwise."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Bride standing, gentle push; face and hands (bangles, ring, mehndi) consistent."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot05-reroll.mp4": {
+  "reviewer": "Claude (vision review of contact sheet + native frames)",
+  "sha256": "3664411eee4b20bac947a779c92bcf5ac9805afce82ed148c074f8b0b8512d18",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok corner watermark present on some clips; no text or logo errors otherwise."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Couple with garlands; faces and four hands consistent."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot06.mp4": {
+  "reviewer": "Claude (vision review of contact sheet + native frames)",
+  "sha256": "66c5f350a826e243f01e3e69b82da590ace33b39424054d94910f03b7094828e",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok corner watermark present on some clips; no text or logo errors otherwise."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Empty velvet arch with petals; no people. Low source resolution."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot07.mp4": {
+  "reviewer": "Claude (vision review of contact sheet + native frames)",
+  "sha256": "5c047ac5f9f2119eebcb80fff08460fe42a6551e2dcc9ccb391c7cd49ce1540b",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok corner watermark present on some clips; no text or logo errors otherwise."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Haldi vessel and drapes; liquid drips downward. Low source resolution."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot08-reroll3.mp4": {
+  "reviewer": "Claude (vision review of contact sheet + native frames)",
+  "sha256": "7e6913efcf9a5ec0a7b06c5dd6eea55161f35614792904eedd053ebae7ccfb43",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok corner watermark present on some clips; no text or logo errors otherwise."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Phere around the fire, couple linked by a knotted cloth; NO curtain or partition between them in any sampled frame."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot09-reroll.mp4": {
+  "reviewer": "Claude (vision review of contact sheet + native frames)",
+  "sha256": "9854ba0e139d9276ade5b06d03cc51a7ed76d9c8c5c4d5b7e40d912af17f4d82",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok corner watermark present on some clips; no text or logo errors otherwise."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Varmala; hands and faces plausible; for a moment the garland loop crosses the groom mouth (physically plausible occlusion)."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "shot10.mp4": {
+  "reviewer": "Claude (vision review of contact sheet + native frames)",
+  "sha256": "22aa83e9431e2fcabb160da9219c1b08a804182143d909393c7ba9bd256f6fe9",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "Grok corner watermark present on some clips; no text or logo errors otherwise."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Night venue with fireworks; no people. Low source resolution."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ }
+}

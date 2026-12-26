@@ -193,7 +193,7 @@ const SC = [
   { id: 's01', slug: 'ganesh-invocation', py: 640, ph: 560, med: 'lotus', seed: 11,
     html: `<div class="fit gold r" data-max="80" data-min="56">॥ श्री गणेशाय नमः ॥</div>` },
   { id: 's02', slug: 'deities', py: 560, ph: 780, med: 'diya', seed: 12,
-    html: `<div class="fit gold y" data-max="58" data-min="42">॥ श्री खंडोबा प्रसन्न ॥</div><div class="rule"></div><div class="fit gold y" data-max="58" data-min="42">॥ श्री तुळजाभवानी प्रसन्न ॥</div><div class="rule"></div><div class="fit gold y" data-max="58" data-min="42">॥ श्री येमाई प्रसन्न ॥</div>` },
+    html: `<div class="fit gold y" data-max="54" data-min="42">॥ श्री खंडोबा प्रसन्न ॥</div><div class="rule"></div><div class="fit gold y" data-max="54" data-min="42">॥ श्री तुळजाभवानी प्रसन्न ॥</div><div class="rule"></div><div class="fit gold y" data-max="54" data-min="42">॥ श्री येमाई प्रसन्न ॥</div>` },
   { id: 's03', slug: 'couplet', py: 500, ph: 860, med: 'lotus', seed: 13,
     html: `<div class="fit gold t" data-max="60" data-min="42">प्रथम पूजा गणरायाची ।</div><div class="fit gold t" data-max="60" data-min="42">अर्धांगिनी पार्वती शंकराची ॥</div><div class="rule"></div><div class="fit cream t" data-max="56" data-min="42">यावे विवाह सोहळ्याला</div><div class="fit cream t" data-max="56" data-min="42">विनंती जाधवर परिवाराची</div>` },
   { id: 's04', slug: 'groom', ...TALL, med: 'bloom', seed: 14,
@@ -201,13 +201,13 @@ const SC = [
   { id: 's05', slug: 'bride', ...TALL, med: 'lotus', seed: 15,
     html: `<div class="fit gold r hon" data-max="50" data-min="44">चि. सौ. कां.</div><div class="fit gold r" data-max="112" data-min="76">काजल</div><div class="fit cream m q" data-max="44" data-min="36">(B.E.)</div>${SEP}<div class="cream m p">सौ. रंजना व श्री. राजेंद्र<br>मधुकर भडांगे,</div><div class="cream m p">रा. संगमनेर,<br>जि. अहिल्यानगर</div><div class="gold y rel">यांची सुकन्या</div>` },
   { id: 's06', slug: 'muhurat', ...TALL, med: 'rings', seed: 16,
-    html: `<div class="fit gold y" data-max="62" data-min="46">॥ यांचा शुभ विवाह ॥</div><div class="cream m p">मिती माघ कृष्ण ८ शके १९४८,</div><div class="fit gold y" data-max="60" data-min="44">रविवार दि. २८/०२/२०२७</div><div class="fit cream m p2" data-max="50" data-min="40">रोजी दुपारी १२ वा. ११ मि.</div><div class="cream m p">या शुभ मुहूर्तावर</div>` },
+    html: `<div class="fit gold y" data-max="62" data-min="46">॥ यांचा शुभविवाह ॥</div><div class="cream m p">मिती माघ कृष्ण ८ शके १९४८,</div><div class="fit gold y" data-max="60" data-min="44">रविवार दि. २८/०२/२०२७</div><div class="fit cream m p2" data-max="50" data-min="40">रोजी दुपारी १२ वा. ११ मि.</div><div class="cream m p">या शुभमुहूर्तावर</div>` },
   { id: 's07', slug: 'shubh-mangal-savdhan', py: 640, ph: 620, med: 'rings', seed: 17, burst: true,
     html: `<div class="fit gold r" data-max="104" data-min="68">शुभ मंगल</div><div class="fit gold r" data-max="112" data-min="68">सावधान</div>` },
   { id: 's08', slug: 'pre-events', ...TALL, med: 'diya2', seed: 18,
     html: `<div class="card"><div class="fit gold r" data-max="70" data-min="50">साखरपुडा</div>${SEP}<div class="cream m p3">शनिवार दि. २७/०२/२०२७,</div><div class="cream m p3">वेळ: सायंकाळी ७ वाजता${KEEP_SEP ? '<span class="semi">;</span>' : ''}</div></div><div class="card"><div class="fit gold r" data-max="70" data-min="50">हळदी समारंभ</div>${SEP}<div class="cream m p3">शनिवार दि. २७/०२/२०२७,</div><div class="cream m p3">वेळ: सायंकाळी ९ वाजता</div></div>` },
   { id: 's09', slug: 'venue', ...TALL, med: 'lotus2', seed: 19,
-    html: `<div class="fit gold r" data-max="88" data-min="58">विवाह स्थळ</div>${SEP}<div class="fit gold y" data-max="62" data-min="46">पंकज लॉन्स,</div><div class="cream m p">लोणी रोड, समनापूर,</div><div class="cream m p">ता. संगमनेर,<br>जि. अहिल्यानगर - ४२२६०५</div>` },
+    html: `<div class="fit gold r" data-max="88" data-min="58">विवाहस्थळ</div>${SEP}<div class="fit gold y" data-max="62" data-min="46">पंकज लॉन्स,</div><div class="cream m p">लोणी रोड, समनापूर,</div><div class="cream m p">ता. संगमनेर,<br>जि. अहिल्यानगर - ४२२६०५</div>` },
   { id: 's10', slug: 'closing', py: 600, ph: 660, med: 'diya', seed: 20, burst: true,
     html: `<div class="fit gold r" data-max="124" data-min="80">जरूर या!</div>${SEP}<div class="fit cream m p" data-max="50" data-min="40">समस्त जाधवर परिवार</div>` },
 ];
@@ -264,7 +264,7 @@ function sceneHtml(s) {
   return `<section class="scene" id="${s.id}">${svg}<div class="txt" style="top:${s.py}px;height:${s.ph}px">${s.html}</div></section>`;
 }
 
-const HTML = `<!doctype html><html lang="mr"><head><meta charset="utf-8"><title>Wedding overlays</title><style>${CSS}</style></head><body><svg id="gdefs" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">${DEFS}</svg>${SC.map(sceneHtml).join('\n')}<script>
+const HTML = `<!doctype html><html><head><meta charset="utf-8"><title>Wedding overlays</title><style>${CSS}</style></head><body><svg id="gdefs" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">${DEFS}</svg>${SC.map(sceneHtml).join('\n')}<script>
 window.fitAll=function(){document.querySelectorAll('.fit').forEach(function(e){var max=+e.dataset.max,min=+e.dataset.min,avail=e.parentElement.clientWidth-112;e.style.fontSize=max+'px';var f=max;while(e.scrollWidth>avail&&f>min){f-=2;e.style.fontSize=f+'px'}e.dataset.fs=f;});};
 </script></body></html>`;
 fs.writeFileSync(path.join(HERE, 'scenes.html'), HTML);

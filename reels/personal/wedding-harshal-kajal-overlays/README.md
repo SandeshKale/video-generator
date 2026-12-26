@@ -35,3 +35,25 @@ To change a word: edit `brief-text.json` **and** the matching line in `build.mjs
 
 ## Safe zone
 Everything visible sits inside x 150–918 and y 140–1536 (Instagram UI and phone crop). Lowest ornament ends at y 1523. Text is at least 40 px (names up to 112 px). Build also fails if any text line touches a corner ornament.
+
+## Final invitation video (render/)
+
+The footage edition composites the family's ten supplied clips with compact text pages (never over faces), physics petals, a damped
+toran and the supplied sitar track.
+
+```
+bun build-footage.mjs                      # text pages + plates -> footage/  (exact wording check: footage/verify-footage.json)
+python3 render/make_audio.py <music.wav> <out>            # beat-gridded excerpt, fades, -14 LUFS
+python3 render/render_final.py <clips_dir> <out>/timing.json <out>
+python3 render/qa_final.py <final.mp4> <out>/timing.json <qa_dir>
+```
+
+- **Clip map:** s01 shot01, s02 shot02, s03 shot05-reroll, s04 shot03, s05 shot04, s06 shot06, s07 shot08-reroll3 (phere),
+  s08 shot07 (haldi), s09 shot10, s10 shot09-reroll. `shot08` and `shot08-reroll` are NOT usable: both show an antarpat.
+- **Music:** Chanakya (Rishab Rikhiram Sharma, live). 0-35 s of the file is spoken introduction, so the excerpt starts at 54.2 s
+  (solo sitar; tabla joins ~68 s) and ends on the quiet passage near 109 s. The track is commercial: get a licensed copy/permission
+  before posting it publicly.
+- **Spellings:** cross-checked against the printed card (शुभविवाह, शुभमुहूर्तावर, विवाहस्थळ).
+- **Shaping:** do not set `lang="mr"` on the pages. It selects a Marathi language system that breaks Yatra One conjuncts
+  (श्री, प्रसन्न). Proofread the rendered text at 1:1 after any font or markup change.
+- **Open:** साखरपुडा gets its own clip (coming from the family); until then it shares the haldi clip, so no final file exists yet.

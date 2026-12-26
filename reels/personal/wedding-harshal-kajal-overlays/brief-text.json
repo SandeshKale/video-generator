@@ -1,13 +1,13 @@
 {
-  "_note": "Source of truth: the exact wording given by the family, copied verbatim. build.mjs and verify check every rendered scene against these strings (whitespace collapsed). Do not edit unless the family changes the wording.",
+  "_note": "Source of truth: the exact wording given by the family, copied verbatim. Spellings cross-checked on 26 Dec 2026 against the printed invitation card (Jadhavar-Bhandage): शुभविवाह, शुभमुहूर्तावर and विवाहस्थळ are written as single words there. build.mjs and verify check every rendered scene against these strings (whitespace collapsed). Do not edit unless the family changes the wording.",
   "s01": ["॥ श्री गणेशाय नमः ॥"],
   "s02": ["॥ श्री खंडोबा प्रसन्न ॥", "॥ श्री तुळजाभवानी प्रसन्न ॥", "॥ श्री येमाई प्रसन्न ॥"],
   "s03": ["प्रथम पूजा गणरायाची । अर्धांगिनी पार्वती शंकराची ॥ यावे विवाह सोहळ्याला विनंती जाधवर परिवाराची"],
   "s04": ["चि. हर्षल (M.B.A., B.Tech.) — सौ. सुरेखा व श्री. हनुमंत ज्ञानदेव जाधवर, रा. चुंब ता. बार्शी, जि. सोलापूर यांचे सुपुत्र"],
   "s05": ["चि. सौ. कां. काजल (B.E.) — सौ. रंजना व श्री. राजेंद्र मधुकर भडांगे, रा. संगमनेर, जि. अहिल्यानगर यांची सुकन्या"],
-  "s06": ["॥ यांचा शुभ विवाह ॥ मिती माघ कृष्ण ८ शके १९४८, रविवार दि. २८/०२/२०२७ रोजी दुपारी १२ वा. ११ मि. या शुभ मुहूर्तावर"],
+  "s06": ["॥ यांचा शुभविवाह ॥ मिती माघ कृष्ण ८ शके १९४८, रविवार दि. २८/०२/२०२७ रोजी दुपारी १२ वा. ११ मि. या शुभमुहूर्तावर"],
   "s07": ["शुभ मंगल सावधान"],
   "s08": ["साखरपुडा — शनिवार दि. २७/०२/२०२७, वेळ: सायंकाळी ७ वाजता; हळदी समारंभ — शनिवार दि. २७/०२/२०२७, वेळ: सायंकाळी ९ वाजता"],
-  "s09": ["विवाह स्थळ — पंकज लॉन्स, लोणी रोड, समनापूर, ता. संगमनेर, जि. अहिल्यानगर - ४२२६०५"],
+  "s09": ["विवाहस्थळ — पंकज लॉन्स, लोणी रोड, समनापूर, ता. संगमनेर, जि. अहिल्यानगर - ४२२६०५"],
   "s10": ["जरूर या! — समस्त जाधवर परिवार"]
 }

@@ -1,0 +1,83 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Rozha';src:url('../../../../assets/fonts/rozha-one/rozha-one-devanagari-400-normal.woff2') format('woff2');font-weight:400;font-display:block;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Rozha';src:url('../../../../assets/fonts/rozha-one/rozha-one-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+
+@font-face{font-family:'Tiro';src:url('../../../../assets/fonts/tiro-devanagari-hindi/tiro-devanagari-hindi-devanagari-400-normal.woff2') format('woff2');font-weight:400;font-display:block;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Tiro';src:url('../../../../assets/fonts/tiro-devanagari-hindi/tiro-devanagari-hindi-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+
+@font-face{font-family:'Mukta';src:url('../../../../assets/fonts/mukta/mukta-devanagari-700-normal.woff2') format('woff2');font-weight:700;font-display:block;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Mukta';src:url('../../../../assets/fonts/mukta/mukta-latin-700-normal.woff2') format('woff2');font-weight:700;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+
+@font-face{font-family:'Yatra';src:url('../../../../assets/fonts/yatra-one/yatra-one-devanagari-400-normal.woff2') format('woff2');font-weight:400;font-display:block;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Yatra';src:url('../../../../assets/fonts/yatra-one/yatra-one-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+
+html,body{margin:0;background:transparent}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none;overflow:hidden}
+.scene.on{display:block}
+.deco{position:absolute;left:0;top:0}
+.txt{position:absolute;left:188px;width:692px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:150px 56px 118px}
+/* layer isolation for exports: body.only-X shows just that layer; only-text just the text; only-deco everything but text */
+body[class*="only-"] .lyr{visibility:hidden}
+body.only-glow .lyr-glow,body.only-back .lyr-back,body.only-frame .lyr-frame,body.only-toran .lyr-toran,body.only-petals-back .lyr-petals-back,body.only-lights .lyr-lights,body.only-petals-front .lyr-petals-front{visibility:visible}
+body.only-deco .lyr{visibility:visible}
+body[class*="only-"]:not(.only-text) .txt{visibility:hidden}
+.fit{white-space:nowrap;line-height:1.3;max-width:100%}
+.gold{background:linear-gradient(105deg,#b88420 0%,#f0cb62 14%,#fff8d2 26%,#ecc055 38%,#b98424 52%,#ecc258 64%,#fff3c0 76%,#d9a233 88%,#b07a1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 -1px 0 rgba(255,243,200,.35)) drop-shadow(0 2px 1px rgba(30,0,8,.85)) drop-shadow(0 5px 7px rgba(20,0,6,.55));padding:2px 10px}
+.cream{color:#fbefd5;filter:drop-shadow(0 1px 0 rgba(255,255,255,.12)) drop-shadow(0 2px 3px rgba(26,0,8,.85))}
+.r{font-family:'Rozha',serif}.y{font-family:'Yatra',serif}.t{font-family:'Tiro',serif}.m{font-family:'Mukta',sans-serif;font-weight:700}
+.p{font-size:44px;line-height:1.4;margin:6px 0}.p2{font-size:50px;line-height:1.32;margin:6px 0}.p3{font-size:46px;line-height:1.4}
+.q{margin-top:-4px;letter-spacing:.02em}
+.rel{font-size:54px;margin-top:16px}
+.hon{margin-bottom:-6px}
+.sep{display:flex;align-items:center;justify-content:center;gap:16px;font-family:'Rozha',serif;font-size:40px;line-height:1;color:#efc457;margin:14px 0;filter:drop-shadow(0 2px 2px rgba(30,0,8,.8))}
+.sep::before,.sep::after{content:"";width:118px;height:2px;background:linear-gradient(90deg,transparent,#e5b94e)}
+.sep::after{transform:scaleX(-1)}
+.semi{font-family:'Rozha',serif;color:#efc457;margin-left:2px}
+.rule{width:360px;height:22px;margin:14px 0;background:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'360'%20height%3D'22'%20viewBox%3D'0%200%20360%2022'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'a'%20x1%3D'0'%20x2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%23e5b94e'%20stop-opacity%3D'0'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23f6dc8a'%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D'b'%20x1%3D'1'%20x2%3D'0'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%23e5b94e'%20stop-opacity%3D'0'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23f6dc8a'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D'0'%20y%3D'10'%20width%3D'156'%20height%3D'2'%20fill%3D'url(%23a)'%2F%3E%3Crect%20x%3D'204'%20y%3D'10'%20width%3D'156'%20height%3D'2'%20fill%3D'url(%23b)'%2F%3E%3Cpath%20d%3D'M180%2C1%20L190%2C11%20L180%2C21%20L170%2C11Z'%20fill%3D'%23f6dc8a'%20stroke%3D'%239a6a14'%20stroke-width%3D'1'%2F%3E%3Ccircle%20cx%3D'160'%20cy%3D'11'%20r%3D'2.4'%20fill%3D'%23f6dc8a'%2F%3E%3Ccircle%20cx%3D'200'%20cy%3D'11'%20r%3D'2.4'%20fill%3D'%23f6dc8a'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.card{display:flex;flex-direction:column;align-items:center;margin:18px 0 26px}
+
+.pg{position:absolute;left:190px;width:700px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:40px 56px 38px}
+.pg.row{flex-direction:row;gap:26px;flex-wrap:nowrap}
+body.only-plate .pg{visibility:hidden}
+body.only-ptext #plateSvg{visibility:hidden}
+.pg .sep{margin:8px 0}
+.pg.compact{padding:26px 44px 24px}.pg.compact .p{font-size:40px;line-height:1.32;margin:2px 0}.pg.compact .rel{font-size:46px;margin-top:6px}
+.pg.compact .sep{font-size:30px;margin:2px 0}.pg.compact .sep::before,.pg.compact .sep::after{width:70px}.pg.compact .nm{display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:16px}.pg.compact .nm div{white-space:nowrap;line-height:1.2}
+</style></head><body><svg id="gdefs" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6e4208"/><stop offset=".13" stop-color="#c9962f"/><stop offset=".27" stop-color="#fff4be"/><stop offset=".37" stop-color="#e3b445"/><stop offset=".5" stop-color="#8c5b12"/><stop offset=".62" stop-color="#d6a53a"/><stop offset=".74" stop-color="#fff0b0"/><stop offset=".86" stop-color="#c28a28"/><stop offset="1" stop-color="#6b3f08"/></linearGradient>
+<linearGradient id="foilV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset=".3" stop-color="#e8b73e"/><stop offset=".6" stop-color="#a8741a"/><stop offset=".82" stop-color="#e9c25a"/><stop offset="1" stop-color="#7a4d0c"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".45" stop-color="#e8b73e"/><stop offset="1" stop-color="#9a6a14"/></linearGradient>
+<linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf4de"/><stop offset=".55" stop-color="#f1deb4"/><stop offset="1" stop-color="#dcc08a"/></linearGradient>
+<radialGradient id="silk" cx=".5" cy=".36" r=".9"><stop offset="0" stop-color="#8f2236"/><stop offset=".5" stop-color="#641226"/><stop offset="1" stop-color="#34070f"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".5" r=".72"><stop offset=".55" stop-color="#1a0005" stop-opacity="0"/><stop offset="1" stop-color="#1a0005" stop-opacity=".55"/></radialGradient>
+<linearGradient id="topLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".22"/><stop offset=".35" stop-color="#ffd9a0" stop-opacity="0"/><stop offset=".8" stop-color="#ffb347" stop-opacity="0"/><stop offset="1" stop-color="#ffb347" stop-opacity=".22"/></linearGradient>
+<radialGradient id="mari" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffd25a"/><stop offset=".55" stop-color="#f59a14"/><stop offset="1" stop-color="#c25a05"/></radialGradient>
+<radialGradient id="mari2" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffb347"/><stop offset=".6" stop-color="#e8710c"/><stop offset="1" stop-color="#a8420a"/></radialGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6bb25a"/><stop offset="1" stop-color="#1d5a2c"/></linearGradient>
+<linearGradient id="petalG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d9640c"/><stop offset=".6" stop-color="#ffaa1f"/><stop offset="1" stop-color="#ffd877"/></linearGradient>
+<linearGradient id="petalR" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b3213f"/><stop offset="1" stop-color="#f37b94"/></linearGradient>
+<linearGradient id="lotus" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d4456b"/><stop offset=".7" stop-color="#f7a1b6"/><stop offset="1" stop-color="#fff0f3"/></linearGradient>
+<radialGradient id="flame" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffc83a"/><stop offset="1" stop-color="#ef6a0c"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd36b" stop-opacity=".75"/><stop offset=".5" stop-color="#ffa931" stop-opacity=".25"/><stop offset="1" stop-color="#ff9a2a" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf70" stop-opacity=".55"/><stop offset=".55" stop-color="#ff9f3a" stop-opacity=".2"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient>
+<linearGradient id="clay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c256"/><stop offset="1" stop-color="#a8581a"/></linearGradient>
+<pattern id="brocade" width="44" height="52" patternUnits="userSpaceOnUse"><path d="M22,3 L40,26 L22,49 L4,26Z" fill="none" stroke="#f3cf7c" stroke-opacity=".11" stroke-width="1.3"/><path d="M22,13 L32,26 L22,39 L12,26Z" fill="none" stroke="#f3cf7c" stroke-opacity=".08" stroke-width="1"/><circle cx="22" cy="26" r="2.4" fill="#f3cf7c" fill-opacity=".14"/><circle cx="0" cy="0" r="2" fill="#f3cf7c" fill-opacity=".1"/><circle cx="44" cy="0" r="2" fill="#f3cf7c" fill-opacity=".1"/><circle cx="0" cy="52" r="2" fill="#f3cf7c" fill-opacity=".1"/><circle cx="44" cy="52" r="2" fill="#f3cf7c" fill-opacity=".1"/></pattern>
+<pattern id="jaali" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M15,2 L28,15 L15,28 L2,15Z" fill="none" stroke="#9a6a14" stroke-opacity=".28" stroke-width="1"/><circle cx="15" cy="15" r="2" fill="#9a6a14" fill-opacity=".22"/></pattern>
+<filter id="sheet" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#14000a" flood-opacity=".6"/></filter>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>
+<filter id="blurF" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.6"/></filter>
+<filter id="dropS" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="2.6" flood-color="#14000a" flood-opacity=".55"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .93  0 0 0 0 .8  0 0 0 .9 -.34"/></filter>
+</defs></svg>
+<div id="src-s01" style="display:none"><div class="fit gold r" data-max="80" data-min="56">॥ श्री गणेशाय नमः ॥</div></div>
+<div id="src-s02" style="display:none"><div class="fit gold y" data-max="54" data-min="42">॥ श्री खंडोबा प्रसन्न ॥</div><div class="rule"></div><div class="fit gold y" data-max="54" data-min="42">॥ श्री तुळजाभवानी प्रसन्न ॥</div><div class="rule"></div><div class="fit gold y" data-max="54" data-min="42">॥ श्री येमाई प्रसन्न ॥</div></div>
+<div id="src-s03" style="display:none"><div class="fit gold t" data-max="60" data-min="42">प्रथम पूजा गणरायाची ।</div><div class="fit gold t" data-max="60" data-min="42">अर्धांगिनी पार्वती शंकराची ॥</div><div class="rule"></div><div class="fit cream t" data-max="56" data-min="42">यावे विवाह सोहळ्याला</div><div class="fit cream t" data-max="56" data-min="42">विनंती जाधवर परिवाराची</div></div>
+<div id="src-s04" style="display:none"><div class="fit gold r hon" data-max="50" data-min="44">चि.</div><div class="fit gold r" data-max="112" data-min="76">हर्षल</div><div class="fit cream m q" data-max="44" data-min="36">(M.B.A., B.Tech.)</div><div class="sep">—</div><div class="cream m p">सौ. सुरेखा व श्री. हनुमंत<br>ज्ञानदेव जाधवर,</div><div class="cream m p">रा. चुंब ता. बार्शी,<br>जि. सोलापूर</div><div class="gold y rel">यांचे सुपुत्र</div></div>
+<div id="src-s05" style="display:none"><div class="fit gold r hon" data-max="50" data-min="44">चि. सौ. कां.</div><div class="fit gold r" data-max="112" data-min="76">काजल</div><div class="fit cream m q" data-max="44" data-min="36">(B.E.)</div><div class="sep">—</div><div class="cream m p">सौ. रंजना व श्री. राजेंद्र<br>मधुकर भडांगे,</div><div class="cream m p">रा. संगमनेर,<br>जि. अहिल्यानगर</div><div class="gold y rel">यांची सुकन्या</div></div>
+<div id="src-s06" style="display:none"><div class="fit gold y" data-max="62" data-min="46">॥ यांचा शुभविवाह ॥</div><div class="cream m p">मिती माघ कृष्ण ८ शके १९४८,</div><div class="fit gold y" data-max="60" data-min="44">रविवार दि. २८/०२/२०२७</div><div class="fit cream m p2" data-max="50" data-min="40">रोजी दुपारी १२ वा. ११ मि.</div><div class="cream m p">या शुभमुहूर्तावर</div></div>
+<div id="src-s07" style="display:none"><div class="fit gold r" data-max="104" data-min="68">शुभ मंगल</div><div class="fit gold r" data-max="112" data-min="68">सावधान</div></div>
+<div id="src-s08" style="display:none"><div class="card"><div class="fit gold r" data-max="70" data-min="50">साखरपुडा</div><div class="sep">—</div><div class="cream m p3">शनिवार दि. २७/०२/२०२७,</div><div class="cream m p3">वेळ: सायंकाळी ७ वाजता<span class="semi">;</span></div></div><div class="card"><div class="fit gold r" data-max="70" data-min="50">हळदी समारंभ</div><div class="sep">—</div><div class="cream m p3">शनिवार दि. २७/०२/२०२७,</div><div class="cream m p3">वेळ: सायंकाळी ९ वाजता</div></div></div>
+<div id="src-s09" style="display:none"><div class="fit gold r" data-max="88" data-min="58">विवाहस्थळ</div><div class="sep">—</div><div class="fit gold y" data-max="62" data-min="46">पंकज लॉन्स,</div><div class="cream m p">लोणी रोड, समनापूर,</div><div class="cream m p">ता. संगमनेर,<br>जि. अहिल्यानगर - ४२२६०५</div></div>
+<div id="src-s10" style="display:none"><div class="fit gold r" data-max="124" data-min="80">जरूर या!</div><div class="sep">—</div><div class="fit cream m p" data-max="50" data-min="40">समस्त जाधवर परिवार</div></div>
+<div id="stage" style="position:absolute;left:0;top:0;width:1080px;height:1920px"><div id="plateHost"></div><div class="pg" id="pg"></div></div>
+<script>window.fitAll=function(){document.querySelectorAll('.fit').forEach(function(e){var max=+e.dataset.max,min=+e.dataset.min,avail=e.parentElement.clientWidth-112;e.style.fontSize=max+'px';var f=max;while(e.scrollWidth>avail&&f>min){f-=2;e.style.fontSize=f+'px'}e.dataset.fs=f;});};</script></body></html>
