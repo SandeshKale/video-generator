@@ -75,3 +75,9 @@ Open (reviewer):
 - Blue-to-red marker at 20.5 s crosses "चित्रण"; magnetar ring (x 5-1075) crosses the SGR date line at 44.5-46 s; hard rectangular wipe edge at 23.3-23.5 s; sparse 33-35 s frame; empty lower halves of recap/end card (y 1100-1350); faint scrim edge behind the frame-0 headline.
 - Story: voice says "लाल हुई" at 18-22 s over blue-phase footage (label says so); 31,000 t / "अक्षय" link and the unvoiced Akshaya tie are script items; g7 packs three facts.
 - Realism 6: Sun and gas cloud are flat glow discs and flake confetti; needs real volumetric/Blender gas or new footage.
+
+## Independent review 8 (rev 10, delivered reel.mp4, fresh agent, 26 Dec 2026): FIX THEN SHIP
+Scores (strict): Hook 7, Story 7, Motion 7, Voice 7, Mix 7, Polish 7, Realism 6. With the channel rule (earshot launch-grade = audio gate): Voice 8, Mix 8. Audio not heard.
+Verified fixed: marker under the bar title (20.6 s); magnetar ring capped (x ~195-885 at 45.5 s, clear of the SGR line); end card balanced (y 530-1235, logo is the atom-bracket mark, held 7.5 s); frame-0 scrims soft, no rectangle. Gas-cloud scene only partly fixed (inside the safe zone, still sparse and flat). SFX gain cuts did not change earshot hit density (2.00/s mix, 1.77/s narration alone): the major comes from the voice takes.
+Remaining (reviewer): grey whole-frame wash ~45.0 s (tint or shorten); nucleus spheres under the caption at ~4.5 and ~8 s; "1000" tick ~x920 (shift panel 5 px); stray "CG रेंडर" tag on the end card; gas cloud/Sun flat (needs volumetric render/footage); g1 "बड़ा हिस्सा" vs on-screen "≈ आधा" (script/re-take); caption.md far over the 300-700 character template.
+User-owned: human listen; draft tagline; 31,000 t attribution; "27 दिसंबर 2004" untiered; unvoiced Akshaya tie; g7 re-take; voice pitch jump between takes.

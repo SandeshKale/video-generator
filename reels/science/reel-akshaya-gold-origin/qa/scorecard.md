@@ -78,3 +78,6 @@ Cut commit 55c87bf6.
 
 ## Rev 9 (25 Dec 2026) independent scores: NOT SHIPPABLE
 Hook 7, Story 7, Motion 7, Voice 7 (8 if earshot accepted), Mix 7 (8 if earshot accepted), Polish 7, Realism 6. Cut commit 96ad7f82. Blockers: human listen; script/voice items (item 6); Realism needs volumetric gas/new footage; small code items listed in independent-reviews.md.
+
+## Rev 10 (26 Dec 2026) independent scores: NOT SHIPPABLE
+Hook 7, Story 7, Motion 7, Voice 7 (8 if earshot accepted), Mix 7 (8 if earshot accepted), Polish 7, Realism 6. Cut commit 0b9dea03.
