@@ -25,14 +25,14 @@ html,body{margin:0;background:#E8DBBC;overflow:hidden}
 #ledger .g{display:flex;flex-wrap:wrap;gap:10px 7px}
 .chip{width:148px;height:66px;box-sizing:border-box;border:3px dashed rgba(27,39,51,.45);border-radius:6px;font-family:'DM Mono',monospace;font-weight:500;font-size:38px;display:flex;align-items:center;justify-content:center;color:transparent;background:rgba(237,228,208,.35)}
 .chip.on{border:3px solid var(--verm);background:rgba(237,228,208,.95);color:#b8381a;box-shadow:4px 5px 0 rgba(228,87,46,.85)}
-#cap{left:156px;top:1330px;width:768px;height:130px}
+#cap{left:150px;top:1326px;width:768px;height:138px;background:rgba(14,24,36,.78);border-radius:14px;text-align:center;display:flex;align-items:center;justify-content:center;padding:6px 14px;box-sizing:border-box}
 #cap *{text-shadow:0 0 5px #0c1622,0 0 9px rgba(12,22,34,.95),0 3px 12px rgba(12,22,34,.9)!important;-webkit-text-stroke:.6px rgba(12,22,34,.55)}
 #end{left:0;top:0;width:1080px;height:1920px;background:rgba(232,219,188,.94)}
 #end .ring{left:370px;top:430px;width:340px;height:340px;border-radius:50%;overflow:hidden;border:10px solid var(--brass);box-sizing:border-box}
 #end .ring img{width:100%;height:100%;object-fit:cover;display:block}
 #end .nm{left:0;width:1080px;top:830px;text-align:center;font-weight:800;font-size:112px;letter-spacing:-3px;color:var(--ink)}
 #end .sub{left:0;width:1080px;top:975px;text-align:center;font-weight:700;font-size:50px;color:#2d3b48}
-#end .btn{top:1090px;height:88px;border-radius:10px;border:4px solid var(--ink);background:var(--paper);box-shadow:6px 7px 0 var(--ink);font-family:'DM Mono',monospace;font-weight:500;font-size:36px;letter-spacing:2px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+#end .btn{top:1090px;height:88px;border-radius:10px;border:4px solid var(--ink);background:var(--paper);box-shadow:6px 7px 0 var(--ink);font-family:'DM Mono',monospace;font-weight:500;font-size:30px;letter-spacing:1px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
 #end .eq{left:0;width:1080px;top:1240px;text-align:center;font-weight:800;font-size:60px;letter-spacing:-1px;color:var(--ink)}
 .spark{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--brass);box-shadow:0 0 14px 4px rgba(201,150,42,.6)}
 #tag{left:150px;width:768px;top:1480px;text-align:center;font-weight:700;font-size:30px;color:#F7F1E1;text-shadow:0 0 5px #0c1622,0 0 9px rgba(12,22,34,.95),0 3px 10px rgba(12,22,34,.9)}
@@ -154,7 +154,8 @@ window.__seek = function(t){
     $('tag').textContent = (t < C.endcard) ? 'गणित एनिमेशन · 2027 डिब्बों की असली गिनती' : '';
     $('tag').style.opacity = t < 1 ? 0 : .85;
     // captions
-    $('cap').innerHTML = (t < C.endcard + 2.4) ? CAP.html(t, capWords, { plain: true, fs: 40, width: 768, lines: 2, hi: '#FFD25A', ink: '#F7F1E1' }) : '';
+    $('cap').style.background = (t < C.endcard - .2) ? 'rgba(14,24,36,.78)' : 'none';
+    $('cap').innerHTML = (t < C.endcard - .2) ? CAP.html(t, capWords, { plain: true, fs: 38, width: 730, lines: 2, hi: '#FFD25A', ink: '#F7F1E1' }) : '';
     // end card
     var ea = sm((t-C.endcard)/.5), en = $('end');
     en.style.display = ea > .005 ? '' : 'none'; en.style.opacity = ea;

@@ -1,0 +1,15 @@
+# Semantic QC — reel-2027-prime-year
+No external or AI-generated clips are used, so there is no clip gate to fail. The only moving picture is our own Blender render
+(`site/scene.webm`, 12 chunks, 1800 frames), reviewed segment by segment on frames of the final MP4 (qa/sheet-A.png, qa/sheet-phone360.png, qa/frames/*).
+Checklist per segment: warped faces/hands (none, no people), floating objects/contact (cubes rest on the floor with contact shadows; the lifting wave is labelled as re-arranging),
+physics (cubes move by authored layout, no passing through each other at rest), likeness/logo/text (nerdlogic ring only, Devanagari rendered in Noto Sans Devanagari, proofread on frames), realism (honest: rendered data animation, labelled "गणित एनिमेशन · 2027 डिब्बों की असली गिनती").
+| Segment | Verdict |
+|---|---|
+| 0-7 s hook (2027 + cube field) | PASS |
+| 7-14 s 45x45 square + 2 left over | PASS |
+| 14-26 s groups of 2/3/5/7 with leftover tray | PASS (tray cubes drawn 1.9x so counts read) |
+| 26-35 s eleven to forty-three, 43 hold, square again | PASS |
+| 35-42 s number line + year pillars 2017-2039 | PASS |
+| 42-49 s 365 = 5 x 73 calendar | PASS |
+| 49-53 s 45x45 + 2 close | PASS |
+| 53-60 s nerdlogic end card (logo ring, nerdlogic.co, LIKE/SHARE/SUBSCRIBE, no @handle, no personal photo) | PASS, verified by eye |

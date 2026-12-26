@@ -2,14 +2,14 @@ earshot critique: reel.mp4 (60.0 s) vs 7 reference films (bundled launch films)
 VERDICT: launch-grade - 22 of 23 scored metrics in range (weighted 97%), 0 critical and 0 major issues.
 FIX FIRST (most important first):
   1. [minor] realness is uncertain (p_real 0.65; real or pro-produced sound scores >= 0.77); lowest-scoring 4 s windows: 0:16.00-0:20.00 (0.36), 0:44.00-0:48.00 (0.47), 0:52.00-0:56.00 (0.36): if the film should sound recorded or produced, find and replace the layer that sounds synthetic; judge each stem with `earshot realness stem.wav` (a finished mix is harder to judge than its sources)
-  tip: 3 of 12 visual events get no sound at all (no onset within 100 ms, no whoosh / riser peak within 300 ms, no level peak within 150 ms; the matcher earshot timeline uses): 0:03.93, 0:18.93, 0:22.13; give the ones that matter a whoosh into the cut, a hit or a UI click, or keep one as a deliberate stop-down
+  tip: 3 of 14 visual events get no sound at all (no onset within 100 ms, no whoosh / riser peak within 300 ms, no level peak within 150 ms; the matcher earshot timeline uses): 0:03.93, 0:18.93, 0:22.13; give the ones that matter a whoosh into the cut, a hit or a UI click, or keep one as a deliberate stop-down
   tip: voice detected in 92% of windows: duck music 3-6 dB under the voice and keep SFX out of 1-4 kHz while it speaks
 SCORECARD                                      value   ok range                        ref median  status
   loudness integrated loudness             -14.0 LUFS   -16.0 LUFS .. -9.0 LUFS (web)   -14.8 LUFS  ok
   loudness true peak                        -1.4 dBTP   <= 0.0 dBTP (decoded lossy)       0.6 dBTP  ok
   realness realness (p_real)                     0.65   >= 0.77 (realness model)                    low (minor)
   music    music presence                         67%   >= 62%                                100%  ok
-  sync     onset on visual events +-100ms         75%   >= 45%                                 81%  ok
+  sync     onset on visual events +-100ms         71%   >= 45%                                 81%  ok
   loudness loudness range                      2.4 LU   0.7 LU .. 13.2 LU                   5.5 LU  ok
   loudness loudest 3 s above integrated        1.2 LU   0.6 LU .. 4.0 LU                    2.3 LU  ok
   arc      time to first sound                 0.00 s   <= 0.58 s                           0.13 s  ok
@@ -37,10 +37,10 @@ NOT SCORED (style choices, shown for context):
   position of the loudest 3 s                                      0.44   refs p10-p90 0.10 .. 0.83
   final hit ring-out                                             2.90 s   refs p10-p90 1.06 s .. 3.58 s
   stop-downs                                                  15.0 /min   refs p10-p90 0.0 /min .. 9.1 /min
-  visual events (cuts, big changes)                             0.20 /s   refs p10-p90 0.31 /s .. 1.42 /s
-  visual events with a salient hit +-100 ms            42% (chance 34%)   refs p10-p90 8% .. 49%
-  visual events with an onset +-1 frame                33% (chance 46%)   refs p10-p90 34% .. 59%
-  visual events on the beat grid +-70 ms               25% (chance 28%)   refs p10-p90 20% .. 45%
+  visual events (cuts, big changes)                             0.23 /s   refs p10-p90 0.31 /s .. 1.42 /s
+  visual events with a salient hit +-100 ms            43% (chance 33%)   refs p10-p90 8% .. 49%
+  visual events with an onset +-1 frame                36% (chance 45%)   refs p10-p90 34% .. 59%
+  visual events on the beat grid +-70 ms               21% (chance 28%)   refs p10-p90 20% .. 45%
   brightness (median spectral centroid)                         1446 Hz   refs p10-p90 1183 Hz .. 3030 Hz
   L/R correlation                                                  0.58   refs p10-p90 0.58 .. 0.86
 realness: reel.mp4: uncertain (p_real 0.65, mean of 15 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 3 of 15 windows lean synthesized (p_real < 0.5); mean CLAP head score +0.7. Leaning synthesized: 0:16.00-0:20.00, 0:44.00-0:48.00, 0:52.00-0:56.00; none at or below the 4 s-window threshold 0.17.
