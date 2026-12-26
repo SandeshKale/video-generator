@@ -95,19 +95,21 @@ for tq in (5.30, 17.13, 19.37, 22.40, 38.87, 55.77):                            
     ev('whoosh_fast_crisp', tq - .12, .2, -.2); ev('hover_tick_mid', tq, .45, .2, 1.25)
 # ---------- duck + carve music under the voice ----------
 vad = np.maximum(vad, np.r_[vad[int(.30 * SR):], np.zeros(int(.30 * SR), vad.dtype)])      # duck 0.30 s BEFORE each word (Whisper onsets lead the audible start)
-duck = 1 - float(os.environ.get('DUCK', '.84')) * vad   # ~ -13 dB
+duck = 1 - float(os.environ.get('DUCK', '.85')) * vad   # ~ -13 dB
 LOC = np.ones_like(duck)
-for _a, _b in ((10.1, 10.9), (38.6, 39.4), (50.4, 51.1), (55.4, 56.1), (48.1, 48.9), (45.2, 45.9)):      # the two weakest voice-over-bed windows (soft word endings): extra local duck, rest of the bed stays up
-    _i, _j = int(_a * SR), int(_b * SR); _w = np.hanning(_j - _i); duck[_i:_j] *= 1 - .6 * _w * vad[_i:_j]; LOC[_i:_j] = 1 - .55 * _w
+# extra local duck around windows that measured under the 13 dB floor (soft word endings); refreshed by the loop below after each timing change
+_WK = A + '/weak-windows.json'
+for _a in (json.load(open(_WK)) if os.path.exists(_WK) else []):
+    _i, _j = int(max(0, _a - .2) * SR), int(min(DUR, _a + .45) * SR); _w = np.hanning(_j - _i); duck[_i:_j] *= 1 - .6 * _w * vad[_i:_j]; LOC[_i:_j] *= 1 - .55 * _w
 for m in (mL, mR):
     band = filt(m, 'band', [1200, 4500]); m -= band * .55 * vad
     lowb = filt(m, 'low', 120); m[:] = ((m - lowb) * duck + lowb * (1 - float(os.environ.get('LOWD', '.84')) * vad)) * LOC      # sub/bass underlay ducks less (it barely overlaps the words)
-    m *= 1 + float(os.environ.get('GAPB', '2.0')) * (1 - np.clip(uniform_filter1d(vad, int(.35 * SR)) * 1.5, 0, 1))      # the bed opens up in the silent gaps only
+    m *= 1 + float(os.environ.get('GAPB', '3')) * (1 - np.clip(uniform_filter1d(vad, int(.35 * SR)) * 1.5, 0, 1))      # the bed opens up in the silent gaps only
 rain_duck = 1 - .88 * vad; L *= rain_duck; Rr *= rain_duck     # SFX bus ducks under words
 dl = int(.013 * SR); mR[:] = np.r_[np.zeros(dl, 'float32'), mR[:-dl]] * .9 + mR * .1
 VG = float(os.environ.get('VG', '1.35'))
-MUS = float(os.environ.get('MUS', '.25')); L *= float(os.environ.get('AMB', '.35')); Rr *= float(os.environ.get('AMB', '.35'))
-AIRG = float(os.environ.get('AIRG', '0'))
+MUS = float(os.environ.get('MUS', '.45')); L *= float(os.environ.get('AMB', '.35')); Rr *= float(os.environ.get('AMB', '.35'))
+AIRG = float(os.environ.get('AIRG', '.21'))
 if AIRG > 0:       # bright bell arpeggio (>1.8 kHz) that is ducked only lightly: keeps the score audible while the voice talks, adds little broadband energy
     aL = np.zeros(N, 'float32'); aR = np.zeros(N, 'float32'); tt = 0.0; k = 0; step = beat / 2
     while tt < DUR - .1:
@@ -132,7 +134,9 @@ for i in range(0, N - win, win):
     if vad[i:i + win].mean() > .8 and np.sqrt((vv[i:i + win] ** 2).mean()) > .5 * np.sqrt((vv[vad > .5] ** 2).mean()):
         a = np.sqrt((vv[i:i + win] ** 2).mean()); b = np.sqrt((rest[i:i + win] ** 2).mean()) + 1e-9; vals.append(20 * np.log10(a / b + 1e-9)); WT.append(i / SR)
 p2 = subprocess.run(['ffmpeg', '-hide_banner', '-i', A + '/final.wav', '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; j2 = json.loads(p2[p2.rfind('{'):p2.rfind('}') + 1])
-worst = sorted(zip(vals, WT))[:6]; print('worst windows', [(round(a, 1), round(b, 2)) for a, b in worst])
+_old = json.load(open(_WK)) if os.path.exists(_WK) else []
+_new = sorted(set(_old + [round(float(w), 2) for v, w in zip(vals, WT) if v < 13.5]))
+if _new != _old: json.dump(_new, open(_WK, 'w')); print('weak windows updated:', _new)
 rep = dict(lufs=float(j2['input_i']), true_peak=float(j2['input_tp']), voice_over_rest_db=dict(median=round(float(np.median(vals)), 1), p10=round(float(np.percentile(vals, 10)), 1), min=round(float(np.min(vals)), 1), n=len(vals)), sfx_events=len(EV), music='one continuous synth score (drone + pulse + gap-only flute), fog-air bed synthesized (no Openverse audio used)', auditioned=False)
 json.dump(rep, open(A + '/mix-report.json', 'w'), indent=1); json.dump(EV, open(A + '/events.json', 'w')); print(json.dumps(rep, ensure_ascii=False))
 if len(sys.argv) > 2:

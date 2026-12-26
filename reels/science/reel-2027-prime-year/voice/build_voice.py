@@ -83,20 +83,20 @@ for gi, (gid, ids) in enumerate(GROUPS):
         qc[gid] = dict(score=100, f0=round(REF_F0), tdist=1.0, dur=round(len(ref)/SR, 2), words=[(x[0], round(x[1], 3), round(x[2], 3)) for x in w]); json.dump(qc, open(qp, 'w'), ensure_ascii=False, indent=1)
     if gid in qc and os.path.exists(wp): continue
     text = ' '.join(S[i]['B'] for i in ids); best = None
-    for tr in range(5 if gid in RETRY else 3):
+    for tr in range(int(os.environ.get('TRIES', '5')) if gid in RETRY else 3):
         t0 = time.time(); a = gen(text, 2000 + 41*gi + tr, S[ids[0]].get('speed', 1.0)); words = transcribe(a); tx = ' '.join(w[0] for w in words)
         ratio = fuzz.ratio(skel(nn(text)), skel(nn(tx))); terms = [t for t in TERMS if skel(t) in skel(text)]
         hit = float(np.mean([fuzz.partial_ratio(skel(t), skel(tx)) for t in terms])) if terms else 100.0
         f0 = f0med(a); td = sim(timbre(a), REF_T)
         # flow check: no internal gap > 0.7 s (sentence boundaries get the model's own ~0.4-0.6 s), rate in band
         mg = longest_silence(a); rate = len(words) / max(0.1, (words[-1][2] - words[0][1])) if words else 0
-        cov = len(skel(nn(tx))) / max(1, len(skel(nn(text)))); rate_s = len(text.split()) / max(0.1, (words[-1][2] - words[0][1])) if words else 0; RMAX = float(os.environ.get('RATE_MAX', '3.6')); ok_flow = mg <= 0.75 and (len(words) < 3 or 2.0 <= rate_s <= RMAX) and 0.93 <= cov <= 1.08
+        cov = len(skel(nn(tx))) / max(1, len(skel(nn(text)))); rate_s = len(text.split()) / max(0.1, (words[-1][2] - words[0][1])) if words else 0; RMAX = float(os.environ.get('RATE_MAX', '3.6')); ok_flow = mg <= float(os.environ.get('MAXGAP', '0.75')) and (len(words) < 3 or 2.0 <= rate_s <= RMAX) and 0.93 <= cov <= 1.08
         pit = max(0.0, 100 - 3.0*abs(f0 - (REF_F0 + 8))); vv = f0var(a); en = min(15.0, 4.0*vv); tim = max(0.0, min(100.0, (td - 0.80) / 0.20 * 100))
         musts = S[ids[0]].get('must', []); heard = set(nn(tx).split()); mm = [x for x in musts if x not in heard]
         score = - (45 if mm else 0) + 0.30*ratio + 0.10*hit + 0.25*pit + 0.20*tim + en + (10 if ok_flow else 0) - (30 if cov < 0.9 else 0) - 25*max(0.0, rate_s - RMAX)
         print(gid, tr, f'pitch-var {vv:.1f}st ratio {ratio:.0f} terms {hit:.0f} f0 {f0:.0f} sim {td:.3f} longest-silence {mg:.2f} rate {rate:.1f} script-w/s {rate_s:.2f} cov {cov:.2f} missing-nums {mm} dur {len(a)/SR:.2f}s score {score:.1f} ({time.time()-t0:.0f}s)', flush=True)
         if best is None or score > best[0]: best = (score, a, words, ratio, hit, f0, td, mg)
-        if not mm and ratio >= 80 and hit >= 78 and abs(f0 - REF_F0) <= 22 and td >= 0.90 and ok_flow and cov >= 0.93: break
+        if not mm and ratio >= float(os.environ.get('RATIO_MIN', '80')) and hit >= 78 and abs(f0 - REF_F0) <= 22 and td >= 0.90 and ok_flow and cov >= 0.93: break
     sf.write(wp, best[1], SR)
     qc[gid] = dict(score=round(best[0], 1), ratio=round(best[3], 1), terms=round(best[4], 1), f0=round(best[5]), sim=round(best[6], 3), longest_silence=round(best[7], 2), dur=round(len(best[1])/SR, 2), words=[(w[0], round(w[1], 3), round(w[2], 3)) for w in best[2]])
     json.dump(qc, open(qp, 'w'), ensure_ascii=False, indent=1)
@@ -119,8 +119,13 @@ for gid, ids in GROUPS:
     _nw = sum(len(S[i]['B'].split()) for i in ids); _span = W[-1][2] - W[0][1]; _need = _nw / float(os.environ.get('AUTO_RATE', '3.45')) - _span
     _ap = []
     if _need > 0.05 and not S[ids[0]].get('inner_pause'):
-        _bd = [j for j in range(len(W) - 1) if re.search(r'[\u0964,:?!]$', W[j][0])] or [len(W)//2 - 1]
-        _ap = [('@%d' % j, round(_need / len(_bd), 3)) for j in _bd]
+        # spread the padding over natural break points, never more than PAUSE_CAP each (long single gaps read as dead air)
+        CAPS = float(os.environ.get('PAUSE_CAP', '0.34'))
+        _bd = [j for j in range(len(W) - 1) if re.search(r'[\u0964,:?!.]$', W[j][0].strip())]
+        _extra = [j - 1 for j in range(2, len(W) - 1) if W[j][0].strip().strip(',') in ('तो', 'यानी', 'क्योंकि', 'एक', 'और') and j - 1 not in _bd and j - 2 not in _bd]
+        while _extra and _need / max(1, len(_bd)) > CAPS: _bd.append(_extra.pop(0))
+        _bd = sorted(_bd or [len(W)//2 - 1])
+        _ap = [('@%d' % j, round(min(CAPS, _need / len(_bd)), 3)) for j in _bd]
     for frag, sec in (_ap or []) + list(S[ids[0]].get('inner_pause', [])):           # designed pause inside a merged take: cut in the word gap, insert silence (room bed is added later)
         off = int(frag.split('+')[1]) if '+' in frag else 0; frag = frag.split('+')[0]          # 'word+1' = pause after the word that follows 'word'
         k = (int(frag[1:]) if frag.startswith('@') else len(W)//2 - 1 + off if frag == '#M' else next((j for j in range(len(W) - 2, -1, -1) if any(f in W[j][0] for f in frag.split('|'))), None))   # last match: Whisper can hear an earlier 'hai' as 'hain'

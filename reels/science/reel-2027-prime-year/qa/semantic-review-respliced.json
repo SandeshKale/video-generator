@@ -1,0 +1,125 @@
+{
+ "s20.webm": {
+  "reviewer": "Claude (build session, contact sheets)",
+  "sha256": "58572fa14abc0adb3c38e7d1063da177eeb99c4ae7c75dad40f43a680775670e",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no faces or hands"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "soft contact shadows under square, pillars, blocks"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": true,
+    "note": "no text, logos or people inside the clips (labels are drawn by the page)"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "brief is a CG data animation, labelled on screen as 3D maths animation; not footage and not claimed to be"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+   }
+  }
+ },
+ "s25.webm": {
+  "reviewer": "Claude (build session, contact sheets)",
+  "sha256": "12da307196db8ec7aae78ba10da8aae53b8e296146f88b8f743460ef3685860a",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no faces or hands"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "soft contact shadows under square, pillars, blocks"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": true,
+    "note": "no text, logos or people inside the clips (labels are drawn by the page)"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "brief is a CG data animation, labelled on screen as 3D maths animation; not footage and not claimed to be"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+   }
+  }
+ },
+ "s30.webm": {
+  "reviewer": "Claude (build session, contact sheets)",
+  "sha256": "94ecc4b03100ced1463228c2a94631bcab25832bf54a68645ef0bf1a24e1acbf",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no faces or hands"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "soft contact shadows under square, pillars, blocks"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": true,
+    "note": "no text, logos or people inside the clips (labels are drawn by the page)"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "brief is a CG data animation, labelled on screen as 3D maths animation; not footage and not claimed to be"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+   }
+  }
+ }
+}

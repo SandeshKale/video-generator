@@ -1,3 +1,37 @@
+# Scorecard: 2027 prime-year reel, fourth fix pass (26 Dec 2026)
+
+**Not shippable.** Only Motion reached 8 in the independent review.
+
+| Axis | 3rd pass | 4th pass (independent) |
+|---|---|---|
+| Hook | 7 | 7 |
+| Story/Script | 7 | 7 |
+| Motion | 6 | 8 |
+| Voice | 6 | 7 |
+| Mix | 8 | 7 |
+| Polish | 7 | 6 |
+| Realism | 6 | 7 |
+
+The reviewer could not listen. Voice and Mix were judged from measurements. Mix dropped partly because the reviewer applied the repo's 19 dB voice-over-bed median (measured 18.6 dB, min 13.9).
+
+## Fixed after that review (not re-scored)
+- "43"/"6" tags on the wrong tower at about 30 s (towers drifted past x=918): 11 s of footage re-rendered with the camera further back; 3 segments PASS the clip gate.
+- Hidden subtitle behind the equation card removed.
+- "बाक़ी नंबर" headline now says "45 तक के बाक़ी नंबर". The voice line is unchanged.
+- End-card buttons come in about 1 s earlier.
+- Caption highlight shifted 0.15 s later.
+- Cover logo ring moved inside the safe zone.
+
+## Still open (reviewer)
+- Hook: the answer is given at once and the headline holds about 5 s; open on a question.
+- Story: "why stop at 45" is asserted, not shown (show the factor pair); the voice line "बाक़ी नंबर इन्हीं से बनते हैं" can be read as all numbers; 365 = 5 x 73 is a tangent.
+- Voice: no breathing pauses around the reveal (0.04-0.12 s gaps); needs a shorter script and a human listen.
+- Mix: median 19 dB or more; nearly mono; thin low end.
+- Polish: small faint ledger heading and equation icons.
+- Realism: haze on the far half of the square; weak contact shadows under the two cubes.
+
+---
+# Earlier passes
 # Scorecard: third fix pass (current). Verdict: DO NOT SHIP
 
 Independent reviewer on the final cut (could not listen): Hook 7, Story 7, Motion 6, Voice 6, Mix 8, Polish 7, Realism 6. Bar is all >= 8; only Mix passes.

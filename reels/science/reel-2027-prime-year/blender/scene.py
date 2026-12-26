@@ -52,7 +52,8 @@ def trise(j): return SWT[0] - .1 + j * .05 if j < 4 else SWT[j - 4] + .05
 TRN = {('strip', 2): 1.0, ('strip', 3): .75, ('strip', 5): .45, ('strip', 7): .45, ('towers',): .5}
 def trans_len(i):
     d = STAGES[i][0]
-    if d == ('yrs',) or d == ('cal',): return 1.0
+    if d == ('yrs',): return .6
+    if d == ('cal',): return 1.0
     return TRN.get(d, .8)
 
 def sm(x): x = min(1.0, max(0.0, x)); return x * x * (3 - 2 * x)
@@ -71,6 +72,7 @@ def grid_geom(n):
     return cols, rows, min(1.15, 9.0 / w), min(1.15, 9.0 / h)
 
 CB = [(-3.0, 1.5), (0.0, 1.5), (3.0, 1.5), (-1.5, -1.5), (1.5, -1.5)]
+def isp(k): return k > 1 and all(k % d for d in range(2, int(k ** .5) + 1))
 def layout(desc):
     """-> centers (N,3), colors (N,3), size (N,)"""
     c = np.zeros((N, 3)); col = np.tile(TEAL, (N, 1)); sz = np.full(N, CS)
@@ -100,8 +102,10 @@ def layout(desc):
         c[i, 0] = bxy[bk, 0] + (m % 10 - 4.5) * .26; c[i, 1] = bxy[bk, 1] + (3.5 - m // 10) * .29; sz[:365] = .19; c[i, 2] = .095
         c[365:, 0] = ((IDX[365:] - 365) % 45 - 22) * P; c[365:, 1] = ((IDX[365:] - 365) // 45 - 22) * P - 6; c[365:, 2] = -1.0
         col[:365] = TEAL; col[:365][(bk % 2) == 1] = np.array([.13, .56, .50]); col[365:] = GREY
-    elif desc[0] == 'yrs':   # parked below the paper
+    elif desc[0] == 'yrs':   # parked below the paper, except one tick per year 2017..2039 in front of the pillars (same scale)
         c[:, 0] = (IDX % 45 - 22) * P; c[:, 1] = (IDX // 45 - 22) * P + 8; c[:, 2] = -1.0; col[:] = GREY
+        k = IDX[:23]; c[k, 0] = -3.3 + .3 * k; c[k, 1] = -.75; c[k, 2] = .09; sz[:23] = .18
+        col[:23] = np.where(np.array([isp(2017 + int(i)) for i in k])[:, None], BRASS, GREY)
     return c, col, sz
 
 def grow(t, c, sz):
@@ -142,17 +146,13 @@ def wave(t, c):
     for k, (d, ts) in enumerate(STAGES):
         if t >= ts: i = k
     d, ts = STAGES[i]
-    if d == ('sq',) and t > 3.5:    # a slow ripple rolls across the slab
-        r = np.clip(np.sin(c[:, 0] * 1.1 + c[:, 1] * .55 - t * 2.6), 0, 1) ** 6; r[2025:] = 0
-        c = c.copy(); c[:, 2] += .18 * r
     if d[0] == 'strip' and d[1] in (2, 3, 5, 7):
         n = d[1]; lo = IDX >= n * (N // n); f = (t - ts - .1) * 1.6; x = (f - IDX / float(N)) / .16
         c = c.copy(); c[:, 2] += np.where(lo, 0.0, .30 * np.sin(np.pi * np.clip(x, 0, 1)) ** 2)
     return c
 
 # ---------- year pillars (number line 2017..2039), one more mesh
-YEARS = [2017, 2027, 2029, 2039]; YX = [-3.3, -1.1, 1.1, 3.3]
-def isp(k): return k > 1 and all(k % d for d in range(2, int(k ** .5) + 1))
+YEARS = [2017, 2027, 2029, 2039]; YX = [-3.3, -.3, .3, 3.3]
 def yrs_state(t):
     ty = [s for d, s in STAGES if d == ('yrs',)][0]; tc = [s for d, s in STAGES if d == ('cal',)][0]
     cen = np.zeros((len(YEARS) + 1, 3)); sc = np.zeros((len(YEARS) + 1, 3))
@@ -161,9 +161,9 @@ def yrs_state(t):
         pr = isp(y); d = ty + .1 + j * .28
         g = sm((t - d) / .5) * (1 - sm((t - (tc - .3)) / .6))
         h = (7.0 if pr else .6) * g
-        cen[j] = (x, 0, h / 2 - .02); sc[j] = (.62, .62, max(h, .001))
+        cen[j] = (x, 0, h / 2 - .02); sc[j] = (.40, .40, max(h, .001))
     # vermilion probe: hops year by year (every .28 s from 2017), the 'testing every year' marker; hidden before/after the scene
-    k = (t - (ty + 1.6)) / .9; vis = 1.0 if 0 <= k <= len(YEARS) - 1 and t < tc - .3 else 0.0
+    k = (t - (ty + 1.6)) / .9; vis = 0.0   # the hopping probe cube read as a floating object, so it is off
     kk = min(max(k, 0.0), len(YEARS) - 1.0); j0 = int(kk); fr = kk - j0; j1 = min(j0 + 1, len(YEARS) - 1)
     top = lambda j: (7.0 if isp(YEARS[j]) else .6) * (1.0)
     x = YX[j0] + (YX[j1] - YX[j0]) * fr
@@ -200,17 +200,25 @@ def cam_pose(t):
         if t >= ts: i = k
     d, ts = STAGES[i]; te = STAGES[i + 1][1] if i + 1 < len(STAGES) else DUR; w = te - ts
     OP, OT, OL = (0.0, -10.8, 14.0), (0.0, -.8, 0.0), 33       # overview of the field with the left-over tray in front
+    def orbit(az, dist_y, z, tgt=OT):     # camera on a circle round the target: the square stays rigid, the view moves
+        a_ = math.radians(az); r = dist_y
+        return (tgt[0] + r * math.sin(a_), tgt[1] - r * math.cos(a_), z), tgt
     if d[0] == 'sq':
-        if i == 0:  # hook: start low beside the two orange left-overs, rise to the overview, then a slow orbit that ends back on it at 10 s
-            u = sm2(t / max(.1, cue('sq_rise', 3.0)))
-            p0, t0 = (-2.6, -9.6, 2.3), (0.0, -3.9, .2)
-            pos = tuple(a_ + (b_ - a_) * u for a_, b_ in zip(p0, OP)); tgt = tuple(a_ + (b_ - a_) * u for a_, b_ in zip(t0, OT))
-            v = min(1.0, max(0.0, (t - cue('sq_rise', 3.0)) / (10.0 - cue('sq_rise', 3.0)))); sw = math.sin(math.pi * v)
-            pos = (pos[0] + 3.2 * math.sin(2 * math.pi * v), pos[1] + .8 * sw, pos[2] - 2.0 * sw)
-            if t > 10.0: pos = (pos[0], pos[1] + .6 * sm((t - 10.0) / 5.0), pos[2] - 1.2 * math.sin(math.pi * min(1.0, (t - 10.0) / max(.1, t2 - 10.0))))
-            return pos, tgt, 42 - 9 * u
+        if i == 0:
+            # key shots (t, position, target, lens): low on the two left-overs -> overview -> push in on the two -> back out -> a long orbit
+            K = [(0.0, (-2.6, -9.6, 2.3), (0.0, -3.9, .2), 42), (1.9, OP, OT, 33), (2.9, OP, OT, 33),
+                 (4.0, (1.0, -8.9, 2.7), (0.0, -5.0, .2), 44), (5.3, (-.9, -8.7, 2.4), (0.0, -5.1, .2), 46),
+                 (6.8, (-4.2, -10.0, 13.6), OT, 33), (9.0, (3.4, -10.6, 12.2), OT, 33), (11.2, (5.6, -8.8, 9.4), OT, 33),
+                 (13.0, (0.6, -9.6, 8.2), (0.0, -1.6, 0.0), 34), (max(14.0, t2), (-4.8, -9.0, 10.8), OT, 33)]
+            j = 0
+            while j < len(K) - 2 and t >= K[j + 1][0]: j += 1
+            a0, a1 = K[j], K[j + 1]; u = min(1.0, max(0.0, (t - a0[0]) / (a1[0] - a0[0]))); u = .45 * u + .55 * sm2(u)   # eased, never fully stopped
+            L = lambda p, q: tuple(x + (y - x) * u for x, y in zip(p, q))
+            return L(a0[1], a1[1]), L(a0[2], a1[2]), a0[3] + (a1[3] - a0[3]) * u
         v = min(1.0, max(0.0, (t - ts) / max(1.0, w)))
-        return (-1.6 + 3.2 * v, OP[1] + .6 * v, OP[2] - 1.2 * v), OT, OL
+        sgn = 1.0 if t < 45 else -1.0
+        pos, tg = orbit(sgn * (-24 + 48 * v), 10.0 + 1.0 * math.cos(math.pi * v), 14.0 - 4.2 * v)
+        return pos, tg, 33
     if d[0] == 'strip':
         n = d[1]
         if n in SW and n != 43: return (0.0, -10.8, 14.0), (0.0, -.8, 0.0), 33
@@ -226,9 +234,14 @@ def cam_pose(t):
         lp, lt = (-6.0 + 2.6 * u, -1.5 - .2 * u, 1.25), (-1.4 + 2.6 * u, .25, .05)
         k = sm((t - ts) / 1.5)     # ease down from the overview instead of cutting into the tumbling cubes
         return tuple(a_ + (b_ - a_) * k for a_, b_ in zip(OP, lp)), tuple(a_ + (b_ - a_) * k for a_, b_ in zip(OT, lt)), 33 + k
-    if d[0] in ('yrs', 'towers'):     # one wide, nearly static shot: the whole number line 2017..2039 inside the safe zone, so every label sits on its pillar
-        u = sm((t - ts) / max(1.0, w))
-        uu = (t - ts) / max(1.0, w); return (-.7 * math.cos(math.pi * uu) , -19.4 + 1.6 * sm(uu), 5.6 - .6 * sm(uu)), (0.0, 0, 3.0), 24
+    if d[0] == 'towers':     # orbit and rise around the 14 towers so parallax shows their depth; labels are re-projected every frame
+        e = max(0.0, t - ts); v = min(1.0, e / max(1.0, w))
+        a_ = math.radians(-32 * math.cos(e * math.pi / 4.2)); r = 23.6 - 4.6 * v + .9 * math.sin(e * 1.7)     # swings side to side every 4.2 s while closing in
+        return (r * math.sin(a_), -r * math.cos(a_), 10.0 - 5.6 * v), (0.0, 0.0, 3.3), 28
+    if d[0] == 'yrs':        # number line to scale: swing from the side to the front and drift in
+        e = max(0.0, t - ts); v = min(1.0, e / max(1.0, w))
+        a_ = math.radians(-30 * math.cos(e * math.pi / 3.9)); r = 21.0 - 4.4 * v + .9 * math.sin(e * 1.8)
+        return (r * math.sin(a_), -r * math.cos(a_), 11.0 - 6.4 * v), (0.0, 0.0, 3.1), 27
     if d[0] == 'cal':
         u = sm((t - ts) / 2.2)
         v = (t - ts) / max(1.0, w); return (-1.2 + 2.4 * v, -4.6 + .6 * u, 16.6 - .8 * v), (0, -.2, 0), 24
@@ -271,6 +284,14 @@ yrs = bpy.data.objects.new('yrs', yrs_me); sc.collection.objects.link(yrs)
 pm = bpy.data.materials.new('paper'); pm.use_nodes = True; pb = pm.node_tree.nodes['Principled BSDF']
 pb.inputs['Base Color'].default_value = (.84, .78, .64, 1); pb.inputs['Roughness'].default_value = .95
 bpy.ops.mesh.primitive_plane_add(size=6000); pl = bpy.context.object; pl.data.materials.append(pm)
+# faint drafting grid on the paper: gives the eye a floor, so every camera move reads as depth
+gm = bpy.data.materials.new('grid'); gm.use_nodes = True; gb = gm.node_tree.nodes['Principled BSDF']; gb.inputs['Base Color'].default_value = (.60, .49, .31, 1); gb.inputs['Roughness'].default_value = .9
+grid_me = bpy.data.meshes.new('grid'); bmg = bmesh.new()
+for k in range(-25, 26):
+    for (cx, cy, sx, sy) in [(k * 1.2, 0, .028, 60.0), (0, k * 1.2, 60.0, .028)]:
+        bmesh.ops.create_cube(bmg, size=1.0, matrix=Matrix.Translation((cx, cy, .001)) @ Matrix.Diagonal((sx, sy, .002, 1)))
+bmg.to_mesh(grid_me); bmg.free(); grid_me.materials.append(gm)
+grid = bpy.data.objects.new('grid', grid_me); sc.collection.objects.link(grid)
 # construction-grid frame around the 45x45 square (brass hairlines)
 fm = bpy.data.materials.new('brass'); fm.use_nodes = True; fb = fm.node_tree.nodes['Principled BSDF']; fb.inputs['Base Color'].default_value = (.80, .56, .13, 1); fb.inputs['Roughness'].default_value = .5
 frame_me = bpy.data.meshes.new('frame'); bmf = bmesh.new()
@@ -304,6 +325,7 @@ def world_pts(t, c, i_stage_desc):
     pts['gap1'] = Vector(((YX[0] + YX[1]) / 2, 0, 7.4)); pts['gap2'] = Vector(((YX[1] + YX[2]) / 2, 0, 7.4)); pts['gap3'] = Vector(((YX[2] + YX[3]) / 2, 0, 7.4))
     for j, (bx, by) in enumerate(CB): pts['cb%d' % j] = Vector((bx, by + 1.25, .2))
     pts['cal'] = Vector((0, 0, .5))
+    for j, y in enumerate(YEARS): pts['f%d' % y] = Vector((YX[j], -.75, -.35))
     return pts
 
 def stage_desc(t):

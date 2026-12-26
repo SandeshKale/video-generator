@@ -1,0 +1,1261 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-26T20:56:08Z",
+ "out_dir": "/tmp/p27qc",
+ "summary": {
+  "clips": 12,
+  "PASS": 12,
+  "RE-ROLL": 0,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "c00.webm",
+   "path": "/tmp/p27c/c00.webm",
+   "sha256": "ce9337fe9443f06070dce9bbf702e832c5169bf3f0877d9c9106b0594da8caea",
+   "duration_s": 5.0,
+   "fps": 30.0,
+   "width": 540,
+   "height": 960,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "540x960, 30.00 fps, 5.00 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.38/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.38,
+    "median_diff": 8.09,
+    "fastest_second": {
+     "start_s": 0.42,
+     "end_s": 1.42,
+     "mean_diff": 11.17
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/p27qc/c00/start.png",
+    "mid": "/tmp/p27qc/c00/mid.png",
+    "end": "/tmp/p27qc/c00/end.png",
+    "fast": [
+     "/tmp/p27qc/c00/fast_1.png",
+     "/tmp/p27qc/c00/fast_2.png",
+     "/tmp/p27qc/c00/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.42,
+     1.42
+    ]
+   },
+   "contact_sheet": "/tmp/p27qc/c00/contact-sheet.png",
+   "review_prompt": "/tmp/p27qc/c00/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (build session, contact sheets)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "soft contact shadows under square, pillars, blocks"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": "no text, logos or people inside the clips (labels are drawn by the page)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "brief is a CG data animation, labelled on screen as 3D maths animation; not footage and not claimed to be"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "c01.webm",
+   "path": "/tmp/p27c/c01.webm",
+   "sha256": "ecae96cc5d3d727d2467f222390dbce4d3b62ad628ba031cc57d0755946e13a9",
+   "duration_s": 5.0,
+   "fps": 30.0,
+   "width": 540,
+   "height": 960,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "540x960, 30.00 fps, 5.00 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 5.66/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 5.66,
+    "median_diff": 4.96,
+    "fastest_second": {
+     "start_s": 0.33,
+     "end_s": 1.33,
+     "mean_diff": 9.99
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/p27qc/c01/start.png",
+    "mid": "/tmp/p27qc/c01/mid.png",
+    "end": "/tmp/p27qc/c01/end.png",
+    "fast": [
+     "/tmp/p27qc/c01/fast_1.png",
+     "/tmp/p27qc/c01/fast_2.png",
+     "/tmp/p27qc/c01/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.33,
+     1.33
+    ]
+   },
+   "contact_sheet": "/tmp/p27qc/c01/contact-sheet.png",
+   "review_prompt": "/tmp/p27qc/c01/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (build session, contact sheets)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "soft contact shadows under square, pillars, blocks"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": "no text, logos or people inside the clips (labels are drawn by the page)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "brief is a CG data animation, labelled on screen as 3D maths animation; not footage and not claimed to be"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "c02.webm",
+   "path": "/tmp/p27c/c02.webm",
+   "sha256": "432405f20ad8bf00a7c208481c47b583e374501b5f560c19835f29daf8b50abf",
+   "duration_s": 5.0,
+   "fps": 30.0,
+   "width": 540,
+   "height": 960,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "540x960, 30.00 fps, 5.00 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 5.42/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 5.42,
+    "median_diff": 5.56,
+    "fastest_second": {
+     "start_s": 1.67,
+     "end_s": 2.67,
+     "mean_diff": 6.9
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/p27qc/c02/start.png",
+    "mid": "/tmp/p27qc/c02/mid.png",
+    "end": "/tmp/p27qc/c02/end.png",
+    "fast": [
+     "/tmp/p27qc/c02/fast_1.png",
+     "/tmp/p27qc/c02/fast_2.png",
+     "/tmp/p27qc/c02/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.67,
+     2.67
+    ]
+   },
+   "contact_sheet": "/tmp/p27qc/c02/contact-sheet.png",
+   "review_prompt": "/tmp/p27qc/c02/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (build session, contact sheets)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "soft contact shadows under square, pillars, blocks"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": "no text, logos or people inside the clips (labels are drawn by the page)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "brief is a CG data animation, labelled on screen as 3D maths animation; not footage and not claimed to be"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "c03.webm",
+   "path": "/tmp/p27c/c03.webm",
+   "sha256": "a4fa47d4fe4708e74af20454f7043dfcbf94234a98e024c7992b8ff763840211",
+   "duration_s": 5.0,
+   "fps": 30.0,
+   "width": 540,
+   "height": 960,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "540x960, 30.00 fps, 5.00 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 5.25/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 5.25,
+    "median_diff": 5.13,
+    "fastest_second": {
+     "start_s": 3.58,
+     "end_s": 4.58,
+     "mean_diff": 7.54
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/p27qc/c03/start.png",
+    "mid": "/tmp/p27qc/c03/mid.png",
+    "end": "/tmp/p27qc/c03/end.png",
+    "fast": [
+     "/tmp/p27qc/c03/fast_1.png",
+     "/tmp/p27qc/c03/fast_2.png",
+     "/tmp/p27qc/c03/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.58,
+     4.58
+    ]
+   },
+   "contact_sheet": "/tmp/p27qc/c03/contact-sheet.png",
+   "review_prompt": "/tmp/p27qc/c03/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (build session, contact sheets)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "soft contact shadows under square, pillars, blocks"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": "no text, logos or people inside the clips (labels are drawn by the page)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "brief is a CG data animation, labelled on screen as 3D maths animation; not footage and not claimed to be"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "c04.webm",
+   "path": "/tmp/p27c/c04.webm",
+   "sha256": "9faa6522bd294ace7fee899200541679f29bcaa973d9df86ddf963c174245f51",
+   "duration_s": 5.0,
+   "fps": 30.0,
+   "width": 540,
+   "height": 960,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "540x960, 30.00 fps, 5.00 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.46/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.46,
+    "median_diff": 4.58,
+    "fastest_second": {
+     "start_s": 2.5,
+     "end_s": 3.5,
+     "mean_diff": 6.36
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/p27qc/c04/start.png",
+    "mid": "/tmp/p27qc/c04/mid.png",
+    "end": "/tmp/p27qc/c04/end.png",
+    "fast": [
+     "/tmp/p27qc/c04/fast_1.png",
+     "/tmp/p27qc/c04/fast_2.png",
+     "/tmp/p27qc/c04/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.5,
+     3.5
+    ]
+   },
+   "contact_sheet": "/tmp/p27qc/c04/contact-sheet.png",
+   "review_prompt": "/tmp/p27qc/c04/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (build session, contact sheets)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "soft contact shadows under square, pillars, blocks"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": "no text, logos or people inside the clips (labels are drawn by the page)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "brief is a CG data animation, labelled on screen as 3D maths animation; not footage and not claimed to be"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "c05.webm",
+   "path": "/tmp/p27c/c05.webm",
+   "sha256": "20639c4db835766cb0885645ae5d211c8e249efb4a8ead26411daf9c15bb7f36",
+   "duration_s": 5.0,
+   "fps": 30.0,
+   "width": 540,
+   "height": 960,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "540x960, 30.00 fps, 5.00 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 2.06/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 2.06,
+    "median_diff": 2.15,
+    "fastest_second": {
+     "start_s": 1.67,
+     "end_s": 2.67,
+     "mean_diff": 2.34
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/p27qc/c05/start.png",
+    "mid": "/tmp/p27qc/c05/mid.png",
+    "end": "/tmp/p27qc/c05/end.png",
+    "fast": [
+     "/tmp/p27qc/c05/fast_1.png",
+     "/tmp/p27qc/c05/fast_2.png",
+     "/tmp/p27qc/c05/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.67,
+     2.67
+    ]
+   },
+   "contact_sheet": "/tmp/p27qc/c05/contact-sheet.png",
+   "review_prompt": "/tmp/p27qc/c05/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (build session, contact sheets)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "soft contact shadows under square, pillars, blocks"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": "no text, logos or people inside the clips (labels are drawn by the page)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "brief is a CG data animation, labelled on screen as 3D maths animation; not footage and not claimed to be"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "c06.webm",
+   "path": "/tmp/p27c/c06.webm",
+   "sha256": "c16b9448d19d8d9c1072d5a02dbaaa83adad90bbcac834e5a2570f93fcbb823f",
+   "duration_s": 5.0,
+   "fps": 30.0,
+   "width": 540,
+   "height": 960,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "540x960, 30.00 fps, 5.00 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 3.31/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 3.31,
+    "median_diff": 2.49,
+    "fastest_second": {
+     "start_s": 2.75,
+     "end_s": 3.75,
+     "mean_diff": 6.99
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/p27qc/c06/start.png",
+    "mid": "/tmp/p27qc/c06/mid.png",
+    "end": "/tmp/p27qc/c06/end.png",
+    "fast": [
+     "/tmp/p27qc/c06/fast_1.png",
+     "/tmp/p27qc/c06/fast_2.png",
+     "/tmp/p27qc/c06/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.75,
+     3.75
+    ]
+   },
+   "contact_sheet": "/tmp/p27qc/c06/contact-sheet.png",
+   "review_prompt": "/tmp/p27qc/c06/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (build session, contact sheets)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "soft contact shadows under square, pillars, blocks"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": "no text, logos or people inside the clips (labels are drawn by the page)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "brief is a CG data animation, labelled on screen as 3D maths animation; not footage and not claimed to be"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "c07.webm",
+   "path": "/tmp/p27c/c07.webm",
+   "sha256": "885b99059b3a01696f8238cbd0e9f3ed1af235eb541da448ecf3f3985edcd50d",
+   "duration_s": 5.0,
+   "fps": 30.0,
+   "width": 540,
+   "height": 960,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "540x960, 30.00 fps, 5.00 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.62/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.62,
+    "median_diff": 4.16,
+    "fastest_second": {
+     "start_s": 3.58,
+     "end_s": 4.58,
+     "mean_diff": 7.03
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/p27qc/c07/start.png",
+    "mid": "/tmp/p27qc/c07/mid.png",
+    "end": "/tmp/p27qc/c07/end.png",
+    "fast": [
+     "/tmp/p27qc/c07/fast_1.png",
+     "/tmp/p27qc/c07/fast_2.png",
+     "/tmp/p27qc/c07/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.58,
+     4.58
+    ]
+   },
+   "contact_sheet": "/tmp/p27qc/c07/contact-sheet.png",
+   "review_prompt": "/tmp/p27qc/c07/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (build session, contact sheets)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "soft contact shadows under square, pillars, blocks"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": "no text, logos or people inside the clips (labels are drawn by the page)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "brief is a CG data animation, labelled on screen as 3D maths animation; not footage and not claimed to be"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "c08.webm",
+   "path": "/tmp/p27c/c08.webm",
+   "sha256": "8d89efe52ad409be5328976930eeb419919e96134c91bbb8573800526f219633",
+   "duration_s": 5.0,
+   "fps": 30.0,
+   "width": 540,
+   "height": 960,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "540x960, 30.00 fps, 5.00 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 2.18/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 2.18,
+    "median_diff": 2.23,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 2.63
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/p27qc/c08/start.png",
+    "mid": "/tmp/p27qc/c08/mid.png",
+    "end": "/tmp/p27qc/c08/end.png",
+    "fast": [
+     "/tmp/p27qc/c08/fast_1.png",
+     "/tmp/p27qc/c08/fast_2.png",
+     "/tmp/p27qc/c08/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "/tmp/p27qc/c08/contact-sheet.png",
+   "review_prompt": "/tmp/p27qc/c08/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (build session, contact sheets)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "soft contact shadows under square, pillars, blocks"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": "no text, logos or people inside the clips (labels are drawn by the page)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "brief is a CG data animation, labelled on screen as 3D maths animation; not footage and not claimed to be"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "c09.webm",
+   "path": "/tmp/p27c/c09.webm",
+   "sha256": "ec9cbf5799d6a3444906102f2d32242da8fe12ce70b92863144221fe51b620cc",
+   "duration_s": 5.0,
+   "fps": 30.0,
+   "width": 540,
+   "height": 960,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "540x960, 30.00 fps, 5.00 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 2.81/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 2.81,
+    "median_diff": 2.11,
+    "fastest_second": {
+     "start_s": 3.42,
+     "end_s": 4.42,
+     "mean_diff": 6.14
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/p27qc/c09/start.png",
+    "mid": "/tmp/p27qc/c09/mid.png",
+    "end": "/tmp/p27qc/c09/end.png",
+    "fast": [
+     "/tmp/p27qc/c09/fast_1.png",
+     "/tmp/p27qc/c09/fast_2.png",
+     "/tmp/p27qc/c09/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.42,
+     4.42
+    ]
+   },
+   "contact_sheet": "/tmp/p27qc/c09/contact-sheet.png",
+   "review_prompt": "/tmp/p27qc/c09/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (build session, contact sheets)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "soft contact shadows under square, pillars, blocks"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": "no text, logos or people inside the clips (labels are drawn by the page)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "brief is a CG data animation, labelled on screen as 3D maths animation; not footage and not claimed to be"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "c10.webm",
+   "path": "/tmp/p27c/c10.webm",
+   "sha256": "db6ea4d881c5d96f75d10a5c92ebe260e46d280ea232e2b0ba31ccc138e20687",
+   "duration_s": 5.0,
+   "fps": 30.0,
+   "width": 540,
+   "height": 960,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "540x960, 30.00 fps, 5.00 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.04/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.04,
+    "median_diff": 2.85,
+    "fastest_second": {
+     "start_s": 3.58,
+     "end_s": 4.58,
+     "mean_diff": 9.79
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/p27qc/c10/start.png",
+    "mid": "/tmp/p27qc/c10/mid.png",
+    "end": "/tmp/p27qc/c10/end.png",
+    "fast": [
+     "/tmp/p27qc/c10/fast_1.png",
+     "/tmp/p27qc/c10/fast_2.png",
+     "/tmp/p27qc/c10/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.58,
+     4.58
+    ]
+   },
+   "contact_sheet": "/tmp/p27qc/c10/contact-sheet.png",
+   "review_prompt": "/tmp/p27qc/c10/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (build session, contact sheets)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "soft contact shadows under square, pillars, blocks"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": "no text, logos or people inside the clips (labels are drawn by the page)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "brief is a CG data animation, labelled on screen as 3D maths animation; not footage and not claimed to be"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "c11.webm",
+   "path": "/tmp/p27c/c11.webm",
+   "sha256": "e6c073aa8cbcba5875238c78b76a6e56378deb84a9091f861d1ccac575c4c651",
+   "duration_s": 5.0,
+   "fps": 30.0,
+   "width": 540,
+   "height": 960,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "540x960, 30.00 fps, 5.00 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 3.52/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 3.52,
+    "median_diff": 3.47,
+    "fastest_second": {
+     "start_s": 3.92,
+     "end_s": 4.92,
+     "mean_diff": 3.92
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/p27qc/c11/start.png",
+    "mid": "/tmp/p27qc/c11/mid.png",
+    "end": "/tmp/p27qc/c11/end.png",
+    "fast": [
+     "/tmp/p27qc/c11/fast_1.png",
+     "/tmp/p27qc/c11/fast_2.png",
+     "/tmp/p27qc/c11/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.92,
+     4.92
+    ]
+   },
+   "contact_sheet": "/tmp/p27qc/c11/contact-sheet.png",
+   "review_prompt": "/tmp/p27qc/c11/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (build session, contact sheets)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no faces or hands"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "soft contact shadows under square, pillars, blocks"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": true,
+      "note": "no text, logos or people inside the clips (labels are drawn by the page)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "brief is a CG data animation, labelled on screen as 3D maths animation; not footage and not claimed to be"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}
