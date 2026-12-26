@@ -85,18 +85,21 @@ for nm, f in (('n2', 1.0), ('n3', 1.12), ('n5', 1.26), ('n7', 1.42)):
 for k, tq in enumerate(CU['sw']): ev('hover_tick_mid', tq + .05, .16, .25 * (1 if k % 2 else -1), 1.0 + .03 * k)    # 10 quick fails
 ev('cut_hit_rumble', CU['hold43'], .14); ev('pro_tap_soft', CU['hold43'] + .5, .20)
 ev('whoosh_fast_crisp', CU['sq2'] - .05, .14, -.2); ev('pro_pop_in_round', CU['sq2'] + .9, .16, .2)
-ev('pro_sub_drop_soft', CU['line'] - .05, .07); ev('pro_shimmer_m2', CU['line'] + .9, .09, .2)          # "prime"
+ev('pro_sub_drop_soft', CU['line'] + 1.45, .05); ev('pro_shimmer_m2', CU['line'] + .9, .09, .2)          # "prime"
 ev('whoosh_fast_crisp', CU['yrs'] - .1, .14, .2)
 for i, yv in enumerate((2017, 2027, 2029, 2039)): ev('fit_bell_small_bell', CU['yrs'] + .5 + i * .5, .15, -.3 + .2 * i, 1.0 + .06 * i)
 ev('whoosh_fast_crisp', CU['cal'] - .05, .14, -.2); ev('pro_pop_in_round', CU['cal'] + 1.2, .16, .2); ev('pro_tap_soft', CU['cal'] + 2.6, .16, -.2)
-ev('whoosh_fast_crisp', CU['sq3'] - .05, .12); ev('logo_sting_soft_bloom', CU['endcard'] + .1, .12); ev('pro_shimmer_m2', CU['endcard'] + .8, .08)
+ev('whoosh_fast_crisp', CU['sq3'] - .05, .12); ev('logo_sting_soft_bloom', CU['endcard'] + .1, .09); ev('pro_shimmer_m2', CU['endcard'] + .8, .08)
 for tq in np.arange(E_('g12') + .5, DUR - .5, 1.5): ev('pro_pop_in_round', float(tq), .10, (-.3 if int(tq) % 2 else .3))
 # ---------- duck + carve music under the voice ----------
 vad = np.maximum(vad, np.r_[vad[int(.30 * SR):], np.zeros(int(.30 * SR), vad.dtype)])      # duck 0.30 s BEFORE each word (Whisper onsets lead the audible start)
 duck = 1 - float(os.environ.get('DUCK', '.84')) * vad   # ~ -13 dB
+LOC = np.ones_like(duck)
+for _a, _b in ((33.4, 34.3), (54.4, 55.2)):      # the two weakest voice-over-bed windows (soft word endings): extra local duck, rest of the bed stays up
+    _i, _j = int(_a * SR), int(_b * SR); _w = np.hanning(_j - _i); duck[_i:_j] *= 1 - .6 * _w * vad[_i:_j]; LOC[_i:_j] = 1 - .55 * _w
 for m in (mL, mR):
     band = filt(m, 'band', [1200, 4500]); m -= band * .55 * vad
-    lowb = filt(m, 'low', 120); m[:] = (m - lowb) * duck + lowb * (1 - float(os.environ.get('LOWD', '.84')) * vad)      # sub/bass underlay ducks less (it barely overlaps the words)
+    lowb = filt(m, 'low', 120); m[:] = ((m - lowb) * duck + lowb * (1 - float(os.environ.get('LOWD', '.84')) * vad)) * LOC      # sub/bass underlay ducks less (it barely overlaps the words)
     m *= 1 + float(os.environ.get('GAPB', '2.0')) * (1 - np.clip(uniform_filter1d(vad, int(.35 * SR)) * 1.5, 0, 1))      # the bed opens up in the silent gaps only
 rain_duck = 1 - .88 * vad; L *= rain_duck; Rr *= rain_duck     # SFX bus ducks under words
 dl = int(.013 * SR); mR[:] = np.r_[np.zeros(dl, 'float32'), mR[:-dl]] * .9 + mR * .1
@@ -109,7 +112,7 @@ if AIRG > 0:       # bright bell arpeggio (>1.8 kHz) that is ducked only lightly
         bar = int(tt / (4 * beat)) % 4; c = CH[bar]; note = c[[0, 2, 1, 3, 2, 3, 1, 2][k % 8]] + 12 * (k % 3 == 0)
         put(pluck(D0 * 16 * 2 ** (note / 12), .55, .14), tt, 1, (-.4 if k % 2 else .4), (aL, aR)); tt += step; k += 1
     aL = filt(aL, 'high', 1800); aR = filt(aR, 'high', 1800); da = 1 - float(os.environ.get('AIRD', '.30')) * vad
-    mL = mL + aL * AIRG * da / MUS; mR = mR + aR * AIRG * da / MUS
+    mL = mL + aL * AIRG * da * LOC / MUS; mR = mR + aR * AIRG * da * LOC / MUS
 L += mL * MUS + voice * VG; Rr += mR * MUS + voice * VG
 # end: let it ring, short fade in the last 0.4 s
 fo = int(.4 * SR); L[-fo:] *= np.linspace(1, .55, fo); Rr[-fo:] *= np.linspace(1, .55, fo)

@@ -6,7 +6,7 @@
 
 2027 एक अभाज्य साल है। यानी इसे 1 और ख़ुद के सिवा कोई भी नंबर बराबर नहीं बाँट सकता।
 
-कैसे जाँचा? 2027 डिब्बे लीजिए और उन्हें 2, 3, 5, 7 … 43 पंक्तियों में सजाइए। हर बार कुछ डिब्बे बच जाते हैं। 45 से आगे जाँचने की ज़रूरत नहीं, क्योंकि 45 × 45 = 2025 पहले ही आ चुका है।
+कैसे जाँचा? 2027 डिब्बे लीजिए और उन्हें 2, 3, 5, 7 … 43 के समूहों में बाँटिए। हर बार कुछ डिब्बे बच जाते हैं। 45 से आगे जाँचने की ज़रूरत नहीं, क्योंकि 45 × 45 = 2025 पहले ही आ चुका है।
 
 • पिछला अभाज्य साल: 2017
 • अगला: 2029 (2027 और 2029 जुड़वाँ अभाज्य हैं), फिर 2039
@@ -23,7 +23,7 @@ Like, share and subscribe: nerdlogic.co
 
 2027 is a prime year: nothing except 1 and itself divides it evenly.
 
-How to check: take 2027 blocks and lay them in rows of 2, 3, 5, 7 … 43. Every time some are left over. You can stop at 45, because 45 × 45 = 2025 already passed 2027.
+How to check: take 2027 blocks and lay them in groups of 2, 3, 5, 7 … 43. Every time some are left over. You can stop before 46, because 46 × 46 = 2116 is already bigger than 2027.
 
 • Previous prime year: 2017
 • Next: 2029 (2027 and 2029 are twin primes), then 2039

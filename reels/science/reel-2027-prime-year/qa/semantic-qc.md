@@ -13,3 +13,5 @@ physics (cubes move by authored layout, no passing through each other at rest), 
 | 42-49 s 365 = 5 x 73 calendar | PASS |
 | 49-53 s 45x45 + 2 close | PASS |
 | 53-60 s nerdlogic end card (logo ring, nerdlogic.co, LIKE/SHARE/SUBSCRIBE, no @handle, no personal photo) | PASS, verified by eye |
+
+Re-check after the 26 Dec fix pass (chunks 00,01,07,08,09 re-rendered; page overlays changed): opening-slab camera swing, year-pillar scene (thicker pillars, hopping probe cube, one wide shot), 365 = 5 x 73 rows: PASS on frames of the final MP4 (no people, no new warped/floating problems; the probe cube is in mid-hop by design).

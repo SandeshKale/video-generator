@@ -40,3 +40,9 @@ insert into public.post_runway (id,kind,n,format,title,folder,media,copy,flag,da
 ('2026-10-21-1100-reel','reel',25,null,'Teach your AI once.','reel-teach-a-skill','reels/tech/reel-teach-a-skill/reel.mp4','reels/tech/reel-teach-a-skill/caption.md',null,'2026-10-21','11:00',2,'61s'),
 ('2026-10-21-2030-reel','reel',26,null,'I was asleep when Claude wrote this.','reel-morning-brief','reels/tech/reel-morning-brief/reel.mp4','reels/tech/reel-morning-brief/caption.md',null,'2026-10-21','20:30',2,'63s')
 on conflict (id) do nothing;
+
+-- BUILD-ONLY entry (26 Dec 2026): "2027 is a prime year" reel for Fri 1 Jan 2027. NOT posted, NOT scheduled, NOT applied to the live database, NOT approved:
+-- run this by hand only after the creator approves the reel (see reels/science/reel-2027-prime-year/qa/scorecard.md).
+insert into public.post_runway (id,kind,n,format,title,folder,media,copy,flag,date,slot,week,len) values
+('2027-01-01-2030-reel','reel',null,null,'2027: ऐसा साल जिसे कोई नंबर बाँट नहीं सकता','reel-2027-prime-year','reels/science/reel-2027-prime-year/reel.mp4','reels/science/reel-2027-prime-year/caption.md','BUILD-ONLY, not approved, not scheduled','2027-01-01','20:30',12,'60s')
+on conflict (id) do nothing;

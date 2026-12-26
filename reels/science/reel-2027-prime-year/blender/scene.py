@@ -77,7 +77,7 @@ def layout(desc):
     elif desc[0] == 'line':
         ps = P; c[:, 0] = IDX * ps - 4.0; c[:, 1] = 0; c[:, 2] = CS / 2; col[:] = BRASS
     elif desc[0] == 'cal':   # 73 columns x 5 rows = 365 cubes; the rest sink into the paper
-        i = IDX[:365]; c[i, 0] = (i // 5 - 36) * P * .62; c[i, 1] = (i % 5 - 2) * P * .62; sz[:365] = CS * .62; c[i, 2] = CS * .31
+        i = IDX[:365]; c[i, 0] = (i // 5 - 36) * P * .62; c[i, 1] = (i % 5 - 2) * P * 1.55; sz[:365] = CS * .78; c[i, 2] = CS * .39
         c[365:, 0] = ((IDX[365:] - 365) % 45 - 22) * P; c[365:, 1] = ((IDX[365:] - 365) // 45 - 22) * P - 6; c[365:, 2] = -1.0
         col[:365] = TEAL; col[365:] = GREY
     elif desc[0] == 'yrs':   # parked below the paper
@@ -120,13 +120,20 @@ YEARS = list(range(2017, 2040))
 def isp(k): return k > 1 and all(k % d for d in range(2, int(k ** .5) + 1))
 def yrs_state(t):
     ty = [s for d, s in STAGES if d == ('yrs',)][0]; tc = [s for d, s in STAGES if d == ('cal',)][0]
-    cen = np.zeros((len(YEARS), 3)); sc = np.zeros((len(YEARS), 3))
+    cen = np.zeros((len(YEARS) + 1, 3)); sc = np.zeros((len(YEARS) + 1, 3))
     for j, y in enumerate(YEARS):
         x = (y - 2028) * .5
         pr = isp(y); d = ty + .5 + (y - 2017) * .045
         g = sm((t - d) / .5) * (1 - sm((t - (tc - .3)) / .6))
         h = (7.0 if pr else .6) * g
-        cen[j] = (x, 0, h / 2 - .02); sc[j] = (.30 * (1.0 if pr else .85), .30 * (1.0 if pr else .85), max(h, .001))
+        cen[j] = (x, 0, h / 2 - .02); sc[j] = (.40 * (1.0 if pr else .85), .40 * (1.0 if pr else .85), max(h, .001))
+    # vermilion probe: hops year by year (every .28 s from 2017), the 'testing every year' marker; hidden before/after the scene
+    k = (t - (ty + .6)) / .28; vis = 1.0 if 0 <= k <= len(YEARS) - 1 and t < tc - .3 else 0.0
+    kk = min(max(k, 0.0), len(YEARS) - 1.0); j0 = int(kk); fr = kk - j0; j1 = min(j0 + 1, len(YEARS) - 1)
+    top = lambda j: (7.0 if isp(YEARS[j]) else .6) * (1.0)
+    x = ((YEARS[j0] - 2028) + (YEARS[j1] - YEARS[j0]) * fr) * .5
+    z = (top(j0) + (top(j1) - top(j0)) * fr) + .45 + 1.1 * 4 * fr * (1 - fr) + .0
+    cen[-1] = (x, 0, z); sc[-1] = (.34 * vis, .34 * vis, .34 * vis + 1e-4)
     return cen, sc
 
 # ---------- camera
@@ -152,7 +159,10 @@ def cam_pose(t):
     if d[0] == 'sq':
         if i == 0:  # hook: low push-in over the square, then rise
             u = sm2(t / max(.1, cue('sq_rise', 3.0)))
-            pos = (-3.0 + 3.0 * u, -7.2 + 1.5 * u - 0 * u, 1.3 + 8.5 * u); tgt = (0, 0 + 0.2 * (1 - u), .2); return pos, tgt, 30 + 8 * u
+            pos = (-3.0 + 3.0 * u, -7.2 + 1.5 * u - 0 * u, 1.3 + 8.5 * u); tgt = (0, 0 + 0.2 * (1 - u), .2)
+            v = min(1.0, max(0.0, (t - cue('sq_rise', 3.0)) / (10.0 - cue('sq_rise', 3.0))))    # slow orbit-and-dolly over the slab from the end of the rise to 10 s, back on the original pose at 10 s
+            sw = math.sin(math.pi * v); pos = (pos[0] + 3.0 * math.sin(2 * math.pi * v), pos[1] - .9 * sw, pos[2] - 1.6 * sw); tgt = (tgt[0] + .8 * math.sin(2 * math.pi * v), tgt[1], tgt[2])
+            return pos, tgt, 30 + 8 * u
         u = sm((t - ts) / 1.4)
         if t > cue('sq3', 1e9) - .0 and i == len(STAGES) - 1: return (-1.5 + 1.5 * sm((t - ts) / 4.0), -9.5, 8.5 + 1.2 * sm((t - ts) / 4.0)), (0, -1.0, .2), 34
         return (0, -8.0 + 1 * u, 13.5 - 1 * u), (0, 0, 0), 34
@@ -171,10 +181,10 @@ def cam_pose(t):
         return (-4.0 + u * 160.0, -5.2, 2.4 + 1.2 * u), (-1.5 + u * 160.0 + 10, 0, .1), 28
     if d[0] == 'yrs':     # one wide, nearly static shot: the whole number line 2017..2039 inside the safe zone, so every label sits on its pillar
         u = sm((t - ts) / max(1.0, w))
-        return (-.35 + .7 * u, -19.4 + 1.0 * u, 5.6), (0.0, 0, 3.0), 24
+        uu = (t - ts) / max(1.0, w); return (-.7 * math.cos(math.pi * uu) , -19.4 + 1.6 * sm(uu), 5.6 - .6 * sm(uu)), (0.0, 0, 3.0), 24
     if d[0] == 'cal':
         u = sm((t - ts) / 2.2)
-        return (-3.0 + 3.0 * u, -8.2 + 1.2 * u, 7.5 + 1.0 * u), (0, 0, 0), 33
+        return (-2.0 + 2.0 * u, -7.4 + .5 * u, 10.2 + 1.4 * u), (0, .3, 0), 27
     return (0, -8, 8), (0, 0, 0), 34
 
 # ---------- build the scene
@@ -207,7 +217,7 @@ def mat_vcol(name, rough=.82):
     return m
 cubes_me = make_cube_mesh('cubes', N); cubes_me.materials.append(mat_vcol('clay'))
 cubes = bpy.data.objects.new('cubes', cubes_me); sc.collection.objects.link(cubes)
-yrs_me = make_cube_mesh('yrs', len(YEARS)); yrs_me.materials.append(mat_vcol('yrs'))
+yrs_me = make_cube_mesh('yrs', len(YEARS) + 1); yrs_me.materials.append(mat_vcol('yrs'))
 yrs = bpy.data.objects.new('yrs', yrs_me); sc.collection.objects.link(yrs)
 
 # paper ground
@@ -263,7 +273,7 @@ def set_frame(f):
     yc, ys = yrs_state(t)
     yv = (yc[:, None, :] + T8[None, :, :] * ys[:, None, :]).astype(np.float32)
     yrs_me.vertices.foreach_set('co', yv.reshape(-1)); yrs_me.update()
-    yl = np.array([BRASS if isp(y) else GREY for y in YEARS]); yl = np.repeat(yl, 8, axis=0); yl = np.concatenate([yl, np.ones((yl.shape[0], 1))], axis=1).astype(np.float32)
+    yl = np.array([BRASS if isp(y) else GREY for y in YEARS] + [VERM]); yl = np.repeat(yl, 8, axis=0); yl = np.concatenate([yl, np.ones((yl.shape[0], 1))], axis=1).astype(np.float32)
     yrs_me.color_attributes['Col'].data.foreach_set('color', yl.reshape(-1))
     d = stage_desc(t)
     frame.hide_render = not (d == ('sq',) and t < cue('sq3', 1e9) + 6)

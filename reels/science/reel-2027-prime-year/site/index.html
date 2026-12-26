@@ -11,6 +11,7 @@ html,body{margin:0;background:#E8DBBC;overflow:hidden}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#E8DBBC;font-family:Inter,'Noto Sans Devanagari',sans-serif;color:var(--ink)}
 #vid{position:absolute;left:0;top:0;width:1080px;height:1920px}
 .abs{position:absolute}
+#scan{left:0;top:0;width:1080px;height:420px;background:linear-gradient(180deg,rgba(255,250,232,0) 0,rgba(255,250,232,.55) 50%,rgba(255,250,232,0) 100%);pointer-events:none;opacity:0}
 #topfade{left:0;top:0;width:1080px;height:700px;background:linear-gradient(180deg,rgba(232,219,188,.95) 0,rgba(232,219,188,.9) 52%,rgba(232,219,188,0) 100%)}
 #head{left:0;width:1080px;top:164px;text-align:center}
 #head .big{font-weight:800;font-size:236px;line-height:1;letter-spacing:-6px;color:var(--ink);text-shadow:0 4px 0 rgba(237,228,208,.9)}
@@ -40,6 +41,7 @@ html,body{margin:0;background:#E8DBBC;overflow:hidden}
 <div id="stage">
   <canvas id="vid" width="1080" height="1920"></canvas>
   <video id="v" muted playsinline preload="auto" style="display:none" src="scene.webm"></video>
+  <div id="scan" class="abs"></div>
   <div id="topfade" class="abs"></div>
   <div id="head" class="abs"></div>
   <div id="labs"></div>
@@ -136,8 +138,8 @@ window.__seek = function(t){
     var aL = sm((t-(C.line+1.2))/.4) * (1 - sm((t-(C.yrs-.5))/.3));
     lab('ln','b', '1 × 2027', aL, [.5,.58]);
     // year pillars
-    var yy = [['y2017','2017',''],['y2027','2027','b'],['y2029','2029','b'],['y2039','2039','']];
-    yy.forEach(function(q,i){ var a = sm((t-(C.yrs+.5+i*.5))/.35) * (1 - sm((t-(C.cal-.4))/.3)); var f=FL[q[0]]; if (f) lab(q[0],q[2],q[1], a, q[0]=='y2027' ? [.4,f[1]-.012] : q[0]=='y2029' ? [.6,f[1]-.012] : [f[0],f[1]-.012]); });
+    var yy = [['y2017','2017',''],['y2027','2027 ▸','b'],['y2029','◂ 2029','b'],['y2039','2039','']];
+    yy.forEach(function(q,i){ var a = sm((t-(C.yrs+.5+i*.5))/.35) * (1 - sm((t-(C.cal-.4))/.3)); var f=FL[q[0]]; if (f) lab(q[0],q[2],q[1], a, q[0]=='y2027' ? [f[0]-.075,f[1]-.012] : q[0]=='y2029' ? [f[0]+.062,f[1]-.012] : [f[0],f[1]-.012]); });
     var gp = [['gap1','10',0],['gap2','2 साल · जुड़वाँ',1.6],['gap3','10',2.6]];
     gp.forEach(function(q){ var a = sm((t-(C.yrs+1.2+q[2]))/.35) * (1 - sm((t-(C.cal-.4))/.3)); var g=FL[q[0]]; if (g) lab(q[0],'v',q[1], a, [q[0]=='gap2' ? .5 : g[0], .50]); });
     // calendar
@@ -154,6 +156,10 @@ window.__seek = function(t){
     $('tag').textContent = (t < C.endcard) ? 'गणित एनिमेशन · 2027 डिब्बों की असली गिनती' : '';
     $('tag').style.opacity = t < 1 ? 0 : .85;
     // captions
+    var IV = [[10.0, C.n2], [C.hold43, C.sq2], [C.yrs + 1.0, C.cal - .3], [C.cal + .9, C.sq3 - .3]], so = 0;
+    IV.forEach(function(v){ if (t >= v[0] && t < v[1]) so = Math.max(so, sm((t - v[0]) / .4) * (1 - sm((t - (v[1] - .3)) / .3))); });
+    $('scan').style.opacity = so; var ph = (t * .56) % 1;
+    $('scan').style.top = (180 + ph * 1000) + 'px';
     $('cap').style.background = (t < C.endcard - .2) ? 'rgba(14,24,36,.78)' : 'none';
     $('cap').innerHTML = (t < C.endcard - .2) ? CAP.html(t, capWords, { plain: true, fs: 38, width: 730, lines: 2, hi: '#FFD25A', ink: '#F7F1E1' }) : '';
     // end card
