@@ -100,3 +100,6 @@ Teko (Indian Type Foundry; latin + devanagari 600, 700): SIL OFL 1.1, vendored v
 Yatra One (Catharsis Fonts; latin + devanagari 400): SIL OFL 1.1, vendored via @fontsource on 1 Dec 2026 for reel-mahabharata-akshauhini.
 
 Khand (assets/fonts/khand/) — Copyright (c) 2014 Indian Type Foundry. SIL Open Font License 1.1. Vendored from @fontsource/khand (devanagari + latin, 600/700).
+
+== Rozha One (Devanagari + Latin display, OFL 1.1) — vendored from @fontsource/rozha-one for reel-quadrantids ==
+Copyright 2016 The Rozha One Project Authors (https://github.com/itfoundry/rozha). Licensed under the SIL Open Font License 1.1 (full text above).
