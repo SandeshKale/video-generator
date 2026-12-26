@@ -46,7 +46,7 @@ SWT = cue('sw', [a + (b - a) * i / len(SW) for i in range(len(SW))])
 for i, n in enumerate(SW): STAGES.append((('strip', n), SWT[i]))
 STAGES += [(('strip', 43), cue('hold43', gs('g6'))), (('sq',), cue('sq2', gs('g7') + .6)), (('line',), cue('line', gs('g8') + .8)),
            (('yrs',), cue('yrs', gs('g9') - .2)), (('cal',), cue('cal', gs('g10') + .1)), (('sq',), cue('sq3', gs('g11') + 1.2))]
-TRN = {('strip', 2): .9, ('strip', 3): .6, ('strip', 5): .6, ('strip', 7): .6}
+TRN = {('strip', 2): 1.0, ('strip', 3): .75, ('strip', 5): .65, ('strip', 7): .65}
 def trans_len(i):
     d = STAGES[i][0]
     if d[0] == 'strip' and d[1] in SW: return .22
@@ -57,7 +57,7 @@ def sm(x): x = min(1.0, max(0.0, x)); return x * x * (3 - 2 * x)
 def sm2(x): x = min(1.0, max(0.0, x)); return x * x * x * (x * (6 * x - 15) + 10)
 IDX = np.arange(N)
 RANK = ((IDX * 2654435761) % 4294967296) / 4294967296.0
-TEAL = np.array([.055, .43, .42]); VERM = np.array([.90, .30, .14]); BRASS = np.array([.80, .56, .13]); INK = np.array([.10, .15, .20]); GREY = np.array([.55, .53, .48])
+TEAL = np.array([.055, .43, .42]); MINT = np.array([.42, .78, .68]); VERM = np.array([.90, .30, .14]); BRASS = np.array([.80, .56, .13]); INK = np.array([.10, .15, .20]); GREY = np.array([.55, .53, .48])
 
 def strip_geom(n):
     k, r = N // n, N % n
@@ -66,12 +66,14 @@ def layout(desc):
     """-> centers (N,3), colors (N,3), size (N,)"""
     c = np.zeros((N, 3)); col = np.tile(TEAL, (N, 1)); sz = np.full(N, CS)
     if desc[0] == 'sq':
-        i = IDX[:2025]; c[i, 0] = (i % 45 - 22) * P; c[i, 1] = (i // 45 - 22) * P; c[i, 2] = CS / 2
+        i = IDX[:2025]; c[i, 0] = (i % 45 - 22) * P; c[i, 1] = (22 - i // 45) * P; c[i, 2] = CS / 2
         c[2025] = (-P / 2, 0, CS * 1.5); c[2026] = (P / 2, 0, CS * 1.5); col[2025:] = VERM
-    elif desc[0] == 'strip':
-        n = desc[1]; k, r, ps = strip_geom(n)
-        c[:, 0] = (IDX // n) * ps; c[:, 1] = (IDX % n - (n - 1) / 2.0) * ps; sz[:] = CS * ps / P
-        c[:, 2] = sz / 2; col[n * k:] = VERM
+    elif desc[0] == 'strip':      # deal the reading order into groups of n: alternate group tint; the r cubes that are left over slide to a tray in front
+        n = desc[1]; q = N // n; nl = N - n * q; i = IDX
+        c[:, 0] = (i % 45 - 22) * P; c[:, 1] = (22 - i // 45) * P; c[:, 2] = CS / 2
+        col = np.where(((i // n) % 2 == 0)[:, None], TEAL, MINT)
+        lo = i >= n * q; j = i[lo] - n * q
+        c[lo, 0] = (j - (nl - 1) / 2.0) * P * 2.3; c[lo, 1] = -6.6; col[lo] = VERM; sz[lo] = CS * 1.9; c[lo, 2] = sz[lo] / 2     # tray cubes are drawn 1.9x so the count can be read; labelled on screen
     elif desc[0] == 'line':
         ps = P; c[:, 0] = IDX * ps - 4.0; c[:, 1] = 0; c[:, 2] = CS / 2; col[:] = BRASS
     elif desc[0] == 'cal':   # 73 columns x 5 rows = 365 cubes; the rest sink into the paper
@@ -83,6 +85,8 @@ def layout(desc):
     return c, col, sz
 
 def state(t):
+    c, col, sz = state0(t); return wave(t, c), col, sz
+def state0(t):
     """cube centres/colours/sizes at time t."""
     i = 0
     for k, (d, ts) in enumerate(STAGES):
@@ -94,11 +98,22 @@ def state(t):
     if i == 0 or u >= 1.0: return cur
     prev = layout(STAGES[i - 1][0])
     ui = np.clip(u * 1.6 - RANK * .6, 0, 1); ui = ui * ui * (3 - 2 * ui)
-    c = prev[0] + (cur[0] - prev[0]) * ui[:, None]
+    c = (prev[0] + (cur[0] - prev[0]) * ui[:, None]).copy()
     c[:, 2] += np.sin(np.pi * ui) * (.5 + 1.2 * RANK) * (1.0 if STAGES[i][0][0] != 'strip' or STAGES[i][0][1] in (2, 3, 5, 7) else .25)
     col = prev[1] + (cur[1] - prev[1]) * ui[:, None]
     sz = prev[2] + (cur[2] - prev[2]) * ui
     return c, col, sz
+
+def wave(t, c):
+    """a lifting wave sweeps the reading order (= 'dealing' into groups of n) at the start of the hand-picked row trials"""
+    i = 0
+    for k, (d, ts) in enumerate(STAGES):
+        if t >= ts: i = k
+    d, ts = STAGES[i]
+    if d[0] == 'strip' and d[1] in (2, 3, 5, 7):
+        n = d[1]; lo = IDX >= n * (N // n); f = (t - ts - .1) * 1.6; x = (f - IDX / float(N)) / .16
+        c = c.copy(); c[:, 2] += np.where(lo, 0.0, .30 * np.sin(np.pi * np.clip(x, 0, 1)) ** 2)
+    return c
 
 # ---------- year pillars (number line 2017..2039), one more mesh
 YEARS = list(range(2017, 2040))
@@ -131,17 +146,15 @@ def cam_pose(t):
         if t > cue('sq3', 1e9) - .0 and i == len(STAGES) - 1: return (-1.5 + 1.5 * sm((t - ts) / 4.0), -9.5, 8.5 + 1.2 * sm((t - ts) / 4.0)), (0, -1.0, .2), 34
         return (0, -8.0 + 1 * u, 13.5 - 1 * u), (0, 0, 0), 34
     if d[0] == 'strip':
-        n = d[1]; k, r, ps = strip_geom(n); xe = k * ps; ylen = n * ps
-        if n in SW:     # overview, fixed framing that fits the whole strip
-            span = max(xe, ylen) + 2.0; ex = xe / 2
-            return (ex, -span * .42 - 1.0, span * .62 + 2.0), (ex, 0, 0), 32
-        # sweep along the strip then settle on the leftover column
-        sw = min(w * .62, 1.45) if n <= 3 else min(w * .55, 1.5)
-        u = sm2((t - ts) / max(.6, sw))
-        xf = xe * u; dist = 3.4 + 2.4 * ps / P
-        px = xf - 1.6 * (1 - u); tx = xf + .6
-        if n >= 5: dist = 4.2 + n * .12
-        return (px + 0.2 * (1 - u), -dist, dist * .72), (tx, 0, 0), 36
+        n = d[1]
+        if n in SW and n != 43: return (0.0, -10.8, 14.0), (0.0, -.8, 0.0), 33
+        if n == 43:
+            u = sm((t - ts) / max(1.0, w)); return (0.0, -10.8 + 2.4 * u, 14.0 - 6.6 * u), (0.0, -.8 - 1.6 * u, 0.0), 33 + 2 * u
+        u = sm2((t - ts) / max(.6, w))
+        if n == 2: return (-5.5 + 11.0 * u, -11.5, 12.5 - 1.0 * u), (0.0, -1.2, 0.0), 34
+        if n == 3: return (0.0, -12.5 + 2.5 * u, 15.0 - 5.5 * u), (0.0, -1.8 - 1.0 * u, 0.0), 34
+        if n == 5: return (3.2 - 3.2 * u, -10.5 + 2.2 * u, 9.0 - 4.2 * u), (0.0, -3.0 - 1.2 * u, .2), 36
+        return (5.5 - 11.0 * u, -11.5, 12.5 - 1.0 * u), (0.0, -1.2, 0.0), 34
     if d[0] == 'line':
         u = sm2((t - ts) / max(.8, w))
         return (-4.0 + u * 160.0, -5.2, 2.4 + 1.2 * u), (-1.5 + u * 160.0 + 10, 0, .1), 28
@@ -217,7 +230,7 @@ def world_pts(t, c, i_stage_desc):
     pts['sqcorner'] = Vector((22 * P, -22 * P, CS))
     d = i_stage_desc
     if d[0] == 'strip':
-        k, r, ps = strip_geom(d[1]); pts['end'] = Vector((k * ps, 0, ps * 1.6 + .25)); pts['start'] = Vector((0, 0, ps * 2))
+        pts['end'] = Vector((0, -6.6, 1.05))
     for j, y in enumerate(YEARS):
         if isp(y): pts['y%d' % y] = Vector(((y - 2028) * .62, 0, 2.9))
     pts['gap1'] = Vector((((2017 + 2027) / 2 - 2028) * .62, 0, 2.9)); pts['gap2'] = Vector((((2027 + 2029) / 2 - 2028) * .62, 0, 2.9)); pts['gap3'] = Vector((((2029 + 2039) / 2 - 2028) * .62, 0, 2.9))

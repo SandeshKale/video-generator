@@ -1,11 +1,11 @@
 {
- "lufs": -14.02,
- "true_peak": -0.87,
+ "lufs": -14.06,
+ "true_peak": -1.5,
  "voice_over_rest_db": {
-  "median": 19.8,
-  "p10": 16.3,
-  "min": 10.2,
-  "n": 190
+  "median": 19.6,
+  "p10": 16.4,
+  "min": 10.7,
+  "n": 187
  },
  "sfx_events": 42,
  "music": "one continuous synth score (drone + pulse + gap-only flute), fog-air bed synthesized (no Openverse audio used)",

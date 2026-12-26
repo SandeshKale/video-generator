@@ -72,8 +72,8 @@ var HEAD = {
  g1: '<div class="big">2027</div><div class="t" style="font-size:58px;margin-top:6px">ऐसा साल, जिसे कोई नंबर<br><span class="hi">बराबर बाँट नहीं</span> सकता</div><div class="s" style="font-family:\'DM Mono\',monospace;font-weight:500;font-size:36px;letter-spacing:3px;margin-top:22px">1 जनवरी 2027 · शुक्रवार</div>',
  g2: '<div class="t">पिछला साल: <span class="tl">45 × 45</span> = 2025</div><div class="s">पूरा चौकोर, एक भी डिब्बा फ़ालतू नहीं</div>',
  g3: '<div class="t">2027 = 2025 + <span class="hi">2</span></div><div class="s">दो डिब्बे ऊपर से बच गए</div>',
- g4a: '<div class="t">पंक्तियों में सजाकर देखो</div><div class="s">हर बार कितने बचे?</div>',
- g4b: '<div class="t">पंक्तियों में सजाकर देखो</div><div class="s">हर बार कितने बचे?</div>',
+ g4a: '<div class="t">समूहों में बाँटकर देखो</div><div class="s">हर बार कितने बचे?</div>',
+ g4b: '<div class="t">समूहों में बाँटकर देखो</div><div class="s">हर बार कितने बचे?</div>',
  g5: '<div class="t">11 से 43 तक…</div><div class="s">हर बार कुछ <span class="hi">बच जाता</span> है</div>',
  g6: '<div class="t"><span class="hi">14</span> अभाज्य अंक आज़माए</div><div class="s">एक भी बराबर नहीं बाँटता</div>',
  g7: '<div class="t">45 पर रुकना काफ़ी क्यों?</div><div class="s">क्योंकि 45 × 45 = 2025 पहले ही आ गया</div>',
@@ -125,10 +125,10 @@ window.__seek = function(t){
     var sel = -1; for (var i=0;i<4;i++) if (t >= STAGET[i]) sel = i;
     var inHand = sel >= 0 && t < C.sw[0];
     var tnext = sel>=0 && sel<3 ? STAGET[sel+1] : C.sw[0];
-    var aR = inHand ? sm((t-(STAGET[sel]+.9))/.3) * (1 - sm((t-(tnext-.25))/.25)) : 0;
-    lab('rem','v', inHand ? ('बचे: '+REM[sel]) : '', aR, FL.end);
+    var aR = inHand ? sm((t-(STAGET[sel]+.8))/.3) * (1 - sm((t-(tnext-.25))/.25)) : 0;
+    lab('rem','v', inHand ? (PR[sel]+' के समूह · बचे: '+REM[sel]) : '', aR, FL.end);
     var aH = t >= C.hold43 && t < C.sq2 ? sm((t-C.hold43-.5)/.3)*(1-sm((t-(C.sq2-.35))/.3)) : 0;
-    lab('r43','v', 'बचे: 6', aH, FL.end);
+    lab('r43','v', '43 के समूह · बचे: 6', aH, FL.end);
     // 45x45 square again + line
     var aS2 = sm((t-(C.sq2+1.0))/.3) * (1 - sm((t-(C.line-.3))/.3));
     lab('s2','b', '45 × 45 = 2025', aS2, FL.sq);

@@ -2,3 +2,4 @@ audio/takes/
 audio/*.wav
 node_modules/
 *.log
+site/scene.webm
