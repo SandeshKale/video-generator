@@ -18,7 +18,7 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - motion-visual: open blockers/lessons on 27 different reels
 - voice: open blockers/lessons on 19 different reels
 - text-layout: open blockers/lessons on 12 different reels
-- motion-visual: 70 fix/re-render commits across 22 branches
+- motion-visual: 71 fix/re-render commits across 22 branches
 - audio-mix: 45 fix/re-render commits across 20 branches
 
 ## Rules and decisions that CLAUDE.md on this checkout does not have
@@ -46,7 +46,7 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 
 ## Latest blockers and open questions (one per reel)
 - Voice/script re-take (g2, g7, g8): add a line tying the collision to the neutron rain, give "पर बहस जारी है" an antecedent ("सोने के स्रोत पर बहस … [e6a719ce6a04] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
-- Voice: Whisper garbles - सबाज्य (अभाज्य, 34.6 s), गिब्बा (17.3 s), बज गए (12.8 s), जुदमा (42.3 s), चौड़ा (26.4 s). Re-take g8 first; a Hindi speaker … [d9615f8ed742] 2026-12-26 qa/scorecard.md @reel-2027-prime-year
+- Motion 6: 10-15 s, 25-30 s, 42-46.7 s are near-static. Continuous Blender camera moves; push in on the two cubes at 2-4 s. [e2294fa7d033] 2026-12-26 qa/scorecard.md @reel-2027-prime-year
 - Final 60 s cut is ready; a listen and an offset check are still owed before posting. [db708ee70391] 2026-12-26 session …qu8ofj
 - Compare with your own brief (not reachable from here). Release-day web check: no review or box-office figure is used. [e3ff4bf497d1] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 - Owed clip, shot01: a calendar that visibly flips (prompt in `qa/reroll-prompts.md`) would lift Hook to 8. Optional: shot08 as lamps in a dim corridor. [dc51741e2d28] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
@@ -54,4 +54,4 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - AI-video disclosure is on screen, in the caption and in the YouTube altered-content answer. [7619064a4340] 2026-12-25 qa/scorecard.md @reel-govardhan-clips-25dec
 - RAPP-8 reel: user to listen to the hook (0-8 s) and CTA (52-57 s); shot01 needs a re-roll. [7dcc602766f6] 2026-12-25 session …61MRcn
 
-_Store: 264 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
+_Store: 271 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._

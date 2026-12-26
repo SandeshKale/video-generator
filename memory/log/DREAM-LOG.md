@@ -1,5 +1,24 @@
 # Dream log (newest first)
 
+## 2026-12-26 18:07 UTC (as of 2026-12-26)
+Read 110 documents (33 other branches), 2 inbox notes; 239 records extracted.
+- Added: 7
+  - [6541a7ab7161] blocker: Realism 6: the settled 45x45 square is wavy and reads as cloth. Flatten it in blender/scene.py, …
+  - [e2294fa7d033] blocker: Motion 6: 10-15 s, 25-30 s, 42-46.7 s are near-static. Continuous Blender camera moves; push in on …
+  - [361e62dc2ca2] blocker: Voice 6: pauses of 1.27 s (16.66-17.92), 0.85 s (20.58-21.43), 0.76 s (53 s); g4b take ratio 80 …
+  - [73263a7bdec0] blocker: Story 7: g2 never says one box is one unit ("2027 साल, 2027 डिब्बे"); twin-prime headline arrives …
+  - [be27a76e7d7c] blocker: Hook 7: same headline and square for about 5 s; leftover cubes tiny after 2 s.
+  - [7db1caaed235] blocker: Third fix pass is pushed and still not shippable (only Mix passes); the owner has to choose a …
+  - [9694d535d5ed] lesson: Take caption timing from the recogniser's word times: estimated timing had ended every caption at …
+- Superseded: 7
+  - [137e1f52f3fd] blocker: Motion: rotate-only slab, near-static pillars (41-44.6 s), near-blank 37.3-38.5 s, 73 columns not … — fixed in the third pass, per the 26 Dec scorecard; remaining defects are recorded by that scorecard
+  - [4e611c84619f] blocker: Polish: the '7' caption appears ~22.0 s while the screen shows 5 x 405; end-card cross-fade double … — fixed in the third pass, per the 26 Dec scorecard; remaining defects are recorded by that scorecard
+  - [859b625f6a25] blocker: "14 अभाज्य अंक" (spoken g6 + headline 25-27 s): should be "संख्याएँ" (re-take g6). — fixed in the third pass, per the 26 Dec scorecard; remaining defects are recorded by that scorecard
+  - [b179b3ed026c] blocker: Story: never says why only primes are tried. Add in g5/g6 and on screen: "बाक़ी नंबर इन्हीं से बनते … — fixed in the third pass, per the 26 Dec scorecard; remaining defects are recorded by that scorecard
+  - [ba5355c33c2d] blocker: Motion/Realism: 11-43 sweep (23.8-26.6 s) churns as clouds, leftovers crowd; re-render so cubes … — fixed in the third pass, per the 26 Dec scorecard; remaining defects are recorded by that scorecard
+  - [d9615f8ed742] blocker: Voice: Whisper garbles - सबाज्य (अभाज्य, 34.6 s), गिब्बा (17.3 s), बज गए (12.8 s), जुदमा (42.3 s), … — fixed in the third pass, per the 26 Dec scorecard; remaining defects are recorded by that scorecard
+  - [1df51b06cc45] blocker: Second fix pass is pushed but not shippable: only Hook and Mix reach 8; needs a voice re-take and a … — replaced by the third-pass status
+
 ## 2026-12-26 12:07 UTC (as of 2026-12-26)
 Read 110 documents (33 other branches), 3 inbox notes; 240 records extracted.
 - Added: 10

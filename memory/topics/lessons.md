@@ -61,6 +61,7 @@
 - the first scene-9 layout let the roll plate cover the panel labels (found only on the final-MP4 frame, the lint cannot see roll sprites): check each scene's top plate against the content below it on frames. [c8f4d3e433b1] 2026-12-05 CLAUDE.md
 - pip `bpy` 5.3 needs python 3.13 (`/usr/bin/python3`; the default `python3` is 3.11 with torch); `playwright` pinned by `bun install` expects chromium-headless-shell revision 1194, the box has 1243 (symlink … [d042a72932f6] 2026-12-05 CLAUDE.md
 - `scripts/render.mjs` serves only the GIF's own folder, so `../assets/fonts` URLs 404, the font promise never settles and `__ready` hangs (the first render also showed serif fallbacks). `build.mjs` now copies the fonts into `./fonts/` and `app.js` sets `__ready` after … [f3b41e8a5a5d] 2026-12-05 CLAUDE.md
+- Take caption timing from the recogniser's word times: estimated timing had ended every caption at about 64% of its speech. [9694d535d5ed] 2026-12-26 session …Es8f3o
 - Creator's best-received vertical reel (reel-04-shot-right-now): one honest physical idea per scene, truth labels on non-real-time views, a live through-line, a hook composed in frame 0, bespoke object per scene. [5981f3b800bb] 2026-10-20 CLAUDE.md
 
 ## voice
