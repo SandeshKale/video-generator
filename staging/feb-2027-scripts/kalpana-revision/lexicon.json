@@ -1,0 +1,34 @@
+{
+ "note": "S6 static: each spoken form must appear in B exactly; forbid lists wrong spellings. roman = string the English-forced Whisper check (T4) should hear.",
+ "terms": [
+  {
+   "spoken": "कल्पना चावला",
+   "roman": "kalpana"
+  },
+  {
+   "spoken": "करनाल",
+   "roman": "karnal"
+  },
+  {
+   "spoken": "उन्नीस नवंबर उन्नीस सौ सत्तानवे"
+  },
+  {
+   "spoken": "कोलंबिया",
+   "roman": "columbia"
+  },
+  {
+   "spoken": "सोलह जनवरी दो हज़ार तीन"
+  },
+  {
+   "spoken": "चौबीस साल"
+  },
+  {
+   "spoken": "नर्डलॉजिक",
+   "roman": "nerd",
+   "forbid": [
+    "नर्डलोजिक",
+    "नर्ड लॉजिक"
+   ]
+  }
+ ]
+}

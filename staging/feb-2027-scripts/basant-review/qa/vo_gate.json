@@ -1,0 +1,283 @@
+{
+ "static": {
+  "S1_words": {
+   "ok": true,
+   "value": 159,
+   "limit": 165
+  },
+  "S2_speed": {
+   "ok": true,
+   "bad": []
+  },
+  "S3_spelled": {
+   "ok": true,
+   "bad": []
+  },
+  "S4_pace": {
+   "ok": true,
+   "groups": {
+    "g1": {
+     "ok": true,
+     "words": 12,
+     "window": [
+      0.0,
+      4.34
+     ],
+     "wps": 3.01
+    },
+    "g2": {
+     "ok": true,
+     "words": 13,
+     "window": [
+      4.34,
+      9.01
+     ],
+     "wps": 3.01
+    },
+    "g3": {
+     "ok": true,
+     "words": 20,
+     "window": [
+      9.01,
+      15.97
+     ],
+     "wps": 3.03
+    },
+    "g4": {
+     "ok": true,
+     "words": 19,
+     "window": [
+      15.97,
+      22.61
+     ],
+     "wps": 3.02
+    },
+    "g5": {
+     "ok": true,
+     "words": 15,
+     "window": [
+      22.61,
+      27.94
+     ],
+     "wps": 3.01
+    },
+    "g6": {
+     "ok": true,
+     "words": 13,
+     "window": [
+      27.94,
+      32.6
+     ],
+     "wps": 3.02
+    },
+    "g7": {
+     "ok": true,
+     "words": 10,
+     "window": [
+      32.6,
+      36.29
+     ],
+     "wps": 2.99
+    },
+    "g8": {
+     "ok": true,
+     "words": 14,
+     "window": [
+      36.29,
+      41.28
+     ],
+     "wps": 3.02
+    },
+    "g9": {
+     "ok": true,
+     "words": 18,
+     "window": [
+      41.28,
+      47.59
+     ],
+     "wps": 3.02
+    },
+    "g10": {
+     "ok": true,
+     "words": 11,
+     "window": [
+      47.59,
+      51.6
+     ],
+     "wps": 3.01
+    },
+    "g11": {
+     "ok": true,
+     "words": 14,
+     "window": [
+      51.6,
+      56.6
+     ],
+     "wps": 3.01
+    }
+   }
+  },
+  "S5_windows": {
+   "ok": true,
+   "last_end": 56.6,
+   "end_limit": 57.0
+  },
+  "S6_lexicon": {
+   "ok": true,
+   "missing": [],
+   "forbidden_found": [],
+   "terms": 1
+  },
+  "S7_hedge": {
+   "ok": true,
+   "bad": [],
+   "hedged": []
+  },
+  "S8_screen": {
+   "ok": false,
+   "bad": [
+    "s1:Tonight",
+    "s1:s",
+    "s1:brightest",
+    "s1:star",
+    "s1:is",
+    "s1:not",
+    "s1:a",
+    "s1:star",
+    "s1:at",
+    "s1:all",
+    "s2:It",
+    "s2:is",
+    "s2:Guru",
+    "s2:Jupiter",
+    "s2:And",
+    "s2:tomorrow",
+    "s2:February",
+    "s2:is",
+    "s2:Basant",
+    "s2:Panchami",
+    "s3:On",
+    "s3:the",
+    "s3:night",
+    "s3:of",
+    "s3:to",
+    "s3:February",
+    "s3:Earth",
+    "s3:sits",
+    "s3:between",
+    "s3:the",
+    "s3:Sun",
+    "s3:and",
+    "s3:Jupiter",
+    "s3:so",
+    "s3:Jupiter",
+    "s3:is",
+    "s3:closest",
+    "s3:to",
+    "s3:us",
+    "s4:The",
+    "s4:distance",
+    "s4:About",
+    "s4:crore",
+    "s4:kilometres",
+    "s5:The",
+    "s5:light",
+    "s5:you",
+    "s5:see",
+    "s5:left",
+    "s5:Jupiter",
+    "s5:minutes",
+    "s5:ago",
+    "s6:And",
+    "s6:the",
+    "s6:size",
+    "s6:About",
+    "s6:times",
+    "s6:wider",
+    "s6:than",
+    "s6:Earth",
+    "s7:Around",
+    "s7:Earths",
+    "s7:would",
+    "s7:fit",
+    "s7:inside",
+    "s7:it",
+    "s8:It",
+    "s8:rises",
+    "s8:in",
+    "s8:the",
+    "s8:east",
+    "s8:at",
+    "s8:sunset",
+    "s8:and",
+    "s8:stands",
+    "s8:highest",
+    "s8:around",
+    "s8:midnight",
+    "s9:The",
+    "s9:brightest",
+    "s9:one",
+    "s9:that",
+    "s9:does",
+    "s9:not",
+    "s9:twinkle",
+    "s9:is",
+    "s9:Jupiter",
+    "s10:With",
+    "s10:binoculars",
+    "s10:you",
+    "s10:may",
+    "s10:see",
+    "s10:its",
+    "s10:four",
+    "s10:big",
+    "s10:moons",
+    "s10:the",
+    "s10:ones",
+    "s10:Galileo",
+    "s10:saw",
+    "s11:In",
+    "s11:astrology",
+    "s11:Guru",
+    "s11:is",
+    "s11:considered",
+    "s11:the",
+    "s11:giver",
+    "s11:of",
+    "s11:knowledge",
+    "s11:and",
+    "s11:Basant",
+    "s11:Panchami",
+    "s11:is",
+    "s11:the",
+    "s11:day",
+    "s11:of",
+    "s11:knowledge",
+    "s12:So",
+    "s12:tonight",
+    "s12:take",
+    "s12:your",
+    "s12:chai",
+    "s12:to",
+    "s12:the",
+    "s12:roof",
+    "s12:and",
+    "s12:look",
+    "s12:up",
+    "s13:For",
+    "s13:more",
+    "s13:sky",
+    "s13:secrets",
+    "s13:like",
+    "s13:share",
+    "s13:and",
+    "s13:subscribe",
+    "s13:to",
+    "s13:nerdlogic"
+   ]
+  },
+  "S9_cta": {
+   "ok": true
+  }
+ }
+}
