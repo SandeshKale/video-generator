@@ -112,3 +112,7 @@ Calendar cards enlarged and the strips moved down so the empty band above the di
 | Polish | 7-8 | 8 (small type and slips fixed, band filled in the two calendar scenes, one collision fixed; hero visuals in the other scenes are still top-weighted) |
 | Realism | 6-7 | 6-7 (unchanged: two generic AI clips) |
 Verdict: still **not shippable**: Realism is below 8 and only new clips for shots 15 and 20 can lift it. No human has listened.
+
+## Round 8 (26 Dec 2026): figures re-checked against TTD's own press site (see `research/ttd-verification-2026-12-26.md`)
+Confirmed on news.tirumala.org (tier A): 20-29 Dec; e-DIP 1-5 Dec, allotment 7 Dec 3 PM; tokens only for 20-21 Dec; 22-29 Dec free Sarva Darshan without token; 33 lakh registrations; 8.34 lakh target; VIP break cancelled 19-29 Dec. **Not** found on TTD pages: the 1.59 lakh token total and the app / website / WhatsApp split (still tier B/C, labelled). No on-screen or spoken figure needed a change; no re-render; scores unchanged (Hook 8, Story 8, Motion 8, Voice 8, Mix 9, Polish 8, Realism 6-7).
+New for the publish decision: TTD's own 25 Dec release reports ~48 h waits and asks families with children and elderly to postpone; a caption note is suggested there. Verdict unchanged: **not shippable** (Realism: shots 15 and 20 owed; per-author credits unresolved).

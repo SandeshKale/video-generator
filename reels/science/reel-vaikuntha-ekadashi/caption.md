@@ -40,12 +40,13 @@ Like · Share · Subscribe — nerdlogic.co
 | #nerdlogic | brand | the account's own tag |
 
 ## Sources — paste as the FIRST COMMENT
-Numbers were read as web-search snippets of the reports below (the TTD site and news sites could not be opened from the build environment), so treat them as **tier B/C and re-check on 19 Dec**.
+**Re-checked on TTD's own press site (news.tirumala.org) on 26 Dec 2026 (tier A):** the ten-day Vaikunta Dwara darshan 20-29 Dec; e-DIP registration 1 Dec 10 AM to 5 Dec 5 PM and allotment on 7 Dec 3 PM; 20-21 Dec only e-DIP-selected devotees with slotted darshan; 22-29 Dec Free Sarva Darshan without token on all eight days; VIP Break Darshan cancelled 19-29 Dec; **33 lakh e-DIP registrations**; target of **8.34 lakh devotees** (7.83 lakh last year). Releases: "Vaikuntha Dwara Darshan tickets and tokens release schedule" (27 Nov 2026) and "TTD completes arrangements for Vaikunta Dwara Darshan" (15 Dec 2026). **Not found on TTD's pages:** the 1.59 lakh token total and the app / website / WhatsApp split (21.35 lakh / 11.66 lakh / 2,701): those two stay tier B/C (news reports) and are labelled as such. Details: `research/ttd-verification-2026-12-26.md`.
+The remaining numbers below were first read as web-search snippets, so the ones marked tier B/C there are still **not** confirmed by TTD.
 1. TTD (Tirumala Tirupati Devasthanams) e-DIP announcements and the ttdevasthanams.ap.gov.in / ttdseva.org notices: Vaikuntha Ekadashi 20 Dec 2026, Vaikunta Dwara darshan 20-29 Dec, e-DIP registration 1-5 Dec, results 7 Dec 3 PM IST.
 2. News reports (Hans India, Hindutone and others) on the e-DIP result: 33 lakh+ registrations (about 21.35 lakh app, 11.66 lakh website, 2,701 WhatsApp), about 1.59 lakh free darshan tokens, tokens for 20-21 Dec only, Rs 300 / VIP break darshan cancelled on those days, Sarva Darshan without tokens for 22-29 Dec.
 3. **Our maths:** 33,00,000 / 1,59,000 = 20.75 (about 1 in 21); 1 / 20.75 = 4.8%. **Our assumption:** each registration is one person; this is the average odds of a token, not of darshan.
 4. **Not used on purpose:** a day-by-day token split (sources disagree). The reel shows only the total.
-5. The TTD plan of about 8.34 lakh devotees over the ten days (Deccan Chronicle, 18 Nov) is a reported figure (tier C), shown as "TTD की योजना".
+5. The TTD target of 8.34 lakh devotees over the ten days is now confirmed on TTD's own release of 15 Dec 2026 (tier A; it is a target, not a count), shown as "TTD की योजना".
 The gopuram clips are **not** the Vaikunta Dwara (no openly licensed photo of the Dwara was found); the Dwara is named only in the voice-over.
 
 ## Image and footage credits
