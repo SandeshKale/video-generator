@@ -10,15 +10,21 @@ HERE = os.path.dirname(os.path.abspath(__file__)) + '/..'
 W, H, FPS = 1080, 1920, 30
 SCENES = [  # (scene id, clip, dolly direction, people-in-frame?)
     ('s01', 'shot01', +1, False), ('s02', 'shot02', -1, False), ('s03', 'shot05-reroll', +1, True), ('s04', 'shot03', -1, True),
-    ('s05', 'shot04', +1, True), ('s06', 'shot06', -1, False), ('s07', 'shot08-reroll3', +1, True), ('s08', 'shot07', -1, False),
+    ('s05', 'shot04', +1, True), ('s06', 'shot06', -1, False),
+    ('s11', 'shot11', +1, True), ('s08', 'shot07', -1, False), ('s07', 'shot08-reroll3', +1, True),   # pre-events (27th) before the wedding (28th)
     ('s09', 'shot10', +1, False), ('s10', 'shot09-reroll', -1, True)]
+N = len(SCENES)
+# which text pages (scene id of the asset, page numbers) each scene shows, when it differs from its own id
+PAGE_SRC = {'s11': ('s08', [1]), 's08': ('s08', [2])}
+# clips of which only a clean part is used, slowed to fill the scene: from 3.6 s on, shot11 grows a second, pin-like ring
+CLIP_USE = {'shot11': 3.42}
 # reading windows (local seconds) for each page; the last page holds to the end of the scene
 PAGE_T = {'s01': [(.75, 99)], 's02': [(.45, 99)], 's03': [(.45, 2.75), (2.75, 99)], 's04': [(.45, 2.25), (2.25, 99)],
-          's05': [(.45, 2.25), (2.25, 99)], 's06': [(.45, 99)], 's07': [(.45, 99)], 's08': [(.45, 3.0), (3.0, 99)],
+          's05': [(.45, 2.25), (2.25, 99)], 's06': [(.45, 99)], 's07': [(.45, 99)], 's08': [(.45, 99)], 's11': [(.4, 99)],
           's09': [(.45, 99)], 's10': [(.45, 99)]}
 def page_windows(sid, si, L):
     # a scene's last page clears before the dissolve, so two scenes' text never overprint; the final scene holds to the end
-    return [(a, b if b < 90 else (L - .28 if si < 9 else 99)) for a, b in PAGE_T[sid]]
+    return [(a, b if b < 90 else (L - .28 if si < N - 1 else 99)) for a, b in PAGE_T[sid]]
 ease = lambda x: 1 - (1 - np.clip(x, 0, 1)) ** 3
 smooth = lambda x: (lambda c: c * c * (3 - 2 * c))(np.clip(x, 0, 1))
 def load(p): return np.asarray(Image.open(p).convert('RGBA')).astype(np.float32) / 255.0
@@ -104,17 +110,20 @@ def scene_frame(si, j, A, src, cache):
     rng = np.random.RandomState(1000 * si + j)
     f = f * VIG
     # warm halo behind the text block while a page is up
-    meta = A.meta[sid]
+    src_id, page_nos = PAGE_SRC.get(sid, (sid, None))
+    meta = A.meta[src_id]
+    if page_nos is None: page_nos = [p['page'] for p in meta['pages']]
+    mpages = [meta['pages'][n - 1] for n in page_nos]
     pages = page_windows(sid, si, L); cur = None
     for k, (a0, b0) in enumerate(pages):
         if a0 <= t < min(b0, L + 1): cur = k
     if cur is not None:
-        p = meta['pages'][cur]; a0 = pages[cur][0]; g = ease((t - a0) / .9) * (.55 + .06 * math.sin(t * 2.1))
+        p = mpages[cur]; a0 = pages[cur][0]; g = ease((t - a0) / .9) * (.55 + .06 * math.sin(t * 2.1))
         x0, y0, x1, y1 = p['plate']; gh = A.spr['glow'].resize((int((x1 - x0) * 1.5), int((y1 - y0) * 1.9)), Image.BILINEAR)
         ga = np.asarray(gh).astype(np.float32) / 255.0; ga[..., 3] *= .38 * g
         over(f, ga, int((x0 + x1) / 2 - gh.width / 2), int((y0 + y1) / 2 - gh.height / 2))
     # toran drops in and settles as a damped pendulum
-    if meta['toran']:
+    if meta['toran'] and sid != 's11':
         tt = t - .25
         if tt > 0:
             e = ease(tt / 1.0); drop = -46 * (1 - e); th = 1.7 * math.exp(-tt / 1.7) * math.sin(2 * math.pi * tt / 2.6)
@@ -123,7 +132,7 @@ def scene_frame(si, j, A, src, cache):
     draw_petals(f, cache['petals'][si], t, A, False)
     for k, (a0, b0) in enumerate(pages):
         if t < a0 - .01 or t > min(b0, 1e9) + .01: continue
-        plate, text, p = A.page[(sid, k + 1)]; cx, cy, cw, ch = p['clip']
+        plate, text, p = A.page[(src_id, page_nos[k])]; cx, cy, cw, ch = p['clip']
         e = ease((t - a0) / .42); out_t = (t - (b0 - .22)) / .22 if b0 < 90 else 0
         out = smooth(out_t); alpha = e * (1 - out); dy = 34 * (1 - e) - 12 * out
         if alpha <= 0: continue
@@ -148,8 +157,12 @@ def scene_frame(si, j, A, src, cache):
     draw_petals(f, cache['petals'][si], t, A, True)
     return f
 
-def decoder(path, j0, n, w_in, h_in):
-    cmd = ['ffmpeg', '-v', 'error', '-ss', f'{j0 / FPS:.4f}', '-i', path, '-an', '-vf', f'framerate=fps={FPS}', '-frames:v', str(n), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
+def decoder(path, j0, n, w_in, h_in, use=None, scene_len=None):
+    head, vf = ['-ss', f'{j0 / FPS:.4f}'], f'framerate=fps={FPS}'
+    if use:                                               # clean window only, slowed to the scene length (frame blend, no motion synthesis)
+        speed = min(1.0, use / scene_len); ss = j0 / FPS * speed
+        head, vf = ['-ss', f'{ss:.4f}', '-t', f'{use - ss:.4f}'], f'setpts=(PTS-STARTPTS)/{speed:.5f},framerate=fps={FPS}'
+    cmd = ['ffmpeg', '-v', 'error', *head, '-i', path, '-an', '-vf', vf, '-frames:v', str(n), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
     pr = subprocess.Popen(cmd, stdout=subprocess.PIPE); size = w_in * h_in * 3; last = None
     def gen():
         nonlocal last
@@ -167,7 +180,7 @@ def render_range(args, f0, f1, outpath, still_times=None):
     tm = json.load(open(args.timing)); A = Assets()
     S = [round(s * FPS) for s in tm['starts']]; E = [round(e * FPS) for e in tm['ends']]; total = round(tm['total_sec'] * FPS)
     cache = {'timing': tm, 'petals': [petal_field(sc[0], 77 + i * 13, sc[3]) for i, sc in enumerate(SCENES)]}
-    dims = {si: probe(f'{args.clips}/{SCENES[si][1]}.mp4') for si in range(10)}
+    dims = {si: probe(f'{args.clips}/{SCENES[si][1]}.mp4') for si in range(N)}
     dec = {}
     enc = None
     if outpath:
@@ -175,12 +188,12 @@ def render_range(args, f0, f1, outpath, still_times=None):
                                 '-pix_fmt', 'yuv420p', '-x264-params', 'keyint=30:min-keyint=30:scenecut=0', '-movflags', '+faststart', outpath], stdin=subprocess.PIPE)
     X = round(tm['overlap'] * FPS)
     for f in (range(f0, f1) if still_times is None else [round(t * FPS) for t in still_times]):
-        act = [si for si in range(10) if S[si] <= f < E[si]]
+        act = [si for si in range(N) if S[si] <= f < E[si]]
         imgs = []
         for si in act:
             j = f - S[si]
             if si not in dec or dec[si][2] != j:
-                w_in, h_in = dims[si]; g, pr = decoder(f'{args.clips}/{SCENES[si][1]}.mp4', j, E[si] - S[si] - j + 2, w_in, h_in); dec[si] = [g, pr, j]
+                w_in, h_in = dims[si]; g, pr = decoder(f'{args.clips}/{SCENES[si][1]}.mp4', j, E[si] - S[si] - j + 2, w_in, h_in, CLIP_USE.get(SCENES[si][1]), tm['scene_len'][si]); dec[si] = [g, pr, j]
             src = next(dec[si][0]); dec[si][2] += 1
             imgs.append(scene_frame(si, j, A, src, cache))
         if len(imgs) == 2:

@@ -17,7 +17,7 @@ rows = []
 for i, (s, e) in enumerate(zip(tm['starts'], tm['ends'])):
     for f in (.34, .62, .88):
         t = s + (e - s) * f; im = frame(t); d = ImageDraw.Draw(im); d.rectangle([0, 0, 130, 16], fill=(0, 0, 0)); d.text((3, 2), f's{i + 1:02d}  t={t:.2f}', fill=(255, 255, 255)); rows.append(im)
-for k in range(2):
+for k in range((len(rows) + 14) // 15):
     part = rows[k * 15:(k + 1) * 15]; S = Image.new('RGB', (360 * 6, 640 * 3), (0, 0, 0))
     for i, im in enumerate(part): S.paste(im, ((i % 6) * 360, (i // 6) * 640))
     S.save(f'{out}/contact-{k + 1}.jpg', quality=88)

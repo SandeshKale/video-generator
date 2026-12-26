@@ -255,13 +255,14 @@ const FDIR = path.join(HERE, 'footage'); fs.mkdirSync(path.join(FDIR, 'pages'), 
 // per scene: where the text sits (so faces/hands stay clear) and how the wording is split into reading pages (child indexes of the scene html)
 const LAY = {
   s01: { anchor: ['top', 430], pages: [[0]], toran: true },
-  s02: { anchor: ['top', 1010], pages: [[0, 1, 2, 3, 4]] },
+  s02: { anchor: ['top', 1000], pages: [[0, 1, 2, 3, 4]], padTop: 62 },
   s03: { anchor: ['bottom', 1518], pages: [[0, 1, 2], [3, 4]], compact: true },
   s04: { anchor: ['bottom', 1518], pages: [[0, 1, 2, 3], [4, 5, 6]], compact: true },
   s05: { anchor: ['bottom', 1518], pages: [[0, 1, 2, 3], [4, 5, 6]], compact: true },
   s06: { anchor: ['mid', 930], pages: [[0, 1, 2, 3, 4]], plate: false },
   s07: { anchor: ['bottom', 1518], pages: [[0, 1]], row: true, compact: true },
-  s08: { anchor: ['top', 520], pages: [[0], [1]], toran: true },
+  // page 1 (साखरपुडा) sits low over the ring-exchange clip; page 2 (हळदी) sits high over the haldi clip
+  s08: { anchor: ['top', 520], anchors: [['bottom', 1518], ['top', 520]], pages: [[0], [1]], compact: [true, false], toran: true },
   s09: { anchor: ['top', 330], pages: [[0, 1, 2, 3, 4]], toran: false },
   s10: { anchor: ['bottom', 1518], pages: [[0, 1, 2]], compact: true },
 };
@@ -271,7 +272,7 @@ const CSSF = CSS + `
 body.only-plate .pg{visibility:hidden}
 body.only-ptext #plateSvg{visibility:hidden}
 .pg .sep{margin:8px 0}
-.pg.compact{padding:26px 44px 24px}.pg.compact .p{font-size:40px;line-height:1.32;margin:2px 0}.pg.compact .rel{font-size:46px;margin-top:6px}
+.pg.compact{padding:62px 44px 22px}.pg.compact .p{font-size:40px;line-height:1.32;margin:2px 0}.pg.compact .rel{font-size:46px;margin-top:6px}
 .pg.compact .sep{font-size:30px;margin:2px 0}.pg.compact .sep::before,.pg.compact .sep::after{width:70px}.pg.compact .nm{display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:16px}.pg.compact .nm div{white-space:nowrap;line-height:1.2}
 `;
 const norm = t => t.replace(/\s+/g, ' ').trim();
@@ -311,9 +312,9 @@ const REP = { scenes: [], issues: [], page_errors: errs }, META = {};
 for (const s of SC) {
   const L = LAY[s.id], texts = [], pmeta = [];
   for (let pi = 0; pi < L.pages.length; pi++) {
-    const m = await pg.evaluate(({ id, idx, row, compact }) => {
+    const m = await pg.evaluate(({ id, idx, row, compact, padTop }) => {
       const src = document.getElementById('src-' + id), box = document.getElementById('pg');
-      box.innerHTML = ''; box.className = 'pg' + (row ? ' row' : '') + (compact ? ' compact' : ''); box.style.top = '0px';
+      box.innerHTML = ''; box.className = 'pg' + (row ? ' row' : '') + (compact ? ' compact' : ''); box.style.top = '0px'; box.style.paddingTop = padTop ? padTop + 'px' : '';
       idx.forEach(i => box.appendChild(src.children[i].cloneNode(true)));
       box.querySelectorAll('.semi').forEach(e => e.remove());   // the run-on ";" separator is not needed when each event has its own page (the printed card has none)
       if (compact) {
@@ -334,8 +335,8 @@ for (const s of SC) {
       const h = box.offsetHeight, rg = document.createRange(); rg.selectNodeContents(box);
       const lines = [...box.querySelectorAll('.fit,.p,.p2,.p3,.rel,.sep,.semi,.q')].map(e => { const q = document.createRange(); q.selectNodeContents(e); const r = q.getBoundingClientRect(); return { t: e.textContent.trim(), fs: parseFloat(getComputedStyle(e).fontSize), sw: e.scrollWidth, cw: e.clientWidth, cls: e.className, w: r.width }; });
       return { h, text: box.innerText, lines };
-    }, { id: s.id, idx: L.pages[pi], row: !!L.row, compact: !!L.compact });
-    const [kind, v] = L.anchor; const hh = m.h;
+    }, { id: s.id, idx: L.pages[pi], row: !!L.row, compact: Array.isArray(L.compact) ? L.compact[pi] : !!L.compact, padTop: L.padTop || 0 });
+    const [kind, v] = L.anchors ? L.anchors[pi] : L.anchor; const hh = m.h;
     let top = kind === 'top' ? v : kind === 'bottom' ? v - hh : v - hh / 2;
     top = Math.round(top);
     const x0 = 170, x1 = 910, y0 = top + 4, y1 = top + hh - 4;

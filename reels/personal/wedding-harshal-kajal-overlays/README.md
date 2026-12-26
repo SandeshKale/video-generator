@@ -38,22 +38,27 @@ Everything visible sits inside x 150–918 and y 140–1536 (Instagram UI and ph
 
 ## Final invitation video (render/)
 
-The footage edition composites the family's ten supplied clips with compact text pages (never over faces), physics petals, a damped
-toran and the supplied sitar track.
+The footage edition composites eleven supplied clips with compact text pages (kept off faces), physics petals, a damped toran and the
+supplied sitar track. 58.0 s, 1080x1920, 30 fps, H.264 + AAC stereo.
 
 ```
 bun build-footage.mjs                      # text pages + plates -> footage/  (exact wording check: footage/verify-footage.json)
 python3 render/make_audio.py <music.wav> <out>            # beat-gridded excerpt, fades, -14 LUFS
 python3 render/render_final.py <clips_dir> <out>/timing.json <out>
+ffmpeg -i <out>/video-noaudio.mp4 -i <out>/final-audio.wav -map 0:v:0 -map 1:a:0 -vf hqdn3d=3:2:6:4.5 -c:v libx264 -preset medium -crf 23 \
+  -pix_fmt yuv420p -c:a aac -b:a 256k -ar 48000 -shortest -movflags +faststart final/harshal-kajal-wedding-invitation-final.mp4
 python3 render/qa_final.py <final.mp4> <out>/timing.json <qa_dir>
 ```
 
-- **Clip map:** s01 shot01, s02 shot02, s03 shot05-reroll, s04 shot03, s05 shot04, s06 shot06, s07 shot08-reroll3 (phere),
-  s08 shot07 (haldi), s09 shot10, s10 shot09-reroll. `shot08` and `shot08-reroll` are NOT usable: both show an antarpat.
-- **Music:** Chanakya (Rishab Rikhiram Sharma, live). 0-35 s of the file is spoken introduction, so the excerpt starts at 54.2 s
-  (solo sitar; tabla joins ~68 s) and ends on the quiet passage near 109 s. The track is commercial: get a licensed copy/permission
-  before posting it publicly.
+- **Order and clips:** invocation shot01, deities shot02, couplet shot05-reroll, groom shot03, bride shot04, muhurat shot06,
+  साखरपुडा shot11, हळदी shot07, शुभ मंगल सावधान shot08-reroll3 (phere), venue shot10, closing shot09-reroll. The two pre-events come
+  before the wedding scene, in date order (matches the edit order in the family's updated prompt sheet).
+- **shot11 is used only up to 3.42 s,** slowed to fill its 4.7 s scene: after about 3.6 s a second, pin-like ring appears in the
+  bride's other hand.
+- **`shot08` and `shot08-reroll` are not usable:** both have a cloth partition between the couple.
+- **Music:** Chanakya (Rishab Rikhiram Sharma, live). The first 35 s of the file is spoken introduction, so the excerpt starts at 50.8 s
+  and ends on the quiet passage near 109 s. The track is commercial: get a licensed copy or permission before posting it publicly.
 - **Spellings:** cross-checked against the printed card (शुभविवाह, शुभमुहूर्तावर, विवाहस्थळ).
 - **Shaping:** do not set `lang="mr"` on the pages. It selects a Marathi language system that breaks Yatra One conjuncts
-  (श्री, प्रसन्न). Proofread the rendered text at 1:1 after any font or markup change.
-- **Open:** साखरपुडा gets its own clip (coming from the family); until then it shares the haldi clip, so no final file exists yet.
+  (श्री, प्रसन्न). Proofread the rendered text at 1:1 after any font or layout change, including the ornament above the first line.
+- QA record: `qa/FINAL-QA.md`.

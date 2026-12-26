@@ -3,8 +3,8 @@
  "generated_utc": "2026-12-26T14:29:40Z",
  "out_dir": "/tmp/wed/semqc",
  "summary": {
-  "clips": 10,
-  "PASS": 10,
+  "clips": 11,
+  "PASS": 11,
   "RE-ROLL": 0,
   "PENDING_REVIEW": 0
  },
@@ -1041,6 +1041,120 @@
       "ok": true,
       "na": false,
       "note": ""
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "shot11.mp4",
+   "path": "/tmp/wed/in/shot11.mp4",
+   "sha256": "e9ca5b0f0f1fd59f6a503169cf56af4a911ea2c8a62cbf6d07eb60e6f3102228",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 720,
+   "height": 1280,
+   "codec": "h264",
+   "has_audio": true,
+   "used_window_s": [
+    0.0,
+    3.4
+   ],
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "720x1280, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "window",
+     "level": "info",
+     "ok": true,
+     "detail": "judged on the used window 0.00-3.40 s only"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.22/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.22,
+    "median_diff": 6.66,
+    "fastest_second": {
+     "start_s": 2.25,
+     "end_s": 3.25,
+     "mean_diff": 7.71
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "/tmp/wed/semqc11/shot11/start.png",
+    "mid": "/tmp/wed/semqc11/shot11/mid.png",
+    "end": "/tmp/wed/semqc11/shot11/end.png",
+    "fast": [
+     "/tmp/wed/semqc11/shot11/fast_1.png",
+     "/tmp/wed/semqc11/shot11/fast_2.png",
+     "/tmp/wed/semqc11/shot11/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.25,
+     3.25
+    ]
+   },
+   "contact_sheet": "/tmp/wed/semqc11/shot11/contact-sheet.png",
+   "review_prompt": "/tmp/wed/semqc11/shot11/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (vision review of contact sheet + native face/hand crops)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "0-3.4 s: hands and faces clean, five fingers. Outside the window (from ~3.6 s) the bride pinches a second pin-like ring above the one on her finger."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "Oxfords and gown hem grounded on the marble with reflections."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Consistent warm light and floor reflections."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Gown drape steady; petals fall downward; slow push-in."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "No text or logo seen. Outfits match the two approved sakharpuda references."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Photoreal."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "No identity or garment morphing seen across sampled frames in the window."
      }
     }
    },

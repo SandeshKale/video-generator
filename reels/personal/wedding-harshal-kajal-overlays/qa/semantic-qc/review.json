@@ -408,5 +408,46 @@
     "note": ""
    }
   }
+ },
+ "shot11.mp4": {
+  "reviewer": "Claude (vision review of contact sheet + native face/hand crops)",
+  "sha256": "e9ca5b0f0f1fd59f6a503169cf56af4a911ea2c8a62cbf6d07eb60e6f3102228",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "0-3.4 s: hands and faces clean, five fingers. Outside the window (from ~3.6 s) the bride pinches a second pin-like ring above the one on her finger."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "Oxfords and gown hem grounded on the marble with reflections."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "Consistent warm light and floor reflections."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "Gown drape steady; petals fall downward; slow push-in."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "No text or logo seen. Outfits match the two approved sakharpuda references."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Photoreal."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "No identity or garment morphing seen across sampled frames in the window."
+   }
+  }
  }
 }
