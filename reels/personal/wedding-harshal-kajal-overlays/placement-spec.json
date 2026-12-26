@@ -1,0 +1,214 @@
+{
+ "canvas": [
+  1080,
+  1920
+ ],
+ "fps_reference": 30,
+ "safe_zone_px": {
+  "x": [
+   150,
+   918
+  ],
+  "y": [
+   140,
+   1536
+  ]
+ },
+ "total_seconds": 60.5,
+ "note": "Timings are a starting grid for a ~60 s edit; every overlay is independent, so retime freely. Local time t is seconds from the scene's in-start.",
+ "motion_vocabulary": {
+  "fade": "opacity 0->1 over the stated seconds, ease-out",
+  "rise": "translateY +34 px -> 0 with the fade, ease-out cubic",
+  "shimmer": "layers/text PNG masked by sprites/shimmer-band.png (320 px wide, add/screen) sliding left->right across x 150-918 once, 0.9 s, at the stated time; no change to the letter shapes",
+  "petals": "sprites/petal-*.png spawned at the toran/plaque top, fall 1.6-2.4 s with sin sway +-26 px and rotation +-140 deg, opacity 1 -> 0 in the last 0.4 s; seeded by index so the render is deterministic",
+  "glow": "sprites/glow.png under each diya, scale 0.9<->1.1 and opacity .55<->.9 on a 1.6 s sine (flame flicker)",
+  "sparkle": "sprites/sparkle.png pops (scale 0->1->0 in 0.5 s) on the rings, marigolds and the last letter of the title"
+ },
+ "default_motion": {
+  "in": {
+   "deco": "fade 0.5 s + toran drop-in (translateY -60 -> 0, 0.7 s)",
+   "text": "fade+rise 0.6 s starting 0.35 s after deco"
+  },
+  "hold": "glow flicker + 2 petals/s from the toran while on screen",
+  "out": {
+   "all": "fade 0.4 s; text leaves 0.1 s before deco"
+  }
+ },
+ "scenes": [
+  {
+   "order": 1,
+   "id": "s01",
+   "overlay": "overlays/01-ganesh-invocation.png",
+   "text_layer": "layers/text/01-ganesh-invocation.png",
+   "deco_layer": "layers/deco/01-ganesh-invocation.png",
+   "in": 0.0,
+   "out": 5.0,
+   "duration": 5.0,
+   "idea": "One idea: the invocation to Ganesha opens the card.",
+   "text_lines": [
+    "॥ श्री गणेशाय नमः ॥"
+   ],
+   "stagger": "single line",
+   "shimmer_at": 1.6,
+   "petals_per_s": 2
+  },
+  {
+   "order": 2,
+   "id": "s02",
+   "overlay": "overlays/02-deities.png",
+   "text_layer": "layers/text/02-deities.png",
+   "deco_layer": "layers/deco/02-deities.png",
+   "in": 5.0,
+   "out": 11.0,
+   "duration": 6.0,
+   "idea": "One idea: the three family deities, one line at a time.",
+   "text_lines": [
+    "॥ श्री खंडोबा प्रसन्न ॥",
+    "॥ श्री तुळजाभवानी प्रसन्न ॥",
+    "॥ श्री येमाई प्रसन्न ॥"
+   ],
+   "stagger": "three lines appear one by one, 0.7 s apart (use layers/text with a row mask: line y-bands 815-875, 905-965, 995-1055 approx.; exact bands in qa/verify.json text_extent)",
+   "shimmer_at": 3.4,
+   "petals_per_s": 2
+  },
+  {
+   "order": 3,
+   "id": "s03",
+   "overlay": "overlays/03-couplet.png",
+   "text_layer": "layers/text/03-couplet.png",
+   "deco_layer": "layers/deco/03-couplet.png",
+   "in": 11.0,
+   "out": 18.0,
+   "duration": 7.0,
+   "idea": "One idea: the invitation couplet, read in two halves.",
+   "text_lines": [
+    "प्रथम पूजा गणरायाची । अर्धांगिनी पार्वती शंकराची ॥ यावे विवाह सोहळ्याला विनंती जाधवर परिवाराची"
+   ],
+   "stagger": "first couplet half (lines 1-2), then second half (lines 3-4) after 2.6 s",
+   "shimmer_at": 4.0,
+   "petals_per_s": 2
+  },
+  {
+   "order": 4,
+   "id": "s04",
+   "overlay": "overlays/04-groom.png",
+   "text_layer": "layers/text/04-groom.png",
+   "deco_layer": "layers/deco/04-groom.png",
+   "in": 18.0,
+   "out": 24.5,
+   "duration": 6.5,
+   "idea": "One idea: the groom and his parents.",
+   "text_lines": [
+    "चि. हर्षल (M.B.A., B.Tech.) — सौ. सुरेखा व श्री. हनुमंत ज्ञानदेव जाधवर, रा. चुंब ता. बार्शी, जि. सोलापूर यांचे सुपुत्र"
+   ],
+   "stagger": "name (0 s) -> degrees (0.5 s) -> parents/place block (1.0 s) -> relation line 'सुपुत्र' (2.0 s)",
+   "shimmer_at": 2.8,
+   "petals_per_s": 2
+  },
+  {
+   "order": 5,
+   "id": "s05",
+   "overlay": "overlays/05-bride.png",
+   "text_layer": "layers/text/05-bride.png",
+   "deco_layer": "layers/deco/05-bride.png",
+   "in": 24.5,
+   "out": 31.0,
+   "duration": 6.5,
+   "idea": "One idea: the bride and her parents.",
+   "text_lines": [
+    "चि. सौ. कां. काजल (B.E.) — सौ. रंजना व श्री. राजेंद्र मधुकर भडांगे, रा. संगमनेर, जि. अहिल्यानगर यांची सुकन्या"
+   ],
+   "stagger": "name (0 s) -> degree (0.5 s) -> parents/place block (1.0 s) -> relation line 'सुकन्या' (2.0 s)",
+   "shimmer_at": 2.8,
+   "petals_per_s": 2
+  },
+  {
+   "order": 6,
+   "id": "s06",
+   "overlay": "overlays/06-muhurat.png",
+   "text_layer": "layers/text/06-muhurat.png",
+   "deco_layer": "layers/deco/06-muhurat.png",
+   "in": 31.0,
+   "out": 37.5,
+   "duration": 6.5,
+   "idea": "One idea: the wedding date and muhurat.",
+   "text_lines": [
+    "॥ यांचा शुभ विवाह ॥ मिती माघ कृष्ण ८ शके १९४८, रविवार दि. २८/०२/२०२७ रोजी दुपारी १२ वा. ११ मि. या शुभ मुहूर्तावर"
+   ],
+   "stagger": "title (0 s) -> tithi/shake (0.6 s) -> date (1.3 s) -> time (2.0 s) -> muhurat line (2.6 s); rings sparkle at 1.3 s",
+   "shimmer_at": 3.4,
+   "petals_per_s": 2.5
+  },
+  {
+   "order": 7,
+   "id": "s07",
+   "overlay": "overlays/07-shubh-mangal-savdhan.png",
+   "text_layer": "layers/text/07-shubh-mangal-savdhan.png",
+   "deco_layer": "layers/deco/07-shubh-mangal-savdhan.png",
+   "in": 37.5,
+   "out": 41.5,
+   "duration": 4.0,
+   "idea": "Celebration beat: the traditional cry, with petal burst and rings.",
+   "text_lines": [
+    "शुभ मंगल सावधान"
+   ],
+   "stagger": "'शुभ मंगल' (0 s) then 'सावधान' (0.5 s) with a 1.0 s punch scale 1.08->1.0",
+   "shimmer_at": 1.2,
+   "petals_per_s": 9,
+   "burst": "petal burst of 40 sprites at t=0.6 s outward from the plaque centre, 2.2 s life; rings sparkle x2",
+   "sfx_hint": "dhol/shehnai hit on t=0 if the editor wants one (no audio is included)"
+  },
+  {
+   "order": 8,
+   "id": "s08",
+   "overlay": "overlays/08-pre-events.png",
+   "text_layer": "layers/text/08-pre-events.png",
+   "deco_layer": "layers/deco/08-pre-events.png",
+   "in": 41.5,
+   "out": 48.5,
+   "duration": 7.0,
+   "idea": "One idea: the two pre-wedding events.",
+   "text_lines": [
+    "साखरपुडा — शनिवार दि. २७/०२/२०२७, वेळ: सायंकाळी ७ वाजता; हळदी समारंभ — शनिवार दि. २७/०२/२०२७, वेळ: सायंकाळी ९ वाजता"
+   ],
+   "stagger": "card 1 (साखरपुडा) at 0 s, card 2 (हळदी समारंभ) at 2.6 s; card 1 dims to 70% when card 2 arrives",
+   "shimmer_at": 4.2,
+   "petals_per_s": 2
+  },
+  {
+   "order": 9,
+   "id": "s09",
+   "overlay": "overlays/09-venue.png",
+   "text_layer": "layers/text/09-venue.png",
+   "deco_layer": "layers/deco/09-venue.png",
+   "in": 48.5,
+   "out": 54.5,
+   "duration": 6.0,
+   "idea": "One idea: where to come.",
+   "text_lines": [
+    "विवाह स्थळ — पंकज लॉन्स, लोणी रोड, समनापूर, ता. संगमनेर, जि. अहिल्यानगर - ४२२६०५"
+   ],
+   "stagger": "heading (0 s) -> venue name (0.6 s) -> address lines (1.2 s)",
+   "shimmer_at": 3.0,
+   "petals_per_s": 2
+  },
+  {
+   "order": 10,
+   "id": "s10",
+   "overlay": "overlays/10-closing.png",
+   "text_layer": "layers/text/10-closing.png",
+   "deco_layer": "layers/deco/10-closing.png",
+   "in": 54.5,
+   "out": 60.5,
+   "duration": 6.0,
+   "idea": "One idea: the closing invitation, held for the end.",
+   "text_lines": [
+    "जरूर या! — समस्त जाधवर परिवार"
+   ],
+   "stagger": "'जरूर या!' scale 0.92->1.0 with a soft overshoot (0 s) -> family line (0.9 s)",
+   "shimmer_at": 1.8,
+   "petals_per_s": 5,
+   "hold_note": "hold the last frame; end card (nerdlogic or family monogram) is not part of this folder"
+  }
+ ]
+}
