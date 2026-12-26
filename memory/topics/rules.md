@@ -11,7 +11,7 @@
 - PRs are auto-approved per user order 19 Dec 2026 — open PR to `main`, merge without waiting for review; report conflicts instead of forcing. [eb2842652cc1] 2026-12-19 DELEGATE-NOTICE-vendored-latest.md
 
 ## motion-visual
-- semantic clip QC is a MANDATORY pre-assembly gate: No clip goes into assembly (page, Blender film, ffmpeg concat, GIF) until it has a PASS from `scripts/semantic_clip_qc.py`. Full usage, JSON schema and a tested example: `docs/SEMANTIC-CLIP-QC.md`. 1. ⚠ not on main [75007c259734] 2026-12-23 CLAUDE.md @qc-sweep-hardening
+- semantic clip QC is a MANDATORY pre-assembly gate: No clip goes into assembly (page, Blender film, ffmpeg concat, GIF) until it has a PASS from `scripts/semantic_clip_qc.py`. Full usage, JSON schema and a tested example: `docs/SEMANTIC-CLIP-QC.md`. 1. [75007c259734] 2026-12-23 CLAUDE.md @qc-sweep-hardening
 - crisp text in every Blender reel: `reel-gta6-mobile-scam` stays as shipped. [17ff9d7f8d15] 2026-11-20 CLAUDE.md
 - Blender for all animation; earshot + Openverse for audio: Blender renders everything that moves (objects, backgrounds, camera, data objects, transitions), not three.js/CSS in the page. [57bbf37eb532] 2026-11-19 CLAUDE.md
 - cinematic, controlled camera; blocky or mocap humans only: Everything is 3D (world objects, labels, UI, charts), not DOM panels; only the header strip, captions and the end card's profile may be DOM. 2. No ambient camera drift. [68d15dfcc40d] 2026-11-03 CLAUDE.md
@@ -21,8 +21,8 @@
 - avatar emotion must fit the context: The avatar smiles, laughs or emotes only when the moment suits it. [fadd0c7b7f5a] 2026-10-20 CLAUDE.md
 - keep raising the visual benchmark every reel: A new reel must be visibly more ambitious than the previous one, not just different. Operationalised: 1. Name the bar before scripting. [6d505cbe4c9d] 2026-10-01 CLAUDE.md
 - talking-host performance: After approving the LatentSync-synced host in `reel-apple-camera-no-video` ("This is good"), the user set these requirements for every next host reel: 1. [ef19e2f1fbbf] 2026-10-01 CLAUDE.md
-- Ship as-is: the user accepts Realism 7 and said not to regenerate the clips. The Reel is therefore cleared by the user's decision, not by the all-≥8 bar (Realism stays 7). ⚠ not on main [5daf0b377bb6] 2026-12-25 qa/scorecard.md @reel-maa-ki-awaaz
-- Decision (user, 25 Dec): ship as-is with Realism 7; do not regenerate the clips. Muse schedules the post; nothing was posted from this session. ⚠ not on main [bfe7ef00f64e] 2026-12-25 reel-maa-ki-awaaz/HANDOFF.md @reel-maa-ki-awaaz
+- Ship as-is: the user accepts Realism 7 and said not to regenerate the clips. The Reel is therefore cleared by the user's decision, not by the all-≥8 bar (Realism stays 7). [5daf0b377bb6] 2026-12-25 qa/scorecard.md @reel-maa-ki-awaaz
+- Decision (user, 25 Dec): ship as-is with Realism 7; do not regenerate the clips. Muse schedules the post; nothing was posted from this session. [bfe7ef00f64e] 2026-12-25 reel-maa-ki-awaaz/HANDOFF.md @reel-maa-ki-awaaz
 - GSAP 3.15.1 (`package.json` `^3.15.1`, `assets/animations/gsap/`) — use current GSAP APIs/timelines mapped onto `window.__seek(t)`; no club/bonus plugins. [6b272eb952e9] 2026-12-19 DELEGATE-NOTICE-vendored-latest.md
 - html-video render recipe upstream moved 17 Nov 2026 — follow the in-repo Hyperframes/`__seek` contract; check upstream docs for new render features before hand-rolling. [e6a70022f0b5] 2026-12-19 DELEGATE-NOTICE-vendored-latest.md
 
@@ -54,7 +54,7 @@
 - strict visual validation before shipping any reel: `reel-ai-rich-upsell` shipped with several components overlapping (chips colliding with each other, a tag on top of email text, a chips row past the safe zone) even though `check.mjs` printed "0 issues". [30f15168d095] 2026-10-01 CLAUDE.md
 
 ## voice
-- earshot is trusted for voice QC: Voice QC by earshot is accepted. Do not block a reel on re-auditioning the voice beyond that: run the earshot checks that this environment supports, report their result, and carry on. ⚠ not on main [2b03834ae36b] 2026-12-23 CLAUDE.md @qc-sweep-hardening
+- earshot is trusted for voice QC: Voice QC by earshot is accepted. Do not block a reel on re-auditioning the voice beyond that: run the earshot checks that this environment supports, report their result, and carry on. [2b03834ae36b] 2026-12-23 CLAUDE.md @qc-sweep-hardening
 - natural pauses in every voice-over: Measured cause (`scripts/voice_pause_report.py`): our cloned takes run sentences together (many sentence boundaries had a 0.0–0.1 s gap) and ignore commas, so the ray-tracing voice had 22% silence and a stop ≥ 0.4 s only every 6.6 s, against … [f80a8b2667a9] 2026-11-06 CLAUDE.md
 - creator taste and voice quality: No human-looking cartoon characters. The creator called Open Peeps, humaaans and Open Doodles people "extremely pathetic". [099994cd6449] 2026-10-14 CLAUDE.md
 - reel #02 stays as shipped; every next reel must top the bar: `reels/science/reel-02-cells` is kept exactly as shipped (its Open Doodle friend scene and old-picker voice are NOT to be redone unless the creator asks). [bbb83faf92b5] 2026-10-14 CLAUDE.md

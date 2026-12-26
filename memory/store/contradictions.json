@@ -31,7 +31,7 @@
       "kind": "file",
       "ref": "CLAUDE.md",
       "date": "2026-11-18",
-      "line": 1679
+      "line": 1681
      }
     ]
    }
@@ -58,7 +58,7 @@
       "kind": "file",
       "ref": "CLAUDE.md",
       "date": "2026-11-12",
-      "line": 1686
+      "line": 1688
      }
     ]
    },
@@ -71,7 +71,7 @@
       "kind": "file",
       "ref": "CLAUDE.md",
       "date": "2026-10-14",
-      "line": 1373
+      "line": 1375
      }
     ]
    }
@@ -104,7 +104,7 @@
       "kind": "file",
       "ref": "CLAUDE.md",
       "date": "2026-11-01",
-      "line": 1593
+      "line": 1595
      }
     ]
    },
@@ -117,7 +117,7 @@
       "kind": "file",
       "ref": "CLAUDE.md",
       "date": "2026-10-13",
-      "line": 1350
+      "line": 1352
      }
     ]
    }
@@ -144,7 +144,7 @@
       "kind": "file",
       "ref": "CLAUDE.md",
       "date": "2026-12-05",
-      "line": 1024
+      "line": 1026
      }
     ]
    },
@@ -157,7 +157,7 @@
       "kind": "file",
       "ref": "CLAUDE.md",
       "date": "2026-11-12",
-      "line": 1715
+      "line": 1717
      }
     ]
    }
@@ -184,7 +184,7 @@
       "kind": "file",
       "ref": "CLAUDE.md",
       "date": "2026-12-05",
-      "line": 1758
+      "line": 1760
      }
     ]
    },
@@ -197,7 +197,7 @@
       "kind": "file",
       "ref": "CLAUDE.md",
       "date": "2026-10-14",
-      "line": 1395
+      "line": 1397
      }
     ]
    }
@@ -211,13 +211,13 @@
   "positions": [
    {
     "label": "Yes: voice cannot score 8 until a person listens",
-    "last_date": "2026-12-25",
+    "last_date": "2026-12-26",
     "evidence_count": 3,
     "sources": [
      {
       "kind": "file",
       "ref": "reels/science/reel-akshaya-gold-origin/qa/scorecard.md",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "branch": "claude/reel-akshaya-gold-origin",
       "line": 23
      },
@@ -244,7 +244,6 @@
       "kind": "file",
       "ref": "reels/wellness-productivity/reel-maa-ki-awaaz/qa/scorecard.md",
       "date": "2026-12-25",
-      "branch": "claude/reel-maa-ki-awaaz",
       "line": 3
      },
      {
@@ -280,7 +279,7 @@
       "kind": "file",
       "ref": "CLAUDE.md",
       "date": "2026-12-01",
-      "line": 1903
+      "line": 1905
      }
     ]
    },
@@ -293,7 +292,7 @@
       "kind": "file",
       "ref": "CLAUDE.md",
       "date": "2026-11-19",
-      "line": 1843
+      "line": 1845
      }
     ]
    }
