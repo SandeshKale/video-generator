@@ -1,3 +1,4 @@
 {"op": "resolve", "contradiction": "brand-handle", "winner": "nerdlogic.co", "resolution": "nerdlogic.co supersedes every earlier handle and photo (CLAUDE.md standing rule, user 12 Nov 2026).", "by": "seed pass, from the rule text", "date": "2026-11-12"}
 {"op": "resolve", "contradiction": "two-second-rule", "winner": "No: removed, change-cadence is advisory", "resolution": "Rule removed by the user on 1 Nov 2026; the newer text says it supersedes every earlier mention.", "by": "seed pass, from the rule text", "date": "2026-11-01"}
 {"op": "resolve", "contradiction": "caption-style", "winner": "No: plain small text, no background or border", "resolution": "Plain captions per the 12 Nov 2026 standing rule; earlier scrim advice is superseded.", "by": "seed pass, from the rule text", "date": "2026-11-12"}
+{"op":"supersede","id":"0920d5d3c122","reason":"newer scorecard scores Motion 8; its voice and mix points are carried by 436a7627da65 and 0a8ed10bf2aa"}

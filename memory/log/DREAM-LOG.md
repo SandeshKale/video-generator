@@ -1,5 +1,18 @@
 # Dream log (newest first)
 
+## 2026-12-26 00:07 UTC (as of 2026-12-26)
+Read 111 documents (44 other branches), 0 inbox notes; 230 records extracted.
+- Superseded: 1
+  - [0920d5d3c122] blocker: The picture does not move enough in the hook and four other shots, and the voice/mix are not … — newer scorecard scores Motion 8; its voice and mix points are carried by 436a7627da65 and 0a8ed10bf2aa
+
+## 2026-12-26 00:07 UTC (as of 2026-12-26)
+Read 111 documents (44 other branches), 0 inbox notes; 230 records extracted.
+- Added: 4
+  - [dc51741e2d28] blocker: Owed clip, shot01: a calendar that visibly flips (prompt in `qa/reroll-prompts.md`) would lift Hook …
+  - [436a7627da65] blocker: Human listen to the hook (0-8 s) and the CTA (the cloned voice at 0.74 on four lines is the weakest …
+  - [0a8ed10bf2aa] blocker: Mix: the last earshot major (sound attacks on cuts) trades against music presence; not a clip or a …
+  - [5fcb4c61f592] blocker: Sources I could not open from here: marxists.org (leaflet wording), tribuneindia.com (the 7:15 pm …
+
 ## 2026-12-25 19:04 UTC (as of 2026-12-25)
 Read 111 documents (44 other branches), 17 inbox notes; 244 records extracted.
 - Added: 242
