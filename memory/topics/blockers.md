@@ -74,7 +74,6 @@
 - Sources I could not open from here: marxists.org (leaflet wording), tribuneindia.com (the 7:15 pm dispatch), x.ai (Grok Imagine terms for video). They do not resolve from the build machine; allowing those hosts in the environment network settings would let me read them. Search … ⚠ not on main [5fcb4c61f592] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
 - Photo author/licence credits missing (the hand-over lists licences, not author names or URLs). Must be added to the first comment before posting. [2d8d91d57127] 2026-12-11 qa/scorecard.md
 - Photo author credits. [55ec976b97b6] 2026-12-11 qa/scorecard.md
-- The vendored Lemo-Opuscar licence file puts its Markdown docs (STYLE.md included) under CC BY-NC 4.0 with a film-making permission that does not cover sharing them; this public repo vendors them and CLAUDE.md calls them MIT. [1fed59ade0a5] 2026-12-25 session …vW7z5b
 - Verify Basant Panchami = Thu 11 Feb 2027 on drikpanchang (secondary sources only so far). ⚠ not on main [5a592359d638] 2026-12-22 qa/scorecard.md @reel-basant-guru
 - Reference-still credits (photographer / licence) are not in the Drive folder; add if any is CC BY / CC BY-SA. ⚠ not on main [73a7852ae6a5] 2026-12-22 qa/scorecard.md @reel-basant-guru
 - Wikimedia credits: supply the file names/authors of the eight source photos (CC BY-SA 4.0 / PD); share-alike risk applies to the derived AI footage; the on-screen line only says "Wikimedia Commons (CC BY-SA / PD)". [abfe4efb5ca5] 2026-12-11 qa/scorecard.md
