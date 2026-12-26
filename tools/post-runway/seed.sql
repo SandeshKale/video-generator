@@ -40,3 +40,9 @@ insert into public.post_runway (id,kind,n,format,title,folder,media,copy,flag,da
 ('2026-10-21-1100-reel','reel',25,null,'Teach your AI once.','reel-teach-a-skill','reels/tech/reel-teach-a-skill/reel.mp4','reels/tech/reel-teach-a-skill/caption.md',null,'2026-10-21','11:00',2,'61s'),
 ('2026-10-21-2030-reel','reel',26,null,'I was asleep when Claude wrote this.','reel-morning-brief','reels/tech/reel-morning-brief/reel.mp4','reels/tech/reel-morning-brief/caption.md',null,'2026-10-21','20:30',2,'63s')
 on conflict (id) do nothing;
+
+-- BUILD-ONLY entry (26 Dec 2026): New Year "26 hours of midnights" reel for Thu 31 Dec 2026. NOT posted, NOT scheduled, NOT applied to the live database:
+-- run this by hand only after the creator approves the reel (see reels/science/reel-newyear-26-hours-midnights/qa/scorecard.md).
+insert into public.post_runway (id,kind,n,format,title,folder,media,copy,flag,date,slot,week,len) values
+('2026-12-31-2030-reel','reel',null,null,'बारह बजने में 26 घंटे','reel-newyear-26-hours-midnights','reels/science/reel-newyear-26-hours-midnights/reel.mp4','reels/science/reel-newyear-26-hours-midnights/caption.md','BUILD-ONLY, not approved: open the Mixkit licence pages and re-check offsets at timeanddate.com before posting. See qa/scorecard.md for open blockers.','2026-12-31','20:30',12,'60s')
+on conflict (id) do nothing;
