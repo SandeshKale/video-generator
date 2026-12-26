@@ -12,14 +12,14 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 
 ## Recurring patterns
 - Realism: below 8 in 27/40 current scorecards (mean 6.8)
-- Polish: below 8 in 24/39 current scorecards (mean 7.3)
 - Voice: below 8 in 24/39 current scorecards (mean 7.2)
-- Motion: below 8 in 19/40 current scorecards (mean 7.3)
+- Polish: below 8 in 23/39 current scorecards (mean 7.3)
+- Motion: below 8 in 18/40 current scorecards (mean 7.3)
 - Mix: below 8 in 14/37 current scorecards (mean 7.6)
-- motion-visual: open blockers/lessons on 25 different reels
-- voice: open blockers/lessons on 17 different reels
+- motion-visual: open blockers/lessons on 26 different reels
+- voice: open blockers/lessons on 18 different reels
 - text-layout: open blockers/lessons on 11 different reels
-- motion-visual: 68 fix/re-render commits across 21 branches
+- motion-visual: 69 fix/re-render commits across 21 branches
 - audio-mix: 44 fix/re-render commits across 19 branches
 
 ## Rules and decisions that CLAUDE.md on this checkout does not have
@@ -49,11 +49,11 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 ## Latest blockers and open questions (one per reel)
 - Voice/script re-take (g2, g7, g8): add a line tying the collision to the neutron rain, give "पर बहस जारी है" an antecedent ("सोने के स्रोत पर बहस … [e6a719ce6a04] 2026-12-25 qa/scorecard.md @reel-akshaya-gold-origin
 - Compare with your own brief (not reachable from here). Release-day web check: no review or box-office figure is used. [e3ff4bf497d1] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
+- Owed clip, shot01: a calendar that visibly flips (prompt in `qa/reroll-prompts.md`) would lift Hook to 8. Optional: shot08 as lamps in a dim corridor. [dc51741e2d28] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
 - Polish stays 7. The layout pass (larger micro-tags at phone size, scene-D slip label alignment, bigger marigold dots, a sparse lower-middle band in … [a6c609a16c9e] 2026-12-25 qa/scorecard.md @reel-vaikuntha-mix-fix
 - AI-video disclosure is on screen, in the caption and in the YouTube altered-content answer. [7619064a4340] 2026-12-25 qa/scorecard.md @reel-govardhan-clips-25dec
-- The picture does not move enough in the hook and four other shots, and the voice/mix are not launch-grade by earshot. [0920d5d3c122] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
 - RAPP-8 reel: user to listen to the hook (0-8 s) and CTA (52-57 s); shot01 needs a re-roll. [7dcc602766f6] 2026-12-25 session …61MRcn
 - El Nino reel waits for two re-rolled monsoon clips (shot05 and shot07) from the user. [7ca97cc59321] 2026-12-25 session …SJyhaL
 - The vendored Lemo-Opuscar licence file puts its Markdown docs (STYLE.md included) under CC BY-NC 4.0 with a film-making permission that does not … [1fed59ade0a5] 2026-12-25 session …vW7z5b
 
-_Store: 241 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
+_Store: 245 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._

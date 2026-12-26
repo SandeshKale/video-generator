@@ -3,21 +3,21 @@
 # Scores and patterns
 
 ## Patterns
-- motion-visual: 68 fix/re-render commits across 21 branches
+- motion-visual: 69 fix/re-render commits across 21 branches
 - audio-mix: 44 fix/re-render commits across 19 branches
 - voice: 35 fix/re-render commits across 16 branches
 - text-layout: 33 fix/re-render commits across 14 branches
-- story-script: 9 fix/re-render commits across 8 branches
+- story-script: 10 fix/re-render commits across 9 branches
 - publishing: 5 fix/re-render commits across 4 branches
 - Realism: below 8 in 27/40 current scorecards (mean 6.8) — reel-akshaya-gold-origin, reel-april-solar-newyears, reel-basant-guru, reel-buddha-purnima, reel-cold-supermoon, reel-dandi-namak
-- Polish: below 8 in 24/39 current scorecards (mean 7.3) — reel-akshaya-gold-origin, reel-april-solar-newyears, reel-basant-guru, reel-buddha-purnima, reel-bumrah-ball, reel-cold-supermoon
 - Voice: below 8 in 24/39 current scorecards (mean 7.2) — reel-akshaya-gold-origin, reel-april-solar-newyears, reel-basant-guru, reel-bhagat-singh-ek-din-pehle, reel-buddha-purnima, reel-bumrah-ball
-- Motion: below 8 in 19/40 current scorecards (mean 7.3) — reel-akshaya-gold-origin, reel-april-solar-newyears, reel-basant-guru, reel-bhagat-singh-ek-din-pehle, reel-buddha-purnima, reel-bumrah-ball
+- Polish: below 8 in 23/39 current scorecards (mean 7.3) — reel-akshaya-gold-origin, reel-april-solar-newyears, reel-basant-guru, reel-buddha-purnima, reel-bumrah-ball, reel-cold-supermoon
+- Motion: below 8 in 18/40 current scorecards (mean 7.3) — reel-akshaya-gold-origin, reel-april-solar-newyears, reel-basant-guru, reel-buddha-purnima, reel-bumrah-ball, reel-dandi-namak
 - Mix: below 8 in 14/37 current scorecards (mean 7.6) — reel-akshaya-gold-origin, reel-april-solar-newyears, reel-basant-guru, reel-bhagat-singh-ek-din-pehle, reel-buddha-purnima, reel-bumrah-ball
 - Hook: below 8 in 12/40 current scorecards (mean 7.7) — reel-akshaya-gold-origin, reel-april-solar-newyears, reel-bhagat-singh-ek-din-pehle, reel-grahan-mauni-amavasya, reel-gukesh-shannon, reel-hanuman-chalisa-sun-distance
 - Story: below 8 in 6/40 current scorecards (mean 7.8) — reel-akshaya-gold-origin, reel-gukesh-shannon, reel-hanuman-chalisa-sun-distance, reel-king-trailer-reaction, reel-kohra-kaise-banta-hai, reel-love-and-war
-- motion-visual: open blockers/lessons on 25 different reels — gif-coupon-platform, reel-02-cells, reel-04-shot-right-now, reel-akshaya-gold-origin, reel-apple-camera-no-video, reel-artemis-ii-ten-seconds
-- voice: open blockers/lessons on 17 different reels — gif-coupon-platform, reel-01-your-voice, reel-ai-chat-not-diary, reel-ai-shopping-agent, reel-akshaya-gold-origin, reel-chatgpt-intelligent-ui
+- motion-visual: open blockers/lessons on 26 different reels — gif-coupon-platform, reel-02-cells, reel-04-shot-right-now, reel-akshaya-gold-origin, reel-apple-camera-no-video, reel-artemis-ii-ten-seconds
+- voice: open blockers/lessons on 18 different reels — gif-coupon-platform, reel-01-your-voice, reel-ai-chat-not-diary, reel-ai-shopping-agent, reel-akshaya-gold-origin, reel-bhagat-singh-ek-din-pehle
 - text-layout: open blockers/lessons on 11 different reels — gif-ai-workslop, reel-district-ticket-rush, reel-google-suncatcher, reel-govardhan-weight, reel-gta6-rating-label, reel-jatayu-flight
 - story-script: open blockers/lessons on 9 different reels — gif-blast-radius, reel-ai-cheats-starcraft, reel-gta6-vice-city-real, reel-gukesh-shannon, reel-king-trailer-reaction, reel-love-and-war
 - audio-mix: open blockers/lessons on 5 different reels — reel-bhagat-singh-ek-din-pehle, reel-gilli-danda-sweet-spot, reel-love-and-war, reel-quadrantids, reel-sona-gira
@@ -30,10 +30,10 @@
 | reel-rapp-8-reactor | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 2026-12-25 |
 | reel-monsoon-14-station | 8 | 8 | 8 | 8 | 8 | 7 | 6 | 2026-12-25 |
 | reel-maa-ki-awaaz | 8 | 8 | 8 | 8 | 8 | 8 | 7 | 2026-12-25 |
-| reel-ipl-ball-swing | 8 | 8 | 8 | 7 | 8 | 7.5 | 7 | 2026-12-25 |
+| reel-ipl-ball-swing | 8 | 8 | 8 | 7 | 8 | 8 | 7 | 2026-12-25 |
 | reel-govardhan-weight | 8 | 8 | 8 | 8 | 8 | 8 | 7 | 2026-12-25 |
 | reel-buddha-purnima | 8 | 8 | 7 | 7 | 7 | 7 | 5 | 2026-12-25 |
-| reel-bhagat-singh-ek-din-pehle | 7 | 8 | 7 | 7 | 7 | 8 | 8 | 2026-12-25 |
+| reel-bhagat-singh-ek-din-pehle | 7 | 8 | 8 | 7 | 7 | 8 | 8 | 2026-12-25 |
 | reel-akshaya-gold-origin | 6 | 6 | 7 | 6 | 7 | 6 | 6 | 2026-12-25 |
 | reel-union-budget | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 2026-12-24 |
 | reel-rbi-surplus-may | 8 | 8 | 8 | 8 | 8 | 8 | 7 | 2026-12-24 |

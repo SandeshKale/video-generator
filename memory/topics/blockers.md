@@ -3,7 +3,7 @@
 # Blockers and open questions
 
 ## audio-mix
-- The picture does not move enough in the hook and four other shots, and the voice/mix are not launch-grade by earshot. ⚠ not on main [0920d5d3c122] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
+- Mix: the last earshot major (sound attacks on cuts) trades against music presence; not a clip or a user item, but further tuning has stopped paying. ⚠ not on main [0a8ed10bf2aa] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
 - Mix: widen the stereo slightly, add a sub hit under reveals, and raise the bed 2-3 dB in the gaps. ⚠ not on main [588e1a5205db] 2026-12-23 qa/scorecard-r4.md @reel-love-and-war
 - Done this pass: end-card logo fix confirmed in this branch's history (`8a5472cf`) and on frames; old handle "@sandesh_explains" removed from the end card (now `nerdlogic.co`); `reel.mp4` re-rendered, exactly 60.000 s, 1080×1920, 30 fps, AAC stereo, −14.0 LUFS, −1.4 dBFS, 52.6 … ⚠ not on main [2f2e9f34987f] 2026-12-17 qa/scorecard.md @reel-quadrantids
 - Independent review (fresh agent, frames of the final MP4, no audio): Hook 9, Story 8, Motion 8, Voice 6 (cap 7 and g3 gate), Mix 7 (cap), Polish 8, Realism 8. Lint: 1 new finding, a 0.5 s entrance overshoot of the logo ring toward the handle at 53.5 s (no collision on frames). … ⚠ not on main [c79a31be3751] 2026-12-17 qa/scorecard.md @reel-quadrantids
@@ -39,6 +39,7 @@
 ## motion-visual
 - New footage: a purpose-built gas-cloud → Sun/Earth render for scene 5 (so the 2017 kilonova clip is not reused), a stronger hook collision (render or NASA merger frame in the first 3 s), a hero element for 52–54 s, a 3D magnetar. ⚠ not on main [350de30e6d6b] 2026-12-25 qa/scorecard.md @reel-akshaya-gold-origin
 - Clips 02, 03, 05 and 20 are the earlier takes; how they were generated (text or image input) is not recorded here. Clips 03, 09b and 20 show invented AI faces: check none reads as a cast member. ⚠ not on main [c4a1edbd6aa4] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
+- Owed clip, shot01: a calendar that visibly flips (prompt in `qa/reroll-prompts.md`) would lift Hook to 8. Optional: shot08 as lamps in a dim corridor. ⚠ not on main [dc51741e2d28] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
 - Footage realism (and with it Motion): the shots that carry the second half are not period-correct. Cropping, re-windowing and overlays cannot fix this. ⚠ not on main [ef1d518c5f52] 2026-12-24 qa/scorecard.md @reel-dandi-namak
 - Realism blocker above. ⚠ not on main [4861931c2510] 2026-12-23 qa/scorecard.md @kalpana-realism-rescue
 - Footage repeats: Earth three times, wing twice, lantern three times. ⚠ not on main [d514abfb0c17] 2026-12-23 qa/scorecard.md @kalpana-realism-rescue
@@ -70,6 +71,7 @@
 - open Nvidia's letter and board statement (tier A) and re-check the news before posting. [831a9146baf3] 2026-12-05 CLAUDE.md
 
 ## rights-facts
+- Sources I could not open from here: marxists.org (leaflet wording), tribuneindia.com (the 7:15 pm dispatch), x.ai (Grok Imagine terms for video). They do not resolve from the build machine; allowing those hosts in the environment network settings would let me read them. Search … ⚠ not on main [5fcb4c61f592] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
 - Photo author/licence credits missing (the hand-over lists licences, not author names or URLs). Must be added to the first comment before posting. [2d8d91d57127] 2026-12-11 qa/scorecard.md
 - Photo author credits. [55ec976b97b6] 2026-12-11 qa/scorecard.md
 - The vendored Lemo-Opuscar licence file puts its Markdown docs (STYLE.md included) under CC BY-NC 4.0 with a film-making permission that does not cover sharing them; this public repo vendors them and CLAUDE.md calls them MIT. [1fed59ade0a5] 2026-12-25 session …vW7z5b
@@ -94,6 +96,7 @@
 
 ## voice
 - Not auditioned. Listen to the whole reel, mainly g1 (Whisper wrote "आज आगई"), g2, g3, g6, g7b, g11. ⚠ not on main [0a49489d3de2] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
+- Human listen to the hook (0-8 s) and the CTA (the cloned voice at 0.74 on four lines is the weakest part), or the creator's call to accept it; earshot cannot clear Voice by itself. ⚠ not on main [436a7627da65] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
 - Mix: salient-hit density 1.92/s is voice-driven; only a different narration cadence moves it. ⚠ not on main [4d117d07d93a] 2026-12-25 qa/scorecard.md @reel-akshaya-gold-origin
 - Voice 7 to 8. Per the 23 Dec rule, earshot is the accepted voice check, so "unheard" no longer caps the score. Evidence: all 12 sentences at 3.33-3.52 script words/s (below the 3.6 ceiling, never sped up), Whisper coverage 0.938-1.049 (gate 0.93-1.08), earshot voice stem CLOSE … ⚠ not on main [70f8f13d3743] 2026-12-25 qa/scorecard.md @reel-vaikuntha-mix-fix
 - Native listen to g1, g3, g4, g6, g7, g8 and the CTA (voice cannot be cleared by any tool here). ⚠ not on main [773d723a1337] 2026-12-25 qa/scorecard.md @reel-akshaya-gold-origin
