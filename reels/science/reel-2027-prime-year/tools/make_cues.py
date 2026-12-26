@@ -13,7 +13,7 @@ c = {}
 c['n2'] = max(0.0, TL['g4a']['words'][0][1] - 0.15)
 c['n3'], i3 = find('g4a', '\u0924\u0940\u0928', 8); c['n3'] -= .1            # तीन
 c['n5'] = TL['g4b']['words'][0][1] - .1
-c['n7'], i7 = find('g4b', '\u0938\u093e\u0924', 4); c['n7'] -= .1            # सात
+c['n7'] = next(w[1] for w in TL['g4b']['words'] if '7' in w[0] or '\u0938\u093e\u0924' in w[0]) - .1            # सात
 a, b = gs('g5') - .05, gs('g6') + .3
 c['sw'] = [round(a + (b - a) * i / 10, 3) for i in range(10)]
 c['hold43'] = gs('g6')

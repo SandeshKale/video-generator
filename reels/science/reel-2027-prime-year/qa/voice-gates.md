@@ -21,3 +21,7 @@ Pace (first→last word, including designed pauses): max 3.45 words/s (limit 3.6
 | g8 |  यानि  2027  सबाज  यह  है  शिर्फ  एक  और  खुट  से  बंडता  हैं। | 3.58 | 82.2 |
 
 Caveat: Whisper (medium, Hindi) hears Hindi number words as digits/near-words and writes 'अभाज्य' next to 'सत्ताईस' as 'सबाज' in g8 although g6 'चौदह अभाज्य अंक' is heard correctly (term hit 100), so g8 is judged by earshot plus g6 evidence, not by ASR. No human listen (earshot is the trusted ear per the 23 Dec ruling).
+
+
+## Second fix pass
+Re-recorded g1, g3, g6, g7, g8, g9 (all cloned, speed 1.0, no tempo change; max rate 3.45 w/s; last word 57.35 s). Prompt-biased Whisper reads g1 and g6 clean and 'अभाज्य' correctly; residuals: g7 'छियालीस' read as 'च्यालीस', g9 'जुड़वाँ' as 'जुदमा', g3 'बच गए' as 'बजगए'. Not listened to by a person.

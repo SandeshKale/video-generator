@@ -12,10 +12,14 @@ html,body{margin:0;background:#E8DBBC;overflow:hidden}
 #vid{position:absolute;left:0;top:0;width:1080px;height:1920px}
 .abs{position:absolute}
 #scan{left:0;top:0;width:1080px;height:420px;background:linear-gradient(180deg,rgba(255,250,232,0) 0,rgba(255,250,232,.55) 50%,rgba(255,250,232,0) 100%);pointer-events:none;opacity:0}
+.lab b.r{color:var(--verm,#E4572E)}.lab small{display:block;font-size:.68em;opacity:.85;margin-top:2px}
+.lab .dots{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.lab .dots .bx{display:flex;flex-wrap:wrap;gap:3px;max-width:200px;justify-content:center;padding:6px;border:3px solid #0E6E6B;border-radius:8px}
+.lab .dots .rb{border-color:#E4572E}.lab .dots i{width:11px;height:11px;border-radius:2px;background:#0E6E6B}.lab .dots i.o{background:#E4572E}.lab .dots em{font-style:normal;font-size:.8em}
 #topfade{left:0;top:0;width:1080px;height:700px;background:linear-gradient(180deg,rgba(232,219,188,.95) 0,rgba(232,219,188,.9) 52%,rgba(232,219,188,0) 100%)}
 #head{left:0;width:1080px;top:164px;text-align:center}
 #head .big{font-weight:800;font-size:236px;line-height:1;letter-spacing:-6px;color:var(--ink);text-shadow:0 4px 0 rgba(237,228,208,.9)}
-#head .t{font-weight:700;font-size:64px;line-height:1.18;letter-spacing:-1px;color:var(--ink);padding:0 120px;text-shadow:0 3px 0 rgba(237,228,208,.95),0 0 18px rgba(237,228,208,.9)}
+#head .t{font-weight:700;font-size:58px;line-height:1.18;letter-spacing:-1px;color:var(--ink);padding:0 120px;text-shadow:0 3px 0 rgba(237,228,208,.95),0 0 18px rgba(237,228,208,.9)}
 #head .s{font-weight:600;font-size:44px;line-height:1.25;margin-top:14px;color:#2d3b48;padding:0 140px;text-shadow:0 2px 0 rgba(237,228,208,.95),0 0 14px rgba(237,228,208,.9)}
 .hi{color:var(--verm)} .br{color:#9a6c0a} .tl{color:var(--teal)}
 .lab{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-weight:800;font-size:46px;padding:6px 20px;border-radius:6px;background:rgba(237,228,208,.93);border:3px solid var(--ink);color:var(--ink);box-shadow:5px 6px 0 rgba(27,39,51,.9)}
@@ -71,15 +75,15 @@ var G = {}; TIMING.groups.forEach(function(g){G[g.id]=g});
 var C = window.CUES;
 var vid = $('vid'), cx = vid.getContext('2d'), V = $('v');
 var HEAD = {
- g1: '<div class="big">2027</div><div class="t" style="font-size:58px;margin-top:6px">ऐसा साल, जिसे कोई नंबर<br><span class="hi">बराबर बाँट नहीं</span> सकता</div><div class="s" style="font-family:\'DM Mono\',monospace;font-weight:500;font-size:36px;letter-spacing:3px;margin-top:22px">1 जनवरी 2027 · शुक्रवार</div>',
+ g1: '<div class="big">2027</div><div class="t" style="font-size:58px;margin-top:6px">1 और अपने आप के सिवा<br><span class="hi">कोई नंबर बाँट नहीं</span> सकता</div><div class="s" style="font-family:\'DM Mono\',monospace;font-weight:500;font-size:36px;letter-spacing:3px;margin-top:22px">1 जनवरी 2027 · शुक्रवार</div>',
  g2: '<div class="t">पिछला साल: <span class="tl">45 × 45</span> = 2025</div><div class="s">पूरा चौकोर, एक भी डिब्बा फ़ालतू नहीं</div>',
  g3: '<div class="t">2027 = 2025 + <span class="hi">2</span></div><div class="s">दो डिब्बे ऊपर से बच गए</div>',
- g4a: '<div class="t">समूहों में बाँटकर देखो</div><div class="s">हर बार कितने बचे?</div>',
- g4b: '<div class="t">समूहों में बाँटकर देखो</div><div class="s">हर बार कितने बचे?</div>',
+ g4a: '<div class="t">समूहों में बाँटकर देखें</div><div class="s">हर बार कितने बचे?</div>',
+ g4b: '<div class="t">समूहों में बाँटकर देखें</div><div class="s">हर बार कितने बचे?</div>',
  g5: '<div class="t">11 से 43 तक…</div><div class="s">हर बार कुछ <span class="hi">बच जाता</span> है</div>',
- g6: '<div class="t"><span class="hi">14</span> अभाज्य अंक आज़माए</div><div class="s">एक भी बराबर नहीं बाँटता</div>',
- g7: '<div class="t">45 पर रुकना काफ़ी क्यों?</div><div class="s">क्योंकि 45 × 45 = 2025 पहले ही आ गया</div>',
- g8: '<div class="t">2027 = <span class="br">अभाज्य</span></div><div class="s">सिर्फ़ 1 और ख़ुद से बँटता है</div>',
+ g6: '<div class="t"><span class="hi">14</span> अभाज्य संख्याएँ</div><div class="s">एक भी बराबर नहीं बाँटती</div>',
+ g7: '<div class="t">45 पर क्यों रुकें?</div><div class="s">46 × 46 = 2116, जो 2027 से बड़ा है</div>',
+ g8: '<div class="t">2027 = <span class="br">अभाज्य</span></div><div class="s">सिर्फ़ 1 और अपने आप से बँटता है</div>',
  g9: '<div class="t">जुड़वाँ अभाज्य: <span class="br">2027</span> · <span class="br">2029</span></div><div class="s">पिछला 2017 · फिर 2039</div>',
  g10: '<div class="t">साल के दिन बँट सकते हैं</div><div class="s">365 = 5 × 73 · 1 जनवरी, शुक्रवार</div>',
  g11: '<div class="t">ये गणित है, <span class="hi">क़िस्मत नहीं</span></div><div class="s">नंबर पसंद आया? वीडियो भेजिए</div>',
@@ -92,6 +96,8 @@ var STAGET = [C.n2, C.n3, C.n5, C.n7].concat(C.sw);
 // ledger chips
 (function(){var h='';PR.forEach(function(p,i){h+='<div class="chip" id="c'+i+'">'+p+'→'+REM[i]+'</div>'});$('lg').innerHTML=h})();
 var labs = $('labs'), LAB = {};
+function eq(i){ var n = PR[i], q = Math.floor(2027 / n), r = 2027 % n, d = function(k, c){ var h=''; for (var j=0;j<k;j++) h += '<i class="'+c+'"></i>'; return h; };
+  return '2027 = '+n+' × '+q+' + <b class="r">'+r+'</b><span class="dots"><span class="bx">'+d(n,'g')+'</span><em>× '+q+'</em><span class="bx rb">'+d(r,'o')+'</span></span>'; }
 function lab(id, cls, txt, a, p){ // p=[x,y] in 0..1
   var e = LAB[id]; if (!e) { e = LAB[id] = document.createElement('div'); e.className='lab '+cls; labs.appendChild(e); }
   e.innerHTML = txt; e.style.opacity = a; e.style.display = a > .01 ? '' : 'none';
@@ -123,30 +129,33 @@ window.__seek = function(t){
     var aSq = sm((t-(G.g2.w0+1.2))/.35) * (1 - sm((t-C.n2+.1)/.3));
     lab('sq45','', '45 × 45', aSq, FL.sq);
     var aEx = sm((t-(G.g3.w0))/.3) * (1 - sm((t-C.n2+.1)/.3));
-    lab('ex','v', '+2', aEx, FL.extra ? [FL.extra[0] + .16, FL.extra[1] + .07] : null);
+    lab('ex','v', '2 बचे', aEx, FL.extra);
     // remainder label on the strip end (hand-picked trials)
     var sel = -1; for (var i=0;i<4;i++) if (t >= STAGET[i]) sel = i;
     var inHand = sel >= 0 && t < C.sw[0];
     var tnext = sel>=0 && sel<3 ? STAGET[sel+1] : C.sw[0];
     var aR = inHand ? sm((t-(STAGET[sel]+.8))/.3) * (1 - sm((t-(tnext-.25))/.25)) : 0;
-    lab('rem','v', inHand ? (PR[sel]+' के समूह · बचे: '+REM[sel]) : '', aR, FL.end);
+    lab('rem','v', inHand ? eq(sel) : '', aR, FL.end);
+    var sw = -1; for (var w=0; w<C.sw.length; w++) if (t >= C.sw[w]) sw = w;
+    var onSw = sw >= 0 && t < C.hold43;
+    lab('swl','v', onSw ? ('2027 = '+PR[4+sw]+' × '+Math.floor(2027/PR[4+sw])+' + <b class="r">'+(2027%PR[4+sw])+'</b>') : '', onSw ? 1 : 0, FL.end);
     var aH = t >= C.hold43 && t < C.sq2 ? sm((t-C.hold43-.5)/.3)*(1-sm((t-(C.sq2-.35))/.3)) : 0;
-    lab('r43','v', '43 के समूह · बचे: 6', aH, FL.end);
+    lab('r43','v', '2027 = 43 × 47 + <b class="r">6</b>', aH, FL.end);
     // 45x45 square again + line
     var aS2 = sm((t-(C.sq2+1.0))/.3) * (1 - sm((t-(C.line-.3))/.3));
     lab('s2','b', '45 × 45 = 2025', aS2, FL.sq);
     var aL = sm((t-(C.line+1.2))/.4) * (1 - sm((t-(C.yrs-.5))/.3));
-    lab('ln','b', '1 × 2027', aL, [.5,.58]);
+    lab('ln','b', '2027 = 1 × 2027<br><small>एक ही लंबी पंक्ति</small>', aL, [.5,.40]);
     // year pillars
-    var yy = [['y2017','2017',''],['y2027','2027 ▸','b'],['y2029','◂ 2029','b'],['y2039','2039','']];
-    yy.forEach(function(q,i){ var a = sm((t-(C.yrs+.5+i*.5))/.35) * (1 - sm((t-(C.cal-.4))/.3)); var f=FL[q[0]]; if (f) lab(q[0],q[2],q[1], a, q[0]=='y2027' ? [f[0]-.075,f[1]-.012] : q[0]=='y2029' ? [f[0]+.062,f[1]-.012] : [f[0],f[1]-.012]); });
+    var yy = [['y2017','2017',''],['y2027','2027','b'],['y2029','2029','b'],['y2039','2039','']];
+    yy.forEach(function(q,i){ var a = sm((t-(C.yrs+.5+i*.5))/.35) * (1 - sm((t-(C.cal-.4))/.3)); var f=FL[q[0]]; if (f) lab(q[0],q[2],q[1], a, q[0]=='y2029' ? [f[0],f[1]-.047] : [f[0],f[1]-.008]); });
     var gp = [['gap1','10',0],['gap2','2 साल · जुड़वाँ',1.6],['gap3','10',2.6]];
     gp.forEach(function(q){ var a = sm((t-(C.yrs+1.2+q[2]))/.35) * (1 - sm((t-(C.cal-.4))/.3)); var g=FL[q[0]]; if (g) lab(q[0],'v',q[1], a, [q[0]=='gap2' ? .5 : g[0], .50]); });
     // calendar
     var aC = sm((t-(C.cal+1.2))/.4) * (1 - sm((t-(C.sq3-.2))/.3));
-    lab('cal','', '365 = 5 × 73', aC, [.5,.55]);
+    lab('cal','', '365 = 5 पंक्तियाँ × 73<br><small>हर पंक्ति: 7 दहाई + 3</small>', aC, [.5,.62]);
     var aC2 = sm((t-(C.cal+2.6))/.4) * (1 - sm((t-(C.sq3-.2))/.3));
-    lab('fri','v', 'शुक्रवार से शुरू', aC2, [.5,.61]);
+    lab('fri','v', 'शुक्रवार से शुरू', aC2, [.5,.665]);
     // ledger
     var la = t >= C.n2 - .1 && t < C.yrs - .3 ? sm((t-(C.n2-.1))/.3) * (1 - sm((t-(C.yrs-.6))/.3)) : 0;
     $('ledger').style.opacity = la;
@@ -161,13 +170,15 @@ window.__seek = function(t){
     $('scan').style.opacity = so; var ph = (t * .56) % 1;
     $('scan').style.top = (180 + ph * 1000) + 'px';
     $('cap').style.background = (t < C.endcard - .2) ? 'rgba(14,24,36,.78)' : 'none';
-    $('cap').innerHTML = (t < C.endcard - .2) ? CAP.html(t, capWords, { plain: true, fs: 38, width: 730, lines: 2, hi: '#FFD25A', ink: '#F7F1E1' }) : '';
+    $('cap').innerHTML = (t < C.endcard - .2) ? CAP.html(t, capWords, { plain: true, fs: 38, width: 730, lines: 2, hi: '#FFD25A', ink: '#F7F1E1', dim: 1 }) : '';
     // end card
-    var ea = sm((t-C.endcard)/.5), en = $('end');
+    var ea = sm((t-C.endcard)/.5), en = $('end'); en.style.background = '#E8DBBC';
     en.style.display = ea > .005 ? '' : 'none'; en.style.opacity = ea;
     if (ea > .005) {
       var rg = en.querySelector('.ring'), p = 1 + .035 * Math.sin((t-C.endcard)*5); rg.style.transform = 'scale('+p+')';
       var sp = ''; for (var k=0;k<10;k++){ var ang = (t*1.1 + k/10)*Math.PI*2, r = 215 + 8*Math.sin(t*3+k); sp += '<div class="spark" style="left:'+(540+r*Math.cos(ang)-8)+'px;top:'+(600+r*Math.sin(ang)-8)+'px;opacity:'+(.45+.5*Math.sin(t*4+k))+'"></div>'; }
+      for (var k=0;k<26;k++){ var y = ((k*.137 + (t - C.endcard)*(.11 + (k%5)*.022)) % 1) * 1560 + 40, x = 170 + ((k*383) % 720), sz = 14 + (k%4)*7;
+        sp += '<div style="position:absolute;left:'+x+'px;top:'+y+'px;width:'+sz+'px;height:'+sz+'px;border-radius:4px;background:'+(k%7==0?'#E4572E':'#0E6E6B')+';opacity:.38;transform:rotate('+(t*80+k*40)+'deg)"></div>'; }
       $('sparks').innerHTML = sp;
       var bt = en.querySelectorAll('.btn'); bt.forEach(function(b,i){ var q = sm((t-(C.endcard+.7+i*.35))/.35); b.style.opacity = q; b.style.transform = 'translateY('+((1-q)*30)+'px)'; });
       en.querySelector('.eq').style.opacity = sm((t-(C.endcard+1.8))/.4);

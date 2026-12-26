@@ -21,14 +21,17 @@
     ws.forEach((w) => { if (u + cost(w) > maxU && lines[lines.length - 1].length) { lines.push([]); u = 0; } lines[lines.length - 1].push(w); u += cost(w); });
     return lines;
   }
-  function chunks(words, maxU, nLines) {            // chunks of at most nLines lines; also break after sentence ends
-    const out = []; let cur = [];
-    words.forEach((w) => {
-      if (cur.length && layout(cur.concat([w]), maxU).length > nLines) { out.push(cur); cur = []; }
-      cur.push(w);
-      if (/[.!?]$/.test(w.w) && cur.length >= 2) { out.push(cur); cur = []; }
-    });
-    if (cur.length) out.push(cur); return out;
+  function chunks(words, maxU, nLines) {            // sentence-bounded: a chunk never spans two sentences; a long sentence is split at the clause break nearest its middle
+    const sents = [[]];
+    words.forEach((w) => { sents[sents.length - 1].push(w); if (/[.!?\u0964]$/.test(w.w)) sents.push([]); });
+    const split = (ws) => {
+      if (ws.length < 2 || layout(ws, maxU).length <= nLines) return [ws];
+      const mid = ws.length / 2; let best = -1, sc = 1e9;
+      for (let i = 2; i < ws.length - 1; i++) { const v = Math.abs(i - mid) - (/[,:;]$/.test(ws[i - 1].w) ? ws.length * .3 : 0); if (v < sc) { sc = v; best = i; } }
+      if (best < 0) best = Math.ceil(mid);
+      return split(ws.slice(0, best)).concat(split(ws.slice(best)));
+    };
+    return sents.filter((x) => x.length).reduce((a, x) => a.concat(split(x)), []);
   }
 
   function html(t, words, o = {}) {

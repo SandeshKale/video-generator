@@ -62,22 +62,33 @@ TEAL = np.array([.055, .43, .42]); MINT = np.array([.42, .78, .68]); VERM = np.a
 def strip_geom(n):
     k, r = N // n, N % n
     ps = min(P, 62.0 / max(k, 1)); return k, r, ps
+LANE = .17; ROWG = .07
+def grid_geom(n):
+    q = N // n; cols = n * max(1, 46 // n); rows = -(-(n * q) // cols)
+    w = cols * P + (cols // n - 1) * LANE; h = rows * P + (rows - 1) * ROWG
+    return cols, rows, min(1.15, 9.0 / w), min(1.15, 9.0 / h)
+
 def layout(desc):
     """-> centers (N,3), colors (N,3), size (N,)"""
     c = np.zeros((N, 3)); col = np.tile(TEAL, (N, 1)); sz = np.full(N, CS)
     if desc[0] == 'sq':
         i = IDX[:2025]; c[i, 0] = (i % 45 - 22) * P; c[i, 1] = (22 - i // 45) * P; c[i, 2] = CS / 2
-        c[2025] = (-P / 2, 0, CS * 1.5); c[2026] = (P / 2, 0, CS * 1.5); col[2025:] = VERM
-    elif desc[0] == 'strip':      # deal the reading order into groups of n: alternate group tint; the r cubes that are left over slide to a tray in front
-        n = desc[1]; q = N // n; nl = N - n * q; i = IDX
-        c[:, 0] = (i % 45 - 22) * P; c[:, 1] = (22 - i // 45) * P; c[:, 2] = CS / 2
-        col = np.where(((i // n) % 2 == 0)[:, None], TEAL, MINT)
-        lo = i >= n * q; j = i[lo] - n * q
-        c[lo, 0] = (j - (nl - 1) / 2.0) * P * 2.3; c[lo, 1] = -5.2; col[lo] = VERM; sz[lo] = CS * 1.9; c[lo, 2] = sz[lo] / 2     # tray cubes are drawn 1.9x so the count can be read; labelled on screen
+        sz[2025:] = CS * 1.9; c[2025] = (-.23, -5.35, CS * .95); c[2026] = (.23, -5.35, CS * .95); col[2025:] = VERM
+    elif desc[0] == 'strip':      # groups of n: n cubes side by side, a clear lane between groups, alternate tints; the r left-over cubes are drawn large in a tray in front
+        n = desc[1]; q = N // n; nl = N - n * q; i = IDX; full = i < n * q
+        cols, rows, sx, sy = grid_geom(n)
+        ic = i % cols; ir = i // cols
+        x = ic * P + (ic // n) * LANE; x -= (cols * P + (cols // n - 1) * LANE - P) / 2
+        y = ir * (P + ROWG); y = ((rows - 1) * (P + ROWG)) / 2 - y
+        c[:, 0] = x * sx; c[:, 1] = y * sy; sz[:] = CS * min(sx, sy) * 1.02; c[:, 2] = sz / 2
+        col = np.where((((ic // n) + (ir if n * 2 > cols else ir * (cols // n))) % 2 == 0)[:, None], TEAL, MINT)
+        lo = ~full; j = i[lo] - n * q; per = 15
+        rw = j // per; inrow = np.minimum(per, nl - rw * per)
+        c[lo, 0] = (j % per - (inrow - 1) / 2.0) * .46; c[lo, 1] = -5.3 - rw * .46; col[lo] = VERM; sz[lo] = CS * 1.9; c[lo, 2] = sz[lo] / 2
     elif desc[0] == 'line':
         ps = P; c[:, 0] = IDX * ps - 4.0; c[:, 1] = 0; c[:, 2] = CS / 2; col[:] = BRASS
     elif desc[0] == 'cal':   # 73 columns x 5 rows = 365 cubes; the rest sink into the paper
-        i = IDX[:365]; c[i, 0] = (i // 5 - 36) * P * .62; c[i, 1] = (i % 5 - 2) * P * 1.55; sz[:365] = CS * .78; c[i, 2] = CS * .39
+        i = IDX[:365]; cc_ = i // 5; c[i, 0] = cc_ * P * .62 + (cc_ // 10) * .17; c[i, 0] -= (72 * P * .62 + 7 * .17) / 2; c[i, 1] = (2 - i % 5) * P * 2.3; sz[:365] = CS * .68; c[i, 2] = CS * .34
         c[365:, 0] = ((IDX[365:] - 365) % 45 - 22) * P; c[365:, 1] = ((IDX[365:] - 365) // 45 - 22) * P - 6; c[365:, 2] = -1.0
         col[:365] = TEAL; col[365:] = GREY
     elif desc[0] == 'yrs':   # parked below the paper
@@ -102,6 +113,10 @@ def state0(t):
     c[:, 2] += np.sin(np.pi * ui) * (.5 + 1.2 * RANK) * (1.0 if STAGES[i][0][0] != 'strip' or STAGES[i][0][1] in (2, 3, 5, 7) else .25)
     col = prev[1] + (cur[1] - prev[1]) * ui[:, None]
     sz = prev[2] + (cur[2] - prev[2]) * ui
+    ov = np.all(np.isclose(prev[1], VERM), axis=1) | np.all(np.isclose(cur[1], VERM), axis=1)
+    hi = ui > .5
+    c[ov] = np.where(hi[ov, None], cur[0][ov], prev[0][ov]); col[ov] = np.where(hi[ov, None], cur[1][ov], prev[1][ov])
+    sz[ov] = np.where(hi[ov], cur[2][ov], prev[2][ov]) * np.abs(2 * ui[ov] - 1)
     return c, col, sz
 
 def wave(t, c):
@@ -139,16 +154,21 @@ def yrs_state(t):
 # ---------- camera
 def look(pos, tgt, roll=0.0):
     d = Vector(tgt) - Vector(pos); q = d.to_track_quat('-Z', 'Y'); return q
-def _trial_w(t):
-    """0 outside the row trials, 1 inside; eased in at the first trial and out when the square returns (sq2)"""
-    e = lambda x: (lambda u: u * u * (3 - 2 * u))(min(1.0, max(0.0, x)))
-    return e((t - t2) / .7) - e((t - cue('sq2', 28.0)) / .7)
-def SCALE_L(t): return 1.0 - .36 * _trial_w(t)
+def _e(x):
+    x = min(1.0, max(0.0, x)); return x * x * (3 - 2 * x)
+def _field_w(t):
+    """framing of the square/group field: 0 at frame 0 (low hero view of the two left-over cubes), 1 from 3 s on; 0 for the line, year and calendar shots"""
+    i = 0
+    for k, (d, ts) in enumerate(STAGES):
+        if t >= ts: i = k
+    return _e((t - .8) / 2.2) if STAGES[i][0][0] in ('sq', 'strip') else 0.0
+def SCALE_L(t): return 1.0 - .36 * _field_w(t)
+
 def _yrs_w(t):
     e = lambda x: (lambda u: u * u * (3 - 2 * u))(min(1.0, max(0.0, x)))
     ty = [ts for d, ts in STAGES if d == ('yrs',)][0]; tc = [ts for d, ts in STAGES if d == ('cal',)][0]
     return e((t - ty) / .5) - e((t - tc) / .5)
-def SHIFT_Y(t): return -.15 * _trial_w(t) - .12 * _yrs_w(t)
+def SHIFT_Y(t): return -.15 * _field_w(t) - .085 * _yrs_w(t)
 
 def cam_pose(t):
     """authored shots; returns (pos, target, lens)."""
@@ -156,35 +176,37 @@ def cam_pose(t):
     for k, (d, ts) in enumerate(STAGES):
         if t >= ts: i = k
     d, ts = STAGES[i]; te = STAGES[i + 1][1] if i + 1 < len(STAGES) else DUR; w = te - ts
+    OP, OT, OL = (0.0, -10.8, 14.0), (0.0, -.8, 0.0), 33       # overview of the field with the left-over tray in front
     if d[0] == 'sq':
-        if i == 0:  # hook: low push-in over the square, then rise
+        if i == 0:  # hook: start low beside the two orange left-overs, rise to the overview, then a slow orbit that ends back on it at 10 s
             u = sm2(t / max(.1, cue('sq_rise', 3.0)))
-            pos = (-3.0 + 3.0 * u, -7.2 + 1.5 * u - 0 * u, 1.3 + 8.5 * u); tgt = (0, 0 + 0.2 * (1 - u), .2)
-            v = min(1.0, max(0.0, (t - cue('sq_rise', 3.0)) / (10.0 - cue('sq_rise', 3.0))))    # slow orbit-and-dolly over the slab from the end of the rise to 10 s, back on the original pose at 10 s
-            sw = math.sin(math.pi * v); pos = (pos[0] + 3.0 * math.sin(2 * math.pi * v), pos[1] - .9 * sw, pos[2] - 1.6 * sw); tgt = (tgt[0] + .8 * math.sin(2 * math.pi * v), tgt[1], tgt[2])
-            return pos, tgt, 30 + 8 * u
-        u = sm((t - ts) / 1.4)
-        if t > cue('sq3', 1e9) - .0 and i == len(STAGES) - 1: return (-1.5 + 1.5 * sm((t - ts) / 4.0), -9.5, 8.5 + 1.2 * sm((t - ts) / 4.0)), (0, -1.0, .2), 34
-        return (0, -8.0 + 1 * u, 13.5 - 1 * u), (0, 0, 0), 34
+            p0, t0 = (-2.6, -9.6, 2.3), (0.0, -3.9, .2)
+            pos = tuple(a_ + (b_ - a_) * u for a_, b_ in zip(p0, OP)); tgt = tuple(a_ + (b_ - a_) * u for a_, b_ in zip(t0, OT))
+            v = min(1.0, max(0.0, (t - cue('sq_rise', 3.0)) / (10.0 - cue('sq_rise', 3.0)))); sw = math.sin(math.pi * v)
+            pos = (pos[0] + 3.2 * math.sin(2 * math.pi * v), pos[1] + .8 * sw, pos[2] - 2.0 * sw)
+            if t > 10.0: pos = (pos[0], pos[1] + .6 * sm((t - 10.0) / 5.0), pos[2] - 1.2 * math.sin(math.pi * min(1.0, (t - 10.0) / max(.1, t2 - 10.0))))
+            return pos, tgt, 42 - 9 * u
+        v = min(1.0, max(0.0, (t - ts) / max(1.0, w)))
+        return (-1.6 + 3.2 * v, OP[1] + .6 * v, OP[2] - 1.2 * v), OT, OL
     if d[0] == 'strip':
         n = d[1]
         if n in SW and n != 43: return (0.0, -10.8, 14.0), (0.0, -.8, 0.0), 33
         if n == 43:
-            u = sm((t - ts) / max(1.0, w)); return (0.0, -10.8 + 2.4 * u, 14.0 - 6.6 * u), (0.0, -.8 - 1.6 * u, 0.0), 33 + 2 * u
+            u = sm((t - ts) / max(1.0, w)); return (-1.0 + 2.0 * u, -10.8 + 1.0 * u, 14.0 - 2.6 * u), (0.0, -.8 - .5 * u, 0.0), 33 + 1 * u
         u = sm2((t - ts) / max(.6, w))
-        if n == 2: return (-5.5 + 11.0 * u, -11.5, 12.5 - 1.0 * u), (0.0, -1.2, 0.0), 34
+        if n == 2: return (-2.2 + 4.4 * u, -11.5, 12.5 - 1.0 * u), (0.0, -1.2, 0.0), 34
         if n == 3: return (0.0, -12.5 + 2.5 * u, 15.0 - 5.5 * u), (0.0, -1.8 - 1.0 * u, 0.0), 34
         if n == 5: return (3.2 - 3.2 * u, -10.5 + 2.2 * u, 9.0 - 4.2 * u), (0.0, -3.0 - 1.2 * u, .2), 36
-        return (5.5 - 11.0 * u, -11.5, 12.5 - 1.0 * u), (0.0, -1.2, 0.0), 34
-    if d[0] == 'line':
-        u = sm2((t - ts) / max(.8, w))
-        return (-4.0 + u * 160.0, -5.2, 2.4 + 1.2 * u), (-1.5 + u * 160.0 + 10, 0, .1), 28
+        return (2.2 - 4.4 * u, -11.5, 12.5 - 1.0 * u), (0.0, -1.2, 0.0), 34
+    if d[0] == 'line':    # low camera looking along the one long row: big cubes near, the line running to the horizon
+        u = sm((t - ts) / max(.8, w))
+        return (-6.0 + 2.6 * u, -1.5 - .2 * u, 1.25), (-1.4 + 2.6 * u, .25, .05), 34
     if d[0] == 'yrs':     # one wide, nearly static shot: the whole number line 2017..2039 inside the safe zone, so every label sits on its pillar
         u = sm((t - ts) / max(1.0, w))
         uu = (t - ts) / max(1.0, w); return (-.7 * math.cos(math.pi * uu) , -19.4 + 1.6 * sm(uu), 5.6 - .6 * sm(uu)), (0.0, 0, 3.0), 24
     if d[0] == 'cal':
         u = sm((t - ts) / 2.2)
-        return (-2.0 + 2.0 * u, -7.4 + .5 * u, 10.2 + 1.4 * u), (0, .3, 0), 27
+        v = (t - ts) / max(1.0, w); return (-1.2 + 2.4 * v, -4.6 + .6 * u, 16.6 - .8 * v), (0, -.2, 0), 24
     return (0, -8, 8), (0, 0, 0), 34
 
 # ---------- build the scene
@@ -246,11 +268,11 @@ nt.links.new(lp.outputs['Is Camera Ray'], mx.inputs[0]); nt.links.new(bg.outputs
 LAB = {}   # name -> function(t) -> world point (Vector)
 def world_pts(t, c, i_stage_desc):
     pts = {}
-    pts['sq'] = Vector((0, 0, CS * 2.2)); pts['extra'] = Vector((0, 0, CS * 3.2))
+    pts['sq'] = Vector((0, 0, CS * 2.2)); pts['extra'] = Vector((0, -5.35, .55))
     pts['sqcorner'] = Vector((22 * P, -22 * P, CS))
     d = i_stage_desc
     if d[0] == 'strip':
-        pts['end'] = Vector((0, -5.2, 1.05))
+        pts['end'] = Vector((0, -5.3, 1.05))
     for j, y in enumerate(YEARS):
         if isp(y): pts['y%d' % y] = Vector(((y - 2028) * .5, 0, 7.4))
     pts['gap1'] = Vector((((2017 + 2027) / 2 - 2028) * .5, 0, 7.4)); pts['gap2'] = Vector((((2027 + 2029) / 2 - 2028) * .5, 0, 7.4)); pts['gap3'] = Vector((((2029 + 2039) / 2 - 2028) * .5, 0, 7.4))
