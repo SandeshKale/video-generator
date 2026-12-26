@@ -1,241 +1,161 @@
 {
- "m11816.mp4": {
-  "reviewer": "Claude (frames at 1:1 and contact sheets, 26 Dec 2026)",
+ "nA.webm": {
+  "reviewer": "Claude (contact sheets 26 Dec 2026)",
   "items": {
    "warped_face_hands": {
     "ok": true,
     "na": true,
-    "note": ""
+    "note": "no people or objects: satellite night-lights map"
    },
    "floating_feet": {
     "ok": true,
     "na": true,
-    "note": "no standing figures / feet not in frame"
+    "note": "no people or objects: satellite night-lights map"
    },
    "contact_shadows": {
     "ok": true,
-    "na": false,
-    "note": "night time-lapse, reflections on water consistent"
+    "na": true,
+    "note": "no people or objects: satellite night-lights map"
    },
    "physics": {
     "ok": true,
     "na": false,
-    "note": ""
+    "note": "camera fly-over of a map; no physical objects"
    },
    "likeness_logo_text": {
     "ok": true,
     "na": false,
-    "note": "no logos or readable text, no named person"
+    "note": "cropped to exclude the NASA logo bug (right edge) and burned-in subtitles; only subtitle-free intervals used (auto-detected)"
    },
    "ultrarealism": {
     "ok": true,
     "na": false,
-    "note": ""
+    "note": "real NASA VIIRS Black Marble data fly-over (public domain), disclosed on screen as composite, not live"
    },
    "temporal_morphing": {
     "ok": true,
     "na": false,
-    "note": ""
+    "note": "no morphing; nB/nD contain edit cuts between map regions (not generation artifacts)"
    }
   }
  },
- "m12022.mp4": {
-  "reviewer": "Claude (frames at 1:1 and contact sheets, 26 Dec 2026)",
+ "nB.webm": {
+  "reviewer": "Claude (contact sheets 26 Dec 2026)",
   "items": {
    "warped_face_hands": {
     "ok": true,
     "na": true,
-    "note": ""
+    "note": "no people or objects: satellite night-lights map"
    },
    "floating_feet": {
     "ok": true,
     "na": true,
-    "note": "no standing figures / feet not in frame"
+    "note": "no people or objects: satellite night-lights map"
    },
    "contact_shadows": {
     "ok": true,
-    "na": false,
-    "note": "night time-lapse, reflections on water consistent"
+    "na": true,
+    "note": "no people or objects: satellite night-lights map"
    },
    "physics": {
     "ok": true,
     "na": false,
-    "note": ""
+    "note": "camera fly-over of a map; no physical objects"
    },
    "likeness_logo_text": {
     "ok": true,
     "na": false,
-    "note": "no logos or readable text, no named person"
+    "note": "cropped to exclude the NASA logo bug (right edge) and burned-in subtitles; only subtitle-free intervals used (auto-detected)"
    },
    "ultrarealism": {
     "ok": true,
     "na": false,
-    "note": ""
+    "note": "real NASA VIIRS Black Marble data fly-over (public domain), disclosed on screen as composite, not live"
    },
    "temporal_morphing": {
     "ok": true,
     "na": false,
-    "note": ""
+    "note": "no morphing; nB/nD contain edit cuts between map regions (not generation artifacts)"
    }
   }
  },
- "m12026.mp4": {
-  "reviewer": "Claude (frames at 1:1 and contact sheets, 26 Dec 2026)",
+ "nC.webm": {
+  "reviewer": "Claude (contact sheets 26 Dec 2026)",
   "items": {
    "warped_face_hands": {
     "ok": true,
     "na": true,
-    "note": ""
+    "note": "no people or objects: satellite night-lights map"
    },
    "floating_feet": {
     "ok": true,
     "na": true,
-    "note": "no standing figures / feet not in frame"
+    "note": "no people or objects: satellite night-lights map"
    },
    "contact_shadows": {
     "ok": true,
-    "na": false,
-    "note": "night time-lapse, reflections on water consistent"
+    "na": true,
+    "note": "no people or objects: satellite night-lights map"
    },
    "physics": {
     "ok": true,
     "na": false,
-    "note": ""
+    "note": "camera fly-over of a map; no physical objects"
    },
    "likeness_logo_text": {
     "ok": true,
     "na": false,
-    "note": "no logos or readable text, no named person"
+    "note": "cropped to exclude the NASA logo bug (right edge) and burned-in subtitles; only subtitle-free intervals used (auto-detected)"
    },
    "ultrarealism": {
     "ok": true,
     "na": false,
-    "note": ""
+    "note": "real NASA VIIRS Black Marble data fly-over (public domain), disclosed on screen as composite, not live"
    },
    "temporal_morphing": {
     "ok": true,
     "na": false,
-    "note": ""
+    "note": "no morphing; nB/nD contain edit cuts between map regions (not generation artifacts)"
    }
   }
  },
- "m12028.mp4": {
-  "reviewer": "Claude (frames at 1:1 and contact sheets, 26 Dec 2026)",
+ "nD.webm": {
+  "reviewer": "Claude (contact sheets 26 Dec 2026)",
   "items": {
    "warped_face_hands": {
     "ok": true,
     "na": true,
-    "note": ""
+    "note": "no people or objects: satellite night-lights map"
    },
    "floating_feet": {
     "ok": true,
     "na": true,
-    "note": "no standing figures / feet not in frame"
+    "note": "no people or objects: satellite night-lights map"
    },
    "contact_shadows": {
-    "ok": true,
-    "na": false,
-    "note": "night time-lapse, reflections on water consistent"
-   },
-   "physics": {
-    "ok": true,
-    "na": false,
-    "note": ""
-   },
-   "likeness_logo_text": {
-    "ok": true,
-    "na": false,
-    "note": "no logos or readable text, no named person"
-   },
-   "ultrarealism": {
-    "ok": true,
-    "na": false,
-    "note": ""
-   },
-   "temporal_morphing": {
-    "ok": true,
-    "na": false,
-    "note": ""
-   }
-  }
- },
- "m14116.mp4": {
-  "reviewer": "Claude (frames at 1:1 and contact sheets, 26 Dec 2026)",
-  "items": {
-   "warped_face_hands": {
-    "ok": true,
-    "na": false,
-    "note": "real concert crowd, back-lit silhouettes, no distorted hands"
-   },
-   "floating_feet": {
     "ok": true,
     "na": true,
-    "note": "no standing figures / feet not in frame"
-   },
-   "contact_shadows": {
-    "ok": true,
-    "na": false,
-    "note": ""
+    "note": "no people or objects: satellite night-lights map"
    },
    "physics": {
     "ok": true,
     "na": false,
-    "note": ""
+    "note": "camera fly-over of a map; no physical objects"
    },
    "likeness_logo_text": {
     "ok": true,
     "na": false,
-    "note": "no logos or readable text, no named person"
+    "note": "cropped to exclude the NASA logo bug (right edge) and burned-in subtitles; only subtitle-free intervals used (auto-detected)"
    },
    "ultrarealism": {
     "ok": true,
     "na": false,
-    "note": ""
+    "note": "real NASA VIIRS Black Marble data fly-over (public domain), disclosed on screen as composite, not live"
    },
    "temporal_morphing": {
     "ok": true,
     "na": false,
-    "note": ""
-   }
-  }
- },
- "m48636.mp4": {
-  "reviewer": "Claude (frames at 1:1 and contact sheets, 26 Dec 2026)",
-  "items": {
-   "warped_face_hands": {
-    "ok": true,
-    "na": false,
-    "note": "real footage: hands/glasses/faces shallow-DOF blurred, anatomy intact at start/mid/end/fast frames"
-   },
-   "floating_feet": {
-    "ok": true,
-    "na": true,
-    "note": "no standing figures / feet not in frame"
-   },
-   "contact_shadows": {
-    "ok": true,
-    "na": false,
-    "note": ""
-   },
-   "physics": {
-    "ok": true,
-    "na": false,
-    "note": ""
-   },
-   "likeness_logo_text": {
-    "ok": true,
-    "na": false,
-    "note": "no logos or readable text, no named person"
-   },
-   "ultrarealism": {
-    "ok": true,
-    "na": false,
-    "note": ""
-   },
-   "temporal_morphing": {
-    "ok": true,
-    "na": false,
-    "note": ""
+    "note": "no morphing; nB/nD contain edit cuts between map regions (not generation artifacts)"
    }
   }
  }

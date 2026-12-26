@@ -44,5 +44,5 @@ on conflict (id) do nothing;
 -- BUILD-ONLY entry (26 Dec 2026): New Year "26 hours of midnights" reel for Thu 31 Dec 2026. NOT posted, NOT scheduled, NOT applied to the live database:
 -- run this by hand only after the creator approves the reel (see reels/science/reel-newyear-26-hours-midnights/qa/scorecard.md).
 insert into public.post_runway (id,kind,n,format,title,folder,media,copy,flag,date,slot,week,len) values
-('2026-12-31-2030-reel','reel',null,null,'बारह बजने में 26 घंटे','reel-newyear-26-hours-midnights','reels/science/reel-newyear-26-hours-midnights/reel.mp4','reels/science/reel-newyear-26-hours-midnights/caption.md','BUILD-ONLY, not approved: open the Mixkit licence pages and re-check offsets at timeanddate.com before posting. See qa/scorecard.md for open blockers.','2026-12-31','20:30',12,'60s')
+('2026-12-31-2030-reel','reel',null,null,'बारह बजने में 26 घंटे','reel-newyear-26-hours-midnights','reels/science/reel-newyear-26-hours-midnights/reel.mp4','reels/science/reel-newyear-26-hours-midnights/caption.md','BUILD-ONLY, not approved: re-check offsets at timeanddate.com before posting; NASA night-lights footage, credit NASA. See qa/scorecard.md.','2026-12-31','20:30',12,'60s')
 on conflict (id) do nothing;

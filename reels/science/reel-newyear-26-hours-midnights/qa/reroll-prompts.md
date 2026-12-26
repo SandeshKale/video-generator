@@ -1,5 +1,5 @@
 # Owed / optional upgrade clips — `reel-newyear-26-hours-midnights`
-Not required for the build (it uses PASS-checked Mixkit stock + NASA globe). Generating these would lift Realism with place-specific footage. Save as `shot01.mp4` … `shot12.mp4` in a Drive folder `New Year - 26 hours`.
+Not required for the build (it uses PASS-checked NASA night-lights video + NASA globe). Generating these would lift Realism with place-specific footage. Save as `shot01.mp4` … `shot12.mp4` in a Drive folder `New Year - 26 hours`.
 Rules for every clip: ultrarealistic video footage (not a still), vertical 9:16, about 6 seconds, genuine motion throughout, correct physics and contact shadows, no text, no watermark, no logo, no real-person likeness.
 
 ### shot01.mp4

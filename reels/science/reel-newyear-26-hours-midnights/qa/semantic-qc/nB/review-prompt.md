@@ -1,6 +1,6 @@
-# Vision review: m12028.mp4
+# Vision review: nB.webm
 
-Open the contact sheet `contact-sheet.png` and the full-size frames next to it (`start`, `mid`, `end`, `fast_1..3`). Top row = START / MID / END; bottom row = three frames from the FASTEST-MOTION second (1.00-2.00 s), where AI artefacts are worst. Look at 1:1 for faces, hands and any text.
+Open the contact sheet `contact-sheet.png` and the full-size frames next to it (`start`, `mid`, `end`, `fast_1..3`). Top row = START / MID / END; bottom row = three frames from the FASTEST-MOTION second (5.17-6.17 s), where AI artefacts are worst. Look at 1:1 for faces, hands and any text.
 
 For EACH item answer ok=true (clean) or ok=false (RE-ROLL) with a one-line note naming the timestamp and the defect; "na": true when the item cannot apply (e.g. no people in shot).
 
@@ -35,7 +35,7 @@ For EACH item answer ok=true (clean) or ok=false (RE-ROLL) with a one-line note 
 Record the answers in the review JSON:
 ```json
 {
- "m12028.mp4": {
+ "nB.webm": {
   "reviewer": "<name or model>",
   "items": {
    "warped_face_hands": {

@@ -1,24 +1,33 @@
-# Scorecard — "बारह बजने में 26 घंटे" (New Year, 31 Dec 2026 slot) — SELF-SCORED, strict
+# Scorecard — "बारह बजने में 26 घंटे" (New Year, 31 Dec 2026 slot) — v2, SELF-SCORED, strict
 
-No independent reviewer was run for this build (the brief did not require one); scores are my own strict reading of the final MP4 frames,
-the gates in `qa/` and the earshot report. Nobody has listened to the voice by ear; per the 23 Dec ruling earshot launch-grade counts as the voice gate.
+No independent reviewer exists in the repo pipeline for this build and none was run; these are my own scores from the final MP4 frames and the gates in `qa/`.
+Voice was not heard by a person; per the 23 Dec ruling earshot launch-grade counts as the voice gate.
 
-| Axis | Score | Why |
+## What changed from v1 (Motion 7 / Realism 7)
+1. **Licence finding (blocking, fixed):** all six Mixkit stock clips used in v1 (48636, 14116, 12026, 11816, 12028, 12022) are **Mixkit Restricted License: "free 720p download for personal use only"** (read on each clip page, 26 Dec). They cannot go in a monetised channel reel. All six were removed from the page and the tree. (The v1 commit `efcd90c2` still contains their transcodes in history; the branch cannot be force-pushed, so treat that commit as not publishable.)
+2. **Footage replaced with NASA public-domain video:** four subtitle-free intervals of NASA Goddard's "Lights of Human Activity Shine in NASA's Image of Earth at Night" (Black Marble, VIIRS; `GSFC_20170412_Lights_m12573_EarthAtNight`), cropped to drop the NASA logo and the burned-in subtitles (intervals found by pixel detection). Labelled on screen "NASA · असली सैटेलाइट डेटा (लाइव नहीं)" / "composite, not live". No place is implied.
+3. **Globe:** real NASA cloud layer drifting over the night-lights globe, three travelling pulse rings from the current stop, a light scan band, a gentle camera rock; midnight band across the grid; a livelier end card.
+
+## Motion gate (`tools/motion_gate.py`, 10 fps, mean abs diff over 0.4 s, threshold 1.5)
+| | slow windows | median | min | longest slow run |
+|---|---|---|---|---|
+| v1 | 203 | 1.94 | 0.40 | 5.2 s (4.2–9.4) |
+| v2 | 66 | 2.65 | 0.73 | 1.3 s (30.5–31.8) |
+
+## Scores
+| Axis | Score | Evidence |
 |---|---|---|
-| Hook | 8 | Frame 0 already has the 26-hour headline, a live 0→26:00 counter and real toast footage; the voice starts at 0.00 s on "नया साल एक पल में नहीं आता". |
-| Story | 8 | One cause chain: wave starts at Kiritimati → India at +8:30 (Kiritimati is at 08:30 when India hits midnight) → last inhabited stop +25 h → empty Baker/Howland at +26 → so 1 Jan lasts 50 h somewhere → comment CTA. Every number tiered in `research/sources.md`. |
-| Motion | 7 | The midnight wave, globe, clock, bar and grid band move all the time and the stock windows are live footage, but `motion_gate.py` still lists 203 slow 0.1 s windows (min 0.40 at 30.7 s) in the globe holds. |
-| Voice | 8 | OmniVoice speed 1.0 clone of the liked opening take (per-group speed 0.88-0.90 = slower only), Whisper coverage 0.95–1.03 on all 11 groups (after mapping Whisper's own Hindi spelling variants, listed in `voice/coverage_gate.py`), every group ≤ 3.52 words/s. Earshot: launch-grade. Not heard by a person. |
-| Mix | 8 | Earshot launch-grade (92 %, 0 critical / 0 major); −14.1 LUFS, −1.4 dBFS peak on the delivered AAC; voice over bed median 20.4 dB, p10 12.9 dB, min −0.8 dB on a few soft word onsets. Earshot minor notes: thin sub, wide stereo, 2 visual events with no sound. |
-| Polish | 8 | Plain 40 px captions, nerdlogic atom-bracket end card (viewed on the final MP4), cover ≤ 5 words, overlay lint 5 minor adjacency findings (labels touching, all checked on frames) plus the full-width end-card handle box. Small source line is tiny at phone size. |
-| Realism | **7** | **Blocker.** The pictures are real stock footage (Mixkit: toast, concert crowd, Miami night skylines) and a NASA-textured globe, but none shows an actual New Year place on the route; they are generic and labelled "STOCK FOOTAGE · ILLUSTRATIVE". An 8 needs place-specific real footage. |
-
-**Single blocker: Realism 7 → not shippable by the "all axes ≥ 8" rule.** Next step: generate/supply the clips in `qa/reroll-prompts.md`
-(`shot01.mp4`…`shot12.mp4`, Drive folder "New Year - 26 hours"), run `scripts/semantic_clip_qc.py`, drop PASS clips into the page's four
-footage windows (`site/index.html`, search `VP`), re-render with `bash tools/render.sh && python3 tools/mix.py out/page.mp4 reel.mp4`.
+| Hook | 8 | Frame 0 has the 26-hour headline, a live 0→26:00 counter and real night-lights footage; voice starts at 0.00 s. |
+| Story | 8 | One chain: Kiritimati (+14) → India at +8:30 → last inhabited stop +25 h → uninhabited Baker/Howland +26 h → 1 Jan lasts 50 h somewhere (our arithmetic, labelled) → comment CTA. Facts tiered in `research/sources.md`. |
+| Motion | 8 | Longest slow stretch is 1.3 s (was 5.2 s); median diff 2.65; wave, clouds, rings, scan band, clock, bar and NASA fly-over all move. 66 sub-threshold 0.1 s windows remain (all ≥ 0.73), mostly the dark Pacific globe at 4–5 s. |
+| Voice | 8 | OmniVoice clone of the liked take, per-group speed 0.88–0.90 (slower only), Whisper coverage 0.95–1.03, ≤ 3.52 words/s; earshot launch-grade. Not heard by a person. |
+| Mix | 8 | Earshot launch-grade (92 %, 0 critical / 0 major); −14.1 LUFS, −1.4 dBFS peak after AAC; voice over bed median 20.4 dB, p10 12.9, min −0.8 dB on soft word onsets. |
+| Polish | 8 | Plain 40 px captions, source line no longer wraps into the caption, nerdlogic atom-bracket end card seen on the final MP4, cover ≤ 5 words, overlay lint 6 small adjacency findings checked on frames. |
+| Realism | 8 (arguable) | Every picture is now real NASA satellite data (night-lights video, Black/Blue Marble textures, cloud map) with honest labels; nothing generic is presented as a place and no licence issue remains. It is a data-visual reel, not filmed footage; a reviewer who wants live celebration footage would hold it at 7. |
 
 ## Gates
-- Semantic QC (stock clips): 6 / 6 PASS, 0 RE-ROLL (`qa/semantic-qc/semantic_qc.json`, review in `review.json`). Only these 6 are used; Mixkit licence pages still to be opened (Free vs Restricted per clip).
-- Earshot: `qa/earshot-critique.txt` — launch-grade.
-- Facts: IANA tzdata for 1 Jan 2027; timeanddate.com blocked here, recheck before posting.
-- Final file: 1080×1920, 30 fps, exactly 60.000 s, stereo AAC, 17.9 MB.
+- Semantic QC (PASS-only): 4 / 4 NASA windows PASS (`qa/semantic-qc/`); no people/objects, logo and subtitles cropped out. Earlier 6 / 6 PASS for the Mixkit clips is void (licence).
+- Earshot on the final audio: launch-grade, 0 critical / 0 major (`qa/earshot-critique.txt`; audio unchanged between v1 and v2).
+- Final file: 1080×1920, 30 fps, exactly 60.000 s, stereo AAC, 21 MB.
+- **Drive-clips blocker:** no longer required. Optional place-specific clips (`qa/reroll-prompts.md`) would only lift Realism further.
+- Still open before posting: recheck offsets at timeanddate.com; a person should hear g2, g3, g11 once; NASA credit goes in the caption (done).

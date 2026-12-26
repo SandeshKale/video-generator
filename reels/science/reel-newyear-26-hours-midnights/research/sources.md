@@ -23,4 +23,6 @@ Not checked against a primary public source (timeanddate.com was not reachable f
 
 ## Imagery and licences
 - NASA Black Marble 2012 (Visible Earth 79765) and Blue Marble (73909): globe texture, acknowledge NASA, no NASA logo, no endorsement implied.
-- Footage: Mixkit free stock clips (ids 48636 toast, 14116 crowd, 12026 / 11816 / 12028 / 12022 night city timelapses). Generic celebration/night-city footage, not the named places; the page says "STOCK FOOTAGE · ILLUSTRATIVE". **Open each clip's Mixkit licence page before posting (Free vs Restricted)** — not read from here (mixkit.co pages return 429).
+- (REMOVED 26 Dec: all six Mixkit clips are Restricted = personal use only.) Former footage: Mixkit clips (ids 48636 toast, 14116 crowd, 12026 / 11816 / 12028 / 12022 night city timelapses). Generic celebration/night-city footage, not the named places; the page says "STOCK FOOTAGE · ILLUSTRATIVE". **Open each clip's Mixkit licence page before posting (Free vs Restricted)** — not read from here (mixkit.co pages return 429).
+
+- Footage now used: NASA Goddard 'Lights of Human Activity Shine in NASA's Image of Earth at Night' (Black Marble, VIIRS), nasa_id GSFC_20170412_Lights_m12573_EarthAtNight, images.nasa.gov, public domain; we cut four subtitle-free intervals, cropped out the NASA logo, never imply endorsement. Credit: NASA.

@@ -1,23 +1,23 @@
 {
  "schema": "semantic_clip_qc/1",
- "generated_utc": "2026-12-26T02:22:45Z",
+ "generated_utc": "2026-12-26T03:15:55Z",
  "out_dir": "qa/semantic-qc",
  "summary": {
-  "clips": 6,
-  "PASS": 6,
+  "clips": 4,
+  "PASS": 4,
   "RE-ROLL": 0,
   "PENDING_REVIEW": 0
  },
  "results": [
   {
-   "clip": "m11816.mp4",
-   "path": "clips/used/m11816.mp4",
-   "sha256": "13ff2e5dd38850e120ad0188f7073ef94d616d0f773d54952d7be44c13519ce4",
-   "duration_s": 10.744,
-   "fps": 29.97,
-   "width": 1280,
-   "height": 720,
-   "codec": "h264",
+   "clip": "nA.webm",
+   "path": "/tmp/claude-0/s/362996985938/scratchpad/qcin/nA.webm",
+   "sha256": "0659963897a0255918733595cfcd91d879200d426e39d4eb0e59a09289790183",
+   "duration_s": 4.666,
+   "fps": 30.0,
+   "width": 768,
+   "height": 500,
+   "codec": "vp9",
    "has_audio": false,
    "checks": [
     {
@@ -30,81 +30,81 @@
      "id": "resolution",
      "level": "info",
      "ok": true,
-     "detail": "1280x720, 29.97 fps, 10.74 s, h264"
+     "detail": "768x500, 30.00 fps, 4.67 s, vp9"
     },
     {
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 1.73/255, longest static stretch 0.00 s"
+     "detail": "mean frame difference 3.36/255, longest static stretch 1.00 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 1.73,
-    "median_diff": 1.75,
+    "mean_diff": 3.36,
+    "median_diff": 2.12,
     "fastest_second": {
-     "start_s": 1.0,
-     "end_s": 2.0,
-     "mean_diff": 1.97
+     "start_s": 2.75,
+     "end_s": 3.75,
+     "mean_diff": 7.83
     },
-    "longest_static_s": 0.0,
+    "longest_static_s": 1.0,
     "hard_jumps": []
    },
    "frames": {
-    "start": "qa/semantic-qc/m11816/start.png",
-    "mid": "qa/semantic-qc/m11816/mid.png",
-    "end": "qa/semantic-qc/m11816/end.png",
+    "start": "qa/semantic-qc/nA/start.png",
+    "mid": "qa/semantic-qc/nA/mid.png",
+    "end": "qa/semantic-qc/nA/end.png",
     "fast": [
-     "qa/semantic-qc/m11816/fast_1.png",
-     "qa/semantic-qc/m11816/fast_2.png",
-     "qa/semantic-qc/m11816/fast_3.png"
+     "qa/semantic-qc/nA/fast_1.png",
+     "qa/semantic-qc/nA/fast_2.png",
+     "qa/semantic-qc/nA/fast_3.png"
     ],
     "fast_window_s": [
-     1.0,
-     2.0
+     2.75,
+     3.75
     ]
    },
-   "contact_sheet": "qa/semantic-qc/m11816/contact-sheet.png",
-   "review_prompt": "qa/semantic-qc/m11816/review-prompt.md",
+   "contact_sheet": "qa/semantic-qc/nA/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/nA/review-prompt.md",
    "vision_review": {
     "status": "complete",
-    "reviewer": "Claude (frames at 1:1 and contact sheets, 26 Dec 2026)",
+    "reviewer": "Claude (contact sheets 26 Dec 2026)",
     "items": {
      "warped_face_hands": {
       "ok": true,
       "na": true,
-      "note": ""
+      "note": "no people or objects: satellite night-lights map"
      },
      "floating_feet": {
       "ok": true,
       "na": true,
-      "note": "no standing figures / feet not in frame"
+      "note": "no people or objects: satellite night-lights map"
      },
      "contact_shadows": {
       "ok": true,
-      "na": false,
-      "note": "night time-lapse, reflections on water consistent"
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
      },
      "physics": {
       "ok": true,
       "na": false,
-      "note": ""
+      "note": "camera fly-over of a map; no physical objects"
      },
      "likeness_logo_text": {
       "ok": true,
       "na": false,
-      "note": "no logos or readable text, no named person"
+      "note": "cropped to exclude the NASA logo bug (right edge) and burned-in subtitles; only subtitle-free intervals used (auto-detected)"
      },
      "ultrarealism": {
       "ok": true,
       "na": false,
-      "note": ""
+      "note": "real NASA VIIRS Black Marble data fly-over (public domain), disclosed on screen as composite, not live"
      },
      "temporal_morphing": {
       "ok": true,
       "na": false,
-      "note": ""
+      "note": "no morphing; nB/nD contain edit cuts between map regions (not generation artifacts)"
      }
     }
    },
@@ -114,14 +114,14 @@
    ]
   },
   {
-   "clip": "m12022.mp4",
-   "path": "clips/used/m12022.mp4",
-   "sha256": "e68262f030c2efa126a193cbfbca9baccca4a5b9795ded3118ca4f046b7de9ef",
-   "duration_s": 15.115,
-   "fps": 29.97,
-   "width": 1280,
-   "height": 720,
-   "codec": "h264",
+   "clip": "nB.webm",
+   "path": "/tmp/claude-0/s/362996985938/scratchpad/qcin/nB.webm",
+   "sha256": "f0c502d50a4dbd70c8e7ff65099b0ed0f41a818097705c79c16c4b1bd608cad6",
+   "duration_s": 8.333,
+   "fps": 30.0,
+   "width": 768,
+   "height": 500,
+   "codec": "vp9",
    "has_audio": false,
    "checks": [
     {
@@ -134,503 +134,289 @@
      "id": "resolution",
      "level": "info",
      "ok": true,
-     "detail": "1280x720, 29.97 fps, 15.12 s, h264"
+     "detail": "768x500, 30.00 fps, 8.33 s, vp9"
     },
     {
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 2.57/255, longest static stretch 0.00 s"
+     "detail": "mean frame difference 6.58/255, longest static stretch 1.17 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 2.57,
-    "median_diff": 2.48,
-    "fastest_second": {
-     "start_s": 7.58,
-     "end_s": 8.58,
-     "mean_diff": 3.77
-    },
-    "longest_static_s": 0.0,
-    "hard_jumps": []
-   },
-   "frames": {
-    "start": "qa/semantic-qc/m12022/start.png",
-    "mid": "qa/semantic-qc/m12022/mid.png",
-    "end": "qa/semantic-qc/m12022/end.png",
-    "fast": [
-     "qa/semantic-qc/m12022/fast_1.png",
-     "qa/semantic-qc/m12022/fast_2.png",
-     "qa/semantic-qc/m12022/fast_3.png"
-    ],
-    "fast_window_s": [
-     7.58,
-     8.58
-    ]
-   },
-   "contact_sheet": "qa/semantic-qc/m12022/contact-sheet.png",
-   "review_prompt": "qa/semantic-qc/m12022/review-prompt.md",
-   "vision_review": {
-    "status": "complete",
-    "reviewer": "Claude (frames at 1:1 and contact sheets, 26 Dec 2026)",
-    "items": {
-     "warped_face_hands": {
-      "ok": true,
-      "na": true,
-      "note": ""
-     },
-     "floating_feet": {
-      "ok": true,
-      "na": true,
-      "note": "no standing figures / feet not in frame"
-     },
-     "contact_shadows": {
-      "ok": true,
-      "na": false,
-      "note": "night time-lapse, reflections on water consistent"
-     },
-     "physics": {
-      "ok": true,
-      "na": false,
-      "note": ""
-     },
-     "likeness_logo_text": {
-      "ok": true,
-      "na": false,
-      "note": "no logos or readable text, no named person"
-     },
-     "ultrarealism": {
-      "ok": true,
-      "na": false,
-      "note": ""
-     },
-     "temporal_morphing": {
-      "ok": true,
-      "na": false,
-      "note": ""
-     }
-    }
-   },
-   "verdict": "PASS",
-   "reasons": [
-    "all objective checks passed and all 7 review items answered ok"
-   ]
-  },
-  {
-   "clip": "m12026.mp4",
-   "path": "clips/used/m12026.mp4",
-   "sha256": "ca53b70132ffcb9daffcf42a500395ccf69132c11c7f6f02cbd9c542b57ae83f",
-   "duration_s": 12.079,
-   "fps": 29.97,
-   "width": 1280,
-   "height": 720,
-   "codec": "h264",
-   "has_audio": false,
-   "checks": [
-    {
-     "id": "decode",
-     "level": "pass",
-     "ok": true,
-     "detail": "decodes clean"
-    },
-    {
-     "id": "resolution",
-     "level": "info",
-     "ok": true,
-     "detail": "1280x720, 29.97 fps, 12.08 s, h264"
-    },
-    {
-     "id": "motion",
-     "level": "pass",
-     "ok": true,
-     "detail": "mean frame difference 2.95/255, longest static stretch 0.00 s"
-    },
-    {
-     "id": "black_bars",
-     "level": "warn",
-     "ok": false,
-     "detail": "uniform dark edge band(s): bottom (letterbox / pillarbox or burned border), crop at assembly"
-    }
-   ],
-   "motion": {
-    "sample_fps": 12,
-    "mean_diff": 2.95,
-    "median_diff": 2.75,
-    "fastest_second": {
-     "start_s": 2.17,
-     "end_s": 3.17,
-     "mean_diff": 4.29
-    },
-    "longest_static_s": 0.0,
-    "hard_jumps": []
-   },
-   "frames": {
-    "start": "qa/semantic-qc/m12026/start.png",
-    "mid": "qa/semantic-qc/m12026/mid.png",
-    "end": "qa/semantic-qc/m12026/end.png",
-    "fast": [
-     "qa/semantic-qc/m12026/fast_1.png",
-     "qa/semantic-qc/m12026/fast_2.png",
-     "qa/semantic-qc/m12026/fast_3.png"
-    ],
-    "fast_window_s": [
-     2.17,
-     3.17
-    ]
-   },
-   "contact_sheet": "qa/semantic-qc/m12026/contact-sheet.png",
-   "review_prompt": "qa/semantic-qc/m12026/review-prompt.md",
-   "vision_review": {
-    "status": "complete",
-    "reviewer": "Claude (frames at 1:1 and contact sheets, 26 Dec 2026)",
-    "items": {
-     "warped_face_hands": {
-      "ok": true,
-      "na": true,
-      "note": ""
-     },
-     "floating_feet": {
-      "ok": true,
-      "na": true,
-      "note": "no standing figures / feet not in frame"
-     },
-     "contact_shadows": {
-      "ok": true,
-      "na": false,
-      "note": "night time-lapse, reflections on water consistent"
-     },
-     "physics": {
-      "ok": true,
-      "na": false,
-      "note": ""
-     },
-     "likeness_logo_text": {
-      "ok": true,
-      "na": false,
-      "note": "no logos or readable text, no named person"
-     },
-     "ultrarealism": {
-      "ok": true,
-      "na": false,
-      "note": ""
-     },
-     "temporal_morphing": {
-      "ok": true,
-      "na": false,
-      "note": ""
-     }
-    }
-   },
-   "verdict": "PASS",
-   "reasons": [
-    "all objective checks passed and all 7 review items answered ok"
-   ]
-  },
-  {
-   "clip": "m12028.mp4",
-   "path": "clips/used/m12028.mp4",
-   "sha256": "3e6722c2d005715232c8e95ed41d3e9536c32ea0aa877278726607bb697cbf45",
-   "duration_s": 10.577,
-   "fps": 29.97,
-   "width": 1280,
-   "height": 720,
-   "codec": "h264",
-   "has_audio": false,
-   "checks": [
-    {
-     "id": "decode",
-     "level": "pass",
-     "ok": true,
-     "detail": "decodes clean"
-    },
-    {
-     "id": "resolution",
-     "level": "info",
-     "ok": true,
-     "detail": "1280x720, 29.97 fps, 10.58 s, h264"
-    },
-    {
-     "id": "motion",
-     "level": "pass",
-     "ok": true,
-     "detail": "mean frame difference 1.73/255, longest static stretch 0.00 s"
-    }
-   ],
-   "motion": {
-    "sample_fps": 12,
-    "mean_diff": 1.73,
-    "median_diff": 1.72,
-    "fastest_second": {
-     "start_s": 1.0,
-     "end_s": 2.0,
-     "mean_diff": 1.95
-    },
-    "longest_static_s": 0.0,
-    "hard_jumps": []
-   },
-   "frames": {
-    "start": "qa/semantic-qc/m12028/start.png",
-    "mid": "qa/semantic-qc/m12028/mid.png",
-    "end": "qa/semantic-qc/m12028/end.png",
-    "fast": [
-     "qa/semantic-qc/m12028/fast_1.png",
-     "qa/semantic-qc/m12028/fast_2.png",
-     "qa/semantic-qc/m12028/fast_3.png"
-    ],
-    "fast_window_s": [
-     1.0,
-     2.0
-    ]
-   },
-   "contact_sheet": "qa/semantic-qc/m12028/contact-sheet.png",
-   "review_prompt": "qa/semantic-qc/m12028/review-prompt.md",
-   "vision_review": {
-    "status": "complete",
-    "reviewer": "Claude (frames at 1:1 and contact sheets, 26 Dec 2026)",
-    "items": {
-     "warped_face_hands": {
-      "ok": true,
-      "na": true,
-      "note": ""
-     },
-     "floating_feet": {
-      "ok": true,
-      "na": true,
-      "note": "no standing figures / feet not in frame"
-     },
-     "contact_shadows": {
-      "ok": true,
-      "na": false,
-      "note": "night time-lapse, reflections on water consistent"
-     },
-     "physics": {
-      "ok": true,
-      "na": false,
-      "note": ""
-     },
-     "likeness_logo_text": {
-      "ok": true,
-      "na": false,
-      "note": "no logos or readable text, no named person"
-     },
-     "ultrarealism": {
-      "ok": true,
-      "na": false,
-      "note": ""
-     },
-     "temporal_morphing": {
-      "ok": true,
-      "na": false,
-      "note": ""
-     }
-    }
-   },
-   "verdict": "PASS",
-   "reasons": [
-    "all objective checks passed and all 7 review items answered ok"
-   ]
-  },
-  {
-   "clip": "m14116.mp4",
-   "path": "clips/used/m14116.mp4",
-   "sha256": "b40e771e68a7ceed99f4ebbb1eb2a95567862b354ef6524ce669bbf15215f5fa",
-   "duration_s": 10.0,
-   "fps": 25.0,
-   "width": 1280,
-   "height": 720,
-   "codec": "h264",
-   "has_audio": false,
-   "checks": [
-    {
-     "id": "decode",
-     "level": "pass",
-     "ok": true,
-     "detail": "decodes clean"
-    },
-    {
-     "id": "resolution",
-     "level": "info",
-     "ok": true,
-     "detail": "1280x720, 25.00 fps, 10.00 s, h264"
-    },
-    {
-     "id": "motion",
-     "level": "pass",
-     "ok": true,
-     "detail": "mean frame difference 6.92/255, longest static stretch 0.00 s"
-    }
-   ],
-   "motion": {
-    "sample_fps": 12,
-    "mean_diff": 6.92,
-    "median_diff": 5.45,
-    "fastest_second": {
-     "start_s": 2.58,
-     "end_s": 3.58,
-     "mean_diff": 11.0
-    },
-    "longest_static_s": 0.0,
-    "hard_jumps": []
-   },
-   "frames": {
-    "start": "qa/semantic-qc/m14116/start.png",
-    "mid": "qa/semantic-qc/m14116/mid.png",
-    "end": "qa/semantic-qc/m14116/end.png",
-    "fast": [
-     "qa/semantic-qc/m14116/fast_1.png",
-     "qa/semantic-qc/m14116/fast_2.png",
-     "qa/semantic-qc/m14116/fast_3.png"
-    ],
-    "fast_window_s": [
-     2.58,
-     3.58
-    ]
-   },
-   "contact_sheet": "qa/semantic-qc/m14116/contact-sheet.png",
-   "review_prompt": "qa/semantic-qc/m14116/review-prompt.md",
-   "vision_review": {
-    "status": "complete",
-    "reviewer": "Claude (frames at 1:1 and contact sheets, 26 Dec 2026)",
-    "items": {
-     "warped_face_hands": {
-      "ok": true,
-      "na": false,
-      "note": "real concert crowd, back-lit silhouettes, no distorted hands"
-     },
-     "floating_feet": {
-      "ok": true,
-      "na": true,
-      "note": "no standing figures / feet not in frame"
-     },
-     "contact_shadows": {
-      "ok": true,
-      "na": false,
-      "note": ""
-     },
-     "physics": {
-      "ok": true,
-      "na": false,
-      "note": ""
-     },
-     "likeness_logo_text": {
-      "ok": true,
-      "na": false,
-      "note": "no logos or readable text, no named person"
-     },
-     "ultrarealism": {
-      "ok": true,
-      "na": false,
-      "note": ""
-     },
-     "temporal_morphing": {
-      "ok": true,
-      "na": false,
-      "note": ""
-     }
-    }
-   },
-   "verdict": "PASS",
-   "reasons": [
-    "all objective checks passed and all 7 review items answered ok"
-   ]
-  },
-  {
-   "clip": "m48636.mp4",
-   "path": "clips/used/m48636.mp4",
-   "sha256": "d6188b933ff0c14a64e1a4c1eb5d6bd340025ea0bde3dc00eeb0af6aefe155f4",
-   "duration_s": 6.76,
-   "fps": 25.0,
-   "width": 1280,
-   "height": 720,
-   "codec": "h264",
-   "has_audio": false,
-   "checks": [
-    {
-     "id": "decode",
-     "level": "pass",
-     "ok": true,
-     "detail": "decodes clean"
-    },
-    {
-     "id": "resolution",
-     "level": "info",
-     "ok": true,
-     "detail": "1280x720, 25.00 fps, 6.76 s, h264"
-    },
-    {
-     "id": "motion",
-     "level": "pass",
-     "ok": true,
-     "detail": "mean frame difference 18.43/255, longest static stretch 0.00 s"
-    }
-   ],
-   "motion": {
-    "sample_fps": 12,
-    "mean_diff": 18.43,
-    "median_diff": 17.65,
+    "mean_diff": 6.58,
+    "median_diff": 4.68,
     "fastest_second": {
      "start_s": 5.17,
      "end_s": 6.17,
-     "mean_diff": 25.04
+     "mean_diff": 12.19
     },
-    "longest_static_s": 0.0,
+    "longest_static_s": 1.17,
     "hard_jumps": []
    },
    "frames": {
-    "start": "qa/semantic-qc/m48636/start.png",
-    "mid": "qa/semantic-qc/m48636/mid.png",
-    "end": "qa/semantic-qc/m48636/end.png",
+    "start": "qa/semantic-qc/nB/start.png",
+    "mid": "qa/semantic-qc/nB/mid.png",
+    "end": "qa/semantic-qc/nB/end.png",
     "fast": [
-     "qa/semantic-qc/m48636/fast_1.png",
-     "qa/semantic-qc/m48636/fast_2.png",
-     "qa/semantic-qc/m48636/fast_3.png"
+     "qa/semantic-qc/nB/fast_1.png",
+     "qa/semantic-qc/nB/fast_2.png",
+     "qa/semantic-qc/nB/fast_3.png"
     ],
     "fast_window_s": [
      5.17,
      6.17
     ]
    },
-   "contact_sheet": "qa/semantic-qc/m48636/contact-sheet.png",
-   "review_prompt": "qa/semantic-qc/m48636/review-prompt.md",
+   "contact_sheet": "qa/semantic-qc/nB/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/nB/review-prompt.md",
    "vision_review": {
     "status": "complete",
-    "reviewer": "Claude (frames at 1:1 and contact sheets, 26 Dec 2026)",
+    "reviewer": "Claude (contact sheets 26 Dec 2026)",
     "items": {
      "warped_face_hands": {
       "ok": true,
-      "na": false,
-      "note": "real footage: hands/glasses/faces shallow-DOF blurred, anatomy intact at start/mid/end/fast frames"
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
      },
      "floating_feet": {
       "ok": true,
       "na": true,
-      "note": "no standing figures / feet not in frame"
+      "note": "no people or objects: satellite night-lights map"
      },
      "contact_shadows": {
       "ok": true,
-      "na": false,
-      "note": ""
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
      },
      "physics": {
       "ok": true,
       "na": false,
-      "note": ""
+      "note": "camera fly-over of a map; no physical objects"
      },
      "likeness_logo_text": {
       "ok": true,
       "na": false,
-      "note": "no logos or readable text, no named person"
+      "note": "cropped to exclude the NASA logo bug (right edge) and burned-in subtitles; only subtitle-free intervals used (auto-detected)"
      },
      "ultrarealism": {
       "ok": true,
       "na": false,
-      "note": ""
+      "note": "real NASA VIIRS Black Marble data fly-over (public domain), disclosed on screen as composite, not live"
      },
      "temporal_morphing": {
       "ok": true,
       "na": false,
-      "note": ""
+      "note": "no morphing; nB/nD contain edit cuts between map regions (not generation artifacts)"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "nC.webm",
+   "path": "/tmp/claude-0/s/362996985938/scratchpad/qcin/nC.webm",
+   "sha256": "401d49383890e867aadb71b7b3dc15b13641aa0ffe49786be722cc57dbe2e0ea",
+   "duration_s": 4.4,
+   "fps": 30.0,
+   "width": 768,
+   "height": 500,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "768x500, 30.00 fps, 4.40 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.18/255, longest static stretch 1.08 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.18,
+    "median_diff": 5.63,
+    "fastest_second": {
+     "start_s": 3.33,
+     "end_s": 4.33,
+     "mean_diff": 8.72
+    },
+    "longest_static_s": 1.08,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/nC/start.png",
+    "mid": "qa/semantic-qc/nC/mid.png",
+    "end": "qa/semantic-qc/nC/end.png",
+    "fast": [
+     "qa/semantic-qc/nC/fast_1.png",
+     "qa/semantic-qc/nC/fast_2.png",
+     "qa/semantic-qc/nC/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.33,
+     4.33
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/nC/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/nC/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (contact sheets 26 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "camera fly-over of a map; no physical objects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "cropped to exclude the NASA logo bug (right edge) and burned-in subtitles; only subtitle-free intervals used (auto-detected)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "real NASA VIIRS Black Marble data fly-over (public domain), disclosed on screen as composite, not live"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "no morphing; nB/nD contain edit cuts between map regions (not generation artifacts)"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "nD.webm",
+   "path": "/tmp/claude-0/s/362996985938/scratchpad/qcin/nD.webm",
+   "sha256": "2db21ad79a5473150746ac4c81b4b36622b40bb1c23683f3d698caed2a7420c6",
+   "duration_s": 5.333,
+   "fps": 30.0,
+   "width": 768,
+   "height": 500,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "768x500, 30.00 fps, 5.33 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.07/255, longest static stretch 0.67 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.07,
+    "median_diff": 5.04,
+    "fastest_second": {
+     "start_s": 2.58,
+     "end_s": 3.58,
+     "mean_diff": 11.03
+    },
+    "longest_static_s": 0.67,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/nD/start.png",
+    "mid": "qa/semantic-qc/nD/mid.png",
+    "end": "qa/semantic-qc/nD/end.png",
+    "fast": [
+     "qa/semantic-qc/nD/fast_1.png",
+     "qa/semantic-qc/nD/fast_2.png",
+     "qa/semantic-qc/nD/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.58,
+     3.58
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/nD/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/nD/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (contact sheets 26 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "camera fly-over of a map; no physical objects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "cropped to exclude the NASA logo bug (right edge) and burned-in subtitles; only subtitle-free intervals used (auto-detected)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "real NASA VIIRS Black Marble data fly-over (public domain), disclosed on screen as composite, not live"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "no morphing; nB/nD contain edit cuts between map regions (not generation artifacts)"
      }
     }
    },
