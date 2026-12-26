@@ -1,0 +1,220 @@
+{
+ "schema": "qc_sweep_evidence/1",
+ "reel": "king-trailer",
+ "summary": {
+  "clips": 12,
+  "PASS": 4,
+  "RE-ROLL": 8,
+  "PENDING_REVIEW": 0
+ },
+ "review_depth": "Claude, contact sheet, ~250 px per frame (2-up)",
+ "clips": [
+  {
+   "clip": "king-shot01.mp4",
+   "sha256": "65670fc6bec9957736a95d2fd09ec2236908ecbaee58f9a3fd2623b06e9071ca",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: realistic AI likeness of a real, named cast member (reel script.md flags real likenesses animated as a rights risk) plus graphic blood; used 0-2.12 s"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "realistic AI likeness of a real, named cast member (reel script.md flags real likenesses animated as a rights risk) plus graphic blood; used 0-2.12 s"
+   }
+  },
+  {
+   "clip": "king-shot02.mp4",
+   "sha256": "6f0aa34a1a737a66455ff8f34b2ce9a82defa81526b8a0b51d0159b82ae0cbd0",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "king-shot03.mp4",
+   "sha256": "26db72db1fc0362fea8c38c39065d87363b0ce348f24d310eebd84a69c420fe0",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "king-shot05.mp4",
+   "sha256": "356fbc29f8eea6a028f0220f88b143b6de21fe37e49314904cdecc0d3d4a326d",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "king-shot07.mp4",
+   "sha256": "693f8cffa4d28e4ae14bd9a8b60ea6fcf40ae4aa993daa1a4b52f760323269fb",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: realistic AI likeness of a real cast member, built from an official trailer frame",
+    "review item Temporal consistency / morphing: trident is a different shape at 0.08 s vs 3.02 s (window 0-3.42 s)"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "realistic AI likeness of a real cast member, built from an official trailer frame",
+    "temporal_morphing": "trident is a different shape at 0.08 s vs 3.02 s (window 0-3.42 s)"
+   }
+  },
+  {
+   "clip": "king-shot09.mp4",
+   "sha256": "8d6ad9ae08dcba2b4591f353446737c83c24c526c6ae5436eed0106839cdf9cd",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: photoreal likeness of a real person animated from a photo, unlabelled on the clip itself"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "photoreal likeness of a real person animated from a photo, unlabelled on the clip itself"
+   }
+  },
+  {
+   "clip": "king-shot12.mp4",
+   "sha256": "3396120d1b983a4247c295da39049f50f6779b25913b3a9376ad20c64456b268",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: game-engine/CG look, the same two soldiers duplicated, jeep tumbles without matching contact shadow; used 0-5.3 s"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "ultrarealism": "game-engine/CG look, the same two soldiers duplicated, jeep tumbles without matching contact shadow; used 0-5.3 s"
+   }
+  },
+  {
+   "clip": "king-shot14.mp4",
+   "sha256": "2ffe889f41a6d49cbc85f876242f6238074a6cf83b98ba476e1f1dd7a9040da3",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: photoreal likeness of a real person (interview-style face) animated from a photo"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "photoreal likeness of a real person (interview-style face) animated from a photo"
+   }
+  },
+  {
+   "clip": "king-shot15.mp4",
+   "sha256": "e14c732da66bbe34d2f44edeb80641dbe220ea813a7c73f666634576a79265a0",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: photoreal likeness of a real person animated from a photo"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "photoreal likeness of a real person animated from a photo"
+   }
+  },
+  {
+   "clip": "king-shot17.mp4",
+   "sha256": "8a345ba6f08f70910742f744c591b1d971427f2db1605eaa6101f1d35b793288",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: two real cast members from an official trailer frame, animated"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "two real cast members from an official trailer frame, animated"
+   }
+  },
+  {
+   "clip": "king-shot20.mp4",
+   "sha256": "6478839f9b8bef66a0238747705d16217d08188f14912f2a4508d06e92ce7acb",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "king-shot22.mp4",
+   "sha256": "f91dcef1799c56b4e4482656dd3231e7fd1e5725c421f5785c75a44ccb52bee9",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: realistic AI likeness of a real cast member plus graphic blood"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "realistic AI likeness of a real cast member plus graphic blood"
+   }
+  }
+ ],
+ "earshot_mix": {
+  "status": "CLOSE",
+  "verdict": "close",
+  "counts": {
+   "critical": 0,
+   "major": 1,
+   "minor": 2
+  },
+  "metrics_in_range": [
+   20,
+   23
+  ],
+  "fix_first": [
+   {
+    "severity": "major",
+    "text": "too many salient hits (1.95/s, refs 0.10 /s .. 1.66 /s): keep the biggest for reveals, soften the rest by 3-6 dB"
+   }
+  ]
+ },
+ "earshot_voice_stem": {
+  "status": "PASS",
+  "verdict": "needs work",
+  "counts": {
+   "critical": 0,
+   "major": 0,
+   "minor": 2
+  },
+  "metrics_in_range": [
+   19,
+   22
+  ],
+  "fix_first": [
+   {
+    "severity": "minor",
+    "text": "the mix is mono (identical left and right channels; refs -14.5 dB .. -5.0 dB): use stereo music and ambience, pan SFX with the motion"
+   },
+   {
+    "severity": "minor",
+    "text": "thin bottom: add a sub layer (sub drop or kick) under reveals, or pick music with real low end (-42.0 dB share, refs -16.2 dB .. -4.1 dB)"
+   }
+  ],
+  "notes": [
+   "ignored for a stem: [critical] music is heard in only 0% of 5 s windows (refs 67% .. 100%); no music at 0:00.00-1:00.00: "
+  ]
+ }
+}

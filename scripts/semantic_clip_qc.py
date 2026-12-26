@@ -175,8 +175,18 @@ def border_check(F):
     return bars
 
 
-def run_ff_frame(path, t, out):
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % max(0, t), '-i', path, '-map', '0:v:0', '-frames:v', '1', out], check=True)
+def run_ff_frame(path, t, out, duration=None):
+    """Extract one frame. Seeking at or past the last frame makes ffmpeg write NOTHING (exit 0), which used to crash short
+    window clips: clamp into the clip, and fall back to the very last frame (-sseof) if the file is still missing."""
+    if duration:
+        t = min(t, max(0.0, duration - 0.05))
+    if os.path.exists(out):
+        os.remove(out)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % max(0, t), '-i', path, '-map', '0:v:0', '-frames:v', '1', out], check=False)
+    if not os.path.exists(out) or os.path.getsize(out) == 0:
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-sseof', '-0.2', '-i', path, '-map', '0:v:0', '-update', '1', '-frames:v', '1', out], check=False)
+    if not os.path.exists(out) or os.path.getsize(out) == 0:
+        raise RuntimeError('could not extract a frame at %.2fs from %s' % (t, path))
 
 
 def make_sheet(clip_name, info, frames, labels, out, cell_w):
@@ -259,11 +269,24 @@ def evaluate(res, review):
     return res
 
 
+def parse_windows(items):
+    out = {}
+    for it in items:
+        try:
+            k, v = it.rsplit('=', 1); a, b = v.split('-'); a, b = float(a), float(b)
+        except ValueError:
+            die('bad --window %r (want CLIP=START-END, seconds)' % it)
+        if not (0 <= a < b):
+            die('bad --window %r: need 0 <= START < END' % it)
+        out[k] = (a, b)
+    return out
+
+
 def process(path, out_root, args, reviews):
     name = os.path.basename(path); stem = os.path.splitext(name)[0]
     res = dict(clip=name, path=path, sha256=sha256_file(path))
     info, err = probe(path)
-    od = os.path.join(out_root, stem); os.makedirs(od, exist_ok=True)
+    od = os.path.join(out_root, args._dirs.get(os.path.abspath(path), stem)); os.makedirs(od, exist_ok=True)
     if not info:
         res.update(checks=[dict(id='probe', level='fail', ok=False, detail='ffprobe could not read a video stream: %s' % err)], frames={}, contact_sheet=None, review_prompt=None, motion=None)
         return evaluate(res, lookup_review(reviews, path, name))
@@ -275,6 +298,12 @@ def process(path, out_root, args, reviews):
     if info['duration'] < 0.5:
         checks.append(dict(id='duration', level='fail', ok=False, detail='clip shorter than 0.5 s'))
     F, W, H = gray_samples(path, info, 12)
+    win = args._windows.get(name) or args._windows.get(stem) or args._windows.get(path)
+    t_off = 0.0; dur_eff = info['duration']
+    if win and F is not None:
+        a, b = win; b = min(b, info['duration']); a = min(a, max(0.0, b - 0.3))
+        F = F[int(a * 12):max(int(a * 12) + 3, int(b * 12))]; t_off = a; dur_eff = b - a; res['used_window_s'] = [round(a, 3), round(b, 3)]
+        checks.append(dict(id='window', level='info', ok=True, detail='judged on the used window %.2f-%.2f s only' % (a, b)))
     motion = None; frames = {}; sheet = None; prompt_path = None
     if F is None:
         checks.append(dict(id='motion', level='fail', ok=False, detail='could not decode frames for motion analysis'))
@@ -284,12 +313,17 @@ def process(path, out_root, args, reviews):
         if bars:
             checks.append(dict(id='black_bars', level='warn', ok=False, detail='uniform dark edge band(s): %s (letterbox / pillarbox or burned border), crop at assembly' % ', '.join(bars)))
         if motion:
-            dur = info['duration']; f0, f1 = motion['fastest_second']['start_s'], motion['fastest_second']['end_s']
+            dur = dur_eff; f0, f1 = motion['fastest_second']['start_s'], motion['fastest_second']['end_s']
             ts = dict(start=min(0.08, dur / 4), mid=dur / 2, end=max(0, dur - 0.12), fast_1=f0 + 0.05, fast_2=(f0 + f1) / 2, fast_3=max(f0, f1 - 0.08))
+            ts = {k: v + t_off for k, v in ts.items()}
             paths = {}
             for k, t in ts.items():
-                p = os.path.join(od, k + '.png'); run_ff_frame(path, t, p); paths[k] = p
-            frames = dict(start=paths['start'], mid=paths['mid'], end=paths['end'], fast=[paths['fast_1'], paths['fast_2'], paths['fast_3']], fast_window_s=[f0, f1])
+                p = os.path.join(od, k + '.png'); run_ff_frame(path, t, p, info['duration']); paths[k] = p
+            frames = dict(start=paths['start'], mid=paths['mid'], end=paths['end'], fast=[paths['fast_1'], paths['fast_2'], paths['fast_3']], fast_window_s=[round(f0 + t_off, 2), round(f1 + t_off, 2)])
+            if t_off:     # report times in the clip's own timeline, not relative to the window
+                motion['fastest_second'].update(start_s=round(f0 + t_off, 2), end_s=round(f1 + t_off, 2))
+                for j in motion['hard_jumps']:
+                    j['t_s'] = round(j['t_s'] + t_off, 2)
             sheet = os.path.join(od, 'contact-sheet.png')
             labels = ['START %.2fs' % ts['start'], 'MID %.2fs' % ts['mid'], 'END %.2fs' % ts['end'],
                       'FAST %.2fs' % ts['fast_1'], 'FAST %.2fs' % ts['fast_2'], 'FAST %.2fs' % ts['fast_3']]
@@ -300,6 +334,25 @@ def process(path, out_root, args, reviews):
         open(prompt_path, 'w', encoding='utf8').write(prompt_text(name, res, os.path.relpath(sheet, od) if sheet else '', frames))
     res['review_prompt'] = prompt_path
     return evaluate(res, lookup_review(reviews, path, name))
+
+
+def unique_dirs(clips):
+    """Output folder per clip. Plain stem when unique; shot01.mp4 + shot01.webm, or 01.mp4 in two folders, used to share one folder
+    and silently overwrite each other's frames and contact sheet, so a clash adds the extension and then a short path hash."""
+    stems = {}
+    for c in clips:
+        stems.setdefault(os.path.splitext(os.path.basename(c))[0], []).append(c)
+    out = {}
+    for stem, group in stems.items():
+        if len(group) == 1:
+            out[os.path.abspath(group[0])] = stem; continue
+        seen = {}
+        for c in group:
+            seen.setdefault(os.path.splitext(c)[1].lower().lstrip('.'), []).append(c)
+        for ext, g in seen.items():
+            for c in g:
+                out[os.path.abspath(c)] = '%s-%s' % (stem, ext) if len(g) == 1 else '%s-%s-%s' % (stem, ext, hashlib.sha1(os.path.abspath(c).encode()).hexdigest()[:6])
+    return out
 
 
 def collect(inputs, recursive):
@@ -331,6 +384,9 @@ def main():
     ap.add_argument('--cell', type=int, default=360, help='contact-sheet cell width in px (default 360)')
     ap.add_argument('--allow-static', action='store_true', help='do not fail a deliberate hold (static stretch over 1.5 s)')
     ap.add_argument('--json', action='store_true', help='print the full JSON report on stdout')
+    ap.add_argument('--window', action='append', default=[], metavar='CLIP=START-END',
+                    help='judge only the part of CLIP that the cut really uses, e.g. shot05.mp4=1.0-3.4 (seconds, repeatable). Motion checks and the '
+                         'START/MID/END/fast frames are taken inside the window; the window is recorded in the report. A defect outside the window is not counted.')
     ap.add_argument('--prompt-only', action='store_true', help='print the review checklist and exit (no clip needed: pass any path)')
     if len(sys.argv) == 1:
         ap.print_help(sys.stderr); sys.exit(EXIT_USAGE)
@@ -338,6 +394,7 @@ def main():
     if args.prompt_only:
         print(prompt_text('<clip>', dict(motion=dict(fastest_second=dict(start_s=0, end_s=1))), 'contact-sheet.png', {})); return
     need_tools()
+    args._windows = parse_windows(args.window)
     reviews = {}
     if args.review:
         try:
@@ -348,7 +405,15 @@ def main():
             die('review file must be a JSON object keyed by clip name')
     clips = collect(args.inputs, args.recursive)
     os.makedirs(args.out, exist_ok=True)
-    results = [process(c, args.out, args, reviews) for c in clips]
+    args._dirs = unique_dirs(clips)
+    results = []
+    for c in clips:
+        try:
+            results.append(process(c, args.out, args, reviews))
+        except Exception as e:      # one unreadable / odd clip must never abort the whole batch: it is a RE-ROLL with the reason
+            r = dict(clip=os.path.basename(c), path=c, sha256=sha256_file(c) if os.path.isfile(c) else '', checks=[dict(id='internal', level='fail', ok=False, detail='verifier error: %s: %s' % (type(e).__name__, e))],
+                     frames={}, contact_sheet=None, review_prompt=None, motion=None)
+            results.append(evaluate(r, None))
     summ = dict(clips=len(results)); [summ.__setitem__(v, sum(1 for r in results if r['verdict'] == v)) for v in ('PASS', 'RE-ROLL', 'PENDING_REVIEW')]
     report = dict(schema='semantic_clip_qc/1', generated_utc=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), out_dir=args.out, summary=summ, results=results)
     tmpl = {r['clip']: dict(reviewer='', sha256=r['sha256'], items={cid: dict(ok=None, na=False, note='') for cid in ITEM_IDS}) for r in results}

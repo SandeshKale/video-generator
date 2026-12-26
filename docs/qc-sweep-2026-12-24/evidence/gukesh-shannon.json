@@ -1,0 +1,179 @@
+{
+ "schema": "qc_sweep_evidence/1",
+ "reel": "gukesh-shannon",
+ "summary": {
+  "clips": 12,
+  "PASS": 9,
+  "RE-ROLL": 3,
+  "PENDING_REVIEW": 0
+ },
+ "review_depth": "Claude, MID/FAST/END frames at ~170 px per frame (3-up montage), gross-defect level only, NOT 1:1",
+ "clips": [
+  {
+   "clip": "gukesh-shot01.mp4",
+   "sha256": "9b528f6beb865a50e5c284928eaa7e8496f5c8be9abaa778a3a89608800359ae",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "gukesh-shot02.mp4",
+   "sha256": "4ccc9c176f60b8096732259aee5c043cc01070cfe6b51132371f62f67c0ed79b",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: photo-derived real person animated; likeness not cleared"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "photo-derived real person animated; likeness not cleared"
+   }
+  },
+  {
+   "clip": "gukesh-shot03.mp4",
+   "sha256": "4a56fe4ed0803a671f0f970e00c27ef975b5879cb20c0e329df9cec92fa43d53",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: photo-derived real person plus legible shirt sponsor text (\"TACA\", \"WESTBRIDGE\")"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "photo-derived real person plus legible shirt sponsor text (\"TACA\", \"WESTBRIDGE\")"
+   }
+  },
+  {
+   "clip": "gukesh-shot05.mp4",
+   "sha256": "9c65ba60f3b5284c5654d4d8abc16d545d1ffa4d863a788b605e240d3cd9b221",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "gukesh-shot07.mp4",
+   "sha256": "659aee468bde3d277ff40837152d708ff88f746cfef6a66094a8a91caac29dcc",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "gukesh-shot09.mp4",
+   "sha256": "edd58e1a21afbffb18cd0cf5996d23e760b07c78eb243b9419219c711c70f590",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "gukesh-shot12.mp4",
+   "sha256": "4f26a2515ae25a3d3dd757776644c551858db0f026d030dbcf08c830d30031a6",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "gukesh-shot14.mp4",
+   "sha256": "eb46cd5ac46a39c6c4116884791917f2489bc59cf6098b1459e351bcb67dbe51",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "gukesh-shot15.mp4",
+   "sha256": "1086f76c0d8b1a5d4f396c16bdce22774949e859df81cb97f29441b8d0e57367",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [
+    "black_bars: uniform dark edge band(s): top (letterbox / pillarbox or burned border), crop at assembly"
+   ],
+   "failed_items": {}
+  },
+  {
+   "clip": "gukesh-shot17.mp4",
+   "sha256": "0157b806bfe5598958d1a0b79396bf34faa39972f004940aacc7d70dd4c9cd41",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: photo-derived real minor animated; likeness not cleared"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "photo-derived real minor animated; likeness not cleared"
+   }
+  },
+  {
+   "clip": "gukesh-shot20.mp4",
+   "sha256": "21eb151be4e6260481fcd406f6d0356abf6c9b93a2555488bb23802f9cbf9666",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "gukesh-shot22.mp4",
+   "sha256": "706474f8f84e6a1df884297e2ac8c57620d0e0ea6a92d3512f1296e38d770777",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  }
+ ],
+ "earshot_mix": {
+  "status": "PASS",
+  "verdict": "launch-grade",
+  "counts": {
+   "critical": 0,
+   "major": 0,
+   "minor": 1
+  },
+  "metrics_in_range": [
+   22,
+   23
+  ],
+  "fix_first": []
+ }
+}

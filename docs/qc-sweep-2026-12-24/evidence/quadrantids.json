@@ -1,0 +1,185 @@
+{
+ "schema": "qc_sweep_evidence/1",
+ "reel": "quadrantids",
+ "summary": {
+  "clips": 12,
+  "PASS": 9,
+  "RE-ROLL": 3,
+  "PENDING_REVIEW": 0
+ },
+ "review_depth": "Claude, MID/FAST/END frames at ~170 px per frame (3-up montage), gross-defect level only, NOT 1:1",
+ "clips": [
+  {
+   "clip": "s01.mp4",
+   "sha256": "14c72b76a99689ab3f61d19df336aee303b380d6cc7dba264e57ff971629898f",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [
+    "black_bars: uniform dark edge band(s): top, bottom, left (letterbox / pillarbox or burned border), crop at assembly"
+   ],
+   "failed_items": {}
+  },
+  {
+   "clip": "s02.mp4",
+   "sha256": "13396854754c5aef8287197eaad943b415974f296e51ab9b9ce4d8f213895d4e",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "s03.mp4",
+   "sha256": "5334176d15bedfb6f653f3dcb55b3dfef26f305830f0d635064d884948d3b96d",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "s05.mp4",
+   "sha256": "7a552e531ac71f2f594c941fbf2906ee205f93cdec783a17176a6199b3f63e13",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "s07.mp4",
+   "sha256": "7b8c40f1b9f24260b4a040e0859b082ad794965d7013f00e096f9575b1051bcb",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "s09.mp4",
+   "sha256": "7c6cc8fa80cd88dbe1fedae1014e92d2ff3f32c1ec3fb08fed4d8446f27e1213",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "s12.mp4",
+   "sha256": "f2d952f81a0c82bc87e9ac9c84c19000f2577138bc12d63dcc5dc0f279875daa",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Physics: gravity, momentum, optics: airliner engines glow red like afterburners and the fuselage is cropped oddly; ultrarealism poor"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [
+    "black_bars: uniform dark edge band(s): top (letterbox / pillarbox or burned border), crop at assembly"
+   ],
+   "failed_items": {
+    "physics": "airliner engines glow red like afterburners and the fuselage is cropped oddly; ultrarealism poor"
+   }
+  },
+  {
+   "clip": "s14.mp4",
+   "sha256": "e2a9e7fa90bee9248dc80a6826b86c92a923663915992cb3e5f6bd7c1fa94fdd",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Ultrarealism: painterly / illustration look on the mountains"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "ultrarealism": "painterly / illustration look on the mountains"
+   }
+  },
+  {
+   "clip": "s15.mp4",
+   "sha256": "cfca997658aa81e135a4111cb685ac6abcb701669f116d761ae1b6bcc4eb06f7",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "s17.mp4",
+   "sha256": "615616ade69e83590907ddee7e84ff897e54fe8dca40b76dcf2fd9d289e143b5",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [
+    "black_bars: uniform dark edge band(s): bottom (letterbox / pillarbox or burned border), crop at assembly"
+   ],
+   "failed_items": {}
+  },
+  {
+   "clip": "s20.mp4",
+   "sha256": "e48dc528c2c9053969613f0002087f9ec8a1e581b63d7ce40cd6620c0637d8ba",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Temporal consistency / morphing: grey ghost rectangle artefact beside the Moon, Moon scale changes by zoom"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "temporal_morphing": "grey ghost rectangle artefact beside the Moon, Moon scale changes by zoom"
+   }
+  },
+  {
+   "clip": "s22.mp4",
+   "sha256": "fec0c0395178ea1dff068583c0c70215a0e47df87f48ec332a95fecfc29fa0e8",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [
+    "black_bars: uniform dark edge band(s): top, bottom, right (letterbox / pillarbox or burned border), crop at assembly"
+   ],
+   "failed_items": {}
+  }
+ ],
+ "earshot_mix": {
+  "status": "PASS",
+  "verdict": "launch-grade",
+  "counts": {
+   "critical": 0,
+   "major": 0,
+   "minor": 2
+  },
+  "metrics_in_range": [
+   21,
+   23
+  ],
+  "fix_first": []
+ }
+}

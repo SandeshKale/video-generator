@@ -1,0 +1,175 @@
+{
+ "schema": "qc_sweep_evidence/1",
+ "reel": "ipl-2027-auction",
+ "summary": {
+  "clips": 12,
+  "PASS": 10,
+  "RE-ROLL": 2,
+  "PENDING_REVIEW": 0
+ },
+ "review_depth": "Claude, MID/FAST/END frames at ~170 px per frame (3-up montage), gross-defect level only, NOT 1:1",
+ "clips": [
+  {
+   "clip": "ipl-shot01.mp4",
+   "sha256": "76665424216e7ba1877b4754c14e12f1c77061e0d796e58a5ca0fcbad9f4d3a2",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "ipl-shot02.mp4",
+   "sha256": "d7f829465753875667eeb8318045b8402c55a2cc8244acf1fe8819fa28c0131c",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: photo-derived real private individual (bald man, glasses) animated; likeness not cleared"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "photo-derived real private individual (bald man, glasses) animated; likeness not cleared"
+   }
+  },
+  {
+   "clip": "ipl-shot03.mp4",
+   "sha256": "9de299ac2cb43f5ee59f7c66a9869618973b2f47edcf0288a9e602691367b156",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "ipl-shot05.mp4",
+   "sha256": "c47a5eaeca3625c70c7611f5f4454c28a1be4f359e754bd49757bb6f384a4ca3",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "ipl-shot07.mp4",
+   "sha256": "32a86b1b7241e0fc63391a8ffac87d0ddeccbb6282dd923aee6fdfc8cf11e868",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "ipl-shot09.mp4",
+   "sha256": "71252090de1c42c419e0c380bfd65fa026a275ee25e9c77af984ad42bebfdd17",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "ipl-shot12.mp4",
+   "sha256": "7bdeb763ada0e547df8e150eef18d36a14a6b537d16af0033771fbaa9d25663d",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "ipl-shot14.mp4",
+   "sha256": "3516a773f23935aa4c9dd0e4091f3f9f1ef62518dc4e1fdd3255bc854f4075e7",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "ipl-shot15.mp4",
+   "sha256": "705d65ae33a4e37b87c12e64facff35822590e57530872b5ebf4344aba00863e",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "ipl-shot17.mp4",
+   "sha256": "258825d253ad22d22a50ee00804ae32a745adf470cb73177c2b8d17ba9c9d29e",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: photo-derived real crowd of identifiable individuals animated; likeness not cleared"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "photo-derived real crowd of identifiable individuals animated; likeness not cleared"
+   }
+  },
+  {
+   "clip": "ipl-shot20.mp4",
+   "sha256": "4a3a13d5258a48ca8126b729e5f1354ee625babeb73d97627655d1f638d1bbbe",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "ipl-shot22.mp4",
+   "sha256": "03ab40d11c028189395d9ecda6a7abc0469e6e973970de070e55eadfd815fe42",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  }
+ ],
+ "earshot_mix": {
+  "status": "PASS",
+  "verdict": "launch-grade",
+  "counts": {
+   "critical": 0,
+   "major": 0,
+   "minor": 3
+  },
+  "metrics_in_range": [
+   20,
+   23
+  ],
+  "fix_first": []
+ }
+}

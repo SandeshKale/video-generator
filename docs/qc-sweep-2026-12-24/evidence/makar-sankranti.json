@@ -1,0 +1,336 @@
+{
+ "schema": "qc_sweep_evidence/1",
+ "reel": "makar-sankranti",
+ "summary": {
+  "clips": 24,
+  "PASS": 20,
+  "RE-ROLL": 4,
+  "PENDING_REVIEW": 0
+ },
+ "review_depth": "Claude, MID/FAST/END frames at ~170 px per frame (3-up montage), gross-defect level only, NOT 1:1",
+ "clips": [
+  {
+   "clip": "shot01.mp4",
+   "sha256": "9203e62adacd014f93cdbca1afa425705d83ddc961090ebbcacf4e72697783a2",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot01.webm",
+   "sha256": "983716061b47def55b6f1d648bfe34e67c4b38ff053809fcdfcf67ffdef9469c",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot02.mp4",
+   "sha256": "30b825e67addb1259e397f7d471ec00f60fd018c6ca9b4e5b17972a2e752185b",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [
+    "black_bars: uniform dark edge band(s): bottom (letterbox / pillarbox or burned border), crop at assembly"
+   ],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot02.webm",
+   "sha256": "072424631fba82480592cf95a94cef912481a75d55a49801a3f94d7afa9e9095",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [
+    "black_bars: uniform dark edge band(s): bottom (letterbox / pillarbox or burned border), crop at assembly"
+   ],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot03.mp4",
+   "sha256": "dda4c12d0958c6ed8cd259321fc34edc078dfd46fbb9a465d53e7ac810c37ee7",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot03.webm",
+   "sha256": "65b2532a9176d0265976b5fc5f710b4fd369a91829ec703f2642af47517e3088",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot05.mp4",
+   "sha256": "c2fd1665687f01f265495dbc5bc2380d0c83f43b8ae4edae26ed722fe6c9f303",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: photo-derived real children animated; likeness not cleared"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "photo-derived real children animated; likeness not cleared"
+   }
+  },
+  {
+   "clip": "shot05.webm",
+   "sha256": "783977b871fc65154880bd1d7918bc8e05af53ae8146583fcc1bb8a827a9d5ed",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: photo-derived real children animated; likeness not cleared"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "photo-derived real children animated; likeness not cleared"
+   }
+  },
+  {
+   "clip": "shot07.mp4",
+   "sha256": "5ea17f7aafeb77b0a02f655713ccff77501c3f2c4af649d027e19eb79c8631a2",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: photo-derived real child at a ghat animated; likeness not cleared"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "photo-derived real child at a ghat animated; likeness not cleared"
+   }
+  },
+  {
+   "clip": "shot07.webm",
+   "sha256": "e128f4a4eda70c1b4784223a316842d958b50aecf21d5bbc34c7a2278728a431",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: photo-derived real child at a ghat animated; likeness not cleared"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "photo-derived real child at a ghat animated; likeness not cleared"
+   }
+  },
+  {
+   "clip": "shot09.mp4",
+   "sha256": "4a57bced8cb83cc1b8aa8b73773175d1e8303d7400506d0a4a443b21af76f5d9",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot09.webm",
+   "sha256": "07625f979da568c769b5ded18e43f1daf361b6c48defa4dc54d686c3114ee321",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot12.mp4",
+   "sha256": "c86561e3d4d4fabe1b009eb1b67c947b137d3b06673bcd959956d6ca9d3455f1",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot12.webm",
+   "sha256": "c1dccee6bb121c6eb034d3198833c2daf4c67a7c8b6baf5053fdb784c1ca368f",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot14.mp4",
+   "sha256": "943fd530f80048ef524e349a0f58b901a740851099ffb651ecd47bb5b0a2aee4",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot14.webm",
+   "sha256": "6729bedd172fb38fd225537ea746ee8a3e5564bfbf4a7172f2e6d81209646338",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot15.mp4",
+   "sha256": "087ab3a025d68bf98b51376875d3876bda6e304ca1f011453435147e9f6bac95",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot15.webm",
+   "sha256": "1cfd44782a195bc24eab61111e0d74aeceec8b36ea9831be1ac3d66211bca6db",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot17.mp4",
+   "sha256": "c12578f10a65706096e85e1f95361bc276e4e19b7245c6af821d45e1699f4204",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [
+    "black_bars: uniform dark edge band(s): top (letterbox / pillarbox or burned border), crop at assembly"
+   ],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot17.webm",
+   "sha256": "0d0aac363011fcc20715636a5c2b564b8116481afc4951508c6c2ee58c6bc222",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [
+    "black_bars: uniform dark edge band(s): top (letterbox / pillarbox or burned border), crop at assembly"
+   ],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot20.mp4",
+   "sha256": "bd77f513abb77ec6de12822e33f1651c8f8acbb44f24e000cf657bbb4b858e34",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot20.webm",
+   "sha256": "ffaad5833a20a064193ff14e6efab0bb5b86553e19ab582ab2696f395c40f080",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot22.mp4",
+   "sha256": "cfadfcb7a322f8f01e3128bf28b2835298b5225a01bff55f7a713091fec52517",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "shot22.webm",
+   "sha256": "2041da3c44a265bac47dc092ce6563224c64655a2c42a0e537d383d3a48ff9bf",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  }
+ ],
+ "earshot_mix": {
+  "status": "CLOSE",
+  "verdict": "launch-grade",
+  "counts": {
+   "critical": 0,
+   "major": 1,
+   "minor": 1
+  },
+  "metrics_in_range": [
+   21,
+   23
+  ],
+  "fix_first": [
+   {
+    "severity": "major",
+    "text": "too many salient hits (1.87/s, refs 0.10 /s .. 1.66 /s): keep the biggest for reveals, soften the rest by 3-6 dB"
+   }
+  ]
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "schema": "qc_sweep_evidence/1",
+ "reel": "vaikuntha-ekadashi",
+ "summary": {
+  "clips": 12,
+  "PASS": 12,
+  "RE-ROLL": 0,
+  "PENDING_REVIEW": 0
+ },
+ "review_depth": "Claude, MID/FAST/END frames at ~170 px per frame (3-up montage), gross-defect level only, NOT 1:1",
+ "clips": [
+  {
+   "clip": "vaikuntha-shot01.mp4",
+   "sha256": "3dcff70425a8b14b6a9a070fb1685b3ab3478c6c6f776f6bba2e426eebc74262",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "vaikuntha-shot02.mp4",
+   "sha256": "49dd4a5bc3ffa3b242d540c4a8d4f9d533432e737720a515128a6f65f97c2d44",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "vaikuntha-shot03.mp4",
+   "sha256": "1180ee3733fb92847725fc6e2d7c53c2c50814cdb70b51605019afe55dfeaeda",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "vaikuntha-shot05.mp4",
+   "sha256": "b1aa4ef7a076ec15cc905b730e218752c00a41542606808ad163ad3318797dca",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "vaikuntha-shot07.mp4",
+   "sha256": "c68c1978142d84a6cf9c6b5cf10da358c4b649aac37bf89925323b8295baac5b",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "vaikuntha-shot09.mp4",
+   "sha256": "a1323df3b78d0ea7c867cb498195fd0f149827258d442411a013ed6e2887cb20",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "vaikuntha-shot12.mp4",
+   "sha256": "fccb30ed1293202868512f2f3082f665490b82023888d2aeff744ef912d3e8f7",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [
+    "black_bars: uniform dark edge band(s): top (letterbox / pillarbox or burned border), crop at assembly"
+   ],
+   "failed_items": {}
+  },
+  {
+   "clip": "vaikuntha-shot14.mp4",
+   "sha256": "d30fb3aa53f22586774483ab36ab7987030c79073fd55c3d3ebc29ea82e6e625",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "vaikuntha-shot15.mp4",
+   "sha256": "80cbe459f5bcf4f694ab19e1f56b2213f7a9ce1474e174f391b84879a1fdb591",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "vaikuntha-shot17.mp4",
+   "sha256": "d847cf727646e8d509430c20427cdde56cbdb14471deb8c6d5fcfa35a491635f",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "vaikuntha-shot20.mp4",
+   "sha256": "64b538172ae4e1ee44afb92c853b65831bce458035ea0096770546a743ac26c5",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "vaikuntha-shot22.mp4",
+   "sha256": "b5e189fe92a2d54393e7fd269c08087ae2e3f0c4f6eb8c04c7e02a1446d2c4dc",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "480x854",
+   "duration_s": 6.042,
+   "warnings": [],
+   "failed_items": {}
+  }
+ ],
+ "earshot_mix": {
+  "status": "FAIL",
+  "verdict": "needs work",
+  "counts": {
+   "critical": 1,
+   "major": 1,
+   "minor": 0
+  },
+  "metrics_in_range": [
+   20,
+   23
+  ],
+  "fix_first": [
+   {
+    "severity": "critical",
+    "text": "music is heard in only 33% of 5 s windows (refs 67% .. 100%); no music at 0:00.00-0:20.00, 0:30.00-0:40.00, 0:45.00-0:55.00: run one continuous track under the whole film and duck it under VO instead of stopping it"
+   },
+   {
+    "severity": "major",
+    "text": "6 of 9 visual events have no onset (new attack) within +-100 ms (refs 50% .. 100%); no sound at all at 0:03.23, 0:36.10: add a whoosh into the transition (peak on the cut), a hit or a UI click there; 4 have sound playing through them (a swell, music or a level peak) but no new attack: add an accent on the ones that matter"
+   }
+  ]
+ }
+}
