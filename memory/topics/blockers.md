@@ -4,6 +4,7 @@
 
 ## audio-mix
 - Mix: the last earshot major (sound attacks on cuts) trades against music presence; not a clip or a user item, but further tuning has stopped paying. ⚠ not on main [0a8ed10bf2aa] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
+- Third fix pass is pushed and still not shippable (only Mix passes); the owner has to choose a fourth pass or parking it. [7db1caaed235] 2026-12-26 session …Es8f3o
 - Mix: widen the stereo slightly, add a sub hit under reveals, and raise the bed 2-3 dB in the gaps. ⚠ not on main [588e1a5205db] 2026-12-23 qa/scorecard-r4.md @reel-love-and-war
 - Done this pass: end-card logo fix confirmed in this branch's history (`8a5472cf`) and on frames; old handle "@sandesh_explains" removed from the end card (now `nerdlogic.co`); `reel.mp4` re-rendered, exactly 60.000 s, 1080×1920, 30 fps, AAC stereo, −14.0 LUFS, −1.4 dBFS, 52.6 … [2f2e9f34987f] 2026-12-17 qa/scorecard.md @reel-quadrantids
 - Independent review (fresh agent, frames of the final MP4, no audio): Hook 9, Story 8, Motion 8, Voice 6 (cap 7 and g3 gate), Mix 7 (cap), Polish 8, Realism 8. Lint: 1 new finding, a 0.5 s entrance overshoot of the logo ring toward the handle at 53.5 s (no collision on frames). … [c79a31be3751] 2026-12-17 qa/scorecard.md @reel-quadrantids
@@ -37,13 +38,12 @@
 - no real frost macro photographs (planned last scale level), no thermal-view pass, plant models are a generic leafy stand-in, close leaf edges still show a soft halo, the cloud in the heat schematic is small and mostly off-frame. [8ba5bd9697c8] 2026-12-05 CLAUDE.md
 
 ## motion-visual
-- Motion: rotate-only slab, near-static pillars (41-44.6 s), near-blank 37.3-38.5 s, 73 columns not countable (46-49 s). ⚠ not on main [137e1f52f3fd] 2026-12-26 qa/scorecard.md @reel-2027-prime-year
 - New footage: a purpose-built gas-cloud → Sun/Earth render for scene 5 (so the 2017 kilonova clip is not reused), a stronger hook collision (render or NASA merger frame in the first 3 s), a hero element for 52–54 s, a 3D magnetar. ⚠ not on main [350de30e6d6b] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
-- Motion/Realism: 11-43 sweep (23.8-26.6 s) churns as clouds, leftovers crowd; re-render so cubes snap into separated grounded groups and hold, with contact shadows, less haze on far rows. ⚠ not on main [ba5355c33c2d] 2026-12-26 qa/scorecard.md @reel-2027-prime-year
+- Realism 6: the settled 45x45 square is wavy and reads as cloth. Flatten it in blender/scene.py, keep life with camera motion, re-render. ⚠ not on main [6541a7ab7161] 2026-12-26 qa/scorecard.md @reel-2027-prime-year
+- Motion 6: 10-15 s, 25-30 s, 42-46.7 s are near-static. Continuous Blender camera moves; push in on the two cubes at 2-4 s. ⚠ not on main [e2294fa7d033] 2026-12-26 qa/scorecard.md @reel-2027-prime-year
 - Clips 02, 03, 05 and 20 are the earlier takes; how they were generated (text or image input) is not recorded here. Clips 03, 09b and 20 show invented AI faces: check none reads as a cast member. ⚠ not on main [c4a1edbd6aa4] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 - Owed clip, shot01: a calendar that visibly flips (prompt in `qa/reroll-prompts.md`) would lift Hook to 8. Optional: shot08 as lamps in a dim corridor. ⚠ not on main [dc51741e2d28] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
 - Footage realism (and with it Motion): the shots that carry the second half are not period-correct. Cropping, re-windowing and overlays cannot fix this. ⚠ not on main [ef1d518c5f52] 2026-12-24 qa/scorecard.md @reel-dandi-namak
-- Second fix pass is pushed but not shippable: only Hook and Mix reach 8; needs a voice re-take and a 3D re-render, and the owner has to choose that or parking it. [1df51b06cc45] 2026-12-26 session …Es8f3o
 - Realism blocker above. ⚠ not on main [4861931c2510] 2026-12-23 qa/scorecard.md @kalpana-realism-rescue
 - Footage repeats: Earth three times, wing twice, lantern three times. ⚠ not on main [d514abfb0c17] 2026-12-23 qa/scorecard.md @kalpana-realism-rescue
 - Realism needs new clips. Re-roll s12 (the stitched dancer), s07 (the takeoff dust and airframe), s14, plus s01, s03, s09 and s20 if the "PASS clips only" rule is to be literal. ⚠ not on main [d738f716d2eb] 2026-12-23 qa/scorecard-r4.md @reel-love-and-war
@@ -85,7 +85,6 @@
 - the ratio-bar scene is small in frame; the 18-pattern scene is empty for ~2 s before its rows; animal/soldier tokens are flat cut-outs; 24 fps film source. [2f70a5316432] 2026-12-05 CLAUDE.md
 
 ## story-script
-- Story: never says why only primes are tried. Add in g5/g6 and on screen: "बाक़ी नंबर इन्हीं से बनते हैं". ⚠ not on main [b179b3ed026c] 2026-12-26 qa/scorecard.md @reel-2027-prime-year
 - Page/docs: replace "Sandesh Explains" in the YouTube sheet; remove "@sandeshexplains" from `script.md`; regenerate `qa/onscreen-text.txt`; hold the end card 0.2 s longer (about 2.7 s). ⚠ not on main [af2784900da8] 2026-12-23 qa/scorecard-r4.md @reel-love-and-war
 - RAPP-8 reel: user to listen to the hook (0-8 s) and CTA (52-57 s); shot01 needs a re-roll. [7dcc602766f6] 2026-12-25 session …61MRcn
 - Hook and Polish (7 each at review 3) were addressed after the review; see below. They need a re-score before they count as 8. ⚠ not on main [3355ec6397c4] 2026-12-17 qa/scorecard.md @reel-makar-sankranti
@@ -93,17 +92,17 @@
 - Hook hero visual / earlier Gukesh element, and a bridge line between the result and Shannon (script and voice change). [e59f60152753] 2026-12-11 qa/scorecard.md
 
 ## text-layout
-- Polish: the '7' caption appears ~22.0 s while the screen shows 5 x 405; end-card cross-fade double exposure (54.0-54.8 s); weak dim-word captions and orphan line; 2027/2029 tags offset from pillars; ledger 13/14 while voice says none worked (26.0 s). ⚠ not on main [4e611c84619f] 2026-12-26 qa/scorecard.md @reel-2027-prime-year
-- "14 अभाज्य अंक" (spoken g6 + headline 25-27 s): should be "संख्याएँ" (re-take g6). ⚠ not on main [859b625f6a25] 2026-12-26 qa/scorecard.md @reel-2027-prime-year
+- Hook 7: same headline and square for about 5 s; leftover cubes tiny after 2 s. ⚠ not on main [be27a76e7d7c] 2026-12-26 qa/scorecard.md @reel-2027-prime-year
 - AI-video disclosure is on screen, in the caption and in the YouTube altered-content answer. ⚠ not on main [7619064a4340] 2026-12-25 qa/scorecard.md @reel-govardhan-clips-25dec
 - Polish stays 7. The layout pass (larger micro-tags at phone size, scene-D slip label alignment, bigger marigold dots, a sparse lower-middle band in scenes B and C) is not done. `check.mjs` still reports 55 OVERLAP findings, all counter-vs-label line-box artefacts (checked on … ⚠ not on main [a6c609a16c9e] 2026-12-25 qa/scorecard.md @reel-vaikuntha-mix-fix
 - (fixed in round 4) Arm headline, `7 · क्रू` and the study-route year spacing. Remaining minor: the small mono kickers (STS / CAIB labels) are ~5-6 px tall at 360 px width. ⚠ not on main [75bbbdc9cee6] 2026-12-23 qa/scorecard.md @kalpana-realism-rescue
 - Dated: '4 Dec 2026' on the hook frame; caption opens with the 4 Dec statement; prices unchanged. [8cacf8c125ba] 2026-12-11 qa/scorecard.md
 
 ## voice
+- Voice 6: pauses of 1.27 s (16.66-17.92), 0.85 s (20.58-21.43), 0.76 s (53 s); g4b take ratio 80 against gate 90. Re-take g4a/g4b, re-time, and a Hindi speaker listens once. ⚠ not on main [361e62dc2ca2] 2026-12-26 qa/scorecard.md @reel-2027-prime-year
 - Mix: salient-hit density 1.92/s is voice-driven; only a different narration cadence moves it. ⚠ not on main [4d117d07d93a] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
+- Story 7: g2 never says one box is one unit ("2027 साल, 2027 डिब्बे"); twin-prime headline arrives about 5 s before the voice. ⚠ not on main [73263a7bdec0] 2026-12-26 qa/scorecard.md @reel-2027-prime-year
 - Native listen to g1, g3, g4, g6, g7, g8 and the CTA (voice cannot be cleared by any tool here). ⚠ not on main [773d723a1337] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
-- Voice: Whisper garbles - सबाज्य (अभाज्य, 34.6 s), गिब्बा (17.3 s), बज गए (12.8 s), जुदमा (42.3 s), चौड़ा (26.4 s). Re-take g8 first; a Hindi speaker should listen once. ⚠ not on main [d9615f8ed742] 2026-12-26 qa/scorecard.md @reel-2027-prime-year
 - Voice/script re-take (g2, g7, g8): add a line tying the collision to the neutron rain, give "पर बहस जारी है" an antecedent ("सोने के स्रोत पर बहस जारी है"), say "कोर की फ्यूज़न"; g2 sits at 3.57 w/s. ⚠ not on main [e6a719ce6a04] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
 - Not auditioned. Listen to the whole reel, mainly g1 (Whisper wrote "आज आगई"), g2, g3, g6, g7b, g11. ⚠ not on main [0a49489d3de2] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 - Human listen to the hook (0-8 s) and the CTA (the cloned voice at 0.74 on four lines is the weakest part), or the creator's call to accept it; earshot cannot clear Voice by itself. ⚠ not on main [436a7627da65] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle

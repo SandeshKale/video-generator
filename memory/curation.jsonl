@@ -5,3 +5,10 @@
 {"op": "resolve", "contradiction": "opuscar-licence", "winner": "MIT code and docs, vendored for use", "resolution": "Owner decision: use the vendored Opuscar styles, no licence issues. A decision on use; the vendored licence file is unchanged.", "by": "owner", "date": "2026-12-26"}
 {"op": "supersede", "id": "fde4efbc7e0b", "reason": "owner cleared Opuscar for use on 26 Dec 2026"}
 {"op": "supersede", "id": "1fed59ade0a5", "reason": "owner cleared Opuscar for use on 26 Dec 2026"}
+{"op": "supersede", "id": "137e1f52f3fd", "reason": "fixed in the third pass, per the 26 Dec scorecard; remaining defects are recorded by that scorecard"}
+{"op": "supersede", "id": "4e611c84619f", "reason": "fixed in the third pass, per the 26 Dec scorecard; remaining defects are recorded by that scorecard"}
+{"op": "supersede", "id": "859b625f6a25", "reason": "fixed in the third pass, per the 26 Dec scorecard; remaining defects are recorded by that scorecard"}
+{"op": "supersede", "id": "b179b3ed026c", "reason": "fixed in the third pass, per the 26 Dec scorecard; remaining defects are recorded by that scorecard"}
+{"op": "supersede", "id": "ba5355c33c2d", "reason": "fixed in the third pass, per the 26 Dec scorecard; remaining defects are recorded by that scorecard"}
+{"op": "supersede", "id": "d9615f8ed742", "reason": "fixed in the third pass, per the 26 Dec scorecard; remaining defects are recorded by that scorecard"}
+{"op": "supersede", "id": "1df51b06cc45", "reason": "replaced by the third-pass status"}
