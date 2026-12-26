@@ -14,201 +14,365 @@
    1536
   ]
  },
- "total_seconds": 60.5,
- "note": "Timings are a starting grid for a ~60 s edit; every overlay is independent, so retime freely. Local time t is seconds from the scene's in-start.",
- "motion_vocabulary": {
-  "fade": "opacity 0->1 over the stated seconds, ease-out",
-  "rise": "translateY +34 px -> 0 with the fade, ease-out cubic",
-  "shimmer": "layers/text PNG masked by sprites/shimmer-band.png (320 px wide, add/screen) sliding left->right across x 150-918 once, 0.9 s, at the stated time; no change to the letter shapes",
-  "petals": "sprites/petal-*.png spawned at the toran/plaque top, fall 1.6-2.4 s with sin sway +-26 px and rotation +-140 deg, opacity 1 -> 0 in the last 0.4 s; seeded by index so the render is deterministic",
-  "glow": "sprites/glow.png under each diya, scale 0.9<->1.1 and opacity .55<->.9 on a 1.6 s sine (flame flicker)",
-  "sparkle": "sprites/sparkle.png pops (scale 0->1->0 in 0.5 s) on the rings, marigolds and the last letter of the title"
- },
- "default_motion": {
-  "in": {
-   "deco": "fade 0.5 s + toran drop-in (translateY -60 -> 0, 0.7 s)",
-   "text": "fade+rise 0.6 s starting 0.35 s after deco"
+ "total_seconds": 80.0,
+ "note": "Slow, premium pacing: ~8 s per scene, 1.8 s reveal, ~2 s of calm before the next line. Times are a starting grid; every layer is an independent transparent PNG so an editor can retime. Local time is seconds from the scene's 'in'. A runnable proof of this exact sequence is tools/motion_preview.py (preview/motion-proof-*.mp4).",
+ "layers_bottom_to_top": [
+  {
+   "name": "glow",
+   "parallax": 0.0,
+   "note": "warm halo behind the arch"
   },
-  "hold": "glow flicker + 2 petals/s from the toran while on screen",
-  "out": {
-   "all": "fade 0.4 s; text leaves 0.1 s before deco"
+  {
+   "name": "back",
+   "parallax": 0.4,
+   "note": "ivory jaali sheet (outer arch)"
+  },
+  {
+   "name": "frame",
+   "parallax": 0.8,
+   "note": "maroon brocade sheet, foil border, filigree, medallion"
+  },
+  {
+   "name": "text",
+   "parallax": 1.0,
+   "note": "gold-foil and ivory Devanagari"
+  },
+  {
+   "name": "toran",
+   "parallax": 1.3,
+   "note": "marigold garland, hangs in front of the arch tip"
+  },
+  {
+   "name": "petals-back",
+   "parallax": 0.6,
+   "note": "far petals, small, crisp, 60 % opacity"
+  },
+  {
+   "name": "lights",
+   "parallax": 1.0,
+   "note": "diya row, scalloped foil rule, marigold chain (and rings on scenes 7 and 10)"
+  },
+  {
+   "name": "petals-front",
+   "parallax": 2.2,
+   "note": "near petals, large, soft-focus"
   }
+ ],
+ "camera": {
+  "move": "one slow dolly-in per scene, scale 1.000 → 1.018 over the whole scene, ease-in-out; each layer takes (scale-1) × its parallax weight, so near layers move more than far ones. No handheld sway, no zoom punches except scene 7's 1.2 s text punch and scene 10's soft overshoot."
  },
+ "easing": {
+  "reveal": "ease-out cubic (1-(1-x)^3)",
+  "unfurl": "smoothstep",
+  "sheet_shadows": "baked into the PNGs; never add another drop shadow"
+ },
+ "sequence_per_scene": [
+  {
+   "t": 0.0,
+   "layer": "glow",
+   "action": "fade 0 → 0.55 over 1.4 s; then a slow breathing 0.92↔1.0, 3.2 s sine"
+  },
+  {
+   "t": 0.15,
+   "layer": "back",
+   "action": "unfurl from the centre line outward with a 70 px feathered edge, 1.3 s, smoothstep"
+  },
+  {
+   "t": 0.55,
+   "layer": "frame",
+   "action": "fade in 1.3 s while settling from scale 1.03 to 1.0 (ease-out)"
+  },
+  {
+   "t": 1.0,
+   "layer": "toran",
+   "action": "drop 46 px with fade, 1.2 s ease-out; afterwards sway ±5 px, 1.3 rad/s, damped over the scene"
+  },
+  {
+   "t": 1.2,
+   "layer": "petals-back",
+   "action": "fade in 1.0 s; drift down 14 px/s (wrapping inside y 160-1500, fading at the band edges); sway ±4 px"
+  },
+  {
+   "t": 1.5,
+   "layer": "lights",
+   "action": "fade in 1.0 s; flame flicker ×(0.93–1.0) at ~9 Hz modulated by 3.7 Hz"
+  },
+  {
+   "t": 2.2,
+   "layer": "petals-front",
+   "action": "fade in 1.0 s; drift down 46 px/s with ±9 px sway"
+  },
+  {
+   "t": 2.2,
+   "layer": "text",
+   "action": "feathered top-to-bottom wipe (46 px feather) with an 18 px rise, 2.6 s for the whole block; scenes with several parts use the stagger listed per scene"
+  },
+  {
+   "t": "scene.shimmer_at",
+   "layer": "text",
+   "action": "one shimmer: sprites/shimmer-band.png (320 px, screen/add blend) sweeps left→right across x 150-918 in 1.3 s, masked by the text alpha only, 75 % strength"
+  },
+  {
+   "t": "out-0.5",
+   "layer": "all",
+   "action": "cross-dissolve 0.5 s into the next scene (overlap the next scene's glow/back reveal); text leaves 0.15 s earlier than the ornament"
+  }
+ ],
  "scenes": [
   {
    "order": 1,
    "id": "s01",
    "overlay": "overlays/01-ganesh-invocation.png",
-   "text_layer": "layers/text/01-ganesh-invocation.png",
-   "deco_layer": "layers/deco/01-ganesh-invocation.png",
+   "layers": {
+    "glow": "layers/glow/01-ganesh-invocation.png",
+    "back": "layers/back/01-ganesh-invocation.png",
+    "frame": "layers/frame/01-ganesh-invocation.png",
+    "toran": "layers/toran/01-ganesh-invocation.png",
+    "petals-back": "layers/petals-back/01-ganesh-invocation.png",
+    "lights": "layers/lights/01-ganesh-invocation.png",
+    "petals-front": "layers/petals-front/01-ganesh-invocation.png",
+    "text": "layers/text/01-ganesh-invocation.png"
+   },
    "in": 0.0,
-   "out": 5.0,
-   "duration": 5.0,
-   "idea": "One idea: the invocation to Ganesha opens the card.",
+   "out": 6.5,
+   "duration": 6.5,
+   "idea": "invocation to Ganesha opens the card",
    "text_lines": [
     "॥ श्री गणेशाय नमः ॥"
    ],
-   "stagger": "single line",
-   "shimmer_at": 1.6,
-   "petals_per_s": 2
+   "shimmer_at": 3.2,
+   "petals_per_s": 1.5,
+   "stagger": "single line; the lotus medallion pulses once (scale 1.0→1.06→1.0, 0.8 s) as the line lands"
   },
   {
    "order": 2,
    "id": "s02",
    "overlay": "overlays/02-deities.png",
-   "text_layer": "layers/text/02-deities.png",
-   "deco_layer": "layers/deco/02-deities.png",
-   "in": 5.0,
-   "out": 11.0,
-   "duration": 6.0,
-   "idea": "One idea: the three family deities, one line at a time.",
+   "layers": {
+    "glow": "layers/glow/02-deities.png",
+    "back": "layers/back/02-deities.png",
+    "frame": "layers/frame/02-deities.png",
+    "toran": "layers/toran/02-deities.png",
+    "petals-back": "layers/petals-back/02-deities.png",
+    "lights": "layers/lights/02-deities.png",
+    "petals-front": "layers/petals-front/02-deities.png",
+    "text": "layers/text/02-deities.png"
+   },
+   "in": 6.5,
+   "out": 15.0,
+   "duration": 8.5,
+   "idea": "the three family deities, one line at a time",
    "text_lines": [
     "॥ श्री खंडोबा प्रसन्न ॥",
     "॥ श्री तुळजाभवानी प्रसन्न ॥",
     "॥ श्री येमाई प्रसन्न ॥"
    ],
-   "stagger": "three lines appear one by one, 0.7 s apart (use layers/text with a row mask: line y-bands 815-875, 905-965, 995-1055 approx.; exact bands in qa/verify.json text_extent)",
-   "shimmer_at": 3.4,
-   "petals_per_s": 2
+   "shimmer_at": 5.2,
+   "petals_per_s": 1.5,
+   "stagger": "three lines wiped in 1.0 s apart; the diamond rules draw outward from the centre as each line lands"
   },
   {
    "order": 3,
    "id": "s03",
    "overlay": "overlays/03-couplet.png",
-   "text_layer": "layers/text/03-couplet.png",
-   "deco_layer": "layers/deco/03-couplet.png",
-   "in": 11.0,
-   "out": 18.0,
-   "duration": 7.0,
-   "idea": "One idea: the invitation couplet, read in two halves.",
+   "layers": {
+    "glow": "layers/glow/03-couplet.png",
+    "back": "layers/back/03-couplet.png",
+    "frame": "layers/frame/03-couplet.png",
+    "toran": "layers/toran/03-couplet.png",
+    "petals-back": "layers/petals-back/03-couplet.png",
+    "lights": "layers/lights/03-couplet.png",
+    "petals-front": "layers/petals-front/03-couplet.png",
+    "text": "layers/text/03-couplet.png"
+   },
+   "in": 15.0,
+   "out": 24.0,
+   "duration": 9.0,
+   "idea": "the invitation couplet, in two halves",
    "text_lines": [
     "प्रथम पूजा गणरायाची । अर्धांगिनी पार्वती शंकराची ॥ यावे विवाह सोहळ्याला विनंती जाधवर परिवाराची"
    ],
-   "stagger": "first couplet half (lines 1-2), then second half (lines 3-4) after 2.6 s",
-   "shimmer_at": 4.0,
-   "petals_per_s": 2
+   "shimmer_at": 5.6,
+   "petals_per_s": 1.5,
+   "stagger": "first couplet half, then (+3.2 s) the second half; the centre diamond rule draws between them"
   },
   {
    "order": 4,
    "id": "s04",
    "overlay": "overlays/04-groom.png",
-   "text_layer": "layers/text/04-groom.png",
-   "deco_layer": "layers/deco/04-groom.png",
-   "in": 18.0,
-   "out": 24.5,
-   "duration": 6.5,
-   "idea": "One idea: the groom and his parents.",
+   "layers": {
+    "glow": "layers/glow/04-groom.png",
+    "back": "layers/back/04-groom.png",
+    "frame": "layers/frame/04-groom.png",
+    "toran": "layers/toran/04-groom.png",
+    "petals-back": "layers/petals-back/04-groom.png",
+    "lights": "layers/lights/04-groom.png",
+    "petals-front": "layers/petals-front/04-groom.png",
+    "text": "layers/text/04-groom.png"
+   },
+   "in": 24.0,
+   "out": 32.0,
+   "duration": 8.0,
+   "idea": "the groom and his parents",
    "text_lines": [
     "चि. हर्षल (M.B.A., B.Tech.) — सौ. सुरेखा व श्री. हनुमंत ज्ञानदेव जाधवर, रा. चुंब ता. बार्शी, जि. सोलापूर यांचे सुपुत्र"
    ],
-   "stagger": "name (0 s) -> degrees (0.5 s) -> parents/place block (1.0 s) -> relation line 'सुपुत्र' (2.0 s)",
-   "shimmer_at": 2.8,
-   "petals_per_s": 2
+   "shimmer_at": 5.0,
+   "petals_per_s": 1.5,
+   "stagger": "honorific 'चि.' → name (0.5 s) → degrees (1.2 s) → parents/place block (1.9 s) → 'यांचे सुपुत्र' (3.1 s)"
   },
   {
    "order": 5,
    "id": "s05",
    "overlay": "overlays/05-bride.png",
-   "text_layer": "layers/text/05-bride.png",
-   "deco_layer": "layers/deco/05-bride.png",
-   "in": 24.5,
-   "out": 31.0,
-   "duration": 6.5,
-   "idea": "One idea: the bride and her parents.",
+   "layers": {
+    "glow": "layers/glow/05-bride.png",
+    "back": "layers/back/05-bride.png",
+    "frame": "layers/frame/05-bride.png",
+    "toran": "layers/toran/05-bride.png",
+    "petals-back": "layers/petals-back/05-bride.png",
+    "lights": "layers/lights/05-bride.png",
+    "petals-front": "layers/petals-front/05-bride.png",
+    "text": "layers/text/05-bride.png"
+   },
+   "in": 32.0,
+   "out": 40.0,
+   "duration": 8.0,
+   "idea": "the bride and her parents",
    "text_lines": [
     "चि. सौ. कां. काजल (B.E.) — सौ. रंजना व श्री. राजेंद्र मधुकर भडांगे, रा. संगमनेर, जि. अहिल्यानगर यांची सुकन्या"
    ],
-   "stagger": "name (0 s) -> degree (0.5 s) -> parents/place block (1.0 s) -> relation line 'सुकन्या' (2.0 s)",
-   "shimmer_at": 2.8,
-   "petals_per_s": 2
+   "shimmer_at": 5.0,
+   "petals_per_s": 1.5,
+   "stagger": "honorific → name (0.5 s) → degree (1.2 s) → parents/place block (1.9 s) → 'यांची सुकन्या' (3.1 s)"
   },
   {
    "order": 6,
    "id": "s06",
    "overlay": "overlays/06-muhurat.png",
-   "text_layer": "layers/text/06-muhurat.png",
-   "deco_layer": "layers/deco/06-muhurat.png",
-   "in": 31.0,
-   "out": 37.5,
-   "duration": 6.5,
-   "idea": "One idea: the wedding date and muhurat.",
+   "layers": {
+    "glow": "layers/glow/06-muhurat.png",
+    "back": "layers/back/06-muhurat.png",
+    "frame": "layers/frame/06-muhurat.png",
+    "toran": "layers/toran/06-muhurat.png",
+    "petals-back": "layers/petals-back/06-muhurat.png",
+    "lights": "layers/lights/06-muhurat.png",
+    "petals-front": "layers/petals-front/06-muhurat.png",
+    "text": "layers/text/06-muhurat.png"
+   },
+   "in": 40.0,
+   "out": 49.5,
+   "duration": 9.5,
+   "idea": "the wedding date and muhurat",
    "text_lines": [
     "॥ यांचा शुभ विवाह ॥ मिती माघ कृष्ण ८ शके १९४८, रविवार दि. २८/०२/२०२७ रोजी दुपारी १२ वा. ११ मि. या शुभ मुहूर्तावर"
    ],
-   "stagger": "title (0 s) -> tithi/shake (0.6 s) -> date (1.3 s) -> time (2.0 s) -> muhurat line (2.6 s); rings sparkle at 1.3 s",
-   "shimmer_at": 3.4,
-   "petals_per_s": 2.5
+   "shimmer_at": 6.0,
+   "petals_per_s": 2,
+   "stagger": "title 0 → tithi/shake 0.9 → date 1.8 (rings sparkle) → time 2.8 → 'या शुभ मुहूर्तावर' 3.6"
   },
   {
    "order": 7,
    "id": "s07",
    "overlay": "overlays/07-shubh-mangal-savdhan.png",
-   "text_layer": "layers/text/07-shubh-mangal-savdhan.png",
-   "deco_layer": "layers/deco/07-shubh-mangal-savdhan.png",
-   "in": 37.5,
-   "out": 41.5,
-   "duration": 4.0,
-   "idea": "Celebration beat: the traditional cry, with petal burst and rings.",
+   "layers": {
+    "glow": "layers/glow/07-shubh-mangal-savdhan.png",
+    "back": "layers/back/07-shubh-mangal-savdhan.png",
+    "frame": "layers/frame/07-shubh-mangal-savdhan.png",
+    "toran": "layers/toran/07-shubh-mangal-savdhan.png",
+    "petals-back": "layers/petals-back/07-shubh-mangal-savdhan.png",
+    "lights": "layers/lights/07-shubh-mangal-savdhan.png",
+    "petals-front": "layers/petals-front/07-shubh-mangal-savdhan.png",
+    "text": "layers/text/07-shubh-mangal-savdhan.png"
+   },
+   "in": 49.5,
+   "out": 55.0,
+   "duration": 5.5,
+   "idea": "celebration beat: the traditional cry, petal burst and rings",
    "text_lines": [
     "शुभ मंगल सावधान"
    ],
-   "stagger": "'शुभ मंगल' (0 s) then 'सावधान' (0.5 s) with a 1.0 s punch scale 1.08->1.0",
-   "shimmer_at": 1.2,
-   "petals_per_s": 9,
-   "burst": "petal burst of 40 sprites at t=0.6 s outward from the plaque centre, 2.2 s life; rings sparkle x2",
-   "sfx_hint": "dhol/shehnai hit on t=0 if the editor wants one (no audio is included)"
+   "shimmer_at": 1.6,
+   "petals_per_s": 7,
+   "stagger": "'शुभ मंगल' 0 → 'सावधान' 0.6 with a 1.2 s punch (scale 1.07→1.0, ease-out) ; petal burst of 40 at 0.7 s, rings sparkle twice",
+   "burst": "40 sprites outward from the plaque centre, 2.4 s life, ease-out, fade in the last 0.5 s"
   },
   {
    "order": 8,
    "id": "s08",
    "overlay": "overlays/08-pre-events.png",
-   "text_layer": "layers/text/08-pre-events.png",
-   "deco_layer": "layers/deco/08-pre-events.png",
-   "in": 41.5,
-   "out": 48.5,
-   "duration": 7.0,
-   "idea": "One idea: the two pre-wedding events.",
+   "layers": {
+    "glow": "layers/glow/08-pre-events.png",
+    "back": "layers/back/08-pre-events.png",
+    "frame": "layers/frame/08-pre-events.png",
+    "toran": "layers/toran/08-pre-events.png",
+    "petals-back": "layers/petals-back/08-pre-events.png",
+    "lights": "layers/lights/08-pre-events.png",
+    "petals-front": "layers/petals-front/08-pre-events.png",
+    "text": "layers/text/08-pre-events.png"
+   },
+   "in": 55.0,
+   "out": 64.0,
+   "duration": 9.0,
+   "idea": "the two pre-wedding events",
    "text_lines": [
     "साखरपुडा — शनिवार दि. २७/०२/२०२७, वेळ: सायंकाळी ७ वाजता; हळदी समारंभ — शनिवार दि. २७/०२/२०२७, वेळ: सायंकाळी ९ वाजता"
    ],
-   "stagger": "card 1 (साखरपुडा) at 0 s, card 2 (हळदी समारंभ) at 2.6 s; card 1 dims to 70% when card 2 arrives",
-   "shimmer_at": 4.2,
-   "petals_per_s": 2
+   "shimmer_at": 5.6,
+   "petals_per_s": 1.5,
+   "stagger": "card 1 (साखरपुडा) at 0; card 2 (हळदी समारंभ) at +3.4 s, card 1 dims to 72 % when card 2 arrives"
   },
   {
    "order": 9,
    "id": "s09",
    "overlay": "overlays/09-venue.png",
-   "text_layer": "layers/text/09-venue.png",
-   "deco_layer": "layers/deco/09-venue.png",
-   "in": 48.5,
-   "out": 54.5,
-   "duration": 6.0,
-   "idea": "One idea: where to come.",
+   "layers": {
+    "glow": "layers/glow/09-venue.png",
+    "back": "layers/back/09-venue.png",
+    "frame": "layers/frame/09-venue.png",
+    "toran": "layers/toran/09-venue.png",
+    "petals-back": "layers/petals-back/09-venue.png",
+    "lights": "layers/lights/09-venue.png",
+    "petals-front": "layers/petals-front/09-venue.png",
+    "text": "layers/text/09-venue.png"
+   },
+   "in": 64.0,
+   "out": 71.5,
+   "duration": 7.5,
+   "idea": "where to come",
    "text_lines": [
     "विवाह स्थळ — पंकज लॉन्स, लोणी रोड, समनापूर, ता. संगमनेर, जि. अहिल्यानगर - ४२२६०५"
    ],
-   "stagger": "heading (0 s) -> venue name (0.6 s) -> address lines (1.2 s)",
-   "shimmer_at": 3.0,
-   "petals_per_s": 2
+   "shimmer_at": 4.6,
+   "petals_per_s": 1.5,
+   "stagger": "heading 0 → venue name 0.8 → address lines 1.6 (road line, then the two address lines)"
   },
   {
    "order": 10,
    "id": "s10",
    "overlay": "overlays/10-closing.png",
-   "text_layer": "layers/text/10-closing.png",
-   "deco_layer": "layers/deco/10-closing.png",
-   "in": 54.5,
-   "out": 60.5,
-   "duration": 6.0,
-   "idea": "One idea: the closing invitation, held for the end.",
+   "layers": {
+    "glow": "layers/glow/10-closing.png",
+    "back": "layers/back/10-closing.png",
+    "frame": "layers/frame/10-closing.png",
+    "toran": "layers/toran/10-closing.png",
+    "petals-back": "layers/petals-back/10-closing.png",
+    "lights": "layers/lights/10-closing.png",
+    "petals-front": "layers/petals-front/10-closing.png",
+    "text": "layers/text/10-closing.png"
+   },
+   "in": 71.5,
+   "out": 80.0,
+   "duration": 8.5,
+   "idea": "the closing invitation, held to the end",
    "text_lines": [
     "जरूर या! — समस्त जाधवर परिवार"
    ],
-   "stagger": "'जरूर या!' scale 0.92->1.0 with a soft overshoot (0 s) -> family line (0.9 s)",
-   "shimmer_at": 1.8,
-   "petals_per_s": 5,
-   "hold_note": "hold the last frame; end card (nerdlogic or family monogram) is not part of this folder"
+   "shimmer_at": 3.0,
+   "petals_per_s": 4,
+   "stagger": "'जरूर या!' scale 0.94→1.0 with a soft overshoot (0 s) → family line 1.1 s",
+   "hold_note": "hold the last frame; the end card is not part of this folder",
+   "burst": "soft petal shower 24 sprites over 3 s from the toran"
   }
  ]
 }

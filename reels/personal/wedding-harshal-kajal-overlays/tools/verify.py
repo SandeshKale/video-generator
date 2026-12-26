@@ -35,12 +35,13 @@ for root, _, files in os.walk(H):
             if rx.search(t): bad.append(f'forbidden word in {os.path.relpath(p, H)}')
 # png geometry
 n = 0
-for kind in ('overlays', 'layers/text', 'layers/deco'):
+for kind in ['overlays'] + sorted('layers/' + d for d in os.listdir(H + '/layers')):
     for f in sorted(glob.glob(f'{H}/{kind}/*.png')):
         im = Image.open(f); n += 1
         if im.size != (1080, 1920) or im.mode != 'RGBA': bad.append(f'{kind}/{os.path.basename(f)}: {im.size} {im.mode}'); continue
         a = im.split()[3]; bb = a.point(lambda v: 255 if v > 8 else 0).getbbox()
         if a.getextrema()[0] != 0: bad.append(f'{f}: no transparency')
+        if bb is None: continue            # an intentionally empty layer
         x0, y0, x1, y1 = bb
         if x0 < 150 or x1 > 918 or y0 < 140 or y1 > 1536: bad.append(f'{kind}/{os.path.basename(f)}: visible pixels {bb} outside safe zone')
 print(f'{n} PNGs checked, {len(brief)} scenes, issues: {len(bad)}')
