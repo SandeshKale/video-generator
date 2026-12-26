@@ -1,7 +1,7 @@
 {
  "schema": "semantic_clip_qc/1",
- "generated_utc": "2026-12-25T09:02:35Z",
- "out_dir": "/root/ak/qc12",
+ "generated_utc": "2026-12-26T03:16:47Z",
+ "out_dir": "/root/ak/qc13",
  "summary": {
   "clips": 7,
   "PASS": 7,
@@ -63,21 +63,21 @@
     ]
    },
    "frames": {
-    "start": "/root/ak/qc12/coins/start.png",
-    "mid": "/root/ak/qc12/coins/mid.png",
-    "end": "/root/ak/qc12/coins/end.png",
+    "start": "/root/ak/qc13/coins/start.png",
+    "mid": "/root/ak/qc13/coins/mid.png",
+    "end": "/root/ak/qc13/coins/end.png",
     "fast": [
-     "/root/ak/qc12/coins/fast_1.png",
-     "/root/ak/qc12/coins/fast_2.png",
-     "/root/ak/qc12/coins/fast_3.png"
+     "/root/ak/qc13/coins/fast_1.png",
+     "/root/ak/qc13/coins/fast_2.png",
+     "/root/ak/qc13/coins/fast_3.png"
     ],
     "fast_window_s": [
      0.42,
      1.42
     ]
    },
-   "contact_sheet": "/root/ak/qc12/coins/contact-sheet.png",
-   "review_prompt": "/root/ak/qc12/coins/review-prompt.md",
+   "contact_sheet": "/root/ak/qc13/coins/contact-sheet.png",
+   "review_prompt": "/root/ak/qc13/coins/review-prompt.md",
    "vision_review": {
     "status": "complete",
     "reviewer": "Claude (builder self-review of contact sheet + fast-second frames, 25 Dec 2026; an independent reviewer separately questioned the earlier coin and scene-5 visuals)",
@@ -173,21 +173,21 @@
     "hard_jumps": []
    },
    "frames": {
-    "start": "/root/ak/qc12/earth/start.png",
-    "mid": "/root/ak/qc12/earth/mid.png",
-    "end": "/root/ak/qc12/earth/end.png",
+    "start": "/root/ak/qc13/earth/start.png",
+    "mid": "/root/ak/qc13/earth/mid.png",
+    "end": "/root/ak/qc13/earth/end.png",
     "fast": [
-     "/root/ak/qc12/earth/fast_1.png",
-     "/root/ak/qc12/earth/fast_2.png",
-     "/root/ak/qc12/earth/fast_3.png"
+     "/root/ak/qc13/earth/fast_1.png",
+     "/root/ak/qc13/earth/fast_2.png",
+     "/root/ak/qc13/earth/fast_3.png"
     ],
     "fast_window_s": [
      3.25,
      4.25
     ]
    },
-   "contact_sheet": "/root/ak/qc12/earth/contact-sheet.png",
-   "review_prompt": "/root/ak/qc12/earth/review-prompt.md",
+   "contact_sheet": "/root/ak/qc13/earth/contact-sheet.png",
+   "review_prompt": "/root/ak/qc13/earth/review-prompt.md",
    "vision_review": {
     "status": "complete",
     "reviewer": "Claude (self-review of contact sheets and fast-second frames, 24 Dec 2026; no subagent allowed this session)",
@@ -292,21 +292,21 @@
     ]
    },
    "frames": {
-    "start": "/root/ak/qc12/n1_band/start.png",
-    "mid": "/root/ak/qc12/n1_band/mid.png",
-    "end": "/root/ak/qc12/n1_band/end.png",
+    "start": "/root/ak/qc13/n1_band/start.png",
+    "mid": "/root/ak/qc13/n1_band/mid.png",
+    "end": "/root/ak/qc13/n1_band/end.png",
     "fast": [
-     "/root/ak/qc12/n1_band/fast_1.png",
-     "/root/ak/qc12/n1_band/fast_2.png",
-     "/root/ak/qc12/n1_band/fast_3.png"
+     "/root/ak/qc13/n1_band/fast_1.png",
+     "/root/ak/qc13/n1_band/fast_2.png",
+     "/root/ak/qc13/n1_band/fast_3.png"
     ],
     "fast_window_s": [
      4.0,
      5.0
     ]
    },
-   "contact_sheet": "/root/ak/qc12/n1_band/contact-sheet.png",
-   "review_prompt": "/root/ak/qc12/n1_band/review-prompt.md",
+   "contact_sheet": "/root/ak/qc13/n1_band/contact-sheet.png",
+   "review_prompt": "/root/ak/qc13/n1_band/review-prompt.md",
    "vision_review": {
     "status": "complete",
     "reviewer": "Claude (builder self-review of contact sheet + fast-second frames and frames of the final MP4, 25 Dec 2026, rev 8)",
@@ -415,21 +415,21 @@
     ]
    },
    "frames": {
-    "start": "/root/ak/qc12/n2_tall/start.png",
-    "mid": "/root/ak/qc12/n2_tall/mid.png",
-    "end": "/root/ak/qc12/n2_tall/end.png",
+    "start": "/root/ak/qc13/n2_tall/start.png",
+    "mid": "/root/ak/qc13/n2_tall/mid.png",
+    "end": "/root/ak/qc13/n2_tall/end.png",
     "fast": [
-     "/root/ak/qc12/n2_tall/fast_1.png",
-     "/root/ak/qc12/n2_tall/fast_2.png",
-     "/root/ak/qc12/n2_tall/fast_3.png"
+     "/root/ak/qc13/n2_tall/fast_1.png",
+     "/root/ak/qc13/n2_tall/fast_2.png",
+     "/root/ak/qc13/n2_tall/fast_3.png"
     ],
     "fast_window_s": [
      0.0,
      1.0
     ]
    },
-   "contact_sheet": "/root/ak/qc12/n2_tall/contact-sheet.png",
-   "review_prompt": "/root/ak/qc12/n2_tall/review-prompt.md",
+   "contact_sheet": "/root/ak/qc13/n2_tall/contact-sheet.png",
+   "review_prompt": "/root/ak/qc13/n2_tall/review-prompt.md",
    "vision_review": {
     "status": "complete",
     "reviewer": "Claude (self-review of contact sheets and fast-second frames, 24 Dec 2026; no subagent allowed this session)",
@@ -525,21 +525,21 @@
     "hard_jumps": []
    },
    "frames": {
-    "start": "/root/ak/qc12/nebula/start.png",
-    "mid": "/root/ak/qc12/nebula/mid.png",
-    "end": "/root/ak/qc12/nebula/end.png",
+    "start": "/root/ak/qc13/nebula/start.png",
+    "mid": "/root/ak/qc13/nebula/mid.png",
+    "end": "/root/ak/qc13/nebula/end.png",
     "fast": [
-     "/root/ak/qc12/nebula/fast_1.png",
-     "/root/ak/qc12/nebula/fast_2.png",
-     "/root/ak/qc12/nebula/fast_3.png"
+     "/root/ak/qc13/nebula/fast_1.png",
+     "/root/ak/qc13/nebula/fast_2.png",
+     "/root/ak/qc13/nebula/fast_3.png"
     ],
     "fast_window_s": [
      0.0,
      1.0
     ]
    },
-   "contact_sheet": "/root/ak/qc12/nebula/contact-sheet.png",
-   "review_prompt": "/root/ak/qc12/nebula/review-prompt.md",
+   "contact_sheet": "/root/ak/qc13/nebula/contact-sheet.png",
+   "review_prompt": "/root/ak/qc13/nebula/review-prompt.md",
    "vision_review": {
     "status": "complete",
     "reviewer": "Claude (builder self-review of contact sheet + page frames at 30/31.5/33/34.5 s, 25 Dec 2026, rev 9)",
@@ -629,21 +629,21 @@
     "hard_jumps": []
    },
    "frames": {
-    "start": "/root/ak/qc12/nucleus/start.png",
-    "mid": "/root/ak/qc12/nucleus/mid.png",
-    "end": "/root/ak/qc12/nucleus/end.png",
+    "start": "/root/ak/qc13/nucleus/start.png",
+    "mid": "/root/ak/qc13/nucleus/mid.png",
+    "end": "/root/ak/qc13/nucleus/end.png",
     "fast": [
-     "/root/ak/qc12/nucleus/fast_1.png",
-     "/root/ak/qc12/nucleus/fast_2.png",
-     "/root/ak/qc12/nucleus/fast_3.png"
+     "/root/ak/qc13/nucleus/fast_1.png",
+     "/root/ak/qc13/nucleus/fast_2.png",
+     "/root/ak/qc13/nucleus/fast_3.png"
     ],
     "fast_window_s": [
      1.17,
      2.17
     ]
    },
-   "contact_sheet": "/root/ak/qc12/nucleus/contact-sheet.png",
-   "review_prompt": "/root/ak/qc12/nucleus/review-prompt.md",
+   "contact_sheet": "/root/ak/qc13/nucleus/contact-sheet.png",
+   "review_prompt": "/root/ak/qc13/nucleus/review-prompt.md",
    "vision_review": {
     "status": "complete",
     "reviewer": "Claude (self-review of contact sheets and fast-second frames, 24 Dec 2026; no subagent allowed this session)",
@@ -744,21 +744,21 @@
     ]
    },
    "frames": {
-    "start": "/root/ak/qc12/ring/start.png",
-    "mid": "/root/ak/qc12/ring/mid.png",
-    "end": "/root/ak/qc12/ring/end.png",
+    "start": "/root/ak/qc13/ring/start.png",
+    "mid": "/root/ak/qc13/ring/mid.png",
+    "end": "/root/ak/qc13/ring/end.png",
     "fast": [
-     "/root/ak/qc12/ring/fast_1.png",
-     "/root/ak/qc12/ring/fast_2.png",
-     "/root/ak/qc12/ring/fast_3.png"
+     "/root/ak/qc13/ring/fast_1.png",
+     "/root/ak/qc13/ring/fast_2.png",
+     "/root/ak/qc13/ring/fast_3.png"
     ],
     "fast_window_s": [
      0.25,
      1.25
     ]
    },
-   "contact_sheet": "/root/ak/qc12/ring/contact-sheet.png",
-   "review_prompt": "/root/ak/qc12/ring/review-prompt.md",
+   "contact_sheet": "/root/ak/qc13/ring/contact-sheet.png",
+   "review_prompt": "/root/ak/qc13/ring/review-prompt.md",
    "vision_review": {
     "status": "complete",
     "reviewer": "Claude (self-review of contact sheets and fast-second frames, 24 Dec 2026; no subagent allowed this session)",

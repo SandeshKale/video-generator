@@ -93,7 +93,7 @@ var SHOTS = [ // scene, file, source offset, fit mode
  { s: 2, f: 'n1_band', off: .1, sc: 1.0, drift: .15 },
  { s: 3, f: 'n2_tall', off: .75, sc: 1.0, drift: .03 },
  { s: 4, f: 'earth', off: 0, sc: .74, oy: -215, drift: .04, mask: 1 },
- { s: 5, f: 'nebula', off: 0, sc: .85, drift: .02, mask: 2 },
+ { s: 5, f: 'nebula', off: 0, sc: .8, oy: -80, drift: .02, mask: 2 },
  { s: 6, f: 'coins', off: 0, sc: 1.0, drift: .03, grad: 1 },
  { s: 8, f: 'ring', off: 2.2, rmin: .2, sc: 1.1, drift: .03, dark: .62, last: true }
 ];
@@ -162,9 +162,9 @@ function odo(v, dec) { var s = (dec ? v.toFixed(dec) : Math.round(v) + ''); retu
 /* ---------------- scene 0: hook — ring (CG), Au tile, two-star orbit plate ---------------- */
 (function () {
   var a = sa(0), b = sb(0);
-  var tl = H('div', 'rz', '<span style="color:#F3EBD8">आपकी अंगूठी का सोना</span><br><span style="color:#FFD97A">तारों की राख?</span>', 'left:150px;top:296px;width:540px;padding:8px 20px 8px 0;font-size:58px;line-height:1.32;text-shadow:0 4px 18px rgba(0,0,0,.85);background:linear-gradient(90deg,rgba(5,13,18,.72),rgba(5,13,18,.5) 70%,rgba(5,13,18,0))');
+  var tl = H('div', 'rz', '<span style="color:#F3EBD8">आपकी अंगूठी का सोना</span><br><span style="color:#FFD97A">तारों की राख?</span>', 'left:150px;top:296px;width:540px;padding:8px 20px 8px 0;font-size:58px;line-height:1.32;text-shadow:0 4px 18px rgba(0,0,0,.85);background:rgba(5,13,18,.5);border-radius:30px;box-shadow:0 0 44px 30px rgba(5,13,18,.5)');
   ovEl(a, b, tl, function (t, e) { pop(e, t, a - .6, .45, 20); exitF(e, t, b); });
-  var srcl = H('div', 'mk', 'स्रोत: LIGO 2017<br>भारी तत्वों का ≈ आधा, ऐसी टक्करों से<br>माना गया · बहस जारी', 'left:150px;top:466px;width:560px;padding:10px 14px 10px 0;font-size:30px;line-height:1.35;color:#e3ecee;text-shadow:0 2px 10px #000;background:linear-gradient(90deg,rgba(5,13,18,.82),rgba(5,13,18,.55) 80%,rgba(5,13,18,0))');
+  var srcl = H('div', 'mk', 'स्रोत: LIGO 2017<br>भारी तत्वों का ≈ आधा, ऐसी टक्करों से<br>माना गया · बहस जारी', 'left:150px;top:466px;width:560px;padding:10px 14px 10px 0;font-size:30px;line-height:1.35;color:#e3ecee;text-shadow:0 2px 10px #000;background:rgba(5,13,18,.55);border-radius:30px;box-shadow:0 0 44px 28px rgba(5,13,18,.55)');
   ovEl(a, b, srcl, function (t, e) { pop(e, t, a - .5, .4, 14); exitF(e, t, b); });
   var au = tile('79', 'Au', '196.97', '', 'left:716px;top:290px');
   ovEl(a, b, au, function (t, e) { pop(e, t, a - .6, .5, 24); e.style.transform += ' rotate(' + (2.2 * Math.sin(t * 2.1)) + 'deg)'; exitF(e, t, b); });
@@ -229,7 +229,7 @@ function odo(v, dec) { var s = (dec ? v.toFixed(dec) : Math.round(v) + ''); retu
   var i = 3, a = sa(i), b = sb(i), tg = W(i, 'सोना'), tp = W(i, 'प्लैटिनम|प्लेटिनम'), tred = W(i, 'लाल');
   var au = tile('79', 'Au', 'सोना', '', 'left:518px;top:290px'), pt = tile('78', 'Pt', 'प्लैटिनम', 'iv', 'left:728px;top:290px');
   au.style.transform = 'scale(.8)'; pt.style.transform = 'scale(.8)';
-  var bar = plate('', 768, 150, 'left:150px;top:1120px', '<div style="position:absolute;left:30px;right:30px;top:56px;height:22px;border-radius:11px;background:linear-gradient(90deg,#3CC8FF 0%,#9a8cff 40%,#FF4D5E 100%);box-shadow:0 0 18px rgba(255,77,94,.45)"></div><div id="mk3" style="position:absolute;top:42px;width:6px;height:50px;border-radius:3px;background:#fff;box-shadow:0 0 14px #fff"></div><div class="mk" style="position:absolute;left:30px;top:90px;font-size:29px;color:#b8e8ff">नीली चमक</div><div class="mk" style="position:absolute;right:30px;top:90px;font-size:29px;color:#ffb3ba">लाल चमक</div><div class="mm" style="position:absolute;left:30px;top:16px;font-size:28px;color:#c9d6da">चित्रण · दिनों में नीला → लाल (फ़ुटेज: शुरुआती नीली)</div>');
+  var bar = plate('', 768, 150, 'left:150px;top:1120px', '<div style="position:absolute;left:30px;right:30px;top:56px;height:22px;border-radius:11px;background:linear-gradient(90deg,#3CC8FF 0%,#9a8cff 40%,#FF4D5E 100%);box-shadow:0 0 18px rgba(255,77,94,.45)"></div><div id="mk3" style="position:absolute;top:52px;width:6px;height:30px;border-radius:3px;background:#fff;box-shadow:0 0 14px #fff"></div><div class="mk" style="position:absolute;left:30px;top:90px;font-size:29px;color:#b8e8ff">नीली चमक</div><div class="mk" style="position:absolute;right:30px;top:90px;font-size:29px;color:#ffb3ba">लाल चमक</div><div class="mm" style="position:absolute;left:30px;top:16px;font-size:28px;color:#c9d6da">चित्रण · दिनों में नीला → लाल (फ़ुटेज: शुरुआती नीली)</div>');
   var lk = H('div', 'mk', 'न्यूट्रॉन-भरे मलबे में<br>भारी तत्व बने<br><span style="font-size:27px;color:#c3d2d7">स्रोत: NASA SVS 12740</span>', 'left:150px;top:386px;width:372px;font-size:31px;line-height:1.3;color:#e3ecee;text-shadow:0 2px 10px #000;padding:8px 0');
   ovEl(a, b, lk, function (t, e) { pop(e, t, a + .5, .4, 16); exitF(e, t, b); });
   ovEl(a, b, au, function (t, e) { var x = pop(e, t, Math.max(a + .3, tg - .2), .45, 26); e.style.transform += ' scale(.8)'; exitF(e, t, b); });
@@ -302,7 +302,7 @@ function drawMag(t, a, b, tf) {
   var ba = t * 3.4; for (var bi = 0; bi < 2; bi++) { var an2 = ba + bi * Math.PI, g3 = mg.createLinearGradient(cx, cy, cx + Math.cos(an2) * 330, cy + Math.sin(an2) * 330); g3.addColorStop(0, 'rgba(150,225,255,.34)'); g3.addColorStop(1, 'rgba(150,225,255,0)'); mg.fillStyle = g3; mg.beginPath(); mg.moveTo(cx, cy); mg.lineTo(cx + Math.cos(an2 - .07) * 330, cy + Math.sin(an2 - .07) * 330); mg.lineTo(cx + Math.cos(an2 + .07) * 330, cy + Math.sin(an2 + .07) * 330); mg.closePath(); mg.fill(); }
   var pul = 1 + .08 * Math.sin(t * 9), gr = mg.createRadialGradient(cx, cy, 2, cx, cy, 46 * pul); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(160,225,255,.9)'); gr.addColorStop(1, 'rgba(60,200,255,0)'); mg.fillStyle = gr; mg.beginPath(); mg.arc(cx, cy, 46 * pul, 0, 6.283); mg.fill();
   var f = t - tf; if (f > 0) {
-    var rr = 40 + f * 190, al = Math.max(0, 1 - f / 2.4); mg.strokeStyle = 'rgba(255,230,180,' + al + ')'; mg.lineWidth = 6 * al + 1; mg.beginPath(); mg.arc(cx, cy, rr, 0, 6.283); mg.stroke();
+    var rr = Math.min(40 + f * 190, 190), al = Math.max(0, 1 - f / 1.5); mg.strokeStyle = 'rgba(255,230,180,' + al + ')'; mg.lineWidth = 6 * al + 1; mg.beginPath(); mg.arc(cx, cy, rr, 0, 6.283); mg.stroke();
     if (f < .5) { mg.fillStyle = 'rgba(255,255,255,' + (.7 * (1 - f / .5)) + ')'; mg.fillRect(0, 0, 540, 960); }
     for (var k = 0; k < 150; k++) { var an = hash(k * 3.7) * 6.283, sp = 60 + hash(k * 9.1) * 160, d = sp * f * (1 - .12 * f), x = cx + Math.cos(an) * d, y = cy + Math.sin(an) * d * .9, life = clamp(1 - f / 7, 0, 1); mg.fillStyle = f > 1.2 ? 'rgba(255,200,90,' + life + ')' : 'rgba(255,120,130,' + life + ')'; mg.beginPath(); mg.arc(x, y, 1.4 + hash(k) * 1.8, 0, 6.283); mg.fill(); }
   }
@@ -325,7 +325,7 @@ function drawMag(t, a, b, tf) {
   ovEl(a, te - .05, hl, function (t, e) { pop(e, t, a + .05, .45, 20); exitF(e, t, te - .05); });
   var rc = ['दो न्यूट्रॉन तारे · 2017 की टक्कर<br>≈ 13 करोड़ प्रकाश-वर्ष दूर', 'सोना: 79 प्रोटॉन · एक ही स्थिर रूप', 'सोना कहाँ बना: बहस जारी'].map(function (tx, k) { return H('div', 'mk', tx, 'left:150px;top:' + (600 + k * 255) + 'px;width:700px;font-size:40px;line-height:1.3;color:#F3EBD8;padding:20px 24px;border:2px solid rgba(242,179,61,.75);border-radius:6px;background:rgba(5,13,18,.74);text-shadow:0 2px 8px #000'); });
   rc.forEach(function (el, k) { ovEl(a, te - .05, el, function (t, e) { pop(e, t, a + .15 + .3 * k, .4, 18); e.style.transform += ' translateY(' + (7 * Math.sin(t * 2.4 + k * 1.7)).toFixed(1) + 'px)'; exitF(e, t, te - .05); }); });
-  var card = H('div', null, null, 'left:150px;top:400px;width:768px;height:1050px');
+  var card = H('div', null, null, 'left:150px;top:470px;width:768px;height:1000px');
   var ringw = H('div', null, null, 'position:absolute;left:259px;top:60px;width:250px;height:250px;border-radius:50%;padding:7px;background:conic-gradient(from 0deg,#FFD97A,#F2B33D,#9c6a16,#FFD97A);box-shadow:0 0 50px rgba(242,179,61,.55)', card);
   H('img', null, null, 'width:236px;height:236px;border-radius:50%;display:block;object-fit:cover;background:#050d12', ringw).src = 'nerdlogic-profile.jpg';
   H('div', 'rz', 'nerdlogic.co', 'position:absolute;left:0;width:768px;top:350px;text-align:center;font-size:76px;color:#FFD97A;text-shadow:0 4px 18px rgba(0,0,0,.8)', card);
