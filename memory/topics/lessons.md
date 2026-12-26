@@ -10,6 +10,7 @@
 - an `#include` in a ShaderMaterial must start its own line; `E('', css)` elements need `position:absolute` (class-less overlays flowed into the page and vanished); a persistent `lookAt`/rotation set in one scene leaks into later scenes (reset in every scene that uses the object) … [9802bee907a1] 2026-12-05 CLAUDE.md
 - a `var pm` in a later file shadowed the PMREM generator (`pm.fromScene is not a function`); transparent line materials are skipped by the glass transmission pass, so threads inside the block were invisible until `transparent:false`; lights/emissive objects inside glass must be … [d17c1d99da2f] 2026-12-05 CLAUDE.md
 - `text-shadow` is inherited by child elements. A gradient-text [d55a40d9b41a] 2026-12-05 CLAUDE.md
+- Cube regroupings that churn as a cloud cannot be checked by eye: groups must snap grounded and separated, with tidy leftovers, and hold. [6170e89675df] 2026-12-26 session …Es8f3o
 - Old account data (21 reels, 12 Oct): median 185 views, 3-second hold mostly 13-43 percent, so the first 3 seconds decide the reel. Data is from the suspended account; re-fetch before leaning on it. [294c2452d325] 2026-10-12 insights/report.md
 
 ## motion-visual
@@ -40,6 +41,9 @@
 - Most reel handoffs, scorecards and some standing rules (semantic clip QC gate, earshot trusted for voice) exist only on unmerged branches, so a session starting from main does not see them. [7e0eb63ab7b4] 2026-12-25 session …vW7z5b
 - Cloud worker sessions stop and wait for confirmation on work outside their brief: put every command and target branch in the job prompt. [15e8e6214a01] 2026-12-04 session …E6q6qj
 - Worker sessions with sparse checkouts block when a reel pipeline depends on files under scripts/; keep reel pipelines self-contained. [4f8db48756a8] 2026-12-04 session …nyx3Gv
+
+## publishing
+- Word relative dates from the publish date, not the build date: a 1 Jan reel that called 2025 'last year' was wrong. [a664b03047fe] 2026-12-26 session …Es8f3o
 
 ## story-script
 - The trailer did not drop on 24 Dec: it came 15 Dec. 24 Dec is the film's release, so the hook is about the film. ⚠ not on main [50864bfc12ba] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
