@@ -4,9 +4,9 @@
 
 लाइक, शेयर और सब्सक्राइब करें: nerdlogic.co
 
-2027 एक अभाज्य साल है। यानी इसे 1 और ख़ुद के सिवा कोई भी नंबर बराबर नहीं बाँट सकता।
+2027 एक अभाज्य साल है। यानी इसे 1 और अपने आप के सिवा कोई भी नंबर बराबर नहीं बाँट सकता।
 
-कैसे जाँचा? 2027 डिब्बे लीजिए और उन्हें 2, 3, 5, 7 … 43 के समूहों में बाँटिए। हर बार कुछ डिब्बे बच जाते हैं। 45 से आगे जाँचने की ज़रूरत नहीं, क्योंकि 45 × 45 = 2025 पहले ही आ चुका है।
+कैसे जाँचा? 2027 डिब्बे लीजिए और उन्हें 2, 3, 5, 7 … 43 के समूहों में बाँटिए। हर बार कुछ डिब्बे बच जाते हैं। 45 पर रुकना काफ़ी है, क्योंकि 46 × 46 = 2116, जो 2027 से बड़ा है।
 
 • पिछला अभाज्य साल: 2017
 • अगला: 2029 (2027 और 2029 जुड़वाँ अभाज्य हैं), फिर 2039
@@ -36,7 +36,7 @@ Visuals: a 2027-block maths animation (not real footage).
 
 ## Facebook caption (237 chars, <250)
 
-2027 is a prime year: no number except 1 and itself divides it. Try rows of 2 to 43: always blocks left over. Previous prime year 2017, next 2029 (twin primes). Maths, not luck. nerdlogic.co #2027 #PrimeNumbers #Maths #NewYear #nerdlogic
+2027 is a prime year: no number except 1 and itself divides it. Try groups of 2 to 43: always blocks left over. Previous prime year 2017, next 2029 (twin primes). Maths, not luck. nerdlogic.co #2027 #PrimeNumbers #Maths #NewYear #nerdlogic
 
 ## Hashtag roles (exactly 5 per version)
 #2027 topic · #अभाज्य_संख्या / #PrimeNumbers intent · #गणित / #Maths niche · #नववर्ष / #NewYear occasion · #nerdlogic series.

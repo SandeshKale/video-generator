@@ -1,3 +1,29 @@
+# Scorecard — second fix pass (26 Dec 2026). VERDICT: DO NOT SHIP
+
+Independent reviewer (read-only subagent, scored the final file; did not listen - Voice/Mix judged from reports).
+
+| Axis | Score |
+|---|---|
+| Hook | 8 |
+| Story | 7 |
+| Motion | 6 |
+| Voice | 6 |
+| Mix | 8 |
+| Polish | 7 |
+| Realism | 6 |
+
+Reviewer's words on Realism: "The animation label is honest, but the pictures are the same hazy data-viz." It did not cap Realism merely for being animation.
+
+## Open defects and the fix for each axis below 8
+1. Story: never says why only primes are tried. Add in g5/g6 and on screen: "बाक़ी नंबर इन्हीं से बनते हैं".
+2. Motion/Realism: 11-43 sweep (23.8-26.6 s) churns as clouds, leftovers crowd; re-render so cubes snap into separated grounded groups and hold, with contact shadows, less haze on far rows.
+3. Motion: rotate-only slab, near-static pillars (41-44.6 s), near-blank 37.3-38.5 s, 73 columns not countable (46-49 s).
+4. Voice: Whisper garbles - सबाज्य (अभाज्य, 34.6 s), गिब्बा (17.3 s), बज गए (12.8 s), जुदमा (42.3 s), चौड़ा (26.4 s). Re-take g8 first; a Hindi speaker should listen once.
+5. Polish: the '7' caption appears ~22.0 s while the screen shows 5 x 405; end-card cross-fade double exposure (54.0-54.8 s); weak dim-word captions and orphan line; 2027/2029 tags offset from pillars; ledger 13/14 while voice says none worked (26.0 s).
+
+---
+(earlier records below)
+
 # Scorecard — reel-2027-prime-year (build-only, nothing posted)
 ## Fix pass + fresh independent re-review (26 Dec, final cut; voice and mix not listened to)
 | Axis | First review | Re-review |

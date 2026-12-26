@@ -161,6 +161,7 @@ def _field_w(t):
     i = 0
     for k, (d, ts) in enumerate(STAGES):
         if t >= ts: i = k
+    if STAGES[i][0][0] == 'line': return 1.0 - _e((t - STAGES[i][1]) / 1.5)
     return _e((t - .8) / 2.2) if STAGES[i][0][0] in ('sq', 'strip') else 0.0
 def SCALE_L(t): return 1.0 - .36 * _field_w(t)
 
@@ -196,11 +197,13 @@ def cam_pose(t):
         u = sm2((t - ts) / max(.6, w))
         if n == 2: return (-2.2 + 4.4 * u, -11.5, 12.5 - 1.0 * u), (0.0, -1.2, 0.0), 34
         if n == 3: return (0.0, -12.5 + 2.5 * u, 15.0 - 5.5 * u), (0.0, -1.8 - 1.0 * u, 0.0), 34
-        if n == 5: return (3.2 - 3.2 * u, -10.5 + 2.2 * u, 9.0 - 4.2 * u), (0.0, -3.0 - 1.2 * u, .2), 36
+        if n == 5: return (1.6 - 3.2 * u, -11.5 + .6 * u, 12.8 - 1.4 * u), (0.0, -1.2, 0.0), 34
         return (2.2 - 4.4 * u, -11.5, 12.5 - 1.0 * u), (0.0, -1.2, 0.0), 34
     if d[0] == 'line':    # low camera looking along the one long row: big cubes near, the line running to the horizon
         u = sm((t - ts) / max(.8, w))
-        return (-6.0 + 2.6 * u, -1.5 - .2 * u, 1.25), (-1.4 + 2.6 * u, .25, .05), 34
+        lp, lt = (-6.0 + 2.6 * u, -1.5 - .2 * u, 1.25), (-1.4 + 2.6 * u, .25, .05)
+        k = sm((t - ts) / 1.5)     # ease down from the overview instead of cutting into the tumbling cubes
+        return tuple(a_ + (b_ - a_) * k for a_, b_ in zip(OP, lp)), tuple(a_ + (b_ - a_) * k for a_, b_ in zip(OT, lt)), 33 + k
     if d[0] == 'yrs':     # one wide, nearly static shot: the whole number line 2017..2039 inside the safe zone, so every label sits on its pillar
         u = sm((t - ts) / max(1.0, w))
         uu = (t - ts) / max(1.0, w); return (-.7 * math.cos(math.pi * uu) , -19.4 + 1.6 * sm(uu), 5.6 - .6 * sm(uu)), (0.0, 0, 3.0), 24

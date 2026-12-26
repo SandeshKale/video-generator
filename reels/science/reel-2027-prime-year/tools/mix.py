@@ -95,7 +95,7 @@ for tq in np.arange(E_('g12') + .5, DUR - .5, 1.5): ev('pro_pop_in_round', float
 vad = np.maximum(vad, np.r_[vad[int(.30 * SR):], np.zeros(int(.30 * SR), vad.dtype)])      # duck 0.30 s BEFORE each word (Whisper onsets lead the audible start)
 duck = 1 - float(os.environ.get('DUCK', '.84')) * vad   # ~ -13 dB
 LOC = np.ones_like(duck)
-for _a, _b in ((33.4, 34.3), (54.4, 55.2)):      # the two weakest voice-over-bed windows (soft word endings): extra local duck, rest of the bed stays up
+for _a, _b in ((10.1, 10.9), (43.9, 44.7), (38.7, 39.4), (12.7, 13.4), (46.7, 47.4), (54.4, 55.2), (48.4, 49.2)):      # the two weakest voice-over-bed windows (soft word endings): extra local duck, rest of the bed stays up
     _i, _j = int(_a * SR), int(_b * SR); _w = np.hanning(_j - _i); duck[_i:_j] *= 1 - .6 * _w * vad[_i:_j]; LOC[_i:_j] = 1 - .55 * _w
 for m in (mL, mR):
     band = filt(m, 'band', [1200, 4500]); m -= band * .55 * vad
