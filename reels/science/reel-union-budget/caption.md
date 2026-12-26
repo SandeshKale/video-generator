@@ -1,0 +1,68 @@
+# Caption, hashtags, Facebook caption, first comment, alt text: Union Budget (publish 31 Jan or 1 Feb 2027)
+
+Build only. Nothing here has been posted.
+
+## Publish-day re-checks (before anything goes out)
+1. **Budget date and time.** Confirm from the Ministry of Finance or PIB that Budget 2027-28 is presented on 1 Feb 2027 at 11 AM IST. When this was staged it was only *expected* (Economic Times), and the official schedule was not out.
+2. **Pick the mode** (`BUDGET.mode` in `site/index.html`) and the matching `g2_variants` line in `script.json`:
+   - `eve`: posting on 31 Jan. The voice says "कल नया बजट आएगा".
+   - `day`: posting on 1 Feb before the speech. The voice says "आज नया बजट आएगा".
+   - `post`: posting after the speech. Fill `fy28_total_lakh_cr`, `fy28_per_day` and `fy28_interest_pct` from Budget at a Glance 2027-28, on the same total-expenditure basis (never the "rupee goes to" pie). No `[PLACEHOLDER]` box may be visible in the delivered file.
+3. **Keep "पिछले साल" figures as Budget Estimates 2026-27** (₹53,47,315 crore). On Budget day the Revised Estimate for 2026-27 will also be published. Don't swap it in silently: the on-screen label says "बजट अनुमान".
+4. Swap the caption lines below to the chosen mode (the `eve` text is the default here; `day`/`post` lines follow it).
+
+## Instagram caption (हिंदी + English)
+कल नया बजट आएगा। उससे पहले, पिछले साल का हिसाब: केंद्र सरकार का कुल ख़र्च ₹53 लाख करोड़ (बजट अनुमान 2026-27)। इसे भारत की लगभग 148 करोड़ आबादी से बाँटो, तो हर इंसान के हिस्से लगभग ₹99 रोज़।
+ध्यान दो: ये पैसे किसी को नकद नहीं मिलते, ये बस समझाने का सांकेतिक हिसाब है। और असली ट्विस्ट: हर ₹100 के ख़र्च में ₹26 सिर्फ़ पुराने कर्ज़े का ब्याज। राज्यों का बजट अलग है।
+👉 कमेंट में बताओ: आपको लगता है रोज़ के ₹99 जितना मिलता है? ये उसे भेजो जो बजट की ख़बर देखता है। ये निवेश सलाह नहीं है।
+
+Before the new Budget, last year's maths: the Centre planned to spend ₹53 lakh crore in 2026-27. Divided across roughly 148 crore people, that is about ₹99 per person per day. That's an illustration, not cash anyone receives. And ₹26 of every ₹100 spent goes only to interest on old debt. Centre only; states have their own budgets. Not investment advice.
+🎞️ Scenes are AI video made from openly licensed photos and AI stills (credits in the first comment). 🤖 Voice is an AI clone of the creator's voice; script and edit are mine; I use Claude to help build these.
+लाइक, शेयर और सब्सक्राइब करें: nerdlogic.co
+
+`day` mode: first sentence becomes "आज नया बजट आएगा।". `post` mode: first sentence becomes "नया बजट ₹[FY28_TOTAL] लाख करोड़ का है।" and add one English line with the new total, both filled from Budget at a Glance.
+
+## Hashtags (exactly 5)
+| tag | role |
+|---|---|
+| #UnionBudget | the event people search on the day |
+| #Budget2027 | dated search, the year it is presented |
+| #IndianEconomy | topic and intent |
+| #BudgetExplained | intent: the explainer format (the Shastra ya Science tag belongs to the myth series, not this reel) |
+| #nerdlogic | brand |
+
+Paste line: `#UnionBudget #Budget2027 #IndianEconomy #BudgetExplained #nerdlogic`
+
+## Facebook caption (< 250 characters including hashtags)
+बजट से पहले हिसाब: पिछले साल के बजट में केंद्र का अनुमानित ख़र्च ₹53 लाख करोड़, यानी हर इंसान के हिस्से लगभग ₹99 रोज़ (सांकेतिक, नकद नहीं)। हर ₹100 में ₹26 कर्ज़ के ब्याज में! आपको उतना मिलता है? #UnionBudget nerdlogic.co
+*(221 characters, counted with Python `len()`)*
+
+## First comment (sources and credits, paste after posting; no hashtags)
+```
+Sources (checked Dec 2026)
+FY2026-27 Budget Estimates, total spending ₹53,47,315 crore and interest ₹14,03,972 crore (26.3%): PRS Legislative Research https://prsindia.org/files/budget/budget_parliament/2026/Union_Budget_Analysis-2026-27.pdf ; capex ₹12,21,821 crore (all central capital spending, defence included): same PRS analysis.
+Population ~147.7 crore: UN World Population Prospects 2024 (estimate) https://population.un.org/wpp/
+Budget 2027-28 expected 1 Feb 2027, 11 AM, reported, not yet official (Economic Times https://economictimes.indiatimes.com/news/budget-faqs/union-budget-2027-28-date-and-time-when-will-the-finance-minister-present-the-budget-key-details-to-know/articleshow/136633052.cms ).
+₹99 / ₹26 / ₹23 a day is our own division, for illustration only. Nobody gets this as cash, and state budgets are separate.
+ये हिसाब समझने के लिए है, निवेश सलाह नहीं।
+
+🤖 All video clips are AI-generated (Grok Imagine image-to-video), cropped and animated. Six clips are used; three come from AI images (ledger, calculator, coins) and three from CC-licensed photos (credited below). Illustrative, not real footage. The ₹23 a day is all central capital spending (roads, rail, defence and more), not roads alone. Voice: AI clone of my own voice.
+
+Clips adapted from:
+1. "Busy New Delhi railway station" by David Lisbona, CC BY 2.0 (Flickr) https://www.flickr.com/photos/72356975@N00/50692479
+2. "National highway india" by Imjha1, CC0 (Wikimedia Commons) https://commons.wikimedia.org/w/index.php?curid=157257601
+3. "Indian Railways" by Bhavishya Goel, CC BY 2.0 (Flickr) https://www.flickr.com/photos/103799582@N02/16272240279
+```
+
+## Alt text (≤ 1000 characters)
+A 60-second vertical Hindi explainer in a red account-book style: ruled cream ledger slips, rubber stamps and stitched tags over AI-generated video of India, with three chart interludes on dark ledger paper. It opens on hands sorting coins and the question "आपके हिस्से रोज़ कितना?", then a counter rolls up to ₹53 लाख करोड़, last year's Budget spending. A calculator shows ₹53,47,315 crore; divided by about 148 crore people it is about ₹36,200 a year; a 365-cell calendar fills in while a stamp reads "लगभग ₹99 रोज़", then "नकद नहीं". A ₹100 strip splits and ₹26 slides out as interest; a bar chart shows interest ₹14.04 lakh crore against capital spending ₹12.22 lakh crore. About ₹23 a day goes to roads and rail; Centre only. A giant outlined ₹99 asks the viewer to comment. It ends on the nerdlogic.co logo with Like, Share, Subscribe. A tag says the footage is AI and illustrative.
+*(888 characters)*
+
+## YouTube Shorts
+- **Title:** आपके हिस्से रोज़ ₹99? बजट का हिसाब | Union Budget 2027
+- **Description:** the Instagram caption above, then the first comment's sources and credits.
+- **Tags:** Union Budget, Budget 2027, Indian economy, budget explained Hindi, interest payments, nerdlogic
+- Altered or synthetic content: **yes** (AI video and AI voice clone).
+
+## Cover
+`cover.png` (1080×1920, grid-safe 1080×1440): "आपके हिस्से रोज़ ₹99?" (4 words) on the red account-book design. Built: `bun cover-build.mjs` writes `cover.png`.

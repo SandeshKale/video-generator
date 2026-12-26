@@ -1,0 +1,494 @@
+{
+ "budget-shot01.mp4": {
+  "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+  "sha256": "8bb815f6f366facda161f574340048bf145dcfd0997e2a72a6bca7d6578700f1",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no face or hand in the clip"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no feet or standing person in the clip"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "statue sits on a plinth with a rim light, no floating"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": false,
+    "na": false,
+    "note": "AI rendering of the State Emblem of India (Lion Capital): the State Emblem Act restricts commercial use; removed from the reel on policy grounds, the image itself is coherent."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "budget-shot22.mp4": {
+  "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+  "sha256": "439b0f4a1d83c2941254ce4f3defa34739b93b33bc444a431a9b00d991b38d04",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no face or hand in the clip"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no feet or standing person in the clip"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": false,
+    "na": false,
+    "note": "same State Emblem of India issue"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": false,
+    "na": false,
+    "note": "lion heads soften and change shape during the push-in (about 0.5 s and 4.5 s)"
+   }
+  }
+ },
+ "budget-shot02.mp4": {
+  "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+  "sha256": "1af364d81e3beb5a4ef5b3cd01cd8e3518f8d783d0a27db705a450111ee6af92",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no face or hand in the clip"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no feet or standing person in the clip"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no person, logo or text in the clip"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "ledger, cloth cover and pen read as real; motion is a slow camera push, so the reel uses it only blurred behind the end card"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "budget-shot03.mp4": {
+  "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+  "sha256": "8c12a4b65dba0e89a0967d25813e253beddf21506c383a63e3bfd872ef5ad29f",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "five fingers per hand, knuckles and nails coherent in start, mid, end and the fastest second; fingers press keys"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no feet or standing person in the clip"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "hands and calculator cast soft shadows on the wood"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no brand and no legible key labels"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "budget-shot05.mp4": {
+  "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+  "sha256": "8a88b0fefaf1e2a7ff4a2ef72d907c0d3a6a943769016ef5dca3a6e7fc424d28",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "hands coherent; the right hand overlaps a coin near 5.9 s, so the reel uses windows 0.2-2.7 s and 3.0-5.5 s only"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no feet or standing person in the clip"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "coins and notes cast contact shadows, stacks keep size"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "coins slide and stack without floating"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no person, logo or text in the clip"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "budget-shot07.mp4": {
+  "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+  "sha256": "579d144eb5a16c64db1674615ceb110e62c71aff7e05397c5256499704c10cc0",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "faces are small and unremarkable; the man carrying the bale has plausible arms and hands"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no feet or standing person in the clip"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "bale weight carried over the shoulder, crowd moves with momentum"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no legible signage or logos"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "budget-shot09.mp4": {
+  "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+  "sha256": "f6c46be558b276bfc0524c2d93f360f052678aeb35d17b2d74f10bb2bc83b6e9",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "interlaced hands plausible"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no feet or standing person in the clip"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": false,
+    "na": false,
+    "note": "an identifiable real woman (animated from a photo of her) faces the camera, and the shelf packets carry legible brand-style print; a below-the-face crop would hide both but only whole-file PASS clips enter the assembly, so it is out"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "budget-shot12.mp4": {
+  "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+  "sha256": "5941f601418474819e73f803053cb0141a376a58154ade2c86066806639791ae",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no face or hand in the clip"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no feet or standing person in the clip"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no person, logo or text in the clip"
+   },
+   "ultrarealism": {
+    "ok": false,
+    "na": false,
+    "note": "reads as a still photograph with a slow tilt (fastest second 3.7): effectively a Ken Burns move, which the reel forbids; re-roll for real motion"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "budget-shot14.mp4": {
+  "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+  "sha256": "85b25ac93bf74a4108871a5f399990a0c340aee1bb0c5494e994a539768a249c",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no face or hand in the clip"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no feet or standing person in the clip"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "road, trees and haystack ground correctly"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "forward travel along the road with correct parallax; a dark band crosses the road in the fastest second (shadow of the camera vehicle or an overhead structure), plausible"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no person, logo or text in the clip"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "budget-shot15.mp4": {
+  "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+  "sha256": "5cfc956968f71159231530571b0a576956905e747e880f893fd012dbceb738d3",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "a distant figure walks along the platform"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "figure walks with plausible gait, feet contact the platform"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "steam drifts and rises"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "loco lettering is visible in the first 3 s, so only the window 3.2-5.7 s is used; no logos"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "budget-shot17.mp4": {
+  "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+  "sha256": "8ab89c76177d9c143cc6d2f5266236c3ede5f029c517e09071288c93e6869996",
+  "items": {
+   "warped_face_hands": {
+    "ok": false,
+    "na": false,
+    "note": "faces of the nearest children distort during the clip"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": false,
+    "na": false,
+    "note": "the cow head intrudes from the right, touches a child and cannot be cropped out"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no person, logo or text in the clip"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "budget-shot20.mp4": {
+  "reviewer": "Claude (contact sheet and native-size frames, 23 Dec 2026)",
+  "sha256": "75a718750b0181e45c6716eb8bdab042b9628dfbd1a2a9c937ef660c6702ffc5",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "forearm, hand and grip on the vessel coherent; face plausible"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "not applicable: no feet or standing person in the clip"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "glasses and vessels sit on the counter with reflections"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "milk falls in a smooth stream into the glass, glass fills, steam rises"
+   },
+   "likeness_logo_text": {
+    "ok": false,
+    "na": false,
+    "note": "large AI-animated face of a real elderly vendor (derived from a CC photo of a private person)"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": false,
+    "na": false,
+    "note": "pot lid and handle morph into curling shapes with figure-like blobs near clip time 3.0 s and 5.0 s; reviewer round 3"
+   }
+  }
+ }
+}

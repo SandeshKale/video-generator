@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><title>cover</title><style>
+/* Cover: standalone design (not a frame), "Bahi-Khata" identity. 1080x1920, key content inside the 1080x1440 grid crop (y 240-1680) and x 90-990;
+   nothing bottom-left or top-right. 4 words: "आपके हिस्से रोज़ ₹99?". cover-bg.jpg = shot02 (red ledger) at 1.0 s, made by cover-build.mjs. */
+@font-face{font-family:MD;font-weight:900;src:url(site/fonts/martel-devanagari-900-normal.woff2)}
+@font-face{font-family:ML;font-weight:900;src:url(site/fonts/martel-latin-900-normal.woff2)}
+@font-face{font-family:KD;font-weight:700;src:url(site/fonts/kalam-devanagari-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#140f0c}
+#c{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#4a1612 0,#140f0c 72%)}
+#ph{position:absolute;inset:0;background:url(cover-bg.jpg) center/cover;opacity:.6;filter:saturate(1.1)}
+#sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,12,.25) 0,rgba(20,15,12,.05) 35%,rgba(20,15,12,.82) 66%,#140f0c 100%)}
+.slip{position:absolute;left:90px;width:900px;top:900px;padding:34px 40px 26px 120px;background-color:#F4EAD0;color:#1C2541;border-radius:10px;transform:rotate(-2deg);box-shadow:0 20px 40px rgba(0,0,0,.6);
+ background-image:linear-gradient(90deg,transparent 74px,#B8261F 74px,#B8261F 79px,transparent 79px,transparent 87px,#B8261F 87px,#B8261F 92px,transparent 92px),repeating-linear-gradient(180deg,transparent 0,transparent 92px,rgba(28,37,65,.18) 92px,rgba(28,37,65,.18) 95px)}
+.slip .h{font-family:KD;font-weight:700;font-size:118px;line-height:1.15}
+.stamp{position:absolute;left:330px;top:1250px;color:#B8261F;border:14px double #B8261F;border-radius:24px;padding:26px 44px 6px;background:rgba(244,234,208,.94);transform:rotate(-7deg);font-family:ML,MD;font-weight:900;font-size:220px;line-height:1;box-shadow:0 20px 40px rgba(0,0,0,.55)}
+.stitch{position:absolute;left:90px;width:900px;height:8px;background:repeating-linear-gradient(90deg,#E3A21A 0 30px,transparent 30px 46px)}
+</style></head><body><div id="c"><div id="ph"></div><div id="sh"></div>
+<div class="stitch" style="top:860px"></div>
+<div class="slip"><div class="h">आपके हिस्से रोज़</div></div>
+<div class="stamp">₹99?</div>
+<div class="stitch" style="top:1580px"></div>
+</div></body></html>
