@@ -21,3 +21,5 @@ NOT a full PASS: the reviewer flags the 11-43 sweep (23.8-26.6 s) as not verifia
 
 ## Third pass: Blender footage (checked before page assembly, own review)
 PASS: opening slab, strip groups (2/3/5/7), 14 labelled towers, year pillars, five calendar blocks. Regroup transitions show a loose cube cloud for under 1 s (about 21.5 s, 24.5 s, 36.8 s, 47.3 s); treated as intended motion, no held intersections seen.
+
+Final cut (third pass): footage segments pass for readability; the independent reviewer flags the wavy settled square (Realism) and the thin-streak frame at 39.0 s as open.

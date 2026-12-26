@@ -1,9 +1,9 @@
-0.5-3.5: mean 3.97 still(<0.3) 0/18
-3.5-10: mean 1.19 still(<0.3) 0/39
-10-14: mean 2.48 still(<0.3) 0/24
-14.6-35: mean 2.53 still(<0.3) 0/123
-35-38: mean 2.45 still(<0.3) 0/18
-38-45: mean 1.63 still(<0.3) 0/42
-45-50: mean 2.78 still(<0.3) 0/30
-50-54: mean 1.50 still(<0.3) 0/24
-54-60: mean 1.97 still(<0.3) 0/35
+0.5-3.5: mean 4.13 min 0.86 still 0/17
+3.5-10: mean 1.28 min 0.63 still 0/38
+10-14: mean 2.61 min 1.41 still 0/23
+14.6-35: mean 2.34 min 0.13 still 9/121
+35-38: mean 3.02 min 0.52 still 0/17
+38-45: mean 1.55 min 0.27 still 1/41
+45-50: mean 2.63 min 1.21 still 0/29
+50-54: mean 3.97 min 0.46 still 0/23
+54-60: mean 3.39 min 0.44 still 0/35

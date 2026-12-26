@@ -27,3 +27,6 @@ Caveat: Whisper (medium, Hindi) hears Hindi number words as digits/near-words an
 Re-recorded g1, g3, g6, g7, g8, g9 (all cloned, speed 1.0, no tempo change; max rate 3.45 w/s; last word 57.35 s). Prompt-biased Whisper reads g1 and g6 clean and 'अभाज्य' correctly; residuals: g7 'छियालीस' read as 'च्यालीस', g9 'जुड़वाँ' as 'जुदमा', g3 'बच गए' as 'बजगए'. Not listened to by a person.
 
 g2 re-recorded after review (the old line called 2025 'last year'; on 1 Jan 2027 last year is 2026). Coverage 1.00 (terms). Final mix: voice over rest median 18.9 / min 13.1 dB, -14.0 LUFS.
+
+## Third pass
+Re-recorded g3, g4a, g6, g8, g9, g11 (current text in script.json; earlier table rows are old). All takes <= 3.45 words/s. Open: g4b ratio 80 vs gate 90 (audio/qc3.json); pauses of 1.27 s, 0.85 s and 0.76 s exceed the 0.75 s claim above. Not listened to by a person.

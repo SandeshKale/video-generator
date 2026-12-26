@@ -91,6 +91,8 @@ for i, yv in enumerate((2017, 2027, 2029, 2039)): ev('fit_bell_small_bell', CU['
 ev('whoosh_fast_crisp', CU['cal'] - .05, .14, -.2); ev('pro_pop_in_round', CU['cal'] + 1.2, .16, .2); ev('pro_tap_soft', CU['cal'] + 2.6, .16, -.2)
 ev('whoosh_fast_crisp', CU['sq3'] - .05, .12); ev('logo_sting_soft_bloom', CU['endcard'] + .1, .09); ev('pro_shimmer_m2', CU['endcard'] + .8, .08)
 for tq in np.arange(E_('g12') + .5, DUR - .5, 1.5): ev('pro_pop_in_round', float(tq), .10, (-.3 if int(tq) % 2 else .3))
+for tq in (5.30, 17.13, 19.37, 22.40, 38.87, 55.77):                                                     # accents on the cuts and stage changes that had no new attack
+    ev('whoosh_fast_crisp', tq - .12, .2, -.2); ev('hover_tick_mid', tq, .45, .2, 1.25)
 # ---------- duck + carve music under the voice ----------
 vad = np.maximum(vad, np.r_[vad[int(.30 * SR):], np.zeros(int(.30 * SR), vad.dtype)])      # duck 0.30 s BEFORE each word (Whisper onsets lead the audible start)
 duck = 1 - float(os.environ.get('DUCK', '.84')) * vad   # ~ -13 dB

@@ -1,3 +1,22 @@
+# Scorecard: third fix pass (current). Verdict: DO NOT SHIP
+
+Independent reviewer on the final cut (could not listen): Hook 7, Story 7, Motion 6, Voice 6, Mix 8, Polish 7, Realism 6. Bar is all >= 8; only Mix passes.
+
+Gates on the final cut: earshot launch-grade 22/23, 0 critical, 0 major (nobody has listened); -14.0 LUFS, -1.4 dBFS peak; voice over the rest 19.0 dB median, 13.3 dB min; 60.00 s, 1080x1920, 30 fps, stereo.
+
+Fixed in this pass: caption timing (every caption had ended at about 64% of its speech; now taken from recogniser word times), story line on primes, countable 14-prime towers, five countable calendar blocks, re-recorded lines, end-card slide, ledger overlap, label overlaps, empty caption bar, bottom label, false cover claim.
+
+## Open defects and remaining fix
+1. Realism 6: the settled 45x45 square is wavy and reads as cloth. Flatten it in blender/scene.py, keep life with camera motion, re-render.
+2. Motion 6: 10-15 s, 25-30 s, 42-46.7 s are near-static. Continuous Blender camera moves; push in on the two cubes at 2-4 s.
+3. Voice 6: pauses of 1.27 s (16.66-17.92), 0.85 s (20.58-21.43), 0.76 s (53 s); g4b take ratio 80 against gate 90. Re-take g4a/g4b, re-time, and a Hindi speaker listens once.
+4. Story 7: g2 never says one box is one unit ("2027 साल, 2027 डिब्बे"); twin-prime headline arrives about 5 s before the voice.
+5. Hook 7: same headline and square for about 5 s; leftover cubes tiny after 2 s.
+6. Polish 7: year pillars not to scale; small text tiny at 360 px; empty lower band; cover ring overlaps the box and art passes x 918; thin-streak frame at 39.0 s; bottom label changes back at about 52 s while calendar blocks are still up.
+
+---
+Earlier scorecards follow.
+
 # Scorecard — second fix pass (26 Dec 2026). VERDICT: DO NOT SHIP
 
 Independent reviewer (read-only subagent, scored the final file; did not listen - Voice/Mix judged from reports).
