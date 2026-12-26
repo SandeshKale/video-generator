@@ -1,5 +1,21 @@
 # Dream log (newest first)
 
+## 2026-12-26 06:08 UTC (as of 2026-12-26)
+Read 109 documents (32 other branches), 2 inbox notes; 232 records extracted.
+- Added: 7
+  - [db708ee70391] blocker: Final 60 s cut is ready; a listen and an offset check are still owed before posting.
+  - [6cfe4f985f18] score: reel-mangal: hook 8, story 8, motion 8, voice 8, mix 8, realism 8 | below 8: none
+  - [0ea3f9e643fa] score: reel-union-budget: hook 8, story 8, motion 8, voice 8, mix 8, polish 8, realism 8 | below 8: none
+  - [387f59169eca] score: reel-maa-ki-awaaz: hook 8, story 8, motion 8, voice 8, mix 8, polish 8, realism 7 | below 8: realism
+  - [b3e760173a3a] score: reel-newyear-26-hours-midnights: hook 8, story 8, motion 8, voice 8, mix 8, polish 8, realism 8 | …
+  - [357b8049ff4b] win: Replacing drawn material with real NASA data raised both Motion and Realism from 7 to 8 (slow …
+  - [4b8e3c6a2573] score: reel-quadrantids: hook 9, story 8, motion 8, voice 7, mix 7, polish 8, realism 8 | below 8: voice, …
+- Superseded: 4
+  - [25f730587101] score: reel-maa-ki-awaaz: hook 8, story 8, motion 8, voice 8, mix 8, polish 8, realism 7 | below 8: realism — newer scorecard 387f59169eca
+  - [59ceb494234a] score: reel-union-budget: hook 8, story 8, motion 8, voice 8, mix 8, polish 8, realism 8 | below 8: none — newer scorecard 0ea3f9e643fa
+  - [8309af5211af] score: reel-mangal: hook 8, story 8, motion 8, voice 8, mix 8, realism 8 | below 8: none — newer scorecard 6cfe4f985f18
+  - [91f1fe5f0ca3] score: reel-quadrantids: hook 9, story 8, motion 8, voice 7, mix 7, polish 8, realism 8 | below 8: voice, … — newer scorecard 4b8e3c6a2573
+
 ## 2026-12-26 01:56 UTC (as of 2026-12-26)
 Read 111 documents (44 other branches), 0 inbox notes; 231 records extracted.
 - Added: 2

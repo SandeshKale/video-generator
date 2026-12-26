@@ -5,38 +5,38 @@
 ## Licence of the vendored Lemo-Opuscar style docs  (`opuscar-licence`: resolved)
 
 - CC BY-NC 4.0, reference only, never vendor or copy — 1 file(s): DELEGATE-NOTICE-vendored-latest.md:8 (2026-12-19)
-- MIT code and docs, vendored for use — 2 file(s): docs/LEMO-STYLE-INDEX.md:4 (2026-11-18); CLAUDE.md:1679 (2026-11-18)
+- MIT code and docs, vendored for use — 2 file(s): docs/LEMO-STYLE-INDEX.md:4 (2026-11-18); CLAUDE.md:1681 (2026-11-18)
 - **Resolution** (owner, 2026-12-26): Owner decision: use the vendored Opuscar styles, no licence issues. A decision on use; the vendored licence file is unchanged.
 
 ## Which handle goes on new work  (`brand-handle`: resolved)
 
-- nerdlogic.co — 1 file(s): CLAUDE.md:1686 (2026-11-12)
-- @sandesh_explains — 1 file(s): CLAUDE.md:1373 (2026-10-14)
+- nerdlogic.co — 1 file(s): CLAUDE.md:1688 (2026-11-12)
+- @sandesh_explains — 1 file(s): CLAUDE.md:1375 (2026-10-14)
 - **Resolution** (seed pass, from the rule text, 2026-11-12): nerdlogic.co supersedes every earlier handle and photo (CLAUDE.md standing rule, user 12 Nov 2026).
 
 ## Is the 2-second visual change rule a shipping gate  (`two-second-rule`: resolved)
 
-- No: removed, change-cadence is advisory — 2 file(s): docs/QUALITY-FLOOR.md:16 (2026-11-01); CLAUDE.md:1593 (2026-11-01)
-- Yes: 0 stretches over 2 s before render — 1 file(s): CLAUDE.md:1350 (2026-10-13)
+- No: removed, change-cadence is advisory — 2 file(s): docs/QUALITY-FLOOR.md:16 (2026-11-01); CLAUDE.md:1595 (2026-11-01)
+- Yes: 0 stretches over 2 s before render — 1 file(s): CLAUDE.md:1352 (2026-10-13)
 - **Resolution** (seed pass, from the rule text, 2026-11-01): Rule removed by the user on 1 Nov 2026; the newer text says it supersedes every earlier mention.
 
 ## Do captions get a scrim or pill behind them  (`caption-style`: resolved)
 
-- Yes: dark scrim or pill — 1 file(s): CLAUDE.md:1024 (2026-12-05)
-- No: plain small text, no background or border — 1 file(s): CLAUDE.md:1715 (2026-11-12)
+- Yes: dark scrim or pill — 1 file(s): CLAUDE.md:1026 (2026-12-05)
+- No: plain small text, no background or border — 1 file(s): CLAUDE.md:1717 (2026-11-12)
 - **Resolution** (seed pass, from the rule text, 2026-11-12): Plain captions per the 12 Nov 2026 standing rule; earlier scrim advice is superseded.
 
 ## Voice-over-music level target  (`voice-over-music-target`: open)
 
-- Clearly audible bed: median 15-19 dB (old >= 19 target made music vanish) — 1 file(s): CLAUDE.md:1758 (2026-12-05)
-- Median >= 19 dB, minimum >= 13 dB — 1 file(s): CLAUDE.md:1395 (2026-10-14)
+- Clearly audible bed: median 15-19 dB (old >= 19 target made music vanish) — 1 file(s): CLAUDE.md:1760 (2026-12-05)
+- Median >= 19 dB, minimum >= 13 dB — 1 file(s): CLAUDE.md:1397 (2026-10-14)
 
 ## Does a reel need a human listen before it can pass on voice  (`voice-listen-gate`: open)
 
-- Yes: voice cannot score 8 until a person listens — 3 file(s): reels/science/reel-akshaya-gold-origin/qa/scorecard.md:23 @claude/reel-akshaya-gold-origin (2026-12-25); reels/science/reel-geminids/qa/scorecard.md:23 (2026-12-11); reels/science/reel-bumrah-ball/qa/scorecard.md:16 (2026-12-11)
-- No: earshot is trusted, not a blocker (user, 23 Dec) — 5 file(s): reels/wellness-productivity/reel-maa-ki-awaaz/qa/scorecard.md:3 @claude/reel-maa-ki-awaaz (2026-12-25); reels/science/reel-raman-samudra-neela/qa/scorecard.md:73 @claude/reel-raman (2026-12-23); reels/science/reel-kalpana-24-saal/qa/scorecard.md:4 @claude/kalpana-realism-rescue (2026-12-23)
+- Yes: voice cannot score 8 until a person listens — 3 file(s): reels/science/reel-akshaya-gold-origin/qa/scorecard.md:23 @claude/reel-akshaya-gold-origin (2026-12-26); reels/science/reel-geminids/qa/scorecard.md:23 (2026-12-11); reels/science/reel-bumrah-ball/qa/scorecard.md:16 (2026-12-11)
+- No: earshot is trusted, not a blocker (user, 23 Dec) — 5 file(s): reels/wellness-productivity/reel-maa-ki-awaaz/qa/scorecard.md:3 (2026-12-25); reels/science/reel-raman-samudra-neela/qa/scorecard.md:73 @claude/reel-raman (2026-12-23); reels/science/reel-kalpana-24-saal/qa/scorecard.md:4 @claude/kalpana-realism-rescue (2026-12-23)
 
 ## What renders the moving picture  (`animation-engine`: open)
 
-- AI video clips are an accepted footage source (user, 1 Dec route) — 1 file(s): CLAUDE.md:1903 (2026-12-01)
-- Blender renders everything that moves (user, 19 Nov) — 1 file(s): CLAUDE.md:1843 (2026-11-19)
+- AI video clips are an accepted footage source (user, 1 Dec route) — 1 file(s): CLAUDE.md:1905 (2026-12-01)
+- Blender renders everything that moves (user, 19 Nov) — 1 file(s): CLAUDE.md:1845 (2026-11-19)

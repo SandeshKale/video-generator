@@ -5,10 +5,10 @@
 ## audio-mix
 - Mix: the last earshot major (sound attacks on cuts) trades against music presence; not a clip or a user item, but further tuning has stopped paying. ⚠ not on main [0a8ed10bf2aa] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
 - Mix: widen the stereo slightly, add a sub hit under reveals, and raise the bed 2-3 dB in the gaps. ⚠ not on main [588e1a5205db] 2026-12-23 qa/scorecard-r4.md @reel-love-and-war
-- Done this pass: end-card logo fix confirmed in this branch's history (`8a5472cf`) and on frames; old handle "@sandesh_explains" removed from the end card (now `nerdlogic.co`); `reel.mp4` re-rendered, exactly 60.000 s, 1080×1920, 30 fps, AAC stereo, −14.0 LUFS, −1.4 dBFS, 52.6 … ⚠ not on main [2f2e9f34987f] 2026-12-17 qa/scorecard.md @reel-quadrantids
-- Independent review (fresh agent, frames of the final MP4, no audio): Hook 9, Story 8, Motion 8, Voice 6 (cap 7 and g3 gate), Mix 7 (cap), Polish 8, Realism 8. Lint: 1 new finding, a 0.5 s entrance overshoot of the logo ring toward the handle at 53.5 s (no collision on frames). … ⚠ not on main [c79a31be3751] 2026-12-17 qa/scorecard.md @reel-quadrantids
+- Done this pass: end-card logo fix confirmed in this branch's history (`8a5472cf`) and on frames; old handle "@sandesh_explains" removed from the end card (now `nerdlogic.co`); `reel.mp4` re-rendered, exactly 60.000 s, 1080×1920, 30 fps, AAC stereo, −14.0 LUFS, −1.4 dBFS, 52.6 … [2f2e9f34987f] 2026-12-17 qa/scorecard.md @reel-quadrantids
+- Independent review (fresh agent, frames of the final MP4, no audio): Hook 9, Story 8, Motion 8, Voice 6 (cap 7 and g3 gate), Mix 7 (cap), Polish 8, Realism 8. Lint: 1 new finding, a 0.5 s entrance overshoot of the logo ring toward the handle at 53.5 s (no collision on frames). … [c79a31be3751] 2026-12-17 qa/scorecard.md @reel-quadrantids
 - Nobody has listened to the audio: needs one human listen for the CTA "नर्डलॉजिक डॉट सी ओ", "कागज", "साढ़े ग्यारह", the mix at 22.4 s and 26.25 s. [5797ff80799d] 2026-12-11 qa/scorecard.md
-- 9 May 2027 = Mother's Day in India (second Sunday of May; computed, confirm). Two small studies only, about children/girls. Audio not heard by a human. ⚠ not on main [ecfa7e960115] 2026-12-25 reel-maa-ki-awaaz/HANDOFF.md @reel-maa-ki-awaaz
+- 9 May 2027 = Mother's Day in India (second Sunday of May; computed, confirm). Two small studies only, about children/girls. Audio not heard by a human. [ecfa7e960115] 2026-12-25 reel-maa-ki-awaaz/HANDOFF.md @reel-maa-ki-awaaz
 - Optional polish if time: 2–3 dB music duck at 52.9–54 s; label alignment in scene D. [9cbd42e651cb] 2026-12-11 qa/scorecard.md
 - bodies are flat UI widgets (no photography); music is the usual synth cue system; the real Intelligent UI was not shown (labelled "Illustration · not OpenAI's actual interface"). [09199dbf658a] 2026-12-05 CLAUDE.md
 - no real footage; scooter and phone are simple procedural models; bottom third below the caption is reserved so frames are top-heavy; only mix min below target. [1c8a9e76038e] 2026-12-05 CLAUDE.md
@@ -16,11 +16,11 @@
 - voice and mix not auditioned; `overlay-lint` cannot see a video-driven page; countdown clock vs the NASA field timer can differ by up to ~1 s; no native launch-commentary audio; the distance figure is AP-only. [84ce321da98e] 2026-12-05 CLAUDE.md
 
 ## general
+- Draft tagline "विज्ञान और टेक, आसान भाषा में" needs the creator's OK. ⚠ not on main [d4232b73f12a] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
 - No independent review was done. `qa/scorecard.md` is the builder's self-review, so the pack's review step is still owed. ⚠ not on main [2b2a8701571d] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 - A person should hear "सात" in g1, g3, g10. ⚠ not on main [4d4c95414a17] 2026-12-25 qa/scorecard.md @reel-govardhan-clips-25dec
 - Tier-A: Bhagavata Purana is read from vedabase; the 25 m height and 8 km length are Wikipedia (tier B), the 500 m width is our assumption, said on screen. ⚠ not on main [6ffd3915178c] 2026-12-25 qa/scorecard.md @reel-govardhan-clips-25dec
 - All 9 new takes are 416x736, under the pack's 480x854 floor, and are upscaled. ⚠ not on main [9880419f0240] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
-- Draft tagline "विज्ञान और टेक, आसान भाषा में" needs the creator's OK. ⚠ not on main [d4232b73f12a] 2026-12-25 qa/scorecard.md @reel-akshaya-gold-origin
 - Compare with your own brief (not reachable from here). Release-day web check: no review or box-office figure is used. ⚠ not on main [e3ff4bf497d1] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 - `qa/onscreen-text.txt` regenerated after this review. ⚠ not on main [37c64bb6936e] 2026-12-23 qa/scorecard.md @kalpana-realism-rescue
 - Page, repetition: swap slot 9 (22.5-25 s) from the repeated tram street to a different PASS window (for example s22, s17 or s15). Vary cut lengths on a few beats. ⚠ not on main [976f458c3102] 2026-12-23 qa/scorecard-r4.md @reel-love-and-war
@@ -37,7 +37,7 @@
 - no real frost macro photographs (planned last scale level), no thermal-view pass, plant models are a generic leafy stand-in, close leaf edges still show a soft halo, the cloud in the heat schematic is small and mostly off-frame. [8ba5bd9697c8] 2026-12-05 CLAUDE.md
 
 ## motion-visual
-- New footage: a purpose-built gas-cloud → Sun/Earth render for scene 5 (so the 2017 kilonova clip is not reused), a stronger hook collision (render or NASA merger frame in the first 3 s), a hero element for 52–54 s, a 3D magnetar. ⚠ not on main [350de30e6d6b] 2026-12-25 qa/scorecard.md @reel-akshaya-gold-origin
+- New footage: a purpose-built gas-cloud → Sun/Earth render for scene 5 (so the 2017 kilonova clip is not reused), a stronger hook collision (render or NASA merger frame in the first 3 s), a hero element for 52–54 s, a 3D magnetar. ⚠ not on main [350de30e6d6b] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
 - Clips 02, 03, 05 and 20 are the earlier takes; how they were generated (text or image input) is not recorded here. Clips 03, 09b and 20 show invented AI faces: check none reads as a cast member. ⚠ not on main [c4a1edbd6aa4] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 - Owed clip, shot01: a calendar that visibly flips (prompt in `qa/reroll-prompts.md`) would lift Hook to 8. Optional: shot08 as lamps in a dim corridor. ⚠ not on main [dc51741e2d28] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
 - Footage realism (and with it Motion): the shots that carry the second half are not period-correct. Cropping, re-windowing and overlays cannot fix this. ⚠ not on main [ef1d518c5f52] 2026-12-24 qa/scorecard.md @reel-dandi-namak
@@ -49,7 +49,7 @@
 - No clip needs a re-roll. Optional (lantern clip, 13–18 s, nearly still by 17–18 s). Exact prompt if you want to replace it: "Realistic vertical 9:16 shot, Indian rooftop at golden-hour dusk, many paper sky lanterns and a few kites rising, warm sun low on the horizon, gentle … ⚠ not on main [431fb1916701] 2026-12-17 qa/scorecard.md @reel-makar-sankranti
 - Realism (7): the orange rooftop Moon (~40-46 s, shot22) is the largest and clearly the least camera-real: it grows ~3x against the buildings and reads as a composited disc; the first hook Moon is tiny and flat. Several scenes rest on graphics over a bare Moon image, labelled AI … ⚠ not on main [ead969305533] 2026-12-17 qa/scorecard.md @reel-cold-supermoon
 - Photos: dropped (Wikimedia refused thumbnails with "Your request does not comply with our robot policy" and rate-limited originals; the privacy hook blocked adding a contact address to the User-Agent). The picture is now a 3D animation; no photo credits exist. [47fb0b7aeb0a] 2026-12-11 qa/scorecard.md
-- Native Hindi listen (g2 "स्टैनफ़र्ड", g6 "ऑक्सीटोसिन", g9 "नौ मई", g10 "नर्डलॉजिक डॉट सी ओ"). 2. Independent visual review. 3. Overlap: the Drive folder "Mothers Day - 19710 baar khana" holds a different script for the same date (meals a mother cooks, 19,710); decide which … ⚠ not on main [17670c2b6165] 2026-12-25 qa/scorecard.md @reel-maa-ki-awaaz
+- Native Hindi listen (g2 "स्टैनफ़र्ड", g6 "ऑक्सीटोसिन", g9 "नौ मई", g10 "नर्डलॉजिक डॉट सी ओ"). 2. Independent visual review. 3. Overlap: the Drive folder "Mothers Day - 19710 baar khana" holds a different script for the same date (meals a mother cooks, 19,710); decide which … [17670c2b6165] 2026-12-25 qa/scorecard.md @reel-maa-ki-awaaz
 - Gold price reel waits on the user: which reel to build from the new clips, and in which Drive folder. [38b431992680] 2026-12-25 session …Es8f3o
 - Govardhan reel: user to decide whether to generate the five re-rolled clips so they can be swapped in and re-scored. [802bae2899c0] 2026-12-25 session …LDbF62
 - April solar new-year reel waits on the user: A) generate 12 replacement clips (april01-april12), or B) narrow to the Baisakhi and Gudi Padwa footage and rebuild as 7 April vs 14 April. [8b8013186fa1] 2026-12-25 session …qu8ofj
@@ -67,6 +67,7 @@
 - bodies are side-projected mocap (no torso turns); passing characters overlap in 2D; no real footage. [fe76a710b635] 2026-12-05 CLAUDE.md
 
 ## publishing
+- Final 60 s cut is ready; a listen and an offset check are still owed before posting. [db708ee70391] 2026-12-26 session …qu8ofj
 - Polish (7): thin scenes at ~22-27 s ("384,400 / 356,740" over a faint Moon; 1.000 -> 1.078 odometer with an empty ring); semi-transparent grey box over the Moon at 40-46 s ("जनवरी 2018 के बाद") is busy and covers the subject; end card lower third (y > 1150) is empty while the … ⚠ not on main [0ee66ca1e603] 2026-12-17 qa/scorecard.md @reel-cold-supermoon
 - open Nvidia's letter and board statement (tier A) and re-check the news before posting. [831a9146baf3] 2026-12-05 CLAUDE.md
 
@@ -94,18 +95,18 @@
 - Dated: '4 Dec 2026' on the hook frame; caption opens with the 4 Dec statement; prices unchanged. [8cacf8c125ba] 2026-12-11 qa/scorecard.md
 
 ## voice
+- Mix: salient-hit density 1.92/s is voice-driven; only a different narration cadence moves it. ⚠ not on main [4d117d07d93a] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
+- Native listen to g1, g3, g4, g6, g7, g8 and the CTA (voice cannot be cleared by any tool here). ⚠ not on main [773d723a1337] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
+- Voice/script re-take (g2, g7, g8): add a line tying the collision to the neutron rain, give "पर बहस जारी है" an antecedent ("सोने के स्रोत पर बहस जारी है"), say "कोर की फ्यूज़न"; g2 sits at 3.57 w/s. ⚠ not on main [e6a719ce6a04] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
 - Not auditioned. Listen to the whole reel, mainly g1 (Whisper wrote "आज आगई"), g2, g3, g6, g7b, g11. ⚠ not on main [0a49489d3de2] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 - Human listen to the hook (0-8 s) and the CTA (the cloned voice at 0.74 on four lines is the weakest part), or the creator's call to accept it; earshot cannot clear Voice by itself. ⚠ not on main [436a7627da65] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
-- Mix: salient-hit density 1.92/s is voice-driven; only a different narration cadence moves it. ⚠ not on main [4d117d07d93a] 2026-12-25 qa/scorecard.md @reel-akshaya-gold-origin
 - Voice 7 to 8. Per the 23 Dec rule, earshot is the accepted voice check, so "unheard" no longer caps the score. Evidence: all 12 sentences at 3.33-3.52 script words/s (below the 3.6 ceiling, never sped up), Whisper coverage 0.938-1.049 (gate 0.93-1.08), earshot voice stem CLOSE … ⚠ not on main [70f8f13d3743] 2026-12-25 qa/scorecard.md @reel-vaikuntha-mix-fix
-- Native listen to g1, g3, g4, g6, g7, g8 and the CTA (voice cannot be cleared by any tool here). ⚠ not on main [773d723a1337] 2026-12-25 qa/scorecard.md @reel-akshaya-gold-origin
-- Voice/script re-take (g2, g7, g8): add a line tying the collision to the neutron rain, give "पर बहस जारी है" an antecedent ("सोने के स्रोत पर बहस जारी है"), say "कोर की फ्यूज़न"; g2 sits at 3.57 w/s. ⚠ not on main [e6a719ce6a04] 2026-12-25 qa/scorecard.md @reel-akshaya-gold-origin
 - Voice, human ear: one listen to g4 (रणबीर, सांवरिया, भंसाली). A re-voice of g1 could add the title "Love & War" and trim g1's pace. ⚠ not on main [03fb3c65ba90] 2026-12-23 qa/scorecard-r4.md @reel-love-and-war
-- Exact re-roll for g3: OmniVoice clone of `audio/takes/ref.wav`, speed 1.0, 4 seeds, text split into two breath groups with a comma pause: "पीक सुबह नौ बजे के आसपास है, सूरज निकल चुका होगा। ... देखना है तो, साढ़े तीन से पौने छह जागिए।" (or drop "के आसपास" to get 18 words). Accept … ⚠ not on main [26e5d0fe83ec] 2026-12-17 qa/scorecard.md @reel-quadrantids
+- Exact re-roll for g3: OmniVoice clone of `audio/takes/ref.wav`, speed 1.0, 4 seeds, text split into two breath groups with a comma pause: "पीक सुबह नौ बजे के आसपास है, सूरज निकल चुका होगा। ... देखना है तो, साढ़े तीन से पौने छह जागिए।" (or drop "के आसपास" to get 18 words). Accept … [26e5d0fe83ec] 2026-12-17 qa/scorecard.md @reel-quadrantids
 - Voice (7): cannot be verified by ear; qc3 still flags g1, g3, g6, g11 ok=false (rate/pitch/pause heuristics, g11 2.2 w/s is slow), and Whisper hears g2 ("सुबच चेबजकर अथावन मिनट") and g3 ("आमतार", "सथाइस हसार") garbled, so the numeral/time words may be mispronounced. Fix: one … ⚠ not on main [3658ff2f009a] 2026-12-17 qa/scorecard.md @reel-cold-supermoon
-- Also open: Voice and Mix are capped at 7 until a person listens (nobody has heard either). Listen to g3, g10 (CTA "नर्डलॉजिक डॉट को") and "साढ़े तीन से पौने छह". ⚠ not on main [3b288ebcb788] 2026-12-17 qa/scorecard.md @reel-quadrantids
+- Also open: Voice and Mix are capped at 7 until a person listens (nobody has heard either). Listen to g3, g10 (CTA "नर्डलॉजिक डॉट को") and "साढ़े तीन से पौने छह". [3b288ebcb788] 2026-12-17 qa/scorecard.md @reel-quadrantids
 - Voice (7) is the single blocker to "all ≥ 8". Nothing visible or numeric is wrong (all gates pass), but a score of 8 for a Hindi voice cannot be proven without a native-ear listen. Exact next step: have a native Hindi speaker listen once to `audio/voice.wav` (or the first 30 s … ⚠ not on main [552ee0a2ff7b] 2026-12-17 qa/scorecard.md @reel-makar-sankranti
-- Blocker (voice gate): g3 is spoken at 3.91 words/s, over the ≤ 3.6 gate ("पीक सुबह नौ बजे के आसपास है — सूरज निकल चुका होगा। देखना है, तो साढ़े तीन से पौने छह जागिए।", 20 words, ≈ 12.6–18 s; confirmed from `timing.js` and `qc3.json`). Other groups: g1 3.52, g2 3.20, g4 2.85, g5 … ⚠ not on main [7ac0ee759d7e] 2026-12-17 qa/scorecard.md @reel-quadrantids
+- Blocker (voice gate): g3 is spoken at 3.91 words/s, over the ≤ 3.6 gate ("पीक सुबह नौ बजे के आसपास है — सूरज निकल चुका होगा। देखना है, तो साढ़े तीन से पौने छह जागिए।", 20 words, ≈ 12.6–18 s; confirmed from `timing.js` and `qc3.json`). Other groups: g1 3.52, g2 3.20, g4 2.85, g5 … [7ac0ee759d7e] 2026-12-17 qa/scorecard.md @reel-quadrantids
 - Pronunciation re-rolls: g5 (now "साढ़े ग्यारह ग्राम"), g9 (छह; passed cov 1.00), g12 (CTA, terms 100), g6, g7, g10. Whisper still hears g6 "कागज" as "कागच". [3f3f41b5e3a9] 2026-12-11 qa/scorecard.md
 - Voice and mix never auditioned; ~3.5 words/s per take risks the "too fast" complaint on file. [c64fc5dc6b82] 2026-12-11 qa/scorecard.md
 - Reel generation session waits on the user: check voice lines including the brand name, approve or replace the tagline, confirm the figures. [466bff33f492] 2026-12-25 session …CQ8gcU

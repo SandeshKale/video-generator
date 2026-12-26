@@ -6,27 +6,25 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 
 ## Open contradictions (3) — ask or check before acting on either side
 - **Voice-over-music level target** Clearly audible bed: median 15-19 dB (old >= 19 target made music vanish) (2026-12-05) ⟷ Median >= 19 dB, minimum >= 13 dB (2026-10-14)
-- **Does a reel need a human listen before it can pass on voice** Yes: voice cannot score 8 until a person listens (2026-12-25) ⟷ No: earshot is trusted, not a blocker (user, 23 Dec) (2026-12-25)
+- **Does a reel need a human listen before it can pass on voice** Yes: voice cannot score 8 until a person listens (2026-12-26) ⟷ No: earshot is trusted, not a blocker (user, 23 Dec) (2026-12-25)
 - **What renders the moving picture** AI video clips are an accepted footage source (user, 1 Dec route) (2026-12-01) ⟷ Blender renders everything that moves (user, 19 Nov) (2026-11-19)
 
 ## Recurring patterns
-- Realism: below 8 in 27/40 current scorecards (mean 6.8)
-- Voice: below 8 in 24/39 current scorecards (mean 7.2)
-- Polish: below 8 in 23/39 current scorecards (mean 7.3)
-- Motion: below 8 in 18/40 current scorecards (mean 7.3)
-- Mix: below 8 in 14/37 current scorecards (mean 7.6)
+- Realism: below 8 in 27/41 current scorecards (mean 6.8)
+- Voice: below 8 in 24/40 current scorecards (mean 7.3)
+- Polish: below 8 in 23/40 current scorecards (mean 7.3)
+- Motion: below 8 in 18/41 current scorecards (mean 7.4)
+- Mix: below 8 in 14/38 current scorecards (mean 7.6)
 - motion-visual: open blockers/lessons on 26 different reels
 - voice: open blockers/lessons on 18 different reels
 - text-layout: open blockers/lessons on 11 different reels
-- motion-visual: 69 fix/re-render commits across 21 branches
+- motion-visual: 70 fix/re-render commits across 22 branches
 - audio-mix: 44 fix/re-render commits across 19 branches
 
 ## Rules and decisions that CLAUDE.md on this checkout does not have
 - Opuscar (lemomo-ai/lemo-opuscar): owner decision 26 Dec 2026: use it, no licence issues (replaces the earlier reference-only line; see CLAUDE.md). [ca910bf95122] 2026-12-26 DELEGATE-NOTICE-vendored-latest.md
 - King reel: work stopped after the fix was pushed; do not repost the staged posting-queue entry for the trailer reaction. [c372ff53d236] 2026-12-25 session …AtprTJ
-- Decision (user, 25 Dec): ship as-is with Realism 7; do not regenerate the clips. Muse schedules the post; nothing was posted from this session. ⚠ not on main [bfe7ef00f64e] 2026-12-25 reel-maa-ki-awaaz/HANDOFF.md @reel-maa-ki-awaaz
-- semantic clip QC is a MANDATORY pre-assembly gate: No clip goes into assembly (page, Blender film, ffmpeg concat, GIF) until it has a PASS from … ⚠ not on main [75007c259734] 2026-12-23 CLAUDE.md @qc-sweep-hardening
-- earshot is trusted for voice QC: Voice QC by earshot is accepted. Do not block a reel on re-auditioning the voice beyond that: run the earshot checks that this … ⚠ not on main [2b03834ae36b] 2026-12-23 CLAUDE.md @qc-sweep-hardening
+- Decision (user, 25 Dec): ship as-is with Realism 7; do not regenerate the clips. Muse schedules the post; nothing was posted from this session. [bfe7ef00f64e] 2026-12-25 reel-maa-ki-awaaz/HANDOFF.md @reel-maa-ki-awaaz
 - html-video render recipe upstream moved 17 Nov 2026 — follow the in-repo Hyperframes/`__seek` contract; check upstream docs for new render features before hand-rolling. [e6a70022f0b5] 2026-12-19 DELEGATE-NOTICE-vendored-latest.md
 - GSAP 3.15.1 (`package.json` `^3.15.1`, `assets/animations/gsap/`) — use current GSAP APIs/timelines mapped onto `window.__seek(t)`; no club/bonus plugins. [6b272eb952e9] 2026-12-19 DELEGATE-NOTICE-vendored-latest.md
 - VO deterministic gates A–J still apply to every build (see pipeline protocol); vendored updates do not waive quality gates. [4bb08b9db210] 2026-12-19 DELEGATE-NOTICE-vendored-latest.md
@@ -34,8 +32,8 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - Active reel branches were deliberately NOT merged; rebase/merge latest `main` into your branch before resuming (Tue 22 Dec reset) so you inherit consolidation + vendored … [192d21069e62] 2026-12-19 DELEGATE-NOTICE-vendored-latest.md
 
 ## Wins to repeat and failures not to repeat
+- Replacing drawn material with real NASA data raised both Motion and Realism from 7 to 8 (slow windows 203 to 66). [357b8049ff4b] 2026-12-26 session …qu8ofj
 - The 3D-world NavIC film is the creator-set quality floor: a continuous lit world, authored camera, personal anchor at both ends, mechanisms built step by step on the spoken words. [92c4729b23d2] 2026-11-01 CLAUDE.md
-- Creator's best-received vertical reel (reel-04-shot-right-now): one honest physical idea per scene, truth labels on non-real-time views, a live through-line, a hook composed in frame 0, … [5981f3b800bb] 2026-10-20 CLAUDE.md
 
 ## Lessons from reels and sessions
 - Most reel handoffs, scorecards and some standing rules (semantic clip QC gate, earshot trusted for voice) exist only on unmerged branches, so a session starting from … [7e0eb63ab7b4] 2026-12-25 session …vW7z5b
@@ -46,13 +44,13 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - Old account data (21 reels, 12 Oct): median 185 views, 3-second hold mostly 13-43 percent, so the first 3 seconds decide the reel. Data is from the suspended account; … [294c2452d325] 2026-10-12 insights/report.md
 
 ## Latest blockers and open questions (one per reel)
-- Voice/script re-take (g2, g7, g8): add a line tying the collision to the neutron rain, give "पर बहस जारी है" an antecedent ("सोने के स्रोत पर बहस … [e6a719ce6a04] 2026-12-25 qa/scorecard.md @reel-akshaya-gold-origin
+- Voice/script re-take (g2, g7, g8): add a line tying the collision to the neutron rain, give "पर बहस जारी है" an antecedent ("सोने के स्रोत पर बहस … [e6a719ce6a04] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
+- Final 60 s cut is ready; a listen and an offset check are still owed before posting. [db708ee70391] 2026-12-26 session …qu8ofj
 - Compare with your own brief (not reachable from here). Release-day web check: no review or box-office figure is used. [e3ff4bf497d1] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 - Owed clip, shot01: a calendar that visibly flips (prompt in `qa/reroll-prompts.md`) would lift Hook to 8. Optional: shot08 as lamps in a dim corridor. [dc51741e2d28] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
 - Polish stays 7. The layout pass (larger micro-tags at phone size, scene-D slip label alignment, bigger marigold dots, a sparse lower-middle band in … [a6c609a16c9e] 2026-12-25 qa/scorecard.md @reel-vaikuntha-mix-fix
 - AI-video disclosure is on screen, in the caption and in the YouTube altered-content answer. [7619064a4340] 2026-12-25 qa/scorecard.md @reel-govardhan-clips-25dec
 - RAPP-8 reel: user to listen to the hook (0-8 s) and CTA (52-57 s); shot01 needs a re-roll. [7dcc602766f6] 2026-12-25 session …61MRcn
 - El Nino reel waits for two re-rolled monsoon clips (shot05 and shot07) from the user. [7ca97cc59321] 2026-12-25 session …SJyhaL
-- 9 May 2027 = Mother's Day in India (second Sunday of May; computed, confirm). Two small studies only, about children/girls. Audio not heard by a … [ecfa7e960115] 2026-12-25 reel-maa-ki-awaaz/HANDOFF.md @reel-maa-ki-awaaz
 
-_Store: 247 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
+_Store: 254 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
