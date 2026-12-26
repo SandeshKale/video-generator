@@ -1,0 +1,137 @@
+{
+ "static": {
+  "S1_words": {
+   "ok": true,
+   "value": 147,
+   "limit": 165
+  },
+  "S2_speed": {
+   "ok": true,
+   "bad": []
+  },
+  "S3_spelled": {
+   "ok": true,
+   "bad": []
+  },
+  "S4_pace": {
+   "ok": true,
+   "groups": {
+    "g1": {
+     "ok": true,
+     "words": 14,
+     "window": [
+      0.0,
+      5.41
+     ],
+     "wps": 2.77
+    },
+    "g2": {
+     "ok": true,
+     "words": 15,
+     "window": [
+      5.41,
+      11.18
+     ],
+     "wps": 2.77
+    },
+    "g3": {
+     "ok": true,
+     "words": 13,
+     "window": [
+      11.18,
+      16.23
+     ],
+     "wps": 2.77
+    },
+    "g4": {
+     "ok": true,
+     "words": 15,
+     "window": [
+      16.23,
+      22.0
+     ],
+     "wps": 2.77
+    },
+    "g5": {
+     "ok": true,
+     "words": 8,
+     "window": [
+      22.0,
+      25.26
+     ],
+     "wps": 2.75
+    },
+    "g6": {
+     "ok": true,
+     "words": 21,
+     "window": [
+      25.26,
+      33.17
+     ],
+     "wps": 2.78
+    },
+    "g7": {
+     "ok": true,
+     "words": 7,
+     "window": [
+      33.17,
+      36.08
+     ],
+     "wps": 2.73
+    },
+    "g8": {
+     "ok": true,
+     "words": 25,
+     "window": [
+      36.08,
+      45.42
+     ],
+     "wps": 2.78
+    },
+    "g9": {
+     "ok": true,
+     "words": 11,
+     "window": [
+      45.42,
+      49.76
+     ],
+     "wps": 2.76
+    },
+    "g10": {
+     "ok": true,
+     "words": 18,
+     "window": [
+      49.76,
+      56.6
+     ],
+     "wps": 2.77
+    }
+   }
+  },
+  "S5_windows": {
+   "ok": true,
+   "last_end": 56.6,
+   "end_limit": 57.0
+  },
+  "S6_lexicon": {
+   "ok": true,
+   "missing": [],
+   "forbidden_found": [],
+   "terms": 10
+  },
+  "S7_hedge": {
+   "ok": true,
+   "bad": [],
+   "hedged": [
+    "g9"
+   ]
+  },
+  "S8_screen": {
+   "ok": true,
+   "bad": []
+  },
+  "S9_cta": {
+   "ok": true
+  }
+ }
+}
