@@ -1,0 +1,43 @@
+{
+ "f10_hook_slit_0-5.2.mp4": {
+  "reviewer": "",
+  "sha256": "a55cde5c66406588d4e3e8f0052174ad7fd69da672342f0cfcd35e7dc6b52233",
+  "items": {
+   "warped_face_hands": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   }
+  }
+ }
+}

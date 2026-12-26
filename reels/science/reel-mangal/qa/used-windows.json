@@ -1,0 +1,324 @@
+{
+ "note": "final used windows of every footage slit (clip px, 768x1366). crop = union box over the shown window; per_frame_crop_start/end = [x0,x1,y0,y1] at scene start/end. Slit (page px) = 768 wide, arch-top with cover-fit; sky windows (shot01 hook/end card, 09, 14, 15) also get a gradient-masked blur+dim (brightness .7-.8, blur .8px) + moon-haze veil + 7-14% grain in the page. hold:false = no freeze frames.",
+ "windows": [
+  {
+   "scene": "S1 hook",
+   "clip": "site/clips/shot01.webm",
+   "t0": 0.0,
+   "t1": 5.18,
+   "crop": {
+    "x": 59,
+    "y": 185,
+    "w": 698,
+    "h": 845,
+    "note": "union over the shown window, clip px (768x1366)"
+   },
+   "per_frame_crop_start": [
+    0,
+    768,
+    185,
+    1030
+   ],
+   "per_frame_crop_end": [
+    59,
+    757,
+    214,
+    982
+   ],
+   "ping_pong": false,
+   "flip": false,
+   "hold": false,
+   "scene_page_window": [
+    0.0,
+    5.18
+   ]
+  },
+  {
+   "scene": "S2 shot02",
+   "clip": "site/clips/shot02.webm",
+   "t0": 1.2,
+   "t1": 4.81,
+   "crop": {
+    "x": 22,
+    "y": 500,
+    "w": 725,
+    "h": 526,
+    "note": "union over the shown window, clip px (768x1366)"
+   },
+   "per_frame_crop_start": [
+    0,
+    768,
+    500,
+    1010
+   ],
+   "per_frame_crop_end": [
+    22,
+    746,
+    545,
+    1026
+   ],
+   "ping_pong": false,
+   "flip": false,
+   "hold": false,
+   "scene_page_window": [
+    5.18,
+    9.19
+   ]
+  },
+  {
+   "scene": "S2 shot05",
+   "clip": "site/clips/shot05.webm",
+   "t0": 0.3,
+   "t1": 1.71,
+   "crop": {
+    "x": 14,
+    "y": 543,
+    "w": 740,
+    "h": 527,
+    "note": "union over the shown window, clip px (768x1366)"
+   },
+   "per_frame_crop_start": [
+    0,
+    768,
+    560,
+    1070
+   ],
+   "per_frame_crop_end": [
+    14,
+    754,
+    543,
+    1035
+   ],
+   "ping_pong": false,
+   "flip": false,
+   "hold": false,
+   "scene_page_window": [
+    8.89,
+    10.91
+   ]
+  },
+  {
+   "scene": "S3 shot03",
+   "clip": "site/clips/shot03.webm",
+   "t0": 0.0,
+   "t1": 2.99,
+   "crop": {
+    "x": 24,
+    "y": 397,
+    "w": 720,
+    "h": 553,
+    "note": "union over the shown window, clip px (768x1366)"
+   },
+   "per_frame_crop_start": [
+    0,
+    768,
+    400,
+    950
+   ],
+   "per_frame_crop_end": [
+    24,
+    744,
+    397,
+    913
+   ],
+   "ping_pong": false,
+   "flip": false,
+   "hold": false,
+   "scene_page_window": [
+    10.91,
+    15.9
+   ]
+  },
+  {
+   "scene": "S4 shot07",
+   "clip": "site/clips/shot07.webm",
+   "t0": 0.4,
+   "t1": 5.44,
+   "crop": {
+    "x": 25,
+    "y": 229,
+    "w": 718,
+    "h": 711,
+    "note": "union over the shown window, clip px (768x1366)"
+   },
+   "per_frame_crop_start": [
+    0,
+    768,
+    250,
+    940
+   ],
+   "per_frame_crop_end": [
+    25,
+    743,
+    229,
+    874
+   ],
+   "ping_pong": false,
+   "flip": false,
+   "hold": false,
+   "scene_page_window": [
+    15.9,
+    21.2
+   ]
+  },
+  {
+   "scene": "S6 shot09",
+   "clip": "site/clips/shot09.webm",
+   "t0": 0.0,
+   "t1": 1.32,
+   "crop": {
+    "x": 6,
+    "y": 328,
+    "w": 756,
+    "h": 532,
+    "note": "union over the shown window, clip px (768x1366)"
+   },
+   "per_frame_crop_start": [
+    0,
+    768,
+    330,
+    860
+   ],
+   "per_frame_crop_end": [
+    6,
+    762,
+    328,
+    850
+   ],
+   "ping_pong": false,
+   "flip": false,
+   "hold": false,
+   "scene_page_window": [
+    26.21,
+    28.04
+   ]
+  },
+  {
+   "scene": "S6 shot12",
+   "clip": "site/clips/shot12.webm",
+   "t0": 0.15,
+   "t1": 3.08,
+   "crop": {
+    "x": 0,
+    "y": 412,
+    "w": 768,
+    "h": 540,
+    "note": "union over the shown window, clip px (768x1366)"
+   },
+   "per_frame_crop_start": [
+    0,
+    768,
+    412,
+    952
+   ],
+   "per_frame_crop_end": [
+    0,
+    768,
+    412,
+    952
+   ],
+   "ping_pong": false,
+   "flip": false,
+   "hold": false,
+   "scene_page_window": [
+    27.99,
+    31.24
+   ]
+  },
+  {
+   "scene": "S9 shot15 (whole scene-9 slit; shot14 dropped)",
+   "clip": "site/clips/shot15.webm",
+   "t0": 1.0,
+   "t1": 5.8,
+   "crop": {
+    "x": 0,
+    "y": 599,
+    "w": 768,
+    "h": 631,
+    "note": "union over the window; camera follows the point, 336 px tall, dot kept at slit y 170"
+   },
+   "per_frame_crop_start": [
+    0,
+    768,
+    894,
+    1230
+   ],
+   "per_frame_crop_end": [
+    0,
+    768,
+    599,
+    935
+   ],
+   "ping_pong": false,
+   "flip": false,
+   "hold": false,
+   "scene_page_window": [
+    41.03,
+    46.02
+   ],
+   "rate": "0.96x (ct = 1.0 + 0.96*(t-A))"
+  },
+  {
+   "scene": "S10 shot20 (faces only)",
+   "clip": "site/clips/shot20.webm",
+   "t0": 0.3,
+   "t1": 3.3,
+   "crop": {
+    "x": 82,
+    "y": 220,
+    "w": 625,
+    "h": 636,
+    "note": "union over the shown window, clip px (768x1366); bottom edge (y+h) is the lowest shown line: the hand/phone/shirt are below it"
+   },
+   "ping_pong": true,
+   "pp_range": [
+    0.3,
+    3.3
+   ],
+   "flip": false,
+   "hold": false,
+   "bottom_edge_clip_y": {
+    "ct_0.3": 866,
+    "ct_1.3": 810,
+    "ct_3.3": 784,
+    "note": "early +10 px; later limited by the phone top edge"
+   }
+  },
+  {
+   "scene": "S11 end card",
+   "clip": "site/clips/shot01.webm",
+   "t0": 0.1,
+   "t1": 5.68,
+   "crop": {
+    "x": 85,
+    "y": 192,
+    "w": 668,
+    "h": 440,
+    "note": "union over the shown window, clip px (768x1366)"
+   },
+   "per_frame_crop_start": [
+    0,
+    768,
+    192,
+    632
+   ],
+   "per_frame_crop_end": [
+    85,
+    753,
+    206,
+    589
+   ],
+   "ping_pong": true,
+   "flip": false,
+   "hold": false,
+   "scene_page_window": [
+    51.81,
+    60.0
+   ],
+   "pp_range": [
+    0.1,
+    5.7
+   ]
+  }
+ ]
+}

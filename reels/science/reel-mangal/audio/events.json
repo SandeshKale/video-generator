@@ -1,0 +1,386 @@
+[
+ {
+  "id": "g1-blip1",
+  "group": "g1",
+  "anchor": "group start",
+  "t": 0.12,
+  "kind": "radar blip (soft)",
+  "page": "rooftop sky scan / the dot is a faint hint"
+ },
+ {
+  "id": "g1-blip2",
+  "group": "g1",
+  "anchor": "बिंदु",
+  "t": 1.754,
+  "kind": "radar blip",
+  "page": "the red dot becomes visible in the slit"
+ },
+ {
+  "id": "g1-nahi",
+  "group": "g1",
+  "anchor": "नहीं",
+  "t": 2.656,
+  "kind": "low strike",
+  "page": "\"सितारा नहीं\": the star label is crossed out"
+ },
+ {
+  "id": "g1-lock",
+  "group": "g1",
+  "anchor": "मंगल",
+  "t": 3.608,
+  "kind": "LOCK: click + rising bell + radar ping + sub swell",
+  "page": "lock ring snaps onto the red dot (spring), headline \"तारा नहीं. मंगल.\""
+ },
+ {
+  "id": "g2-19",
+  "group": "g2",
+  "anchor": "19",
+  "t": 5.22,
+  "kind": "date tick",
+  "page": "\"19 फ़रवरी\" date stamp lands"
+ },
+ {
+  "id": "g2-सूर्य",
+  "group": "g2",
+  "anchor": "सूर्य",
+  "t": 6.051,
+  "kind": "glass note (piece appears)",
+  "page": "Sun disc appears"
+ },
+ {
+  "id": "g2-पृथ्वी",
+  "group": "g2",
+  "anchor": "पृथ्वी",
+  "t": 6.392,
+  "kind": "glass note (piece appears)",
+  "page": "Earth disc appears on the diagram"
+ },
+ {
+  "id": "g2-मंगल",
+  "group": "g2",
+  "anchor": "मंगल",
+  "t": 6.881,
+  "kind": "glass note (piece appears)",
+  "page": "Mars disc appears (rust)"
+ },
+ {
+  "id": "g2-seedh",
+  "group": "g2",
+  "anchor": "सीध",
+  "t": 7.272,
+  "kind": "snap click + glass",
+  "page": "the three bodies lock onto one straight line"
+ },
+ {
+  "id": "g2-raat",
+  "group": "g2",
+  "anchor": "रातभर",
+  "t": 9.576,
+  "kind": "low glass note",
+  "page": "sky arc sweeps through the night / star-trail sweep"
+ },
+ {
+  "id": "g2-uge",
+  "group": "g2",
+  "anchor": "उगेगा",
+  "t": 9.684,
+  "kind": "soft rising swell (ends at the rise)",
+  "page": "Mars rise marker climbs at the ENE horizon (18:05 IST)"
+ },
+ {
+  "id": "g3-sawaal",
+  "group": "g3",
+  "anchor": "सवाल",
+  "t": 11.328,
+  "kind": "two-note question (unresolved)",
+  "page": "question headline \"कितनी दूर?\" appears"
+ },
+ {
+  "id": "g3-door",
+  "group": "g3",
+  "anchor": "दूर",
+  "t": 12.454,
+  "kind": "stretch whoosh (soft)",
+  "page": "Earth→Mars true-length lane draws across"
+ },
+ {
+  "id": "g3-odo",
+  "group": "g3",
+  "anchor": "लगभग … किलोमीटर",
+  "t": 13.72,
+  "kind": "tick roll (26 ticks, ends on landing bell at \"किलोमीटर\")",
+  "page": "km odometer rolls to 10,14,15,244 and lands at t=14.81"
+ },
+ {
+  "id": "g3-moon",
+  "group": "g3",
+  "anchor": "after \"किलोमीटर\"",
+  "t": 15.38,
+  "kind": "quiet 10-tick row (soft)",
+  "page": "264 Moon-distance tick row runs along the lane"
+ },
+ {
+  "id": "g4-engine",
+  "group": "g4",
+  "anchor": "मोटरसाइकिल",
+  "t": 16.667,
+  "kind": "bike engine pulse (16ths @ 72 bpm), rev-up then steady, fades out through g5 start",
+  "page": "motorcycle appears on the road at \"मोटरसाइकिल\"; engine fully gone by t=21.55"
+ },
+ {
+  "id": "g4-60",
+  "group": "g4",
+  "anchor": "60",
+  "t": 17.349,
+  "kind": "speed-tag tick",
+  "page": "\"60 km/h\" speed tag pops"
+ },
+ {
+  "id": "g4-mars",
+  "group": "g4",
+  "anchor": "मंगल की ओर",
+  "t": 19.846,
+  "kind": "forward whoosh (soft)",
+  "page": "arrow / road points toward Mars"
+ },
+ {
+  "id": "g5-193",
+  "group": "g5",
+  "anchor": "तक़रीबन … 193",
+  "t": 21.25,
+  "kind": "tick roll ends on bell+thump at the end of \"193\"",
+  "page": "year odometer 2027→2220 rolls; \"193\" lands at t=22.43"
+ },
+ {
+  "id": "g5-2220",
+  "group": "g5",
+  "anchor": "साल 2220",
+  "t": 24.725,
+  "kind": "short roll + low bell",
+  "page": "\"2220\" year lands on the odometer"
+ },
+ {
+  "id": "g6-sweep",
+  "group": "g6",
+  "anchor": "light dot departs",
+  "t": 26.386,
+  "kind": "light-speed rising sweep",
+  "page": "light dot leaves Earth on the true-scale lane at \"रोशनी\" (printed ×204 time compression), arrives at t=28.04 (1.66 s run)"
+ },
+ {
+  "id": "g6-5min",
+  "group": "g6",
+  "anchor": "5 मिनट 38 सेकंड",
+  "t": 26.704,
+  "kind": "bright bell",
+  "page": "clock 5:38 starts / \"5 मिनट 38 सेकंड\" readout"
+ },
+ {
+  "id": "g6-hole",
+  "group": "g6",
+  "anchor": "before impact",
+  "t": 27.642,
+  "kind": "0.4 s silence in bed and sweep",
+  "page": "dot is in its last stretch before Mars; page keeps motion going"
+ },
+ {
+  "id": "g6-impact",
+  "group": "g6",
+  "anchor": "end of \"सेकंड\"",
+  "t": 28.042,
+  "kind": "single clean impact (after a 0.4 s hole in the whole bed)",
+  "page": "light dot reaches Mars (flash), clock reads 5:38"
+ },
+ {
+  "id": "g6-purana",
+  "group": "g6",
+  "anchor": "पुराना",
+  "t": 29.872,
+  "kind": "reversed glass swell (soft)",
+  "page": "Mars appears 5 minutes old: `−5:38` tag"
+ },
+ {
+  "id": "g7-honest",
+  "group": "g7",
+  "anchor": "यह (sentence start)",
+  "t": 31.28,
+  "kind": "low marimba note",
+  "page": "tone shifts to the honest caveat; bar chart frame appears"
+ },
+ {
+  "id": "g7-bar2018",
+  "group": "g7",
+  "anchor": "रिकॉर्ड",
+  "t": 31.626,
+  "kind": "bar-grow tick set (8 ticks)",
+  "page": "bar 2018 grows on this word"
+ },
+ {
+  "id": "g7-bar2025",
+  "group": "g7",
+  "anchor": "नज़दीकी",
+  "t": 32.022,
+  "kind": "bar-grow tick set (8 ticks)",
+  "page": "bar 2025 grows on this word"
+ },
+ {
+  "id": "g7-bar2027",
+  "group": "g7",
+  "anchor": "नहीं",
+  "t": 32.418,
+  "kind": "bar-grow tick set (8 ticks)",
+  "page": "bar 2027 grows on this word"
+ },
+ {
+  "id": "g7-bar2003",
+  "group": "g7",
+  "anchor": "2003",
+  "t": 32.975,
+  "kind": "bar-grow tick set (4 ticks)",
+  "page": "bar 2003 grows on this word (2003 = about half the others)"
+ },
+ {
+  "id": "g7-half",
+  "group": "g7",
+  "anchor": "आधी",
+  "t": 34.608,
+  "kind": "descending two-note",
+  "page": "ratio mark (≈1.8× closer) on the 2003 bar"
+ },
+ {
+  "id": "g8-straight",
+  "group": "g8",
+  "anchor": "सीधे",
+  "t": 36.527,
+  "kind": "thin tick",
+  "page": "straight dashed line to Mars drawn"
+ },
+ {
+  "id": "g8-curve",
+  "group": "g8",
+  "anchor": "घुमावदार",
+  "t": 37.053,
+  "kind": "curved-path whoosh (soft, L→R, 1.3 s)",
+  "page": "real transfer path curves out and in"
+ },
+ {
+  "id": "g8-yaan",
+  "group": "g8",
+  "anchor": "मंगलयान",
+  "t": 38.564,
+  "kind": "three-note chime",
+  "page": "Mangalyaan label + dates 5 Nov 2013 → 24 Sep 2014 on the path"
+ },
+ {
+  "id": "g8-10m",
+  "group": "g8",
+  "anchor": "10 महीने",
+  "t": 39.097,
+  "kind": "three clock ticks",
+  "page": "\"10 months\" tag on the path"
+ },
+ {
+  "id": "g9-east",
+  "group": "g9",
+  "anchor": "पूर्व",
+  "t": 42.09,
+  "kind": "compass glass note (left)",
+  "page": "sky chart: east horizon marker"
+ },
+ {
+  "id": "g9-jupiter",
+  "group": "g9",
+  "anchor": "बृहस्पति",
+  "t": 43.008,
+  "kind": "warm low bell",
+  "page": "Jupiter (brighter dot) highlighted on the chart"
+ },
+ {
+  "id": "g9-orange",
+  "group": "g9",
+  "anchor": "नारंगी",
+  "t": 43.823,
+  "kind": "radar blip",
+  "page": "orange dot highlighted"
+ },
+ {
+  "id": "g9-lock",
+  "group": "g9",
+  "anchor": "वही मंगल है (मंगल)",
+  "t": 44.741,
+  "kind": "LOCK again (callback to g1)",
+  "page": "reticle locks on Mars in the sky chart"
+ },
+ {
+  "id": "g10-roof",
+  "group": "g10",
+  "anchor": "छत",
+  "t": 46.301,
+  "kind": "warm kalimba motif D F A D",
+  "page": "chai clip / rooftop; warm tone for the family on the roof"
+ },
+ {
+  "id": "g10-comment",
+  "group": "g10",
+  "anchor": "कमेंट",
+  "t": 47.648,
+  "kind": "pop tick",
+  "page": "comment prompt chip pops in"
+ },
+ {
+  "id": "g10-send",
+  "group": "g10",
+  "anchor": "भेजिए",
+  "t": 50.553,
+  "kind": "send whoosh (soft, rising)",
+  "page": "prompt chip flies off / share arrow"
+ },
+ {
+  "id": "g11-like",
+  "group": "g11",
+  "anchor": "लाइक",
+  "t": 51.85,
+  "kind": "click + glass ping (LIKE)",
+  "page": "LIKE button pops on the end card"
+ },
+ {
+  "id": "g11-share",
+  "group": "g11",
+  "anchor": "शेयर",
+  "t": 52.338,
+  "kind": "click + glass ping (SHARE)",
+  "page": "SHARE button pops on the end card"
+ },
+ {
+  "id": "g11-subscribe",
+  "group": "g11",
+  "anchor": "सब्सक्राइब",
+  "t": 52.721,
+  "kind": "click + glass ping (SUBSCRIBE)",
+  "page": "SUBSCRIBE button pops on the end card"
+ },
+ {
+  "id": "g11-handle",
+  "group": "g11",
+  "anchor": "nerdlogic.co",
+  "t": 53.537,
+  "kind": "(no cue; the motif waits for the last word)",
+  "page": "handle chip is already on the end card"
+ },
+ {
+  "id": "g11-outro",
+  "group": "g11",
+  "anchor": "after last word",
+  "t": 55.153,
+  "kind": "bright resolved outro motif (D major) + sub",
+  "page": "end card holds; last visual pulse; page may fade the loop-echo here"
+ },
+ {
+  "id": "g11-sting",
+  "group": "g11",
+  "anchor": "closing sting (60 s − 2.6)",
+  "t": 57.4,
+  "kind": "D-major chord hit + sub boom",
+  "page": "end card final beat: a last pulse / settle on the end card (any change is optional)"
+ }
+]

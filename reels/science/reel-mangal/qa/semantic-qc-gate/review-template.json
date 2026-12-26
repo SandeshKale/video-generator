@@ -1,0 +1,453 @@
+{
+ "01_S1_shot01_0.0-5.2.mp4": {
+  "reviewer": "",
+  "sha256": "6fdff7586f0a597c2fef33edada9ab8d0e5c09d64512d2112cd062f4c91dbac8",
+  "items": {
+   "warped_face_hands": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "02_S2_shot02_1.2-4.8.mp4": {
+  "reviewer": "",
+  "sha256": "015068db9ee21e775c9eeb8c48c9103aa9a27383c8375ae326ba7cea380739ed",
+  "items": {
+   "warped_face_hands": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "03_S2_shot05_0.3-1.7.mp4": {
+  "reviewer": "",
+  "sha256": "1b95acb29564bce17e66dcc234afadaaf37eb40a04e0ab1817126ece1e6daba2",
+  "items": {
+   "warped_face_hands": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "04_S3_shot03_0.0-3.0.mp4": {
+  "reviewer": "",
+  "sha256": "181b576a4ef279f075957441edd6abbd81ef644a0375dedb128bd9fa0f5226d9",
+  "items": {
+   "warped_face_hands": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "05_S4_shot07_0.4-5.4.mp4": {
+  "reviewer": "",
+  "sha256": "1f795e749edb9ba63694c916a96afbedd6c7f74bb7d89d849bd8512ceda3428d",
+  "items": {
+   "warped_face_hands": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "06_S6_shot09_0.0-1.3.mp4": {
+  "reviewer": "",
+  "sha256": "309b2e756d837201ef09023e6d023f4df681962770f0ceda6129fcf5babda56b",
+  "items": {
+   "warped_face_hands": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "07_S6_shot12_0.1-3.1.mp4": {
+  "reviewer": "",
+  "sha256": "f424fc5012dcc98c476b6fc5e8d448d4aa5f96572647e2ce609b9c7543c67e56",
+  "items": {
+   "warped_face_hands": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "08_S9_shot14_0.0-1.0.mp4": {
+  "reviewer": "",
+  "sha256": "4bc6c6e9d820e508591b7d021255aeb223bc8699674492d4035b34de177c05b8",
+  "items": {
+   "warped_face_hands": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "09_S9_shot15_4.2-5.8.mp4": {
+  "reviewer": "",
+  "sha256": "fd5c95a011b459619d127652a8a2dd9d97cc1501fb2104aaf60d4bd9d149444e",
+  "items": {
+   "warped_face_hands": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "10_S10_shot20_0.3-3.3.mp4": {
+  "reviewer": "",
+  "sha256": "0c14adc09d16e4f97e13da49881936be5b897834d18059bf6124a8670ec7109e",
+  "items": {
+   "warped_face_hands": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   }
+  }
+ },
+ "11_S11_shot01_0.1-5.7.mp4": {
+  "reviewer": "",
+  "sha256": "483b38c1a11af6bef0c13b47722bc33dcdbcfcfff6fd79bbc98fe55693c51357",
+  "items": {
+   "warped_face_hands": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "floating_feet": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "contact_shadows": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "physics": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "likeness_logo_text": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "ultrarealism": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   },
+   "temporal_morphing": {
+    "ok": null,
+    "na": false,
+    "note": ""
+   }
+  }
+ }
+}

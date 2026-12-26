@@ -1,0 +1,97 @@
+Mars reel sky check  (all values COMPUTED, not measured)
+Engine A: JPL DE421 (de421 2008.1, jplephem) + ERFA atco13 | Engine B: PyEphem 4.2.1
+Observer: New Delhi 28.6139 N 77.2090 E, 0 m; refraction 1013.25 hPa 15 C; UT1-UTC = 0
+
+=== 19:00 IST (13:30 UTC)  apparent (refracted) alt/az; az from N through E
+object          alt      az    mag |   altPE    azPE  magPE |   dAlt    dAz   dMag    dAng
+Mars          11.21   78.46  -1.28 |   11.21   78.46  -1.12 |  -0.00  -0.00  -0.16   0.000
+Jupiter       20.64   83.06  -2.55 |   20.64   83.06  -2.39 |  -0.00  -0.00  -0.16   0.000
+Moon          29.41   84.55 -12.22 |   29.41   84.55 -12.36 |   0.00   0.00   0.14   0.001
+Regulus       11.37   82.57   1.36 |   11.37   82.57   1.36 |   0.00  -0.00   0.00   0.000
+Pollux        48.23   78.99   1.16 |   48.23   78.99   1.16 |  -0.00   0.00   0.00   0.000
+Castor        51.18   73.72   1.58 |   51.18   73.72   1.58 |  -0.00   0.00   0.00   0.000
+Procyon       40.42  109.27   0.40 |   40.42  109.27   0.40 |  -0.00  -0.00   0.00   0.000
+Sirius        34.78  141.10  -1.44 |   34.78  141.10  -1.44 |  -0.00  -0.00   0.00   0.000
+Betelgeuse    61.51  134.19   0.45 |   61.51  134.19   0.45 |  -0.00  -0.00   0.00   0.000
+Capella       70.67   22.90   0.08 |   70.67   22.90   0.08 |  -0.00   0.00   0.00   0.000
+Arcturus     -31.58   39.30  -0.05 |  -31.71   39.30  -0.05 |   0.13   0.00   0.00   0.126
+Aldebaran     77.95  178.21   0.87 |   77.95  178.21   0.87 |  -0.00  -0.00   0.00   0.000
+Rigel         51.99  163.83   0.18 |   51.99  163.83   0.18 |  -0.00  -0.00   0.00   0.000
+Spica        -42.55   78.53   0.98 |  -42.64   78.53   0.98 |   0.09  -0.00   0.00   0.087
+  (stars below the horizon at this time are omitted from the file: Arcturus, Spica)
+
+=== 21:00 IST (15:30 UTC)  apparent (refracted) alt/az; az from N through E
+object          alt      az    mag |   altPE    azPE  magPE |   dAlt    dAz   dMag    dAng
+Mars          37.44   92.14  -1.28 |   37.44   92.14  -1.12 |  -0.00  -0.00  -0.16   0.000
+Jupiter       46.96   97.87  -2.55 |   46.96   97.87  -2.39 |  -0.00  -0.00  -0.16   0.000
+Moon          54.77  100.16 -12.25 |   54.76  100.16 -12.39 |   0.00   0.00   0.14   0.001
+Regulus       37.65   97.22   1.36 |   37.65   97.22   1.36 |  -0.00  -0.00   0.00   0.000
+Pollux        74.43   88.17   1.16 |   74.43   88.17   1.16 |  -0.00  -0.00   0.00   0.000
+Castor        76.64   72.38   1.58 |   76.64   72.38   1.58 |  -0.00   0.00   0.00   0.000
+Procyon       62.01  143.91   0.40 |   62.01  143.91   0.40 |  -0.00  -0.00   0.00   0.000
+Sirius        44.58  176.61  -1.44 |   44.58  176.61  -1.44 |  -0.00  -0.00   0.00   0.000
+Betelgeuse    66.84  205.68   0.45 |   66.84  205.68   0.45 |  -0.00  -0.00   0.00   0.000
+Capella       66.88  324.08   0.08 |   66.88  324.08   0.08 |  -0.00   0.00   0.00   0.000
+Arcturus     -11.17   60.77  -0.05 |  -11.34   60.77  -0.05 |   0.17   0.00   0.00   0.172
+Aldebaran     60.18  252.63   0.87 |   60.18  252.63   0.87 |  -0.00  -0.00   0.00   0.000
+Rigel         48.43  210.83   0.18 |   48.43  210.83   0.18 |  -0.00  -0.00   0.00   0.000
+Spica        -16.19   94.16   0.98 |  -16.36   94.16   0.98 |   0.16  -0.00   0.00   0.165
+  (stars below the horizon at this time are omitted from the file: Arcturus, Spica)
+
+Separations at 21:00 IST (A: unrefracted topocentric; B: PyEphem alt/az, refracted):
+  marsJupiter  A 10.43 deg   B 10.42 deg   diff 0.006
+  marsMoon     A 18.18 deg   B 18.17 deg   diff 0.011
+  marsRegulus  A 4.04 deg   B 4.04 deg   diff 0.001
+Moon: illuminated fraction 0.9746 (PyEphem 97.46%), phase angle 18.33 deg, elongation 161.62 deg, distance 361108 km, mag -12.25 (Allen) vs PyEphem -12.39
+mars: mag -1.28 (Mallama&Hilton 2018), phase angle 2.65 deg, r_sun 1.6652 AU, d_earth 0.6779 AU
+jupiter: mag -2.55 (Mallama&Hilton 2018), phase angle 1.82 deg, r_sun 5.3504 AU, d_earth 4.3739 AU
+
+=== 23:00 IST (17:30 UTC)  apparent (refracted) alt/az; az from N through E
+object          alt      az    mag |   altPE    azPE  magPE |   dAlt    dAz   dMag    dAng
+Mars          63.18  114.16  -1.28 |   63.18  114.16  -1.12 |  -0.00  -0.00  -0.16   0.000
+Jupiter       71.30  131.27  -2.55 |   71.30  131.27  -2.39 |  -0.00  -0.00  -0.16   0.000
+Moon          76.73  148.25 -12.28 |   76.73  148.25 -12.42 |   0.00   0.00   0.14   0.001
+Regulus       62.54  122.89   1.36 |   62.54  122.89   1.36 |  -0.00  -0.00   0.00   0.000
+Pollux        79.07  269.53   1.16 |   79.07  269.53   1.16 |   0.00   0.00   0.00   0.000
+Castor        76.61  287.60   1.58 |   76.61  287.60   1.58 |   0.00   0.00   0.00   0.000
+Procyon       63.07  212.03   0.40 |   63.07  212.03   0.40 |  -0.00  -0.00   0.00   0.000
+Sirius        37.40  213.88  -1.44 |   37.40  213.88  -1.44 |  -0.00  -0.00   0.00   0.000
+Betelgeuse    46.80  248.53   0.45 |   46.80  248.53   0.45 |  -0.00  -0.00   0.00   0.000
+Capella       47.81  308.23   0.08 |   47.81  308.23   0.08 |  -0.00   0.00   0.00   0.000
+Arcturus      13.21   75.28  -0.05 |   13.21   75.28  -0.05 |  -0.00   0.00   0.00   0.000
+Aldebaran     34.09  271.33   0.87 |   34.09  271.33   0.87 |  -0.00   0.00   0.00   0.000
+Rigel         29.26  240.60   0.18 |   29.26  240.60   0.18 |  -0.00  -0.00   0.00   0.000
+Spica          9.58  108.51   0.98 |    9.58  108.51   0.98 |  -0.00  -0.00   0.00   0.000
+  (stars below the horizon at this time are omitted from the file: none)
+
+Mars rise (geometric alt -0.5667): Fri 19 Feb 2027 18:05:06 IST  az 72.1   [PyEphem Fri 19 Feb 2027 18:05:07 IST, diff -1 s]
+Mars culmination: Sat 20 Feb 2027 00:40:46 IST  alt 76.8 az 180.0   [PyEphem Sat 20 Feb 2027 00:40:44 IST, diff 2 s]
+Mars altitude at 21:00 IST: 37.4 deg
+
+Opposition 2027 (ecliptic longitude diff = 180, geometric): 2027-02-19 15:43:10 UTC = Fri 19 Feb 2027 21:13 IST ; distance 101417363 km (0.6779 AU)
+Closest approach 2027: 2027-02-20 00:12:53 UTC = Sat 20 Feb 2027 05:42 IST ; distance 101415244 km = 10.142 crore km (0.6779 AU); light time 338.3 s
+
+year   date UTC             km               crore      AU        x/2027    | PyEphem km  diff km
+2003   2003-08-27 09:51     55758006         5.576      0.3727    1.819     | 55762524     -4518
+2018   2018-07-31 07:49     57589633         5.759      0.3850    1.761     | 57592343     -2710
+2025   2025-01-12 13:37     96084100         9.608      0.6423    1.055     | 96089594     -5494
+2027   2027-02-20 00:12     101415244        10.142     0.6779    1.000     | 101408966    6278
+(2018-07-27 12:00 UTC itself, the opposition day: 57744283 km; the true minimum is on 2018-07-31)
+ratioTo2027 = distance in 2027 / distance in that year ("2027 is N times farther"). Dates are the true minimum-distance days.
+
+  2003: Mars at 5.58 crore km  | Earth-Moon distances: 145 | light 186 s = 3.10 min
+  2018: Mars at 5.76 crore km  | Earth-Moon distances: 150 | light 192 s = 3.20 min
+  2025: Mars at 9.61 crore km  | Earth-Moon distances: 250 | light 321 s = 5.34 min
+  2027: Mars at 10.14 crore km  | Earth-Moon distances: 264 | light 338 s = 5.64 min
+
+MAX ENGINE DISAGREEMENT (A = DE421+ERFA vs B = PyEphem), objects above the horizon, snapshots 19/21/23 IST:
+  altitude  0.001 deg
+  azimuth   0.001 deg (x cos alt)
+  (stars below the horizon excluded; ERFA refraction is not valid right at the horizon, so alt < ~5 deg is less certain)
+  on-sky    0.011 deg (great circle between the two alt/az directions, incl. separations)
+  magnitude 0.16
+  Moon illuminated % 0.00
+  Mars rise/transit time 1 s / 2 s
+  Mars-Earth distance (DE421 geometric vs PyEphem) 6278 km
+
+wrote /home/user/video-generator/reels/science/reel-mangal/site/skychart.js

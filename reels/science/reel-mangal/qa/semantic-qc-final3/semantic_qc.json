@@ -1,0 +1,440 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-23T14:32:05Z",
+ "out_dir": "reels/science/reel-mangal/qa/semantic-qc-final3",
+ "summary": {
+  "clips": 4,
+  "PASS": 4,
+  "RE-ROLL": 0,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "f9_endcard_slit_53-59.5.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/mangal/derivedfinal3/f9_endcard_slit_53-59.5.mp4",
+   "sha256": "afc152f8a75d57eef0a9010c0eeffad6be2d7b65cc9086e830226fcd8d16036f",
+   "duration_s": 6.5,
+   "fps": 30.0,
+   "width": 780,
+   "height": 360,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "780x360, 30.00 fps, 6.50 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.86/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.86,
+    "median_diff": 0.85,
+    "fastest_second": {
+     "start_s": 2.42,
+     "end_s": 3.42,
+     "mean_diff": 0.93
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_endcard_slit_53-59.5/start.png",
+    "mid": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_endcard_slit_53-59.5/mid.png",
+    "end": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_endcard_slit_53-59.5/end.png",
+    "fast": [
+     "reels/science/reel-mangal/qa/semantic-qc-final3/f9_endcard_slit_53-59.5/fast_1.png",
+     "reels/science/reel-mangal/qa/semantic-qc-final3/f9_endcard_slit_53-59.5/fast_2.png",
+     "reels/science/reel-mangal/qa/semantic-qc-final3/f9_endcard_slit_53-59.5/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.42,
+     3.42
+    ]
+   },
+   "contact_sheet": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_endcard_slit_53-59.5/contact-sheet.png",
+   "review_prompt": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_endcard_slit_53-59.5/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "No people in this window."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "Sky only."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "Sky only."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Marker is a steady point with a drifting dashed ring (loop echo); sampled every 0.67 s it stays one point of constant size, no second point and no growth."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "Page graphics only; no text or logos in the footage."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Very dark, dimmed, slightly noisy sky with a few stars; a faint blocky texture is visible at 1:1 in the darkest regions (compression/denoise) but nothing patch-like around the dot; fine behind the roundel at phone size."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Start 0.08, mid 3.25, end 6.38 s show the same sky/star pattern and ring position (slow push-in); no cut, no change in object count."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "f9_hook_slit_0-5.2.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/mangal/derivedfinal3/f9_hook_slit_0-5.2.mp4",
+   "sha256": "8bdb6f75f69c898131c189b20367aa354e2a851f9bb59162b745099492f10762",
+   "duration_s": 5.2,
+   "fps": 30.0,
+   "width": 690,
+   "height": 824,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "690x824, 30.00 fps, 5.20 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 1.92/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 1.92,
+    "median_diff": 0.79,
+    "fastest_second": {
+     "start_s": 1.42,
+     "end_s": 2.42,
+     "mean_diff": 4.79
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_hook_slit_0-5.2/start.png",
+    "mid": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_hook_slit_0-5.2/mid.png",
+    "end": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_hook_slit_0-5.2/end.png",
+    "fast": [
+     "reels/science/reel-mangal/qa/semantic-qc-final3/f9_hook_slit_0-5.2/fast_1.png",
+     "reels/science/reel-mangal/qa/semantic-qc-final3/f9_hook_slit_0-5.2/fast_2.png",
+     "reels/science/reel-mangal/qa/semantic-qc-final3/f9_hook_slit_0-5.2/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.42,
+     2.42
+    ]
+   },
+   "contact_sheet": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_hook_slit_0-5.2/contact-sheet.png",
+   "review_prompt": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_hook_slit_0-5.2/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Only a back-lit silhouette of a boy with a raised pointing arm at the bottom (1.47-5.08 s); outline stable, no face or finger detail to warp."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "Silhouette is cropped at the chest; no feet or ground in the window."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "Night sky with silhouette only; no surface contact visible."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Single constant red marker: dot is steady, ring contracts from large to lock size (0.1-1.8 s) and snaps at ~1.75 s with a 2-frame grey arch flash that is the intended lock snap; no second point, marker never grows into an orb, 8 px core / 26 px glow reads as a star-sized point."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "Page text only (headline, 'लाल बिंदु' then 'मंगल · ग्रह'); no AI-generated lettering, logos or watermarks inside the sky patch."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Dimmed, softly blurred starfield with faint texture and grain; marker sits on a feathered local patch with no visible seam or blob at 1:1. Still a soft 480p-origin sky, acceptable."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Start, mid and end show the same sky and same silhouette pose; no cut inside the clip (the narrow slit at 5.08 s is the page's shutter transition)."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "f9_scene9_slit_41-46.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/mangal/derivedfinal3/f9_scene9_slit_41-46.mp4",
+   "sha256": "d009e244f53754343a7b7f21ec5505fdb2c197a983a7dd59580a48eaaca2a27e",
+   "duration_s": 5.0,
+   "fps": 30.0,
+   "width": 770,
+   "height": 310,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "770x310, 30.00 fps, 5.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 2.65/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 2.65,
+    "median_diff": 1.96,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 4.86
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_scene9_slit_41-46/start.png",
+    "mid": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_scene9_slit_41-46/mid.png",
+    "end": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_scene9_slit_41-46/end.png",
+    "fast": [
+     "reels/science/reel-mangal/qa/semantic-qc-final3/f9_scene9_slit_41-46/fast_1.png",
+     "reels/science/reel-mangal/qa/semantic-qc-final3/f9_scene9_slit_41-46/fast_2.png",
+     "reels/science/reel-mangal/qa/semantic-qc-final3/f9_scene9_slit_41-46/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_scene9_slit_41-46/contact-sheet.png",
+   "review_prompt": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_scene9_slit_41-46/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "No people in this window."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "No people or animals; only a distant dark hill ridge, which stays fixed at the bottom edge."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "Sky and distant silhouetted ridge only."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Red marker holds one position, a steady star-sized point (~0.5-3.5 s) then a lock ring appears around it (~3.5-4.9 s); sky and ridge are stable; no second point, no growth, no reversed motion."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "Only the page's 'AI वीडियो' tag; no legible or gibberish text in the footage."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Dimmed warm-dusk sky with star grain and a hill ridge; reads as long-exposure night footage; patch around the dot has no visible seam or blob at 1:1."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Frames 0.5, 0.92, 2.5, 4.88 s show the same sky, ridge and dot position; star pattern stable."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "f9_selfie_slit_46-51.8.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/mangal/derivedfinal3/f9_selfie_slit_46-51.8.mp4",
+   "sha256": "3dfc89770c7aeba290a33397eb3dfe2fd5a31f1919ddd5849e2e72c8665553b4",
+   "duration_s": 5.8,
+   "fps": 30.0,
+   "width": 770,
+   "height": 690,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "770x690, 30.00 fps, 5.80 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 7.34/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "hard_jump",
+     "level": "warn",
+     "ok": false,
+     "detail": "abrupt frame jump(s) at 5.75 s: possible cut or morph inside the clip, inspect START/MID/END"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 7.34,
+    "median_diff": 5.8,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 10.38
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": [
+     {
+      "t_s": 5.75,
+      "diff": 57.3
+     }
+    ]
+   },
+   "frames": {
+    "start": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_selfie_slit_46-51.8/start.png",
+    "mid": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_selfie_slit_46-51.8/mid.png",
+    "end": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_selfie_slit_46-51.8/end.png",
+    "fast": [
+     "reels/science/reel-mangal/qa/semantic-qc-final3/f9_selfie_slit_46-51.8/fast_1.png",
+     "reels/science/reel-mangal/qa/semantic-qc-final3/f9_selfie_slit_46-51.8/fast_2.png",
+     "reels/science/reel-mangal/qa/semantic-qc-final3/f9_selfie_slit_46-51.8/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_selfie_slit_46-51.8/contact-sheet.png",
+   "review_prompt": "reels/science/reel-mangal/qa/semantic-qc-final3/f9_selfie_slit_46-51.8/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Faces-only crop, two young men. At 0.5, 0.92, 2.9, 5.68 s eyes, brows, mouths, ears and hairlines are symmetric and stable; no hands in frame. Right-hand face tilts and opens mouth naturally."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "Faces-only crop; no feet or ground contact visible. Water tank and parapet stay fixed."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Warm window light from the left and sodium street lights agree across the frame; faces lit from the same warm side; parapet/tank plausible."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Ping-pong 0.3-3.3 s forward then back: the motion is small head sway and a head tilt, plausible in reverse; nothing falls or reverses implausibly."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "Page's 'AI वीडियो' tag only; no signs, logos or lettering in the scene; generic faces, no identifiable real person."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Grain, desaturated skin, unsharp and vignette give visible pore-level texture; skin is still slightly soft/airbrushed on the right face at 1:1 (AI origin), but not waxy at phone size. Residual softness only, not a break."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Same two people, same clothes (green tee, grey tee), same tank, plants and lights at start/mid/end; the left-edge door and clothes drift with camera motion, no object appears or vanishes."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+Hindi Instagram caption: 663 chars (limit 300-700) OK
+  hashtags in it: 5 (must be 5) OK: ['#Mars', '#Stargazing', '#Astronomy', '#MarsOpposition', '#nerdlogic']
+English caption: 1243 chars (no limit; Instagram max 2200) OK
+Facebook caption: 224 chars incl. hashtags (limit < 250) OK; hashtags ['#Mars', '#nerdlogic']
+YouTube title: 62 chars (limit <= 70) OK
+YouTube description: 900 chars (limit 5000); hashtags 3 (3 wanted) OK
+YouTube tags: 244 chars (limit 500) OK; 16 tags
+Alt text: 793 chars (limit 1000, target <= 900) OK
+Hashtag table: 5 tags (must be exactly 5) OK: ['#Mars', '#Stargazing', '#Astronomy', '#MarsOpposition', '#nerdlogic']
+Hashtag table equals Instagram caption tags: OK
+nerdlogic.co spelled in IG/EN/FB/YT-desc: True
+like/share/subscribe ask in IG: OK
+like/share/subscribe ask in FB: OK
+like/share/subscribe ask in YT desc: OK
+no avatar disclosure line: OK
+cover words: "तारा नहीं. मंगल!" (3) + plate "19 FEB" (2) = 5 (<= 5) OK

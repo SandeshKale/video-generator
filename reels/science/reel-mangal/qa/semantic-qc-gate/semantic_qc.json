@@ -1,0 +1,1169 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-23T09:30:36Z",
+ "out_dir": "reels/science/reel-mangal/qa/semantic-qc-gate",
+ "summary": {
+  "clips": 11,
+  "PASS": 9,
+  "RE-ROLL": 2,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "01_S1_shot01_0.0-5.2.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/mangal/derived/01_S1_shot01_0.0-5.2.mp4",
+   "sha256": "6fdff7586f0a597c2fef33edada9ab8d0e5c09d64512d2112cd062f4c91dbac8",
+   "duration_s": 5.208,
+   "fps": 24.0,
+   "width": 698,
+   "height": 844,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "698x844, 24.00 fps, 5.21 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.58/255, longest static stretch 0.25 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.58,
+    "median_diff": 0.56,
+    "fastest_second": {
+     "start_s": 3.25,
+     "end_s": 4.25,
+     "mean_diff": 0.8
+    },
+    "longest_static_s": 0.25,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-mangal/qa/semantic-qc-gate/01_S1_shot01_0.0-5.2/start.png",
+    "mid": "reels/science/reel-mangal/qa/semantic-qc-gate/01_S1_shot01_0.0-5.2/mid.png",
+    "end": "reels/science/reel-mangal/qa/semantic-qc-gate/01_S1_shot01_0.0-5.2/end.png",
+    "fast": [
+     "reels/science/reel-mangal/qa/semantic-qc-gate/01_S1_shot01_0.0-5.2/fast_1.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/01_S1_shot01_0.0-5.2/fast_2.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/01_S1_shot01_0.0-5.2/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.25,
+     4.25
+    ]
+   },
+   "contact_sheet": "reels/science/reel-mangal/qa/semantic-qc-gate/01_S1_shot01_0.0-5.2/contact-sheet.png",
+   "review_prompt": "reels/science/reel-mangal/qa/semantic-qc-gate/01_S1_shot01_0.0-5.2/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Back-view silhouette, arm and pointing hand read cleanly at 3.3/3.75/4.2 s; no faces visible."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "Boy is cropped at the waist by the frame; water tank and rooftop skyline stay grounded in the dolly."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Silhouette against twilight horizon glow; light direction consistent start/mid/end."
+     },
+     "physics": {
+      "ok": false,
+      "na": false,
+      "note": "Red dot grows from ~3 px (0.1 s) to ~20x24 px glowing orb with halo (5.0 s), ~40x in area, while neighbouring stars stay constant. A growing glowing orb rather than a star-sized point."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "No text, logo or recognisable person."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Reads as a night photo; Milky Way is dense/pristine vs 97% lit Moon (mild astronomy mismatch, page haze veil covers it); faint lattice pattern visible in the dark sky at 1:1."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Same boy, tank, skyline across start/mid/end; only the dot's size/glow changes (logged under physics)."
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Physics: gravity, momentum, optics: Red dot grows from ~3 px (0.1 s) to ~20x24 px glowing orb with halo (5.0 s), ~40x in area, while neighbouring stars stay constant. A growing glowing orb rather than a star-sized point."
+   ]
+  },
+  {
+   "clip": "02_S2_shot02_1.2-4.8.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/mangal/derived/02_S2_shot02_1.2-4.8.mp4",
+   "sha256": "015068db9ee21e775c9eeb8c48c9103aa9a27383c8375ae326ba7cea380739ed",
+   "duration_s": 3.625,
+   "fps": 24.0,
+   "width": 724,
+   "height": 526,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "724x526, 24.00 fps, 3.62 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 3.85/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 3.85,
+    "median_diff": 3.81,
+    "fastest_second": {
+     "start_s": 0.67,
+     "end_s": 1.67,
+     "mean_diff": 4.12
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-mangal/qa/semantic-qc-gate/02_S2_shot02_1.2-4.8/start.png",
+    "mid": "reels/science/reel-mangal/qa/semantic-qc-gate/02_S2_shot02_1.2-4.8/mid.png",
+    "end": "reels/science/reel-mangal/qa/semantic-qc-gate/02_S2_shot02_1.2-4.8/end.png",
+    "fast": [
+     "reels/science/reel-mangal/qa/semantic-qc-gate/02_S2_shot02_1.2-4.8/fast_1.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/02_S2_shot02_1.2-4.8/fast_2.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/02_S2_shot02_1.2-4.8/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.67,
+     1.67
+    ]
+   },
+   "contact_sheet": "reels/science/reel-mangal/qa/semantic-qc-gate/02_S2_shot02_1.2-4.8/contact-sheet.png",
+   "review_prompt": "reels/science/reel-mangal/qa/semantic-qc-gate/02_S2_shot02_1.2-4.8/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "No people; equatorial mount with counterweights in silhouette, geometry stays rigid across 0.7/1.2/1.6/3.5 s."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "Tripod legs grounded; counterweights hang on their shaft; no hovering."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Pure silhouettes against dusk gradient, warm glow low on horizon, consistent."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Counterweight swings/pans coherently with the camera move; no passing through solids."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "No legible text or logos on the mount."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Silhouette hides texture; edge detail and soft dusk gradient read as real footage (slightly soft at 1:1)."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Mount, second scope on the right and counterweights persist; no morph."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "03_S2_shot05_0.3-1.7.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/mangal/derived/03_S2_shot05_0.3-1.7.mp4",
+   "sha256": "1b95acb29564bce17e66dcc234afadaaf37eb40a04e0ab1817126ece1e6daba2",
+   "duration_s": 1.417,
+   "fps": 24.0,
+   "width": 740,
+   "height": 526,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "740x526, 24.00 fps, 1.42 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 5.06/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 5.06,
+    "median_diff": 5.06,
+    "fastest_second": {
+     "start_s": 0.17,
+     "end_s": 1.17,
+     "mean_diff": 5.06
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-mangal/qa/semantic-qc-gate/03_S2_shot05_0.3-1.7/start.png",
+    "mid": "reels/science/reel-mangal/qa/semantic-qc-gate/03_S2_shot05_0.3-1.7/mid.png",
+    "end": "reels/science/reel-mangal/qa/semantic-qc-gate/03_S2_shot05_0.3-1.7/end.png",
+    "fast": [
+     "reels/science/reel-mangal/qa/semantic-qc-gate/03_S2_shot05_0.3-1.7/fast_1.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/03_S2_shot05_0.3-1.7/fast_2.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/03_S2_shot05_0.3-1.7/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.17,
+     1.17
+    ]
+   },
+   "contact_sheet": "reels/science/reel-mangal/qa/semantic-qc-gate/03_S2_shot05_0.3-1.7/contact-sheet.png",
+   "review_prompt": "reels/science/reel-mangal/qa/semantic-qc-gate/03_S2_shot05_0.3-1.7/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "No people or animals."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "Vegetation mat and far shoreline stay put; gentle camera glide."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Warm backlight from low sun at the horizon; glints on leaves agree with it."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Leaf glints twinkle plausibly; no impossible motion in 1.4 s."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "None."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Water-hyacinth mat is slightly soft/painterly at 1:1 but passes as low-res dusk footage at phone size."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Clouds and horizon identical across start/mid/end; no flicker."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "04_S3_shot03_0.0-3.0.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/mangal/derived/04_S3_shot03_0.0-3.0.mp4",
+   "sha256": "181b576a4ef279f075957441edd6abbd81ef644a0375dedb128bd9fa0f5226d9",
+   "duration_s": 3.0,
+   "fps": 24.0,
+   "width": 720,
+   "height": 552,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "720x552, 24.00 fps, 3.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 5.33/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 5.33,
+    "median_diff": 5.49,
+    "fastest_second": {
+     "start_s": 0.5,
+     "end_s": 1.5,
+     "mean_diff": 5.94
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-mangal/qa/semantic-qc-gate/04_S3_shot03_0.0-3.0/start.png",
+    "mid": "reels/science/reel-mangal/qa/semantic-qc-gate/04_S3_shot03_0.0-3.0/mid.png",
+    "end": "reels/science/reel-mangal/qa/semantic-qc-gate/04_S3_shot03_0.0-3.0/end.png",
+    "fast": [
+     "reels/science/reel-mangal/qa/semantic-qc-gate/04_S3_shot03_0.0-3.0/fast_1.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/04_S3_shot03_0.0-3.0/fast_2.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/04_S3_shot03_0.0-3.0/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.5,
+     1.5
+    ]
+   },
+   "contact_sheet": "reels/science/reel-mangal/qa/semantic-qc-gate/04_S3_shot03_0.0-3.0/contact-sheet.png",
+   "review_prompt": "reels/science/reel-mangal/qa/semantic-qc-gate/04_S3_shot03_0.0-3.0/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "No people."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "Rocks sit on the regolith with correct parallax during the move; a dark stick-like rock at lower left is stable."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Rocks carry shadows consistent with high side light; hill shading matches."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Pure camera parallax; faint dust wisp near the horizon at 1.5 s is plausible."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "No text or marks."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Mars-surface look is convincing, minor softness/compression on rock edges at 1:1."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Rock layout shifts only by parallax; nothing appears or vanishes."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "05_S4_shot07_0.4-5.4.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/mangal/derived/05_S4_shot07_0.4-5.4.mp4",
+   "sha256": "1f795e749edb9ba63694c916a96afbedd6c7f74bb7d89d849bd8512ceda3428d",
+   "duration_s": 5.042,
+   "fps": 24.0,
+   "width": 718,
+   "height": 710,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "718x710, 24.00 fps, 5.04 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.60/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.6,
+    "median_diff": 4.49,
+    "fastest_second": {
+     "start_s": 4.0,
+     "end_s": 5.0,
+     "mean_diff": 5.8
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-mangal/qa/semantic-qc-gate/05_S4_shot07_0.4-5.4/start.png",
+    "mid": "reels/science/reel-mangal/qa/semantic-qc-gate/05_S4_shot07_0.4-5.4/mid.png",
+    "end": "reels/science/reel-mangal/qa/semantic-qc-gate/05_S4_shot07_0.4-5.4/end.png",
+    "fast": [
+     "reels/science/reel-mangal/qa/semantic-qc-gate/05_S4_shot07_0.4-5.4/fast_1.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/05_S4_shot07_0.4-5.4/fast_2.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/05_S4_shot07_0.4-5.4/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.0,
+     5.0
+    ]
+   },
+   "contact_sheet": "reels/science/reel-mangal/qa/semantic-qc-gate/05_S4_shot07_0.4-5.4/contact-sheet.png",
+   "review_prompt": "reels/science/reel-mangal/qa/semantic-qc-gate/05_S4_shot07_0.4-5.4/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Rider seen from behind in helmet; arms and handlebar mirrors keep consistent shape at 4.05/4.5/4.9 s."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "Bike rear is cropped just above the tyre contact patch, so grounding cannot be judged; road/headlight pool agree with the bike height, no hovering visible."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Headlight pool on the road and warm window light agree; tail light glow correct."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Bike holds frame centre as the lane scrolls (follow-cam); poles, house and trees pass with consistent parallax."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "Number plate is a blank white rectangle, no legible digits; no logos."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Convincing night village lane; mild painterly foliage at 1:1; dense Milky Way (mild mismatch, page haze covers)."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Same rider, bike, pole, house and tree across the whole clip; parked scooter appears only because the camera moves."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "06_S6_shot09_0.0-1.3.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/mangal/derived/06_S6_shot09_0.0-1.3.mp4",
+   "sha256": "309b2e756d837201ef09023e6d023f4df681962770f0ceda6129fcf5babda56b",
+   "duration_s": 1.333,
+   "fps": 24.0,
+   "width": 756,
+   "height": 532,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "756x532, 24.00 fps, 1.33 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 2.55/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 2.55,
+    "median_diff": 2.54,
+    "fastest_second": {
+     "start_s": 0.25,
+     "end_s": 1.25,
+     "mean_diff": 2.59
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-mangal/qa/semantic-qc-gate/06_S6_shot09_0.0-1.3/start.png",
+    "mid": "reels/science/reel-mangal/qa/semantic-qc-gate/06_S6_shot09_0.0-1.3/mid.png",
+    "end": "reels/science/reel-mangal/qa/semantic-qc-gate/06_S6_shot09_0.0-1.3/end.png",
+    "fast": [
+     "reels/science/reel-mangal/qa/semantic-qc-gate/06_S6_shot09_0.0-1.3/fast_1.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/06_S6_shot09_0.0-1.3/fast_2.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/06_S6_shot09_0.0-1.3/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.25,
+     1.25
+    ]
+   },
+   "contact_sheet": "reels/science/reel-mangal/qa/semantic-qc-gate/06_S6_shot09_0.0-1.3/contact-sheet.png",
+   "review_prompt": "reels/science/reel-mangal/qa/semantic-qc-gate/06_S6_shot09_0.0-1.3/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "No people."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "Sky only."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "Sky only; no lit objects."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Milky Way band drifts as a rigid sky pan, stars keep relative positions; no growing or moving dot."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "None."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Reads like a long-exposure DSLR star photo with grain; dense star field and visible Milky Way is a mild astronomy mismatch with a 97% Moon, not a fail."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Star pattern persistent, only sensor-noise twinkle; no morph."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "07_S6_shot12_0.1-3.1.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/mangal/derived/07_S6_shot12_0.1-3.1.mp4",
+   "sha256": "f424fc5012dcc98c476b6fc5e8d448d4aa5f96572647e2ce609b9c7543c67e56",
+   "duration_s": 2.958,
+   "fps": 24.0,
+   "width": 768,
+   "height": 540,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "768x540, 24.00 fps, 2.96 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 1.54/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "black_bars",
+     "level": "warn",
+     "ok": false,
+     "detail": "uniform dark edge band(s): right (letterbox / pillarbox or burned border), crop at assembly"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 1.54,
+    "median_diff": 1.53,
+    "fastest_second": {
+     "start_s": 1.92,
+     "end_s": 2.92,
+     "mean_diff": 1.64
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-mangal/qa/semantic-qc-gate/07_S6_shot12_0.1-3.1/start.png",
+    "mid": "reels/science/reel-mangal/qa/semantic-qc-gate/07_S6_shot12_0.1-3.1/mid.png",
+    "end": "reels/science/reel-mangal/qa/semantic-qc-gate/07_S6_shot12_0.1-3.1/end.png",
+    "fast": [
+     "reels/science/reel-mangal/qa/semantic-qc-gate/07_S6_shot12_0.1-3.1/fast_1.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/07_S6_shot12_0.1-3.1/fast_2.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/07_S6_shot12_0.1-3.1/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.92,
+     2.92
+    ]
+   },
+   "contact_sheet": "reels/science/reel-mangal/qa/semantic-qc-gate/07_S6_shot12_0.1-3.1/contact-sheet.png",
+   "review_prompt": "reels/science/reel-mangal/qa/semantic-qc-gate/07_S6_shot12_0.1-3.1/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "No people."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "Planet disc."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Terminator/limb darkening and bright south polar cap consistent from 0.1 to 2.84 s."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Albedo features travel left to right as Mars rotates west to east, disc size constant; telescope-like shot, which is the only place a disc is allowed."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "No text. Black bar noted by gate at right edge is just space, not a border."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Looks like a Hubble/telescope dusty-Mars image; soft but appropriate to the optics."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Features rotate smoothly with seeing-like shimmer; dust-storm structure is continuous, no cut."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "08_S9_shot14_0.0-1.0.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/mangal/derived/08_S9_shot14_0.0-1.0.mp4",
+   "sha256": "4bc6c6e9d820e508591b7d021255aeb223bc8699674492d4035b34de177c05b8",
+   "duration_s": 1.0,
+   "fps": 24.0,
+   "width": 760,
+   "height": 336,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "760x336, 24.00 fps, 1.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.14/255, longest static stretch 0.92 s"
+    },
+    {
+     "id": "frozen_ends",
+     "level": "warn",
+     "ok": false,
+     "detail": "first and last half-second are both still: the clip may be a freeze at both ends"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.14,
+    "median_diff": 0.14,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 0.14
+    },
+    "longest_static_s": 0.92,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-mangal/qa/semantic-qc-gate/08_S9_shot14_0.0-1.0/start.png",
+    "mid": "reels/science/reel-mangal/qa/semantic-qc-gate/08_S9_shot14_0.0-1.0/mid.png",
+    "end": "reels/science/reel-mangal/qa/semantic-qc-gate/08_S9_shot14_0.0-1.0/end.png",
+    "fast": [
+     "reels/science/reel-mangal/qa/semantic-qc-gate/08_S9_shot14_0.0-1.0/fast_1.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/08_S9_shot14_0.0-1.0/fast_2.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/08_S9_shot14_0.0-1.0/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "reels/science/reel-mangal/qa/semantic-qc-gate/08_S9_shot14_0.0-1.0/contact-sheet.png",
+   "review_prompt": "reels/science/reel-mangal/qa/semantic-qc-gate/08_S9_shot14_0.0-1.0/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "No people."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "Sky only."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Salmon cloud streaks lit from below horizon, consistent."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Red dot is star-sized (~3 px) and constant across 0.08/0.5/0.88 s; no growth or glow."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "None."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Plausible twilight sky. Note: nearly static (mean frame diff 0.14, ~0.9 s hold) so it reads close to a still; keep it short and do not add Ken-Burns."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Stable; only micro noise."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "09_S9_shot15_4.2-5.8.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/mangal/derived/09_S9_shot15_4.2-5.8.mp4",
+   "sha256": "fd5c95a011b459619d127652a8a2dd9d97cc1501fb2104aaf60d4bd9d149444e",
+   "duration_s": 1.583,
+   "fps": 24.0,
+   "width": 768,
+   "height": 336,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "768x336, 24.00 fps, 1.58 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.13/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.13,
+    "median_diff": 4.15,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 4.17
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-mangal/qa/semantic-qc-gate/09_S9_shot15_4.2-5.8/start.png",
+    "mid": "reels/science/reel-mangal/qa/semantic-qc-gate/09_S9_shot15_4.2-5.8/mid.png",
+    "end": "reels/science/reel-mangal/qa/semantic-qc-gate/09_S9_shot15_4.2-5.8/end.png",
+    "fast": [
+     "reels/science/reel-mangal/qa/semantic-qc-gate/09_S9_shot15_4.2-5.8/fast_1.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/09_S9_shot15_4.2-5.8/fast_2.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/09_S9_shot15_4.2-5.8/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "reels/science/reel-mangal/qa/semantic-qc-gate/09_S9_shot15_4.2-5.8/contact-sheet.png",
+   "review_prompt": "reels/science/reel-mangal/qa/semantic-qc-gate/09_S9_shot15_4.2-5.8/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "No people."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "Sky only."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Horizon glow lower-left consistent."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Bright yellow-orange point tracks upward with the pan at constant size (~2 px core, small halo); star-sized, not an orb."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "None."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Convincing noisy star photo; the point is more yellow than red (colour note only)."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Star field coherent across the 1.6 s; no flicker."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "10_S10_shot20_0.3-3.3.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/mangal/derived/10_S10_shot20_0.3-3.3.mp4",
+   "sha256": "0c14adc09d16e4f97e13da49881936be5b897834d18059bf6124a8670ec7109e",
+   "duration_s": 3.0,
+   "fps": 24.0,
+   "width": 624,
+   "height": 636,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "624x636, 24.00 fps, 3.00 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 7.01/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 7.01,
+    "median_diff": 7.03,
+    "fastest_second": {
+     "start_s": 1.92,
+     "end_s": 2.92,
+     "mean_diff": 7.8
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-mangal/qa/semantic-qc-gate/10_S10_shot20_0.3-3.3/start.png",
+    "mid": "reels/science/reel-mangal/qa/semantic-qc-gate/10_S10_shot20_0.3-3.3/mid.png",
+    "end": "reels/science/reel-mangal/qa/semantic-qc-gate/10_S10_shot20_0.3-3.3/end.png",
+    "fast": [
+     "reels/science/reel-mangal/qa/semantic-qc-gate/10_S10_shot20_0.3-3.3/fast_1.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/10_S10_shot20_0.3-3.3/fast_2.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/10_S10_shot20_0.3-3.3/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.92,
+     2.92
+    ]
+   },
+   "contact_sheet": "reels/science/reel-mangal/qa/semantic-qc-gate/10_S10_shot20_0.3-3.3/contact-sheet.png",
+   "review_prompt": "reels/science/reel-mangal/qa/semantic-qc-gate/10_S10_shot20_0.3-3.3/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "Two faces stay symmetric with stable eyes/teeth at 1.97/2.42/2.84 s; the hand and phone at lower right (mid frame 1.5 s) are smeared but not wrong in finger count. Faces-only crop hides most hands."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "Faces-only crop; rooftop parapet and water tank are grounded."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "Warm doorway light from left, blue dusk sky behind; face lighting agrees."
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "Camera pushes in smoothly; parapet, pole and tank keep consistent parallax."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "No text, logos or phone brand marks; two generic young men, not recognisable real persons (label AI)."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Borderline: skin is smooth with a mild AI polish and little pore detail at 1:1, but hair, stubble and eyes are convincing at phone size; accepted."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Same two men, clothes and rooftop throughout; expressions change naturally."
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "11_S11_shot01_0.1-5.7.mp4",
+   "path": "/tmp/claude-0/s/697901682895/scratchpad/mangal/derived/11_S11_shot01_0.1-5.7.mp4",
+   "sha256": "483b38c1a11af6bef0c13b47722bc33dcdbcfcfff6fd79bbc98fe55693c51357",
+   "duration_s": 5.583,
+   "fps": 24.0,
+   "width": 668,
+   "height": 440,
+   "codec": "h264",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "668x440, 24.00 fps, 5.58 s, h264"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 0.36/255, longest static stretch 0.83 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 0.36,
+    "median_diff": 0.34,
+    "fastest_second": {
+     "start_s": 2.92,
+     "end_s": 3.92,
+     "mean_diff": 0.5
+    },
+    "longest_static_s": 0.83,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "reels/science/reel-mangal/qa/semantic-qc-gate/11_S11_shot01_0.1-5.7/start.png",
+    "mid": "reels/science/reel-mangal/qa/semantic-qc-gate/11_S11_shot01_0.1-5.7/mid.png",
+    "end": "reels/science/reel-mangal/qa/semantic-qc-gate/11_S11_shot01_0.1-5.7/end.png",
+    "fast": [
+     "reels/science/reel-mangal/qa/semantic-qc-gate/11_S11_shot01_0.1-5.7/fast_1.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/11_S11_shot01_0.1-5.7/fast_2.png",
+     "reels/science/reel-mangal/qa/semantic-qc-gate/11_S11_shot01_0.1-5.7/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.92,
+     3.92
+    ]
+   },
+   "contact_sheet": "reels/science/reel-mangal/qa/semantic-qc-gate/11_S11_shot01_0.1-5.7/contact-sheet.png",
+   "review_prompt": "reels/science/reel-mangal/qa/semantic-qc-gate/11_S11_shot01_0.1-5.7/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "No people."
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "Sky only."
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "Sky only."
+     },
+     "physics": {
+      "ok": false,
+      "na": false,
+      "note": "Red dot grows from ~2x2 px (0.1 s) to ~20x22 px glowing orb with halo and blue companion (5.0 s), area ~80x, while stars stay fixed: a growing glowing orb, not a star-sized point."
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "None."
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "Dense pristine Milky Way (mild mismatch; page haze covers); faint lattice pattern in the dark sky at 1:1."
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "Sky persistent apart from the dot's growth (see physics)."
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Physics: gravity, momentum, optics: Red dot grows from ~2x2 px (0.1 s) to ~20x22 px glowing orb with halo and blue companion (5.0 s), area ~80x, while stars stay fixed: a growing glowing orb, not a star-sized point."
+   ]
+  }
+ ]
+}

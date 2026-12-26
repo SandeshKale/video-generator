@@ -1,0 +1,42 @@
+{
+ "f10_hook_slit_0-5.2.mp4": {
+  "reviewer": "Claude (build session self-review, NOT independent: no subagents allowed this round; viewed contact sheet and 1:1 frames at 0, 1.47, 1.92, 2.34, 2.6 s)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "silhouette only, no face; arm pose stable"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "figure is a silhouette against the horizon"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "night silhouette; no cast shadow expected"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "sky drift and ring pulses are graphic overlays; the point stays at one position relative to the sky and does not grow"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "only our own overlay text; strike-through bar and 'सितारा?' headline are page graphics; the clip's AI label is present"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "unchanged footage composite from render 9; pings are thin rings that read as a graphic reticle, not part of the footage"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "marker is a constant 8 px core with 26 px glow; ping rings expand and fade; no growth of the point; no second point"
+   }
+  }
+ }
+}
