@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>2027 — a year nothing divides</title>
+<style>
+@font-face{font-family:'Inter';font-weight:800;src:url('fonts/inter-latin-800-normal.woff2') format('woff2');font-display:block}
+@font-face{font-family:'Inter';font-weight:700;src:url('fonts/inter-latin-700-normal.woff2') format('woff2');font-display:block}
+@font-face{font-family:'Noto Sans Devanagari';font-weight:700;src:url('fonts/noto-sans-devanagari-devanagari-700-normal.woff2') format('woff2');font-display:block}
+@font-face{font-family:'Noto Sans Devanagari';font-weight:600;src:url('fonts/noto-sans-devanagari-devanagari-600-normal.woff2') format('woff2');font-display:block}
+@font-face{font-family:'DM Mono';font-weight:500;src:url('fonts/dm-mono-latin-500-normal.woff2') format('woff2');font-display:block}
+:root{--paper:#EDE4D0;--teal:#0E6E6B;--verm:#E4572E;--brass:#C9962A;--ink:#1B2733}
+html,body{margin:0;background:#E8DBBC;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#E8DBBC;font-family:Inter,'Noto Sans Devanagari',sans-serif;color:var(--ink)}
+#vid{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.abs{position:absolute}
+#head{left:0;width:1080px;top:150px;text-align:center}
+#head .big{font-weight:800;font-size:236px;line-height:1;letter-spacing:-6px;color:var(--ink);text-shadow:0 4px 0 rgba(237,228,208,.9)}
+#head .t{font-weight:700;font-size:64px;line-height:1.18;letter-spacing:-1px;color:var(--ink);padding:0 120px;text-shadow:0 3px 0 rgba(237,228,208,.95),0 0 18px rgba(237,228,208,.9)}
+#head .s{font-weight:600;font-size:44px;line-height:1.25;margin-top:14px;color:#2d3b48;padding:0 140px;text-shadow:0 2px 0 rgba(237,228,208,.95),0 0 14px rgba(237,228,208,.9)}
+.hi{color:var(--verm)} .br{color:#9a6c0a} .tl{color:var(--teal)}
+.lab{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-weight:800;font-size:46px;padding:6px 20px;border-radius:6px;background:rgba(237,228,208,.93);border:3px solid var(--ink);color:var(--ink);box-shadow:5px 6px 0 rgba(27,39,51,.9)}
+.lab.v{border-color:var(--verm);color:#b8381a;box-shadow:5px 6px 0 rgba(228,87,46,.9)}
+.lab.b{border-color:#8a6208;color:#6b4a05;box-shadow:5px 6px 0 rgba(201,150,42,.95)}
+#ledger{left:150px;top:1010px;width:768px}
+#ledger .hd{font-family:'DM Mono',monospace;font-weight:500;font-size:34px;letter-spacing:3px;color:#2d3b48;margin:0 0 10px 2px;text-shadow:0 0 12px rgba(237,228,208,1)}
+#ledger .g{display:flex;flex-wrap:wrap;gap:10px 7px}
+.chip{width:148px;height:66px;box-sizing:border-box;border:3px dashed rgba(27,39,51,.45);border-radius:6px;font-family:'DM Mono',monospace;font-weight:500;font-size:38px;display:flex;align-items:center;justify-content:center;color:transparent;background:rgba(237,228,208,.35)}
+.chip.on{border:3px solid var(--verm);background:rgba(237,228,208,.95);color:#b8381a;box-shadow:4px 5px 0 rgba(228,87,46,.85)}
+#cap{left:156px;top:1330px;width:768px;height:130px}
+#end{left:0;top:0;width:1080px;height:1920px;background:rgba(232,219,188,.94)}
+#end .ring{left:370px;top:430px;width:340px;height:340px;border-radius:50%;overflow:hidden;border:10px solid var(--brass);box-sizing:border-box}
+#end .ring img{width:100%;height:100%;object-fit:cover;display:block}
+#end .nm{left:0;width:1080px;top:830px;text-align:center;font-weight:800;font-size:112px;letter-spacing:-3px;color:var(--ink)}
+#end .sub{left:0;width:1080px;top:975px;text-align:center;font-weight:700;font-size:50px;color:#2d3b48}
+#end .btn{top:1090px;height:88px;border-radius:10px;border:4px solid var(--ink);background:var(--paper);box-shadow:6px 7px 0 var(--ink);font-family:'DM Mono',monospace;font-weight:500;font-size:36px;letter-spacing:2px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+#end .eq{left:0;width:1080px;top:1240px;text-align:center;font-weight:800;font-size:60px;letter-spacing:-1px;color:var(--ink)}
+.spark{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--brass);box-shadow:0 0 14px 4px rgba(201,150,42,.6)}
+#tag{left:150px;top:1500px;font-family:'DM Mono',monospace;font-weight:500;font-size:26px;letter-spacing:2px;color:#4a5560;text-shadow:0 0 10px rgba(237,228,208,1)}
+</style></head><body>
+<div id="stage">
+  <canvas id="vid" width="1080" height="1920"></canvas>
+  <video id="v" muted playsinline preload="auto" style="display:none" src="scene.webm"></video>
+  <div id="head" class="abs"></div>
+  <div id="labs"></div>
+  <div id="ledger" class="abs" style="opacity:0"><div class="hd" id="lhd"></div><div class="g" id="lg"></div></div>
+  <div id="cap" class="abs"></div>
+  <div id="tag" class="abs"></div>
+  <div id="end" class="abs" style="display:none">
+    <div class="ring abs"><img src="img/nerd.jpg"></div>
+    <div class="nm abs">nerdlogic.co</div>
+    <div class="sub abs">गणित को देखकर समझो</div>
+    <div class="btn abs" style="left:150px;width:230px">LIKE</div><div class="btn abs" style="left:425px;width:230px">SHARE</div><div class="btn abs" style="left:700px;width:230px">SUBSCRIBE</div>
+    <div class="eq abs">2027 = 1 × 2027</div>
+    <div id="sparks"></div>
+  </div>
+</div>
+<script src="lib/captions.js"></script>
+<script src="timing.js"></script>
+<script src="cues.js"></script>
+<script src="labels.js"></script>
+<script>
+var FPS = 30, DUR = 60;
+window.__reelDurationSec = DUR; window.__ready = false;
+function $(i){return document.getElementById(i)}
+function clamp(x,a,b){return Math.min(b==null?1:b,Math.max(a==null?0:a,x))}
+function sm(x){x=clamp(x);return x*x*(3-2*x)}
+var G = {}; TIMING.groups.forEach(function(g){G[g.id]=g});
+var C = window.CUES;
+var vid = $('vid'), cx = vid.getContext('2d'), V = $('v');
+var HEAD = {
+ g1: '<div class="big">2027</div><div class="t" style="font-size:58px;margin-top:6px">ऐसा साल, जिसे कोई नंबर<br><span class="hi">बराबर बाँट नहीं</span> सकता</div>',
+ g2: '<div class="t">पिछला साल: <span class="tl">45 × 45</span> = 2025</div><div class="s">पूरा चौकोर, एक भी डिब्बा फ़ालतू नहीं</div>',
+ g3: '<div class="t">2027 = 2025 + <span class="hi">2</span></div><div class="s">दो डिब्बे ऊपर से बच गए</div>',
+ g4: '<div class="t">पंक्तियों में सजाकर देखो</div><div class="s">हर बार कितने बचे?</div>',
+ g5: '<div class="t">11 से 43 तक…</div><div class="s">हर बार कुछ <span class="hi">बच जाता</span> है</div>',
+ g6: '<div class="t"><span class="hi">14</span> अभाज्य अंक आज़माए</div><div class="s">एक भी बराबर नहीं बाँटता</div>',
+ g7: '<div class="t">45 पर रुकना काफ़ी क्यों?</div><div class="s">क्योंकि 45 × 45 = 2025 पहले ही आ गया</div>',
+ g8: '<div class="t">2027 = <span class="br">अभाज्य</span></div><div class="s">सिर्फ़ 1 और ख़ुद से बँटता है</div>',
+ g9: '<div class="t">जुड़वाँ अभाज्य: <span class="br">2027</span> और <span class="br">2029</span></div><div class="s">पिछला 2017 · फिर 2039</div>',
+ g10: '<div class="t">साल के दिन बँट सकते हैं</div><div class="s">365 = 5 × 73 · 1 जनवरी, शुक्रवार</div>',
+ g11: '<div class="t">ये गणित है, <span class="hi">क़िस्मत नहीं</span></div><div class="s">नंबर पसंद आया? वीडियो भेजिए</div>',
+ g12: ''
+};
+var capWords = [];
+TIMING.groups.forEach(function(g){ g.words.forEach(function(w){ capWords.push({w:w[0],t0:w[1],t1:w[2]}) }) });
+var PR = [2,3,5,7,11,13,17,19,23,29,31,37,41,43], REM = PR.map(function(p){return 2027%p});
+var STAGET = [C.n2, C.n3, C.n5, C.n7].concat(C.sw);
+// ledger chips
+(function(){var h='';PR.forEach(function(p,i){h+='<div class="chip" id="c'+i+'">'+p+'→'+REM[i]+'</div>'});$('lg').innerHTML=h})();
+var labs = $('labs'), LAB = {};
+function lab(id, cls, txt, a, p){ // p=[x,y] in 0..1
+  var e = LAB[id]; if (!e) { e = LAB[id] = document.createElement('div'); e.className='lab '+cls; labs.appendChild(e); }
+  e.innerHTML = txt; e.style.opacity = a; e.style.display = a > .01 ? '' : 'none';
+  if (p) { e.style.left = (p[0]*1080)+'px'; e.style.top = (p[1]*1920)+'px'; e.style.transform = 'translate(-50%,-100%) scale('+(.85+.15*Math.min(1,a*1.2))+')'; }
+}
+function pad(x,y,w,h){ return x }
+var lastSeek = -1;
+function drawFrame(f){
+  return new Promise(function(res){
+    if (!V.readyState && !V.src) return res();
+    var tt = (f + .5) / FPS; if (Math.abs(V.currentTime - tt) < 1e-4 && f === lastSeek) { cx.drawImage(V,0,0,1080,1920); return res(); }
+    var done = false; function ok(){ if (done) return; done = true; V.removeEventListener('seeked', ok); cx.drawImage(V,0,0,1080,1920); lastSeek = f; res(); }
+    V.addEventListener('seeked', ok); V.currentTime = tt; setTimeout(ok, 4000);
+  });
+}
+window.__seek = function(t){
+  t = clamp(t,0,DUR); var f = Math.min(Math.round(t*FPS), 1799);
+  return drawFrame(f).then(function(){
+    var FL = (window.LABELS||{})[f] || {};
+    // headline
+    var cur = null; TIMING.groups.forEach(function(g){ if (t >= g.start - .15 && t < g.end + .1) cur = g });
+    var hh = '', ha = 0;
+    if (cur && HEAD[cur.id]) { hh = HEAD[cur.id]; var a = sm((t-(cur.start-.15))/.3), b = 1 - sm((t-(cur.end-.12))/.25); ha = Math.min(a, b); if (cur.id === 'g1') ha = Math.max(ha, t < .3 ? 1 : 0) ; }
+    var he = $('head'); if (he.dataset.k !== (cur?cur.id:'')) { he.innerHTML = hh; he.dataset.k = cur?cur.id:''; }
+    he.style.opacity = t < .02 ? 1 : ha; he.style.transform = 'translateY('+((1-sm(ha))*-16)+'px)';
+    // labels
+    var tsq = 0;
+    var aSq = sm((t-(G.g2.w0+1.2))/.35) * (1 - sm((t-C.n2+.1)/.3));
+    lab('sq45','', '45 × 45', aSq, FL.sq);
+    var aEx = sm((t-(G.g3.w0))/.3) * (1 - sm((t-C.n2+.1)/.3));
+    lab('ex','v', '+2', aEx, FL.extra);
+    // remainder label on the strip end (hand-picked trials)
+    var sel = -1; for (var i=0;i<4;i++) if (t >= STAGET[i]) sel = i;
+    var inHand = sel >= 0 && t < C.sw[0];
+    var tnext = sel>=0 && sel<3 ? STAGET[sel+1] : C.sw[0];
+    var aR = inHand ? sm((t-(STAGET[sel]+.9))/.3) * (1 - sm((t-(tnext-.25))/.25)) : 0;
+    lab('rem','v', inHand ? ('बचे: '+REM[sel]) : '', aR, FL.end);
+    var aH = t >= C.hold43 && t < C.sq2 ? sm((t-C.hold43-.5)/.3)*(1-sm((t-(C.sq2-.35))/.3)) : 0;
+    lab('r43','v', 'बचे: 6', aH, FL.end);
+    // 45x45 square again + line
+    var aS2 = sm((t-(C.sq2+1.0))/.3) * (1 - sm((t-(C.line-.3))/.3));
+    lab('s2','b', '45 × 45 = 2025', aS2, FL.sq);
+    var aL = sm((t-(C.line+1.2))/.4) * (1 - sm((t-(C.yrs-.5))/.3));
+    lab('ln','b', '1 × 2027', aL, [.5,.58]);
+    // year pillars
+    var yy = [['y2017','2017',''],['y2027','2027','b'],['y2029','2029','b'],['y2039','2039','']];
+    yy.forEach(function(q,i){ var a = sm((t-(C.yrs+.5+i*.5))/.35) * (1 - sm((t-(C.cal-.4))/.3)); lab(q[0],q[2],q[1], a, FL[q[0]]); });
+    var gp = [['gap1','10',0],['gap2','2 साल · जुड़वाँ',1.6],['gap3','10',2.6]];
+    gp.forEach(function(q){ var a = sm((t-(C.yrs+1.2+q[2]))/.35) * (1 - sm((t-(C.cal-.4))/.3)); lab(q[0],'v',q[1], a, FL[q[0]]); });
+    // calendar
+    var aC = sm((t-(C.cal+1.2))/.4) * (1 - sm((t-(C.sq3-.2))/.3));
+    lab('cal','', '365 = 5 × 73', aC, [.5,.62]);
+    var aC2 = sm((t-(C.cal+2.6))/.4) * (1 - sm((t-(C.sq3-.2))/.3));
+    lab('fri','v', 'शुक्रवार से शुरू', aC2, [.5,.70]);
+    // ledger
+    var la = t >= C.n2 - .1 && t < C.yrs - .3 ? sm((t-(C.n2-.1))/.3) * (1 - sm((t-(C.yrs-.6))/.3)) : 0;
+    $('ledger').style.opacity = la;
+    var nOn = 0; STAGET.forEach(function(s,i){ var on = t >= s + .55 || (i>=4 && t >= s + .12); $('c'+i).className = 'chip' + (on?' on':''); if (on) nOn++; });
+    var tx = 'बचा हुआ  ·  '+nOn+'/14 फ़ेल'; if ($('lhd').dataset.k !== tx) { $('lhd').textContent = tx; $('lhd').dataset.k = tx; }
+    // source tag (small)
+    $('tag').textContent = (t < C.endcard) ? 'गणित एनिमेशन · 2027 असली डिब्बों की गिनती · सब कुछ दोबारा जाँचा जा सकता है' : '';
+    $('tag').style.opacity = t < 1 ? 0 : .85;
+    // captions
+    $('cap').innerHTML = (t < C.endcard + 2.4) ? CAP.html(t, capWords, { plain: true, fs: 40, width: 768, lines: 2, hi: '#E4572E', ink: '#1B2733' }) : '';
+    // end card
+    var ea = sm((t-C.endcard)/.5), en = $('end');
+    en.style.display = ea > .005 ? '' : 'none'; en.style.opacity = ea;
+    if (ea > .005) {
+      var rg = en.querySelector('.ring'), p = 1 + .035 * Math.sin((t-C.endcard)*5); rg.style.transform = 'scale('+p+')';
+      var sp = ''; for (var k=0;k<10;k++){ var ang = (t*1.1 + k/10)*Math.PI*2, r = 215 + 8*Math.sin(t*3+k); sp += '<div class="spark" style="left:'+(540+r*Math.cos(ang)-8)+'px;top:'+(600+r*Math.sin(ang)-8)+'px;opacity:'+(.45+.5*Math.sin(t*4+k))+'"></div>'; }
+      $('sparks').innerHTML = sp;
+      var bt = en.querySelectorAll('.btn'); bt.forEach(function(b,i){ var q = sm((t-(C.endcard+.7+i*.35))/.35); b.style.opacity = q; b.style.transform = 'translateY('+((1-q)*30)+'px)'; });
+      en.querySelector('.eq').style.opacity = sm((t-(C.endcard+1.8))/.4);
+    }
+  });
+};
+var faces = ['800 60px Inter','700 40px Inter','700 40px "Noto Sans Devanagari"','600 40px "Noto Sans Devanagari"','500 30px "DM Mono"'];
+Promise.all(faces.map(function(f){ return document.fonts.load(f, 'आरबीआई 2027 अभाज्य ABC 0123456789 →×'); })).then(function(){ return document.fonts.ready; }).catch(function(){}).then(function(){
+  return new Promise(function(res){ if (V.readyState >= 2) return res(); V.addEventListener('loadeddata', res); V.addEventListener('error', res); setTimeout(res, 8000); });
+}).then(function(){ return window.__seek(0); }).then(function(){ window.__ready = true; });
+</script>
+</body></html>
