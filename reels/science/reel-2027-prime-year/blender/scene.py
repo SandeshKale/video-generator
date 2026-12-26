@@ -43,13 +43,15 @@ STAGES += [(('strip', 2), t2), (('strip', 3), t3), (('strip', 5), t5), (('strip'
 SW = [11, 13, 17, 19, 23, 29, 31, 37, 41, 43]
 a, b = gs('g5'), gs('g6') + .3
 SWT = cue('sw', [a + (b - a) * i / len(SW) for i in range(len(SW))])
-for i, n in enumerate(SW): STAGES.append((('strip', n), SWT[i]))
-STAGES += [(('strip', 43), cue('hold43', gs('g6'))), (('sq',), cue('sq2', gs('g7') + .6)), (('line',), cue('line', gs('g8') + .8)),
+PR = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]; TREM = [N % p for p in PR]
+TDX, TPITCH, TCUBE = .76, .25, .39
+def tx(j): return (j - 6.5) * TDX
+STAGES += [(('towers',), SWT[0] - .15), (('sq',), cue('sq2', gs('g7') + .6)), (('line',), cue('line', gs('g8') + .8)),
            (('yrs',), cue('yrs', gs('g9') - .2)), (('cal',), cue('cal', gs('g10') + .1)), (('sq',), cue('sq3', gs('g11') + 1.2))]
-TRN = {('strip', 2): 1.0, ('strip', 3): .75, ('strip', 5): .65, ('strip', 7): .65}
+def trise(j): return SWT[0] - .1 + j * .05 if j < 4 else SWT[j - 4] + .05
+TRN = {('strip', 2): 1.0, ('strip', 3): .75, ('strip', 5): .45, ('strip', 7): .45, ('towers',): .5}
 def trans_len(i):
     d = STAGES[i][0]
-    if d[0] == 'strip' and d[1] in SW: return .22
     if d == ('yrs',) or d == ('cal',): return 1.0
     return TRN.get(d, .8)
 
@@ -68,6 +70,7 @@ def grid_geom(n):
     w = cols * P + (cols // n - 1) * LANE; h = rows * P + (rows - 1) * ROWG
     return cols, rows, min(1.15, 9.0 / w), min(1.15, 9.0 / h)
 
+CB = [(-3.0, 1.5), (0.0, 1.5), (3.0, 1.5), (-1.5, -1.5), (1.5, -1.5)]
 def layout(desc):
     """-> centers (N,3), colors (N,3), size (N,)"""
     c = np.zeros((N, 3)); col = np.tile(TEAL, (N, 1)); sz = np.full(N, CS)
@@ -81,22 +84,36 @@ def layout(desc):
         x = ic * P + (ic // n) * LANE; x -= (cols * P + (cols // n - 1) * LANE - P) / 2
         y = ir * (P + ROWG); y = ((rows - 1) * (P + ROWG)) / 2 - y
         c[:, 0] = x * sx; c[:, 1] = y * sy; sz[:] = CS * min(sx, sy) * 1.02; c[:, 2] = sz / 2
-        col = np.where((((ic // n) + (ir if n * 2 > cols else ir * (cols // n))) % 2 == 0)[:, None], TEAL, MINT)
+        col = np.where((((ic // n) + ir) % 2 == 0)[:, None], TEAL, MINT)
         lo = ~full; j = i[lo] - n * q; per = 15
         rw = j // per; inrow = np.minimum(per, nl - rw * per)
         c[lo, 0] = (j % per - (inrow - 1) / 2.0) * .46; c[lo, 1] = -5.3 - rw * .46; col[lo] = VERM; sz[lo] = CS * 1.9; c[lo, 2] = sz[lo] / 2
+    elif desc[0] == 'towers':
+        c[:, 0] = (IDX % 45 - 22) * P; c[:, 1] = (IDX // 45 - 22) * P + 8; c[:, 2] = -1.0; col[:] = GREY
+        a_ = 0
+        for j, r in enumerate(TREM):
+            k = np.arange(r); ix = a_ + k; c[ix, 0] = tx(j); c[ix, 1] = 0; c[ix, 2] = TPITCH * (k + .5); col[ix] = VERM; sz[ix] = TCUBE * .6; a_ += r
     elif desc[0] == 'line':
         ps = P; c[:, 0] = IDX * ps - 4.0; c[:, 1] = 0; c[:, 2] = CS / 2; col[:] = BRASS
-    elif desc[0] == 'cal':   # 73 columns x 5 rows = 365 cubes; the rest sink into the paper
-        i = IDX[:365]; cc_ = i // 5; c[i, 0] = cc_ * P * .62 + (cc_ // 10) * .17; c[i, 0] -= (72 * P * .62 + 7 * .17) / 2; c[i, 1] = (2 - i % 5) * P * 2.3; sz[:365] = CS * .68; c[i, 2] = CS * .34
+    elif desc[0] == 'cal':   # 5 blocks of 73: 7 rows of ten and a row of three
+        i = IDX[:365]; bk = i // 73; m = i % 73; bxy = np.array(CB)
+        c[i, 0] = bxy[bk, 0] + (m % 10 - 4.5) * .26; c[i, 1] = bxy[bk, 1] + (3.5 - m // 10) * .29; sz[:365] = .19; c[i, 2] = .095
         c[365:, 0] = ((IDX[365:] - 365) % 45 - 22) * P; c[365:, 1] = ((IDX[365:] - 365) // 45 - 22) * P - 6; c[365:, 2] = -1.0
-        col[:365] = TEAL; col[365:] = GREY
+        col[:365] = TEAL; col[:365][(bk % 2) == 1] = np.array([.13, .56, .50]); col[365:] = GREY
     elif desc[0] == 'yrs':   # parked below the paper
         c[:, 0] = (IDX % 45 - 22) * P; c[:, 1] = (IDX // 45 - 22) * P + 8; c[:, 2] = -1.0; col[:] = GREY
     return c, col, sz
 
+def grow(t, c, sz):
+    if stage_desc(t) != ('towers',): return c, sz
+    c = c.copy(); sz = sz.copy(); a_ = 0
+    for j, r in enumerate(TREM):
+        u = min(1.0, max(0.0, (t - trise(j)) / .45))
+        k = np.arange(r); v = np.clip(u * (r + 2) - k, 0, 1); v = v * v * (3 - 2 * v); ix = a_ + k
+        sz[ix] = sz[ix] * v; c[ix, 2] = c[ix, 2] * v; a_ += r
+    return c, sz
 def state(t):
-    c, col, sz = state0(t); return wave(t, c), col, sz
+    c, col, sz = state0(t); c, sz = grow(t, c, sz); return wave(t, c), col, sz
 def state0(t):
     """cube centres/colours/sizes at time t."""
     i = 0
@@ -125,28 +142,31 @@ def wave(t, c):
     for k, (d, ts) in enumerate(STAGES):
         if t >= ts: i = k
     d, ts = STAGES[i]
+    if d == ('sq',) and t > 3.5:    # a slow ripple rolls across the slab
+        r = np.clip(np.sin(c[:, 0] * 1.1 + c[:, 1] * .55 - t * 2.6), 0, 1) ** 6; r[2025:] = 0
+        c = c.copy(); c[:, 2] += .18 * r
     if d[0] == 'strip' and d[1] in (2, 3, 5, 7):
         n = d[1]; lo = IDX >= n * (N // n); f = (t - ts - .1) * 1.6; x = (f - IDX / float(N)) / .16
         c = c.copy(); c[:, 2] += np.where(lo, 0.0, .30 * np.sin(np.pi * np.clip(x, 0, 1)) ** 2)
     return c
 
 # ---------- year pillars (number line 2017..2039), one more mesh
-YEARS = list(range(2017, 2040))
+YEARS = [2017, 2027, 2029, 2039]; YX = [-3.3, -1.1, 1.1, 3.3]
 def isp(k): return k > 1 and all(k % d for d in range(2, int(k ** .5) + 1))
 def yrs_state(t):
     ty = [s for d, s in STAGES if d == ('yrs',)][0]; tc = [s for d, s in STAGES if d == ('cal',)][0]
     cen = np.zeros((len(YEARS) + 1, 3)); sc = np.zeros((len(YEARS) + 1, 3))
     for j, y in enumerate(YEARS):
-        x = (y - 2028) * .5
-        pr = isp(y); d = ty + .5 + (y - 2017) * .045
+        x = YX[j]
+        pr = isp(y); d = ty + .1 + j * .28
         g = sm((t - d) / .5) * (1 - sm((t - (tc - .3)) / .6))
         h = (7.0 if pr else .6) * g
-        cen[j] = (x, 0, h / 2 - .02); sc[j] = (.40 * (1.0 if pr else .85), .40 * (1.0 if pr else .85), max(h, .001))
+        cen[j] = (x, 0, h / 2 - .02); sc[j] = (.62, .62, max(h, .001))
     # vermilion probe: hops year by year (every .28 s from 2017), the 'testing every year' marker; hidden before/after the scene
-    k = (t - (ty + .6)) / .28; vis = 1.0 if 0 <= k <= len(YEARS) - 1 and t < tc - .3 else 0.0
+    k = (t - (ty + 1.6)) / .9; vis = 1.0 if 0 <= k <= len(YEARS) - 1 and t < tc - .3 else 0.0
     kk = min(max(k, 0.0), len(YEARS) - 1.0); j0 = int(kk); fr = kk - j0; j1 = min(j0 + 1, len(YEARS) - 1)
     top = lambda j: (7.0 if isp(YEARS[j]) else .6) * (1.0)
-    x = ((YEARS[j0] - 2028) + (YEARS[j1] - YEARS[j0]) * fr) * .5
+    x = YX[j0] + (YX[j1] - YX[j0]) * fr
     z = (top(j0) + (top(j1) - top(j0)) * fr) + .45 + 1.1 * 4 * fr * (1 - fr) + .0
     cen[-1] = (x, 0, z); sc[-1] = (.34 * vis, .34 * vis, .34 * vis + 1e-4)
     return cen, sc
@@ -161,14 +181,16 @@ def _field_w(t):
     i = 0
     for k, (d, ts) in enumerate(STAGES):
         if t >= ts: i = k
-    if STAGES[i][0][0] == 'line': return 1.0 - _e((t - STAGES[i][1]) / 1.5)
-    return _e((t - .8) / 2.2) if STAGES[i][0][0] in ('sq', 'strip') else 0.0
+    if i == 0: return _e((t - .8) / 2.2)
+    F = lambda k: 1.0 if STAGES[k][0][0] in ('sq', 'strip') else 0.0
+    return F(i - 1) + (F(i) - F(i - 1)) * _e((t - STAGES[i][1]) / (1.5 if STAGES[i][0][0] == 'line' else .9))
 def SCALE_L(t): return 1.0 - .36 * _field_w(t)
 
 def _yrs_w(t):
     e = lambda x: (lambda u: u * u * (3 - 2 * u))(min(1.0, max(0.0, x)))
     ty = [ts for d, ts in STAGES if d == ('yrs',)][0]; tc = [ts for d, ts in STAGES if d == ('cal',)][0]
-    return e((t - ty) / .5) - e((t - tc) / .5)
+    tw = [ts for d, ts in STAGES if d == ('towers',)][0]; tq = [ts for d, ts in STAGES if d == ('sq',) and ts > tw][0]
+    return e((t - ty) / .5) - e((t - tc) / .5) + e((t - tw) / .5) - e((t - tq) / .5)
 def SHIFT_Y(t): return -.15 * _field_w(t) - .085 * _yrs_w(t)
 
 def cam_pose(t):
@@ -204,7 +226,7 @@ def cam_pose(t):
         lp, lt = (-6.0 + 2.6 * u, -1.5 - .2 * u, 1.25), (-1.4 + 2.6 * u, .25, .05)
         k = sm((t - ts) / 1.5)     # ease down from the overview instead of cutting into the tumbling cubes
         return tuple(a_ + (b_ - a_) * k for a_, b_ in zip(OP, lp)), tuple(a_ + (b_ - a_) * k for a_, b_ in zip(OT, lt)), 33 + k
-    if d[0] == 'yrs':     # one wide, nearly static shot: the whole number line 2017..2039 inside the safe zone, so every label sits on its pillar
+    if d[0] in ('yrs', 'towers'):     # one wide, nearly static shot: the whole number line 2017..2039 inside the safe zone, so every label sits on its pillar
         u = sm((t - ts) / max(1.0, w))
         uu = (t - ts) / max(1.0, w); return (-.7 * math.cos(math.pi * uu) , -19.4 + 1.6 * sm(uu), 5.6 - .6 * sm(uu)), (0.0, 0, 3.0), 24
     if d[0] == 'cal':
@@ -276,9 +298,11 @@ def world_pts(t, c, i_stage_desc):
     d = i_stage_desc
     if d[0] == 'strip':
         pts['end'] = Vector((0, -5.3, 1.05))
-    for j, y in enumerate(YEARS):
-        if isp(y): pts['y%d' % y] = Vector(((y - 2028) * .5, 0, 7.4))
-    pts['gap1'] = Vector((((2017 + 2027) / 2 - 2028) * .5, 0, 7.4)); pts['gap2'] = Vector((((2027 + 2029) / 2 - 2028) * .5, 0, 7.4)); pts['gap3'] = Vector((((2029 + 2039) / 2 - 2028) * .5, 0, 7.4))
+    for j, y in enumerate(YEARS): pts['y%d' % y] = Vector((YX[j], 0, 7.4))
+    if d == ('towers',):
+        for j, r in enumerate(TREM): pts['tb%d' % j] = Vector((tx(j), 0, -.1)); pts['tt%d' % j] = Vector((tx(j), 0, r * TPITCH + .15))
+    pts['gap1'] = Vector(((YX[0] + YX[1]) / 2, 0, 7.4)); pts['gap2'] = Vector(((YX[1] + YX[2]) / 2, 0, 7.4)); pts['gap3'] = Vector(((YX[2] + YX[3]) / 2, 0, 7.4))
+    for j, (bx, by) in enumerate(CB): pts['cb%d' % j] = Vector((bx, by + 1.25, .2))
     pts['cal'] = Vector((0, 0, .5))
     return pts
 

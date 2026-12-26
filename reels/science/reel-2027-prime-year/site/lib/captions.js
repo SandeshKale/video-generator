@@ -19,6 +19,7 @@
   function layout(ws, maxU) {                       // -> array of lines (arrays of words), greedy
     const lines = [[]]; let u = 0;
     ws.forEach((w) => { if (u + cost(w) > maxU && lines[lines.length - 1].length) { lines.push([]); u = 0; } lines[lines.length - 1].push(w); u += cost(w); });
+    if (lines.length === 2 && lines[1].length === 1 && lines[0].length > 2) lines[1].unshift(lines[0].pop());
     return lines;
   }
   function chunks(words, maxU, nLines) {            // sentence-bounded: a chunk never spans two sentences; a long sentence is split at the clause break nearest its middle

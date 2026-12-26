@@ -16,6 +16,10 @@ html,body{margin:0;background:#E8DBBC;overflow:hidden}
 .lab .dots{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
 .lab .dots .bx{display:flex;flex-wrap:wrap;gap:3px;max-width:200px;justify-content:center;padding:6px;border:3px solid #0E6E6B;border-radius:8px}
 .lab .dots .rb{border-color:#E4572E}.lab .dots i{width:11px;height:11px;border-radius:2px;background:#0E6E6B}.lab .dots i.o{background:#E4572E}.lab .dots em{font-style:normal;font-size:.8em}
+.lab.tw{background:none;border:0;box-shadow:none;padding:0 2px;font-size:30px;font-weight:800;color:#1b2a38;letter-spacing:-1px}
+.lab.tw.r{color:#B23515;font-size:34px}
+.lab.tk{background:none;border:0;box-shadow:none;font-size:34px;font-weight:700;color:#1b2a38;line-height:1.35;text-align:center}
+#cap span{text-shadow:none!important;font-weight:700!important;font-family:'Inter','Noto Sans Devanagari',sans-serif}
 #topfade{left:0;top:0;width:1080px;height:700px;background:linear-gradient(180deg,rgba(232,219,188,.95) 0,rgba(232,219,188,.9) 52%,rgba(232,219,188,0) 100%)}
 #head{left:0;width:1080px;top:164px;text-align:center}
 #head .big{font-weight:800;font-size:236px;line-height:1;letter-spacing:-6px;color:var(--ink);text-shadow:0 4px 0 rgba(237,228,208,.9)}
@@ -78,14 +82,14 @@ var vid = $('vid'), cx = vid.getContext('2d'), V = $('v');
 var HEAD = {
  g1: '<div class="big">2027</div><div class="t" style="font-size:58px;margin-top:6px">1 और अपने आप के सिवा<br><span class="hi">कोई नंबर बाँट नहीं</span> सकता</div><div class="s" style="font-family:\'DM Mono\',monospace;font-weight:500;font-size:36px;letter-spacing:3px;margin:22px auto 0;width:max-content;padding:6px 22px;background:#EDE4D0;border-radius:12px">1 जनवरी 2027 · शुक्रवार</div>',
  g2: '<div class="t">2025 = <span class="tl">45 × 45</span></div><div class="s">पूरा चौकोर, एक भी डिब्बा फ़ालतू नहीं</div>',
- g3: '<div class="t">2027 = 2025 + <span class="hi">2</span></div><div class="s">दो डिब्बे ऊपर से बच गए</div>',
+ g3: '<div class="t">2027 = 2025 + <span class="hi">2</span></div><div class="s">दो डिब्बे ज़्यादा हैं</div>',
  g4a: '<div class="t">समूहों में बाँटकर देखें</div><div class="s">हर बार कितने बचे?</div>',
  g4b: '<div class="t">समूहों में बाँटकर देखें</div><div class="s">हर बार कितने बचे?</div>',
  g5: '<div class="t">11 से 43 तक…</div><div class="s">हर बार कुछ <span class="hi">बच जाता</span> है</div>',
- g6: '<div class="t"><span class="hi">14</span> अभाज्य संख्याएँ</div><div class="s">एक भी बराबर नहीं बाँटती</div>',
+ g6: '<div class="t"><span class="hi">14</span> अभाज्य संख्याएँ</div><div class="s">बाक़ी नंबर इन्हीं से बनते हैं</div>',
  g7: '<div class="t">45 पर क्यों रुकें?</div><div class="s">46 × 46 = 2116, जो 2027 से बड़ा है</div>',
  g8: '<div class="t">2027 = <span class="br">अभाज्य</span></div><div class="s">सिर्फ़ 1 और अपने आप से बँटता है</div>',
- g9: '<div class="t">जुड़वाँ अभाज्य: <span class="br">2027</span> · <span class="br">2029</span></div><div class="s">पिछला 2017 · फिर 2039</div>',
+ g9: '<div class="t">ट्विन प्राइम: <span class="br">2027</span> · <span class="br">2029</span></div><div class="s">पिछला 2017 · फिर 2039</div>',
  g10: '<div class="t">साल के दिन बँट सकते हैं</div><div class="s">365 = 5 × 73 · 1 जनवरी, शुक्रवार</div>',
  g11: '<div class="t">ये गणित है, <span class="hi">क़िस्मत नहीं</span></div><div class="s">नंबर पसंद आया? वीडियो भेजिए</div>',
  g12: ''
@@ -138,29 +142,30 @@ window.__seek = function(t){
     var tnext = sel>=0 && sel<3 ? STAGET[sel+1] : C.sw[0];
     var aR = inHand ? sm((t-(STAGET[sel]+.1))/.2) * (1 - sm((t-(tnext-.1))/.1)) : 0;
     var EQP = [.5, .199]; lab('rem','v', inHand ? eq(sel) : '', aR, EQP);
-    var sw = -1; for (var w=0; w<C.sw.length; w++) if (t >= C.sw[w]) sw = w;
-    var onSw = sw >= 0 && t < C.hold43;
-    lab('swl','v', onSw ? ('2027 = '+PR[4+sw]+' × '+Math.floor(2027/PR[4+sw])+' + <b class="r">'+(2027%PR[4+sw])+'</b>') : '', onSw ? 1 : 0, EQP);
-    var aH = t >= C.hold43 && t < C.sq2 ? sm((t-C.hold43-.5)/.3)*(1-sm((t-(C.sq2-.65))/.3)) : 0;
-    lab('r43','v', '2027 = 43 × 47 + <b class="r">6</b>', aH, EQP);
-    var hs = $('head').querySelector('.s'); if (hs) hs.style.visibility = (t >= C.n2 - .2 && t < C.sq2 - .35) ? 'hidden' : '';
+    var aT = sm((t-(C.sw[0]-.1))/.3) * (1 - sm((t-(C.sq2-.1))/.3));
+    for (var j=0; j<14; j++) {
+      var rise = j < 4 ? C.sw[0] - .1 + j * .05 : C.sw[j-4] + .05, av = aT * sm((t - rise - .15)/.25);
+      lab('tt'+j, 'tw r', ''+REM[j], av, FL['tt'+j]); lab('tb'+j, 'tw', ''+PR[j], av, FL['tb'+j] ? [FL['tb'+j][0], FL['tb'+j][1] + .024] : null);
+    }
+    lab('twk','tk', 'नीचे: अभाज्य संख्या<br><b class="r">ऊपर: बचे डिब्बे</b>', aT, [.5,.625]);
+    var hs = $('head').querySelector('.s'); if (hs) hs.style.visibility = (cur && cur.id !== 'g6' && t >= C.n2 - .2 && t < C.sw[0] - .2) ? 'hidden' : '';
     // 45x45 square again + line
     var aS2 = sm((t-(C.sq2+1.0))/.3) * (1 - sm((t-(C.line-.3))/.3));
     lab('s2','b', '45 × 45 = 2025', aS2, FL.sq);
-    var aL = sm((t-(C.line+1.2))/.4) * (1 - sm((t-(C.yrs-.5))/.3));
+    var aL = sm((t-(C.line+1.2))/.4) * (1 - sm((t-(C.yrs-.1))/.2));
     lab('ln','b', '2027 = 1 × 2027<br><small>एक ही लंबी पंक्ति</small>', aL, [.5,.40]);
     // year pillars
     var yy = [['y2017','2017',''],['y2027','2027','b'],['y2029','2029','b'],['y2039','2039','']];
-    yy.forEach(function(q,i){ var a = sm((t-(C.yrs+.5+i*.5))/.35) * (1 - sm((t-(C.cal-.4))/.3)); var f=FL[q[0]]; if (f) lab(q[0],q[2],q[1], a, q[0]=='y2029' ? [f[0],f[1]-.047] : [f[0],f[1]-.008]); });
+    yy.forEach(function(q,i){ var a = sm((t-(C.yrs+.5+i*.5))/.35) * (1 - sm((t-(C.cal-.4))/.3)); var f=FL[q[0]]; if (f) lab(q[0],q[2],q[1], a, [f[0],f[1]-.008]); });
     var gp = [['gap1','10',0],['gap2','2 साल · जुड़वाँ',1.6],['gap3','10',2.6]];
     gp.forEach(function(q){ var a = sm((t-(C.yrs+1.2+q[2]))/.35) * (1 - sm((t-(C.cal-.4))/.3)); var g=FL[q[0]]; if (g) lab(q[0],'v',q[1], a, [q[0]=='gap2' ? .5 : g[0], .50]); });
     // calendar
     var aC = sm((t-(C.cal+1.2))/.4) * (1 - sm((t-(C.sq3-.2))/.3));
-    lab('cal','', '365 = 5 पंक्तियाँ × 73<br><small>हर पंक्ति: 7 दहाई + 3</small>', aC, [.5,.62]);
+    for (var k=0;k<5;k++) lab('cb'+k,'tw', '73', aC, FL['cb'+k]); lab('cal','', '365 = 5 × 73<br><small>हर हिस्सा: 7 दहाई + 3</small>', aC, [.5,.655]);
     var aC2 = sm((t-(C.cal+2.6))/.4) * (1 - sm((t-(C.sq3-.2))/.3));
-    lab('fri','v', 'शुक्रवार से शुरू', aC2, [.5,.665]);
+    lab('fri','v', 'शुक्रवार से शुरू', aC2, [.5,.69]);
     // ledger
-    var la = t >= C.n2 - .1 && t < C.yrs - .3 ? sm((t-(C.n2-.1))/.3) * (1 - sm((t-(C.line-.2))/.3)) : 0;
+    var la = t >= C.n2 - .1 && t < C.yrs - .3 ? sm((t-(C.n2-.1))/.3) * (1 - sm((t-(C.line-.2))/.3)) * (t >= C.sq2 ? 1 : 1 - sm((t-(C.sw[0]-.3))/.25)) : 0;
     $('ledger').style.opacity = la;
     var nOn = 0; STAGET.forEach(function(s,i){ var on = t >= s + .55 || (i>=4 && t >= s + .12); $('c'+i).className = 'chip' + (on?' on':''); if (on) nOn++; });
     var tx = 'बचा हुआ  ·  '+nOn+'/14 फ़ेल'; if ($('lhd').dataset.k !== tx) { $('lhd').textContent = tx; $('lhd').dataset.k = tx; }
@@ -168,7 +173,7 @@ window.__seek = function(t){
     $('tag').textContent = (t < C.endcard) ? 'गणित एनिमेशन · 2027 डिब्बों की असली गिनती' : '';
     $('tag').style.opacity = .95;
     // captions
-    var IV = [[10.0, C.n2], [C.hold43, C.sq2], [C.yrs + 1.0, C.cal - .3], [C.cal + .9, C.sq3 - .3]], so = 0;
+    var IV = [[10.0, C.n2], [C.yrs + 1.0, C.cal - .3], [C.cal + .9, C.sq3 - .3]], so = 0;
     IV.forEach(function(v){ if (t >= v[0] && t < v[1]) so = Math.max(so, sm((t - v[0]) / .4) * (1 - sm((t - (v[1] - .3)) / .3))); });
     $('scan').style.opacity = so; var ph = (t * .56) % 1;
     $('scan').style.top = (180 + ph * 1000) + 'px';
@@ -176,7 +181,7 @@ window.__seek = function(t){
     $('cap').innerHTML = (t < G.g12.w1 + .4) ? CAP.html(t, capWords, { plain: true, fs: 38, width: 730, lines: 2, hi: '#FFD25A', ink: '#F7F1E1', dim: 1 }) : '';
     // end card
     var ea = sm((t-C.endcard)/.5), en = $('end'); en.style.background = '#E8DBBC';
-    en.style.display = ea > .005 ? '' : 'none'; en.style.opacity = ea;
+    en.style.display = ea > .005 ? '' : 'none'; en.style.opacity = 1; en.style.transform = 'translateY('+((1-ea)*1920)+'px)';
     if (ea > .005) {
       var rg = en.querySelector('.ring'), p = 1 + .035 * Math.sin((t-C.endcard)*5); rg.style.transform = 'scale('+p+')';
       var sp = ''; for (var k=0;k<10;k++){ var ang = (t*1.1 + k/10)*Math.PI*2, r = 215 + 8*Math.sin(t*3+k); sp += '<div class="spark" style="left:'+(540+r*Math.cos(ang)-8)+'px;top:'+(600+r*Math.sin(ang)-8)+'px;opacity:'+(.45+.5*Math.sin(t*4+k))+'"></div>'; }

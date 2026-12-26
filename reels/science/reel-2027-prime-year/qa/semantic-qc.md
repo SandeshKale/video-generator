@@ -18,3 +18,6 @@ Re-check after the 26 Dec fix pass (chunks 00,01,07,08,09 re-rendered; page over
 
 ## After the second review
 NOT a full PASS: the reviewer flags the 11-43 sweep (23.8-26.6 s) as not verifiable by eye with leftover cubes crowding/overlapping, and a double exposure at the end-card cross-fade (54.0-54.8 s). Other segments pass. Rendered 3D animation; no AI or filmed clips to re-roll.
+
+## Third pass: Blender footage (checked before page assembly, own review)
+PASS: opening slab, strip groups (2/3/5/7), 14 labelled towers, year pillars, five calendar blocks. Regroup transitions show a loose cube cloud for under 1 s (about 21.5 s, 24.5 s, 36.8 s, 47.3 s); treated as intended motion, no held intersections seen.
