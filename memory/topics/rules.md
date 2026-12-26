@@ -7,8 +7,8 @@
 - asset-family variety per reel: `reel-plate-reader` ("Somebody keeps notes on your car", Highway Signage) was judged "not so good" even though it was clean and in sync: it used only ~2 asset families — AI photoreal stills with depth parallax, plus DOM sign panels/text — out of … [de636b1eccc3] 2026-10-01 CLAUDE.md
 - tutorial / how-to reels: "Telling a hack, teaching a cool AI trick, providing steps to a cool tech idea" is a standing reel genre alongside news reels. [e17eee1426e8] 2026-10-01 CLAUDE.md
 - avatar prompts must be subtle and natural: Use `AVATAR-PROMPT-TEMPLATE.md` (≈2.2–2.6k characters): tone-first ("friend over coffee, not an announcer"), one mood note per ~5 s section, explicit expression limits (faint smile, ≤ 2 nods, blinks every 3–5 s none in the first second … [f1ff7252aa00] 2026-10-01 CLAUDE.md
+- Opuscar is cleared for use: Use the vendored styles in `assets/lemo-styles/` for reels, under the film-style rule above. This replaces the earlier "reference-only" instruction. [202587aad3bf] 2026-12-26 CLAUDE.md
 - PRs are auto-approved per user order 19 Dec 2026 — open PR to `main`, merge without waiting for review; report conflicts instead of forcing. [eb2842652cc1] 2026-12-19 DELEGATE-NOTICE-vendored-latest.md
-- Opuscar (lemomo-ai/lemo-opuscar) is reference-only: CC BY-NC 4.0, noncommercial. Never vendor or copy its prompts/styles verbatim into monetised nerdlogic.co reels. [fde4efbc7e0b] 2026-12-19 DELEGATE-NOTICE-vendored-latest.md
 
 ## motion-visual
 - semantic clip QC is a MANDATORY pre-assembly gate: No clip goes into assembly (page, Blender film, ffmpeg concat, GIF) until it has a PASS from `scripts/semantic_clip_qc.py`. Full usage, JSON schema and a tested example: `docs/SEMANTIC-CLIP-QC.md`. 1. ⚠ not on main [75007c259734] 2026-12-23 CLAUDE.md @qc-sweep-hardening
@@ -41,6 +41,7 @@
 ## rights-facts
 - free-tier 3D sources only; no paid models: Allowed: Blendkit free assets (search `https://www.blendkit.com/api/v1/search/?query=<q> asset_type:model is_free:true`; a free asset's `downloads/<id>/?scene_uuid=<any uuid>` returns a signed `.blend` URL with no login; licence per … [f58e30e3d1b3] 2026-12-02 CLAUDE.md
 - pick the film style from the Lemo-Opuscar index: Resource: `lemomo-ai/lemo-opuscar` (99 film styles after the 18 Nov 2026 refresh; code/docs MIT, demo films CC BY 4.0 and not vendored). [5a4413fa4d58] 2026-11-09 CLAUDE.md
+- Opuscar (lemomo-ai/lemo-opuscar): owner decision 26 Dec 2026: use it, no licence issues (replaces the earlier reference-only line; see CLAUDE.md). [ca910bf95122] 2026-12-26 DELEGATE-NOTICE-vendored-latest.md
 - Icon/logo sets refreshed upstream as of Dec 2026: tabler-icons (19 Dec), simple-icons (17 Dec), gilbarbara/logos (22 Nov), bioicons (18 Nov, per-icon licence — record each icon used). Curated subsets in-repo are unchanged; pull individual new icons/logos from upstream per reel … [3c5759c71db1] 2026-12-19 DELEGATE-NOTICE-vendored-latest.md
 
 ## story-script

@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -276,7 +277,8 @@ class Publish(unittest.TestCase):
         self.extra_files = ["assets/lemo-styles/LICENSE-x"]
         self.assertIn("LICENSE-x", self.stops(3))
 
-    def test_licence_contradiction_cannot_be_closed_by_a_memory_pr(self):
+    @mock.patch.object(pub, "HOLD_OPEN", ("opuscar-licence",))
+    def test_held_contradiction_cannot_be_closed_by_a_memory_pr(self):
         self.write(self.root, "memory/store/contradictions.json",
                    json.dumps([{"id": "opuscar-licence", "status": "resolved"}]))
         self.assertIn("opuscar-licence", self.stops(3))

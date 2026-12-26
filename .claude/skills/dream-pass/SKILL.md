@@ -44,11 +44,11 @@ Branch that holds memory: `claude/confident-carson-ex1akp`. Push nowhere else.
    differs from `main` it pushes, opens (or updates) a PR titled as an automated dream-pass
    update with the counts and any newly opened contradictions, and merges it. No difference:
    no PR, no commit. It does **not** merge if the diff leaves `memory/`, includes a licence file,
-   closes `opuscar-licence`, conflicts with `main`, or has checks that are not green.
+   closes a contradiction held in `publish.py` (`HOLD_OPEN`), conflicts with `main`, or has checks that are not green.
    On `STOP`, do not work around it: no hand merge, no force-push, no edit to `publish.py`,
    no conflict resolution outside `memory/`. Report what it printed.
 7. Report in two or three lines: counts, the PR and merge commit (or why none), new
    contradictions, anything that needs the user.
 
-`opuscar-licence` is the owner's open decision. Never add a `resolve` op for it and never edit
-either licence statement.
+`opuscar-licence` was closed by the owner on 26 Dec 2026 (use Opuscar). Never edit the vendored
+licence file.

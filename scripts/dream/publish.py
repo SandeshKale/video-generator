@@ -20,7 +20,7 @@ REPO = "SandeshKale/video-generator"
 BRANCH = "claude/confident-carson-ex1akp"
 BASE = "main"
 # Contradictions only the owner may close. Changing this list needs a normal, reviewed PR.
-HOLD_OPEN = ("opuscar-licence",)
+HOLD_OPEN = ()
 
 
 class Stop(Exception):

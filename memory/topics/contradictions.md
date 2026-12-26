@@ -2,10 +2,11 @@
 
 # Contradictions (both sides kept)
 
-## Licence of the vendored Lemo-Opuscar style docs  (`opuscar-licence`: open)
+## Licence of the vendored Lemo-Opuscar style docs  (`opuscar-licence`: resolved)
 
 - CC BY-NC 4.0, reference only, never vendor or copy — 1 file(s): DELEGATE-NOTICE-vendored-latest.md:8 (2026-12-19)
 - MIT code and docs, vendored for use — 2 file(s): docs/LEMO-STYLE-INDEX.md:4 (2026-11-18); CLAUDE.md:1679 (2026-11-18)
+- **Resolution** (owner, 2026-12-26): Owner decision: use the vendored Opuscar styles, no licence issues. A decision on use; the vendored licence file is unchanged.
 
 ## Which handle goes on new work  (`brand-handle`: resolved)
 

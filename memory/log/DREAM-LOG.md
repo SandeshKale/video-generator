@@ -1,5 +1,16 @@
 # Dream log (newest first)
 
+## 2026-12-26 01:56 UTC (as of 2026-12-26)
+Read 111 documents (44 other branches), 0 inbox notes; 231 records extracted.
+- Added: 2
+  - [202587aad3bf] decision: Opuscar is cleared for use: Use the vendored styles in `assets/lemo-styles/` for reels, under the …
+  - [ca910bf95122] decision: Opuscar (lemomo-ai/lemo-opuscar): owner decision 26 Dec 2026: use it, no licence issues (replaces …
+- Contradictions (new or status change): 1
+  - opuscar-licence: resolved
+- Superseded: 2
+  - [fde4efbc7e0b] decision: Opuscar (lemomo-ai/lemo-opuscar) is reference-only: CC BY-NC 4.0, noncommercial. Never vendor or … — owner cleared Opuscar for use on 26 Dec 2026
+  - [1fed59ade0a5] open_question: The vendored Lemo-Opuscar licence file puts its Markdown docs (STYLE.md included) under CC BY-NC … — owner cleared Opuscar for use on 26 Dec 2026
+
 ## 2026-12-26 00:07 UTC (as of 2026-12-26)
 Read 111 documents (44 other branches), 0 inbox notes; 230 records extracted.
 - Superseded: 1

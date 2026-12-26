@@ -14,7 +14,7 @@ all origin branches: HANDOFF, scorecard, CLAIM, NOTES, CLAUDE.md, fix commits
 ## How memory reaches main
 Each scheduled run syncs the memory branch with `main`, runs the pass, and if `memory/`
 changed, `scripts/dream/publish.py publish` opens a PR and merges it. The PR may only touch
-`memory/`: anything else in the diff, a licence file, a closed `opuscar-licence` record, a
+`memory/`: anything else in the diff, a licence file, a closed contradiction on the hold list, a
 merge conflict or a red check stops it, with the PR left open or not opened. Nothing is
 force-pushed. No change means no PR and no commit.
 
