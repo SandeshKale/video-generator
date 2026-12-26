@@ -1,0 +1,1261 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-25T13:18:40Z",
+ "out_dir": "qa/semantic2",
+ "summary": {
+  "clips": 12,
+  "PASS": 9,
+  "RE-ROLL": 3,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "mday-shot01.mp4",
+   "path": "clips2/mday-shot01.mp4",
+   "sha256": "7b9b9e82db42a0bd575e3912b03b574b1b0800827ed9f8e7c436cccb780bb6ae",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.97/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.97,
+    "median_diff": 6.56,
+    "fastest_second": {
+     "start_s": 2.42,
+     "end_s": 3.42,
+     "mean_diff": 10.9
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic2/mday-shot01/start.png",
+    "mid": "qa/semantic2/mday-shot01/mid.png",
+    "end": "qa/semantic2/mday-shot01/end.png",
+    "fast": [
+     "qa/semantic2/mday-shot01/fast_1.png",
+     "qa/semantic2/mday-shot01/fast_2.png",
+     "qa/semantic2/mday-shot01/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.42,
+     3.42
+    ]
+   },
+   "contact_sheet": "qa/semantic2/mday-shot01/contact-sheet.png",
+   "review_prompt": "qa/semantic2/mday-shot01/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame review of contact sheet + full-size frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "feet/props grounded where visible; mother spoon-feeds child, steam, warm window light; faces/hands stable across all six frames, plate on table, child seated on chair, one light direction"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "mday-shot02.mp4",
+   "path": "clips2/mday-shot02.mp4",
+   "sha256": "750314e195ea1f881da94bda40e69ae6b09f7b6775da25ec3c8257576bb43394",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 17.38/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 17.38,
+    "median_diff": 18.28,
+    "fastest_second": {
+     "start_s": 2.58,
+     "end_s": 3.58,
+     "mean_diff": 20.78
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic2/mday-shot02/start.png",
+    "mid": "qa/semantic2/mday-shot02/mid.png",
+    "end": "qa/semantic2/mday-shot02/end.png",
+    "fast": [
+     "qa/semantic2/mday-shot02/fast_1.png",
+     "qa/semantic2/mday-shot02/fast_2.png",
+     "qa/semantic2/mday-shot02/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.58,
+     3.58
+    ]
+   },
+   "contact_sheet": "qa/semantic2/mday-shot02/contact-sheet.png",
+   "review_prompt": "qa/semantic2/mday-shot02/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame review of contact sheet + full-size frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing subject"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "mday-shot03.mp4",
+   "path": "clips2/mday-shot03.mp4",
+   "sha256": "b70f629f493a17427a5a4258ea55fd11eeb43ee5ab6ce2f0e1a97e9f44f3c5ac",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 9.77/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 9.77,
+    "median_diff": 8.7,
+    "fastest_second": {
+     "start_s": 3.75,
+     "end_s": 4.75,
+     "mean_diff": 15.65
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic2/mday-shot03/start.png",
+    "mid": "qa/semantic2/mday-shot03/mid.png",
+    "end": "qa/semantic2/mday-shot03/end.png",
+    "fast": [
+     "qa/semantic2/mday-shot03/fast_1.png",
+     "qa/semantic2/mday-shot03/fast_2.png",
+     "qa/semantic2/mday-shot03/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.75,
+     4.75
+    ]
+   },
+   "contact_sheet": "qa/semantic2/mday-shot03/contact-sheet.png",
+   "review_prompt": "qa/semantic2/mday-shot03/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame review of contact sheet + full-size frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "feet/props grounded where visible; mother wakes child, child sits up and stands, same blue pyjamas and hair throughout, bed/blanket stable, window light consistent; woman enters from the left edge at 0.08 s"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "mday-shot04.mp4",
+   "path": "clips2/mday-shot04.mp4",
+   "sha256": "5761414413a6ad0ec29cec5806af0c53b7fd57f70404c95adbcc32a05d8c4677",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 10.61/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 10.61,
+    "median_diff": 10.18,
+    "fastest_second": {
+     "start_s": 1.42,
+     "end_s": 2.42,
+     "mean_diff": 12.69
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic2/mday-shot04/start.png",
+    "mid": "qa/semantic2/mday-shot04/mid.png",
+    "end": "qa/semantic2/mday-shot04/end.png",
+    "fast": [
+     "qa/semantic2/mday-shot04/fast_1.png",
+     "qa/semantic2/mday-shot04/fast_2.png",
+     "qa/semantic2/mday-shot04/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.42,
+     2.42
+    ]
+   },
+   "contact_sheet": "qa/semantic2/mday-shot04/contact-sheet.png",
+   "review_prompt": "qa/semantic2/mday-shot04/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame review of contact sheet + full-size frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "feet/props grounded where visible; mother applies a white balm stick to the child forehead, eyes closed; hands/face stable, skin has texture (slightly smooth cheeks, accepted), one soft window light"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "mday-shot05.mp4",
+   "path": "clips2/mday-shot05.mp4",
+   "sha256": "11905a6345708e1eb8c332d13f4e60d21241f4aebaf48bb3b961992f684e4393",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 9.97/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 9.97,
+    "median_diff": 10.71,
+    "fastest_second": {
+     "start_s": 0.83,
+     "end_s": 1.83,
+     "mean_diff": 14.27
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic2/mday-shot05/start.png",
+    "mid": "qa/semantic2/mday-shot05/mid.png",
+    "end": "qa/semantic2/mday-shot05/end.png",
+    "fast": [
+     "qa/semantic2/mday-shot05/fast_1.png",
+     "qa/semantic2/mday-shot05/fast_2.png",
+     "qa/semantic2/mday-shot05/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.83,
+     1.83
+    ]
+   },
+   "contact_sheet": "qa/semantic2/mday-shot05/contact-sheet.png",
+   "review_prompt": "qa/semantic2/mday-shot05/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame review of contact sheet + full-size frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing subject"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "mday-shot06.mp4",
+   "path": "clips2/mday-shot06.mp4",
+   "sha256": "89da2ab24deeecb9d0d9d07bb13867b5eca9747cb958fed55003cbc97ce614b3",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.14/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.14,
+    "median_diff": 6.98,
+    "fastest_second": {
+     "start_s": 2.67,
+     "end_s": 3.67,
+     "mean_diff": 8.1
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic2/mday-shot06/start.png",
+    "mid": "qa/semantic2/mday-shot06/mid.png",
+    "end": "qa/semantic2/mday-shot06/end.png",
+    "fast": [
+     "qa/semantic2/mday-shot06/fast_1.png",
+     "qa/semantic2/mday-shot06/fast_2.png",
+     "qa/semantic2/mday-shot06/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.67,
+     3.67
+    ]
+   },
+   "contact_sheet": "qa/semantic2/mday-shot06/contact-sheet.png",
+   "review_prompt": "qa/semantic2/mday-shot06/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame review of contact sheet + full-size frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "feet/props grounded where visible; mother at doorway at dusk, village road, bare feet planted with a contact shadow; she steps out of frame to the left by about 5.3 s (a dress sliver stays at the left edge); use only the first ~5.4 s"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "mday-shot07.mp4",
+   "path": "clips2/mday-shot07.mp4",
+   "sha256": "076f6bc6613e5dc956d5d30c109a60cffd56b7da900ee6532a609cb4e44857ee",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 7.56/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 7.56,
+    "median_diff": 6.46,
+    "fastest_second": {
+     "start_s": 1.25,
+     "end_s": 2.25,
+     "mean_diff": 13.59
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic2/mday-shot07/start.png",
+    "mid": "qa/semantic2/mday-shot07/mid.png",
+    "end": "qa/semantic2/mday-shot07/end.png",
+    "fast": [
+     "qa/semantic2/mday-shot07/fast_1.png",
+     "qa/semantic2/mday-shot07/fast_2.png",
+     "qa/semantic2/mday-shot07/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.25,
+     2.25
+    ]
+   },
+   "contact_sheet": "qa/semantic2/mday-shot07/contact-sheet.png",
+   "review_prompt": "qa/semantic2/mday-shot07/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame review of contact sheet + full-size frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "feet/props grounded where visible; son hugs elderly mother at golden hour, arms/hands consistent, no fused fingers, rim light matches the sun; faces stable"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "mday-shot08.mp4",
+   "path": "clips2/mday-shot08.mp4",
+   "sha256": "a42436ed173ef9b91efe98f2376f0e8023ca1108c0aa9d1a551b61d77fad96fc",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 9.04/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 9.04,
+    "median_diff": 8.86,
+    "fastest_second": {
+     "start_s": 2.42,
+     "end_s": 3.42,
+     "mean_diff": 11.32
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic2/mday-shot08/start.png",
+    "mid": "qa/semantic2/mday-shot08/mid.png",
+    "end": "qa/semantic2/mday-shot08/end.png",
+    "fast": [
+     "qa/semantic2/mday-shot08/fast_1.png",
+     "qa/semantic2/mday-shot08/fast_2.png",
+     "qa/semantic2/mday-shot08/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.42,
+     3.42
+    ]
+   },
+   "contact_sheet": "qa/semantic2/mday-shot08/contact-sheet.png",
+   "review_prompt": "qa/semantic2/mday-shot08/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame review of contact sheet + full-size frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "temporal_morphing": {
+      "ok": false,
+      "na": false,
+      "note": "the held steel vessel has two long black rod handles at 2.47-3.34 s and becomes a bail-handle tiffin box by 5.92 s (object geometry changes); the long rods read as an error"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Temporal consistency / morphing: the held steel vessel has two long black rod handles at 2.47-3.34 s and becomes a bail-handle tiffin box by 5.92 s (object geometry changes); the long rods read as an error"
+   ]
+  },
+  {
+   "clip": "mday-shot09.mp4",
+   "path": "clips2/mday-shot09.mp4",
+   "sha256": "5126afa7beacb6ed6fecce39ea243bd49bf7f7c4d6997856f2e0d8f5f61479f1",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.20/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.2,
+    "median_diff": 6.77,
+    "fastest_second": {
+     "start_s": 2.0,
+     "end_s": 3.0,
+     "mean_diff": 10.06
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic2/mday-shot09/start.png",
+    "mid": "qa/semantic2/mday-shot09/mid.png",
+    "end": "qa/semantic2/mday-shot09/end.png",
+    "fast": [
+     "qa/semantic2/mday-shot09/fast_1.png",
+     "qa/semantic2/mday-shot09/fast_2.png",
+     "qa/semantic2/mday-shot09/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.0,
+     3.0
+    ]
+   },
+   "contact_sheet": "qa/semantic2/mday-shot09/contact-sheet.png",
+   "review_prompt": "qa/semantic2/mday-shot09/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame review of contact sheet + full-size frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": false,
+      "na": false,
+      "note": "extreme close-up of adult and child hands: finger count/overlap ambiguous at 2.05 s (an adult finger reads too long and the child's fingers fuse into the adult's at 2.5-2.9 s)"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no standing subject"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Warped face / hands: extreme close-up of adult and child hands: finger count/overlap ambiguous at 2.05 s (an adult finger reads too long and the child's fingers fuse into the adult's at 2.5-2.9 s)"
+   ]
+  },
+  {
+   "clip": "mday-shot10.mp4",
+   "path": "clips2/mday-shot10.mp4",
+   "sha256": "b562c4817c8f2f485a2d7c48726112d2f9533dfc68c50550f8aa46c90220be13",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 5.69/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 5.69,
+    "median_diff": 5.64,
+    "fastest_second": {
+     "start_s": 4.58,
+     "end_s": 5.58,
+     "mean_diff": 8.88
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic2/mday-shot10/start.png",
+    "mid": "qa/semantic2/mday-shot10/mid.png",
+    "end": "qa/semantic2/mday-shot10/end.png",
+    "fast": [
+     "qa/semantic2/mday-shot10/fast_1.png",
+     "qa/semantic2/mday-shot10/fast_2.png",
+     "qa/semantic2/mday-shot10/fast_3.png"
+    ],
+    "fast_window_s": [
+     4.58,
+     5.58
+    ]
+   },
+   "contact_sheet": "qa/semantic2/mday-shot10/contact-sheet.png",
+   "review_prompt": "qa/semantic2/mday-shot10/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame review of contact sheet + full-size frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "feet/props grounded where visible; mother lights a diya then folds her hands in prayer; five fingers, bangles, flame flicker and the glossy floor reflection are plausible; camera drift only"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "mday-shot11.mp4",
+   "path": "clips2/mday-shot11.mp4",
+   "sha256": "5fc030ad3f923c0edc6d01bbafaec31afe048f2ac7e90d4bf32409ac06a371df",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 8.94/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 8.94,
+    "median_diff": 8.84,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 9.54
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic2/mday-shot11/start.png",
+    "mid": "qa/semantic2/mday-shot11/mid.png",
+    "end": "qa/semantic2/mday-shot11/end.png",
+    "fast": [
+     "qa/semantic2/mday-shot11/fast_1.png",
+     "qa/semantic2/mday-shot11/fast_2.png",
+     "qa/semantic2/mday-shot11/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "qa/semantic2/mday-shot11/contact-sheet.png",
+   "review_prompt": "qa/semantic2/mday-shot11/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame review of contact sheet + full-size frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "likeness_logo_text": {
+      "ok": false,
+      "na": false,
+      "note": "the woman strongly resembles a real, recognisable actress at 0.05-0.92 s, and the table is Christmas-decorated (not an Indian family setting)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     }
+    }
+   },
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: the woman strongly resembles a real, recognisable actress at 0.05-0.92 s, and the table is Christmas-decorated (not an Indian family setting)"
+   ]
+  },
+  {
+   "clip": "mday-shot12.mp4",
+   "path": "clips2/mday-shot12.mp4",
+   "sha256": "8888fc0d32ab83ce844b3d9b65722722c3cd0ee79810c7fce3e0c57e3f32ab04",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 416,
+   "height": 736,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "416x736, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 7.81/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 7.81,
+    "median_diff": 7.77,
+    "fastest_second": {
+     "start_s": 1.42,
+     "end_s": 2.42,
+     "mean_diff": 8.89
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic2/mday-shot12/start.png",
+    "mid": "qa/semantic2/mday-shot12/mid.png",
+    "end": "qa/semantic2/mday-shot12/end.png",
+    "fast": [
+     "qa/semantic2/mday-shot12/fast_1.png",
+     "qa/semantic2/mday-shot12/fast_2.png",
+     "qa/semantic2/mday-shot12/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.42,
+     2.42
+    ]
+   },
+   "contact_sheet": "qa/semantic2/mday-shot12/contact-sheet.png",
+   "review_prompt": "qa/semantic2/mday-shot12/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (frame review of contact sheet + full-size frames)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "feet/props grounded where visible; woman sweeping a courtyard at sunrise, broom dust, birds, bare feet with long contact shadows, one low sun direction (flare moves as the camera pans); stable identity"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "clean in all six frames"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}
