@@ -115,9 +115,15 @@ for gid, ids in GROUPS:
     nz = np.where(np.abs(a) > 0.012)[0]; c0 = max(0, nz[0] - int(0.04*SR)); c1 = min(len(a), nz[-1] + int(0.12*SR)); a = a[c0:c1].copy()
     a[:XF] *= np.sin(np.linspace(0, np.pi/2, XF)); a[-XF:] *= np.cos(np.linspace(0, np.pi/2, XF))
     W = [[w[0], w[1] - c0/SR, w[2] - c0/SR] for w in qc[gid]['words']]
-    for frag, sec in S[ids[0]].get('inner_pause', []):           # designed pause inside a merged take: cut in the word gap, insert silence (room bed is added later)
+    # auto pause: if the raw take is faster than AUTO_RATE script-words/s (first-to-last word), add just enough designed silence at clause boundaries (no tempo change)
+    _nw = sum(len(S[i]['B'].split()) for i in ids); _span = W[-1][2] - W[0][1]; _need = _nw / float(os.environ.get('AUTO_RATE', '3.45')) - _span
+    _ap = []
+    if _need > 0.05 and not S[ids[0]].get('inner_pause'):
+        _bd = [j for j in range(len(W) - 1) if re.search(r'[\u0964,:?!]$', W[j][0])] or [len(W)//2 - 1]
+        _ap = [('@%d' % j, round(_need / len(_bd), 3)) for j in _bd]
+    for frag, sec in (_ap or []) + list(S[ids[0]].get('inner_pause', [])):           # designed pause inside a merged take: cut in the word gap, insert silence (room bed is added later)
         off = int(frag.split('+')[1]) if '+' in frag else 0; frag = frag.split('+')[0]          # 'word+1' = pause after the word that follows 'word'
-        k = (len(W)//2 - 1 + off if frag == '#M' else next((j for j in range(len(W) - 2, -1, -1) if any(f in W[j][0] for f in frag.split('|'))), None))   # last match: Whisper can hear an earlier 'hai' as 'hain'
+        k = (int(frag[1:]) if frag.startswith('@') else len(W)//2 - 1 + off if frag == '#M' else next((j for j in range(len(W) - 2, -1, -1) if any(f in W[j][0] for f in frag.split('|'))), None))   # last match: Whisper can hear an earlier 'hai' as 'hain'
         if k is not None: k = min(k + off, len(W) - 2)
         if k is None: print('inner pause: word not found', gid, frag, flush=True); continue
         cut = int((W[k][2] + W[k+1][1]) / 2 * SR); f = int(.015 * SR)

@@ -77,20 +77,20 @@ def ev(name, tt, g, pan=0.0, pitch=1.0):
     if pitch != 1.0: x = resample_poly(x, 100, int(100 * pitch)).astype('float32')
     put(x, tt, g, pan); EV.append((round(tt, 3), name))
 S = lambda g: G[g]['start']; E_ = lambda g: G[g]['end']
-ev('logo_sting_soft_bloom', 0.0, .16); ev('pro_sub_drop_soft', 0.0, .34)                              # g1 hook hit
-ev('pro_pop_in_round', S('g2') + .5, .18, .3); ev('pro_tap_soft', S('g3') + .3, .22, -.3)              # the square; the +2
+ev('logo_sting_soft_bloom', 0.0, .09); ev('pro_sub_drop_soft', 0.0, .16)                              # g1 hook hit
+ev('pro_pop_in_round', S('g2') + .5, .18, .3); ev('pro_tap_soft', S('g3') + .3, .10, -.3)              # the square; the +2
 # the hand trials: one marimba tick per row count, pitched up with the row count; a tap on each leftover reveal
 for nm, f in (('n2', 1.0), ('n3', 1.12), ('n5', 1.26), ('n7', 1.42)):
-    ev('whoosh_fast_crisp', CU[nm] - .05, .14, .2 * (1 if nm in ('n3', 'n7') else -1)); ev('mallet_marimba', CU[nm] + .9, .16, 0, f)
+    ev('whoosh_fast_crisp', CU[nm] - .05, .08, .2 * (1 if nm in ('n3', 'n7') else -1)); ev('mallet_marimba', CU[nm] + .9, .16, 0, f)
 for k, tq in enumerate(CU['sw']): ev('hover_tick_mid', tq + .05, .16, .25 * (1 if k % 2 else -1), 1.0 + .03 * k)    # 10 quick fails
 ev('cut_hit_rumble', CU['hold43'], .14); ev('pro_tap_soft', CU['hold43'] + .5, .20)
 ev('whoosh_fast_crisp', CU['sq2'] - .05, .14, -.2); ev('pro_pop_in_round', CU['sq2'] + .9, .16, .2)
-ev('pro_sub_drop_soft', CU['line'] - .05, .30); ev('pro_shimmer_m2', CU['line'] + .9, .20, .2)          # "prime"
+ev('pro_sub_drop_soft', CU['line'] - .05, .07); ev('pro_shimmer_m2', CU['line'] + .9, .09, .2)          # "prime"
 ev('whoosh_fast_crisp', CU['yrs'] - .1, .14, .2)
 for i, yv in enumerate((2017, 2027, 2029, 2039)): ev('fit_bell_small_bell', CU['yrs'] + .5 + i * .5, .15, -.3 + .2 * i, 1.0 + .06 * i)
 ev('whoosh_fast_crisp', CU['cal'] - .05, .14, -.2); ev('pro_pop_in_round', CU['cal'] + 1.2, .16, .2); ev('pro_tap_soft', CU['cal'] + 2.6, .16, -.2)
-ev('whoosh_fast_crisp', CU['sq3'] - .05, .12); ev('logo_sting_soft_bloom', CU['endcard'] + .1, .22); ev('pro_shimmer_m2', CU['endcard'] + .8, .16)
-for tq in np.arange(CU['endcard'] + 1.6, DUR - .5, 1.5): ev('pro_pop_in_round', float(tq), .10, (-.3 if int(tq) % 2 else .3))
+ev('whoosh_fast_crisp', CU['sq3'] - .05, .12); ev('logo_sting_soft_bloom', CU['endcard'] + .1, .12); ev('pro_shimmer_m2', CU['endcard'] + .8, .08)
+for tq in np.arange(E_('g12') + .5, DUR - .5, 1.5): ev('pro_pop_in_round', float(tq), .10, (-.3 if int(tq) % 2 else .3))
 # ---------- duck + carve music under the voice ----------
 vad = np.maximum(vad, np.r_[vad[int(.30 * SR):], np.zeros(int(.30 * SR), vad.dtype)])      # duck 0.30 s BEFORE each word (Whisper onsets lead the audible start)
 duck = 1 - float(os.environ.get('DUCK', '.84')) * vad   # ~ -13 dB
@@ -98,7 +98,7 @@ for m in (mL, mR):
     band = filt(m, 'band', [1200, 4500]); m -= band * .55 * vad
     lowb = filt(m, 'low', 120); m[:] = (m - lowb) * duck + lowb * (1 - float(os.environ.get('LOWD', '.84')) * vad)      # sub/bass underlay ducks less (it barely overlaps the words)
     m *= 1 + float(os.environ.get('GAPB', '2.0')) * (1 - np.clip(uniform_filter1d(vad, int(.35 * SR)) * 1.5, 0, 1))      # the bed opens up in the silent gaps only
-rain_duck = 1 - .70 * vad; L *= rain_duck; Rr *= rain_duck     # SFX bus ducks under words
+rain_duck = 1 - .88 * vad; L *= rain_duck; Rr *= rain_duck     # SFX bus ducks under words
 dl = int(.013 * SR); mR[:] = np.r_[np.zeros(dl, 'float32'), mR[:-dl]] * .9 + mR * .1
 VG = float(os.environ.get('VG', '1.35'))
 MUS = float(os.environ.get('MUS', '.25')); L *= float(os.environ.get('AMB', '.35')); Rr *= float(os.environ.get('AMB', '.35'))

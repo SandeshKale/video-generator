@@ -11,6 +11,7 @@ html,body{margin:0;background:#E8DBBC;overflow:hidden}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#E8DBBC;font-family:Inter,'Noto Sans Devanagari',sans-serif;color:var(--ink)}
 #vid{position:absolute;left:0;top:0;width:1080px;height:1920px}
 .abs{position:absolute}
+#topfade{left:0;top:0;width:1080px;height:700px;background:linear-gradient(180deg,rgba(232,219,188,.95) 0,rgba(232,219,188,.9) 52%,rgba(232,219,188,0) 100%)}
 #head{left:0;width:1080px;top:150px;text-align:center}
 #head .big{font-weight:800;font-size:236px;line-height:1;letter-spacing:-6px;color:var(--ink);text-shadow:0 4px 0 rgba(237,228,208,.9)}
 #head .t{font-weight:700;font-size:64px;line-height:1.18;letter-spacing:-1px;color:var(--ink);padding:0 120px;text-shadow:0 3px 0 rgba(237,228,208,.95),0 0 18px rgba(237,228,208,.9)}
@@ -25,6 +26,7 @@ html,body{margin:0;background:#E8DBBC;overflow:hidden}
 .chip{width:148px;height:66px;box-sizing:border-box;border:3px dashed rgba(27,39,51,.45);border-radius:6px;font-family:'DM Mono',monospace;font-weight:500;font-size:38px;display:flex;align-items:center;justify-content:center;color:transparent;background:rgba(237,228,208,.35)}
 .chip.on{border:3px solid var(--verm);background:rgba(237,228,208,.95);color:#b8381a;box-shadow:4px 5px 0 rgba(228,87,46,.85)}
 #cap{left:156px;top:1330px;width:768px;height:130px}
+#cap *{text-shadow:0 0 5px #0c1622,0 0 9px rgba(12,22,34,.95),0 3px 12px rgba(12,22,34,.9)!important;-webkit-text-stroke:.6px rgba(12,22,34,.55)}
 #end{left:0;top:0;width:1080px;height:1920px;background:rgba(232,219,188,.94)}
 #end .ring{left:370px;top:430px;width:340px;height:340px;border-radius:50%;overflow:hidden;border:10px solid var(--brass);box-sizing:border-box}
 #end .ring img{width:100%;height:100%;object-fit:cover;display:block}
@@ -33,11 +35,12 @@ html,body{margin:0;background:#E8DBBC;overflow:hidden}
 #end .btn{top:1090px;height:88px;border-radius:10px;border:4px solid var(--ink);background:var(--paper);box-shadow:6px 7px 0 var(--ink);font-family:'DM Mono',monospace;font-weight:500;font-size:36px;letter-spacing:2px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
 #end .eq{left:0;width:1080px;top:1240px;text-align:center;font-weight:800;font-size:60px;letter-spacing:-1px;color:var(--ink)}
 .spark{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--brass);box-shadow:0 0 14px 4px rgba(201,150,42,.6)}
-#tag{left:150px;top:1500px;font-family:'DM Mono',monospace;font-weight:500;font-size:26px;letter-spacing:2px;color:#4a5560;text-shadow:0 0 10px rgba(237,228,208,1)}
+#tag{left:150px;width:768px;top:1480px;text-align:center;font-weight:700;font-size:30px;color:#F7F1E1;text-shadow:0 0 5px #0c1622,0 0 9px rgba(12,22,34,.95),0 3px 10px rgba(12,22,34,.9)}
 </style></head><body>
 <div id="stage">
   <canvas id="vid" width="1080" height="1920"></canvas>
   <video id="v" muted playsinline preload="auto" style="display:none" src="scene.webm"></video>
+  <div id="topfade" class="abs"></div>
   <div id="head" class="abs"></div>
   <div id="labs"></div>
   <div id="ledger" class="abs" style="opacity:0"><div class="hd" id="lhd"></div><div class="g" id="lg"></div></div>
@@ -66,10 +69,11 @@ var G = {}; TIMING.groups.forEach(function(g){G[g.id]=g});
 var C = window.CUES;
 var vid = $('vid'), cx = vid.getContext('2d'), V = $('v');
 var HEAD = {
- g1: '<div class="big">2027</div><div class="t" style="font-size:58px;margin-top:6px">ऐसा साल, जिसे कोई नंबर<br><span class="hi">बराबर बाँट नहीं</span> सकता</div>',
+ g1: '<div class="big">2027</div><div class="t" style="font-size:58px;margin-top:6px">ऐसा साल, जिसे कोई नंबर<br><span class="hi">बराबर बाँट नहीं</span> सकता</div><div class="s" style="font-family:\'DM Mono\',monospace;font-weight:500;font-size:36px;letter-spacing:3px;margin-top:22px">1 जनवरी 2027 · शुक्रवार</div>',
  g2: '<div class="t">पिछला साल: <span class="tl">45 × 45</span> = 2025</div><div class="s">पूरा चौकोर, एक भी डिब्बा फ़ालतू नहीं</div>',
  g3: '<div class="t">2027 = 2025 + <span class="hi">2</span></div><div class="s">दो डिब्बे ऊपर से बच गए</div>',
- g4: '<div class="t">पंक्तियों में सजाकर देखो</div><div class="s">हर बार कितने बचे?</div>',
+ g4a: '<div class="t">पंक्तियों में सजाकर देखो</div><div class="s">हर बार कितने बचे?</div>',
+ g4b: '<div class="t">पंक्तियों में सजाकर देखो</div><div class="s">हर बार कितने बचे?</div>',
  g5: '<div class="t">11 से 43 तक…</div><div class="s">हर बार कुछ <span class="hi">बच जाता</span> है</div>',
  g6: '<div class="t"><span class="hi">14</span> अभाज्य अंक आज़माए</div><div class="s">एक भी बराबर नहीं बाँटता</div>',
  g7: '<div class="t">45 पर रुकना काफ़ी क्यों?</div><div class="s">क्योंकि 45 × 45 = 2025 पहले ही आ गया</div>',
@@ -146,10 +150,10 @@ window.__seek = function(t){
     var nOn = 0; STAGET.forEach(function(s,i){ var on = t >= s + .55 || (i>=4 && t >= s + .12); $('c'+i).className = 'chip' + (on?' on':''); if (on) nOn++; });
     var tx = 'बचा हुआ  ·  '+nOn+'/14 फ़ेल'; if ($('lhd').dataset.k !== tx) { $('lhd').textContent = tx; $('lhd').dataset.k = tx; }
     // source tag (small)
-    $('tag').textContent = (t < C.endcard) ? 'गणित एनिमेशन · 2027 असली डिब्बों की गिनती · सब कुछ दोबारा जाँचा जा सकता है' : '';
+    $('tag').textContent = (t < C.endcard) ? 'गणित एनिमेशन · 2027 डिब्बों की असली गिनती' : '';
     $('tag').style.opacity = t < 1 ? 0 : .85;
     // captions
-    $('cap').innerHTML = (t < C.endcard + 2.4) ? CAP.html(t, capWords, { plain: true, fs: 40, width: 768, lines: 2, hi: '#E4572E', ink: '#1B2733' }) : '';
+    $('cap').innerHTML = (t < C.endcard + 2.4) ? CAP.html(t, capWords, { plain: true, fs: 40, width: 768, lines: 2, hi: '#FFD25A', ink: '#F7F1E1' }) : '';
     // end card
     var ea = sm((t-C.endcard)/.5), en = $('end');
     en.style.display = ea > .005 ? '' : 'none'; en.style.opacity = ea;

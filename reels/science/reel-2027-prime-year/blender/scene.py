@@ -24,7 +24,7 @@ def load_tl():
     if os.path.exists(p):
         return {s['group']: s for s in json.load(open(p))['sentences']}
     est = {}; t = 0.0
-    for g, n in [('g1', 13), ('g2', 19), ('g3', 14), ('g4', 13), ('g5', 10), ('g6', 8), ('g7', 14), ('g8', 11), ('g9', 23), ('g10', 17), ('g11', 15), ('g12', 8)]:
+    for g, n in [('g1', 13), ('g2', 19), ('g3', 14), ('g4a', 14), ('g4b', 7), ('g5', 10), ('g6', 8), ('g7', 14), ('g8', 11), ('g9', 23), ('g10', 17), ('g11', 15), ('g12', 8)]:
         d = n / 3.3; est[g] = {'group': g, 'start': t, 'end': t + d, 'words': [[str(i), t + d * i / n, t + d * (i + 1) / n] for i in range(n)]}; t += d + .35
     return est
 TL = load_tl()
@@ -34,15 +34,14 @@ def wt(g, k, end=False):
     w = TL[g]['words']; k = max(0, min(len(w) - 1, k)); return w[k][2] if end else w[k][1]
 
 # ---------- stages: (layout descriptor, t_start). A stage ends when the next begins.
-g4 = TL['g4']['words']
 STAGES = [(('sq',), 0.0)]
 # the 4 hand-trials sit on the spoken words of g4 ("2 rows" ... "3" ... "5" ... "7"); indices are checked against the take by tools/make_cues.py
 CUE = json.load(open(os.path.join(ROOT, 'audio', 'cues.json'))) if os.path.exists(os.path.join(ROOT, 'audio', 'cues.json')) else None
 def cue(name, default): return CUE[name] if CUE and name in CUE else default
-t2, t3, t5, t7 = cue('n2', gs('g4')), cue('n3', gs('g4') + 2.0), cue('n5', gs('g4') + 4.0), cue('n7', gs('g4') + 5.2)
+t2, t3, t5, t7 = cue('n2', gs('g4a')), cue('n3', gs('g4a') + 2.0), cue('n5', gs('g4b')), cue('n7', gs('g4b') + 1.6)
 STAGES += [(('strip', 2), t2), (('strip', 3), t3), (('strip', 5), t5), (('strip', 7), t7)]
 SW = [11, 13, 17, 19, 23, 29, 31, 37, 41, 43]
-a, b = gs('g5'), ge('g5')
+a, b = gs('g5'), gs('g6') + .3
 SWT = cue('sw', [a + (b - a) * i / len(SW) for i in range(len(SW))])
 for i, n in enumerate(SW): STAGES.append((('strip', n), SWT[i]))
 STAGES += [(('strip', 43), cue('hold43', gs('g6'))), (('sq',), cue('sq2', gs('g7') + .6)), (('line',), cue('line', gs('g8') + .8)),
@@ -207,7 +206,7 @@ sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 2.2; sun.angle = math.radi
 so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so); so.rotation_euler = (math.radians(48), math.radians(8), math.radians(-28))
 wd = bpy.data.worlds.new('w'); wd.use_nodes = True; nt = wd.node_tree; bg = nt.nodes['Background']; bg.inputs[0].default_value = (.93, .88, .76, 1); bg.inputs[1].default_value = .55; sc.world = wd
 # camera rays see a flat paper tone (so the horizon melts into the ground); lighting uses the soft warm sky above
-bg2 = nt.nodes.new('ShaderNodeBackground'); bg2.inputs[0].default_value = (.78, .66, .45, 1); bg2.inputs[1].default_value = 1.0
+bg2 = nt.nodes.new('ShaderNodeBackground'); bg2.inputs[0].default_value = (.815, .705, .485, 1); bg2.inputs[1].default_value = 1.0
 lp = nt.nodes.new('ShaderNodeLightPath'); mx = nt.nodes.new('ShaderNodeMixShader'); out = nt.nodes['World Output']
 nt.links.new(lp.outputs['Is Camera Ray'], mx.inputs[0]); nt.links.new(bg.outputs[0], mx.inputs[1]); nt.links.new(bg2.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs['Surface'])
 

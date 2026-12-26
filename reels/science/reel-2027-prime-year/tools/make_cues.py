@@ -10,11 +10,11 @@ def find(g, sub, default_k=0, after=0):
         if i >= after and sub in w[0]: return w[1], i
     w = TL[g]['words'][min(default_k, len(TL[g]['words']) - 1)]; return w[1], default_k
 c = {}
-c['n2'] = max(0.0, TL['g4']['words'][0][1] - 0.15)
-c['n3'], i3 = find('g4', '\u0924\u0940\u0928', 5); c['n3'] -= .1       # तीन
-c['n5'], i5 = find('g4', '\u092a\u093e\u0901\u091a', 9, i3); c['n5'] -= .1  # पाँच
-c['n7'], i7 = find('g4', '\u0938\u093e\u0924', 11, i5); c['n7'] -= .1   # सात
-a, b = gs('g5') - .05, ge('g5')
+c['n2'] = max(0.0, TL['g4a']['words'][0][1] - 0.15)
+c['n3'], i3 = find('g4a', '\u0924\u0940\u0928', 8); c['n3'] -= .1            # तीन
+c['n5'] = TL['g4b']['words'][0][1] - .1
+c['n7'], i7 = find('g4b', '\u0938\u093e\u0924', 4); c['n7'] -= .1            # सात
+a, b = gs('g5') - .05, gs('g6') + .3
 c['sw'] = [round(a + (b - a) * i / 10, 3) for i in range(10)]
 c['hold43'] = gs('g6')
 c['sq2'], _ = find('g7', '\u0915\u094d\u092f\u094b\u0902\u0915\u093f', 5); c['sq2'] -= .2   # क्योंकि
