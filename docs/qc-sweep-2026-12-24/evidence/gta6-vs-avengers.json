@@ -1,0 +1,180 @@
+{
+ "schema": "qc_sweep_evidence/1",
+ "reel": "gta6-vs-avengers",
+ "summary": {
+  "clips": 12,
+  "PASS": 10,
+  "RE-ROLL": 2,
+  "PENDING_REVIEW": 0
+ },
+ "review_depth": "Claude, MID/FAST/END frames at ~170 px per frame (3-up montage), gross-defect level only, NOT 1:1",
+ "clips": [
+  {
+   "clip": "01.mp4",
+   "sha256": "1ddcb5c54a43e0a56dd6fe1516ee782f7f9f3af5acbdc5c8e592ae7526f496e3",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "02.mp4",
+   "sha256": "2fa0b44ef6406f3f224d8ae6b633a86320f0c05f85c6262ef3b0d98b1e85f13d",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: legible neon shop sign \"GYRE\" and \"OP..\" lettering"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "legible neon shop sign \"GYRE\" and \"OP..\" lettering"
+   }
+  },
+  {
+   "clip": "03.mp4",
+   "sha256": "64d780b3faa1a257b37a76ab7da8634a327fd0ed6853ff3e80c2bf562bde826b",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "04.mp4",
+   "sha256": "152cf4f4f026596fe5774d2bb7e5c39e2b816685303adcb1f2694ce59bd6e635",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "05.mp4",
+   "sha256": "bd59977cd2e30c08e2a4ce9be0c5140a6bc1fb122bc1c102feb8062728623bd6",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "06.mp4",
+   "sha256": "af95acfa66483911694f6c1c017a02725661bbcc0e0a6c721c6f2c21fdf12558",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "109bb3d3-02-stakes-midnight-queue.mp4",
+   "sha256": "2fa0b44ef6406f3f224d8ae6b633a86320f0c05f85c6262ef3b0d98b1e85f13d",
+   "verdict": "RE-ROLL",
+   "reasons": [
+    "review item Likeness, logo and text errors: legible neon shop sign \"GYRE\" and \"OP..\" lettering"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {
+    "likeness_logo_text": "legible neon shop sign \"GYRE\" and \"OP..\" lettering"
+   }
+  },
+  {
+   "clip": "260327ff-03-beat-a-vault-gold.mp4",
+   "sha256": "64d780b3faa1a257b37a76ab7da8634a327fd0ed6853ff3e80c2bf562bde826b",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "3d22eccb-04-beat-b-bars.mp4",
+   "sha256": "ca8e92a9233a047a0479e54d34e3c670d213199b1a881d0672eb4a8ea21b07f8",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "56527a84-01-hook-controller-city.mp4",
+   "sha256": "79186b2a87fa0f5ed11d8981f6a345594dc155e2c9d764dd71d6dd68ab234a66",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "ea2b232a-05-beat-c-cinema-hill.mp4",
+   "sha256": "bd59977cd2e30c08e2a4ce9be0c5140a6bc1fb122bc1c102feb8062728623bd6",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {}
+  },
+  {
+   "clip": "fd146516-06-payoff-rooftop.mp4",
+   "sha256": "af95acfa66483911694f6c1c017a02725661bbcc0e0a6c721c6f2c21fdf12558",
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ],
+   "size": "704x1280",
+   "duration_s": 10.042,
+   "warnings": [],
+   "failed_items": {}
+  }
+ ],
+ "earshot_mix": {
+  "status": "CLOSE",
+  "verdict": "close",
+  "counts": {
+   "critical": 0,
+   "major": 1,
+   "minor": 2
+  },
+  "metrics_in_range": [
+   19,
+   23
+  ],
+  "fix_first": [
+   {
+    "severity": "major",
+    "text": "music is heard in only 58% of 5 s windows (refs 67% .. 100%); no music at 0:15.00-0:20.00, 0:25.00-0:35.00, 0:45.00-0:50.00, 0:55.00-1:00.00: run one continuous track under the whole film and duck it under VO instead of stopping it"
+   }
+  ]
+ }
+}

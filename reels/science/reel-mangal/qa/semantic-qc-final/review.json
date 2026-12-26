@@ -1,0 +1,82 @@
+{
+ "final_hook_slit_0-5.2.mp4": {
+  "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "Only a faceless backlit silhouette (boy, arm pointing) at the bottom edge; no face or fingers resolvable, no distortion at 0.08/1.47/1.92/2.34/2.60 s."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "Feet not in the slit crop; silhouette shoulder/arm sits on the lower edge consistently."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "Backlit silhouette against sky, single sky light; nothing to cast a contact shadow in crop."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "Star field static, slow drift only; the constant marker dot (~5 px, steady size at 0.08, 1.47, 1.92, 2.34, 2.60 s) no longer grows like an orb; single dot only, no second dot."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "No real person identifiable, no generator mark in crop. All text is our own page overlay (मंगल, लाल बिंदु, मंगल · ग्रह) and reads correctly."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Sky looks like real long-exposure night sky, fine noise; marker is a clean small red-orange point with a soft core, reads as a star at 1:1, no visible patch seam or blob where the clip's original dot was; faint blocky texture in the dark sky is only visible when pixel-peeping."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "Silhouette and sky consistent start/mid. The END frame at 5.08 s is the page's slab wipe into the next scene (not a clip morph); no seam/blob appears around the dot over 0-2.6 s."
+   }
+  }
+ },
+ "final_endcard_slit_53-59.5.mp4": {
+  "reviewer": "Claude (independent subagent, viewed 1:1 frames)",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "No people in this crop (sky window only)."
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "No people/objects needing support."
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": true,
+    "note": "Sky only; the rings/arc at the bottom are page graphics."
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "Marker dot constant size at 0.08, 3.25, 5.38, 5.83, 6.25, 6.38 s; sky field drifts slowly; no orb growth, no second dot."
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "No text, logo or watermark in the clip crop; only our page rings and scale ticks."
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "Dim real-looking night sky with faint Milky Way texture; faint grid/banding visible only at 1:1 in the darkest areas; marker looks like a deliberate HUD reticle around a star-size red point, no pasted blob or seam."
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "Sky layout stable 0.08-6.38 s; no patch around the dot, no morphing, no second dot."
+   }
+  }
+ }
+}

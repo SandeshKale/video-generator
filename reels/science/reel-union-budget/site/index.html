@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>Union Budget · nerdlogic.co</title>
+<style>
+/* Identity: "Bahi-Khata" — the red cloth account book. Bahi red, haldi thread, ledger paper, ink navy.
+   Components: ruled ledger slips with a red double margin, rubber stamps, stitched red cloth tags, a perforated ₹100 strip.
+   Type: Martel 800/900 (numbers, headings), Kalam 700 (the munim's handwriting), Noto Sans Devanagari 700 (captions).
+   None of this is shared with Golmaal 5 (Masala Marquee) or Quadrantids (Eyepiece Log). */
+@font-face{font-family:MD;font-weight:800;src:url(fonts/martel-devanagari-800-normal.woff2);font-display:block}
+@font-face{font-family:MD;font-weight:900;src:url(fonts/martel-devanagari-900-normal.woff2);font-display:block}
+@font-face{font-family:ML;font-weight:800;src:url(fonts/martel-latin-800-normal.woff2);font-display:block}
+@font-face{font-family:ML;font-weight:900;src:url(fonts/martel-latin-900-normal.woff2);font-display:block}
+@font-face{font-family:KD;font-weight:700;src:url(fonts/kalam-devanagari-700-normal.woff2);font-display:block}
+@font-face{font-family:KL;font-weight:700;src:url(fonts/kalam-latin-700-normal.woff2);font-display:block}
+@font-face{font-family:ND;font-weight:700;src:url(fonts/noto-sans-devanagari-devanagari-700-normal.woff2);font-display:block}
+@font-face{font-family:NL;font-weight:700;src:url(fonts/noto-sans-devanagari-latin-700-normal.woff2);font-display:block}
+:root{--bahi:#8E1B1B;--bahi2:#B8261F;--haldi:#E3A21A;--kagaz:#F4EAD0;--syahi:#1C2541;--hara:#2F6B4F}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:#140f0c;overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#140f0c;font-family:MD,ML,sans-serif;color:var(--kagaz)}
+.abs{position:absolute}
+#foot{inset:0;z-index:0}
+.pl{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;display:none}
+.pl video{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 40%}
+.pl .band{position:absolute;left:0;top:0;width:1080px;backdrop-filter:blur(18px) brightness(.62) saturate(.7);-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%)}
+.pl .tint{position:absolute;inset:0;mix-blend-mode:multiply}
+.pl .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(20,15,12,0) 44%,rgba(20,15,12,.6) 100%)}
+#sc{inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,15,12,.6) 0%,rgba(20,15,12,.08) 17%,rgba(20,15,12,0) 40%,rgba(20,15,12,.1) 60%,rgba(20,15,12,.78) 73%,rgba(20,15,12,.97) 78%,#140f0c 100%)}
+#glow{inset:0;pointer-events:none;mix-blend-mode:screen}
+#grain{inset:-40px;opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+#stitch{left:0;top:104px;width:1080px;height:30px;overflow:hidden;opacity:.7}
+#stitch i{position:absolute;top:12px;width:26px;height:5px;border-radius:3px;background:var(--haldi)}
+#stitch b{position:absolute;left:0;right:0;top:3px;height:2px;background:rgba(184,38,31,.8)}
+#stitch em{position:absolute;left:0;right:0;bottom:3px;height:2px;background:rgba(184,38,31,.8)}
+#ov{inset:0;pointer-events:none}
+#ov>*{position:absolute}
+/* ledger slip: ruled paper, red double margin */
+.sw{filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
+.slip{background-color:var(--kagaz);color:var(--syahi);border-radius:6px;padding:18px 34px 16px 84px;
+ background-image:linear-gradient(90deg,transparent 52px,rgba(184,38,31,.75) 52px,rgba(184,38,31,.75) 55px,transparent 55px,transparent 60px,rgba(184,38,31,.75) 60px,rgba(184,38,31,.75) 63px,transparent 63px),
+  repeating-linear-gradient(180deg,transparent 0,transparent 56px,rgba(28,37,65,.16) 56px,rgba(28,37,65,.16) 58px)}
+.slip.dk{background-color:var(--syahi);color:var(--kagaz);
+ background-image:linear-gradient(90deg,transparent 52px,rgba(227,162,26,.8) 52px,rgba(227,162,26,.8) 55px,transparent 55px,transparent 60px,rgba(227,162,26,.8) 60px,rgba(227,162,26,.8) 63px,transparent 63px),
+  repeating-linear-gradient(180deg,transparent 0,transparent 56px,rgba(244,234,208,.10) 56px,rgba(244,234,208,.10) 58px)}
+.hand{font-family:KD,KL,sans-serif;font-weight:700;line-height:1.2}
+.num{font-family:ML,MD,sans-serif;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+.hd{font-family:MD,ML,sans-serif;font-weight:800;line-height:1.25}
+.lab{font-family:MD,ML,sans-serif;font-weight:800;font-size:26px;letter-spacing:.03em;line-height:1.2}
+/* rubber stamp */
+.stamp{display:inline-block;color:var(--bahi2);border:7px double var(--bahi2);border-radius:14px;padding:14px 30px 8px;background:rgba(244,234,208,.93);text-align:center;font-family:MD,ML,sans-serif;font-weight:900;line-height:1.1;
+ -webkit-mask-image:radial-gradient(circle at 20% 30%,#000 0 60%,rgba(0,0,0,.82) 61%),radial-gradient(circle at 80% 70%,#000 0 55%,rgba(0,0,0,.86) 56%);-webkit-mask-composite:source-in}
+.stamp.hara{color:var(--hara);border-color:var(--hara)}
+/* stitched cloth tag */
+.tag{display:inline-block;background:var(--bahi);color:var(--kagaz);border-radius:10px;padding:14px 30px 8px;box-shadow:inset 0 0 0 6px var(--bahi),inset 0 0 0 9px var(--haldi);background-clip:padding-box;position:relative}
+.tag:before{content:'';position:absolute;inset:7px;border:3px dashed rgba(227,162,26,.95);border-radius:7px}
+.tag.hl{background:var(--haldi);color:var(--syahi);box-shadow:inset 0 0 0 9px var(--haldi)}
+.tag.hl:before{border-color:rgba(142,27,27,.9)}
+.src{font-family:MD,ML,sans-serif;font-weight:800;font-size:32px;color:var(--kagaz);background:rgba(20,15,12,.78);border-radius:6px;padding:5px 12px 1px;white-space:nowrap}
+.ph{color:#fff;background:#d01010;outline:3px dashed #fff;padding:0 6px}
+/* ₹100 strip */
+.bar{position:relative;width:780px;height:132px;background:var(--kagaz);border-radius:8px;overflow:visible}
+.seg{position:absolute;top:0;height:132px;display:flex;align-items:center;justify-content:center;flex-direction:column;border-right:4px dotted rgba(20,15,12,.55);overflow:hidden}
+#cap{left:150px;width:768px;top:1344px;height:132px;display:flex;align-items:center;justify-content:center}
+#cap .pill{background:none;border:0;padding:0;text-align:center;font-family:ND,NL,sans-serif;font-weight:700;font-size:42px;line-height:1.3;color:#f1ead6;text-shadow:0 3px 14px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.9)}
+#cap .pill b{font-weight:700}
+#cap .pill b.on{color:var(--haldi)}
+#cap .pill b.done{color:#e3d9c0}
+#cap .acc{display:none}
+#ai{left:150px;top:156px}
+#ai span{display:block;font-family:MD,ML,sans-serif;font-weight:800;font-size:27px;white-space:nowrap;color:var(--kagaz);border:2px solid rgba(227,162,26,.75);border-radius:6px;padding:4px 12px 0;background:rgba(20,15,12,.62)}
+</style></head>
+<body>
+<div id="st">
+ <div id="foot" class="abs"></div>
+ <div id="sc" class="abs"></div>
+ <canvas id="glow" class="abs" width="270" height="480" style="width:1080px;height:1920px"></canvas>
+ <div id="stitch" class="abs"><b></b><em></em></div>
+ <div id="ov" class="abs"></div>
+ <div id="ai" class="abs"><span>AI वीडियो · सांकेतिक दृश्य</span></div>
+ <div id="cap" class="abs"></div>
+ <canvas id="grain" class="abs" width="270" height="480" style="width:1160px;height:2000px"></canvas>
+</div>
+<script src="timing.js"></script>
+<script src="bnd.js"></script>
+<script>
+/* ============ BUDGET-DAY SWITCH ============
+   mode 'eve'  = posted 31 Jan (voice g2: "कल नया बजट आएगा")
+   mode 'day'  = posted 1 Feb before 11 AM IST (voice g2: "आज नया बजट आएगा")
+   mode 'post' = posted after the speech. Fill the three FY2027-28 figures from Budget at a Glance first;
+                 any figure left null renders as a red [PLACEHOLDER] box so it cannot ship by accident.
+   Never fill an FY2027-28 number before the speech. Keep g2 in script.json on the same variant. */
+var BUDGET = { mode: 'eve', fy28_total_lakh_cr: null, fy28_per_day: null, fy28_interest_pct: null };
+
+/* ============ SHOT LIST (24 x 2.5 s, footage under every slot) ============
+   Windows come from qa/clip-gate.md. s15 only 3.2-5.7 s (loco lettering earlier). s17 only 0-2.5 s, scaled and shifted
+   to trim the cow at the right edge (mirrored use shifts the other way). s09 always carries the top-band blur over the
+   pseudo-text shelf packets. s01 starts at 0.1 s (first-frame flash). */
+var BND = window.BND;   // variable cut grid: cuts land on spoken word onsets (tools/make_bnd.py)
+var SHOTS = [
+ { f: 's05', off: 3.2, tint: '#fff0dc', sc: 1.5, oy: -150, drift: .04, fd: .1 },   // 0  hook: coin macro (frame 0 is already moving money)
+ { f: 's07', off: 0.3, tint: '#fff0de', sc: 1.04, drift: .04 },                     // 1  station crowd: "aapke hisse"
+ { f: 's14', off: 3.0, tint: '#ffe9d6', sc: 1.04, drift: .04 },                     // 2  road ahead: new Budget soon
+ { f: 's05', off: 0.3, tint: '#fff0dc', sc: 1.1, ox: -30, flip: true, drift: .04 }, // 3  coins mirrored: last year's accounts
+ { f: 's03', off: 0.0, tint: '#fff2e4', sc: 1.05, drift: .04 },                     // 4  calculator hands: total counter (window 0-2.5 s only)
+ { f: 's07', off: 3.0, tint: '#ffe8d4', sc: 1.3, flip: true, drift: .03 },          // 5  crowd mirrored, tighter: / 148 crore
+ { f: 's14', off: 0.3, tint: '#fff0dc', sc: 1.25, flip: true, oy: -40, drift: .04 },// 6  highway mirrored: the equation
+ { f: 's05', off: 2.0, tint: '#ffeedd', sc: 1.15, drift: .03 },                     // 7  coins: 36,200 / year
+ { viz: 'cal' },                                                                    // 8  DATA: 365-day calendar fills, ~99 a day
+ { f: 's07', off: 0.0, tint: '#ffe6d2', sc: 1.25, ox: 40, drift: .03 },             // 9  crowd tight: no cash
+ { f: 's14', off: 2.8, tint: '#ffeedd', sc: 1.3, flip: true, oy: -60, drift: .03 },// 10 road mirrored + tighter: only arithmetic
+ { f: 's15', off: 3.2, tint: '#ece6ee', sc: 1.25, flip: true, drift: .03 },         // 11 night train mirrored (window 3.2-5.9 only): the twist
+ { f: 's05', off: 3.0, tint: '#ffe4d0', sc: 1.12, flip: true, drift: .03 },         // 12 coins mirrored: Rs 26 slides out
+ { f: 's07', off: 2.0, tint: '#ffe4d4', sc: 1.5, ox: -40, oy: -60, drift: .03 },    // 13 crowd tight on the load carriers: old debt
+ { f: 's15', off: 3.2, tint: '#ffe8d2', sc: 1.4, ox: -50, drift: .03 },             // 14 night train tight: 14 lakh crore counter
+ { viz: 'bars' },                                                                   // 15 DATA: interest vs capital spending bars
+ { f: 's14', off: 2.0, tint: '#fff2e0', sc: 1.04, drift: .05 },                     // 16 highway push-in: capex
+ { f: 's15', off: 3.2, tint: '#f6efe6', sc: 1.06, drift: .04 },                     // 17 train at night: ~23 a day, full strip
+ { f: 's05', off: 3.5, tint: '#fff0dc', sc: 1.5, ox: 40, oy: -120, drift: .03 },    // 18 coins tight: Centre only
+ { viz: 'ring' },                                                                   // 19 TYPE: Rs 99? rings, the question
+ { f: 's07', off: 0.8, tint: '#ffe8d4', sc: 1.12, flip: true, drift: .03 },         // 20 crowd mirrored: comment
+ { f: 's14', off: 3.3, tint: '#ffe6d2', sc: 1.25, oy: -40, drift: .03 },            // 21 highway tight: ~99 re-stamps
+ { f: 's05', off: 1.0, tint: '#ffe6d6', sc: 1.3, flip: true, drift: .03 },          // 22 coins: like/share/subscribe
+ { f: 's02', off: 0.2, tint: '#d9b8a8', sc: 1.1, blur: 16, dark: .5, last: true }   // 23 end card backdrop, blurred ledger
+];
+
+var DUR = window.TIMING.dur; window.__reelDurationSec = DUR; window.__ready = false;
+var G = window.TIMING.groups, GI = {}; G.forEach(function (g, i) { GI[g.id] = i; });
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function u(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+function eo(x) { return 1 - Math.pow(1 - x, 3); }
+function eb(x) { var c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+function $(id) { return document.getElementById(id); }
+function H(tag, cls, html, st, par) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (st) e.style.cssText = st; if (par) par.appendChild(e); return e; }
+function hash(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function WS(g, i) { var w = G[GI[g]].words; return w[Math.min(i, w.length - 1)][1]; }
+function inr(n) { n = Math.round(n); var s = String(n), l = s.slice(-3), r = s.slice(0, -3); if (r) l = ',' + l; return r.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + l; }
+function PH(v, name) { return v == null ? '<span class="ph">[' + name + ']</span>' : v; }
+var ov = $('ov'), foot = $('foot');
+
+/* ---------- footage: one <video> per slot, seeked as a pure function of t ---------- */
+/* ---------- data / type interludes (pure functions of t): drawn on ledger-dark paper, no footage ---------- */
+var LEDGER_BG = 'background:radial-gradient(ellipse at 50% 42%,#2b1e14 0%,#140f0c 72%),#140f0c';
+function vizBase(d) {
+  var b = H('div', null, null, 'position:absolute;inset:0;' + LEDGER_BG, d);
+  H('div', null, null, 'position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0,transparent 56px,rgba(244,234,208,.055) 56px,rgba(244,234,208,.055) 58px),linear-gradient(90deg,transparent 100px,rgba(227,162,26,.28) 100px,rgba(227,162,26,.28) 103px,transparent 103px,transparent 108px,rgba(227,162,26,.28) 108px,rgba(227,162,26,.28) 111px,transparent 111px)', d);
+  return b;
+}
+var VIZ = {
+  // 365 day-cells fill one by one: "about Rs 99 every day of the year"
+  cal: function (d, o) {
+    vizBase(d);
+    var lab = H('div', 'lab', '', 'position:absolute;left:162px;top:896px;color:#F4EAD0;text-shadow:0 3px 12px rgba(0,0,0,.8);white-space:nowrap', d);
+    var cells = [], COLS = 28, P = 26;
+    for (var k = 0; k < 365; k++) cells.push(H('i', null, null, 'position:absolute;display:block;width:20px;height:20px;border-radius:4px;left:' + (162 + (k % COLS) * P) + 'px;top:' + (940 + Math.floor(k / COLS) * P) + 'px;background:rgba(244,234,208,.10)', d));
+    return { draw: function (t) {
+      var a = o.a + .2, p = u(t, a, o.b - .3), n = Math.floor(p * 365);
+      lab.innerHTML = 'साल के 365 दिन &nbsp;<span style="color:#E3A21A">' + Math.min(n, 365) + ' / 365</span>';
+      for (var k = 0; k < 365; k++) { var on = k < n, head = k === n && p < 1; cells[k].style.background = head ? '#FFE9A8' : on ? 'rgba(227,162,26,.88)' : 'rgba(244,234,208,.10)'; cells[k].style.boxShadow = head ? '0 0 16px 4px rgba(255,214,120,.9)' : 'none'; }
+    } };
+  },
+  // interest vs capital spending, both from the same PRS table (Budget Estimate 2026-27)
+  bars: function (d, o) {
+    vizBase(d);
+    var tl = H('div', 'lab', 'बजट अनुमान 2026-27 · लाख करोड़ रुपये', 'position:absolute;left:150px;top:740px;color:#F4EAD0;text-shadow:0 3px 12px rgba(0,0,0,.8);white-space:nowrap', d);
+    function row(top, name, col, txtc) {
+      var l = H('div', 'hd', name, 'position:absolute;left:150px;top:' + top + 'px;font-size:36px;color:#F4EAD0;text-shadow:0 3px 12px rgba(0,0,0,.8);white-space:nowrap', d);
+      var b = H('div', null, null, 'position:absolute;left:150px;top:' + (top + 56) + 'px;height:104px;width:0;background:' + col + ';border-radius:8px;box-shadow:0 10px 22px rgba(0,0,0,.5);overflow:hidden', d);
+      var sh = H('i', null, null, 'position:absolute;top:-10px;bottom:-10px;width:110px;left:-160px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.34),rgba(255,255,255,0));transform:skewX(-18deg)', b);
+      var n = H('div', 'num', '', 'position:absolute;left:162px;top:' + (top + 56) + 'px;height:104px;display:flex;align-items:center;font-size:62px;color:' + txtc + ';white-space:nowrap', d);
+      return { b: b, n: n, sh: sh };
+    }
+    var r1 = row(790, 'ब्याज (पुराने कर्ज़े का)', '#B8261F', '#F4EAD0'), r2 = row(980, 'पूंजीगत ख़र्च (सड़क, रेल, निर्माण)', '#2F6B4F', '#F4EAD0');
+    var gap = H('div', 'hd', 'ब्याज ज़्यादा, लगभग ₹1.8 लाख करोड़', 'position:absolute;left:150px;top:1180px;background:#E3A21A;color:#1C2541;font-size:38px;border-radius:8px;padding:12px 22px 4px;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.45)', d);
+    var src = H('div', 'src', 'स्रोत: PRS, केंद्रीय बजट 2026-27', 'position:absolute;left:150px;top:1262px', d);
+    return { draw: function (t) {
+      var a = o.a + .12, e1 = eo(u(t, a, a + .7)), e2 = eo(u(t, a + .45, a + 1.15)), e3 = u(t, a + 1.05, a + 1.35);
+      r1.b.style.width = (700 * e1) + 'px'; r1.n.textContent = '₹' + (14.04 * e1).toFixed(2);
+      r2.b.style.width = (700 * 12.22 / 14.04 * e2) + 'px'; r2.n.textContent = '₹' + (12.22 * e2).toFixed(2);
+      var sw = ((t - o.a) / 1.0) % 1; [r1, r2].forEach(function (r, k) { var bw = parseFloat(r.b.style.width) || 0; r.sh.style.left = (-160 + ((sw + k * .22) % 1) * (bw + 220)) + 'px'; });
+      gap.style.boxShadow = '0 8px 18px rgba(0,0,0,.45),0 0 ' + (10 + 14 * (.5 + .5 * Math.sin((t - o.a) * 7))) + 'px rgba(227,162,26,.55)';
+      gap.style.opacity = e3; gap.style.transform = 'translateY(' + ((1 - eb(e3)) * 22) + 'px)'; src.style.opacity = u(t, a + .2, a + .5);
+    } };
+  },
+  // typography: a giant outlined Rs 99 with pulses radiating from it, the loop question
+  ring: function (d, o) {
+    vizBase(d);
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 1080 1920'); svg.style.cssText = 'position:absolute;left:0;top:0;width:1080px;height:1920px'; d.appendChild(svg);
+    function C(r, st) { var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', 540); c.setAttribute('cy', 1010); c.setAttribute('r', r); c.setAttribute('fill', 'none'); c.setAttribute('style', st); svg.appendChild(c); return c; }
+    var rings = []; for (var k = 0; k < 4; k++) rings.push(C(100, 'stroke:#E3A21A;stroke-width:5'));
+    var dash = C(300, 'stroke:#F4EAD0;stroke-width:6;stroke-dasharray:3 24;stroke-linecap:round;opacity:.55;transform-origin:540px 1010px');
+    var big = H('div', 'num', '₹99', 'position:absolute;left:0;top:810px;width:1080px;text-align:center;font-size:400px;line-height:1;color:rgba(244,234,208,.05);-webkit-text-stroke:5px rgba(244,234,208,.55);white-space:nowrap', d);
+    var sub = H('div', 'hd', 'रोज़ का हिसाब?', 'position:absolute;left:0;top:1240px;width:1080px;text-align:center;font-size:44px;color:#E3A21A;text-shadow:0 3px 12px rgba(0,0,0,.8)', d);
+    return { draw: function (t) {
+      var ph = (t - o.a) / 2.1;
+      rings.forEach(function (c, k) { var q = ((ph + k / 4) % 1 + 1) % 1; c.setAttribute('r', 130 + 400 * q); c.style.opacity = (1 - q) * .75; c.style.strokeWidth = 7 * (1 - q) + 1.5; });
+      dash.style.transform = 'rotate(' + (t * 18) + 'deg)';
+      big.style.transform = 'scale(' + (1 + .035 * Math.sin((t - o.a) * 3.2)) + ')'; big.style.opacity = eo(u(t, o.a, o.a + .35));
+      sub.style.opacity = eo(u(t, o.a + .5, o.a + .9));
+    } };
+  }
+};
+
+var PL = [];
+SHOTS.forEach(function (o, i) {
+  o.a = BND[i]; o.b = o.last ? DUR : BND[i + 1];
+  if (o.f && o.f !== 's03' && o.f !== 's15' && !o.last) o.off = Math.max(0, Math.min(o.off || 0, (o.f === 's05' ? 5.3 : 5.9) - (o.b - o.a) - .15));   // never run off the end of a 6 s clip into a frozen last frame; coin clip s05 stops at 5.3 s (fingers fuse after ~5.5 s)
+  var d = H('div', 'pl', null, null, foot), v = null;
+  if (o.viz) { o.vz = VIZ[o.viz](d, o); }
+  else { v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = 'v/' + o.f + '.webm'; d.appendChild(v); }
+  if (o.blur && v) v.style.filter = 'blur(' + o.blur + 'px)';
+  if (o.band) H('div', 'band', null, 'height:' + o.band + 'px', d);
+  if (!o.viz) { H('div', 'tint', null, 'background:' + (o.tint || '#fff'), d); H('div', 'vig', null, null, d); }
+  if (o.dark) H('div', null, null, 'position:absolute;inset:0;background:#140f0c;opacity:' + o.dark, d);
+  PL.push({ d: d, v: v, o: o });
+});
+var FADE = .14;
+function seekVid(v, tt) { return new Promise(function (res) { if (!v.duration) { res(); return; } tt = Math.min(Math.max(tt, 0), v.duration - .06); if (Math.abs(v.currentTime - tt) < 1e-3) { res(); return; } var f = function () { v.removeEventListener('seeked', f); res(); }; v.addEventListener('seeked', f); v.currentTime = tt; }); }
+function updPlacements(t) {
+  var jobs = [];
+  PL.forEach(function (p, i) {
+    var o = p.o, FD = o.fd == null ? FADE : o.fd, act = t >= o.a - (i ? FD : 0) && t <= o.b + FD;
+    if (!act) { p.d.style.display = 'none'; return; }
+    p.d.style.display = 'block';
+    var fi = i ? eo(u(t, o.a - FD, o.a)) : 1, fo = o.last ? 0 : eo(u(t, o.b, o.b + FD)); p.d.style.opacity = (fi * (1 - fo)).toFixed(3);
+    p.d.style.zIndex = i;
+    var k = (o.sc || 1) * (1 + .03 * (1 - fi)) * (1 + (o.drift || 0) * u(t, o.a, o.b));
+    if (o.viz) { o.vz.draw(t); return; }
+    p.v.style.transform = 'translate(' + (o.ox || 0) + 'px,' + (o.oy || 0) + 'px) scale(' + (o.flip ? -k : k) + ',' + k + ')';
+    var x = (o.off || 0) + Math.max(0, t - o.a); x = Math.min(x, 5.95); var tt = Math.floor(x * 30 + 1e-6) / 30 + 1 / 60;
+    jobs.push(seekVid(p.v, tt));
+  });
+  return Promise.all(jobs);
+}
+
+/* ---------- ambient: haldi stitch band, lamp glow, paper grain ---------- */
+var stitch = $('stitch'), SP = [];
+for (var i = 0; i < 28; i++) SP.push(H('i', null, null, 'left:0', stitch));
+var gl = $('glow').getContext('2d');
+function drawGlow(t) {
+  gl.clearRect(0, 0, 270, 480);
+  var x = 135 + 55 * Math.sin(t * .5), y = 130 + 28 * Math.cos(t * .4), fl = 1 + .06 * Math.sin(t * 7.3) + .04 * Math.sin(t * 11.1);
+  var g1 = gl.createRadialGradient(x, y, 4, x, y, 170 * fl); g1.addColorStop(0, 'rgba(227,162,26,.16)'); g1.addColorStop(1, 'rgba(227,162,26,0)'); gl.fillStyle = g1; gl.fillRect(0, 0, 270, 480);
+  var x2 = 135 - 65 * Math.sin(t * .45 + 1), y2 = 300 + 24 * Math.sin(t * .6);
+  var g2 = gl.createRadialGradient(x2, y2, 4, x2, y2, 150); g2.addColorStop(0, 'rgba(184,38,31,.10)'); g2.addColorStop(1, 'rgba(184,38,31,0)'); gl.fillStyle = g2; gl.fillRect(0, 0, 270, 480);
+}
+var gcx = $('grain').getContext('2d'), gimg = gcx.createImageData(270, 480);
+function drawGrain(t) { var f = Math.floor(t * 24), d = gimg.data; for (var i = 0; i < 270 * 480; i++) { var v = hash(i * .37 + f * 91.7) * 255; d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v; d[i * 4 + 3] = 255; } gcx.putImageData(gimg, 0, 0); }
+
+/* ---------- overlay helpers ---------- */
+var ACT = [];
+function ovEl(t0, t1, el, upd) { ov.appendChild(el); ACT.push({ el: el, t0: t0, t1: t1, upd: upd }); return el; }
+function slip(cls, body, st) { var w = H('div', 'sw', null, st); H('div', 'slip ' + (cls || ''), body, null, w); return w; }
+function stampEl(cls, html, st) { var w = H('div', 'sw', null, st); H('div', 'stamp ' + (cls || ''), html, null, w); return w; }
+function tagEl(cls, html, st) { var w = H('div', 'sw', null, st); H('div', 'tag ' + (cls || ''), html, null, w); return w; }
+function pop(el, t, a, d, dy, rot) { var x = u(t, a, a + (d || .35)); var e = eb(x); el.style.opacity = clamp(x * 3, 0, 1); el.style.transform = 'translateY(' + ((1 - e) * (dy == null ? 28 : dy)) + 'px) rotate(' + (rot || 0) + 'deg) scale(' + (.92 + .08 * e) + ')'; return x; }
+// rubber stamp: comes down big and lands with a slight wobble
+function slam(el, t, a, rot) { var x = u(t, a, a + .3), e = eb(x); el.style.opacity = clamp(x * 4, 0, 1); el.style.transform = 'rotate(' + ((rot == null ? -6 : rot) + .8 * Math.sin(t * 2.1)) + 'deg) scale(' + (1.9 - .9 * e) + ')'; return x; }
+function exitF(el, t, t1) { var o = 1 - u(t, t1 - .18, t1); if (o < 1) el.style.opacity = Math.min(+el.style.opacity || 0, o); }
+function sa(i) { return BND[i]; } function sb(i) { return BND[i + 1]; }
+// cue inside slot i: the spoken word if it falls in the slot, else early in the slot
+function cue(i, w) { if (w != null) (window.__cueAll = window.__cueAll || []).push([i, +w.toFixed(3)]); var r = w == null ? sa(i) + .2 : w - .1, c = clamp(r, sa(i) + .05, sb(i) - .9); if (w != null && Math.abs(r - c) > .02) { (window.__cueClamp = window.__cueClamp || {})[i + ':' + w.toFixed(2)] = +(c - r).toFixed(2); } return c; }
+function slipIn(el, t, a, t1, rot) { pop(el, t, a, .35, 28, rot); exitF(el, t, t1); }
+function drift(el, t) { el.style.marginTop = (4 * Math.sin(t * 1.3)) + 'px'; }
+
+/* ====================== SLOTS ====================== */
+// 0-1: hook. Question first (voice: "aapke hisse roz kitna aata hai?"), then last year's Budget slip, then the total rolls to 53 lakh crore on the spoken "53"
+(function () {
+  var t1 = sb(1) + .05, w6 = WS('g1', 6), w11 = WS('g1', 11), land = WS('g1', 13);
+  var q = slip('dk', '<div class="hand" style="font-size:62px">आपके हिस्से <span style="color:#E3A21A">रोज़</span> कितना?</div>', 'left:150px;top:250px');
+  ovEl(0, t1, q, function (t, e) { slipIn(e, t, -.3, t1, 1.5); });   // on screen from frame 0, same words as the voice
+  var w = slip('', '<div class="hand" style="font-size:44px">पिछले साल का बजट</div><div class="lab" style="color:#8E1B1B;margin-top:2px">केंद्र सरकार · बजट अनुमान 2026-27</div>', 'left:150px;top:470px');
+  ovEl(0, t1, w, function (t, e) { slipIn(e, t, w6 - .1, t1, -1.5); });
+  var o = stampEl('', '<div class="num" style="font-size:96px">₹ ?</div>', 'left:560px;top:760px');
+  ovEl(0, w11 - .3, o, function (t, e) { slam(e, t, -.35, 7); exitF(e, t, w11 - .3); });   // the unknown share, there from frame 0 until the answer's number arrives
+  var n = H('div', 'num', '', 'left:164px;top:730px;font-size:118px;color:#E3A21A;text-shadow:0 6px 22px rgba(0,0,0,.8);white-space:nowrap');
+  ovEl(0, t1, n, function (t, e) {
+    var k = eo(u(t, w11 - .1, land + .2)); e.innerHTML = '₹' + Math.round(41 + 12 * k) + '<span class="hd" style="font-size:64px;color:#F4EAD0"> लाख करोड़</span>';
+    e.style.opacity = eo(u(t, w11 - .3, w11 - .1)); e.style.transform = 'scale(' + (1 + .06 * Math.max(0, 1 - Math.abs(t - land) / .3)) + ')'; exitF(e, t, t1);
+  });
+})();
+// 2: new Budget tag (mode switch). Post mode shows the FY2027-28 total, or a red placeholder if it is not filled.
+(function () {
+  var t1 = sb(2) + .05;
+  var txt = BUDGET.mode === 'post' ? 'नया बजट: ₹' + PH(BUDGET.fy28_total_lakh_cr, 'FY28_TOTAL') + ' लाख करोड़' : BUDGET.mode === 'day' ? 'नया बजट: आज' : 'नया बजट: कल';
+  var w = tagEl('', '<div class="hd" style="font-size:62px">' + txt + '</div>', 'left:150px;top:300px');
+  ovEl(sa(2), t1, w, function (t, e) { slipIn(e, t, cue(2, WS('g2', 0)), t1, -2); });
+  var s = slip('', '<div class="hand" style="font-size:46px">पहले, पिछले साल का हिसाब</div>', 'left:200px;top:520px');
+  ovEl(sa(2), t1, s, function (t, e) { slipIn(e, t, Math.max(cue(2, WS('g2', 4)), sa(2) + .5), t1, 1); });
+})();
+// 3: the ledger page header, rules draw in
+(function () {
+  var t0 = sa(3), t1 = sb(3) + .05;
+  var w = slip('', '<div class="hand" style="font-size:66px">पिछले साल का हिसाब</div><div class="lab" style="color:#8E1B1B">केंद्र सरकार · 2026-27 · बजट अनुमान</div><div id="rl" style="height:120px;position:relative;margin-top:8px"></div>', 'left:150px;top:290px;width:780px');
+  var rl = []; ovEl(t0, t1, w, function (t, e) {
+    slipIn(e, t, cue(3, WS('g2', 6)), t1, -1);
+    if (!rl.length) for (var k = 0; k < 3; k++) rl.push(H('div', null, null, 'position:absolute;left:0;top:' + (18 + k * 40) + 'px;height:4px;background:#1C2541;border-radius:2px;opacity:.55', $('rl')));
+    rl.forEach(function (r, k) { r.style.width = (560 - k * 140) * eo(u(t, t0 + .5 + k * .25, t0 + 1.2 + k * .25)) + 'px'; });
+  });
+})();
+// 4: total, counter rolls to the exact Budget Estimate, then the rounded reading
+(function () {
+  var t0 = sa(4), t1 = sb(4) + .05, a = cue(4, WS('g3', 0));
+  var w = slip('dk', '<div class="lab" style="color:#E3A21A">कुल ख़र्च (बजट अनुमान)</div><div class="num" id="c4" style="font-size:92px;white-space:nowrap">₹0</div><div class="hd" style="font-size:40px">करोड़</div>', 'left:150px;top:290px;width:780px');
+  ovEl(t0, t1, w, function (t, e) { slipIn(e, t, a, t1); $('c4').textContent = '₹' + inr(5347315 * eo(u(t, a + .1, a + 1.2))); });
+  var s = stampEl('', '<div class="hd" style="font-size:50px">यानी लगभग 53 लाख करोड़</div>', 'left:200px;top:640px');
+  ovEl(t0, t1, s, function (t, e) { slam(e, t, Math.max(a + 1.3, cue(4, WS('g3', 2))), -4); exitF(e, t, t1); });
+  var c = H('div', 'src', 'स्रोत: PRS, केंद्रीय बजट 2026-27 विश्लेषण', 'left:150px;top:820px');
+  ovEl(t0, t1, c, function (t, e) { e.style.opacity = eo(u(t, a + .2, a + .5)); exitF(e, t, t1); });
+})();
+// 5: divide by the population
+(function () {
+  var t0 = sa(5), t1 = sb(5) + .05, a = cue(5, WS('g3', 7));
+  var w = slip('', '<div class="num" style="font-size:96px;white-space:nowrap"><span style="color:#B8261F">÷</span> <span id="c5">0</span> <span class="hd" style="font-size:56px">करोड़ लोग</span></div><div class="lab" style="color:#8E1B1B">भारत की आबादी · UN अनुमान, 2026</div>', 'left:150px;top:300px');
+  ovEl(t0, t1, w, function (t, e) { slipIn(e, t, a, t1, -1); $('c5').textContent = Math.round(148 * eo(u(t, a + .05, cue(5, WS('g3', 9)) + .2))); });
+  var b = tagEl('hl', '<div class="hd" style="font-size:52px">दोनों को बाँटो</div>', 'left:420px;top:600px');
+  ovEl(t0, t1, b, function (t, e) { slipIn(e, t, cue(5, WS('g3', 11)), t1, 3); });
+})();
+// 6-7: the division, written out like a munim's sum, then 36,200 a year and / 365
+(function () {
+  var t0 = sa(6), t1 = sb(7) + .05;
+  var w = slip('', '<div class="hand" style="font-size:40px;color:#8E1B1B">हर इंसान के हिस्से</div>' +
+    '<div class="num" id="l1" style="font-size:72px;white-space:nowrap">₹53 <span class="hd" style="font-size:44px">लाख करोड़</span></div>' +
+    '<div class="num" id="l2" style="font-size:72px;white-space:nowrap"><span style="color:#B8261F">÷</span> <span class="hd" style="font-size:38px">लगभग</span> 148 <span class="hd" style="font-size:44px">करोड़</span></div>' +
+    '<div id="ul" style="height:6px;background:#1C2541;border-radius:3px;width:0;margin:6px 0 10px"></div>' +
+    '<div class="num" id="l3" style="font-size:84px;color:#8E1B1B;white-space:nowrap"><span class="hd" style="font-size:38px;color:#1C2541">लगभग </span>₹<span id="c7">0</span><span class="hd" style="font-size:40px;color:#1C2541"> / साल</span></div>', 'left:150px;top:260px;width:720px');
+  ovEl(t0, t1, w, function (t, e) {
+    slipIn(e, t, cue(6, WS('g4', 0)), t1, -1);
+    var a1 = cue(6, WS('g4', 1)), a2 = a1 + .5, a3 = cue(7, WS('g4', 7));
+    $('l1').style.opacity = eo(u(t, a1, a1 + .25)); $('l2').style.opacity = eo(u(t, a2, a2 + .25));
+    $('ul').style.width = 560 * eo(u(t, a2 + .4, a2 + .9)) + 'px';
+    $('l3').style.opacity = eo(u(t, a3 - .3, a3)); $('c7').textContent = inr(36200 * eo(u(t, a3 - .3, a3 + .4)));
+  });
+  var d = tagEl('', '<div class="num" style="font-size:60px;white-space:nowrap">÷ 365 <span class="hd" style="font-size:44px">दिन</span></div>', 'left:560px;top:860px');
+  ovEl(sa(7), t1, d, function (t, e) { slipIn(e, t, cue(7, WS('g4', 10)), t1, 4); });
+})();
+// 8: the stamp, about Rs 99 a day (post mode adds the new Budget's figure)
+(function () {
+  var t0 = sa(8), t1 = sb(8) + .05, a = cue(8, WS('g4', 14) - .05);
+  var s = stampEl('', '<div class="hd" style="font-size:44px">लगभग</div><div class="num" style="font-size:150px">₹99</div><div class="hd" style="font-size:56px">रोज़</div>', 'left:300px;top:270px');
+  ovEl(t0, t1, s, function (t, e) { slam(e, t, a, -6); exitF(e, t, t1); });
+  var n = slip('dk', '<div class="hand" style="font-size:40px">हर इंसान का औसत, पिछले साल</div>', 'left:180px;top:760px');
+  ovEl(t0, t1, n, function (t, e) { slipIn(e, t, a + .35, t1, 1); });
+  if (BUDGET.mode === 'post') {
+    var p = tagEl('hl', '<div class="hd" style="font-size:40px">नए बजट में: ₹' + PH(BUDGET.fy28_per_day, 'FY28_PER_DAY') + ' रोज़</div>', 'left:180px;top:900px');
+    ovEl(t0, t1, p, function (t, e) { slipIn(e, t, a + .6, t1); });
+  }
+})();
+// 9: no cash. A Rs 99 slip gets struck through in red ink
+(function () {
+  var t0 = sa(9), t1 = sb(9) + .05, a = cue(9, WS('g5', 2));
+  var w = slip('', '<div style="position:relative;display:inline-block"><div class="num" style="font-size:110px">₹99</div><div id="x9" style="position:absolute;left:-14px;top:50%;height:12px;width:0;background:#B8261F;border-radius:6px;transform:rotate(-12deg);transform-origin:0 50%"></div></div><div class="hand" style="font-size:44px">किसी के हाथ में नहीं आते</div>', 'left:150px;top:290px');
+  ovEl(t0, t1, w, function (t, e) { slipIn(e, t, a, t1, -2); $('x9').style.width = 260 * eo(u(t, cue(9, WS('g5', 5)), cue(9, WS('g5', 5)) + .3)) + 'px'; });
+  var s = stampEl('', '<div class="hd" style="font-size:58px">नकद नहीं</div>', 'left:520px;top:640px');
+  ovEl(t0, t1, s, function (t, e) { slam(e, t, cue(9, WS('g5', 5)) + .1, 8); exitF(e, t, t1); });
+})();
+// 10: only arithmetic: total / population, marked illustrative
+(function () {
+  var t0 = sa(10), t1 = sb(10) + .05, a = cue(10, WS('g5', 9));
+  var w = slip('', '<div class="hand" style="font-size:56px">कुल ख़र्च <span style="color:#B8261F">÷</span> आबादी</div><div class="lab" style="color:#8E1B1B">बस समझाने का हिसाब, असली बँटवारा नहीं</div>', 'left:150px;top:300px');
+  ovEl(t0, t1, w, function (t, e) { slipIn(e, t, a, t1, -1); });
+  var s = stampEl('hara', '<div class="hd" style="font-size:56px">सांकेतिक</div>', 'left:470px;top:560px');
+  ovEl(t0, t1, s, function (t, e) { slam(e, t, cue(10, WS('g5', 12)), -8); exitF(e, t, t1); });
+})();
+// 11-13: the twist. The Rs 100 strip appears whole, Rs 26 slides out as interest, then "old debt" stamp
+(function () {
+  var t0 = sa(11), t1 = sb(13) + .05;
+  var tw = tagEl('', '<div class="hd" style="font-size:60px">अब असली ट्विस्ट</div>', 'left:150px;top:260px');
+  ovEl(t0, sb(11) + .05, tw, function (t, e) { slipIn(e, t, cue(11, WS('g6', 0)), sb(11) + .05, -2); });
+  var box = H('div', null, null, 'left:150px;top:470px;width:760px;height:420px');
+  H('div', 'hand', 'हर ₹100 के ख़र्च में', 'position:absolute;left:0;top:0;font-size:44px;color:#F4EAD0;text-shadow:0 3px 12px rgba(0,0,0,.8)', box);
+  var bar = H('div', 'bar', null, 'position:absolute;left:0;top:70px', box);
+  var sI = H('div', 'seg', '<div class="num" style="font-size:52px">₹26</div><div class="hd" style="font-size:30px">ब्याज</div>', 'left:0;width:203px;background:#B8261F;color:#F4EAD0;border-radius:8px 0 0 8px', bar);
+  var sR = H('div', 'seg', '<div class="num" style="font-size:52px;color:#1C2541">₹74</div><div class="hd" style="font-size:30px;color:#1C2541">बाक़ी ख़र्च</div>', 'left:203px;width:557px;border-right:none', bar);
+  var nm = H('div', 'num', '₹100', 'position:absolute;left:0;top:70px;width:780px;height:132px;display:flex;align-items:center;justify-content:center;font-size:76px;color:#1C2541', box);
+  var oldDebt = stampEl('', '<div class="hd" style="font-size:46px">पुराने कर्ज़े का ब्याज</div>', 'position:absolute;left:250px;top:300px');
+  box.appendChild(oldDebt);
+  ovEl(t0, t1, box, function (t, e) {
+    var aB = cue(11, WS('g6', 3)), aS = cue(12, WS('g6', 9)), aD = cue(13, WS('g6', 12));
+    e.style.opacity = eo(u(t, aB, aB + .3)); exitF(e, t, t1);
+    bar.style.transform = 'scaleX(' + (.6 + .4 * eb(u(t, aB, aB + .4))) + ')'; bar.style.transformOrigin = '0 50%';
+    var split = eo(u(t, aS - .2, aS + .25));
+    var split2 = eo(u(t, aS + .05, aS + .3)); nm.style.opacity = 1 - eo(u(t, aS - .2, aS + .05)); sI.style.opacity = split2; sR.style.opacity = split2;
+    sI.style.transform = 'translate(' + (-10 * split) + 'px,' + (36 * eo(u(t, aS + .25, aS + .6))) + 'px) rotate(' + (-4 * eo(u(t, aS + .25, aS + .6))) + 'deg)';
+    slam(oldDebt, t, aD, -5);
+  });
+  var y = H('div', 'src', 'ब्याज = कुल ख़र्च का 26.3% · स्रोत: PRS', 'left:150px;top:960px');
+  ovEl(sa(12), t1, y, function (t, e) { e.style.opacity = eo(u(t, cue(12, WS('g6', 9)) + .3, cue(12, WS('g6', 9)) + .6)); exitF(e, t, t1); });
+})();
+// 14: interest for the year, counter to the exact figure
+(function () {
+  var t0 = sa(14), t1 = sb(14) + .05, a = cue(14, WS('g7', 3));
+  var w = slip('dk', '<div class="lab" style="color:#E3A21A">साल भर का ब्याज (बजट अनुमान)</div><div class="num" id="c14" style="font-size:96px;white-space:nowrap">₹0</div><div class="hd" style="font-size:40px">करोड़ · यानी लगभग 14 लाख करोड़</div>', 'left:150px;top:290px;width:780px');
+  ovEl(t0, t1, w, function (t, e) { slipIn(e, t, a, t1); $('c14').textContent = '₹' + inr(1403972 * eo(u(t, a + .1, a + 1.1))); });
+  if (BUDGET.mode === 'post') {
+    var p = tagEl('hl', '<div class="hd" style="font-size:40px">नए बजट में ब्याज: ख़र्च का ' + PH(BUDGET.fy28_interest_pct, 'FY28_INTEREST_PCT') + '%</div>', 'left:150px;top:680px');
+    ovEl(t0, t1, p, function (t, e) { slipIn(e, t, a + .6, t1); });
+  }
+})();
+// 15: not new work, the price of old borrowing
+(function () {
+  var t0 = sa(15), t1 = sb(15) + .05;
+  var w = slip('', '<div style="position:relative;display:inline-block"><div class="hand" style="font-size:58px">नया काम</div><div id="x15" style="position:absolute;left:-10px;top:52%;height:9px;width:0;background:#B8261F;border-radius:5px"></div></div>', 'left:150px;top:300px');
+  ovEl(t0, t1, w, function (t, e) { slipIn(e, t, cue(15, WS('g7', 7)), t1, -2); $('x15').style.width = 270 * eo(u(t, cue(15, WS('g7', 10)), cue(15, WS('g7', 10)) + .3)) + 'px'; });
+  var s = stampEl('', '<div class="hd" style="font-size:52px">पुरानी उधारी की क़ीमत</div>', 'left:190px;top:520px');
+  ovEl(t0, t1, s, function (t, e) { slam(e, t, cue(15, WS('g7', 11)), -4); exitF(e, t, t1); });
+})();
+// 16: capital spending: roads, rail, building
+(function () {
+  var t0 = sa(16), t1 = sb(16) + .05;
+  var w = tagEl('hl', '<div class="hd" style="font-size:54px">पूंजीगत ख़र्च</div>', 'left:150px;top:280px');
+  ovEl(t0, t1, w, function (t, e) { slipIn(e, t, cue(16, WS('g8', 0)), t1, -2); });
+  var C = [['सड़क', 0, 150, 470], ['रेल', 1, 400, 470], ['निर्माण', 3, 590, 470]];
+  C.forEach(function (c) {
+    var s = slip('', '<div class="hand" style="font-size:52px">' + c[0] + '</div>', 'left:' + c[2] + 'px;top:' + c[3] + 'px');
+    ovEl(t0, t1, s, function (t, e) { slipIn(e, t, cue(16, WS('g8', c[1])), t1, (c[1] % 2 ? 3 : -3)); drift(e, t + c[1]); });
+  });
+})();
+// 17: about Rs 23 a day, and the full Rs 100 strip: 26 interest + 23 capital + 51 the rest
+(function () {
+  var t0 = sa(17), t1 = sb(17) + .05, a = cue(17, WS('g8', 7));
+  var s = stampEl('hara', '<div class="hd" style="font-size:40px">लगभग</div><div class="num" style="font-size:110px">₹23</div><div class="hd" style="font-size:46px">रोज़</div>', 'left:150px;top:250px');
+  ovEl(t0, t1, s, function (t, e) { slam(e, t, a, -6); exitF(e, t, t1); });
+  var box = H('div', null, null, 'left:150px;top:640px;width:780px;height:220px');
+  var bar = H('div', 'bar', null, 'position:absolute;left:0;top:0', box);
+  var S = [['₹26', 'ब्याज', 203, '#B8261F', '#F4EAD0'], ['₹23', 'पूंजीगत', 179, '#2F6B4F', '#F4EAD0'], ['₹51', 'बाक़ी सब', 398, '#F4EAD0', '#1C2541']], x0 = 0;
+  var segs = S.map(function (q, k) { var d = H('div', 'seg', '<div class="num" style="font-size:48px">' + q[0] + '</div><div class="hd" style="font-size:28px">' + q[1] + '</div>', 'left:' + x0 + 'px;width:' + q[2] + 'px;background:' + q[3] + ';color:' + q[4] + (k === 0 ? ';border-radius:8px 0 0 8px' : '') + (k === 2 ? ';border-right:none;border-radius:0 8px 8px 0' : ''), bar); x0 += q[2]; return d; });
+  H('div', 'src', 'हर ₹100 ख़र्च में · बजट अनुमान 2026-27 · स्रोत: PRS', 'position:absolute;left:0;top:160px', box);
+  ovEl(t0, t1, box, function (t, e) {
+    e.style.opacity = eo(u(t, a + .25, a + .5)); exitF(e, t, t1);
+    segs.forEach(function (d, k) { var x = u(t, a + .3 + k * .18, a + .6 + k * .18); d.style.opacity = x; d.style.transform = 'translateY(' + (20 * (1 - eb(x))) + 'px)'; });
+  });
+})();
+// 18: Centre only; states' budgets are separate. Plus the not-advice footnote
+(function () {
+  var t0 = sa(18), t1 = sb(18) + .05;
+  var w = tagEl('', '<div class="hd" style="font-size:58px">सिर्फ़ केंद्र का ख़र्च</div>', 'left:150px;top:280px');
+  ovEl(t0, t1, w, function (t, e) { slipIn(e, t, cue(18, WS('g8', 11)), t1, -2); });
+  var s = slip('', '<div class="hand" style="font-size:50px">राज्यों का बजट अलग</div>', 'left:260px;top:480px');
+  ovEl(t0, t1, s, function (t, e) { slipIn(e, t, cue(18, WS('g8', 16)), t1, 2); });
+  var n = H('div', 'src', 'ये हिसाब समझने के लिए है, निवेश सलाह नहीं', 'left:150px;top:1250px');
+  ovEl(t0, t1, n, function (t, e) { e.style.opacity = eo(u(t, t0 + .3, t0 + .6)); exitF(e, t, t1); });
+})();
+// 19: the question
+(function () {
+  var t0 = sa(19), t1 = sb(19) + .05;
+  var w = slip('', '<div class="hand" style="font-size:48px">रोज़ के <span class="num" style="font-size:60px;color:#8E1B1B">₹99</span></div><div class="hd" style="font-size:72px;line-height:1.2">उतना मिलता है?</div>', 'left:150px;top:290px');
+  ovEl(t0, t1, w, function (t, e) { slipIn(e, t, cue(19, WS('g9', 0)), t1, -1.5); });
+  var q = stampEl('', '<div class="num" style="font-size:110px;line-height:.9">?</div>', 'left:700px;top:560px');
+  ovEl(t0, t1, q, function (t, e) { slam(e, t, cue(19, WS('g9', 7)), 9); exitF(e, t, t1); });
+})();
+// 20: comment, as a speech bubble cut from ledger paper
+(function () {
+  var t0 = sa(20), t1 = sb(20) + .05;
+  var w = H('div', 'sw', null, 'left:200px;top:320px');
+  var b = H('div', 'slip', '<div class="hand" style="font-size:64px">कमेंट में बताओ</div>', 'position:relative;border-radius:26px', w);
+  H('div', null, null, 'position:absolute;left:90px;bottom:-34px;width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-top:36px solid #F4EAD0', b);
+  ovEl(t0, t1, w, function (t, e) { slipIn(e, t, cue(20, WS('g9', 10)), t1, -2); });
+})();
+// 21: loop echo: the Rs 99 stamp again, and "send it" with a moving arrow
+(function () {
+  var t0 = sa(21), t1 = sb(21) + .05;
+  var s = stampEl('', '<div class="num" style="font-size:96px">₹99</div><div class="hd" style="font-size:44px">रोज़?</div>', 'left:560px;top:240px');
+  ovEl(t0, t1, s, function (t, e) { slam(e, t, t0 + .1, 6); exitF(e, t, t1); });
+  var w = tagEl('', '<div class="hd" style="font-size:52px">उसे भेजो <span id="ar21" class="num" style="display:inline-block">&gt;</span></div><div class="hand" style="font-size:38px;color:#E3A21A">जो बजट की ख़बर देखता है</div>', 'left:150px;top:560px');
+  ovEl(t0, t1, w, function (t, e) { slipIn(e, t, cue(21, WS('g9', 13)), t1, -1); $('ar21').style.transform = 'translateX(' + (10 * Math.sin(t * 6)) + 'px)'; });
+})();
+// 22: like / share / subscribe light up as spoken
+(function () {
+  var t1 = sb(22) - .15;
+  var row = H('div', null, null, 'left:150px;top:330px;width:780px;display:flex;gap:22px'); row.dataset.d = 'flex';
+  var B = [['लाइक', 21, 200], ['शेयर', 22, 200], ['सब्सक्राइब', 23, 310]];
+  var els = B.map(function (b) { return H('div', 'hd', b[0], 'width:' + b[2] + 'px;height:104px;border-radius:12px;background:#F4EAD0;color:#1C2541;font-size:44px;display:flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:0 10px 20px rgba(0,0,0,.5);padding-top:8px', row); });
+  ovEl(sa(22), t1, row, function (t, e) {
+    e.style.opacity = eo(u(t, sa(22), sa(22) + .2));
+    B.forEach(function (b, i) { var c = cue(22, WS('g9', b[1])) + i * .05, k = u(t, c, c + .3), on = t >= c; els[i].style.transform = 'scale(' + (.85 + .15 * eb(k)) + ')'; els[i].style.background = on ? (i === 2 ? '#B8261F' : '#E3A21A') : 'rgba(244,234,208,.85)'; els[i].style.color = on && i === 2 ? '#F4EAD0' : '#1C2541'; });
+    exitF(e, t, t1);
+  });
+})();
+// 23: end card (nerdlogic profile logo, never a personal photo), stitched ring
+(function () {
+  var t0 = sa(23) - .15, t1 = DUR + .1;   // logo is fully in by 57.5 s so it holds 2.5 s
+  var card = H('div', null, null, 'left:0;top:0;width:1080px;height:1500px');
+  var ring = H('div', null, null, 'position:absolute;left:358px;top:330px;width:364px;height:364px;border-radius:50%;background:#140f0c;border:12px solid #8E1B1B;box-shadow:0 0 0 6px #E3A21A,0 0 40px rgba(227,162,26,.4);overflow:hidden', card);
+  H('img', null, null, 'width:100%;height:100%;object-fit:cover;display:block', ring).src = 'nerdlogic-logo.jpg';
+  var dash = []; for (var k = 0; k < 36; k++) { var ang = k / 36 * Math.PI * 2; dash.push(H('i', null, null, 'position:absolute;display:block;width:18px;height:6px;border-radius:3px;background:#E3A21A;left:' + (540 - 9 + Math.cos(ang) * 222).toFixed(1) + 'px;top:' + (512 - 3 + Math.sin(ang) * 222).toFixed(1) + 'px;transform:rotate(' + (ang * 180 / Math.PI + 90).toFixed(1) + 'deg)', card)); }
+  H('div', 'num', 'nerdlogic.co', 'position:absolute;left:150px;top:770px;width:780px;text-align:center;font-size:72px;color:#E3A21A;text-shadow:0 4px 16px rgba(0,0,0,.7)', card);
+  var row = H('div', null, null, 'position:absolute;left:150px;top:900px;width:780px;height:100px;display:flex;justify-content:center;gap:24px', card);
+  var btns = []; [['लाइक', 190], ['शेयर', 190], ['सब्सक्राइब', 300]].forEach(function (b, i) { btns.push(H('div', 'hd', b[0], 'width:' + b[1] + 'px;height:100px;border-radius:12px;padding-top:8px;background:' + (i === 2 ? '#B8261F' : '#E3A21A') + ';color:' + (i === 2 ? '#F4EAD0' : '#1C2541') + ';font-size:42px;display:flex;align-items:center;justify-content:center', row)); });
+  var sheen = H('div', null, null, 'position:absolute;top:300px;left:-300px;width:150px;height:760px;background:linear-gradient(90deg,rgba(255,236,190,0),rgba(255,236,190,.22),rgba(255,236,190,0));transform:rotate(14deg);pointer-events:none', card);
+  ovEl(t0, t1, card, function (t, e) { var x = eo(u(t, t0, t0 + .15)); e.style.opacity = x; ring.style.transform = 'scale(' + (.85 + .15 * eb(u(t, t0, t0 + .45)) + .012 * Math.sin(t * 3)) + ')'; dash.forEach(function (d, k) { d.style.opacity = ((Math.floor(t * 8) + k) % 3 === 0) ? 1 : .35; });
+    var ph = ((t - t0) % 1.5) / 1.5; sheen.style.left = (-300 + ph * 1500) + 'px';
+    btns.forEach(function (b, k) { var q = ((t - t0) % 1.8) / .6 - k; var p = q >= 0 && q < 1 ? Math.sin(q * Math.PI) : 0; b.style.transform = 'scale(' + (1 + .12 * p) + ')'; b.style.boxShadow = '0 0 ' + (28 * p) + 'px rgba(227,162,26,' + (.8 * p) + ')'; });
+  });
+})();
+
+/* ---------- captions ---------- */
+var PAGES = [];
+G.forEach(function (g, gi) { var cur = [], len = 0; g.words.forEach(function (w) { var l = w[0].length + 1; if (len + l > 28 && cur.length) { PAGES.push({ g: gi, ws: cur }); cur = []; len = 0; } cur.push(w); len += l; }); if (cur.length) PAGES.push({ g: gi, ws: cur }); });
+var capEl = $('cap'), capKey = -1, CAP_END = sa(23) - .15;
+function updCaps(t) {
+  var pg = null, pi = -1;
+  if (t < CAP_END) for (var i = 0; i < PAGES.length; i++) { var p = PAGES[i], a = p.ws[0][1], b = p.ws[p.ws.length - 1][2]; var nxt = PAGES[i + 1]; var hold = nxt && nxt.g === p.g ? nxt.ws[0][1] : b + .35; if (t >= a - .05 && t < hold) { pg = p; pi = i; break; } }
+  if (!pg) { capEl.innerHTML = ''; capKey = -1; return; }
+  if (capKey !== pi) { capKey = pi; capEl.innerHTML = '<div class="pill"><div id="cw"></div><div class="acc" id="cacc"></div></div>'; var cw = $('cw'); pg.ws.forEach(function (w) { H('b', null, w[0] + ' ', null, cw); }); }
+  var cw2 = $('cw');
+  pg.ws.forEach(function (w, i) { cw2.children[i].className = t >= w[2] ? 'done' : t >= w[1] ? 'on' : ''; });
+  var a = pg.ws[0][1], bb = pg.ws[pg.ws.length - 1][2]; $('cacc').style.width = (100 * clamp((t - a) / (bb - a), 0, 1)) + '%';
+}
+
+window.__seek = function (t) {
+  t = Math.max(0, Math.min(DUR, t));
+  drawGlow(t); drawGrain(t);
+  SP.forEach(function (s, i) { s.style.left = (((i * 40 + t * 46) % 1120) + 1120) % 1120 - 40 + 'px'; });
+  ACT.forEach(function (a) { var on = t >= a.t0 - .02 && t <= a.t1; a.el.style.display = on ? (a.el.dataset.d || 'block') : 'none'; if (on) a.upd(t, a.el); });
+  updCaps(t);
+  var onViz = PL.some(function (p) { return p.o.viz && t >= p.o.a && t < p.o.b; }); $('ai').style.display = onViz ? 'none' : 'block';   // the AI tag belongs to footage slots only
+  return updPlacements(t);
+};
+var faces = ['800 40px MD', '900 40px MD', '800 40px ML', '900 40px ML', '700 40px KD', '700 40px KL', '700 40px ND', '700 40px NL'];
+var txt = 'पिछले साल बजट ख़र्च लाख करोड़ हिस्से रोज़ आबादी ब्याज क़ीमत पूंजीगत सब्सक्राइब ₹ 0123456789 ÷ ,.%?> nerdlogic.co';
+Promise.all(faces.map(function (f) { return document.fonts.load(f, txt); })).catch(function () { }).then(function () { return document.fonts.ready; })
+  .then(function () { return Promise.all(PL.map(function (p) { return new Promise(function (r) { if (!p.v || p.v.readyState >= 1) r(); else p.v.addEventListener('loadedmetadata', r, { once: true }); setTimeout(r, 15000); }); }).concat([new Promise(function (r) { var im = document.querySelector('img'); if (!im || im.complete) r(); else { im.onload = r; im.onerror = r; } })])); })
+  .then(function () { return window.__seek(0); }).then(function () { window.__ready = true; });
+</script></body></html>

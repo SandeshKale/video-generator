@@ -1,0 +1,117 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-23T04:18:52Z",
+ "out_dir": "example",
+ "summary": {
+  "clips": 1,
+  "PASS": 1,
+  "RE-ROLL": 0,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "raman-shot05.mp4",
+   "path": "qcsample/raman-shot05.mp4",
+   "sha256": "616f6a6b192a09efc97df5abc25213fb773fd853c713052010ea24ce4d00cfcf",
+   "duration_s": 6.042,
+   "fps": 24.0,
+   "width": 480,
+   "height": 854,
+   "codec": "h264",
+   "has_audio": true,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "480x854, 24.00 fps, 6.04 s, h264, audio track present (drop it at assembly)"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 1.67/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 1.67,
+    "median_diff": 1.61,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 1.95
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "example/raman-shot05/start.png",
+    "mid": "example/raman-shot05/mid.png",
+    "end": "example/raman-shot05/end.png",
+    "fast": [
+     "example/raman-shot05/fast_1.png",
+     "example/raman-shot05/fast_2.png",
+     "example/raman-shot05/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "example/raman-shot05/contact-sheet.png",
+   "review_prompt": "example/raman-shot05/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026 test run",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or standing objects"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "prism rests on a dark surface with edge highlights; no floating"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "beam enters the prism and exits as a fan, blue bent more than red; lighting consistent"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "no text, logo or watermark"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "macro glass and caustics read as real footage"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "same prism and beam; camera drifts closer; one thin black strip at the very top of the START frame (decode edge), not repeated at MID/END"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}

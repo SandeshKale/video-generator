@@ -1,0 +1,30 @@
+{
+ "lufs": -14.0,
+ "true_peak_dbtp": -1.2,
+ "duration_s": 60.0,
+ "channels": 2,
+ "voice_over_rest_db": {
+  "median": 20.1,
+  "p10": 17.9,
+  "min": 17.3,
+  "n": 387,
+  "definition": "250 ms windows, hop 125 ms, voice rms >= 0.25 x voiced median; rest = music+SFX after ducking/cap"
+ },
+ "strict_incl_soft_tails": {
+  "median": 20.1,
+  "min": 14.2,
+  "n": 393,
+  "definition": "same, windows down to 0.1 x voiced median"
+ },
+ "worst_windows_s": [
+  43.25,
+  30.0,
+  50.0,
+  2.5,
+  1.25
+ ],
+ "missed_word_anchors": [],
+ "cuts_used": 10,
+ "placeholder_timeline": false,
+ "auditioned": false
+}

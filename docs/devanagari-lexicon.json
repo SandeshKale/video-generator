@@ -1,0 +1,1077 @@
+{
+  "name": "nerdlogic.co Devanagari lexicon (on-screen + voice)",
+  "version": "2026-12-20",
+  "status": "House rules. D1–D9 accepted by Sandesh on 20 Dec 2026 (all recommended options). D8: one handle everywhere; @sandesh.explains per his saved profile, to be checked against the live Instagram profile at the next build. Not a ship sign-off for any reel.",
+  "companion": "docs/HINGLISH-PRONUNCIATION-LEXICON.md (human-readable guide; the voice table there stays the source for TTS spellings)",
+  "layers": {
+    "screen": "script.json cap, every Devanagari string in site/*.js|html, cover.html",
+    "caption": "caption.md and sources-comment.md (Instagram, Facebook, YouTube, first comment, alt text)",
+    "voice": "script.json B, the text OmniVoice reads"
+  },
+  "spellings": [
+    {
+      "wrong": "खबर",
+      "right": "ख़बर",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "खास",
+      "right": "ख़ास",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "खुद",
+      "right": "ख़ुद",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "खुश",
+      "right": "ख़ुश",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "खुशी",
+      "right": "ख़ुशी",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "खुशनवीस",
+      "right": "ख़ुशनवीस",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "खत्म",
+      "right": "ख़त्म",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "खाली",
+      "right": "ख़ाली",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "खर्च",
+      "right": "ख़र्च",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "खर्चा",
+      "right": "ख़र्चा",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "खतरा",
+      "right": "ख़तरा",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "खतरनाक",
+      "right": "ख़तरनाक",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "खिलाफ",
+      "right": "ख़िलाफ़",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "गायब",
+      "right": "ग़ायब",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "गलत",
+      "right": "ग़लत",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "गलती",
+      "right": "ग़लती",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "गरीब",
+      "right": "ग़रीब",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "फुटेज",
+      "right": "फ़ुटेज",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "फिल्म",
+      "right": "फ़िल्म",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "फिल्में",
+      "right": "फ़िल्में",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "फिल्मों",
+      "right": "फ़िल्मों",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "फोन",
+      "right": "फ़ोन",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "फोटो",
+      "right": "फ़ोटो",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "फैन",
+      "right": "फ़ैन",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "फैसला",
+      "right": "फ़ैसला",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "फरवरी",
+      "right": "फ़रवरी",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "फर्क",
+      "right": "फ़र्क",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "सिर्फ",
+      "right": "सिर्फ़",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "साफ",
+      "right": "साफ़",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "तरफ",
+      "right": "तरफ़",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "रफ्तार",
+      "right": "रफ़्तार",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "ऑफिशियल",
+      "right": "ऑफ़िशियल",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "जरूर",
+      "right": "ज़रूर",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "जरूरी",
+      "right": "ज़रूरी",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "ज्यादा",
+      "right": "ज़्यादा",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "जिंदा",
+      "right": "ज़िंदा",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "जिंदगी",
+      "right": "ज़िंदगी",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "बाजार",
+      "right": "बाज़ार",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "आवाज",
+      "right": "आवाज़",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "हजार",
+      "right": "हज़ार",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "हजारों",
+      "right": "हज़ारों",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "तारीख",
+      "right": "तारीख़",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "आजाद",
+      "right": "आज़ाद",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "आजादी",
+      "right": "आज़ादी",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "नजर",
+      "right": "नज़र",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "इंतजार",
+      "right": "इंतज़ार",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "कमजोर",
+      "right": "कमज़ोर",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "वजन",
+      "right": "वज़न",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "जमीन",
+      "right": "ज़मीन",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "जहर",
+      "right": "ज़हर",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "जहरीला",
+      "right": "ज़हरीला",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "मजा",
+      "right": "मज़ा",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "अंग्रेज",
+      "right": "अंग्रेज़",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "रिलीज",
+      "right": "रिलीज़",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "जहाज",
+      "right": "जहाज़",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N1"
+    },
+    {
+      "wrong": "क़रीब",
+      "right": "करीब",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "N2",
+      "decision": "D3 (accepted)"
+    },
+    {
+      "wrong": "मुताबिक़",
+      "right": "मुताबिक",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "N2",
+      "decision": "D3 (accepted)"
+    },
+    {
+      "wrong": "क़ीमत",
+      "right": "कीमत",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "N2",
+      "decision": "D3 (accepted)"
+    },
+    {
+      "wrong": "वक़्त",
+      "right": "वक्त",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "N2",
+      "decision": "D3 (accepted)"
+    },
+    {
+      "wrong": "ताक़त",
+      "right": "ताकत",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "N2",
+      "decision": "D3 (accepted)"
+    },
+    {
+      "wrong": "बाक़ी",
+      "right": "बाकी",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "N2",
+      "decision": "D3 (accepted)"
+    },
+    {
+      "wrong": "मुलाक़ात",
+      "right": "मुलाकात",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "N2",
+      "decision": "D3 (accepted)"
+    },
+    {
+      "wrong": "मुक़ाबले",
+      "right": "मुकाबले",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "N2",
+      "decision": "D3 (accepted)"
+    },
+    {
+      "wrong": "मुक़ाबला",
+      "right": "मुकाबला",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "N2",
+      "decision": "D3 (accepted)"
+    },
+    {
+      "wrong": "फ़र्क़",
+      "right": "फ़र्क",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "N2",
+      "decision": "D3 (accepted)"
+    },
+    {
+      "wrong": "क़र्ज़",
+      "right": "कर्ज़",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "N2",
+      "decision": "D3 (accepted)"
+    },
+    {
+      "wrong": "क़ानून",
+      "right": "कानून",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "N2",
+      "decision": "D3 (accepted)"
+    },
+    {
+      "wrong": "क़िस्मत",
+      "right": "किस्मत",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "N2",
+      "decision": "D3 (accepted)"
+    },
+    {
+      "wrong": "क़दम",
+      "right": "कदम",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "N2",
+      "decision": "D3 (accepted)"
+    },
+    {
+      "wrong": "फ़िर",
+      "right": "फिर",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "N3"
+    },
+    {
+      "wrong": "नर्डलोजिक",
+      "right": "नर्डलॉजिक",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "B1"
+    },
+    {
+      "wrong": "नर्ड लॉजिक",
+      "right": "नर्डलॉजिक",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "B1"
+    },
+    {
+      "wrong": "नागजिला",
+      "right": "नागज़िला",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "P1"
+    },
+    {
+      "wrong": "सांवरिया",
+      "right": "साँवरिया",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "rule": "C1",
+      "check": "confirm against the film's Hindi poster"
+    },
+    {
+      "wrong": "विडियो",
+      "right": "वीडियो",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "L1"
+    },
+    {
+      "wrong": "सेकेंड",
+      "right": "सेकंड",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "L1"
+    },
+    {
+      "wrong": "मिनिट",
+      "right": "मिनट",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "rule": "L1"
+    }
+  ],
+  "voice_only": [
+    {
+      "screen": "कर्ज़",
+      "voice": "कर्ज़ा",
+      "why": "main table: कर्ज़ / क़र्ज़ heard as 'कर्स'; Union Budget g6 qc3 heard 'कर्च'"
+    },
+    {
+      "screen": "ब्याज",
+      "voice": "इंटरेस्ट",
+      "why": "main table: ब्याज heard 'भ्याज'; Union Budget g6 qc3 heard 'भ्याज'"
+    },
+    {
+      "screen": "तनख़्वाह",
+      "voice": "सैलरी",
+      "why": "main table"
+    },
+    {
+      "screen": "हड़ताल",
+      "voice": "स्ट्राइक",
+      "why": "main table"
+    },
+    {
+      "screen": "nerdlogic.co",
+      "voice": "नर्डलॉजिक",
+      "why": "D1: short spoken brand; never 'डॉट को'",
+      "decision": "D1 (accepted)"
+    },
+    {
+      "screen": "सी. वी. रमन",
+      "voice": "सी वी रमन",
+      "why": "initials: dots on screen, none in voice"
+    }
+  ],
+  "patterns": [
+    {
+      "id": "NUM-1",
+      "re": "(?<![\\d,])\\d{1,3},\\d{3},\\d{3}(?![\\d,])|(?<![\\d,.])\\d{3},\\d{3}(?![\\d,])",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "msg": "Western digit grouping; use Indian grouping (1,47,600; 49,95,889)"
+    },
+    {
+      "id": "NUM-2",
+      "re": "\\d\\s+%",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "msg": "No space before % (12%)"
+    },
+    {
+      "id": "NUM-3",
+      "re": "₹\\s+\\d",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "msg": "No space after ₹ (₹99)"
+    },
+    {
+      "id": "NUM-4",
+      "re": "(?<!20)(?<!19)(?<![\\d])\\d+-\\d+(?![\\d-])",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "msg": "Ranges take an en dash with no spaces (220–250); a hyphen is kept only for financial years like 2026-27"
+    },
+    {
+      "id": "NUM-5",
+      "re": "[०-९]",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "msg": "Devanagari digits are not used; use 0–9"
+    },
+    {
+      "id": "NUM-6",
+      "re": "\\d\\s*(KM|KG|KM/H|KM/S)\\b",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "msg": "Unit symbols in lower case (km/h)"
+    },
+    {
+      "id": "NUM-7",
+      "re": "\\d:\\d\\d\\s*(AM|PM|am|pm)",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "only_if_devanagari": true,
+      "msg": "In a Hindi line write सुबह 8:03 (IST), not 8:03 AM IST",
+      "decision": "D6 (accepted)"
+    },
+    {
+      "id": "UNIT-1",
+      "re": "\\d\\s*(km|kg|km/h|km/s|cm|mm|nm)\\b",
+      "layers": [
+        "cap"
+      ],
+      "msg": "Subtitles mirror the voice: write the unit in Devanagari (किलोमीटर, किलोमीटर प्रति सेकंड); Latin symbols only in chips and charts",
+      "decision": "D5 (accepted)"
+    },
+    {
+      "id": "DATE-1",
+      "re": "(?<![\\u0900-\\u097F])(जन|फ़र|जुल|अग|सित|अक्टू|नव|दिस)(?![\\u0900-\\u097F.])",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "msg": "Month abbreviation without a dot (जन reads as 'people'); write जन. / जुला. or the full month"
+    },
+    {
+      "id": "PUN-1",
+      "re": "[\\u0900-\\u097F]\\s+[?!।,:]",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "msg": "No space before ? ! । , :"
+    },
+    {
+      "id": "PUN-2",
+      "re": "[\\u0900-\\u0963]\\.(\\s|$|<|\"|')",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "msg": "A Hindi sentence ends with । not a full stop (abbreviations like पीएच.डी., जन. and initials सी. वी. are fine)",
+      "except": "(पीएच|डी|जन|फ़र|जुला|अग|सित|अक्टू|नव|दिस|सी|वी|डॉ|ई|पू)\\.$"
+    },
+    {
+      "id": "PUN-3",
+      "re": "\\.\\.\\.",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "msg": "Use the single ellipsis character …"
+    },
+    {
+      "id": "PUN-4",
+      "re": "—",
+      "layers": [
+        "cap"
+      ],
+      "msg": "No em dash in subtitles; use a comma or colon",
+      "decision": "D7 (accepted)"
+    },
+    {
+      "id": "PUN-5",
+      "re": "ः",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "msg": "Visarga ः used where a colon : is meant"
+    },
+    {
+      "id": "PUN-6",
+      "re": "[\\u0900-\\u097F]\\s*\\|\\s*[\\u0900-\\u097F]",
+      "layers": [
+        "cap"
+      ],
+      "msg": "Pipe | used as a danda; use ।"
+    },
+    {
+      "id": "PUN-7",
+      "re": "•",
+      "layers": [
+        "screen",
+        "cap"
+      ],
+      "msg": "Chip separator is the middle dot · (as in the Jan–Feb reels), not the bullet •",
+      "severity": "style"
+    },
+    {
+      "id": "BR-1",
+      "re": "डॉट को",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "msg": "Brand spoken/shown as 'डॉट को' reads as the word को; screen: nerdlogic.co, voice: नर्डलॉजिक",
+      "decision": "D1 (accepted)"
+    },
+    {
+      "id": "BR-2",
+      "re": "nerdlogic\\.co\\s*को",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "msg": "Drop को after the Latin domain: 'सब्सक्राइब कीजिए: nerdlogic.co'",
+      "decision": "D1 (accepted)"
+    },
+    {
+      "id": "BR-4",
+      "re": "डॉट सी ओ",
+      "layers": [
+        "voice"
+      ],
+      "msg": "Spoken brand: नर्डलॉजिक (short form, option A). Keep 'डॉट सी ओ' only if Sandesh picks option B",
+      "decision": "D1 (accepted)",
+      "severity": "style"
+    },
+    {
+      "id": "BR-5",
+      "re": "नर्डलॉजिक",
+      "layers": [
+        "cap"
+      ],
+      "msg": "Subtitles show the brand in Latin: nerdlogic.co (the voice still says नर्डलॉजिक)",
+      "decision": "D1 (accepted)"
+    },
+    {
+      "id": "BR-3",
+      "re": "@sandesh_explains|@sandeshexplains",
+      "layers": [
+        "screen",
+        "caption"
+      ],
+      "msg": "Handle differs across reels; confirm one handle (memory says @sandesh.explains)",
+      "decision": "D8 (accepted)"
+    },
+    {
+      "id": "REG-1",
+      "re": "(आप|आपको|आपके|आपकी)(?![\\u0900-\\u097F]).*(?<![\\u0900-\\u097F])(बताओ|भेजो|देखो|सोचो)(?![\\u0900-\\u097F])|(?<![\\u0900-\\u097F])(बताओ|भेजो|देखो|सोचो)(?![\\u0900-\\u097F]).*(आप|आपको|आपके|आपकी)(?![\\u0900-\\u097F])",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "msg": "आप and तुम forms mixed in one line or subtitle group; with आप use बताइए / भेजिए / देखिए / सोचिए",
+      "decision": "D2 (accepted)"
+    },
+    {
+      "id": "REG-2",
+      "re": "आप[^।?!,]{0,30}\\sहो[?।,!\\s]",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "msg": "आप takes हैं, not हो"
+    },
+    {
+      "id": "REG-3",
+      "re": "सब्सक्राइब (करिए|करें|करो)",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "msg": "CTA verb: सब्सक्राइब कीजिए (house form)",
+      "decision": "D2 (accepted)",
+      "severity": "style"
+    },
+    {
+      "id": "GR-1",
+      "re": "(की|सी) वीडियो",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "msg": "वीडियो is masculine: का वीडियो"
+    },
+    {
+      "id": "GR-2",
+      "re": "वापस लौट",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "msg": "Doubled meaning; लौट or वापस आ"
+    },
+    {
+      "id": "GR-3",
+      "re": "चाँद दिख सकती|बड़ी चाँद",
+      "layers": [
+        "screen",
+        "caption",
+        "voice"
+      ],
+      "msg": "चाँद is masculine"
+    }
+  ],
+  "line_break": {
+    "no_line_start": [
+      "का",
+      "की",
+      "के",
+      "को",
+      "में",
+      "से",
+      "ने",
+      "तक",
+      "है",
+      "हैं",
+      "था",
+      "थी",
+      "थे",
+      "भी",
+      "ही",
+      "।",
+      "?",
+      "!",
+      ",",
+      ":"
+    ],
+    "keep_together": [
+      "रिपोर्ट्स के मुताबिक",
+      "AI क्लिप · सांकेतिक",
+      "nerdlogic.co",
+      "a number and its unit or scale word (₹53 लाख करोड़, 41 km/s, 23.5°)",
+      "a person's full name",
+      "a film title",
+      "a date (3 जनवरी)"
+    ],
+    "devanagari_letter_spacing": 0
+  }
+}

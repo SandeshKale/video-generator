@@ -1,0 +1,43 @@
+{
+ "raman-shot05.mp4": {
+  "reviewer": "Claude (Sonnet 5.5, this session): contact sheet + 1:1 frames, 23 Dec 2026 test run",
+  "sha256": "616f6a6b192a09efc97df5abc25213fb773fd853c713052010ea24ce4d00cfcf",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": true,
+    "note": "no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people or standing objects"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "prism rests on a dark surface with edge highlights; no floating"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "beam enters the prism and exits as a fan, blue bent more than red; lighting consistent"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "no text, logo or watermark"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "macro glass and caustics read as real footage"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "same prism and beam; camera drifts closer; one thin black strip at the very top of the START frame (decode edge), not repeated at MID/END"
+   }
+  }
+ }
+}

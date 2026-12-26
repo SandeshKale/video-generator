@@ -1,0 +1,932 @@
+[
+ {
+  "clip": "shot01",
+  "used_in_scene": "1 hook (g1), slit \"LOG 01\"",
+  "used_window": {
+   "film_s": "0.00-5.18",
+   "clip_s": "0.0-5.2 (1:1 time)",
+   "crop_clip_px": "y 116-650 of 854, full width, zoom 1.0->1.10 about (406,175)"
+  },
+  "fastest_second": "3.21-4.21 s (mean diff 0.78/255, steady dolly)",
+  "checklist": {
+   "faces": {
+    "result": "N-A",
+    "obs": "Man seen from behind as a dark silhouette; no face visible.",
+    "t": "0-5.2"
+   },
+   "hands_fingers": {
+    "result": "PASS",
+    "obs": "Raised arm ends in a clean pointing hand (index extended); no extra digits at 2x zoom.",
+    "t": "5.2"
+   },
+   "limbs": {
+    "result": "PASS",
+    "obs": "Two arms, two legs, torso stay coherent through the push-in.",
+    "t": "0-5.2"
+   },
+   "contact_floating": {
+    "result": "PASS",
+    "obs": "Bare feet on the roof slab at 0.2 s, parapet, tank and pole all grounded; at 5.2 s the lower body is cropped out anyway.",
+    "t": "0.2"
+   },
+   "gravity_momentum": {
+    "result": "PASS",
+    "obs": "Pointing arm is steady, camera dolly is smooth and parallax is consistent (tank and man scale together).",
+    "t": "0-5.2"
+   },
+   "astronomy": {
+    "result": "FAIL",
+    "obs": "Red dot stays star-sized and fixed relative to the Milky Way, good. But Dense, pristine Milky Way is implausible on a ~97%-lit Moon night (the film itself says the Moon is almost full at 21:00). Dot is saturated red/pink with a white hot core and a faint blue smudge below it at 2.6 s; Mars is amber-orange.",
+    "t": "2.6",
+    "severity": "minor"
+   },
+   "light_shadow": {
+    "result": "PASS",
+    "obs": "Silhouette lit only by faint town glow from the horizon, consistent; no impossible highlights.",
+    "t": "0-5.2"
+   },
+   "text_logo_watermark": {
+    "result": "PASS",
+    "obs": "No lettering, signs or Grok corner mark in frame.",
+    "t": "0-5.2"
+   },
+   "identity_likeness": {
+    "result": "PASS",
+    "obs": "Anonymous silhouette; no brand, no real organisation vehicle.",
+    "t": "0-5.2"
+   },
+   "morph_flicker": {
+    "result": "PASS",
+    "obs": "Luminance flicker 0.07, no pops; stars and dot stable.",
+    "t": "0-5.2"
+   },
+   "ultrarealism": {
+    "result": "PASS",
+    "obs": "Reads as a night-photography clip; grain and noise plausible, slight AI sheen on the dot glow only.",
+    "t": "2.6",
+    "severity": "minor"
+   },
+   "honest_label": {
+    "result": "PASS",
+    "obs": "\"AI वीडियो\" tag visible in the slit at 0.6, 2.6 and 4.8 s of the film.",
+    "t": "0-5.2"
+   }
+  },
+  "verdict": "PASS",
+  "reasons": "No anatomy, contact or physics defect in the used window; the lock-on dot behaves like a star. Only minor sky/colour realism notes.",
+  "suggested_fix": "In page (optional): add a small hue shift of the dot halo toward amber/orange and cut the bloom ~20% (CSS filter on the video is not selective, so do it as a dim radial overlay at the dot position, or grade the whole slit slightly warmer). Do not claim the sky is the real sky of 19 Feb."
+ },
+ {
+  "clip": "shot02",
+  "used_in_scene": "2 line-up (g2), first half; slit \"LOG 02\"",
+  "used_window": {
+   "film_s": "5.18-8.89",
+   "clip_s": "1.2-4.55",
+   "crop_clip_px": "y ~312-631, full width, zoom 1.0->1.06"
+  },
+  "fastest_second": "3.12-4.12 s (mean diff 2.3; counterweight and mount sweeping past)",
+  "checklist": {
+   "faces": {
+    "result": "N-A",
+    "obs": "No people.",
+    "t": "-"
+   },
+   "hands_fingers": {
+    "result": "N-A",
+    "obs": "No people.",
+    "t": "-"
+   },
+   "limbs": {
+    "result": "N-A",
+    "obs": "No people.",
+    "t": "-"
+   },
+   "contact_floating": {
+    "result": "PASS",
+    "obs": "Tripod legs meet the ground, counterweight hangs from its bar with consistent geometry; second scope on a pier at right stays rigid.",
+    "t": "1.2-4.5"
+   },
+   "gravity_momentum": {
+    "result": "PASS",
+    "obs": "Counterweight shaft and mount stay rigid; the apparent tube/mount rotation is the camera orbit, not object deformation.",
+    "t": "2.85"
+   },
+   "astronomy": {
+    "result": "PASS",
+    "obs": "Dusk sky with horizon glow, no planets shown; the telescope is a plausible German-equatorial mount.",
+    "t": "-"
+   },
+   "light_shadow": {
+    "result": "PASS",
+    "obs": "Backlit silhouette against the horizon glow, rim highlights only on white tube, consistent.",
+    "t": "1.2-4.5"
+   },
+   "text_logo_watermark": {
+    "result": "FAIL",
+    "obs": "The white tube carries brand-like lettering (looks like a telescope maker logo) at the top of the frame, y~100-140 at 1.2-4.5 s, and a faint label arc on the mount. The page crop starts at y 312, so the tube lettering is outside the film crop (verified on film frames 6.2, 7.5, 8.7 s). Mount arc/numbers are unreadable.",
+    "t": "1.2-4.5",
+    "severity": "minor"
+   },
+   "identity_likeness": {
+    "result": "PASS",
+    "obs": "Generic refractor on an equatorial mount, nothing real-organisation specific once the tube is cropped out.",
+    "t": "-"
+   },
+   "morph_flicker": {
+    "result": "PASS",
+    "obs": "Flicker 0.085; tripod and mount edges stable.",
+    "t": "-"
+   },
+   "ultrarealism": {
+    "result": "PASS",
+    "obs": "Most photographic of all clips: real noise, soft DOF, rim light.",
+    "t": "-"
+   },
+   "honest_label": {
+    "result": "PASS",
+    "obs": "\"AI वीडियो\" tag visible at 6.2-8.7 s.",
+    "t": "-"
+   }
+  },
+  "verdict": "PASS",
+  "reasons": "Clean, rigid, photographic; only risk (tube lettering) is outside the crop.",
+  "suggested_fix": "Keep crop top >= y 300 and zoom <= 1.06. If the crop is ever widened, cover the tube text with an ink patch."
+ },
+ {
+  "clip": "shot05",
+  "used_in_scene": "2 line-up (g2), second half (shown 8.89-10.91 s) at \"evening\", slit \"LOG 02\"",
+  "used_window": {
+   "film_s": "8.89-10.91",
+   "clip_s": "0.3-1.7",
+   "crop_clip_px": "y ~350-669 (golden horizon + field), zoom 1.0->1.06"
+  },
+  "fastest_second": "3.88-4.88 s (mean diff 5.1, clouds drifting; not in used window)",
+  "checklist": {
+   "faces": {
+    "result": "N-A",
+    "obs": "No people.",
+    "t": "-"
+   },
+   "hands_fingers": {
+    "result": "N-A",
+    "obs": "No people.",
+    "t": "-"
+   },
+   "limbs": {
+    "result": "N-A",
+    "obs": "No people.",
+    "t": "-"
+   },
+   "contact_floating": {
+    "result": "PASS",
+    "obs": "Dense low plants meet the ground; sheen on leaves tracks the camera.",
+    "t": "0.3-1.7"
+   },
+   "gravity_momentum": {
+    "result": "PASS",
+    "obs": "Clouds drift slowly in one direction; plants static (no wind motion, slightly frozen field).",
+    "t": "0.3-1.7"
+   },
+   "astronomy": {
+    "result": "FAIL",
+    "obs": "Golden sunset glow shown for the \"Mars rises in the evening\" line, while Mars rises in the opposite (ENE) sky from the Sun. A viewer could read it as Mars rising into the sunset glow. Generic dusk establishing shot, no planet drawn.",
+    "t": "9.6",
+    "severity": "minor"
+   },
+   "light_shadow": {
+    "result": "FAIL",
+    "obs": "Bright cloud at upper left is lit warm from the right while the main glow is at the lower right; highlights are clipped to cream (blown) over the upper right.",
+    "t": "0.3",
+    "severity": "minor"
+   },
+   "text_logo_watermark": {
+    "result": "PASS",
+    "obs": "None.",
+    "t": "-"
+   },
+   "identity_likeness": {
+    "result": "PASS",
+    "obs": "Generic field, no real place or brand.",
+    "t": "-"
+   },
+   "morph_flicker": {
+    "result": "PASS",
+    "obs": "Flicker 0.126; field sparkle is stable.",
+    "t": "-"
+   },
+   "ultrarealism": {
+    "result": "FAIL",
+    "obs": "Oversaturated HDR/\"Instagram\" look, clipped cream sky and neon-green field; reads stylised, not like camera footage. Acceptable as a 2 s establishing frame at slit size.",
+    "t": "9.6",
+    "severity": "minor"
+   },
+   "honest_label": {
+    "result": "PASS",
+    "obs": "\"AI वीडियो\" tag visible.",
+    "t": "9.6"
+   }
+  },
+  "verdict": "PASS",
+  "reasons": "No physical defects and only ~2 s on screen; looks over-processed but not wrong.",
+  "suggested_fix": "In page: CSS grade on this video only (saturate .8, brightness .88, contrast 1.05) and crop to y 400-720 so the sky is a thin band. Keep the on-screen text \"उगता मंगल: पूर्व से ज़रा उत्तर\" so the east direction is explicit. Optional re-roll if a calmer dusk is wanted."
+ },
+ {
+  "clip": "shot03",
+  "used_in_scene": "3 distance (g3) Mars-end inset; also 8 spacecraft (g8) second slit",
+  "used_window": {
+   "film_s": "10.91-15.90 (scene 3); 38.56-41.03 (scene 8)",
+   "clip_s": "0.0-3.0 (scene 3); 3.0-5.8 (scene 8)",
+   "crop_clip_px": "scene 3 y ~250-594, zoom 1.0->1.08; scene 8 y ~206-481, zoom 1.0->1.05"
+  },
+  "fastest_second": "2.0-3.0 s inside the scene-3 window (rocks sweeping by, diff ~5.5); 4.75-5.75 s inside scene 8 window",
+  "checklist": {
+   "faces": {
+    "result": "N-A",
+    "obs": "No people.",
+    "t": "-"
+   },
+   "hands_fingers": {
+    "result": "N-A",
+    "obs": "No people.",
+    "t": "-"
+   },
+   "limbs": {
+    "result": "N-A",
+    "obs": "No rover or hardware in frame.",
+    "t": "-"
+   },
+   "contact_floating": {
+    "result": "PASS",
+    "obs": "Boulders sit in the regolith with dark contact shadows, small stones around them; none hover.",
+    "t": "1.5"
+   },
+   "gravity_momentum": {
+    "result": "PASS",
+    "obs": "Smooth forward dolly; rocks scale and shift with consistent parallax.",
+    "t": "0-5.8"
+   },
+   "astronomy": {
+    "result": "PASS",
+    "obs": "Butterscotch Mars-like sky strip, thin atmosphere haze, consistent with a Mars surface scene. It is surface imagery, not a sky object.",
+    "t": "0"
+   },
+   "light_shadow": {
+    "result": "PASS",
+    "obs": "Low sun from one side, rock shadows consistent across the frame.",
+    "t": "0-3"
+   },
+   "text_logo_watermark": {
+    "result": "PASS",
+    "obs": "None.",
+    "t": "-"
+   },
+   "identity_likeness": {
+    "result": "FAIL",
+    "obs": "Strongly resembles real NASA Perseverance/Jezero rover imagery; a viewer could take it for a mission photo. Labelled AI in both uses, but scene 3 says only \"AI वीडियो\", scene 8 adds \"प्रतीकात्मक\".",
+    "t": "10.9",
+    "severity": "minor"
+   },
+   "morph_flicker": {
+    "result": "PASS",
+    "obs": "Flicker 0.127; rock edges slightly soft at 1.5 s but stable.",
+    "t": "-"
+   },
+   "ultrarealism": {
+    "result": "PASS",
+    "obs": "Convincing at slit size; slightly smeared texture on mid-ground gravel.",
+    "t": "1.5"
+   },
+   "honest_label": {
+    "result": "PASS",
+    "obs": "Tag present in both scenes; scene 8 has the full \"मंगल की सतह · AI वीडियो (प्रतीकात्मक)\".",
+    "t": "12.5 / 38.5"
+   }
+  },
+  "verdict": "PASS",
+  "reasons": "Clean in both windows; the only concern is that it can be mistaken for a real rover photo.",
+  "suggested_fix": "In page: make the scene-3 tag identical to scene 8 (\"मंगल की सतह · AI वीडियो (प्रतीकात्मक)\"). Scene 8 talks about an orbiter, so the surface clip is a mood shot only; the label already says symbolic."
+ },
+ {
+  "clip": "shot07",
+  "used_in_scene": "4 motorcycle (g4), slit \"LOG 04\"",
+  "used_window": {
+   "film_s": "15.90-21.20",
+   "clip_s": "0.4-5.4",
+   "crop_clip_px": "y ~131-587, full width, zoom 1.0->1.07"
+  },
+  "fastest_second": "4.38-5.38 s (mean diff 3.3, dust plume and poles sweeping past)",
+  "checklist": {
+   "faces": {
+    "result": "N-A",
+    "obs": "Rider is seen from behind in a helmet.",
+    "t": "-"
+   },
+   "hands_fingers": {
+    "result": "N-A",
+    "obs": "Hands not visible on the handlebars.",
+    "t": "-"
+   },
+   "limbs": {
+    "result": "PASS",
+    "obs": "Rider torso/helmet and bike stay one coherent unit; legs hidden by the bike.",
+    "t": "0.4-5.4"
+   },
+   "contact_floating": {
+    "result": "PASS",
+    "obs": "Wheel meets the road, dust plume starts at the rear wheel; the page crop ends just under the tail light, so the hard-edged dust \"dome\" at y>640 is not shown.",
+    "t": "2.9"
+   },
+   "gravity_momentum": {
+    "result": "FAIL",
+    "obs": "Bike keeps constant size while the village streams past (chase camera, consistent). But the bright ground glow is centred on the rider, with no clear headlamp throw ahead and a lit pool behind him; the dust dome has a flat horizontal front edge. Outside the crop for the dust; the glow is visible.",
+    "t": "2.9",
+    "severity": "minor"
+   },
+   "astronomy": {
+    "result": "FAIL",
+    "obs": "Dense, pristine Milky Way is implausible on a ~97%-lit Moon night (the film itself says the Moon is almost full at 21:00); no Moon or Moon-lit sky.",
+    "t": "5.4",
+    "severity": "minor"
+   },
+   "light_shadow": {
+    "result": "FAIL",
+    "obs": "Warm house lamps and tail light are plausible, but the light on the road around/behind the rider has no visible source; shadows of the bike fall toward the camera while the road ahead is lit.",
+    "t": "2.9",
+    "severity": "minor"
+   },
+   "text_logo_watermark": {
+    "result": "PASS",
+    "obs": "Number plate is a blank white glow (unreadable, no characters); no signs or marks.",
+    "t": "2.9"
+   },
+   "identity_likeness": {
+    "result": "PASS",
+    "obs": "Generic motorcycle, no brand badge readable.",
+    "t": "-"
+   },
+   "morph_flicker": {
+    "result": "PASS",
+    "obs": "Flicker 0.10; trees and poles stable, no melting.",
+    "t": "-"
+   },
+   "ultrarealism": {
+    "result": "PASS",
+    "obs": "Cinematic teal/orange grade, slightly \"AI night\" but believable at slit size; film shows it clean.",
+    "t": "18.5"
+   },
+   "honest_label": {
+    "result": "PASS",
+    "obs": "\"AI वीडियो\" tag visible at 16.4-20.8 s.",
+    "t": "-"
+   }
+  },
+  "verdict": "PASS",
+  "reasons": "In the used crop the rider, bike and road are physically coherent; the remaining oddities (light direction, dust dome) are minor or outside the crop.",
+  "suggested_fix": "Keep the crop bottom at y <= 590 (hides the dust dome). Optional re-roll: \"headlamp beam clearly lighting the road ahead, rider seen from behind, soft dust trail\"."
+ },
+ {
+  "clip": "shot09",
+  "used_in_scene": "6 light (g6) top slit \"LOG 06\", behind the race-lane graphic",
+  "used_window": {
+   "film_s": "26.21-31.24",
+   "clip_s": "0.0-4.0",
+   "crop_clip_px": "y ~191-537 (sky only), zoom 1.0->1.05"
+  },
+  "fastest_second": "0.62-1.62 s (mean diff 2.2, slow sky drift)",
+  "checklist": {
+   "faces": {
+    "result": "N-A",
+    "obs": "No people.",
+    "t": "-"
+   },
+   "hands_fingers": {
+    "result": "N-A",
+    "obs": "No people.",
+    "t": "-"
+   },
+   "limbs": {
+    "result": "N-A",
+    "obs": "No people.",
+    "t": "-"
+   },
+   "contact_floating": {
+    "result": "PASS",
+    "obs": "Eucalyptus silhouette is fixed to the bottom of the frame and is outside the crop anyway.",
+    "t": "0-4"
+   },
+   "gravity_momentum": {
+    "result": "PASS",
+    "obs": "Stars drift smoothly (diurnal motion), tree fixed.",
+    "t": "0-4"
+   },
+   "astronomy": {
+    "result": "FAIL",
+    "obs": "Photographic southern-sky Milky Way (eucalyptus, tilted band) that Delhi cannot see at 9 pm in February, and again no Moon-wash. A small red star appears at the left edge at ~3.9-4.0 s (probably a real star) which could read as \"Mars\"; the clip is only a faint backdrop under the race-lane graphic.",
+    "t": "4.0",
+    "severity": "minor"
+   },
+   "light_shadow": {
+    "result": "PASS",
+    "obs": "Only sky glow; consistent.",
+    "t": "-"
+   },
+   "text_logo_watermark": {
+    "result": "PASS",
+    "obs": "None.",
+    "t": "-"
+   },
+   "identity_likeness": {
+    "result": "PASS",
+    "obs": "Anonymous sky.",
+    "t": "-"
+   },
+   "morph_flicker": {
+    "result": "PASS",
+    "obs": "Flicker 0.157, star scintillation only.",
+    "t": "-"
+   },
+   "ultrarealism": {
+    "result": "PASS",
+    "obs": "Looks like a real timelapse.",
+    "t": "2.0"
+   },
+   "honest_label": {
+    "result": "PASS",
+    "obs": "\"AI वीडियो\" tag visible at 26.6-30.2 s.",
+    "t": "-"
+   }
+  },
+  "verdict": "PASS",
+  "reasons": "Backdrop only; no defects in the crop, and the graphic sits on top of it.",
+  "suggested_fix": "In page (optional): stop at ct 3.8 s so the left-edge red star never appears (window 0-3.8), or keep as is. No re-roll."
+ },
+ {
+  "clip": "shot12",
+  "used_in_scene": "6 light (g6) lower slit \"LOG 12\", from \"यानी\" (28.04 s)",
+  "used_window": {
+   "film_s": "28.04-31.24",
+   "clip_s": "0.2-3.1",
+   "crop_clip_px": "whole frame shown at 0.5x scale (disk ~385 px wide) inside a black window"
+  },
+  "fastest_second": "2.08-3.08 s (rotation; mean diff 0.55, the slowest clip)",
+  "checklist": {
+   "faces": {
+    "result": "N-A",
+    "obs": "No people.",
+    "t": "-"
+   },
+   "hands_fingers": {
+    "result": "N-A",
+    "obs": "No people.",
+    "t": "-"
+   },
+   "limbs": {
+    "result": "N-A",
+    "obs": "No people.",
+    "t": "-"
+   },
+   "contact_floating": {
+    "result": "N-A",
+    "obs": "A planet disk in black space.",
+    "t": "-"
+   },
+   "gravity_momentum": {
+    "result": "PASS",
+    "obs": "Disk rotates smoothly with features moving across and the polar caps staying at the poles (0.2-3.1 s). After ~4.5 s the axis tilt shifts, outside the window.",
+    "t": "0.2-3.1"
+   },
+   "astronomy": {
+    "result": "FAIL",
+    "obs": "A Hubble-quality disk, far sharper than any backyard-telescope view of a 13.8-arcsec Mars; claim \"दूरबीन से (प्रतीकात्मक)\" is honest but generous. Terminator/phase is full-disc, right for opposition. Stars are tiny sparse dots.",
+    "t": "1.65",
+    "severity": "minor"
+   },
+   "light_shadow": {
+    "result": "PASS",
+    "obs": "Full-disc illumination, limb darkening; consistent.",
+    "t": "1.65"
+   },
+   "text_logo_watermark": {
+    "result": "PASS",
+    "obs": "None.",
+    "t": "-"
+   },
+   "identity_likeness": {
+    "result": "FAIL",
+    "obs": "Close to a famous Hubble Mars image; reads as real imagery, not obviously AI.",
+    "t": "0.2",
+    "severity": "minor"
+   },
+   "morph_flicker": {
+    "result": "PASS",
+    "obs": "Flicker 0.055; slight softness/halo on the limb at 0.2 s.",
+    "t": "0.2"
+   },
+   "ultrarealism": {
+    "result": "PASS",
+    "obs": "Photographic disk; softness is consistent with a dust-storm image.",
+    "t": "1.65"
+   },
+   "honest_label": {
+    "result": "PASS",
+    "obs": "\"दूरबीन से (प्रतीकात्मक) · AI वीडियो\" visible at 28.5-30.2 s.",
+    "t": "28.5"
+   }
+  },
+  "verdict": "PASS",
+  "reasons": "Clean, only labelling nuance.",
+  "suggested_fix": "In page: reword tag to \"बड़ी दूरबीन जैसा दृश्य (प्रतीकात्मक) · AI वीडियो\" so it does not imply a phone/backyard scope. No re-roll."
+ },
+ {
+  "clip": "shot14",
+  "used_in_scene": "9 where to look (g9), first slit \"LOG 09\" (41.03-43.7 s, then swiped over by shot15)",
+  "used_window": {
+   "film_s": "41.03-43.70",
+   "clip_s": "0.0-2.4",
+   "crop_clip_px": "y ~87-297 only (sky strip with the red dot); family at y>420 is outside the crop; zoom 1.0->1.05 about (551,362)"
+  },
+  "fastest_second": "1.88-2.88 s (mean diff 1.2, family settles; irrelevant to the crop, sky is static)",
+  "checklist": {
+   "faces": {
+    "result": "N-A",
+    "obs": "Crop shows only sky; the family (backs, a profile at 3.4-4.4 s) is outside the crop.",
+    "t": "-"
+   },
+   "hands_fingers": {
+    "result": "N-A",
+    "obs": "Hands (a child pointing, 4.4 s; phone at 5.8 s) are outside the crop and window.",
+    "t": "-"
+   },
+   "limbs": {
+    "result": "N-A",
+    "obs": "Family not in the crop.",
+    "t": "-"
+   },
+   "contact_floating": {
+    "result": "N-A",
+    "obs": "Not in crop; for reference the family sits on a mat naturally.",
+    "t": "-"
+   },
+   "gravity_momentum": {
+    "result": "PASS",
+    "obs": "Sky and dot are fixed while the foreground pushes in; plausible for a distant sky.",
+    "t": "0-2.4"
+   },
+   "astronomy": {
+    "result": "FAIL",
+    "obs": "The red dot sits in the west-side twilight sky above a strong orange sunset band, but the page says to look EAST at 21:00; Mars would be on the opposite side from the sunset glow and the sky would be fully dark. The crop avoids the orange horizon band but the pink-lit clouds still read as sunset. Dot is star-sized and steady (good) but very faint at phone size.",
+    "t": "42.6",
+    "severity": "minor"
+   },
+   "light_shadow": {
+    "result": "PASS",
+    "obs": "Sky lit from below the horizon, consistent.",
+    "t": "-"
+   },
+   "text_logo_watermark": {
+    "result": "PASS",
+    "obs": "None.",
+    "t": "-"
+   },
+   "identity_likeness": {
+    "result": "PASS",
+    "obs": "Generic.",
+    "t": "-"
+   },
+   "morph_flicker": {
+    "result": "PASS",
+    "obs": "Flicker 0.108; dot stable.",
+    "t": "-"
+   },
+   "ultrarealism": {
+    "result": "PASS",
+    "obs": "Convincing twilight; slight oil-paint cloud texture.",
+    "t": "42.6"
+   },
+   "honest_label": {
+    "result": "PASS",
+    "obs": "\"AI वीडियो\" visible from ~42.6 s (hidden during the 0.4 s window opening).",
+    "t": "42.6"
+   }
+  },
+  "verdict": "PASS",
+  "reasons": "Only twilight sky is on screen; no anatomy issue. Direction mismatch with \"east at 9 pm\" is a minor semantic caveat.",
+  "suggested_fix": "In page: apply a darker/cooler grade (brightness .8, hue-rotate toward blue) on this slit and shift the crop up to y 60-270 so no orange band shows; add a tiny ring on the red dot so it can be found at phone size. Or swap in shot01 (night sky with dot) for this slit. Not a re-roll item."
+ },
+ {
+  "clip": "shot15",
+  "used_in_scene": "9 where to look (g9), second slit swipe-in at \"नारंगी\" (43.4-46.0 s)",
+  "used_window": {
+   "film_s": "43.40-46.02",
+   "clip_s": "4.2-5.3",
+   "crop_clip_px": "y ~359-569 (sky strip with the bright point); the Uluru-like rock tops out at y>610 so it is outside the crop; zoom 1.0"
+  },
+  "fastest_second": "4.17-5.17 s (mean diff 4.2; camera push-in)",
+  "checklist": {
+   "faces": {
+    "result": "N-A",
+    "obs": "No people.",
+    "t": "-"
+   },
+   "hands_fingers": {
+    "result": "N-A",
+    "obs": "No people.",
+    "t": "-"
+   },
+   "limbs": {
+    "result": "N-A",
+    "obs": "No people.",
+    "t": "-"
+   },
+   "contact_floating": {
+    "result": "N-A",
+    "obs": "Foreground rock/trees outside the crop.",
+    "t": "-"
+   },
+   "gravity_momentum": {
+    "result": "PASS",
+    "obs": "Point and star field move together under the camera push (phase correlation: stars and point shift by the same ~28 px per 0.7 s), so the planet-like point is fixed against the stars.",
+    "t": "4.2-5.6"
+   },
+   "astronomy": {
+    "result": "FAIL",
+    "obs": "The point is a yellow-orange, bloomed disc far brighter than the red dots elsewhere; it reads more like Jupiter than Mars and its bloom is wider than star-size. Very dense star field and Milky Way core ignore the ~97% Moon, and the hill is a southern-hemisphere view. In the crop only the point and stars are visible.",
+    "t": "4.9",
+    "severity": "minor"
+   },
+   "light_shadow": {
+    "result": "PASS",
+    "obs": "Sky only; faint horizon glow at the lower left.",
+    "t": "-"
+   },
+   "text_logo_watermark": {
+    "result": "PASS",
+    "obs": "None.",
+    "t": "-"
+   },
+   "identity_likeness": {
+    "result": "PASS",
+    "obs": "Rock (Uluru-like) is outside the crop; no real person or brand.",
+    "t": "-"
+   },
+   "morph_flicker": {
+    "result": "PASS",
+    "obs": "Flicker 0.208 (star grain); no morphing.",
+    "t": "-"
+   },
+   "ultrarealism": {
+    "result": "PASS",
+    "obs": "Looks like a real astro-timelapse still frame; grainy star field.",
+    "t": "4.9"
+   },
+   "honest_label": {
+    "result": "PASS",
+    "obs": "\"AI वीडियो\" visible at 44.2-45.8 s.",
+    "t": "-"
+   }
+  },
+  "verdict": "PASS",
+  "reasons": "Only sky with a steady bright point; rock is out of the crop.",
+  "suggested_fix": "Keep crop bottom <= y 575 (hides the rock). Optional in-page grade: slightly warm/red-shift the point to match \"नारंगी बिंदु\" and lower bloom. No re-roll."
+ },
+ {
+  "clip": "shot17",
+  "used_in_scene": "NOT USED in the delivered film (script.md scene 8 lists it, site/scenes.js uses shot03 instead); checked for completeness",
+  "used_window": {
+   "film_s": "none",
+   "clip_s": "0.0-2.6 (earlier plan)",
+   "crop_clip_px": "-"
+  },
+  "fastest_second": "1.17-2.17 s (mean diff 8.7, the push-in is fast)",
+  "checklist": {
+   "faces": {
+    "result": "N-A",
+    "obs": "No people.",
+    "t": "-"
+   },
+   "hands_fingers": {
+    "result": "N-A",
+    "obs": "No people.",
+    "t": "-"
+   },
+   "limbs": {
+    "result": "FAIL",
+    "obs": "Rover arms/mast/instrument turret change shape between 0 and 2.6 s: the arm cluster and the number/position of visible wheels differ frame to frame.",
+    "t": "0-2.6",
+    "severity": "major"
+   },
+   "contact_floating": {
+    "result": "PASS",
+    "obs": "Wheels on soil with contact marks.",
+    "t": "1.3"
+   },
+   "gravity_momentum": {
+    "result": "PASS",
+    "obs": "Push-in is smooth; rover is static.",
+    "t": "-"
+   },
+   "astronomy": {
+    "result": "N-A",
+    "obs": "Surface scene.",
+    "t": "-"
+   },
+   "light_shadow": {
+    "result": "PASS",
+    "obs": "Dusty butterscotch light, consistent.",
+    "t": "-"
+   },
+   "text_logo_watermark": {
+    "result": "PASS",
+    "obs": "No readable text; hardware markings are smeared.",
+    "t": "-"
+   },
+   "identity_likeness": {
+    "result": "FAIL",
+    "obs": "A near-copy of NASA Curiosity selfie imagery (a real, identifiable agency vehicle) while the story is about ISRO Mangalyaan, an orbiter.",
+    "t": "0",
+    "severity": "major"
+   },
+   "morph_flicker": {
+    "result": "FAIL",
+    "obs": "Rover geometry morphs (identity drift), as already noted in qa/clips.md.",
+    "t": "0-2.6",
+    "severity": "major"
+   },
+   "ultrarealism": {
+    "result": "PASS",
+    "obs": "Photographic until the drift.",
+    "t": "-"
+   },
+   "honest_label": {
+    "result": "N-A",
+    "obs": "Not on screen.",
+    "t": "-"
+   }
+  },
+  "verdict": "RE-ROLL",
+  "reasons": "Unused in the film, so no impact; if anyone re-adds it for the Mangalyaan beat it fails on morphing and NASA-vehicle likeness.",
+  "suggested_fix": "Leave out (current state). If a spacecraft visual is wanted, use the Mangalyaan-style orbiter prompt (no rover).",
+  "reroll_prompt": "Realistic Indian Mars-orbiter-style spacecraft (boxy gold-foil bus, one hexagonal solar panel, dish antenna) drifting in space, the orange-tan disc of Mars filling the lower third, slow push-in, stars, no rover, no text or logos, rigid structure with no shape change, 9:16, 6 s."
+ },
+ {
+  "clip": "shot20",
+  "used_in_scene": "10 comment ask (g10), slit \"LOG 10\"",
+  "used_window": {
+   "film_s": "46.02-51.81",
+   "clip_s": "0.3-5.5",
+   "crop_clip_px": "y ~231-677, full width (faces, phone, hands, glasses), zoom 1.0->1.07"
+  },
+  "fastest_second": "3.71-4.71 s (mean diff 5.1, peak 10.3 at 4.33 s: the phone swings away)",
+  "checklist": {
+   "faces": {
+    "result": "PASS",
+    "obs": "Both faces keep identity and expression through 5.5 s, mouths/teeth plausible (open laugh at 4.04 s slightly soft); skin is smoothed (\"beauty\") but no melting.",
+    "t": "4.04"
+   },
+   "hands_fingers": {
+    "result": "FAIL",
+    "obs": "At 3.7-4.5 s the hand gripping the phone is a smear of merged, over-thick fingers (4.38 s: five-plus digits overlapping the phone edge); the phone slab itself bends/tilts oddly as it swings out. Visible in the film at 50.0-50.6 s.",
+    "t": "3.7-4.5",
+    "severity": "major"
+   },
+   "limbs": {
+    "result": "PASS",
+    "obs": "Arms are connected to the right shoulders; both men hold chai glasses plausibly.",
+    "t": "2.9"
+   },
+   "contact_floating": {
+    "result": "PASS",
+    "obs": "Both sit on a mat; glasses held, plates on the mat.",
+    "t": "0.3"
+   },
+   "gravity_momentum": {
+    "result": "FAIL",
+    "obs": "The phone at 4.38 s is tilted ~30 degrees and seems held by a hand that has moved off it; momentum of the swing is not continuous with the frame before (3.71 s).",
+    "t": "4.38",
+    "severity": "minor"
+   },
+   "astronomy": {
+    "result": "N-A",
+    "obs": "Sky is blue-hour twilight with a few stars; no Mars/Moon claimed.",
+    "t": "-"
+   },
+   "light_shadow": {
+    "result": "PASS",
+    "obs": "Warm doorway lamp left and warm wall light; faces lit warm front-left, blue twilight behind: plausible.",
+    "t": "2.9"
+   },
+   "text_logo_watermark": {
+    "result": "FAIL",
+    "obs": "The green T-shirt carries a tiny chest emblem (skull-like/brand-like) at 2.9 s and 5.5 s, and the beige tee a small skull graphic at 4.38 s; unreadable but present. The phone has a blank black back with no camera module.",
+    "t": "2.9",
+    "severity": "minor"
+   },
+   "identity_likeness": {
+    "result": "PASS",
+    "obs": "Anonymous young men; no recognisable real person.",
+    "t": "-"
+   },
+   "morph_flicker": {
+    "result": "FAIL",
+    "obs": "Luminance flicker 0.33 and a 2.6x frame-diff spike at 4.33 s (hand/phone motion); face shapes shift subtly between 4.04 and 4.38 s.",
+    "t": "4.33",
+    "severity": "minor"
+   },
+   "ultrarealism": {
+    "result": "FAIL",
+    "obs": "Overly smooth, glossy \"beauty\" faces and hands; good composition, but at 1:1 it is clearly AI portraiture.",
+    "t": "5.5",
+    "severity": "minor"
+   },
+   "honest_label": {
+    "result": "PASS",
+    "obs": "\"AI वीडियो\" tag visible at 46.5, 48.5 and 51.2 s.",
+    "t": "-"
+   }
+  },
+  "verdict": "RE-ROLL",
+  "reasons": "The hand/phone smear at 3.7-4.5 s (film 50.0-50.6 s) is the one obvious anatomy failure in the whole film and sits in the scene where the viewer is asked to send the reel to a friend; plus a blank phone back and logo-like chest graphics.",
+  "suggested_fix": "In page (partial only): a jump-dissolve edit that plays clip_s 0.3-3.4 then 4.7-5.95 skips the bad second but needs the scene to show ~4.6 s of footage and hides nothing else; slow-motion is not clean (24->30 fps). Better: re-roll. As a stop-gap keep the existing window and accept the 0.6 s smear.",
+  "reroll_prompt": "Two friends on a rooftop at night, blue-hour sky with a few stars, sharing chai in small glasses, one friend holds a smartphone steady at arm length for a selfie, we see the phone back with a visible dual camera module and a plain matte case, both hands have five natural fingers, hands stay still on the phone, natural skin texture with pores and slight stubble, no beauty smoothing, plain t-shirts with no prints or logos, slight handheld sway, warm doorway lamp light from the left, no text, 9:16, 6 s, realistic."
+ },
+ {
+  "clip": "shot22",
+  "used_in_scene": "11 end card (g11), slit behind the profile roundel (loop echo of the hook)",
+  "used_window": {
+   "film_s": "51.81-60.00",
+   "clip_s": "0.1-5.7 ping-pong",
+   "crop_clip_px": "y ~150-425, full width (sky, big orb at y~285-300, small dot at y~175-190); the man (y>430) is hidden by the roundel/outside the crop; zoom 1.0->1.03"
+  },
+  "fastest_second": "4.50-5.50 s (mean diff 1.1, slow pull-back)",
+  "checklist": {
+   "faces": {
+    "result": "N-A",
+    "obs": "Man from behind; only visible at y>430, outside the crop.",
+    "t": "-"
+   },
+   "hands_fingers": {
+    "result": "N-A",
+    "obs": "Raised hand outside the crop.",
+    "t": "-"
+   },
+   "limbs": {
+    "result": "PASS",
+    "obs": "Man outside the crop; arm/legs coherent in the full clip.",
+    "t": "-"
+   },
+   "contact_floating": {
+    "result": "PASS",
+    "obs": "Not in crop; feet on roof in the full clip.",
+    "t": "-"
+   },
+   "gravity_momentum": {
+    "result": "FAIL",
+    "obs": "A second, much larger glowing red orb grows from a small dot (0.1 s) to a big bloomed ball (2.85 s) (its position drifts with the stars, but its size and bloom change); the man points at the small dot at the upper right, not at the orb.",
+    "t": "0.1-2.85",
+    "severity": "major"
+   },
+   "astronomy": {
+    "result": "FAIL",
+    "obs": "Two red \"stars\": the original small dot near the Milky Way and a big orb in mid-sky. The orb is ~5x star size, grows with time, has an LED-like halo: breaks the film's gate \"the red dot stays star-sized\", and contradicts the hook (one steady dot). Also: Dense, pristine Milky Way is implausible on a ~97%-lit Moon night (the film itself says the Moon is almost full at 21:00).",
+    "t": "2.85",
+    "severity": "major"
+   },
+   "light_shadow": {
+    "result": "PASS",
+    "obs": "Silhouette/town light consistent in the full clip.",
+    "t": "-"
+   },
+   "text_logo_watermark": {
+    "result": "PASS",
+    "obs": "None.",
+    "t": "-"
+   },
+   "identity_likeness": {
+    "result": "PASS",
+    "obs": "Anonymous.",
+    "t": "-"
+   },
+   "morph_flicker": {
+    "result": "FAIL",
+    "obs": "The orb pulses/grows from frame to frame (bloom size changes), unlike a real planet.",
+    "t": "0.1-5.7",
+    "severity": "major"
+   },
+   "ultrarealism": {
+    "result": "FAIL",
+    "obs": "The glowing ball reads as a CG light, not a planet.",
+    "t": "55.0",
+    "severity": "major"
+   },
+   "honest_label": {
+    "result": "PASS",
+    "obs": "\"AI वीडियो\" tag visible at 52.2-59.6 s.",
+    "t": "-"
+   }
+  },
+  "verdict": "RE-ROLL",
+  "reasons": "The end-card background shows a large inflating red orb that is not star-sized and not what the man points at. qa/clips.md recorded this clip as \"red dot star-small\", which is wrong for the used window.",
+  "suggested_fix": "In page (legitimate, no re-roll needed): replace shot22 by shot01 in the end card with n:\"01\", window clip_s 0.2-5.9 ping-pong, crop y ~120-395 (sky with the single steady dot), same AI tag. Both clips are AI video, and returning to the hook shot is the intended loop echo. Alternatively re-roll with the prompt below.",
+  "reroll_prompt": "Night sky over a small Indian town rooftop, one tiny star-sized orange-red point steady near the faint Milky Way (it never grows, no glow ball, no second red light), a young man seen from behind points at it, slow push-in then slow pull-back, nearly full moon so only the brightest stars are visible, water tank and power lines in silhouette, no text, no logos, 9:16, 6 s, realistic."
+ }
+]

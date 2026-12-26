@@ -1,0 +1,188 @@
+{
+ "method": "Gate run with tools/semantic_clip_qc.py (from branch claude/semantic-clip-qc, commit 3649ace6): objective ffmpeg checks + frame strips and contact sheets (qa/semantic-qc/<clip>/), then a Claude vision review of each exact file bound to its sha256 (qa/semantic-qc/review.json). Only PASS clips enter the assembly.",
+ "clips": {
+  "shot01": {
+   "verdict": "PASS visually, NOT USED",
+   "slots": [],
+   "reasons": "Golden Lion Capital at night: lions, wheel and plinth are coherent in the wide shot, light shimmer is physically plausible. Removed from the reel because the State Emblem of India Act restricts commercial use of the emblem and this is an AI rendering of it.",
+   "motion": {
+    "fastest_second_block_diff": 11.3
+   },
+   "gate_verdict": "RE-ROLL",
+   "gate_reasons": [
+    "review item Likeness, logo and text errors: AI rendering of the State Emblem of India (Lion Capital): the State Emblem Act restricts commercial use; removed from the reel on policy grounds, the image itself is coherent."
+   ]
+  },
+  "shot22": {
+   "verdict": "PASS visually, NOT USED",
+   "slots": [],
+   "reasons": "Same emblem, night close-up; lion heads soften and morph in the push-in. Removed with shot01 (Emblem Act, and the morphing).",
+   "motion": {
+    "fastest_second_block_diff": 12.7
+   },
+   "gate_verdict": "RE-ROLL",
+   "gate_reasons": [
+    "review item Likeness, logo and text errors: same State Emblem of India issue",
+    "review item Temporal consistency / morphing: lion heads soften and change shape during the push-in (about 0.5 s and 4.5 s)"
+   ]
+  },
+  "shot02": {
+   "verdict": "PASS (end-card backdrop only)",
+   "slots": [
+    23
+   ],
+   "reasons": "Red cloth ledger on a table: stable, no text, pen sits on the table. Motion is a slow camera push with a little paper shimmer (fastest second 5.2), so it is used only blurred and darkened behind the end card, never as a hero.",
+   "motion": {
+    "fastest_second_block_diff": 5.2
+   },
+   "gate_verdict": "PASS",
+   "gate_reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  "shot03": {
+   "verdict": "PASS",
+   "slots": [
+    4
+   ],
+   "reasons": "Hands on a calculator: five fingers each, knuckles and nails coherent, finger presses move over the keys, soft shadow under the hand; no brand on the calculator, no readable keys. Window and framing vary per slot (wide, mirrored, tight). Round-2 review (23 Dec): after about 1.5 s the second hand bunches in and fingers fuse when cropped tight (slots 10 and 21 before the change), so only the clean first window (single index finger pressing, clip time 0.0-2.5 s) is used, in slot 4 once. Round 4: still slot 4 only, window 0.0-2.5 s (slot is now 2.09 s).",
+   "motion": {
+    "fastest_second_block_diff": 20.6
+   },
+   "gate_verdict": "PASS",
+   "gate_reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  "shot05": {
+   "verdict": "PASS (mild note)",
+   "slots": [
+    0,
+    3,
+    7,
+    12,
+    18,
+    22
+   ],
+   "reasons": "Hands sorting coins: coins keep their size and sit on the table with contact shadows, hand motion is natural. Mild: the right hand's fingers briefly merge near the end of the clip; windows used avoid the last second (off 0.2 to 3.3). The hook uses window 3.2-5.7 s because a hand turns translucent near clip time 2.0 s in the 0.2-2.7 s window. Round 4 (24 Dec) re-window: slot windows now stop at clip time 5.3 s because the fingers fuse after about 5.5 s (checked on frames 5.3-5.95 s); the hook uses 2.8-5.1 s.",
+   "motion": {
+    "fastest_second_block_diff": 15.2
+   },
+   "gate_verdict": "PASS",
+   "gate_reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  "shot07": {
+   "verdict": "PASS",
+   "slots": [
+    1,
+    5,
+    9,
+    13,
+    20
+   ],
+   "reasons": "Station crowd with a man carrying a large bale: people and bale move with plausible weight and momentum, no visible warped faces at the scale used, no legible signage. Tight crop (slot 13) used on the carriers.",
+   "motion": {
+    "fastest_second_block_diff": 26.9
+   },
+   "gate_verdict": "PASS",
+   "gate_reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  "shot09": {
+   "verdict": "PASS only as a below-the-face crop",
+   "slots": [],
+   "reasons": "Shopkeeper behind jars (derived from a photo of a real woman, so her face is never shown): slots 9 and 19 are cropped (scale 1.55-1.6, shifted up) to the hands, sari and jars. Hands are interlaced and plausible. The clip itself moves only slightly (camera push and a small shift), so it is limited to two short slots.",
+   "motion": {
+    "fastest_second_block_diff": 16.3
+   },
+   "gate_verdict": "RE-ROLL",
+   "gate_reasons": [
+    "review item Likeness, logo and text errors: an identifiable real woman (animated from a photo of her) faces the camera, and the shelf packets carry legible brand-style print; a below-the-face crop would hide both but only whole-file PASS clips enter the assembly, so it is out"
+   ]
+  },
+  "shot12": {
+   "verdict": "RE-ROLL (not used)",
+   "slots": [],
+   "reasons": "Tower seen from below: almost no motion (fastest second 4.9, mean 3.3), reads as a still image with a tilt. Not used.",
+   "motion": {
+    "fastest_second_block_diff": 4.9
+   },
+   "gate_verdict": "RE-ROLL",
+   "gate_reasons": [
+    "review item Ultrarealism: reads as a still photograph with a slow tilt (fastest second 3.7): effectively a Ken Burns move, which the reel forbids; re-roll for real motion"
+   ]
+  },
+  "shot14": {
+   "verdict": "PASS (note)",
+   "slots": [
+    2,
+    6,
+    10,
+    16,
+    21
+   ],
+   "reasons": "Empty highway from a moving viewpoint: parallax and road perspective are correct. A dark band crosses the road in the fastest second (a shadow from the camera vehicle or an overhead structure); it is plausible and not at a window the reel uses for long.",
+   "motion": {
+    "fastest_second_block_diff": 10.3
+   },
+   "gate_verdict": "PASS",
+   "gate_reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  "shot15": {
+   "verdict": "PASS",
+   "slots": [
+    11,
+    14,
+    17
+   ],
+   "reasons": "Monochrome diesel locomotive in a shed with steam and a walking figure: steam drifts, the figure walks with plausible gait and no feet floating; desaturated look is stylistic. Round 4: slots 11, 14, 17 are 1.92, 2.13 and 2.54 s, all inside the clean 3.2-5.9 s window.",
+   "motion": {
+    "fastest_second_block_diff": 17.9
+   },
+   "gate_verdict": "PASS",
+   "gate_reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  "shot17": {
+   "verdict": "RE-ROLL (not used)",
+   "slots": [],
+   "reasons": "Schoolchildren on steps with a cow whose head intrudes on the right and touches a child; faces of the nearest children distort. Cannot be cropped cleanly. Re-roll prompt in qa/reroll-prompts.md.",
+   "motion": {
+    "fastest_second_block_diff": 13.8
+   },
+   "gate_verdict": "RE-ROLL",
+   "gate_reasons": [
+    "review item Warped face / hands: faces of the nearest children distort during the clip",
+    "review item Physics: gravity, momentum, optics: the cow head intrudes from the right, touches a child and cannot be cropped out"
+   ]
+  },
+  "shot20": {
+   "verdict": "RE-ROLL (removed after the round-3 review)",
+   "slots": [],
+   "reasons": "Tea-man pouring milk from a vessel into glasses: the milk stream falls with gravity, glasses fill, steam rises, hands are coherent. Sepia grade hides some softness; his face is plausible at the scale used. ROUND-3 REVIEW (23 Dec): the pot lid and handle morph into curling shapes with small figure-like blobs on the rim (about 21.7, 36.2 and 48.9 s of the earlier cut), there is no visible tea stream at the windows used, and an AI animation of a real elderly vendor's face is large in frame. The gate pass above was too lenient; the clip is no longer used.",
+   "motion": {
+    "fastest_second_block_diff": 26.1
+   },
+   "gate_verdict": "RE-ROLL (overridden by the review)",
+   "gate_reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ },
+ "usable_clips": 6,
+ "usable_unique_windows": "each usable clip has two non-overlapping windows (about 0.2-2.7 s and 3.0-5.3 s); slots reuse a clip with a different window and framing (wide, mirrored, tight crop); no clip appears within two slots of itself; slots 8, 15 and 19 are graphics",
+ "summary": "PASS and used (6): shot02 (end-card backdrop only), shot03, shot05, shot07, shot14, shot15 (window 3.2-5.9 s only). RE-ROLL, not used (6): shot01, shot22 (AI State Emblem, Emblem Act, morphing lion heads), shot09 (identifiable real woman, legible shelf packaging), shot12 (near-static), shot17 (cow intrusion, distorted children), shot20 (pot morphing, large real-vendor face). Slot map (round 4, 24 Dec): shot02 [23], shot03 [4], shot05 [0, 3, 7, 12, 18, 22], shot07 [1, 5, 9, 13, 20], shot14 [2, 6, 10, 16, 21], shot15 [11, 14, 17]; data/type interludes (no footage) at slots 8, 15, 19.",
+ "gate_summary": {
+  "clips": 12,
+  "PASS": 7,
+  "RE-ROLL": 5,
+  "PENDING_REVIEW": 0
+ },
+ "round4_motion_rescue": "24 Dec 2026: the fixed 2.5 s cut grid was replaced by variable cuts (1.92-3.46 s) that land on spoken word onsets (tools/make_bnd.py, DP over word starts with the overlay cue words as constraints). No clip appears within two slots of itself. Three non-footage interludes (slot 8: 365-day calendar fill, slot 15: interest vs capital-spending bars from the PRS Budget Estimate table, slot 19: typographic Rs 99 with pulse rings) break the footage look every ~10 s. Only the 6 PASS clips are used; no emblem, no new footage. Window offsets are clamped in the page so no slot runs into a clip's last second."
+}

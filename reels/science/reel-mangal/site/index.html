@@ -1,0 +1,53 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<style>
+@font-face{font-family:'Khd';font-weight:700;src:url(fonts/khand-devanagari-700-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;font-display:block}
+@font-face{font-family:'Khd';font-weight:700;src:url(fonts/khand-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:block}
+@font-face{font-family:'Khd';font-weight:600;src:url(fonts/khand-devanagari-600-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;font-display:block}
+@font-face{font-family:'Khd';font-weight:600;src:url(fonts/khand-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:block}
+@font-face{font-family:'Ser';font-style:italic;font-weight:400;src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Mono';font-weight:400;src:url(fonts/fragment-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:block}
+@font-face{font-family:'Mono';font-weight:400;src:url(fonts/noto-sans-devanagari-devanagari-600-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'NotoD';font-weight:700;src:url(fonts/noto-sans-devanagari-devanagari-700-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'NotoD';font-weight:700;src:url(fonts/inter-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212;font-display:block}
+@font-face{font-family:'NotoD';font-weight:600;src:url(fonts/noto-sans-devanagari-devanagari-600-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC;font-display:block}
+@font-face{font-family:'NotoD';font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212;font-display:block}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070B1A;color:#F2EDE3;font-family:'NotoD',sans-serif}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#070B1A}
+svg{position:absolute;left:0;top:0;overflow:visible}
+#bg{width:1080px;height:1920px;z-index:0}
+#shots{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:2}
+.shot{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
+.eb{position:absolute;left:150px;top:160px;height:30px;display:flex;align-items:center;gap:14px;font:400 26px/1 'Mono','NotoD';letter-spacing:.08em;color:#F2EDE3;white-space:nowrap}
+.eb b{display:inline-block;width:13px;height:13px;background:#E4572E;transform:rotate(45deg)}
+#prog{position:absolute;left:698px;top:168px;width:220px;height:14px;z-index:5}
+#prog div{position:absolute;top:0;width:14px;height:14px;background:#172046}
+#prog div.done{background:#4B557E}#prog div.cur{background:#E4572E}
+.hd{position:absolute;font:700 100px/1.02 'Khd','NotoD';color:#F2EDE3;white-space:nowrap;letter-spacing:-.01em}
+.hd em{font-style:normal;color:#E4572E}
+.sc{font-family:'Ser','Khd',serif;font-style:italic;font-weight:400;white-space:nowrap}
+.mn{font:400 24px/1.2 'Mono','NotoD';letter-spacing:.06em}
+.kh{font-family:'Khd','NotoD';font-weight:700}
+.slit{position:absolute}
+.sl-win{position:absolute;left:0;top:0;overflow:hidden;background:#0E1530}
+.tag{position:absolute;font:400 26px/1 'Mono','NotoD';color:#8C95B5;background:#070B1A;padding:7px 11px;letter-spacing:.04em;white-space:nowrap}
+.plate{position:absolute}
+.ptag{position:absolute;font:400 26px/1 'Mono','NotoD';letter-spacing:.08em;white-space:nowrap}
+#cap{position:absolute;left:150px;top:1372px;width:768px;height:150px;display:flex;align-items:center;justify-content:center;z-index:9}
+#cap div{text-align:center;text-wrap:balance;font:700 40px/1.4 'NotoD',sans-serif;color:#F2EDE3;text-shadow:0 3px 12px rgba(0,0,0,.8),0 1px 3px rgba(0,0,0,.9)}
+#cap span{display:inline-block;margin:0 .1em}
+#cap span.on{color:#E4572E;transform:scale(1.06)}
+#cap .nw{font:inherit;font-style:normal;white-space:nowrap;display:inline}
+#shL,#shR{position:absolute;top:0;height:1920px;width:0;background:#0E1530;z-index:7;display:none}
+#shL{left:0;border-right:7px solid #E4572E}#shR{right:0;border-left:7px solid #E4572E}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:12px 20px;border:3px solid #2A3568;font:700 34px/1 'Khd';letter-spacing:.06em;color:#8C95B5;background:#0E1530}
+</style></head><body><div id="stage">
+<svg id="bg" width="1080" height="1920" viewBox="0 0 1080 1920" data-ov="1"></svg>
+<svg width="0" height="0" style="position:absolute" data-ov="1"><defs><filter id="kSharp" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feConvolveMatrix order="3" kernelMatrix="0 -0.5 0 -0.5 3 -0.5 0 -0.5 0" preserveAlpha="true" edgeMode="duplicate"/></filter><filter id="kSharp2" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feConvolveMatrix order="3" kernelMatrix="0 -0.8 0 -0.8 4.2 -0.8 0 -0.8 0" preserveAlpha="true" edgeMode="duplicate"/></filter></defs></svg>
+<div id="shots"></div>
+<div id="shL" data-ov="1"></div><div id="shR" data-ov="1"></div>
+<div id="prog" data-ov="1"></div>
+<div id="cap"></div>
+</div>
+<script src="timing.js"></script><script src="core.js"></script><script src="skychart.js" onerror="window.__nosky=1"></script><script src="scenes.js"></script>
+</body></html>

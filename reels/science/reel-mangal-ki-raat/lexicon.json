@@ -1,0 +1,33 @@
+{
+ "note": "S6 static: each spoken form must appear in B exactly; forbid lists wrong spellings. roman = string the English-forced Whisper check (T4) should hear.",
+ "terms": [
+  {
+   "spoken": "साठ की स्पीड",
+   "roman": "speed"
+  },
+  {
+   "spoken": "उन्नीस फ़रवरी"
+  },
+  {
+   "spoken": "अपोज़िशन",
+   "roman": "opposition"
+  },
+  {
+   "spoken": "दस करोड़ चौदह लाख"
+  },
+  {
+   "spoken": "छह मिनट से थोड़ा कम"
+  },
+  {
+   "spoken": "एक सौ तिरानवे"
+  },
+  {
+   "spoken": "नर्डलॉजिक",
+   "roman": "nerd",
+   "forbid": [
+    "नर्डलोजिक",
+    "नर्ड लॉजिक"
+   ]
+  }
+ ]
+}

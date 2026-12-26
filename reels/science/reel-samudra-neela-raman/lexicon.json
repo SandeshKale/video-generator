@@ -1,0 +1,41 @@
+{
+ "note": "S6 static: each spoken form must appear in B exactly; forbid lists wrong spellings. roman = string the English-forced Whisper check (T4) should hear.",
+ "terms": [
+  {
+   "spoken": "सी वी रमन",
+   "roman": "raman"
+  },
+  {
+   "spoken": "सितंबर उन्नीस सौ इक्कीस"
+  },
+  {
+   "spoken": "प्रिज़्म",
+   "roman": "prism"
+  },
+  {
+   "spoken": "अट्ठाईस फ़रवरी उन्नीस सौ अट्ठाईस"
+  },
+  {
+   "spoken": "रमन इफ़ेक्ट",
+   "roman": "effect"
+  },
+  {
+   "spoken": "उन्नीस सौ तीस"
+  },
+  {
+   "spoken": "फ़िज़िक्स",
+   "roman": "physics"
+  },
+  {
+   "spoken": "राष्ट्रीय विज्ञान दिवस"
+  },
+  {
+   "spoken": "नर्डलॉजिक",
+   "roman": "nerd",
+   "forbid": [
+    "नर्डलोजिक",
+    "नर्ड लॉजिक"
+   ]
+  }
+ ]
+}

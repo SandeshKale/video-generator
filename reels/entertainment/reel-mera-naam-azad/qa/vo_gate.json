@@ -1,0 +1,147 @@
+{
+ "static": {
+  "S1_words": {
+   "ok": true,
+   "value": 148,
+   "limit": 165
+  },
+  "S2_speed": {
+   "ok": true,
+   "bad": []
+  },
+  "S3_spelled": {
+   "ok": true,
+   "bad": []
+  },
+  "S4_pace": {
+   "ok": true,
+   "groups": {
+    "g1": {
+     "ok": true,
+     "words": 14,
+     "window": [
+      0.0,
+      5.34
+     ],
+     "wps": 2.81
+    },
+    "g2": {
+     "ok": true,
+     "words": 8,
+     "window": [
+      5.34,
+      8.56
+     ],
+     "wps": 2.79
+    },
+    "g3": {
+     "ok": true,
+     "words": 16,
+     "window": [
+      8.56,
+      14.6
+     ],
+     "wps": 2.81
+    },
+    "g4": {
+     "ok": true,
+     "words": 12,
+     "window": [
+      14.6,
+      19.24
+     ],
+     "wps": 2.8
+    },
+    "g5": {
+     "ok": true,
+     "words": 9,
+     "window": [
+      19.24,
+      22.81
+     ],
+     "wps": 2.8
+    },
+    "g6": {
+     "ok": true,
+     "words": 16,
+     "window": [
+      22.81,
+      28.85
+     ],
+     "wps": 2.81
+    },
+    "g7": {
+     "ok": true,
+     "words": 17,
+     "window": [
+      28.85,
+      35.25
+     ],
+     "wps": 2.81
+    },
+    "g8": {
+     "ok": true,
+     "words": 11,
+     "window": [
+      35.25,
+      39.53
+     ],
+     "wps": 2.8
+    },
+    "g9": {
+     "ok": true,
+     "words": 17,
+     "window": [
+      39.53,
+      45.92
+     ],
+     "wps": 2.81
+    },
+    "g10": {
+     "ok": true,
+     "words": 11,
+     "window": [
+      45.92,
+      50.2
+     ],
+     "wps": 2.8
+    },
+    "g11": {
+     "ok": true,
+     "words": 17,
+     "window": [
+      50.2,
+      56.6
+     ],
+     "wps": 2.81
+    }
+   }
+  },
+  "S5_windows": {
+   "ok": true,
+   "last_end": 56.6,
+   "end_limit": 57.0
+  },
+  "S6_lexicon": {
+   "ok": true,
+   "missing": [],
+   "forbidden_found": [],
+   "terms": 10
+  },
+  "S7_hedge": {
+   "ok": true,
+   "bad": [],
+   "hedged": [
+    "g6",
+    "g8"
+   ]
+  },
+  "S8_screen": {
+   "ok": true,
+   "bad": []
+  },
+  "S9_cta": {
+   "ok": true
+  }
+ }
+}
