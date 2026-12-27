@@ -4,3 +4,4 @@ audio/premix.wav
 audio/whisper.json
 inputs/grok/*.mp4
 inputs/grok_matted/
+audio/tmp_stitch/

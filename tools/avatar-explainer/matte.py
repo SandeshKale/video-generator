@@ -34,7 +34,8 @@ if sys.argv[1] == '--green-frame':                       # matte.py --green-fram
 
 P = sys.argv[1]; W, H, TOP = 1080, 1920, 640            # nothing above TOP belongs to the presenter
 ONLY = sys.argv[2:]                                      # optional clip names, so two processes can share the work
-VERSION = 'vitmatte1'
+VERSION = 'vitmatte2'
+FIX = json.load(open(P + '/inputs/grok/fix.json')) if os.path.exists(P + '/inputs/grok/fix.json') else {}
 os.makedirs(P + '/inputs/grok_matted', exist_ok=True)
 y, x = np.mgrid[0:H, 0:W].astype(np.float32)
 glow = np.exp(-(((x - W / 2) / 560) ** 2 + ((y - 1120) / 520) ** 2))[..., None]
@@ -43,7 +44,7 @@ base += np.random.default_rng(3).normal(0, 1.1, base.shape[:2])[..., None]      
 BG = np.clip(base, 0, 255)
 
 import torch
-from scipy.ndimage import binary_dilation, binary_erosion
+from scipy.ndimage import binary_dilation, binary_erosion, median_filter, uniform_filter
 from pymatting import estimate_foreground_ml
 from transformers import VitMatteForImageMatting, VitMatteImageProcessor
 torch.set_num_threads(int(os.environ.get('MATTE_THREADS', '4')))
@@ -62,6 +63,15 @@ def hair(c, a):
     with torch.inference_mode():
         al = net(**proc(images=Image.fromarray(c[box]), trimaps=Image.fromarray(tri), return_tensors='pt')).alphas[0, 0].numpy()[:480, :576]
     al = np.where(tri == 255, 1, np.where(tri == 0, 0, al))
+    # notches between hair tufts get filled in: above the hairline, near the edge, drop what is coloured like the local backdrop
+    w = (m < .02).astype(np.float32)
+    if w.sum() > 500:
+        px = c[box].astype(np.float32)
+        local = uniform_filter(px * w[..., None], (121, 121, 1)) / np.maximum(uniform_filter(w, 121)[..., None], 1e-4)
+        dist = np.linalg.norm(px - local, axis=2); top = int(ys.min()) - y0
+        zone = ~binary_erosion(m > .9, iterations=56, border_value=1)
+        zone[max(0, top + 230):] = False
+        al = np.where(zone, al * median_filter(np.clip((dist - 26) / 34, 0, 1), 3), al)   # median: no pin-holes in grey strands
     edge = np.minimum(np.minimum(np.arange(480)[::-1][:, None], np.arange(576)[None, :]), np.arange(576)[::-1][None, :])
     k = np.clip(edge / 32.0, 0, 1)                       # blend into the coarse mask at the crop's sides and bottom
     out = a.copy(); out[box] = al * k + m * (1 - k)
@@ -84,6 +94,10 @@ for src in sorted(glob.glob(P + '/inputs/grok/grok_avatar_*.mp4')):
     wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', fps, '-i', '-', '-i', src, '-map', '0:v', '-map', '1:a?',
                            '-c:v', 'libx264', '-preset', 'fast', '-crf', '16', '-pix_fmt', 'yuv420p', '-c:a', 'copy', out + '.part.mp4'], stdin=subprocess.PIPE)
     frames, masks = [], []; green = None
+    ramp = None; side = FIX.get(os.path.basename(src), {}).get('side_fade')
+    if side:                                             # [x_gone, x_full]: this take's shoulders fade into a pale backdrop
+        dx = np.minimum(x, W - 1 - x); low = np.clip((y - 1420) / 140, 0, 1)
+        ramp = (1 - low * (1 - np.clip((dx - side[0]) / (side[1] - side[0]), 0, 1)))[..., None]
     def flush(i):                                        # median of neighbouring coarse masks stops edge flicker
         c = frames[i][TOP:]; a = np.median(np.stack(masks[max(0, i - 1):i + 2]), axis=0) / 255.0
         if green:                                        # green screen: key the colour, the model only fences off stray objects
@@ -96,6 +110,7 @@ for src in sorted(glob.glob(P + '/inputs/grok/grok_avatar_*.mp4')):
         a = a[..., None]; comp = BG.copy(); comp[TOP:] = fgc * 255 * a + BG[TOP:] * (1 - a)
         fade = np.clip((np.arange(H - TOP) / 40.0), 0, 1)[:, None, None]
         comp[TOP:] = comp[TOP:] * fade + BG[TOP:] * (1 - fade)
+        if ramp is not None: comp = comp * ramp + BG * (1 - ramp)
         wr.stdin.write(np.clip(comp, 0, 255).astype(np.uint8).tobytes())
     while True:
         raw = rd.stdout.read(W * H * 3)
