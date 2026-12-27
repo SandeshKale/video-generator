@@ -19,7 +19,7 @@
    "id": "g2",
    "layout": "G",
    "text": "Meta just launched it. It's called Muse Network.",
-   "say": "Meta just launched it. It's called Mewz Network.",
+   "say": "Meta just launched it. It's called Muse Network.",
    "facts": [
     "f1"
    ],
@@ -106,8 +106,8 @@
   {
    "id": "g9",
    "layout": "F",
-   "text": "The catch? It's early access. And one report says Meta can still see who talks to whom.",
-   "say": "The catch? It's early access. And one report says Meta can still see who talks to whom.",
+   "text": "The catch? It's early access. And one report says that Meta can still see who talks to whom.",
+   "say": "The catch? It's early access. And one report says that Mettah can still see who talks to whom.",
    "facts": [
     "f6",
     "f7"
@@ -122,7 +122,7 @@
    "id": "g10",
    "layout": "S",
    "text": "Would you let your AI make your plans? Comment MUSE for the sources, and follow for more.",
-   "say": "Would you let your AI make your plans? Comment Mewz for the sources, and follow for more.",
+   "say": "Would you let your AI make your plans? Comment Muse for the sources, and follow for more.",
    "facts": [],
    "key": [
     "MUSE",

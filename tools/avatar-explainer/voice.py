@@ -29,7 +29,7 @@ if todo:
         best = None; sp = cfg['voice']['speed']
         for seed in (11, 23, 37):
             torch.manual_seed(seed + (100 if u['id'] in redo else 0))
-            a = np.asarray(m.generate(text=u['say'], language=sc['lang'], num_step=cfg['voice']['num_step'], speed=sp, voice_clone_prompt=prompt)[0], dtype='float32')
+            a = np.asarray(m.generate(text=u['say'], language=sc['lang'], num_step=cfg['voice']['num_step'], speed=sp, voice_clone_prompt=prompt, **({'instruct': cfg['voice']['instruct']} if cfg['voice'].get('instruct') else {}))[0], dtype='float32')
             heard = ' '.join(s.text for s in wh.transcribe(librosa.resample(a, orig_sr=SR, target_sr=16000), language=sc['lang'])[0])
             want, got = norm(u['text']), norm(heard)
             cov = sum(b.size for b in difflib.SequenceMatcher(None, want, got, autojunk=False).get_matching_blocks()) / len(want)   # no dropped words
@@ -37,7 +37,7 @@ if todo:
             score = cov + .5 * sim - .4 * max(0, wps - 3.6)
             print(u['id'], seed, 'cov', round(cov, 3), 'sim', round(sim, 3), 'wps', round(wps, 2), heard, flush=True)
             if best is None or score > best[0]: best = (score, a, {'coverage': round(cov, 3), 'similarity': round(sim, 3), 'words_per_s': round(wps, 2), 'heard': heard})
-            if cov >= .94 and sim >= .9 and wps <= 3.6: break
+            if cov >= .97 and sim >= .9 and wps <= 3.6: break
             if wps > 3.6: sp = max(.82, sp * 3.45 / wps)        # the reel sessions slow down, never speed up
         sf.write(f"{TK}/{u['id']}.wav", best[1], SR)
         json.dump(best[2], open(f"{TK}/{u['id']}.json", 'w'))

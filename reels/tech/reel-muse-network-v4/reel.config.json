@@ -25,11 +25,13 @@
   "s_eye_y": 1350
  },
  "voice": {
-  "ref_wav": "../../tech/reel-quick-commerce-itna-jaldi/audio/takes3/h1_ref.wav",
-  "ref_text": "\u092c\u094d\u0932\u093f\u0902\u0915\u093f\u091f \u0914\u0930 \u091c\u093c\u0947\u092a\u094d\u091f\u094b \u0938\u0947 \u0915\u0939\u093e \u0917\u092f\u093e, \u0926\u0938 \u092e\u093f\u0928\u091f \u092c\u094b\u0932\u0928\u093e \u092c\u0902\u0926 \u0915\u0930\u094b\u0964",
-  "speed": 1.0,
+  "ref_wav": "../../wellness-productivity/reel-01-bedtime-list/voice2/ref_adam.wav",
+  "ref_text": "Okay, so here's the thing. I don't need this to be perfect. I just want it to sound like a real person talking to you, calm and clear, like a friend explaining something over a cup of tea.",
+  "speed": 0.9,
   "drop_in": "inputs/narration.wav",
-  "num_step": 32
+  "num_step": 32,
+  "name": "adam",
+  "instruct": "male, young adult, indian accent"
  },
  "layout": {
   "split": 0.47,
