@@ -26,15 +26,11 @@
  },
  "voice": {
   "ref_wav": "audio/voice_ref.wav",
-  "ref_text": "Your AI can now message your friend's AI. Meta just launched it. It's called Muse Network.",
-  "speed": 0.95,
+  "ref_text": "Step one: install Ollama. On a Mac or Linux, paste one line into the terminal. On Windows, one line in PowerShell. Or just download the app from ollama dot com. It's free.",
+  "speed": 1.0,
   "drop_in": "inputs/narration.wav",
   "num_step": 32,
-  "name": "omnivoice-indian",
-  "design": {
-   "instruct": "male, middle-aged, low pitch, indian accent",
-   "seed": 41
-  }
+  "name": "avatar-clip-voice"
  },
  "layout": {
   "split": 0.47,
