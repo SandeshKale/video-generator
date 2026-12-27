@@ -3,7 +3,7 @@
 # Scores and patterns
 
 ## Patterns
-- motion-visual: 71 fix/re-render commits across 22 branches
+- motion-visual: 72 fix/re-render commits across 22 branches
 - audio-mix: 45 fix/re-render commits across 20 branches
 - voice: 36 fix/re-render commits across 17 branches
 - text-layout: 35 fix/re-render commits across 15 branches
@@ -14,7 +14,7 @@
 - Polish: below 8 in 24/41 current scorecards (mean 7.3) — reel-2027-prime-year, reel-akshaya-gold-origin, reel-april-solar-newyears, reel-basant-guru, reel-buddha-purnima, reel-bumrah-ball
 - Motion: below 8 in 19/42 current scorecards (mean 7.3) — reel-2027-prime-year, reel-akshaya-gold-origin, reel-april-solar-newyears, reel-basant-guru, reel-buddha-purnima, reel-bumrah-ball
 - Mix: below 8 in 14/39 current scorecards (mean 7.6) — reel-akshaya-gold-origin, reel-april-solar-newyears, reel-basant-guru, reel-bhagat-singh-ek-din-pehle, reel-buddha-purnima, reel-bumrah-ball
-- Hook: below 8 in 12/42 current scorecards (mean 7.7) — reel-akshaya-gold-origin, reel-april-solar-newyears, reel-bhagat-singh-ek-din-pehle, reel-grahan-mauni-amavasya, reel-gukesh-shannon, reel-hanuman-chalisa-sun-distance
+- Hook: below 8 in 13/42 current scorecards (mean 7.7) — reel-2027-prime-year, reel-akshaya-gold-origin, reel-april-solar-newyears, reel-bhagat-singh-ek-din-pehle, reel-grahan-mauni-amavasya, reel-gukesh-shannon
 - Story: below 8 in 7/42 current scorecards (mean 7.8) — reel-2027-prime-year, reel-akshaya-gold-origin, reel-gukesh-shannon, reel-hanuman-chalisa-sun-distance, reel-king-trailer-reaction, reel-kohra-kaise-banta-hai
 - motion-visual: open blockers/lessons on 27 different reels — gif-coupon-platform, reel-02-cells, reel-04-shot-right-now, reel-2027-prime-year, reel-akshaya-gold-origin, reel-apple-camera-no-video
 - voice: open blockers/lessons on 19 different reels — gif-coupon-platform, reel-01-your-voice, reel-2027-prime-year, reel-ai-chat-not-diary, reel-ai-shopping-agent, reel-akshaya-gold-origin
@@ -30,7 +30,7 @@
 | reel-vaikuntha-ekadashi | 8 | 8 | 8 | 6 | 7 | 7 | 7 | 2026-12-26 |
 | reel-newyear-26-hours-midnights | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 2026-12-26 |
 | reel-akshaya-gold-origin | 6 | 6 | 7 | 6 | 7 | 6 | 6 | 2026-12-26 |
-| reel-2027-prime-year | 8 | 7 | 6 | 6 | 8 | 7 | 6 | 2026-12-26 |
+| reel-2027-prime-year | 7 | 7 | 6 | 6 | 8 | 7 | 6 | 2026-12-26 |
 | reel-rapp-8-reactor | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 2026-12-25 |
 | reel-monsoon-14-station | 8 | 8 | 8 | 8 | 8 | 7 | 6 | 2026-12-25 |
 | reel-maa-ki-awaaz | 8 | 8 | 8 | 8 | 8 | 8 | 7 | 2026-12-25 |

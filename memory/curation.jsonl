@@ -12,3 +12,9 @@
 {"op": "supersede", "id": "ba5355c33c2d", "reason": "fixed in the third pass, per the 26 Dec scorecard; remaining defects are recorded by that scorecard"}
 {"op": "supersede", "id": "d9615f8ed742", "reason": "fixed in the third pass, per the 26 Dec scorecard; remaining defects are recorded by that scorecard"}
 {"op": "supersede", "id": "1df51b06cc45", "reason": "replaced by the third-pass status"}
+{"op": "supersede", "id": "7db1caaed235", "reason": "replaced by the fourth-pass scorecard and status (26 Dec)"}
+{"op": "supersede", "id": "361e62dc2ca2", "reason": "replaced by the fourth-pass scorecard and status (26 Dec)"}
+{"op": "supersede", "id": "6541a7ab7161", "reason": "replaced by the fourth-pass scorecard and status (26 Dec)"}
+{"op": "supersede", "id": "73263a7bdec0", "reason": "replaced by the fourth-pass scorecard and status (26 Dec)"}
+{"op": "supersede", "id": "be27a76e7d7c", "reason": "replaced by the fourth-pass scorecard and status (26 Dec)"}
+{"op": "supersede", "id": "e2294fa7d033", "reason": "replaced by the fourth-pass scorecard and status (26 Dec)"}

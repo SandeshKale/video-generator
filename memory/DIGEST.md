@@ -18,7 +18,7 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - motion-visual: open blockers/lessons on 27 different reels
 - voice: open blockers/lessons on 19 different reels
 - text-layout: open blockers/lessons on 12 different reels
-- motion-visual: 71 fix/re-render commits across 22 branches
+- motion-visual: 72 fix/re-render commits across 22 branches
 - audio-mix: 45 fix/re-render commits across 20 branches
 
 ## Rules and decisions that CLAUDE.md on this checkout does not have
@@ -32,21 +32,21 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - Active reel branches were deliberately NOT merged; rebase/merge latest `main` into your branch before resuming (Tue 22 Dec reset) so you inherit consolidation + vendored … [192d21069e62] 2026-12-19 DELEGATE-NOTICE-vendored-latest.md
 
 ## Wins to repeat and failures not to repeat
+- Continuous 3D camera moves through the near-static stretches raised Motion from 6 to 8 in independent review. [3e90fcb5c65b] 2026-12-27 session …Es8f3o
 - Replacing drawn material with real NASA data raised both Motion and Realism from 7 to 8 (slow windows 203 to 66). [357b8049ff4b] 2026-12-26 session …qu8ofj
-- The 3D-world NavIC film is the creator-set quality floor: a continuous lit world, authored camera, personal anchor at both ends, mechanisms built step by step on the spoken words. [92c4729b23d2] 2026-11-01 CLAUDE.md
 
 ## Lessons from reels and sessions
 - Most reel handoffs, scorecards and some standing rules (semantic clip QC gate, earshot trusted for voice) exist only on unmerged branches, so a session starting from … [7e0eb63ab7b4] 2026-12-25 session …vW7z5b
 - The trailer did not drop on 24 Dec: it came 15 Dec. 24 Dec is the film's release, so the hook is about the film. ⚠ not on main [50864bfc12ba] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
-- Cube regroupings that churn as a cloud cannot be checked by eye: groups must snap grounded and separated, with tidy leftovers, and hold. [6170e89675df] 2026-12-26 session …Es8f3o
+- After adding camera moves, re-check labels and objects against the right safe edge (x 918): drifting towers put tags on the wrong tower. [fc36906bf6c7] 2026-12-27 session …Es8f3o
 - Cloud worker sessions stop and wait for confirmation on work outside their brief: put every command and target branch in the job prompt. [15e8e6214a01] 2026-12-04 session …E6q6qj
 - Worker sessions with sparse checkouts block when a reel pipeline depends on files under scripts/; keep reel pipelines self-contained. [4f8db48756a8] 2026-12-04 session …nyx3Gv
 - Cloud render workers can run out of memory on heavy Blender shots (rigged crowds): use proxy meshes or linked copies and keep a local fallback. [ed6931429184] 2026-12-02 session …UBZFJs
 - Old account data (21 reels, 12 Oct): median 185 views, 3-second hold mostly 13-43 percent, so the first 3 seconds decide the reel. Data is from the suspended account; … [294c2452d325] 2026-10-12 insights/report.md
 
 ## Latest blockers and open questions (one per reel)
+- Fourth fix pass is pushed and still not shippable (only Motion reaches 8); the owner has to choose a fifth pass or parking it. [9d4de49c98e6] 2026-12-27 session …Es8f3o
 - Voice/script re-take (g2, g7, g8): add a line tying the collision to the neutron rain, give "पर बहस जारी है" an antecedent ("सोने के स्रोत पर बहस … [e6a719ce6a04] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
-- Motion 6: 10-15 s, 25-30 s, 42-46.7 s are near-static. Continuous Blender camera moves; push in on the two cubes at 2-4 s. [e2294fa7d033] 2026-12-26 qa/scorecard.md @reel-2027-prime-year
 - Final 60 s cut is ready; a listen and an offset check are still owed before posting. [db708ee70391] 2026-12-26 session …qu8ofj
 - Compare with your own brief (not reachable from here). Release-day web check: no review or box-office figure is used. [e3ff4bf497d1] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 - Owed clip, shot01: a calendar that visibly flips (prompt in `qa/reroll-prompts.md`) would lift Hook to 8. Optional: shot08 as lamps in a dim corridor. [dc51741e2d28] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
@@ -54,4 +54,4 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - AI-video disclosure is on screen, in the caption and in the YouTube altered-content answer. [7619064a4340] 2026-12-25 qa/scorecard.md @reel-govardhan-clips-25dec
 - RAPP-8 reel: user to listen to the hook (0-8 s) and CTA (52-57 s); shot01 needs a re-roll. [7dcc602766f6] 2026-12-25 session …61MRcn
 
-_Store: 271 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
+_Store: 279 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
