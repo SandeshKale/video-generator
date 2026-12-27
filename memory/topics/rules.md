@@ -62,3 +62,4 @@
 - `reel-ai-trading-pipeline` is the minimum polish level for every reel: A flat card-on-dark mockup (the first "Use It Today" draft) is below this bar. Every new reel, including the Use It Today series, must have all of the following: 1. One meaning-coded accent system. [a89854a4c81d] 2026-10-13 CLAUDE.md
 - voice engine and video route: Voice: keep using OmniVoice (the cloned breath-group pipeline in `ramayana-vs-dangal/voice/` and `vishwaroop/voice/`). [bb3ddf442a3f] 2026-12-01 CLAUDE.md
 - VO deterministic gates A–J still apply to every build (see pipeline protocol); vendored updates do not waive quality gates. [4bb08b9db210] 2026-12-19 DELEGATE-NOTICE-vendored-latest.md
+- v4 now uses new avatar clips with their own voice and lip-sync, placed as delivered (no retiming or mouth edits), replacing the retime-to-cloned-voice cut. [5ef892ac3103] 2026-12-27 session …af89bX

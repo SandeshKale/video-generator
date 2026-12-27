@@ -29,7 +29,6 @@
 - Slower take pace; a listen to the proper nouns and number words. [24dc01262775] 2026-12-11 qa/scorecard.md
 - Spoken 50 g line: now "...चौदह हजार कम; बाईस कैरेट में, करीब बारह हजार आठ सौ।" [9019be5d2962] 2026-12-11 qa/scorecard.md
 - Blue "DAS / CERTIFICATE" plate: gone (no photo; the 1 g bar is drawn). [d0694b136dd3] 2026-12-11 qa/scorecard.md
-- v4 is built; the owner still has to watch it with sound and say whether the lip-sync passes. [0399bcd9015b] 2026-12-27 session …af89bX
 - A Hindi speaker listens: "लाख", second "बसंत पंचमी", "नर्डलॉजिक". ⚠ not on main [4bfb58040fb5] 2026-12-22 qa/scorecard.md @reel-basant-guru
 - Counters lag the spoken number by ~1 s at 15.2 s ("65.2") and ~23.5 s ("1,300"): pull counter starts earlier (not yet done). ⚠ not on main [c28605ebd53a] 2026-12-22 qa/scorecard.md @reel-basant-guru
 - It goes out on 25 Jan, or "कल गणतंत्र दिवस है" and the "26 जनवरी" seal are wrong. ⚠ not on main [c8250496a74d] 2026-12-19 reel-samvidhan/HANDOFF.md @reel-samvidhan

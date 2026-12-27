@@ -1,5 +1,13 @@
 # Dream log (newest first)
 
+## 2026-12-27 12:06 UTC (as of 2026-12-27)
+Read 112 documents (33 other branches), 2 inbox notes; 239 records extracted.
+- Added: 2
+  - [5ef892ac3103] decision: v4 now uses new avatar clips with their own voice and lip-sync, placed as delivered (no retiming or …
+  - [598ad75f7135] win: Cutting long pauses, with picture and sound cut on the same frames and a small punch-in at cuts, …
+- Superseded: 1
+  - [0399bcd9015b] open_question: v4 is built; the owner still has to watch it with sound and say whether the lip-sync passes. — the retimed cut it asked about was replaced by new native-voice clips on 27 Dec (branch commits)
+
 ## 2026-12-27 06:06 UTC (as of 2026-12-27)
 Read 112 documents (33 other branches), 3 inbox notes; 240 records extracted.
 - Added: 8

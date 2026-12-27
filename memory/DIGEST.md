@@ -22,6 +22,7 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - audio-mix: 46 fix/re-render commits across 20 branches
 
 ## Rules and decisions that CLAUDE.md on this checkout does not have
+- v4 now uses new avatar clips with their own voice and lip-sync, placed as delivered (no retiming or mouth edits), replacing the retime-to-cloned-voice cut. [5ef892ac3103] 2026-12-27 session …af89bX
 - Opuscar (lemomo-ai/lemo-opuscar): owner decision 26 Dec 2026: use it, no licence issues (replaces the earlier reference-only line; see CLAUDE.md). [ca910bf95122] 2026-12-26 DELEGATE-NOTICE-vendored-latest.md
 - King reel: work stopped after the fix was pushed; do not repost the staged posting-queue entry for the trailer reaction. [c372ff53d236] 2026-12-25 session …AtprTJ
 - Decision (user, 25 Dec): ship as-is with Realism 7; do not regenerate the clips. Muse schedules the post; nothing was posted from this session. [bfe7ef00f64e] 2026-12-25 reel-maa-ki-awaaz/HANDOFF.md @reel-maa-ki-awaaz
@@ -33,7 +34,7 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 
 ## Wins to repeat and failures not to repeat
 - Continuous 3D camera moves through the near-static stretches raised Motion from 6 to 8 in independent review. [3e90fcb5c65b] 2026-12-27 session …Es8f3o
-- Replacing drawn material with real NASA data raised both Motion and Realism from 7 to 8 (slow windows 203 to 66). [357b8049ff4b] 2026-12-26 session …qu8ofj
+- Cutting long pauses, with picture and sound cut on the same frames and a small punch-in at cuts, took the reel from 72 s to 46 s. [598ad75f7135] 2026-12-27 session …af89bX
 
 ## Lessons from reels and sessions
 - Most reel handoffs, scorecards and some standing rules (semantic clip QC gate, earshot trusted for voice) exist only on unmerged branches, so a session starting from … [7e0eb63ab7b4] 2026-12-25 session …vW7z5b
@@ -47,11 +48,11 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 ## Latest blockers and open questions (one per reel)
 - Story: 14 primes are named before the limit of 45 is introduced; the proof never closes ("so one factor is 45 or less, and all of those were tried"). [f90b3485f3c6] 2026-12-27 qa/scorecard.md @reel-2027-prime-year
 - Script and Grok prompts are ready but the reel is not built: 12 Grok clips are owed by the morning of 28 Dec. [14ba2681caff] 2026-12-27 session …Es8f3o
-- v4 is built; the owner still has to watch it with sound and say whether the lip-sync passes. [0399bcd9015b] 2026-12-27 session …af89bX
 - Voice/script re-take (g2, g7, g8): add a line tying the collision to the neutron rain, give "पर बहस जारी है" an antecedent ("सोने के स्रोत पर बहस … [e6a719ce6a04] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
 - Final 60 s cut is ready; a listen and an offset check are still owed before posting. [db708ee70391] 2026-12-26 session …qu8ofj
 - Compare with your own brief (not reachable from here). Release-day web check: no review or box-office figure is used. [e3ff4bf497d1] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 - Owed clip, shot01: a calendar that visibly flips (prompt in `qa/reroll-prompts.md`) would lift Hook to 8. Optional: shot08 as lamps in a dim corridor. [dc51741e2d28] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
 - Polish stays 7. The layout pass (larger micro-tags at phone size, scene-D slip label alignment, bigger marigold dots, a sparse lower-middle band in … [a6c609a16c9e] 2026-12-25 qa/scorecard.md @reel-vaikuntha-mix-fix
+- AI-video disclosure is on screen, in the caption and in the YouTube altered-content answer. [7619064a4340] 2026-12-25 qa/scorecard.md @reel-govardhan-clips-25dec
 
-_Store: 287 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
+_Store: 289 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
