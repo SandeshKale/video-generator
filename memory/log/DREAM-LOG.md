@@ -1,5 +1,24 @@
 # Dream log (newest first)
 
+## 2026-12-27 06:06 UTC (as of 2026-12-27)
+Read 112 documents (33 other branches), 3 inbox notes; 240 records extracted.
+- Added: 8
+  - [0208272006db] blocker: Hook: the question omits "besides 1 and itself", so "1" answers it; two cubes hidden by the caption …
+  - [f90b3485f3c6] blocker: Story: 14 primes are named before the limit of 45 is introduced; the proof never closes ("so one …
+  - [4fb052c2a872] blocker: Voice: recogniser misses in g2, g4b, g7; needs re-takes and one listen by a Hindi speaker.
+  - [07b1f8efa3b8] blocker: Polish: 11-43 chart and labels too small at 360 px; long fades leave ghost text; seam in the …
+  - [d93ac60cffb4] blocker: Realism: far rows of the square wash out (0-5 s, 33-40 s), probably the page's headline backing …
+  - [3b6de1d4e6b0] blocker: Fifth fix pass is pushed and still not shippable: Motion and Mix reach 8, the other five axes are 7.
+  - [14ba2681caff] blocker: Script and Grok prompts are ready but the reel is not built: 12 Grok clips are owed by the morning …
+  - [0399bcd9015b] open_question: v4 is built; the owner still has to watch it with sound and say whether the lip-sync passes.
+- Superseded: 6
+  - [9d4de49c98e6] blocker: Fourth fix pass is pushed and still not shippable (only Motion reaches 8); the owner has to choose … — replaced by the fifth-pass scorecard and status (27 Dec)
+  - [d4a922077755] blocker: Hook: the answer is given at once and the headline holds about 5 s; open on a question. — replaced by the fifth-pass scorecard and status (27 Dec)
+  - [520ad9e88ba3] blocker: Story: "why stop at 45" is asserted, not shown (show the factor pair); the voice line "बाक़ी नंबर … — replaced by the fifth-pass scorecard and status (27 Dec)
+  - [8bff561711a2] blocker: Voice: no breathing pauses around the reveal (0.04-0.12 s gaps); needs a shorter script and a human … — replaced by the fifth-pass scorecard and status (27 Dec)
+  - [3a6e540d39bc] blocker: Mix: median 19 dB or more; nearly mono; thin low end. — replaced by the fifth-pass scorecard and status (27 Dec)
+  - [91e15128124e] blocker: Polish: small faint ledger heading and equation icons. — replaced by the fifth-pass scorecard and status (27 Dec)
+
 ## 2026-12-27 00:06 UTC (as of 2026-12-27)
 Read 110 documents (33 other branches), 3 inbox notes; 240 records extracted.
 - Added: 8
