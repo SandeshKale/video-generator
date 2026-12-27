@@ -17,20 +17,20 @@
  "avatar": "grok clips",
  "grok_chunks": 4,
  "lip_sync": {
-  "words_matched": "80/89",
-  "anchors": 53,
-  "video_speed_min": 0.82,
-  "video_speed_max": 2.79,
+  "words_matched": "79/89",
+  "anchors": 46,
+  "video_speed_min": 0.35,
+  "video_speed_max": 2.78,
   "per_clip": [
    {
     "clip": "grok_avatar_01.mp4",
-    "anchors": 6,
+    "anchors": 7,
     "pace": 1.44,
     "words": "10/12"
    },
    {
     "clip": "grok_avatar_02.mp4",
-    "anchors": 10,
+    "anchors": 11,
     "pace": 1.14,
     "words": "19/23"
    },
@@ -42,9 +42,9 @@
    },
    {
     "clip": "grok_avatar_04.mp4",
-    "anchors": 18,
-    "pace": 1.3,
-    "words": "29/31"
+    "anchors": 17,
+    "pace": 1.32,
+    "words": "28/31"
    }
   ]
  },

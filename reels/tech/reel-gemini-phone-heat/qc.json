@@ -1,7 +1,7 @@
 {
  "reel": "gemini-phone-heat",
- "passed": 9,
- "of": 10,
+ "passed": 10,
+ "of": 11,
  "checks": [
   {
    "check": "1080x1920, 30 fps, clean decode",
@@ -27,6 +27,11 @@
    "check": "voice over music: worst word >= 13 dB",
    "ok": true,
    "detail": "{'voice_over_music_db_median': 35.5, 'min': 19.1, 'words_timed_on_silence': 1}"
+  },
+  {
+   "check": "lip-sync retimed on every clip",
+   "ok": true,
+   "detail": "anchors [7, 11, 11, 17], picture speed 0.35x-2.78x, clip pace [1.44, 1.14, 1.93, 1.32]"
   },
   {
    "check": "a cut at least every 6 s",
@@ -56,7 +61,7 @@
  ],
  "heard": "पून तवे जैसा गरम हो रहा है  जरूरी नहीं की फून कराब  अकसर वजग कोई आप होती है, जो पीचे चलती रहती है  सेटिंख में बेटरी खोलिए, देखे कोन सब से जादा का रहा है  समजना आए तो जेमिनी से पूछिए,  बेटरी वाली स्क्रीन का स्क्रीन शोट भी बहिज़ सक्ते हैं  भारी आप को बन जे अप्ड़ेट की जीए  अभी के लिए चार्जिंग हटाए, कवर उतारिये दूप से दूर रखिये बेट्री फूली हो दूवा या जलने की बू हो, तो फोरन सर्विस सेंटर लाइक, शेएर और सबस्क्रिप करे नदलोजिक डोट सीो को.",
  "blockers": {
-  "avatar_clips_owed": 4,
+  "avatar_clips_owed": 0,
   "demo_recordings_owed": [
    "gemini-heat"
   ],
