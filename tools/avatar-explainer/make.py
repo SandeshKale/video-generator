@@ -214,7 +214,7 @@ def mix(shots, narration, total):
     for s in shots[1:]: put(s['start'] - .11, whoosh)
     for s in shots: put(s['start'] + .02, popf)
     env = np.sqrt(np.maximum(0, np.convolve(v ** 2, np.ones(int(.12 * sr)) / int(.12 * sr), 'same'))); duck = 1 - .7 * np.clip(env / .03, 0, 1)
-    bed *= .0065 / (np.sqrt(np.mean(bed ** 2)) + 1e-9); bed *= np.minimum(1, (total - t) / .6)
+    bed *= .0055 / (np.sqrt(np.mean(bed ** 2)) + 1e-9); bed *= np.minimum(1, (total - t) / .6)
     y = v + bed * duck + fx * .03 * (1 - .7 * np.clip(env / .03, 0, 1))
     wav(AUD + '/premix.wav', y / max(1, np.abs(y).max() / .97))
     run('ffmpeg', '-v', 'error', '-y', '-i', AUD + '/premix.wav', '-af', f"loudnorm=I={C['lufs']}:TP=-1.5:LRA=7", '-ar', '48000', AUD + '/final.wav')

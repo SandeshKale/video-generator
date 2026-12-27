@@ -39,7 +39,8 @@ python3 -m venv /root/vv && /root/vv/bin/pip install torch torchaudio omnivoice 
 A new topic needs a new `script.json`, `factpack.json`, `scenes.js` and a different palette. The engine is shared.
 
 ## Voice (same rules as the reel sessions)
-The voice is set in `reel.config.json` `voice` (v4: the Adam reference, `reel-01-bedtime-list/voice2/ref_adam.wav`, a clone of Kokoro `am_adam`, plus an
-`indian accent` instruction). OmniVoice clone, `num_step` 32, speed 1.0 and slower when a take exceeds 3.6 words/s, one take per breath group
+The voice is set in `reel.config.json` `voice`: `design.instruct` = `male, middle-aged, low pitch, indian accent` (OmniVoice voice design; the accent
+classifier rated it Indian, and the young-adult variants and the Adam reference American). The design take is saved as `audio/voice_ref.wav` and every group is cloned from it.
+OmniVoice clone, `num_step` 32, speed 1.0 and slower when a take exceeds 3.6 words/s, one take per breath group
 (`script.json` `breaths`), takes picked by word coverage and speaker similarity, room tone under the gaps, voice at least 13 dB over music.
 `avatar.audio`: `"narration"` keeps that voice and retimes the Grok picture to it; `"clip"` uses the clips' own voice instead.

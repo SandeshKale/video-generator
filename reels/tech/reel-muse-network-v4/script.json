@@ -106,8 +106,8 @@
   {
    "id": "g9",
    "layout": "F",
-   "text": "The catch? It's early access. And one report says that Meta can still see who talks to whom.",
-   "say": "The catch? It's early access. And one report says that Mettah can still see who talks to whom.",
+   "text": "The catch? It's early access. And one report says Meta can still see who talks to whom.",
+   "say": "The catch? It's early access. And one report says Meta can still see who talks to whom.",
    "facts": [
     "f6",
     "f7"

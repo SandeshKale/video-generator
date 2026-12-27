@@ -18,7 +18,11 @@ if todo:
     m = OmniVoice.from_pretrained('k2-fsa/OmniVoice', device_map='cpu', dtype=torch.float32)
     wh = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=4)
     fe = AutoFeatureExtractor.from_pretrained('microsoft/wavlm-base-plus-sv'); sv = WavLMForXVector.from_pretrained('microsoft/wavlm-base-plus-sv').eval()
-    ref, sr = sf.read(os.path.join(P, cfg['voice']['ref_wav']), dtype='float32')
+    d = cfg['voice'].get('design'); rp = os.path.join(P, cfg['voice']['ref_wav'])
+    if d and not os.path.exists(rp):                 # OmniVoice voice design: make the reference once, then clone every group from it (one voice)
+        torch.manual_seed(d['seed'])
+        sf.write(rp, np.asarray(m.generate(text=cfg['voice']['ref_text'], instruct=d['instruct'], language=sc['lang'], num_step=cfg['voice']['num_step'], speed=cfg['voice']['speed'])[0], dtype='float32'), SR)
+    ref, sr = sf.read(rp, dtype='float32')
     if sr != SR: ref = librosa.resample(ref, orig_sr=sr, target_sr=SR)
     prompt = m.create_voice_clone_prompt(ref_audio=(torch.tensor(ref).unsqueeze(0), SR), ref_text=cfg['voice']['ref_text'])
     def emb(a):

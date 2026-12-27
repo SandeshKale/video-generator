@@ -112,8 +112,8 @@
     };
   };
   S.g9 = function (r, c) {
-    var a = el(r, 'left:90px;top:170px;' + card + 'background:#ffb020;padding:22px 40px;font:800 46px Sora', 'EARLY ACCESS');
-    var b = el(r, 'left:90px;top:290px;width:900px;' + card + 'border-left:16px solid ' + R + ';padding:30px 40px;font:700 38px/1.35 Inter', 'Meta can still see <b style="color:#d81b47">who talks to whom</b><div style="font:500 26px Inter;color:#5b667a;margin-top:10px">as reported by one outlet (Sulat)</div>');
+    var a = el(r, 'left:90px;top:100px;' + card + 'background:#ffb020;padding:22px 40px;font:800 46px Sora', 'EARLY ACCESS');
+    var b = el(r, 'left:90px;top:210px;width:900px;' + card + 'border-left:16px solid ' + R + ';padding:30px 40px;font:700 38px/1.35 Inter', 'Meta can still see <b style="color:#d81b47">who talks to whom</b><div style="font:500 26px Inter;color:#5b667a;margin-top:10px">as reported by one outlet (Sulat)</div>');
     return function (t) { F.pop(a, t, c.cue('early') - .1); F.rise(b, t, c.cue('meta') || 1.8); };
   };
   S.g10 = function (r, c) {

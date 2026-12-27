@@ -25,13 +25,16 @@
   "s_eye_y": 1350
  },
  "voice": {
-  "ref_wav": "../../wellness-productivity/reel-01-bedtime-list/voice2/ref_adam.wav",
-  "ref_text": "Okay, so here's the thing. I don't need this to be perfect. I just want it to sound like a real person talking to you, calm and clear, like a friend explaining something over a cup of tea.",
-  "speed": 0.9,
+  "ref_wav": "audio/voice_ref.wav",
+  "ref_text": "Your AI can now message your friend's AI. Meta just launched it. It's called Muse Network.",
+  "speed": 0.95,
   "drop_in": "inputs/narration.wav",
   "num_step": 32,
-  "name": "adam",
-  "instruct": "male, young adult, indian accent"
+  "name": "omnivoice-indian",
+  "design": {
+   "instruct": "male, middle-aged, low pitch, indian accent",
+   "seed": 41
+  }
  },
  "layout": {
   "split": 0.47,
