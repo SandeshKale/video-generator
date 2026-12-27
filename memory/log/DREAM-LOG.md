@@ -1,5 +1,12 @@
 # Dream log (newest first)
 
+## 2026-12-27 18:07 UTC (as of 2026-12-27)
+Read 112 documents (33 other branches), 3 inbox notes; 240 records extracted.
+- Added: 3
+  - [fee2ef894ab2] blocker: Matte and retime-smoothing fixes are committed but the committed reel.mp4 files predate them and …
+  - [0aef051af76e] blocker: Three Hindi avatar reels (bijli bill, EMI, phone heating) use a photo presenter until their Grok …
+  - [59e514695c11] lesson: Retime each avatar clip against its own narration chunk: a clip speaking over 1.4x slower than the …
+
 ## 2026-12-27 12:06 UTC (as of 2026-12-27)
 Read 112 documents (33 other branches), 2 inbox notes; 239 records extracted.
 - Added: 2
