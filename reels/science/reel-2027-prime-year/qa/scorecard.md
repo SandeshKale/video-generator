@@ -1,3 +1,29 @@
+# Scorecard: 2027 prime-year reel, fifth fix pass (27 Dec 2026)
+
+**Not shippable.** Motion and Mix reach 8 in the independent review; the other five are 7. The scores are for the committed reel.mp4.
+
+| Axis | 4th pass | 5th pass |
+|---|---|---|
+| Hook | 7 | 7 |
+| Story/Script | 7 | 7 |
+| Motion | 8 | 8 |
+| Voice | 7 | 7 |
+| Mix | 7 | 8 |
+| Polish | 6 | 7 |
+| Realism | 7 | 7 |
+
+The reviewer could not listen. Voice and Mix are judged from measurements. Mix: voice over music + SFX 19.2 dB median, 13.6 dB min; -14.0 LUFS; earshot launch-grade, 0 critical / 0 major.
+
+## Open defects and one fix per axis
+- Hook: the question omits "besides 1 and itself", so "1" answers it; two cubes hidden by the caption at 0.7-1.2 s.
+- Story: 14 primes are named before the limit of 45 is introduced; the proof never closes ("so one factor is 45 or less, and all of those were tried").
+- Voice: recogniser misses in g2, g4b, g7; needs re-takes and one listen by a Hindi speaker.
+- Polish: 11-43 chart and labels too small at 360 px; long fades leave ghost text; seam in the end-card slide at 56.4 s; SUBSCRIBE at the edge of x=918.
+- Realism: far rows of the square wash out (0-5 s, 33-40 s), probably the page's headline backing over the video rather than scene fog (not tested); orange glow weakens the two cubes' contact.
+- Also: four visual events (16.3, 18.1, 40.0, 45.6 s) have no sound; re-arranging cube clouds are unlabelled.
+
+---
+# Earlier passes
 # Scorecard: 2027 prime-year reel, fourth fix pass (26 Dec 2026)
 
 **Not shippable.** Only Motion reached 8 in the independent review.

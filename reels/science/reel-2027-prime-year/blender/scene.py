@@ -47,7 +47,8 @@ PR = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]; TREM = [N % p for p i
 TDX, TPITCH, TCUBE = .76, .25, .39
 def tx(j): return (j - 6.5) * TDX
 STAGES += [(('towers',), SWT[0] - .15), (('sq',), cue('sq2', gs('g7') + .6)), (('line',), cue('line', gs('g8') + .8)),
-           (('yrs',), cue('yrs', gs('g9') - .2)), (('cal',), cue('cal', gs('g10') + .1)), (('sq',), cue('sq3', gs('g11') + 1.2))]
+           (('yrs',), cue('yrs', gs('g9') - .2)), (('sq',), cue('sq3', gs('g11') + 1.2))]
+STAGES.insert([d for d, _ in STAGES].index(('line',)), (('sq46',), cue('sq46', gs('g7') + 3.0)))
 def trise(j): return SWT[0] - .1 + j * .05 if j < 4 else SWT[j - 4] + .05
 TRN = {('strip', 2): 1.0, ('strip', 3): .75, ('strip', 5): .45, ('strip', 7): .45, ('towers',): .5}
 def trans_len(i):
@@ -95,6 +96,8 @@ def layout(desc):
         a_ = 0
         for j, r in enumerate(TREM):
             k = np.arange(r); ix = a_ + k; c[ix, 0] = tx(j); c[ix, 1] = 0; c[ix, 2] = TPITCH * (k + .5); col[ix] = VERM; sz[ix] = TCUBE * .6; a_ += r
+    elif desc[0] == 'sq46':   # 2027 cubes packed 46 to a row: 44 full rows and 3 more, 89 places stay empty
+        c[:, 0] = (IDX % 46 - 22) * P; c[:, 1] = (22 - IDX // 46) * P; c[:, 2] = CS / 2; col[:] = TEAL
     elif desc[0] == 'line':
         ps = P; c[:, 0] = IDX * ps - 4.0; c[:, 1] = 0; c[:, 2] = CS / 2; col[:] = BRASS
     elif desc[0] == 'cal':   # 5 blocks of 73: 7 rows of ten and a row of three
@@ -154,7 +157,7 @@ def wave(t, c):
 # ---------- year pillars (number line 2017..2039), one more mesh
 YEARS = [2017, 2027, 2029, 2039]; YX = [-3.3, -.3, .3, 3.3]
 def yrs_state(t):
-    ty = [s for d, s in STAGES if d == ('yrs',)][0]; tc = [s for d, s in STAGES if d == ('cal',)][0]
+    ty = [s for d, s in STAGES if d == ('yrs',)][0]; tc = [s for d, s in STAGES if d == ('sq',)][-1]
     cen = np.zeros((len(YEARS) + 1, 3)); sc = np.zeros((len(YEARS) + 1, 3))
     for j, y in enumerate(YEARS):
         x = YX[j]
@@ -182,13 +185,13 @@ def _field_w(t):
     for k, (d, ts) in enumerate(STAGES):
         if t >= ts: i = k
     if i == 0: return _e((t - .8) / 2.2)
-    F = lambda k: 1.0 if STAGES[k][0][0] in ('sq', 'strip') else 0.0
+    F = lambda k: 1.0 if STAGES[k][0][0] in ('sq', 'strip', 'sq46') else 0.0
     return F(i - 1) + (F(i) - F(i - 1)) * _e((t - STAGES[i][1]) / (1.5 if STAGES[i][0][0] == 'line' else .9))
 def SCALE_L(t): return 1.0 - .36 * _field_w(t)
 
 def _yrs_w(t):
     e = lambda x: (lambda u: u * u * (3 - 2 * u))(min(1.0, max(0.0, x)))
-    ty = [ts for d, ts in STAGES if d == ('yrs',)][0]; tc = [ts for d, ts in STAGES if d == ('cal',)][0]
+    ty = [ts for d, ts in STAGES if d == ('yrs',)][0]; tc = [ts for d, ts in STAGES if d == ('sq',)][-1]
     tw = [ts for d, ts in STAGES if d == ('towers',)][0]; tq = [ts for d, ts in STAGES if d == ('sq',) and ts > tw][0]
     return e((t - ty) / .5) - e((t - tc) / .5) + e((t - tw) / .5) - e((t - tq) / .5)
 def SHIFT_Y(t): return -.15 * _field_w(t) - .085 * _yrs_w(t)
@@ -203,6 +206,11 @@ def cam_pose(t):
     def orbit(az, dist_y, z, tgt=OT):     # camera on a circle round the target: the square stays rigid, the view moves
         a_ = math.radians(az); r = dist_y
         return (tgt[0] + r * math.sin(a_), tgt[1] - r * math.cos(a_), z), tgt
+    if d[0] == 'sq46':   # start on the whole field, then fly down to the empty places along the near edge
+        u = sm2((t - ts - .5) / max(1.2, w - 1.0)); v = min(1.0, max(0.0, (t - ts) / max(1.0, w)))
+        p0, t0 = (-3.0, -10.5, 13.0), OT; p1, t1 = (2.6, -10.2, 5.6), (.5, -3.6, 0.0)
+        L = lambda p, q: tuple(x + (y - x) * u for x, y in zip(p, q))
+        pos, tg = L(p0, p1), L(t0, t1); return (pos[0] + .9 * v, pos[1], pos[2]), tg, 33 + 11 * u
     if d[0] == 'sq':
         if i == 0:
             # key shots (t, position, target, lens): low on the two left-overs -> overview -> push in on the two -> back out -> a long orbit
@@ -292,6 +300,17 @@ for k in range(-25, 26):
         bmesh.ops.create_cube(bmg, size=1.0, matrix=Matrix.Translation((cx, cy, .001)) @ Matrix.Diagonal((sx, sy, .002, 1)))
 bmg.to_mesh(grid_me); bmg.free(); grid_me.materials.append(gm)
 grid = bpy.data.objects.new('grid', grid_me); sc.collection.objects.link(grid)
+ghm = bpy.data.materials.new('ghost'); ghm.use_nodes = True; gh_ = ghm.node_tree.nodes['Principled BSDF']; gh_.inputs['Base Color'].default_value = (.90, .22, .07, 1); gh_.inputs['Roughness'].default_value = .7
+gh_me = bpy.data.meshes.new('ghost'); bmh = bmesh.new()
+for i in range(N, 46 * 46):
+    cx, cy = (i % 46 - 22) * P, (22 - i // 46) * P
+    for (dx, dy, sx, sy) in [(0, -.075, .18, .036), (0, .075, .18, .036), (-.075, 0, .036, .18), (.075, 0, .036, .18), (0, 0, .07, .07)]:
+        bmesh.ops.create_cube(bmh, size=1.0, matrix=Matrix.Translation((cx + dx, cy + dy, .02)) @ Matrix.Diagonal((sx, sy, .04, 1)))
+bmh.to_mesh(gh_me); bmh.free(); gh_me.materials.append(ghm)
+ghost = bpy.data.objects.new('ghost', gh_me); sc.collection.objects.link(ghost)
+def ghost_on(t):
+    i46 = [k for k, (d, _) in enumerate(STAGES) if d == ('sq46',)][0]; a, b = STAGES[i46][1], STAGES[i46 + 1][1]
+    return a + .55 <= t < b
 # construction-grid frame around the 45x45 square (brass hairlines)
 fm = bpy.data.materials.new('brass'); fm.use_nodes = True; fb = fm.node_tree.nodes['Principled BSDF']; fb.inputs['Base Color'].default_value = (.80, .56, .13, 1); fb.inputs['Roughness'].default_value = .5
 frame_me = bpy.data.meshes.new('frame'); bmf = bmesh.new()
@@ -303,9 +322,9 @@ frame = bpy.data.objects.new('frame', frame_me); sc.collection.objects.link(fram
 
 camd = bpy.data.cameras.new('cam'); camd.sensor_fit = 'VERTICAL'; camd.sensor_height = 36; camd.clip_end = 2000
 cam = bpy.data.objects.new('cam', camd); sc.collection.objects.link(cam); sc.camera = cam
-sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 2.2; sun.angle = math.radians(6); sun.color = (1.0, .93, .82)
+sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 2.9; sun.angle = math.radians(2.5); sun.color = (1.0, .93, .82)
 so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so); so.rotation_euler = (math.radians(48), math.radians(8), math.radians(-28))
-wd = bpy.data.worlds.new('w'); wd.use_nodes = True; nt = wd.node_tree; bg = nt.nodes['Background']; bg.inputs[0].default_value = (.93, .88, .76, 1); bg.inputs[1].default_value = .55; sc.world = wd
+wd = bpy.data.worlds.new('w'); wd.use_nodes = True; nt = wd.node_tree; bg = nt.nodes['Background']; bg.inputs[0].default_value = (.93, .88, .76, 1); bg.inputs[1].default_value = .40; sc.world = wd
 # camera rays see a flat paper tone (so the horizon melts into the ground); lighting uses the soft warm sky above
 bg2 = nt.nodes.new('ShaderNodeBackground'); bg2.inputs[0].default_value = (.815, .705, .485, 1); bg2.inputs[1].default_value = 1.0
 lp = nt.nodes.new('ShaderNodeLightPath'); mx = nt.nodes.new('ShaderNodeMixShader'); out = nt.nodes['World Output']
@@ -325,6 +344,7 @@ def world_pts(t, c, i_stage_desc):
     pts['gap1'] = Vector(((YX[0] + YX[1]) / 2, 0, 7.4)); pts['gap2'] = Vector(((YX[1] + YX[2]) / 2, 0, 7.4)); pts['gap3'] = Vector(((YX[2] + YX[3]) / 2, 0, 7.4))
     for j, (bx, by) in enumerate(CB): pts['cb%d' % j] = Vector((bx, by + 1.25, .2))
     pts['cal'] = Vector((0, 0, .5))
+    pts['empty'] = Vector((6 * P, -23 * P, .1)); pts['sq46'] = Vector((0, 4 * P, CS * 2.2))
     for j, y in enumerate(YEARS): pts['f%d' % y] = Vector((YX[j], -.75, -.35))
     return pts
 
@@ -347,7 +367,8 @@ def set_frame(f):
     yl = np.array([BRASS if isp(y) else GREY for y in YEARS] + [VERM]); yl = np.repeat(yl, 8, axis=0); yl = np.concatenate([yl, np.ones((yl.shape[0], 1))], axis=1).astype(np.float32)
     yrs_me.color_attributes['Col'].data.foreach_set('color', yl.reshape(-1))
     d = stage_desc(t)
-    frame.hide_render = not (d == ('sq',) and t < cue('sq3', 1e9) + 6)
+    frame.hide_render = not (d in (('sq',), ('sq46',)) and t < cue('sq3', 1e9) + 6)
+    ghost.hide_render = not ghost_on(t)
     pos, tgt, lens = cam_pose(t)
     cam.location = pos; cam.rotation_mode = 'QUATERNION'; cam.rotation_quaternion = look(pos, tgt); camd.lens = lens * SCALE_L(t); camd.shift_y = SHIFT_Y(t)
     bpy.context.view_layer.update()

@@ -17,11 +17,12 @@ c['n7'] = next(w[1] for w in TL['g4b']['words'] if '7' in w[0] or '\u0938\u093e\
 a, b = gs('g5') - .05, gs('g6') + .3
 c['sw'] = [round(a + (b - a) * i / 10, 3) for i in range(10)]
 c['hold43'] = gs('g6')
-c['sq2'], _ = find('g7', '\u0915\u094d\u092f\u094b\u0902\u0915\u093f', 5); c['sq2'] -= .2   # क्योंकि
-c['line'], _ = find('g8', '\u0938\u093f\u0930\u094d', 6); c['line'] -= .2                        # सिर्फ़
+c['sq2'] = gs('g7') - .1
+c['sq46'], _ = find('g7', '\u0905\u0917\u0930', 4); c['sq46'] -= .1   # अगर
+c['line'], _ = find('g8', '\u090f\u0915', 3); c['line'] -= .3                        # एक
 c['yrs'] = gs('g9') - .2
-c['cal'] = gs('g10') + .05
-c['sq3'] = gs('g11') + 1.0
+c['sq3'] = gs('g11') + .6
+c['cal'] = c['sq3']
 c['sq_rise'] = 3.0
 c['endcard'] = max(gs('g12') - .3, ge('g12') - 3.0)
 c = {k: (round(v, 3) if not isinstance(v, list) else v) for k, v in c.items()}

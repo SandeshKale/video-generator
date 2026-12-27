@@ -1,6 +1,6 @@
 {
  "schema": "semantic_clip_qc/1",
- "generated_utc": "2026-12-26T20:56:08Z",
+ "generated_utc": "2026-12-27T02:42:06Z",
  "out_dir": "/tmp/p27qc",
  "summary": {
   "clips": 12,
@@ -12,7 +12,7 @@
   {
    "clip": "c00.webm",
    "path": "/tmp/p27c/c00.webm",
-   "sha256": "ce9337fe9443f06070dce9bbf702e832c5169bf3f0877d9c9106b0594da8caea",
+   "sha256": "4c9559148a3a1f4c361c51bb71b9cfdf02587631d17b08e2735fa9c826ff3271",
    "duration_s": 5.0,
    "fps": 30.0,
    "width": 540,
@@ -36,17 +36,17 @@
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 8.38/255, longest static stretch 0.00 s"
+     "detail": "mean frame difference 8.32/255, longest static stretch 0.00 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 8.38,
-    "median_diff": 8.09,
+    "mean_diff": 8.32,
+    "median_diff": 8.04,
     "fastest_second": {
      "start_s": 0.42,
      "end_s": 1.42,
-     "mean_diff": 11.17
+     "mean_diff": 11.07
     },
     "longest_static_s": 0.0,
     "hard_jumps": []
@@ -79,7 +79,7 @@
      "floating_feet": {
       "ok": true,
       "na": false,
-      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+      "note": "cubes, pillars and empty-place slots rest on the paper; cubes leave it only while being re-dealt between layouts"
      },
      "contact_shadows": {
       "ok": true,
@@ -89,7 +89,7 @@
      "physics": {
       "ok": true,
       "na": false,
-      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+      "note": "45x45 square flat and rigid; 46-wide layout shows the 89 missing places as flat slots on the floor"
      },
      "likeness_logo_text": {
       "ok": true,
@@ -104,7 +104,7 @@
      "temporal_morphing": {
       "ok": true,
       "na": false,
-      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+      "note": "mid-transition frames show cube clouds re-arranging (deliberate); no cube changes shape"
      }
     }
    },
@@ -116,7 +116,7 @@
   {
    "clip": "c01.webm",
    "path": "/tmp/p27c/c01.webm",
-   "sha256": "ecae96cc5d3d727d2467f222390dbce4d3b62ad628ba031cc57d0755946e13a9",
+   "sha256": "ab1c36b8c868b8a3f3fa36bce7181da90e0d669babb8663dcdc8634f5337a5cf",
    "duration_s": 5.0,
    "fps": 30.0,
    "width": 540,
@@ -140,17 +140,17 @@
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 5.66/255, longest static stretch 0.00 s"
+     "detail": "mean frame difference 5.59/255, longest static stretch 0.00 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 5.66,
-    "median_diff": 4.96,
+    "mean_diff": 5.59,
+    "median_diff": 4.92,
     "fastest_second": {
      "start_s": 0.33,
      "end_s": 1.33,
-     "mean_diff": 9.99
+     "mean_diff": 9.89
     },
     "longest_static_s": 0.0,
     "hard_jumps": []
@@ -183,7 +183,7 @@
      "floating_feet": {
       "ok": true,
       "na": false,
-      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+      "note": "cubes, pillars and empty-place slots rest on the paper; cubes leave it only while being re-dealt between layouts"
      },
      "contact_shadows": {
       "ok": true,
@@ -193,7 +193,7 @@
      "physics": {
       "ok": true,
       "na": false,
-      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+      "note": "45x45 square flat and rigid; 46-wide layout shows the 89 missing places as flat slots on the floor"
      },
      "likeness_logo_text": {
       "ok": true,
@@ -208,7 +208,7 @@
      "temporal_morphing": {
       "ok": true,
       "na": false,
-      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+      "note": "mid-transition frames show cube clouds re-arranging (deliberate); no cube changes shape"
      }
     }
    },
@@ -220,7 +220,7 @@
   {
    "clip": "c02.webm",
    "path": "/tmp/p27c/c02.webm",
-   "sha256": "432405f20ad8bf00a7c208481c47b583e374501b5f560c19835f29daf8b50abf",
+   "sha256": "2c710aa7fd752681a54f52c9e9dd64c1d16f4288f3c0e623de43ab1e53affef7",
    "duration_s": 5.0,
    "fps": 30.0,
    "width": 540,
@@ -244,17 +244,17 @@
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 5.42/255, longest static stretch 0.00 s"
+     "detail": "mean frame difference 5.66/255, longest static stretch 0.00 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 5.42,
-    "median_diff": 5.56,
+    "mean_diff": 5.66,
+    "median_diff": 5.95,
     "fastest_second": {
-     "start_s": 1.67,
-     "end_s": 2.67,
-     "mean_diff": 6.9
+     "start_s": 2.58,
+     "end_s": 3.58,
+     "mean_diff": 7.08
     },
     "longest_static_s": 0.0,
     "hard_jumps": []
@@ -269,8 +269,8 @@
      "/tmp/p27qc/c02/fast_3.png"
     ],
     "fast_window_s": [
-     1.67,
-     2.67
+     2.58,
+     3.58
     ]
    },
    "contact_sheet": "/tmp/p27qc/c02/contact-sheet.png",
@@ -287,7 +287,7 @@
      "floating_feet": {
       "ok": true,
       "na": false,
-      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+      "note": "cubes, pillars and empty-place slots rest on the paper; cubes leave it only while being re-dealt between layouts"
      },
      "contact_shadows": {
       "ok": true,
@@ -297,7 +297,7 @@
      "physics": {
       "ok": true,
       "na": false,
-      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+      "note": "45x45 square flat and rigid; 46-wide layout shows the 89 missing places as flat slots on the floor"
      },
      "likeness_logo_text": {
       "ok": true,
@@ -312,7 +312,7 @@
      "temporal_morphing": {
       "ok": true,
       "na": false,
-      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+      "note": "mid-transition frames show cube clouds re-arranging (deliberate); no cube changes shape"
      }
     }
    },
@@ -324,7 +324,7 @@
   {
    "clip": "c03.webm",
    "path": "/tmp/p27c/c03.webm",
-   "sha256": "a4fa47d4fe4708e74af20454f7043dfcbf94234a98e024c7992b8ff763840211",
+   "sha256": "f6ad0a6dc7b8acb5d66a990b43e31004b99d09bd25d62bf36ab4c2f9a53d7892",
    "duration_s": 5.0,
    "fps": 30.0,
    "width": 540,
@@ -348,19 +348,19 @@
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 5.25/255, longest static stretch 0.00 s"
+     "detail": "mean frame difference 5.25/255, longest static stretch 0.08 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
     "mean_diff": 5.25,
-    "median_diff": 5.13,
+    "median_diff": 5.17,
     "fastest_second": {
-     "start_s": 3.58,
-     "end_s": 4.58,
-     "mean_diff": 7.54
+     "start_s": 1.67,
+     "end_s": 2.67,
+     "mean_diff": 7.76
     },
-    "longest_static_s": 0.0,
+    "longest_static_s": 0.08,
     "hard_jumps": []
    },
    "frames": {
@@ -373,8 +373,8 @@
      "/tmp/p27qc/c03/fast_3.png"
     ],
     "fast_window_s": [
-     3.58,
-     4.58
+     1.67,
+     2.67
     ]
    },
    "contact_sheet": "/tmp/p27qc/c03/contact-sheet.png",
@@ -391,7 +391,7 @@
      "floating_feet": {
       "ok": true,
       "na": false,
-      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+      "note": "cubes, pillars and empty-place slots rest on the paper; cubes leave it only while being re-dealt between layouts"
      },
      "contact_shadows": {
       "ok": true,
@@ -401,7 +401,7 @@
      "physics": {
       "ok": true,
       "na": false,
-      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+      "note": "45x45 square flat and rigid; 46-wide layout shows the 89 missing places as flat slots on the floor"
      },
      "likeness_logo_text": {
       "ok": true,
@@ -416,7 +416,7 @@
      "temporal_morphing": {
       "ok": true,
       "na": false,
-      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+      "note": "mid-transition frames show cube clouds re-arranging (deliberate); no cube changes shape"
      }
     }
    },
@@ -428,7 +428,7 @@
   {
    "clip": "c04.webm",
    "path": "/tmp/p27c/c04.webm",
-   "sha256": "9faa6522bd294ace7fee899200541679f29bcaa973d9df86ddf963c174245f51",
+   "sha256": "711c5c4d70ec651ec727f72ba8eee0808197fb05b5fdaf6a107b0fc7c3705c94",
    "duration_s": 5.0,
    "fps": 30.0,
    "width": 540,
@@ -452,19 +452,19 @@
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 4.46/255, longest static stretch 0.00 s"
+     "detail": "mean frame difference 3.52/255, longest static stretch 0.08 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 4.46,
-    "median_diff": 4.58,
+    "mean_diff": 3.52,
+    "median_diff": 2.49,
     "fastest_second": {
-     "start_s": 2.5,
-     "end_s": 3.5,
-     "mean_diff": 6.36
+     "start_s": 0.58,
+     "end_s": 1.58,
+     "mean_diff": 6.32
     },
-    "longest_static_s": 0.0,
+    "longest_static_s": 0.08,
     "hard_jumps": []
    },
    "frames": {
@@ -477,8 +477,8 @@
      "/tmp/p27qc/c04/fast_3.png"
     ],
     "fast_window_s": [
-     2.5,
-     3.5
+     0.58,
+     1.58
     ]
    },
    "contact_sheet": "/tmp/p27qc/c04/contact-sheet.png",
@@ -495,7 +495,7 @@
      "floating_feet": {
       "ok": true,
       "na": false,
-      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+      "note": "cubes, pillars and empty-place slots rest on the paper; cubes leave it only while being re-dealt between layouts"
      },
      "contact_shadows": {
       "ok": true,
@@ -505,7 +505,7 @@
      "physics": {
       "ok": true,
       "na": false,
-      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+      "note": "45x45 square flat and rigid; 46-wide layout shows the 89 missing places as flat slots on the floor"
      },
      "likeness_logo_text": {
       "ok": true,
@@ -520,7 +520,7 @@
      "temporal_morphing": {
       "ok": true,
       "na": false,
-      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+      "note": "mid-transition frames show cube clouds re-arranging (deliberate); no cube changes shape"
      }
     }
    },
@@ -532,7 +532,7 @@
   {
    "clip": "c05.webm",
    "path": "/tmp/p27c/c05.webm",
-   "sha256": "20639c4db835766cb0885645ae5d211c8e249efb4a8ead26411daf9c15bb7f36",
+   "sha256": "61dbe9433181eb6b188ae601eb72f38a557b51b52deb45f2c9293e00d6d00a55",
    "duration_s": 5.0,
    "fps": 30.0,
    "width": 540,
@@ -556,17 +556,17 @@
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 2.06/255, longest static stretch 0.00 s"
+     "detail": "mean frame difference 2.01/255, longest static stretch 0.00 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 2.06,
-    "median_diff": 2.15,
+    "mean_diff": 2.01,
+    "median_diff": 2.04,
     "fastest_second": {
-     "start_s": 1.67,
-     "end_s": 2.67,
-     "mean_diff": 2.34
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 2.27
     },
     "longest_static_s": 0.0,
     "hard_jumps": []
@@ -581,8 +581,8 @@
      "/tmp/p27qc/c05/fast_3.png"
     ],
     "fast_window_s": [
-     1.67,
-     2.67
+     0.0,
+     1.0
     ]
    },
    "contact_sheet": "/tmp/p27qc/c05/contact-sheet.png",
@@ -599,7 +599,7 @@
      "floating_feet": {
       "ok": true,
       "na": false,
-      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+      "note": "cubes, pillars and empty-place slots rest on the paper; cubes leave it only while being re-dealt between layouts"
      },
      "contact_shadows": {
       "ok": true,
@@ -609,7 +609,7 @@
      "physics": {
       "ok": true,
       "na": false,
-      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+      "note": "45x45 square flat and rigid; 46-wide layout shows the 89 missing places as flat slots on the floor"
      },
      "likeness_logo_text": {
       "ok": true,
@@ -624,7 +624,7 @@
      "temporal_morphing": {
       "ok": true,
       "na": false,
-      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+      "note": "mid-transition frames show cube clouds re-arranging (deliberate); no cube changes shape"
      }
     }
    },
@@ -636,7 +636,7 @@
   {
    "clip": "c06.webm",
    "path": "/tmp/p27c/c06.webm",
-   "sha256": "c16b9448d19d8d9c1072d5a02dbaaa83adad90bbcac834e5a2570f93fcbb823f",
+   "sha256": "7f1fb7ffbd1dc00d39cc8155618c5e51fddc1ec3a9aff76564f5829fd361cce8",
    "duration_s": 5.0,
    "fps": 30.0,
    "width": 540,
@@ -660,17 +660,17 @@
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 3.31/255, longest static stretch 0.00 s"
+     "detail": "mean frame difference 4.06/255, longest static stretch 0.00 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 3.31,
-    "median_diff": 2.49,
+    "mean_diff": 4.06,
+    "median_diff": 2.13,
     "fastest_second": {
-     "start_s": 2.75,
-     "end_s": 3.75,
-     "mean_diff": 6.99
+     "start_s": 1.92,
+     "end_s": 2.92,
+     "mean_diff": 8.17
     },
     "longest_static_s": 0.0,
     "hard_jumps": []
@@ -685,8 +685,8 @@
      "/tmp/p27qc/c06/fast_3.png"
     ],
     "fast_window_s": [
-     2.75,
-     3.75
+     1.92,
+     2.92
     ]
    },
    "contact_sheet": "/tmp/p27qc/c06/contact-sheet.png",
@@ -703,7 +703,7 @@
      "floating_feet": {
       "ok": true,
       "na": false,
-      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+      "note": "cubes, pillars and empty-place slots rest on the paper; cubes leave it only while being re-dealt between layouts"
      },
      "contact_shadows": {
       "ok": true,
@@ -713,7 +713,7 @@
      "physics": {
       "ok": true,
       "na": false,
-      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+      "note": "45x45 square flat and rigid; 46-wide layout shows the 89 missing places as flat slots on the floor"
      },
      "likeness_logo_text": {
       "ok": true,
@@ -728,7 +728,7 @@
      "temporal_morphing": {
       "ok": true,
       "na": false,
-      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+      "note": "mid-transition frames show cube clouds re-arranging (deliberate); no cube changes shape"
      }
     }
    },
@@ -740,7 +740,7 @@
   {
    "clip": "c07.webm",
    "path": "/tmp/p27c/c07.webm",
-   "sha256": "885b99059b3a01696f8238cbd0e9f3ed1af235eb541da448ecf3f3985edcd50d",
+   "sha256": "82d606fa038128ca28575e9300dc2e4ee2eba3e0e50138861c577d4188074cea",
    "duration_s": 5.0,
    "fps": 30.0,
    "width": 540,
@@ -764,17 +764,17 @@
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 4.62/255, longest static stretch 0.00 s"
+     "detail": "mean frame difference 5.38/255, longest static stretch 0.00 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 4.62,
-    "median_diff": 4.16,
+    "mean_diff": 5.38,
+    "median_diff": 5.53,
     "fastest_second": {
-     "start_s": 3.58,
-     "end_s": 4.58,
-     "mean_diff": 7.03
+     "start_s": 2.5,
+     "end_s": 3.5,
+     "mean_diff": 7.48
     },
     "longest_static_s": 0.0,
     "hard_jumps": []
@@ -789,8 +789,8 @@
      "/tmp/p27qc/c07/fast_3.png"
     ],
     "fast_window_s": [
-     3.58,
-     4.58
+     2.5,
+     3.5
     ]
    },
    "contact_sheet": "/tmp/p27qc/c07/contact-sheet.png",
@@ -807,7 +807,7 @@
      "floating_feet": {
       "ok": true,
       "na": false,
-      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+      "note": "cubes, pillars and empty-place slots rest on the paper; cubes leave it only while being re-dealt between layouts"
      },
      "contact_shadows": {
       "ok": true,
@@ -817,7 +817,7 @@
      "physics": {
       "ok": true,
       "na": false,
-      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+      "note": "45x45 square flat and rigid; 46-wide layout shows the 89 missing places as flat slots on the floor"
      },
      "likeness_logo_text": {
       "ok": true,
@@ -832,7 +832,7 @@
      "temporal_morphing": {
       "ok": true,
       "na": false,
-      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+      "note": "mid-transition frames show cube clouds re-arranging (deliberate); no cube changes shape"
      }
     }
    },
@@ -844,7 +844,7 @@
   {
    "clip": "c08.webm",
    "path": "/tmp/p27c/c08.webm",
-   "sha256": "8d89efe52ad409be5328976930eeb419919e96134c91bbb8573800526f219633",
+   "sha256": "8e7b5456b653f3692e3b1ae753a39ee43b13decdf65c6da78d0898b2ddae83da",
    "duration_s": 5.0,
    "fps": 30.0,
    "width": 540,
@@ -868,17 +868,17 @@
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 2.18/255, longest static stretch 0.00 s"
+     "detail": "mean frame difference 3.44/255, longest static stretch 0.00 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 2.18,
-    "median_diff": 2.23,
+    "mean_diff": 3.44,
+    "median_diff": 2.36,
     "fastest_second": {
-     "start_s": 0.0,
-     "end_s": 1.0,
-     "mean_diff": 2.63
+     "start_s": 0.83,
+     "end_s": 1.83,
+     "mean_diff": 8.01
     },
     "longest_static_s": 0.0,
     "hard_jumps": []
@@ -893,8 +893,8 @@
      "/tmp/p27qc/c08/fast_3.png"
     ],
     "fast_window_s": [
-     0.0,
-     1.0
+     0.83,
+     1.83
     ]
    },
    "contact_sheet": "/tmp/p27qc/c08/contact-sheet.png",
@@ -911,7 +911,7 @@
      "floating_feet": {
       "ok": true,
       "na": false,
-      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+      "note": "cubes, pillars and empty-place slots rest on the paper; cubes leave it only while being re-dealt between layouts"
      },
      "contact_shadows": {
       "ok": true,
@@ -921,7 +921,7 @@
      "physics": {
       "ok": true,
       "na": false,
-      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+      "note": "45x45 square flat and rigid; 46-wide layout shows the 89 missing places as flat slots on the floor"
      },
      "likeness_logo_text": {
       "ok": true,
@@ -936,7 +936,7 @@
      "temporal_morphing": {
       "ok": true,
       "na": false,
-      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+      "note": "mid-transition frames show cube clouds re-arranging (deliberate); no cube changes shape"
      }
     }
    },
@@ -948,7 +948,7 @@
   {
    "clip": "c09.webm",
    "path": "/tmp/p27c/c09.webm",
-   "sha256": "ec9cbf5799d6a3444906102f2d32242da8fe12ce70b92863144221fe51b620cc",
+   "sha256": "73cf69019d250ad3dbe4cb2d60d205f6d68155abc8eca1236a5b3950f93d154e",
    "duration_s": 5.0,
    "fps": 30.0,
    "width": 540,
@@ -972,19 +972,19 @@
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 2.81/255, longest static stretch 0.00 s"
+     "detail": "mean frame difference 2.06/255, longest static stretch 0.08 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 2.81,
-    "median_diff": 2.11,
+    "mean_diff": 2.06,
+    "median_diff": 2.16,
     "fastest_second": {
-     "start_s": 3.42,
-     "end_s": 4.42,
-     "mean_diff": 6.14
+     "start_s": 2.33,
+     "end_s": 3.33,
+     "mean_diff": 2.52
     },
-    "longest_static_s": 0.0,
+    "longest_static_s": 0.08,
     "hard_jumps": []
    },
    "frames": {
@@ -997,8 +997,8 @@
      "/tmp/p27qc/c09/fast_3.png"
     ],
     "fast_window_s": [
-     3.42,
-     4.42
+     2.33,
+     3.33
     ]
    },
    "contact_sheet": "/tmp/p27qc/c09/contact-sheet.png",
@@ -1015,7 +1015,7 @@
      "floating_feet": {
       "ok": true,
       "na": false,
-      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+      "note": "cubes, pillars and empty-place slots rest on the paper; cubes leave it only while being re-dealt between layouts"
      },
      "contact_shadows": {
       "ok": true,
@@ -1025,7 +1025,7 @@
      "physics": {
       "ok": true,
       "na": false,
-      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+      "note": "45x45 square flat and rigid; 46-wide layout shows the 89 missing places as flat slots on the floor"
      },
      "likeness_logo_text": {
       "ok": true,
@@ -1040,7 +1040,7 @@
      "temporal_morphing": {
       "ok": true,
       "na": false,
-      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+      "note": "mid-transition frames show cube clouds re-arranging (deliberate); no cube changes shape"
      }
     }
    },
@@ -1052,7 +1052,7 @@
   {
    "clip": "c10.webm",
    "path": "/tmp/p27c/c10.webm",
-   "sha256": "db6ea4d881c5d96f75d10a5c92ebe260e46d280ea232e2b0ba31ccc138e20687",
+   "sha256": "7a7acc508290eadee0417455146f68742ef27219dacb8d244f8696426e8b77f8",
    "duration_s": 5.0,
    "fps": 30.0,
    "width": 540,
@@ -1076,17 +1076,17 @@
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 4.04/255, longest static stretch 0.00 s"
+     "detail": "mean frame difference 3.33/255, longest static stretch 0.00 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 4.04,
-    "median_diff": 2.85,
+    "mean_diff": 3.33,
+    "median_diff": 2.4,
     "fastest_second": {
-     "start_s": 3.58,
-     "end_s": 4.58,
-     "mean_diff": 9.79
+     "start_s": 3.08,
+     "end_s": 4.08,
+     "mean_diff": 7.55
     },
     "longest_static_s": 0.0,
     "hard_jumps": []
@@ -1101,8 +1101,8 @@
      "/tmp/p27qc/c10/fast_3.png"
     ],
     "fast_window_s": [
-     3.58,
-     4.58
+     3.08,
+     4.08
     ]
    },
    "contact_sheet": "/tmp/p27qc/c10/contact-sheet.png",
@@ -1119,7 +1119,7 @@
      "floating_feet": {
       "ok": true,
       "na": false,
-      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+      "note": "cubes, pillars and empty-place slots rest on the paper; cubes leave it only while being re-dealt between layouts"
      },
      "contact_shadows": {
       "ok": true,
@@ -1129,7 +1129,7 @@
      "physics": {
       "ok": true,
       "na": false,
-      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+      "note": "45x45 square flat and rigid; 46-wide layout shows the 89 missing places as flat slots on the floor"
      },
      "likeness_logo_text": {
       "ok": true,
@@ -1144,7 +1144,7 @@
      "temporal_morphing": {
       "ok": true,
       "na": false,
-      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+      "note": "mid-transition frames show cube clouds re-arranging (deliberate); no cube changes shape"
      }
     }
    },
@@ -1156,7 +1156,7 @@
   {
    "clip": "c11.webm",
    "path": "/tmp/p27c/c11.webm",
-   "sha256": "e6c073aa8cbcba5875238c78b76a6e56378deb84a9091f861d1ccac575c4c651",
+   "sha256": "a642351d714b926dc297d312626aea406ec89e9394a1124359cd9778c82d14d8",
    "duration_s": 5.0,
    "fps": 30.0,
    "width": 540,
@@ -1180,17 +1180,17 @@
      "id": "motion",
      "level": "pass",
      "ok": true,
-     "detail": "mean frame difference 3.52/255, longest static stretch 0.00 s"
+     "detail": "mean frame difference 3.33/255, longest static stretch 0.00 s"
     }
    ],
    "motion": {
     "sample_fps": 12,
-    "mean_diff": 3.52,
-    "median_diff": 3.47,
+    "mean_diff": 3.33,
+    "median_diff": 3.26,
     "fastest_second": {
      "start_s": 3.92,
      "end_s": 4.92,
-     "mean_diff": 3.92
+     "mean_diff": 3.68
     },
     "longest_static_s": 0.0,
     "hard_jumps": []
@@ -1223,7 +1223,7 @@
      "floating_feet": {
       "ok": true,
       "na": false,
-      "note": "cubes and pillars rest on the paper; cubes leave it only while being re-dealt between layouts (deliberate motion); stray hopping cube removed from 40-45 s"
+      "note": "cubes, pillars and empty-place slots rest on the paper; cubes leave it only while being re-dealt between layouts"
      },
      "contact_shadows": {
       "ok": true,
@@ -1233,7 +1233,7 @@
      "physics": {
       "ok": true,
       "na": false,
-      "note": "45x45 square is now flat and rigid; re-deal arcs are animation, one consistent sun direction"
+      "note": "45x45 square flat and rigid; 46-wide layout shows the 89 missing places as flat slots on the floor"
      },
      "likeness_logo_text": {
       "ok": true,
@@ -1248,7 +1248,7 @@
      "temporal_morphing": {
       "ok": true,
       "na": false,
-      "note": "mid-transition frames show cube clouds re-arranging; no cube changes shape"
+      "note": "mid-transition frames show cube clouds re-arranging (deliberate); no cube changes shape"
      }
     }
    },

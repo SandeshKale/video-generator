@@ -108,7 +108,7 @@ for m in (mL, mR):
 rain_duck = 1 - .88 * vad; L *= rain_duck; Rr *= rain_duck     # SFX bus ducks under words
 dl = int(.013 * SR); mR[:] = np.r_[np.zeros(dl, 'float32'), mR[:-dl]] * .9 + mR * .1
 VG = float(os.environ.get('VG', '1.35'))
-MUS = float(os.environ.get('MUS', '.45')); L *= float(os.environ.get('AMB', '.35')); Rr *= float(os.environ.get('AMB', '.35'))
+MUS = float(os.environ.get('MUS', '.40')); L *= float(os.environ.get('AMB', '.35')); Rr *= float(os.environ.get('AMB', '.35'))
 AIRG = float(os.environ.get('AIRG', '.21'))
 if AIRG > 0:       # bright bell arpeggio (>1.8 kHz) that is ducked only lightly: keeps the score audible while the voice talks, adds little broadband energy
     aL = np.zeros(N, 'float32'); aR = np.zeros(N, 'float32'); tt = 0.0; k = 0; step = beat / 2

@@ -14,7 +14,7 @@ Correction logged: one AI search summary wrongly said 2023 was prime; 2023 = 7 Ã
 No third-party images, footage, audio files or logos except the nerdlogic brand mark (own, `assets/brand/nerdlogic-profile.jpg`). The Blender scene is generated code (`blender/scene.py`); the score and SFX are code-synthesised (`tools/mix.py`).
 
 ## Alt text (â‰¤1000 chars; also in `alt-text.txt`)
-See `alt-text.txt` (502 characters).
+See `alt-text.txt` (613 characters).
 
 ## Honest framing
 "Prime year" is a number-theory label. The reel says it is maths, not luck. Visuals are a data animation of 2027 blocks (label printed on screen), not footage.
