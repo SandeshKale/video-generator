@@ -21,4 +21,4 @@ Sources: the links in factpack.json (paste them).
 
 ## Before posting
 1. Run the Qwen fact-check; the facts come from search summaries only.
-2. Watch with sound once: voice is the cloned creator voice; the Grok picture is retimed to it, so judge the lip-sync by eye.
+2. Watch with sound once: voice and picture are the new avatar clips as delivered, with long silent pauses in some of them.
