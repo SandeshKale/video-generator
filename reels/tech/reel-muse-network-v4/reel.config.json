@@ -24,7 +24,8 @@
   "s_zoom": 1.0,
   "s_eye_y": 1350,
   "clip_glob": "p*.mp4",
-  "clip_fps": 24
+  "clip_fps": 24,
+  "max_pause": 0.22
  },
  "voice": {
   "ref_wav": "audio/voice_ref.wav",

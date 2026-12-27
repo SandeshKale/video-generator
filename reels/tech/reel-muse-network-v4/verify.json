@@ -1,12 +1,12 @@
 {
  "file": "reels/tech/reel-muse-network-v4/reel.mp4",
- "duration_s": 72.37,
+ "duration_s": 46.47,
  "resolution": "1080x1920",
  "fps": "30/1",
  "video_codec": "h264",
  "audio": "aac 48000 Hz",
- "lufs": -14.7,
- "true_peak_db": -1.5,
+ "lufs": -15.1,
+ "true_peak_db": -3.4,
  "clean_decode": true,
  "captions": {
   "burned_in": true,
@@ -18,8 +18,8 @@
  "grok_chunks": 5,
  "lip_sync": null,
  "mix": {
-  "voice_over_music_db_median": 35.6,
-  "min": 16.8
+  "voice_over_music_db_median": 35.1,
+  "min": 19.5
  },
  "shots": [
   [
@@ -30,47 +30,47 @@
   [
    "g2",
    "G",
-   3.78
+   3.22
   ],
   [
    "g3",
    "S",
-   9.5
+   6.9
   ],
   [
    "g4",
    "F",
-   14.68
+   11.04
   ],
   [
    "g5",
    "S",
-   20.34
+   14.22
   ],
   [
    "g6",
    "G",
-   28.58
+   18.3
   ],
   [
    "g7",
    "S",
-   36.86
+   22.82
   ],
   [
    "g8",
    "G",
-   43.3
+   26.7
   ],
   [
    "g9",
    "F",
-   48.86
+   31.42
   ],
   [
    "g10",
    "S",
-   57.3
+   37.94
   ]
  ],
  "failed": []
