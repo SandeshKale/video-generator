@@ -25,7 +25,7 @@
     var sat = pts.map(function (p) { var l = el(r, 'left:540px;top:590px;height:5px;transform-origin:0 50%;background:' + A); var dx = p[0] + 55 - 540, dy = p[1] + 55 - 590; l.dataset.len = Math.hypot(dx, dy); l.dataset.ang = Math.atan2(dy, dx); r.insertBefore(l, hub); return { l: l, n: el(r, 'left:' + p[0] + 'px;top:' + p[1] + 'px;width:110px;height:110px;border-radius:30px;background:#232c3d;padding:20px', node('#cfe0ff')) }; });
     var name = el(r, 'left:150px;width:768px;top:900px;text-align:center;font:800 96px Sora;letter-spacing:-2px', 'Muse <span style="color:' + A + '">Network</span>');
     var sub = el(r, 'left:150px;width:768px;top:1085px;text-align:center;font:500 40px Inter;color:#aeb9cc', 'by Meta · launched 21 Dec 2026');
-    var chip = el(r, 'left:270px;top:1200px;width:540px;text-align:center;' + card + 'padding:26px;font:700 38px Inter', 'Your agent ⇄ their agents');
+    var chip = el(r, 'left:270px;top:1200px;width:540px;text-align:center;' + card + 'padding:26px;font:700 38px Inter', 'Your AI helper ⇄ theirs');
     return function (t) {
       F.pop(hub, t, 0);
       sat.forEach(function (s, i) { var u = F.ease((t - .25 - i * .18) / .35); s.l.style.width = s.l.dataset.len * u + 'px'; s.l.style.transform = 'rotate(' + s.l.dataset.ang + 'rad)'; F.pop(s.n, t, .45 + i * .18); });
@@ -46,10 +46,10 @@
   S.g4 = function () { return function () {}; };
   S.g5 = function (r, c) {
     var box = el(r, 'left:90px;top:170px;width:900px;height:520px;' + card + 'background:#1b2233;color:#eef3fa;border:2px solid #ffffff18');
-    el(box, 'left:44px;top:36px;font:800 40px Sora', 'Your Muse agent');
+    el(box, 'left:44px;top:36px;font:800 40px Sora', 'Your Muse helper');
     var field = el(box, 'left:40px;top:150px;width:820px;height:230px;border-radius:28px;border:3px solid ' + A + ';padding:36px;font:700 46px/1.35 Inter');
     var send = el(box, 'left:750px;top:406px;width:110px;height:86px;border-radius:24px;background:' + A + ';color:#06251a;font:800 54px Sora;text-align:center;line-height:84px', '↑');
-    var sent = el(r, 'left:270px;top:722px;width:540px;text-align:center;border-radius:60px;background:' + A + ';color:#06251a;padding:18px;font:800 34px Sora', 'Sent to your agent ✓');
+    var sent = el(r, 'left:270px;top:722px;width:540px;text-align:center;border-radius:60px;background:' + A + ';color:#06251a;padding:18px;font:800 34px Sora', 'Sent to your helper ✓');
     tag(r, 90, 'example screen');
     return function (t) {
       var at = c.cue('find') - .2, s = F.type('Find us a free evening', t, at, 20);
@@ -58,7 +58,7 @@
     };
   };
   S.g6 = function (r, c) {
-    var you = agent(r, 90, 250, 'Your agent', '#2457ff'), them = agent(r, 660, 250, 'Their agent', '#8b3dff');
+    var you = agent(r, 90, 250, 'Your helper', '#2457ff'), them = agent(r, 660, 250, 'Their helper', '#8b3dff');
     var days = ['WED', 'THU', 'FRI', 'SAT'];
     function cal(x, name, busy) {
       var box = el(r, 'left:' + x + 'px;top:640px;width:390px;height:520px;' + card); el(box, 'left:34px;top:26px;font:800 34px Sora', name);
@@ -83,7 +83,7 @@
   };
   S.g7 = function (r, c) {
     var box = el(r, 'left:120px;top:130px;width:840px;height:590px;' + card);
-    el(box, 'left:0;width:840px;top:60px;text-align:center;font:500 36px Inter;color:#5b667a', 'Your agent suggests');
+    el(box, 'left:0;width:840px;top:60px;text-align:center;font:500 36px Inter;color:#5b667a', 'Your AI helper suggests');
     el(box, 'left:0;width:840px;top:130px;text-align:center;font:800 76px Sora', 'Dinner · Friday<br>8:00 PM');
     var yes = el(box, 'left:90px;top:400px;width:660px;height:120px;border-radius:60px;background:' + INK + ';color:#fff;text-align:center;font:800 54px/118px Sora', 'Yes');
     var cur = el(box, 'left:640px;top:600px;width:70px', '<svg viewBox="0 0 24 24" width="70"><path d="M4 2l16 12h-7l4 8-3 1-4-8-6 5z" fill="#fff" stroke="#000" stroke-width="1.4"/></svg>');
@@ -102,7 +102,7 @@
       var sw = el(row, 'right:0;top:18px;width:120px;height:64px;border-radius:32px'), k = el(sw, 'top:6px;width:52px;height:52px;border-radius:26px;background:#fff;box-shadow:0 2px 8px #0005');
       return { row: row, sw: sw, k: k, on: x[1] };
     });
-    var h = el(r, 'left:90px;top:820px;font:800 42px Sora', 'Agent-to-agent chat');
+    var h = el(r, 'left:90px;top:820px;font:800 42px Sora', 'Helper-to-helper chat');
     var chat = [bubble(r, 90, 900, 640, 'Is Friday evening free?', false), bubble(r, 350, 1020, 640, 'Yes, after 7.', true), bubble(r, 90, 1140, 640, 'Booking 8 PM. Confirm?', false)];
     tag(r, 1400, 'example settings and chat');
     return function (t) {
@@ -126,7 +126,7 @@
     var fol = el(r, 'left:370px;top:650px;width:340px;text-align:center;border-radius:40px;background:' + A + ';color:#06251a;padding:20px;font:800 40px Sora', 'Follow');
     return function (t) {
       var at = c.cue('muse') - .2; txt.textContent = F.type('MUSE', t, at, 9) + (t < at + .5 ? '|' : '');
-      post.style.opacity = t > at + .5 ? 1 : .4; F.pop(sent, t, at + 1); F.pop(fol, t, c.cue('follow') || 3.5); F.pop(logo, t, -.3);
+      post.style.opacity = t > at + .5 ? 1 : .4; F.pop(sent, t, at + 1); F.pop(fol, t, Math.min(c.cue('follow') || 3.5, (c.cue('sources') || 3) + .9)); F.pop(logo, t, -.3);
     };
   };
 })();

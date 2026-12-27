@@ -37,20 +37,43 @@ def check():
 
 # ---------- 2. narration + word times ----------
 CLIP_LEN = {}
+CLIP_SEG = {}                      # avatar.max_pause: frames kept per clip
+CUTS = []                          # output times where a long pause or a clip join was cut (the page punches in/out there)
+def keep_segments(x, vf, gap, tail=.14):
+    """frame ranges [a, b) that skip silences longer than `gap`; sound and picture are cut on the same frames"""
+    h = 480; r = np.array([np.sqrt(np.mean(x[i:i + h] ** 2)) for i in range(0, len(x) - h, h)]); runs = []
+    for i in np.nonzero(r > max(.006, r.max() * .03))[0]:
+        if runs and (i - runs[-1][1]) * .01 <= gap: runs[-1][1] = i + 1
+        else: runs.append([i, i + 1])
+    seg = []; runs = [u for u in runs if u[1] - u[0] >= 6]; n = int(len(x) / 48000 * vf)
+    for k, (i, j) in enumerate(runs):
+        a = max(0, int((i * .01 - .08) * vf)); b = min(n, int(np.ceil((j * .01 + (tail if k == len(runs) - 1 else .14)) * vf)))
+        if seg and a <= seg[-1][1]: seg[-1][1] = max(seg[-1][1], b)
+        else: seg.append([a, b])
+    return seg
 def voice(sc):
     n = AUD + '/narration.wav'; drop = rel(P + '/' + C['voice']['drop_in']); gk = C['avatar']['grok_dir']
-    clips = sorted(glob.glob(P + '/' + gk + '/grok_avatar_*.mp4'))
+    clips = sorted(glob.glob(P + '/' + gk + '/' + C['avatar'].get('clip_glob', 'grok_avatar_*.mp4')))
     if C['avatar']['audio'] == 'clip' and clips:
         # the clips speak in their own voice: narration = their audio, each cut shortly after its last word
         mf = P + '/inputs/grok_audio/manifest.json'
-        if os.path.exists(mf):
+        if os.path.exists(mf) and 'clip_glob' not in C['avatar']:
             want = [c['clip'] for c in json.load(open(mf))]; have = [os.path.basename(c) for c in clips]
             if have != want: die(f'Grok clips incomplete: need {want}, found {have}')
-        parts = []
+        parts = []; gap = C['avatar'].get('max_pause'); CUTS.clear(); at = 0.0
         for c in clips:
+            if gap:
+                vf = C['avatar'].get('clip_fps', 25); spf = 48000 // vf; x = pcm(c); seg = keep_segments(x, vf, gap, tail=.7 if c == clips[-1] else .14)
+                ys = []; end = None
+                for a, b in seg:
+                    y = x[a * spf:b * spf].copy(); f = min(384, len(y) // 2); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f); ys.append(y)
+                    if (end is None and at > 0) or (end is not None and (a - end) / vf > .35): CUTS.append(round(at, 3))
+                    end = b; at += (b - a) / vf
+                y = np.concatenate(ys); y = y * (.09 / (np.sqrt(np.mean(y ** 2)) + 1e-9))
+                CLIP_SEG[os.path.basename(c)] = seg; CLIP_LEN[os.path.basename(c)] = len(y) / 48000; parts.append(y); continue
             x = pcm(c); h = 480; r = np.array([np.sqrt(np.mean(x[i:i + h] ** 2)) for i in range(0, len(x) - h, h)])
             last = (np.nonzero(r > max(.008, r.max() * .04))[0][-1] + 1) * h / 48000
-            L = round(min(len(x) / 48000, last + .25) * 25) / 25; y = x[:int(L * 48000)]
+            vf = C['avatar'].get('clip_fps', 25); L = round(min(len(x) / 48000, last + .25) * vf) / vf; y = x[:int(L * 48000)]
             y = y * (.09 / (np.sqrt(np.mean(y ** 2)) + 1e-9)); y[-480:] *= np.linspace(1, 0, 480)
             CLIP_LEN[os.path.basename(c)] = L; parts.append(np.pad(y, (0, int(L * 48000) - len(y))))
         x = np.concatenate(parts); wav(n, x / max(1, np.abs(x).max() / .97)); print('narration taken from the Grok clips:', CLIP_LEN)
@@ -110,21 +133,25 @@ def start_frame(out):
     m = Image.new('L', im2.size, 0); ImageDraw.Draw(m).rectangle([70, 70, im2.width - 70, im2.height + 200], fill=255)   # feather only the outer backdrop edge
     cv.paste(im2, (round(540 - cx), round(.58 * 1920 - eye)), m.filter(ImageFilter.GaussianBlur(30))); cv.save(out)
 
-def stitch(items, od):
-    """items = [(clip path, seconds)] -> site/host.webm"""
+def stitch(items, od, fps=25, segs=None):
+    """items = [(clip path, seconds)] -> site/host.webm; segs = {clip name: [[first, end) frames to keep]}"""
     os.makedirs(od, exist_ok=True); parts = []
     for i, (src, L) in enumerate(items):
         out = f'{od}/{i:02d}.part.webm'
-        run('ffmpeg', '-v', 'error', '-y', '-i', src, '-an', '-vf', 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=25,tpad=stop_mode=clone:stop_duration=20', '-t', f'{L:.3f}', '-c:v', 'libvpx-vp9', '-crf', '30', '-b:v', '0', '-g', '12', out); parts.append(out)
+        cut = ''
+        if segs:
+            cut = "select='" + '+'.join(f'between(n\\,{a}\\,{b - 1})' for a, b in segs[os.path.basename(src)]) + f"',setpts=N/{fps}/TB,"
+        run('ffmpeg', '-v', 'error', '-y', '-i', src, '-an', '-vf', f'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps={fps},{cut}tpad=stop_mode=clone:stop_duration=20', '-r', fps, '-t', f'{L:.3f}', '-c:v', 'libvpx-vp9', '-crf', '24', '-b:v', '0', '-g', '12', out); parts.append(out)
     open(od + '/list.txt', 'w').write(''.join(f"file '{p}'\n" for p in parts))
     run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', od + '/list.txt', '-c', 'copy', SITE + '/host.webm')
     for p in parts + [od + '/list.txt']: os.remove(p)
 
 def clip_avatar(clips):
-    a = C['avatar']; stitch([(c, CLIP_LEN[os.path.basename(c)]) for c in clips], AUD + '/tmp_stitch'); os.rmdir(AUD + '/tmp_stitch')
-    shutil.copy(rel(a['photo']), SITE + '/photo.jpg'); print('avatar: stitched', len(clips), 'Grok clips (their own voice)')
-    return ({'photo': 'photo.jpg', 'video': 'host.webm', 'video_fps': 25, 'face_box': a['face_box'], 'backdrop': 'rgb(5,5,7)',
-             'eye_y': a.get('clip_eye_y', a['eye_y']), 's_zoom': a.get('s_zoom', 1), 's_eye_y': a.get('s_eye_y'), 'f_zoom': a['f_zoom'], 'f_eye_y': a['f_eye_y']}, clips)
+    a = C['avatar']; vf = a.get('clip_fps', 25); stitch([(c, CLIP_LEN[os.path.basename(c)]) for c in clips], AUD + '/tmp_stitch', vf, CLIP_SEG or None); os.rmdir(AUD + '/tmp_stitch')
+    shutil.copy(rel(a['photo']), SITE + '/photo.jpg'); print('avatar: stitched', len(clips), 'clips (their own voice)' + (f", pauses over {a['max_pause']}s cut, {len(CUTS)} punch points" if CLIP_SEG else ''))
+    return ({'photo': 'photo.jpg', 'video': 'host.webm', 'video_fps': vf, 'face_box': a['face_box'], 'backdrop': 'rgb(0,0,0)',
+             'eye_y': a.get('clip_eye_y', a['eye_y']), 's_zoom': a.get('s_zoom', 1), 's_eye_y': a.get('s_eye_y'), 'f_zoom': a['f_zoom'], 'f_eye_y': a['f_eye_y'],
+             'punch': CUTS if CLIP_SEG else []}, clips)
 
 def warp_avatar(shots, total):
     """narration stays ours; the clips' picture is retimed so each word's mouth shapes land on our word"""
@@ -160,7 +187,7 @@ def warp_avatar(shots, total):
 def avatar(shots, narration, total):
     mx = C['avatar']['chunk_max_s']; od = P + '/inputs/grok_audio'
     if C['avatar']['audio'] == 'narration' and glob.glob(P + '/' + C['avatar']['grok_dir'] + '/grok_avatar_*.mp4'): return warp_avatar(shots, total)
-    if CLIP_LEN: return clip_avatar(sorted(glob.glob(P + '/' + C['avatar']['grok_dir'] + '/grok_avatar_*.mp4')))
+    if CLIP_LEN: return clip_avatar(sorted(glob.glob(P + '/' + C['avatar']['grok_dir'] + '/' + C['avatar'].get('clip_glob', 'grok_avatar_*.mp4'))))
     shutil.rmtree(od, ignore_errors=True); os.makedirs(od)
     chunks = []
     for s in shots:                                                 # cut only at shot (sentence) boundaries
@@ -250,7 +277,7 @@ def verify(total, shots, info, mixrep, chunks):
            'video_codec': vs['codec_name'], 'audio': f"{au[0]['codec_name']} {au[0]['sample_rate']} Hz" if au else None,
            'lufs': float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1]), 'true_peak_db': float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', e)[-1]), 'clean_decode': dec.returncode == 0 and not dec.stderr,
            'captions': {'burned_in': True, 'chunks': sum(len(s['chunks']) for s in shots), 'words': sum(len(s['words']) for s in shots), 'hidden_on_full_graphic_shots': not C.get('captions_in_graphic', False)},
-           'avatar': 'grok clips' if 'video' in info else 'PLACEHOLDER: exact photo, slow push-in', 'grok_chunks': len(chunks), 'lip_sync': info.get('sync'), 'mix': mixrep, 'shots': [[s['id'], s['layout'], round(s['start'], 2)] for s in shots]}
+           'avatar': ('clips, own voice' if CLIP_LEN else 'grok clips') if 'video' in info else 'PLACEHOLDER: exact photo, slow push-in', 'grok_chunks': len(chunks), 'lip_sync': info.get('sync'), 'mix': mixrep, 'shots': [[s['id'], s['layout'], round(s['start'], 2)] for s in shots]}
     bad = []
     if rep['resolution'] != '1080x1920': bad.append('resolution')
     if not au: bad.append('no audio')

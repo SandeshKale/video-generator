@@ -1,12 +1,12 @@
 {
  "file": "reels/tech/reel-muse-network-v4/reel.mp4",
- "duration_s": 41.57,
+ "duration_s": 46.47,
  "resolution": "1080x1920",
  "fps": "30/1",
  "video_codec": "h264",
  "audio": "aac 48000 Hz",
- "lufs": -15.9,
- "true_peak_db": -1.4,
+ "lufs": -15.1,
+ "true_peak_db": -3.4,
  "clean_decode": true,
  "captions": {
   "burned_in": true,
@@ -14,17 +14,12 @@
   "words": 116,
   "hidden_on_full_graphic_shots": true
  },
- "avatar": "grok clips",
- "grok_chunks": 4,
- "lip_sync": {
-  "words_matched": "112/116",
-  "anchors": 29,
-  "video_speed_min": 0.7,
-  "video_speed_max": 1.18
- },
+ "avatar": "clips, own voice",
+ "grok_chunks": 5,
+ "lip_sync": null,
  "mix": {
-  "voice_over_music_db_median": 34.9,
-  "min": 13.6
+  "voice_over_music_db_median": 35.1,
+  "min": 19.5
  },
  "shots": [
   [
@@ -35,47 +30,47 @@
   [
    "g2",
    "G",
-   2.76
+   3.22
   ],
   [
    "g3",
    "S",
-   5.54
+   6.9
   ],
   [
    "g4",
    "F",
-   8.86
+   11.04
   ],
   [
    "g5",
    "S",
-   12.24
+   14.22
   ],
   [
    "g6",
    "G",
-   16.04
+   18.3
   ],
   [
    "g7",
    "S",
-   20.74
+   22.82
   ],
   [
    "g8",
    "G",
-   24.92
+   26.7
   ],
   [
    "g9",
    "F",
-   28.78
+   31.42
   ],
   [
    "g10",
    "S",
-   34.64
+   37.94
   ]
  ],
  "failed": []

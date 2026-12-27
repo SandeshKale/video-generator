@@ -17,14 +17,16 @@
     if (isVideo) { src = document.createElement('video'); src.muted = true; src.preload = 'auto'; src.onloadeddata = res; src.onerror = rej; src.src = D.avatar.video; }
     else { src = new Image(); src.onload = res; src.onerror = rej; src.src = D.avatar.photo; }
   });
+  var NOW = 0;
   function drawHost(layout, u, top) {
     var sw = src.videoWidth || src.naturalWidth, sh = src.videoHeight || src.naturalHeight, fb = D.avatar.face_box, ph = H - top;
     g.fillStyle = D.avatar.backdrop; g.fillRect(0, 0, W, H); g.save(); g.beginPath(); g.rect(0, top, W, ph); g.clip();
     if (isVideo) {
       // Grok clips are framed to the prompt: 9:16, eyes at 58 %, top half empty. S shows them 1:1; F is the punch-in.
-      var z = layout === 'F' ? D.avatar.f_zoom : (D.avatar.s_zoom || 1), k = Math.max(W / sw, H / sh) * z, vw = sw * k, vh = sh * k;
+      var cuts = D.avatar.punch || [], n = 0; while (n < cuts.length && NOW >= cuts[n] - 1e-4) n++;   // hide jump cuts: alternate a small punch-in
+      var z = (layout === 'F' ? D.avatar.f_zoom : (D.avatar.s_zoom || 1)) * (n % 2 ? 1.08 : 1), k = Math.max(W / sw, H / sh) * z, vw = sw * k, vh = sh * k;
       var target = layout === 'F' ? D.avatar.f_eye_y : D.avatar.s_eye_y;
-      var dy = target ? Math.min(0, Math.max(H - vh, target - D.avatar.eye_y * vh)) : 0;
+      var dy = target ? Math.min(top, Math.max(H - vh, target - D.avatar.eye_y * vh)) : 0;   // may move down as far as the split, where the clip is hidden anyway
       g.drawImage(src, (W - vw) / 2, dy, vw, vh);
     } else {
       var faceW = layout === 'F' ? 530 : 340, k2 = faceW / ((fb[2] - fb[0]) * sw) * (1 + .05 * u);   // placeholder: slow push-in on the still
@@ -60,6 +62,7 @@
     cap.style.top = (s.layout === 'S' ? H * D.layout.split - pill.offsetHeight - 26 : (s.layout === 'F' && isVideo ? 500 : 1390)) + 'px';   // Grok framing: the face is low, so F captions go above the head
   }
   window.__seek = function (t) {
+    NOW = t;
     var i = 0; while (i < shots.length - 1 && t >= shots[i + 1].start) i++;
     var s = shots[i], local = t - s.start, split = Math.round(H * D.layout.split);
     built.forEach(function (b, j) { b.root.style.display = j === i ? 'block' : 'none'; });
