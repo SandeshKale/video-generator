@@ -11,15 +11,15 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 
 ## Recurring patterns
 - Realism: below 8 in 28/42 current scorecards (mean 6.8)
-- Voice: below 8 in 25/41 current scorecards (mean 7.2)
+- Voice: below 8 in 25/41 current scorecards (mean 7.3)
 - Polish: below 8 in 24/41 current scorecards (mean 7.3)
-- Motion: below 8 in 19/42 current scorecards (mean 7.3)
-- Mix: below 8 in 14/39 current scorecards (mean 7.6)
-- motion-visual: open blockers/lessons on 27 different reels
+- Motion: below 8 in 18/42 current scorecards (mean 7.4)
+- Mix: below 8 in 15/39 current scorecards (mean 7.6)
+- motion-visual: open blockers/lessons on 28 different reels
 - voice: open blockers/lessons on 19 different reels
 - text-layout: open blockers/lessons on 12 different reels
 - motion-visual: 72 fix/re-render commits across 22 branches
-- audio-mix: 45 fix/re-render commits across 20 branches
+- audio-mix: 46 fix/re-render commits across 20 branches
 
 ## Rules and decisions that CLAUDE.md on this checkout does not have
 - Opuscar (lemomo-ai/lemo-opuscar): owner decision 26 Dec 2026: use it, no licence issues (replaces the earlier reference-only line; see CLAUDE.md). [ca910bf95122] 2026-12-26 DELEGATE-NOTICE-vendored-latest.md
@@ -45,13 +45,13 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - Old account data (21 reels, 12 Oct): median 185 views, 3-second hold mostly 13-43 percent, so the first 3 seconds decide the reel. Data is from the suspended account; … [294c2452d325] 2026-10-12 insights/report.md
 
 ## Latest blockers and open questions (one per reel)
-- Fourth fix pass is pushed and still not shippable (only Motion reaches 8); the owner has to choose a fifth pass or parking it. [9d4de49c98e6] 2026-12-27 session …Es8f3o
+- Story: 14 primes are named before the limit of 45 is introduced; the proof never closes ("so one factor is 45 or less, and all of those were tried"). [f90b3485f3c6] 2026-12-27 qa/scorecard.md @reel-2027-prime-year
+- Script and Grok prompts are ready but the reel is not built: 12 Grok clips are owed by the morning of 28 Dec. [14ba2681caff] 2026-12-27 session …Es8f3o
+- v4 is built; the owner still has to watch it with sound and say whether the lip-sync passes. [0399bcd9015b] 2026-12-27 session …af89bX
 - Voice/script re-take (g2, g7, g8): add a line tying the collision to the neutron rain, give "पर बहस जारी है" an antecedent ("सोने के स्रोत पर बहस … [e6a719ce6a04] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
 - Final 60 s cut is ready; a listen and an offset check are still owed before posting. [db708ee70391] 2026-12-26 session …qu8ofj
 - Compare with your own brief (not reachable from here). Release-day web check: no review or box-office figure is used. [e3ff4bf497d1] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 - Owed clip, shot01: a calendar that visibly flips (prompt in `qa/reroll-prompts.md`) would lift Hook to 8. Optional: shot08 as lamps in a dim corridor. [dc51741e2d28] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
 - Polish stays 7. The layout pass (larger micro-tags at phone size, scene-D slip label alignment, bigger marigold dots, a sparse lower-middle band in … [a6c609a16c9e] 2026-12-25 qa/scorecard.md @reel-vaikuntha-mix-fix
-- AI-video disclosure is on screen, in the caption and in the YouTube altered-content answer. [7619064a4340] 2026-12-25 qa/scorecard.md @reel-govardhan-clips-25dec
-- RAPP-8 reel: user to listen to the hook (0-8 s) and CTA (52-57 s); shot01 needs a re-roll. [7dcc602766f6] 2026-12-25 session …61MRcn
 
-_Store: 279 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
+_Store: 287 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
