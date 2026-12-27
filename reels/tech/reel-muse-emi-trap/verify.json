@@ -18,39 +18,39 @@
  "grok_chunks": 4,
  "lip_sync": {
   "words_matched": "64/78",
-  "anchors": 50,
-  "video_speed_min": 0.4,
-  "video_speed_max": 4.54,
+  "anchors": 40,
+  "video_speed_min": 0.82,
+  "video_speed_max": 2.08,
   "per_clip": [
    {
     "clip": "grok_avatar_01.mp4",
-    "anchors": 7,
-    "pace": 1.55,
+    "anchors": 8,
+    "pace": 1.52,
     "words": "11/13"
    },
    {
     "clip": "grok_avatar_02.mp4",
-    "anchors": 8,
-    "pace": 1.38,
+    "anchors": 7,
+    "pace": 1.57,
     "words": "11/15"
    },
    {
     "clip": "grok_avatar_03.mp4",
     "anchors": 14,
-    "pace": 1.43,
+    "pace": 1.34,
     "words": "24/28"
    },
    {
     "clip": "grok_avatar_04.mp4",
-    "anchors": 13,
-    "pace": 1.49,
+    "anchors": 11,
+    "pace": 1.5,
     "words": "18/22"
    }
   ]
  },
  "mix": {
   "voice_over_music_db_median": 36.0,
-  "min": 22.9,
+  "min": 22.8,
   "words_timed_on_silence": 0
  },
  "shots": [
@@ -62,7 +62,7 @@
   [
    "b",
    "F",
-   3.04
+   3.08
   ],
   [
    "c",
@@ -72,12 +72,12 @@
   [
    "d",
    "S",
-   8.1
+   8.2
   ],
   [
    "e",
    "S",
-   11.88
+   11.17
   ],
   [
    "f",
@@ -87,7 +87,7 @@
   [
    "g",
    "G",
-   19.18
+   19.24
   ],
   [
    "h",
@@ -97,12 +97,12 @@
   [
    "i",
    "F",
-   24.88
+   25.3
   ],
   [
    "j",
    "S",
-   27.32
+   27.99
   ]
  ],
  "failed": []

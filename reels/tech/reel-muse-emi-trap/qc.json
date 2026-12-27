@@ -1,7 +1,7 @@
 {
  "reel": "muse-emi-trap",
- "passed": 8,
- "of": 10,
+ "passed": 9,
+ "of": 11,
  "checks": [
   {
    "check": "1080x1920, 30 fps, clean decode",
@@ -26,12 +26,17 @@
   {
    "check": "voice over music: worst word >= 13 dB",
    "ok": true,
-   "detail": "{'voice_over_music_db_median': 36.2, 'min': 17.7, 'words_timed_on_silence': 0}"
+   "detail": "{'voice_over_music_db_median': 36.0, 'min': 22.8, 'words_timed_on_silence': 0}"
+  },
+  {
+   "check": "lip-sync retimed on every clip",
+   "ok": true,
+   "detail": "anchors [8, 7, 14, 11], picture speed 0.82x-2.08x, clip pace [1.52, 1.57, 1.34, 1.5]"
   },
   {
    "check": "a cut at least every 6 s",
    "ok": true,
-   "detail": "shot lengths [2.96, 3.08, 2.56, 2.63, 5.87, 1.68, 3.52, 3.02, 2.56, 4.85]"
+   "detail": "shot lengths [3.08, 2.96, 2.16, 2.97, 5.93, 2.14, 3.08, 2.98, 2.69, 4.74]"
   },
   {
    "check": "every number on screen comes from a cited fact",
@@ -54,14 +59,14 @@
    "detail": "overlay-lint: 0 unique finding(s) over 131 samples (32.7 s, step 0.25)\n"
   }
  ],
- "heard": "सर्फ सट्टाई सो प्चाज्र्पे महीना  सस्ता लक्ता है ना रुकिये  इसे बारा से गुना कीजिये  बारा  अरा महीने में आप देते हैं, तैंटीस हजार रुबई  फोंतीस हजार का हो, तो करीब दीन हजार रुबई  अर्बियाई ने 2013 में बेंको से कहाता, 0% ब्याज जैसी कोई चीज नहीं, ख़िदने से पहले मुस से पुचीए, कुल रकम और ब्याज दोनो साफ लिखवाएए.  प्रोसेसिंग फीज और भ्याज पर जीएस्टी भी जोडिये  महीने की किस्त नहीं कुल्दाम देखिये  लाइक, शेयर और स्व्स्क्रिब करें, नधलोजिक डोट्सीो को",
+ "heard": "सर्फ सट्टाइशो प्चाज्र्फे महीना  सस्थता लक्ता है ना रुकिये  इसे बारा से गुना कीजिये  बारा  अरा महीने में आप देते हैं, तैंटीस हजार रुबई  फोंटीस हजार का हो, तो करीब दीन हजार रुबई  अर्बियाएने 2013 में बेंको से कहाता, 0% ब्याज जैसी कोई चीज नहीं, खरीदने से पहले मुस से पूचीए, कुल रकम और भ्याज दोनो साफ लिखवाएए.  प्रोसेसिंग फीज और भ्याज पर जीएस्टी भी जोडिये  महीने की किस्त नहीं कुल्दाम देखिये  लाइक, शेयर और स्व्सक्रिब करे, नदलोजिक डोट्सीो को",
  "blockers": {
-  "avatar_clips_owed": 4,
+  "avatar_clips_owed": 0,
   "demo_recordings_owed": [
    "muse-emi"
   ],
   "facts": "brief+search: creator's summary of Qwen research plus web-search summaries; primary pages not opened",
   "listened_by_a_person": false
  },
- "earshot_critique": "    -40.6 dB   -17.7 dB .. -2.6 dB                -6.6 dB  low (minor)\n  spectrum low 60-250 Hz share                -6.7 dB   -8.2 dB .. -0.6 dB                 -4.2 dB  ok\n  spectrum low-mid 250-1k share               -1.5 dB   -18.3 dB .. -0.2 dB                -5.3 dB  ok\n  spectrum mid 1-4 kHz share                 -10.9 dB   -20.6 dB .. -9.0 dB               -12.4 dB  ok\n  spectrum presence 4-8 kHz share            -25.0 dB   -31.8 dB .. -11.6 dB              -17.8 dB  ok\n  spectrum air 8-16 kHz share                -26.1 dB   -35.7 dB .. -9.7 dB               -23.6 dB  ok\n  stereo   stereo width (side vs mid)        -40.0 dB   -15.5 dB .. -4.0 dB                -8.5 dB  low (minor)\nLOUDNESS ARC (LU vs integrated at 0%, 10% .. 100% of the film; not scored):\n  this film      +1.0   -0.6   -0.8   -0.3   -0.2   -0.3   -1.1   -0.8   -2.3   -0.9   -4.4\n  refs median    -1.3   -0.8   +0.3   -0.3   -0.2   +0.2   +0.0   -0.4   +0.9   -0.3   -7.4\nNOT SCORED (style choices, shown for context):\n  voice / speech presence                                          100%   refs p10-p90 0% .. 100%\n  tempo                                                         115 BPM   refs p10-p90 115 BPM .. 136 BPM\n  position of the loudest 3 s                                      0.37   refs p10-p90 0.10 .. 0.83\n  final hit ring-out                                             1.77 s   refs p10-p90 1.06 s .. 3.58 s\n  stop-downs                                                  22.0 /min   refs p10-p90 0.0 /min .. 9.1 /min\n  visual events (cuts, big changes)                             0.27 /s   refs p10-p90 0.31 /s .. 1.42 /s\n  visual events with a salient hit +-100 ms             0% (chance 35%)   refs p10-p90 8% .. 49%\n  visual events with an onset +-1 frame                22% (chance 39%)   refs p10-p90 34% .. 59%\n  visual events on the beat grid +-70 ms               11% (chance 26%)   refs p10-p90 20% .. 45%\n  brightness (median spectral centroid)                         1591 Hz   refs p10-p90 1183 Hz .. 3030 Hz\n  L/R correlation                                                  1.00   refs p10-p90 0.58 .. 0.86\nrealness: reel.mp4: real or pro-produced (p_real 0.79, mean of 9 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 0 of 9 windows lean synthesized (p_real < 0.5); mean CLAP head score +1.3. No window leans synthesized (lowest p_real 0.66); that does not rule out a code-made layer under a louder real mix (most are missed): judge the source files and stems.\n"
+ "earshot_critique": "    -40.7 dB   -17.7 dB .. -2.6 dB                -6.6 dB  low (minor)\n  spectrum low 60-250 Hz share                -6.7 dB   -8.2 dB .. -0.6 dB                 -4.2 dB  ok\n  spectrum low-mid 250-1k share               -1.5 dB   -18.3 dB .. -0.2 dB                -5.3 dB  ok\n  spectrum mid 1-4 kHz share                 -10.9 dB   -20.6 dB .. -9.0 dB               -12.4 dB  ok\n  spectrum presence 4-8 kHz share            -25.0 dB   -31.8 dB .. -11.6 dB              -17.8 dB  ok\n  spectrum air 8-16 kHz share                -26.1 dB   -35.7 dB .. -9.7 dB               -23.6 dB  ok\n  stereo   stereo width (side vs mid)        -40.0 dB   -15.5 dB .. -4.0 dB                -8.5 dB  low (minor)\nLOUDNESS ARC (LU vs integrated at 0%, 10% .. 100% of the film; not scored):\n  this film      +1.0   -0.6   -0.8   -0.3   -0.2   -0.3   -1.1   -0.8   -2.3   -0.9   -4.4\n  refs median    -1.3   -0.8   +0.3   -0.3   -0.2   +0.2   +0.0   -0.4   +0.9   -0.3   -7.4\nNOT SCORED (style choices, shown for context):\n  voice / speech presence                                          100%   refs p10-p90 0% .. 100%\n  tempo                                                         115 BPM   refs p10-p90 115 BPM .. 136 BPM\n  position of the loudest 3 s                                      0.37   refs p10-p90 0.10 .. 0.83\n  final hit ring-out                                             1.77 s   refs p10-p90 1.06 s .. 3.58 s\n  stop-downs                                                  22.0 /min   refs p10-p90 0.0 /min .. 9.1 /min\n  visual events (cuts, big changes)                             0.37 /s   refs p10-p90 0.31 /s .. 1.42 /s\n  visual events with a salient hit +-100 ms             8% (chance 33%)   refs p10-p90 8% .. 49%\n  visual events with an onset +-1 frame                17% (chance 41%)   refs p10-p90 34% .. 59%\n  visual events on the beat grid +-70 ms               17% (chance 29%)   refs p10-p90 20% .. 45%\n  brightness (median spectral centroid)                         1598 Hz   refs p10-p90 1183 Hz .. 3030 Hz\n  L/R correlation                                                  1.00   refs p10-p90 0.58 .. 0.86\nrealness: reel.mp4: real or pro-produced (p_real 0.79, mean of 9 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 0 of 9 windows lean synthesized (p_real < 0.5); mean CLAP head score +1.3. No window leans synthesized (lowest p_real 0.65); that does not rule out a code-made layer under a louder real mix (most are missed): judge the source files and stems.\n"
 }
