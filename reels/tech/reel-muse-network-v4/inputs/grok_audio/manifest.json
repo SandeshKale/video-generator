@@ -1,0 +1,30 @@
+[
+ {
+  "start": 0,
+  "end": 8.520000000000001,
+  "text": "Your AI can now message your friend's AI. Meta just launched it. It's called Muse Network. Because planning one dinner can take twenty messages. Step one. You invite a friend, and they accept.",
+  "file": "chunk_01.wav",
+  "clip": "grok_avatar_01.mp4"
+ },
+ {
+  "start": 8.520000000000001,
+  "end": 16.86,
+  "text": "Step two. You tell your agent: find us a free evening. It asks their agent. Theirs checks their calendar, and yours checks yours. Step three. They work toward a time, and you just say yes.",
+  "file": "chunk_02.wav",
+  "clip": "grok_avatar_02.mp4"
+ },
+ {
+  "start": 16.86,
+  "end": 24.0,
+  "text": "You choose what each friend's agent can see, and you can read every chat. The catch? It's early access. And one report says Meta can still see who talks to whom.",
+  "file": "chunk_03.wav",
+  "clip": "grok_avatar_03.mp4"
+ },
+ {
+  "start": 24.0,
+  "end": 29.033333333333335,
+  "text": "Would you let your AI make your plans? Comment MUSE for the sources, and follow for more.",
+  "file": "chunk_04.wav",
+  "clip": "grok_avatar_04.mp4"
+ }
+]

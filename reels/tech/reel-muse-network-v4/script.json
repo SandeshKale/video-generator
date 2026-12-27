@@ -1,0 +1,133 @@
+{
+ "lang": "en",
+ "groups": [
+  {
+   "id": "g1",
+   "layout": "S",
+   "text": "Your AI can now message your friend's AI.",
+   "say": "Your AI can now message your friend's AI.",
+   "facts": [
+    "f1"
+   ],
+   "key": [
+    "message",
+    "friend's",
+    "AI."
+   ]
+  },
+  {
+   "id": "g2",
+   "layout": "G",
+   "text": "Meta just launched it. It's called Muse Network.",
+   "say": "Meta just launched it. It's called Mewz Network.",
+   "facts": [
+    "f1"
+   ],
+   "key": [
+    "Muse",
+    "Network."
+   ]
+  },
+  {
+   "id": "g3",
+   "layout": "S",
+   "text": "Because planning one dinner can take twenty messages.",
+   "say": "Because planning one dinner can take twenty messages.",
+   "facts": [],
+   "key": [
+    "twenty",
+    "messages."
+   ]
+  },
+  {
+   "id": "g4",
+   "layout": "F",
+   "text": "Step one. You invite a friend, and they accept.",
+   "say": "Step one. You invite a friend, and they accept.",
+   "facts": [
+    "f2"
+   ],
+   "key": [
+    "invite",
+    "accept."
+   ]
+  },
+  {
+   "id": "g5",
+   "layout": "S",
+   "text": "Step two. You tell your agent: find us a free evening.",
+   "say": "Step two. You tell your agent: find us a free evening.",
+   "facts": [
+    "f3"
+   ],
+   "key": [
+    "free",
+    "evening."
+   ]
+  },
+  {
+   "id": "g6",
+   "layout": "G",
+   "text": "It asks their agent. Theirs checks their calendar, and yours checks yours.",
+   "say": "It asks their agent. Theirs checks their calendar, and yours checks yours.",
+   "facts": [
+    "f3"
+   ],
+   "key": [
+    "calendar,"
+   ]
+  },
+  {
+   "id": "g7",
+   "layout": "S",
+   "text": "Step three. They work toward a time, and you just say yes.",
+   "say": "Step three. They work toward a time, and you just say yes.",
+   "facts": [
+    "f3"
+   ],
+   "key": [
+    "say",
+    "yes."
+   ]
+  },
+  {
+   "id": "g8",
+   "layout": "G",
+   "text": "You choose what each friend's agent can see, and you can read every chat.",
+   "say": "You choose what each friend's agent can see, and you can read every chat.",
+   "facts": [
+    "f4"
+   ],
+   "key": [
+    "choose",
+    "read"
+   ]
+  },
+  {
+   "id": "g9",
+   "layout": "F",
+   "text": "The catch? It's early access. And one report says Meta can still see who talks to whom.",
+   "say": "The catch? It's early access. And one report says Meta can still see who talks to whom.",
+   "facts": [
+    "f6",
+    "f7"
+   ],
+   "key": [
+    "catch?",
+    "who",
+    "whom."
+   ]
+  },
+  {
+   "id": "g10",
+   "layout": "S",
+   "text": "Would you let your AI make your plans? Comment MUSE for the sources, and follow for more.",
+   "say": "Would you let your AI make your plans? Comment Mewz for the sources, and follow for more.",
+   "facts": [],
+   "key": [
+    "MUSE",
+    "follow"
+   ]
+  }
+ ]
+}

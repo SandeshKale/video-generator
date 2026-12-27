@@ -1,0 +1,39 @@
+# Avatar explainer pipeline (@nishit.ai layout)
+
+Format evidence: `docs/nishit-avatar-format.md`. Roles: `docs/delegation-plan.md`.
+
+```bash
+python3 tools/avatar-explainer/make.py reels/tech/reel-muse-network-v4
+```
+Stages: check (photo lock, facts) → narration → word timing → avatar ingest (+ Grok packet) → mix → page → render → `verify.json`.
+
+## Setup on a new machine
+```bash
+bun install
+```
+```bash
+python3 -m venv /root/vv && /root/vv/bin/pip install torch torchaudio omnivoice faster-whisper librosa soundfile
+```
+`python3` needs numpy and Pillow; `ffmpeg` and Playwright Chromium are required. Another venv: set `OMNI_PY`.
+
+## Manual steps (in order)
+1. Qwen fact-check: paste `prompts/qwen_research.md`, save the JSON as `<project>/factpack.json`.
+2. Run the command above. It writes `<project>/inputs/grok_audio/` (audio chunks, filled prompts, start frame).
+3. Grok: one clip per chunk, saved as `<project>/inputs/grok/grok_avatar_01.mp4`, `_02` ...
+4. Run the same command again. All clips or none: a partial set stops the run.
+
+## Project files
+| file | what |
+|---|---|
+| `reel.config.json` | avatar path + sha256, voice, layout, fps, loudness, step cards |
+| `script.json` | one group per shot: layout S/F/G, on-screen text, spoken spelling, keywords, fact ids |
+| `factpack.json` | facts with sources and tiers |
+| `scenes.js` | the graphics for each shot, pure functions of local time |
+| `inputs/narration.wav` | optional: your own recording replaces the cloned voice |
+
+## Options
+`--stage check|voice|avatar|page` stops early; `--stills 0,3.5` writes review frames; `RETRY=g3` re-rolls one voice take;
+`layout.pill=false` gives plain captions; `captions_in_graphic=true` keeps captions on graphic-only shots.
+
+## Topic-specific parts
+A new topic needs a new `script.json`, `factpack.json`, `scenes.js` and a different palette. The engine is shared.

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Sora;font-weight:700;src:url(fonts/sora-latin-700-normal.woff2);font-display:block}
+@font-face{font-family:Sora;font-weight:800;src:url(fonts/sora-latin-800-normal.woff2);font-display:block}
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2);font-display:block}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2);font-display:block}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg,#0C1420);color:#F1F5FA;font-family:Inter,sans-serif}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+#host{position:absolute;left:0;width:1080px}
+#gfx{position:absolute;left:0;top:0;width:1080px;overflow:hidden}
+#divider{position:absolute;left:0;width:1080px;height:6px;background:var(--acc)}
+.scene{position:absolute;inset:0;display:none}
+.a{position:absolute}
+#cap{position:absolute;left:90px;width:900px;display:flex;justify-content:center}
+#pill{max-width:900px;text-align:center;font:800 50px/1.22 Sora;padding:20px 34px;border-radius:40px}
+#pill.on{background:#0E1420F2;border:2px solid #ffffff1f}
+#pill span{color:#7C8798}#pill span.s{color:#F1F5FA}#pill span.k.s{color:var(--acc)}#pill span.k{color:#3f7d66}
+#step{position:absolute;left:90px;width:900px;top:1330px;display:none;justify-content:center}
+#step div{display:flex;align-items:center;gap:30px;background:#0E1420F2;border:2px solid #ffffff22;border-radius:30px;padding:28px 50px;font:800 62px Sora}
+#step b{color:var(--acc);font-size:96px}
+#tag{position:absolute;right:92px;top:1500px;font:500 24px Inter;color:#ffffffb0;background:#0008;padding:6px 14px;border-radius:8px}
+</style></head><body><div id="stage">
+<canvas id="host" width="1080" height="1920"></canvas><div id="gfx"></div><div id="divider"></div>
+<div id="cap"><div id="pill"></div></div><div id="step"><div></div></div><div id="tag">PHOTO · AVATAR CLIP PENDING</div>
+</div>
+<script src="data.js"></script><script src="fx.js"></script><script src="scenes.js"></script><script src="engine.js"></script>
+</body></html>

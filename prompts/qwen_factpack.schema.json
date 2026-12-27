@@ -1,0 +1,5 @@
+{"type":"object","required":["topic","compiled","verification","sources","facts","do_not_say"],
+ "properties":{"topic":{"type":"string"},"compiled":{"type":"string","format":"date"},"verification":{"type":"string"},
+  "sources":{"type":"array","items":{"type":"object","required":["id","name","url"],"properties":{"id":{"type":"string"},"name":{"type":"string"},"url":{"type":"string"}}}},
+  "facts":{"type":"array","items":{"type":"object","required":["id","claim","sources","tier"],"properties":{"id":{"type":"string"},"claim":{"type":"string"},"sources":{"type":"array","items":{"type":"string"},"minItems":1},"tier":{"enum":["A","B","C"]},"quote":{"type":"string"},"status":{"enum":["confirmed","wrong","unverifiable"]}}}},
+  "do_not_say":{"type":"array","items":{"type":"string"}}}}
