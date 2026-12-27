@@ -82,7 +82,9 @@ def hair(c, a):
 def speech_end(src):
     """frames after the clip's last word are never shown, so they keep the quick mask"""
     try:
-        clips = sorted(glob.glob(P + '/inputs/grok/grok_avatar_*.mp4')); w = json.load(open(P + '/audio/clip_words.json'))
+        clips = sorted(glob.glob(P + '/inputs/grok/grok_avatar_*.mp4')); wf = P + '/audio/clip_words.json'
+        if os.path.getmtime(wf) < os.path.getmtime(src): return 1e9          # transcript of an older take
+        w = json.load(open(wf))
         return w[clips.index(src)][-1][2] + 1.2
     except (OSError, ValueError, IndexError): return 1e9
 

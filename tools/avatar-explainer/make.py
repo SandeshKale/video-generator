@@ -152,7 +152,11 @@ def stitch(items, od, fps=25, segs=None):
     for p in parts + [od + '/list.txt']: os.remove(p)
 
 def clip_avatar(clips):
-    a = C['avatar']; vf = a.get('clip_fps', 25); stitch([(c, CLIP_LEN[os.path.basename(c)]) for c in clips], AUD + '/tmp_stitch', vf, CLIP_SEG or None); os.rmdir(AUD + '/tmp_stitch')
+    a = C['avatar']; vf = a.get('clip_fps', 25)
+    if a.get('matte'):                                              # same cut-out as narration mode
+        if subprocess.run([a.get('matte_python', PY), os.path.join(HERE, 'matte.py'), P]).returncode: die('matting failed')
+        clips = [P + '/inputs/grok_matted/' + os.path.basename(c) for c in clips]
+    stitch([(c, CLIP_LEN[os.path.basename(c)]) for c in clips], AUD + '/tmp_stitch', vf, CLIP_SEG or None); os.rmdir(AUD + '/tmp_stitch')
     shutil.copy(rel(a['photo']), SITE + '/photo.jpg'); print('avatar: stitched', len(clips), 'clips (their own voice)' + (f", pauses over {a['max_pause']}s cut, {len(CUTS)} punch points" if CLIP_SEG else ''))
     return ({'photo': 'photo.jpg', 'video': 'host.webm', 'video_fps': vf, 'face_box': a['face_box'], 'backdrop': 'rgb(0,0,0)',
              'eye_y': a.get('clip_eye_y', a['eye_y']), 's_zoom': a.get('s_zoom', 1), 's_eye_y': a.get('s_eye_y'), 'f_zoom': a['f_zoom'], 'f_eye_y': a['f_eye_y'],
