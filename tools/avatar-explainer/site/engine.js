@@ -24,7 +24,7 @@
       // Grok clips are framed to the prompt: 9:16, eyes at 58 %, top half empty. S shows them 1:1; F is the punch-in.
       var z = layout === 'F' ? D.avatar.f_zoom : (D.avatar.s_zoom || 1), k = Math.max(W / sw, H / sh) * z, vw = sw * k, vh = sh * k;
       var target = layout === 'F' ? D.avatar.f_eye_y : D.avatar.s_eye_y;
-      var dy = target ? Math.min(0, Math.max(H - vh, target - D.avatar.eye_y * vh)) : 0;
+      var dy = target ? Math.min(top, Math.max(H - vh, target - D.avatar.eye_y * vh)) : 0;   // may move down as far as the split, where the clip is hidden anyway
       g.drawImage(src, (W - vw) / 2, dy, vw, vh);
     } else {
       var faceW = layout === 'F' ? 530 : 340, k2 = faceW / ((fb[2] - fb[0]) * sw) * (1 + .05 * u);   // placeholder: slow push-in on the still

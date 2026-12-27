@@ -126,7 +126,7 @@
     var fol = el(r, 'left:370px;top:650px;width:340px;text-align:center;border-radius:40px;background:' + A + ';color:#06251a;padding:20px;font:800 40px Sora', 'Follow');
     return function (t) {
       var at = c.cue('muse') - .2; txt.textContent = F.type('MUSE', t, at, 9) + (t < at + .5 ? '|' : '');
-      post.style.opacity = t > at + .5 ? 1 : .4; F.pop(sent, t, at + 1); F.pop(fol, t, c.cue('follow') || 3.5); F.pop(logo, t, -.3);
+      post.style.opacity = t > at + .5 ? 1 : .4; F.pop(sent, t, at + 1); F.pop(fol, t, Math.min(c.cue('follow') || 3.5, (c.cue('sources') || 3) + .9)); F.pop(logo, t, -.3);
     };
   };
 })();
