@@ -17,14 +17,14 @@
  "avatar": "grok clips",
  "grok_chunks": 4,
  "lip_sync": {
-  "words_matched": "81/90",
-  "anchors": 52,
-  "video_speed_min": 0.99,
-  "video_speed_max": 2.86,
+  "words_matched": "74/90",
+  "anchors": 46,
+  "video_speed_min": 0.5,
+  "video_speed_max": 2.51,
   "per_clip": [
    {
     "clip": "grok_avatar_01.mp4",
-    "anchors": 8,
+    "anchors": 9,
     "pace": 1.41,
     "words": "14/14"
    },
@@ -36,22 +36,22 @@
    },
    {
     "clip": "grok_avatar_03.mp4",
-    "anchors": 11,
-    "pace": 1.6,
+    "anchors": 15,
+    "pace": 1.57,
     "words": "24/27"
    },
    {
     "clip": "grok_avatar_04.mp4",
-    "anchors": 11,
-    "pace": 1.54,
-    "words": "22/23"
+    "anchors": 8,
+    "pace": 1.55,
+    "words": "15/23"
    }
   ]
  },
  "mix": {
-  "voice_over_music_db_median": 37.0,
-  "min": 21.2,
-  "words_timed_on_silence": 3
+  "voice_over_music_db_median": 35.8,
+  "min": 20.5,
+  "words_timed_on_silence": 0
  },
  "shots": [
   [
@@ -82,27 +82,27 @@
   [
    "f",
    "S",
-   15.4
+   17.24
   ],
   [
    "g",
    "G",
-   20.02
+   20.06
   ],
   [
    "h",
    "S",
-   22.98
+   23.04
   ],
   [
    "i",
    "F",
-   25.42
+   25.36
   ],
   [
    "j",
    "S",
-   27.98
+   27.92
   ]
  ],
  "failed": []
