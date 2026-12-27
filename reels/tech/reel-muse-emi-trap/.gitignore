@@ -5,3 +5,4 @@ audio/whisper.json
 inputs/grok/*.mp4
 inputs/grok_matted/
 audio/tmp_stitch/
+audio/silent.mp4
