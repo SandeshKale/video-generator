@@ -66,6 +66,8 @@
     div.style.display = s.layout === 'S' ? 'block' : 'none'; div.style.top = split + 'px';
     hc.style.display = s.layout === 'G' ? 'none' : 'block';
     built[i].upd(local);
+    // keep graphics inside the 150-918 safe width (phones crop the sides)
+    built[i].root.style.transformOrigin = '534px ' + (s.layout === 'S' ? 620 : 700) + 'px'; built[i].root.style.transform = 'scale(' + (D.layout.gfx_scale || .82) + ')';
     var tg = $('tag'); tg.style.display = isVideo || s.layout === 'G' ? 'none' : 'block'; tg.style.top = (s.layout === 'S' ? split + 26 : 170) + 'px';
     captions(s, t);
     return seekVideo(t).then(function () { if (s.layout !== 'G') drawHost(s.layout, clamp(local / (s.end - s.start)), s.layout === 'S' ? split + 6 : 0); });

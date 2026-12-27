@@ -2,7 +2,7 @@
 (function () {
   var F = window.FX, el = F.el, A = '#30D896', R = '#FF4D6D', INK = '#10151f';
   var card = 'background:#F4F6FA;color:' + INK + ';border-radius:34px;box-shadow:0 24px 60px #0007;';
-  var tag = function (r, y, txt) { return el(r, 'left:0;width:1080px;top:' + y + 'px;text-align:center;font:500 24px Inter;color:#ffffff70', txt || 'illustration'); };
+  var tag = function (r, y, txt) { return el(r, 'left:150px;width:768px;top:' + y + 'px;text-align:center;font:500 24px Inter;color:#ffffff70', txt || 'illustration'); };
   var node = function (col) { return '<svg width="100%" height="100%" viewBox="0 0 100 100" fill="none" stroke="' + col + '" stroke-width="6"><circle cx="50" cy="22" r="11"/><circle cx="22" cy="74" r="11"/><circle cx="78" cy="74" r="11"/><path d="M44 32 28 64M56 32l16 32M34 74h32"/></svg>'; };
   var agent = function (r, x, y, name, col) { return el(r, 'left:' + x + 'px;top:' + y + 'px;width:330px;height:250px;' + card + 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:800 40px Sora', '<div style="width:112px;height:112px;border-radius:30px;background:' + col + ';padding:18px">' + node('#fff') + '</div>' + name); };
   var bubble = function (r, x, y, w, txt, mine) { return el(r, 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;padding:24px 32px;border-radius:34px;font:700 38px Inter;background:' + (mine ? A : '#232c3d') + ';color:' + (mine ? '#06251a' : '#eef3fa'), txt); };
@@ -23,8 +23,8 @@
     var hub = el(r, 'left:390px;top:440px;width:300px;height:300px;border-radius:70px;background:#fff;padding:50px;box-shadow:0 0 90px #30d89666', node('#2457ff'));
     var pts = [[140, 260], [830, 250], [90, 700], [880, 720], [480, 160]];
     var sat = pts.map(function (p) { var l = el(r, 'left:540px;top:590px;height:5px;transform-origin:0 50%;background:' + A); var dx = p[0] + 55 - 540, dy = p[1] + 55 - 590; l.dataset.len = Math.hypot(dx, dy); l.dataset.ang = Math.atan2(dy, dx); r.insertBefore(l, hub); return { l: l, n: el(r, 'left:' + p[0] + 'px;top:' + p[1] + 'px;width:110px;height:110px;border-radius:30px;background:#232c3d;padding:20px', node('#cfe0ff')) }; });
-    var name = el(r, 'left:0;width:1080px;top:900px;text-align:center;font:800 96px Sora;letter-spacing:-2px', 'Muse <span style="color:' + A + '">Network</span>');
-    var sub = el(r, 'left:0;width:1080px;top:1040px;text-align:center;font:500 40px Inter;color:#aeb9cc', 'by Meta · launched 21 Dec 2026');
+    var name = el(r, 'left:150px;width:768px;top:900px;text-align:center;font:800 96px Sora;letter-spacing:-2px', 'Muse <span style="color:' + A + '">Network</span>');
+    var sub = el(r, 'left:150px;width:768px;top:1040px;text-align:center;font:500 40px Inter;color:#aeb9cc', 'by Meta · launched 21 Dec 2026');
     var chip = el(r, 'left:270px;top:1160px;width:540px;text-align:center;' + card + 'padding:26px;font:700 38px Inter', 'Your agent ⇄ their agents');
     return function (t) {
       F.pop(hub, t, 0);
@@ -33,13 +33,13 @@
     };
   };
   S.g3 = function (r, c) {
-    var msgs = ['When are you free?', 'Friday?', 'Can’t do Friday', 'Saturday then?', 'Maybe… let me check', 'Any update??'];
-    var bs = msgs.map(function (m, i) { return bubble(r, i % 2 ? 470 : 80, 210 + i * 82, 530, m, i % 2); });
+    var msgs = ['When are you free?', 'Friday?', 'Can’t do Friday', 'Saturday then?', 'Maybe… let me check'];
+    var bs = msgs.map(function (m, i) { return bubble(r, i % 2 ? 470 : 80, 200 + i * 97, 530, m, i % 2); });
     var head = el(r, 'left:80px;top:70px;font:800 54px Sora', 'Dinner plan');
-    var count = el(r, 'right:80px;top:40px;font:800 120px Sora;color:' + R);
-    var lab = el(r, 'right:80px;top:180px;font:500 26px Inter;color:#aeb9cc', 'messages · example');
+    var count = el(r, 'right:80px;top:48px;font:800 120px/1.2 Sora;color:' + R);
+    var lab = el(r, 'right:80px;top:200px;font:500 26px Inter;color:#aeb9cc', 'messages · example');
     return function (t) {
-      bs.forEach(function (b, i) { F.pop(b, t, i ? .15 + i * .32 : -.3); });
+      bs.forEach(function (b, i) { F.pop(b, t, i ? .15 + i * .38 : -.3); });
       count.innerHTML = Math.round(1 + 19 * F.clamp(t / Math.max(1, c.cue('twenty') + .35)));
     };
   };
@@ -95,7 +95,7 @@
     };
   };
   S.g8 = function (r, c) {
-    el(r, 'left:0;width:1080px;top:200px;text-align:center;font:800 62px Sora', 'Per friend, your rules');
+    el(r, 'left:150px;width:768px;top:200px;text-align:center;font:800 62px Sora', 'Per friend, your rules');
     var panel = el(r, 'left:90px;top:330px;width:900px;height:410px;' + card);
     var rows = [['Free / busy times', 1], ['Event details', 0], ['Location', 0]].map(function (x, i) {
       var row = el(panel, 'left:44px;top:' + (40 + i * 120) + 'px;width:812px;height:100px;font:700 42px/100px Inter', x[0]);
@@ -118,7 +118,7 @@
   };
   S.g10 = function (r, c) {
     var logo = el(r, 'left:460px;top:50px;width:160px;height:160px;border-radius:80px;overflow:hidden;border:6px solid ' + A, '<img src="' + F.logo + '" style="width:100%;height:100%">');
-    el(r, 'left:0;width:1080px;top:230px;text-align:center;font:800 46px Sora', 'nerdlogic.co');
+    el(r, 'left:150px;width:768px;top:230px;text-align:center;font:800 46px Sora', 'nerdlogic.co');
     var box = el(r, 'left:120px;top:330px;width:840px;height:140px;border-radius:70px;background:#fff;color:' + INK + ';font:800 64px/140px Sora;padding-left:56px');
     var post = el(box, 'right:48px;top:0;font:700 40px/140px Inter;color:#1f8fff', 'Post');
     var txt = el(box, 'left:56px;top:0');
