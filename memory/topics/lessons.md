@@ -33,7 +33,9 @@
 - `Object3D.lookAt` uses world coordinates, so objects inside offset groups must aim at `OFF + target`; a powers-of-ten zoom from 30 cm to 300 m passes through an empty frame (the camera sat below a thin pitch plane and the ground is dark), so a dip cut replaced it; label clamps … [eac1c437072c] 2026-12-05 CLAUDE.md
 - a camera pose written in absolute coordinates while the scene lives in an offset group showed an empty frame (always add the group offset); kill commands whose text contains the target name killed the shell again (keep the PID in a file); the map's route needed a numerically … [ee515fba3b90] 2026-12-05 CLAUDE.md
 - a Blender turntable must be rendered with a wider lens than the still sprite (the wings clipped at the frame edge at lens 38; lens 22 fixed it). [f8f6917a98f3] 2026-12-05 CLAUDE.md
+- After adding camera moves, re-check labels and objects against the right safe edge (x 918): drifting towers put tags on the wrong tower. [fc36906bf6c7] 2026-12-27 session …Es8f3o
 - Cloud render workers can run out of memory on heavy Blender shots (rigged crowds): use proxy meshes or linked copies and keep a local fallback. [ed6931429184] 2026-12-02 session …UBZFJs
+- Continuous 3D camera moves through the near-static stretches raised Motion from 6 to 8 in independent review. [3e90fcb5c65b] 2026-12-27 session …Es8f3o
 - Replacing drawn material with real NASA data raised both Motion and Realism from 7 to 8 (slow windows 203 to 66). [357b8049ff4b] 2026-12-26 session …qu8ofj
 - The 3D-world NavIC film is the creator-set quality floor: a continuous lit world, authored camera, personal anchor at both ends, mechanisms built step by step on the spoken words. [92c4729b23d2] 2026-11-01 CLAUDE.md
 

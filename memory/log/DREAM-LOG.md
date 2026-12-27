@@ -1,5 +1,24 @@
 # Dream log (newest first)
 
+## 2026-12-27 00:06 UTC (as of 2026-12-27)
+Read 110 documents (33 other branches), 3 inbox notes; 240 records extracted.
+- Added: 8
+  - [d4a922077755] blocker: Hook: the answer is given at once and the headline holds about 5 s; open on a question.
+  - [520ad9e88ba3] blocker: Story: "why stop at 45" is asserted, not shown (show the factor pair); the voice line "बाक़ी नंबर …
+  - [8bff561711a2] blocker: Voice: no breathing pauses around the reveal (0.04-0.12 s gaps); needs a shorter script and a human …
+  - [3a6e540d39bc] blocker: Mix: median 19 dB or more; nearly mono; thin low end.
+  - [91e15128124e] blocker: Polish: small faint ledger heading and equation icons.
+  - [9d4de49c98e6] blocker: Fourth fix pass is pushed and still not shippable (only Motion reaches 8); the owner has to choose …
+  - [fc36906bf6c7] lesson: After adding camera moves, re-check labels and objects against the right safe edge (x 918): …
+  - [3e90fcb5c65b] win: Continuous 3D camera moves through the near-static stretches raised Motion from 6 to 8 in …
+- Superseded: 6
+  - [7db1caaed235] blocker: Third fix pass is pushed and still not shippable (only Mix passes); the owner has to choose a … — replaced by the fourth-pass scorecard and status (26 Dec)
+  - [361e62dc2ca2] blocker: Voice 6: pauses of 1.27 s (16.66-17.92), 0.85 s (20.58-21.43), 0.76 s (53 s); g4b take ratio 80 … — replaced by the fourth-pass scorecard and status (26 Dec)
+  - [6541a7ab7161] blocker: Realism 6: the settled 45x45 square is wavy and reads as cloth. Flatten it in blender/scene.py, … — replaced by the fourth-pass scorecard and status (26 Dec)
+  - [73263a7bdec0] blocker: Story 7: g2 never says one box is one unit ("2027 साल, 2027 डिब्बे"); twin-prime headline arrives … — replaced by the fourth-pass scorecard and status (26 Dec)
+  - [be27a76e7d7c] blocker: Hook 7: same headline and square for about 5 s; leftover cubes tiny after 2 s. — replaced by the fourth-pass scorecard and status (26 Dec)
+  - [e2294fa7d033] blocker: Motion 6: 10-15 s, 25-30 s, 42-46.7 s are near-static. Continuous Blender camera moves; push in on … — replaced by the fourth-pass scorecard and status (26 Dec)
+
 ## 2026-12-26 18:07 UTC (as of 2026-12-26)
 Read 110 documents (33 other branches), 2 inbox notes; 239 records extracted.
 - Added: 7
