@@ -14,12 +14,15 @@
    0.45
   ],
   "grok_dir": "inputs/grok",
-  "audio": "narration",
+  "audio": "clip",
   "chunk_max_s": 10,
   "logo": "../../../assets/brand/nerdlogic-profile.jpg",
   "eye_y": 0.58,
   "f_zoom": 1.35,
-  "f_eye_y": 740
+  "f_eye_y": 740,
+  "clip_eye_y": 0.695,
+  "s_zoom": 1.14,
+  "s_eye_y": 1350
  },
  "voice": {
   "ref_wav": "../../tech/reel-quick-commerce-itna-jaldi/audio/takes3/h1_ref.wav",
