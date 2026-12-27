@@ -34,7 +34,7 @@ if sys.argv[1] == '--green-frame':                       # matte.py --green-fram
 
 P = sys.argv[1]; W, H, TOP = 1080, 1920, 640            # nothing above TOP belongs to the presenter
 ONLY = sys.argv[2:]                                      # optional clip names, so two processes can share the work
-VERSION = 'vitmatte2'
+VERSION = 'vitmatte3'
 FIX = json.load(open(P + '/inputs/grok/fix.json')) if os.path.exists(P + '/inputs/grok/fix.json') else {}
 os.makedirs(P + '/inputs/grok_matted', exist_ok=True)
 y, x = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -71,7 +71,9 @@ def hair(c, a):
         dist = np.linalg.norm(px - local, axis=2); top = int(ys.min()) - y0
         zone = ~binary_erosion(m > .9, iterations=56, border_value=1)
         zone[max(0, top + 230):] = False
-        al = np.where(zone, al * median_filter(np.clip((dist - 26) / 34, 0, 1), 3), al)   # median: no pin-holes in grey strands
+        bright = np.clip((local.mean(axis=2) - 110) / 40, 0, 1)      # pale backdrops only: on a dark one, hair matches it by colour
+        cut = bright * (1 - median_filter(np.clip((dist - 26) / 34, 0, 1), 3))      # median: no pin-holes in grey strands
+        al = np.where(zone, al * (1 - cut), al)
     edge = np.minimum(np.minimum(np.arange(480)[::-1][:, None], np.arange(576)[None, :]), np.arange(576)[::-1][None, :])
     k = np.clip(edge / 32.0, 0, 1)                       # blend into the coarse mask at the crop's sides and bottom
     out = a.copy(); out[box] = al * k + m * (1 - k)
