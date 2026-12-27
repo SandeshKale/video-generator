@@ -1,0 +1,78 @@
+{
+ "file": "reels/tech/reel-muse-bijli-bill/reel.mp4",
+ "duration_s": 32.93,
+ "resolution": "1080x1920",
+ "fps": "30/1",
+ "video_codec": "h264",
+ "audio": "aac 48000 Hz",
+ "lufs": -14.3,
+ "true_peak_db": -1.9,
+ "clean_decode": true,
+ "captions": {
+  "burned_in": true,
+  "chunks": 26,
+  "words": 90,
+  "hidden_on_full_graphic_shots": true
+ },
+ "avatar": "PLACEHOLDER: exact photo, slow push-in",
+ "grok_chunks": 4,
+ "lip_sync": null,
+ "mix": {
+  "voice_over_music_db_median": 36.7,
+  "min": 22.8,
+  "words_timed_on_silence": 3
+ },
+ "shots": [
+  [
+   "a",
+   "S",
+   0
+  ],
+  [
+   "b",
+   "F",
+   2.02
+  ],
+  [
+   "c",
+   "G",
+   4.06
+  ],
+  [
+   "d",
+   "S",
+   8.0
+  ],
+  [
+   "e",
+   "S",
+   13.22
+  ],
+  [
+   "f",
+   "S",
+   16.82
+  ],
+  [
+   "g",
+   "G",
+   20.06
+  ],
+  [
+   "h",
+   "S",
+   22.46
+  ],
+  [
+   "i",
+   "F",
+   25.34
+  ],
+  [
+   "j",
+   "S",
+   27.98
+  ]
+ ],
+ "failed": []
+}

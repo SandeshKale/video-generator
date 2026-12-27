@@ -44,3 +44,8 @@ classifier rated it Indian, and the young-adult variants and the Adam reference 
 OmniVoice clone, `num_step` 32, speed 1.0 and slower when a take exceeds 3.6 words/s, one take per breath group
 (`script.json` `breaths`), takes picked by word coverage and speaker similarity, room tone under the gaps, voice at least 13 dB over music.
 `avatar.audio`: `"narration"` keeps that voice and retimes the Grok picture to it; `"clip"` uses the clips' own voice instead.
+
+## Hindi reels and the shared graphics kit (27 Dec 2026)
+If a project has no `scenes.js`, `site/kit.js` draws each shot from its storyboard `visual` (hook, stat, thermo, calc, ask, demo, list, chip, cta; optional `logo`, `photo`, `icon`).
+`script.json` also takes `say` (spoken Devanagari), `chunks` (one avatar clip each) and `direction` (mood per clip). Real recordings go in `inputs/demo/<id>.mp4`.
+Photos: `assets/photos/commons/` with `credits.json`. Covers: `bun tools/avatar-explainer/covers.mjs`. QC: `python3 tools/avatar-explainer/qc.py <project>` writes `qc.json`.

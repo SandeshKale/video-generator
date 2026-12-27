@@ -1,0 +1,251 @@
+{
+ "lang": "hi",
+ "target_s": 38,
+ "chunks": [
+  [
+   "a",
+   "b"
+  ],
+  [
+   "c",
+   "d"
+  ],
+  [
+   "e",
+   "f",
+   "g"
+  ],
+  [
+   "h",
+   "i",
+   "j"
+  ]
+ ],
+ "breaths": [
+  [
+   "a",
+   "b"
+  ],
+  [
+   "c",
+   "d"
+  ],
+  [
+   "e",
+   "f"
+  ],
+  [
+   "g"
+  ],
+  [
+   "h",
+   "i"
+  ],
+  [
+   "j"
+  ]
+ ],
+ "direction": [
+  "concerned but friendly, a small eyebrow raise on the bill; no big smile",
+  "calm, explaining; one nod on \"छह प्रतिशत\"",
+  "helpful, relaxed; faint smile when suggesting Muse",
+  "honest tone on the estimate, warmer faint smile on the closing line"
+ ],
+ "groups": [
+  {
+   "id": "a",
+   "layout": "S",
+   "facts": [],
+   "key": [
+    "बिल"
+   ],
+   "text": "बिजली का बिल देखकर झटका लगता है?",
+   "say": "बिजली का बिल देखकर झटका लगता है?",
+   "visual": {
+    "type": "hook",
+    "big": "बिल",
+    "sub": "देखकर झटका?",
+    "tone": "warn",
+    "size": 200,
+    "photo": "meter1",
+    "icon": "lightning"
+   }
+  },
+  {
+   "id": "b",
+   "layout": "F",
+   "facts": [],
+   "key": [
+    "AC"
+   ],
+   "text": "तो पहले अपने AC का रिमोट उठाइए।",
+   "say": "तो पहले अपने AC का रिमोट उठाइए।",
+   "visual": {
+    "type": "chip",
+    "text": "पहला काम: AC का रिमोट"
+   }
+  },
+  {
+   "id": "c",
+   "layout": "G",
+   "facts": [
+    "F2"
+   ],
+   "key": [
+    "18",
+    "24"
+   ],
+   "text": "AC को 18 से 24 डिग्री पर कीजिए, और साथ में पंखा।",
+   "say": "एसी को अठारह से चौबीस डिग्री पर कीजिए, और साथ में पंखा।",
+   "visual": {
+    "type": "thermo",
+    "from": 18,
+    "to": 24,
+    "fan": true,
+    "label": "AC की सेटिंग",
+    "note": "साथ में पंखा चलाइए"
+   }
+  },
+  {
+   "id": "d",
+   "layout": "S",
+   "facts": [
+    "F1"
+   ],
+   "key": [
+    "1",
+    "6%"
+   ],
+   "text": "BEE के मुताबिक़ हर 1 डिग्री पर AC की बिजली करीब 6% बचती है।",
+   "say": "बी ई ई के मुताबिक़ हर एक डिग्री पर एसी की बिजली करीब छह प्रतिशत बचती है।",
+   "visual": {
+    "type": "stat",
+    "tag": "BEE / PIB",
+    "value": "~6%",
+    "label": "हर 1° पर, AC की बिजली",
+    "note": "सिर्फ़ AC की खपत पर, पूरे बिल पर नहीं",
+    "photo": "meter2"
+   }
+  },
+  {
+   "id": "e",
+   "layout": "S",
+   "facts": [
+    "F2",
+    "F3"
+   ],
+   "key": [
+    "30%"
+   ],
+   "text": "हमारा अनुमान: AC की करीब 30% बिजली बच सकती है।",
+   "say": "हमारा अनुमान, एसी की करीब तीस प्रतिशत बिजली बच सकती है।",
+   "visual": {
+    "type": "calc",
+    "title": "अनुमान",
+    "rows": [
+     [
+      "AC 18° → 24° + पंखा",
+      "~30%"
+     ],
+     [
+      "महीने में (अनुमान)",
+      "₹500–600"
+     ]
+    ],
+    "note": "आपका बिल अलग हो सकता है",
+    "photo": "meter3",
+    "icon": "receipt"
+   }
+  },
+  {
+   "id": "f",
+   "layout": "S",
+   "facts": [
+    "F4"
+   ],
+   "key": [
+    "Muse"
+   ],
+   "text": "अब WhatsApp पर Muse से अपने बिल का हिसाब पूछिए।",
+   "say": "अब व्हाट्सऐप पर म्यूज़ से अपने बिल का हिसाब पूछिए।",
+   "visual": {
+    "type": "ask",
+    "title": "WhatsApp पर Muse · 18+",
+    "app": "Muse",
+    "prompt": "मेरा बिजली बिल देखो: AC पर कितना जा रहा है, और कैसे घटाऊँ?",
+    "logo": "whatsapp-icon",
+    "logo2": "meta-icon"
+   }
+  },
+  {
+   "id": "g",
+   "layout": "G",
+   "facts": [],
+   "key": [
+    "बिल"
+   ],
+   "text": "बिल की फ़ोटो भेजिए और सवाल लिखिए।",
+   "say": "बिल की फ़ोटो भेजिए और सवाल लिखिए।",
+   "visual": {
+    "type": "demo",
+    "id": "muse-bill",
+    "label": "WhatsApp पर Muse से बिल पूछने की असली recording",
+    "logo": "whatsapp-icon"
+   }
+  },
+  {
+   "id": "h",
+   "layout": "S",
+   "facts": [],
+   "key": [
+    "यूनिट"
+   ],
+   "text": "जवाब को अपने बिल की यूनिट से ज़रूर मिलाइए।",
+   "say": "जवाब को अपने बिल की यूनिट से ज़रूर मिलाइए।",
+   "visual": {
+    "type": "list",
+    "title": "भरोसा करने से पहले",
+    "items": [
+     "बिल की कुल यूनिट मिलाइए",
+     "AC कितने घंटे चला",
+     "आपका प्रति-यूनिट रेट"
+    ],
+    "photo": "meter1",
+    "icons": [
+     "receipt",
+     "fan",
+     "currency-inr"
+    ]
+   }
+  },
+  {
+   "id": "i",
+   "layout": "F",
+   "facts": [],
+   "key": [
+    "अंदाज़ा"
+   ],
+   "text": "AI का हिसाब अंदाज़ा है, गारंटी नहीं।",
+   "say": "AI का हिसाब अंदाज़ा है, गारंटी नहीं।",
+   "visual": {
+    "type": "chip",
+    "text": "अंदाज़ा ≠ गारंटी",
+    "tone": "warn"
+   }
+  },
+  {
+   "id": "j",
+   "layout": "S",
+   "facts": [],
+   "key": [
+    "सब्सक्राइब"
+   ],
+   "text": "लाइक, शेयर और सब्सक्राइब करें, nerdlogic.co को।",
+   "say": "लाइक, शेयर और सब्सक्राइब करें, नर्ड लॉजिक डॉट सी ओ को।",
+   "visual": {
+    "type": "cta",
+    "question": "आपका AC कितने पर चलता है?"
+   }
+  }
+ ]
+}

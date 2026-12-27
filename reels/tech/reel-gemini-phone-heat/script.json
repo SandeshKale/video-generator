@@ -1,0 +1,258 @@
+{
+ "lang": "hi",
+ "target_s": 38,
+ "chunks": [
+  [
+   "a",
+   "b"
+  ],
+  [
+   "c",
+   "d"
+  ],
+  [
+   "e",
+   "f",
+   "g"
+  ],
+  [
+   "h",
+   "i",
+   "j"
+  ]
+ ],
+ "breaths": [
+  [
+   "a",
+   "b"
+  ],
+  [
+   "c",
+   "d"
+  ],
+  [
+   "e",
+   "f"
+  ],
+  [
+   "g"
+  ],
+  [
+   "h",
+   "i"
+  ],
+  [
+   "j"
+  ]
+ ],
+ "direction": [
+  "concerned, relatable; no smile",
+  "calm explainer, small head tilt on \"अक्सर\"",
+  "helpful and relaxed; faint smile when suggesting Gemini",
+  "serious, steady on the warning signs; faint smile only on the closing line"
+ ],
+ "groups": [
+  {
+   "id": "a",
+   "layout": "S",
+   "facts": [],
+   "key": [
+    "गरम"
+   ],
+   "text": "फोन तवे जैसा गरम हो रहा है?",
+   "say": "फोन तवे जैसा गरम हो रहा है?",
+   "visual": {
+    "type": "hook",
+    "big": "गरम!",
+    "sub": "फोन इतना गरम?",
+    "size": 200,
+    "tone": "warn",
+    "photo": "charge1",
+    "icon": "fire"
+   }
+  },
+  {
+   "id": "b",
+   "layout": "F",
+   "facts": [
+    "F1"
+   ],
+   "key": [
+    "ऐप"
+   ],
+   "text": "ज़रूरी नहीं कि फोन ख़राब हो।",
+   "say": "ज़रूरी नहीं कि फोन ख़राब हो।",
+   "visual": {
+    "type": "chip",
+    "text": "ख़राब? ज़रूरी नहीं",
+    "icon": "device-mobile"
+   }
+  },
+  {
+   "id": "c",
+   "layout": "S",
+   "facts": [
+    "F1"
+   ],
+   "key": [
+    "ऐप"
+   ],
+   "text": "अक्सर वजह कोई ऐप होती है, जो पीछे चलती रहती है।",
+   "say": "अक्सर वजह कोई ऐप होती है, जो पीछे चलती रहती है।",
+   "visual": {
+    "type": "stat",
+    "tag": "अक्सर वजह",
+    "value": "एक ऐप",
+    "label": "पीछे से भारी काम",
+    "note": "हर बार नहीं",
+    "photo": "charge3"
+   }
+  },
+  {
+   "id": "d",
+   "layout": "S",
+   "facts": [],
+   "key": [
+    "Battery"
+   ],
+   "text": "Settings में Battery खोलिए, देखिए कौन सबसे ज़्यादा खा रहा है।",
+   "say": "Settings में Battery खोलिए, देखिए कौन सबसे ज़्यादा खा रहा है।",
+   "visual": {
+    "type": "list",
+    "title": "ऐसे पकड़िए",
+    "items": [
+     "Settings खोलिए",
+     "Battery → app usage",
+     "सबसे ऊपर वाली ऐप देखिए"
+    ],
+    "mark": "num",
+    "icons": [
+     "gear-six",
+     "battery-charging",
+     "device-mobile"
+    ]
+   }
+  },
+  {
+   "id": "e",
+   "layout": "S",
+   "facts": [],
+   "key": [
+    "Gemini"
+   ],
+   "text": "समझ न आए तो Gemini से पूछिए।",
+   "say": "समझ न आए तो जेमिनी से पूछिए।",
+   "visual": {
+    "type": "ask",
+    "title": "Gemini से पूछिए",
+    "app": "Gemini",
+    "prompt": "मेरा फोन गरम हो रहा है। कौन सी ऐप वजह हो सकती है, और कैसे चेक करूँ?",
+    "logo": "google-gemini-icon",
+    "logo2": "android-icon"
+   }
+  },
+  {
+   "id": "f",
+   "layout": "G",
+   "facts": [],
+   "key": [
+    "स्क्रीनशॉट"
+   ],
+   "text": "बैटरी वाली स्क्रीन का स्क्रीनशॉट भी भेज सकते हैं।",
+   "say": "बैटरी वाली स्क्रीन का स्क्रीनशॉट भी भेज सकते हैं।",
+   "visual": {
+    "type": "demo",
+    "id": "gemini-heat",
+    "label": "Gemini से पूछने की असली screen recording",
+    "logo": "google-gemini-icon"
+   }
+  },
+  {
+   "id": "g",
+   "layout": "F",
+   "facts": [],
+   "key": [
+    "ऐप"
+   ],
+   "text": "भारी ऐप को बंद या अपडेट कीजिए।",
+   "say": "भारी ऐप को बंद या अपडेट कीजिए।",
+   "visual": {
+    "type": "chip",
+    "text": "बंद करें · update करें",
+    "icon": "gear-six"
+   }
+  },
+  {
+   "id": "h",
+   "layout": "S",
+   "facts": [
+    "F2"
+   ],
+   "key": [
+    "चार्जिंग",
+    "कवर"
+   ],
+   "text": "अभी के लिए चार्जिंग हटाइए, कवर उतारिए, धूप से दूर रखिए।",
+   "say": "अभी के लिए चार्जिंग हटाइए, कवर उतारिए, धूप से दूर रखिए।",
+   "visual": {
+    "type": "list",
+    "title": "अभी क्या करें",
+    "items": [
+     "चार्जर निकालिए",
+     "कवर उतारिए",
+     "धूप और गर्मी से दूर"
+    ],
+    "photo": "charge2",
+    "icons": [
+     "plug",
+     "t-shirt",
+     "sun"
+    ]
+   }
+  },
+  {
+   "id": "i",
+   "layout": "G",
+   "facts": [
+    "F3"
+   ],
+   "key": [
+    "धुआँ",
+    "सर्विस"
+   ],
+   "text": "बैटरी फूली हो, धुआँ या जलने की बू हो, तो फ़ौरन सर्विस सेंटर।",
+   "say": "बैटरी फूली हो, धुआँ या जलने की बू हो, तो फ़ौरन सर्विस सेंटर।",
+   "visual": {
+    "type": "list",
+    "title": "⚠ खतरे के निशान",
+    "items": [
+     "बैटरी या फोन फूला हुआ",
+     "धुआँ",
+     "जलने की बू",
+     "→ इस्तेमाल बंद, service centre"
+    ],
+    "mark": "warn",
+    "icons": [
+     "battery-warning",
+     "fire",
+     "warning",
+     "shield-warning"
+    ]
+   }
+  },
+  {
+   "id": "j",
+   "layout": "S",
+   "facts": [],
+   "key": [
+    "सब्सक्राइब"
+   ],
+   "text": "लाइक, शेयर और सब्सक्राइब करें, nerdlogic.co को।",
+   "say": "लाइक, शेयर और सब्सक्राइब करें, नर्ड लॉजिक डॉट सी ओ को।",
+   "visual": {
+    "type": "cta",
+    "question": "आपका फोन कब गरम होता है?"
+   }
+  }
+ ]
+}

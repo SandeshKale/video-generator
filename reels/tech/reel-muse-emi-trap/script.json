@@ -1,0 +1,273 @@
+{
+ "lang": "hi",
+ "target_s": 39,
+ "chunks": [
+  [
+   "a",
+   "b"
+  ],
+  [
+   "c",
+   "d"
+  ],
+  [
+   "e",
+   "f",
+   "g"
+  ],
+  [
+   "h",
+   "i",
+   "j"
+  ]
+ ],
+ "breaths": [
+  [
+   "a",
+   "b"
+  ],
+  [
+   "c",
+   "d"
+  ],
+  [
+   "e",
+   "f"
+  ],
+  [
+   "g"
+  ],
+  [
+   "h",
+   "i"
+  ],
+  [
+   "j"
+  ]
+ ],
+ "direction": [
+  "curious, slightly teasing, one eyebrow raise on the price",
+  "serious and plain while the numbers add up; no smile",
+  "serious on RBI, then helpful with a faint smile",
+  "calm advice; composed, faint smile only on the closing line"
+ ],
+ "groups": [
+  {
+   "id": "a",
+   "layout": "S",
+   "facts": [
+    "F1"
+   ],
+   "key": [
+    "2,750"
+   ],
+   "text": "सिर्फ़ ₹2,750 महीना? सस्ता लगता है ना?",
+   "say": "सिर्फ़ सत्ताईस सौ पचास रुपये महीना? सस्ता लगता है ना?",
+   "visual": {
+    "type": "hook",
+    "big": "₹2,750",
+    "sub": "महीना… बस?",
+    "chip": "phone EMI",
+    "size": 190,
+    "photo": "shop1",
+    "icon": "device-mobile"
+   }
+  },
+  {
+   "id": "b",
+   "layout": "F",
+   "facts": [
+    "F1"
+   ],
+   "key": [
+    "12"
+   ],
+   "text": "रुकिए। इसे 12 से गुणा कीजिए।",
+   "say": "रुकिए। इसे बारह से गुणा कीजिए।",
+   "visual": {
+    "type": "chip",
+    "text": "× 12 महीने"
+   }
+  },
+  {
+   "id": "c",
+   "layout": "G",
+   "facts": [
+    "F1"
+   ],
+   "key": [
+    "33,000"
+   ],
+   "text": "बारह महीने में आप देते हैं ₹33,000।",
+   "say": "बारह महीने में आप देते हैं तैंतीस हज़ार रुपये।",
+   "visual": {
+    "type": "calc",
+    "title": "पूरा हिसाब",
+    "rows": [
+     [
+      "EMI",
+      "₹2,750"
+     ],
+     [
+      "महीने",
+      "× 12"
+     ],
+     [
+      "कुल",
+      "₹33,000",
+      true
+     ]
+    ],
+    "photo": "rupee2",
+    "icon": "calculator"
+   }
+  },
+  {
+   "id": "d",
+   "layout": "S",
+   "facts": [
+    "F2"
+   ],
+   "key": [
+    "₹3,000"
+   ],
+   "text": "फोन ₹30,000 का हो, तो करीब ₹3,000 ज़्यादा।",
+   "say": "फोन तीस हज़ार का हो, तो करीब तीन हज़ार रुपये ज़्यादा।",
+   "visual": {
+    "type": "calc",
+    "title": "example: करीब 18% सालाना",
+    "rows": [
+     [
+      "फोन का दाम",
+      "₹30,000"
+     ],
+     [
+      "ब्याज करीब",
+      "₹3,000",
+      true
+     ]
+    ],
+    "note": "ब्याज पर GST अलग",
+    "photo": "shop1",
+    "icon": "percent"
+   }
+  },
+  {
+   "id": "e",
+   "layout": "S",
+   "facts": [
+    "F4"
+   ],
+   "key": [
+    "RBI",
+    "2013"
+   ],
+   "text": "RBI ने 2013 में बैंकों से कहा था: ज़ीरो परसेंट ब्याज जैसी कोई चीज़ नहीं।",
+   "say": "आर बी आई ने दो हज़ार तेरह में बैंकों से कहा था, ज़ीरो परसेंट ब्याज जैसी कोई चीज़ नहीं।",
+   "visual": {
+    "type": "stat",
+    "tag": "RBI circular · Sept 2013",
+    "value": "0%?",
+    "label": "ऐसा कुछ होता ही नहीं",
+    "note": "बैंक EMI schemes के बारे में",
+    "photo": "rupee1"
+   }
+  },
+  {
+   "id": "f",
+   "layout": "S",
+   "facts": [
+    "F1",
+    "F5"
+   ],
+   "key": [
+    "Muse"
+   ],
+   "text": "ख़रीदने से पहले Muse से पूछिए।",
+   "say": "ख़रीदने से पहले म्यूज़ से पूछिए।",
+   "visual": {
+    "type": "ask",
+    "title": "WhatsApp पर Muse · 18+",
+    "app": "Muse",
+    "prompt": "₹2,750 × 12 की EMI पर कुल कितना दूँगा, असली ब्याज दर क्या है?",
+    "logo": "whatsapp-icon",
+    "logo2": "meta-icon"
+   }
+  },
+  {
+   "id": "g",
+   "layout": "G",
+   "facts": [],
+   "key": [
+    "ब्याज"
+   ],
+   "text": "कुल रक़म और ब्याज, दोनों साफ़ लिखवाइए।",
+   "say": "कुल रक़म और ब्याज, दोनों साफ़ लिखवाइए।",
+   "visual": {
+    "type": "demo",
+    "id": "muse-emi",
+    "label": "WhatsApp पर Muse से EMI का हिसाब पूछने की असली recording",
+    "logo": "whatsapp-icon"
+   }
+  },
+  {
+   "id": "h",
+   "layout": "S",
+   "facts": [
+    "F3"
+   ],
+   "key": [
+    "fee",
+    "GST"
+   ],
+   "text": "processing fee और ब्याज पर GST भी जोड़िए।",
+   "say": "प्रोसेसिंग फ़ीस और ब्याज पर जी एस टी भी जोड़िए।",
+   "visual": {
+    "type": "list",
+    "title": "EMI से पहले पूछिए",
+    "items": [
+     "कुल कितना दूँगा?",
+     "ब्याज दर सालाना?",
+     "processing fee?",
+     "ब्याज पर GST?"
+    ],
+    "mark": "num",
+    "icons": [
+     "currency-inr",
+     "percent",
+     "receipt",
+     "bank"
+    ]
+   }
+  },
+  {
+   "id": "i",
+   "layout": "F",
+   "facts": [],
+   "key": [
+    "कुल"
+   ],
+   "text": "महीने की किस्त नहीं, कुल दाम देखिए।",
+   "say": "महीने की किस्त नहीं, कुल दाम देखिए।",
+   "visual": {
+    "type": "chip",
+    "text": "किस्त नहीं, कुल दाम",
+    "icon": "currency-inr"
+   }
+  },
+  {
+   "id": "j",
+   "layout": "S",
+   "facts": [],
+   "key": [
+    "सब्सक्राइब"
+   ],
+   "text": "लाइक, शेयर और सब्सक्राइब करें, nerdlogic.co को।",
+   "say": "लाइक, शेयर और सब्सक्राइब करें, नर्ड लॉजिक डॉट सी ओ को।",
+   "visual": {
+    "type": "cta",
+    "question": "आपकी कितनी EMI चल रही हैं?"
+   }
+  }
+ ]
+}

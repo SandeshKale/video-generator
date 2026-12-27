@@ -1,0 +1,90 @@
+{
+ "topic": "EMI का जाल (Muse)",
+ "compiled": "2026-12-27",
+ "verification": "brief+search: creator's summary of Qwen research plus web-search summaries; primary pages not opened",
+ "sources": [
+  {
+   "id": "RBI",
+   "name": "RBI circular, 17 Sep 2013",
+   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=8461"
+  },
+  {
+   "id": "MUSE",
+   "name": "TechCrunch, 15 Dec 2026: Muse in India, on WhatsApp",
+   "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/"
+  },
+  {
+   "id": "CALC",
+   "name": "Arithmetic in this repo (reducing-balance EMI formula)",
+   "url": "script.md"
+  },
+  {
+   "id": "BRIEF",
+   "name": "Creator's summary of the Qwen research (Qwen page not readable from the build sandbox)",
+   "url": "https://chat.qwen.ai/c/49e421b3-54d9-41a3-979d-c57f35f78804"
+  }
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "claim": "Rs 2,750 x 12 = Rs 33,000.",
+   "sources": [
+    "CALC"
+   ],
+   "numbers": [
+    "2,750",
+    "12",
+    "33,000"
+   ],
+   "estimate": false
+  },
+  {
+   "id": "F2",
+   "claim": "Example: Rs 30,000 borrowed for 12 months at about 18% a year (reducing balance) gives an EMI of about Rs 2,750; interest about Rs 3,000.",
+   "sources": [
+    "CALC",
+    "BRIEF"
+   ],
+   "numbers": [
+    "30,000",
+    "12",
+    "18",
+    "2,750",
+    "3,000"
+   ],
+   "estimate": true
+  },
+  {
+   "id": "F3",
+   "claim": "GST on the interest part is charged on top.",
+   "sources": [
+    "BRIEF"
+   ],
+   "numbers": [],
+   "estimate": false
+  },
+  {
+   "id": "F4",
+   "claim": "RBI circular, September 2013: the concept of zero percent interest is non-existent (said about bank EMI schemes).",
+   "sources": [
+    "RBI"
+   ],
+   "numbers": [
+    "2013",
+    "0%"
+   ],
+   "estimate": false
+  },
+  {
+   "id": "F5",
+   "claim": "Muse is available in India inside WhatsApp, for users 18 and over.",
+   "sources": [
+    "MUSE"
+   ],
+   "numbers": [
+    "18+"
+   ],
+   "estimate": false
+  }
+ ]
+}

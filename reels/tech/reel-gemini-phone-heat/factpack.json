@@ -1,0 +1,48 @@
+{
+ "topic": "फोन गरम (Gemini)",
+ "compiled": "2026-12-27",
+ "verification": "brief+search: creator's summary of Qwen research plus web-search summaries; primary pages not opened",
+ "sources": [
+  {
+   "id": "APPLE",
+   "name": "Apple Support: if your iPhone gets too hot or too cold (not opened in this build)",
+   "url": "https://support.apple.com/en-in/118431"
+  },
+  {
+   "id": "BRIEF",
+   "name": "Creator's summary of the Qwen research (Qwen page not readable from the build sandbox)",
+   "url": "https://chat.qwen.ai/c/49e421b3-54d9-41a3-979d-c57f35f78804"
+  }
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "claim": "Phone heating is often caused by an app working hard.",
+   "sources": [
+    "BRIEF"
+   ],
+   "numbers": [],
+   "estimate": false
+  },
+  {
+   "id": "F2",
+   "claim": "Basic safety: stop charging, remove the cover, move out of sun and heat.",
+   "sources": [
+    "APPLE",
+    "BRIEF"
+   ],
+   "numbers": [],
+   "estimate": false
+  },
+  {
+   "id": "F3",
+   "claim": "Swelling, smoke or a burning smell: stop using it and go to a service centre.",
+   "sources": [
+    "APPLE",
+    "BRIEF"
+   ],
+   "numbers": [],
+   "estimate": false
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "file": "reels/tech/reel-muse-emi-trap/reel.mp4",
+ "duration_s": 32.73,
+ "resolution": "1080x1920",
+ "fps": "30/1",
+ "video_codec": "h264",
+ "audio": "aac 48000 Hz",
+ "lufs": -14.3,
+ "true_peak_db": -1.9,
+ "clean_decode": true,
+ "captions": {
+  "burned_in": true,
+  "chunks": 23,
+  "words": 78,
+  "hidden_on_full_graphic_shots": true
+ },
+ "avatar": "PLACEHOLDER: exact photo, slow push-in",
+ "grok_chunks": 4,
+ "lip_sync": null,
+ "mix": {
+  "voice_over_music_db_median": 36.2,
+  "min": 17.7,
+  "words_timed_on_silence": 0
+ },
+ "shots": [
+  [
+   "a",
+   "S",
+   0
+  ],
+  [
+   "b",
+   "F",
+   2.96
+  ],
+  [
+   "c",
+   "G",
+   6.04
+  ],
+  [
+   "d",
+   "S",
+   8.6
+  ],
+  [
+   "e",
+   "S",
+   11.23
+  ],
+  [
+   "f",
+   "S",
+   17.1
+  ],
+  [
+   "g",
+   "G",
+   18.78
+  ],
+  [
+   "h",
+   "S",
+   22.3
+  ],
+  [
+   "i",
+   "F",
+   25.32
+  ],
+  [
+   "j",
+   "S",
+   27.88
+  ]
+ ],
+ "failed": []
+}

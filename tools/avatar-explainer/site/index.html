@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mukta;font-weight:700;src:url(fonts/mukta-devanagari-700-normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CFF,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF;font-display:block}
+@font-face{font-family:Mukta;font-weight:800;src:url(fonts/mukta-devanagari-800-normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CFF,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF;font-display:block}
+@font-face{font-family:Mukta;font-weight:700;src:url(fonts/mukta-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:block}
+@font-face{font-family:Mukta;font-weight:800;src:url(fonts/mukta-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:block}
 @font-face{font-family:Sora;font-weight:700;src:url(fonts/sora-latin-700-normal.woff2);font-display:block}
 @font-face{font-family:Sora;font-weight:800;src:url(fonts/sora-latin-800-normal.woff2);font-display:block}
 @font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2);font-display:block}
 @font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2);font-display:block}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg,#0C1420);color:#F1F5FA;font-family:Inter,sans-serif}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg,#0C1420);color:#F1F5FA;font-family:Inter,Mukta,sans-serif}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden}
 #host{position:absolute;left:0;width:1080px}
 #gfx{position:absolute;left:0;top:0;width:1080px;overflow:hidden}
@@ -13,11 +17,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg,#0C1420
 .scene{position:absolute;inset:0;display:none}
 .a{position:absolute}
 #cap{position:absolute;left:150px;width:768px;display:flex;justify-content:center}
-#pill{max-width:768px;text-align:center;font:800 50px/1.22 Sora;padding:20px 34px;border-radius:40px}
+#pill{max-width:768px;text-align:center;font:800 50px/1.3 Sora,Mukta;padding:20px 34px;border-radius:40px}
 #pill.on{background:#0E1420F2;border:2px solid #ffffff1f}
 #pill span{color:#7C8798}#pill span.s{color:#F1F5FA}#pill span.k.s{color:var(--acc)}#pill span.k{color:#3f7d66}
 #step{position:absolute;left:150px;width:768px;top:1330px;display:none;justify-content:center}
-#step div{display:flex;align-items:center;gap:30px;background:#0E1420F2;border:2px solid #ffffff22;border-radius:30px;padding:28px 50px;font:800 62px Sora}
+#step div{display:flex;align-items:center;gap:30px;background:#0E1420F2;border:2px solid #ffffff22;border-radius:30px;padding:28px 50px;font:800 62px Sora,Mukta}
 #step b{color:var(--acc);font-size:96px}
 #tag{position:absolute;right:170px;top:1500px;font:500 24px Inter;color:#ffffffb0;background:#0008;padding:6px 14px;border-radius:8px}
 </style></head><body><div id="stage">

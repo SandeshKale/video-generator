@@ -1,0 +1,72 @@
+{
+ "topic": "बिजली बिल (Muse on WhatsApp)",
+ "compiled": "2026-12-27",
+ "verification": "brief+search: creator's summary of Qwen research plus web-search summaries; primary pages not opened",
+ "sources": [
+  {
+   "id": "BEE",
+   "name": "PIB, Ministry of Power: BEE 24 degree default",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1537124"
+  },
+  {
+   "id": "MUSE",
+   "name": "TechCrunch, 15 Dec 2026: Muse in India, on WhatsApp",
+   "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/"
+  },
+  {
+   "id": "BRIEF",
+   "name": "Creator's summary of the Qwen research (Qwen page not readable from the build sandbox)",
+   "url": "https://chat.qwen.ai/c/49e421b3-54d9-41a3-979d-c57f35f78804"
+  }
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "claim": "Each 1°C higher AC setting saves about 6% of the AC electricity (BEE).",
+   "sources": [
+    "BEE"
+   ],
+   "numbers": [
+    "1",
+    "6"
+   ],
+   "estimate": false
+  },
+  {
+   "id": "F2",
+   "claim": "Raising 18°C to 24°C and using a fan: about 30% less AC electricity. Estimate.",
+   "sources": [
+    "BRIEF"
+   ],
+   "numbers": [
+    "18",
+    "24",
+    "30"
+   ],
+   "estimate": true
+  },
+  {
+   "id": "F3",
+   "claim": "For a home running AC daily this can be about Rs 500-600 a month. Estimate; depends on unit, hours and tariff.",
+   "sources": [
+    "BRIEF"
+   ],
+   "numbers": [
+    "500",
+    "600"
+   ],
+   "estimate": true
+  },
+  {
+   "id": "F4",
+   "claim": "Muse is available in India inside WhatsApp, for users 18 and over.",
+   "sources": [
+    "MUSE"
+   ],
+   "numbers": [
+    "18+"
+   ],
+   "estimate": false
+  }
+ ]
+}

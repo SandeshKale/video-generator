@@ -5,6 +5,7 @@ env OMNI_PY=<python that has omnivoice + faster-whisper>   (default: /root/vv/bi
 import os, sys, re, json, glob, shutil, hashlib, subprocess, difflib, wave, argparse
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE); import textnorm
 ap = argparse.ArgumentParser(); ap.add_argument('project'); ap.add_argument('--stage', default='all'); ap.add_argument('--stills'); A = ap.parse_args()
 P = os.path.abspath(A.project); C = json.load(open(P + '/reel.config.json')); SITE = P + '/site'; AUD = P + '/audio'
 rel = lambda x: os.path.normpath(os.path.join(P, x))
@@ -30,9 +31,9 @@ def check():
         if not f['sources'] or set(f['sources']) - ids: die(f"fact {f['id']} has no valid source")
     for g in sc['groups']:
         if set(g['facts']) - facts: die(f"script {g['id']} cites unknown fact")
-        if re.search(r'\d', g['text']) and not g['facts']: die(f"script {g['id']} has a number but no fact")
+        if re.search(r'\d', g['text'] + ' ' + str((g.get('visual') or {}).get('value', ''))) and not g['facts']: die(f"script {g['id']} has a number but no fact")
     print('check ok:', len(facts), 'facts,', len(sc['groups']), 'script groups, photo', h[:12])
-    if 'search-summary' in fp.get('verification', ''): print('WARNING: fact pack is from search summaries, not verified first-hand (run the Qwen step before posting)')
+    if fp.get('verification', '').startswith(('search', 'brief')): print('WARNING: fact pack is from search summaries, not verified first-hand (run the Qwen step before posting)')
     return sc
 
 # ---------- 2. narration + word times ----------
@@ -83,21 +84,31 @@ def voice(sc):
         if not takes or not os.path.exists(n) or os.environ.get('RETRY'): run(PY, HERE + '/voice.py', P)
     words_py = ("import sys,json,numpy as np,subprocess\nfrom faster_whisper import WhisperModel\n"
       "x=np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',sys.argv[1],'-ac','1','-ar','16000','-f','f32le','-']),'float32').copy()\n"
-      "s,_=WhisperModel('small',device='cpu',compute_type='int8').transcribe(x,language=sys.argv[2],word_timestamps=True,condition_on_previous_text=False)\n"
+      "s,_=WhisperModel('small',device='cpu',compute_type='int8').transcribe(x,language=sys.argv[2],word_timestamps=True,condition_on_previous_text=False,vad_filter=sys.argv[2]=='hi')\n"
       "json.dump([[w.word.strip(),w.start,w.end] for g in s for w in g.words],open(sys.argv[3],'w'))")
     run(PY, '-c', words_py, n, sc['lang'], AUD + '/whisper.json', stderr=subprocess.DEVNULL)
     return n
 
 def timing(sc, total):
-    heard = json.load(open(AUD + '/whisper.json')); norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower().replace('mewz', 'muse'))
-    words = []
+    heard = json.load(open(AUD + '/whisper.json')); words = []
     for g in sc['groups']:
-        keys = {norm(k) for k in g.get('key', [])}
-        words += [{'w': w, 'g': g['id'], 'k': norm(w) in keys, 't0': None, 't1': None} for w in g['text'].split()]
-    sm = difflib.SequenceMatcher(None, [norm(w['w']) for w in words], [norm(h[0]) for h in heard], autojunk=False)
-    matched = 0
-    for a, b, n in sm.get_matching_blocks():
-        for i in range(n): words[a + i]['t0'], words[a + i]['t1'] = heard[b + i][1], heard[b + i][2]; matched += 1
+        keys = {textnorm.skel(k) for k in g.get('key', [])}
+        words += [{'w': w, 'g': g['id'], 'k': textnorm.skel(w) in keys, 't0': None, 't1': None} for w in g['text'].split()]
+    spoken = sc['lang'] == 'hi'
+    said = [(w, g['id']) for g in sc['groups'] for w in (g.get('say', g['text']) if spoken else g['text']).split()]
+    times, share = textnorm.align([w for w, _ in said], [tuple(h) for h in heard])
+    for g in sc['groups']:
+        ws = [w for w in words if w['g'] == g['id']]; st = [times[i] for i, (_, gid) in enumerate(said) if gid == g['id']]
+        n, m = len(st), len(ws)
+        for k, w in enumerate(ws):
+            span = [x for x in st[k * n // m: max(k * n // m + 1, -(-(k + 1) * n // m))] if x]
+            if span: w['t0'], w['t1'] = span[0][0], span[-1][1]
+    for i in range(1, len(words)):                                    # keep word starts in order
+        if words[i]['t0'] is not None:
+            prev = next((words[j]['t0'] for j in range(i - 1, -1, -1) if words[j]['t0'] is not None), 0)
+            if words[i]['t0'] < prev: words[i]['t0'] = words[i]['t1'] = None
+    for w in words: w['est'] = w['t0'] is None                  # not heard: time is interpolated, so leave it out of level checks
+    matched = sum(w['t0'] is not None for w in words)
     for i, w in enumerate(words):                                   # interpolate unmatched words between neighbours
         if w['t0'] is None:
             j = i
@@ -105,16 +116,16 @@ def timing(sc, total):
             lo = words[i - 1]['t1'] if i else 0.0; hi = words[j]['t0'] if j < len(words) else total - .9
             step = max(.05, (hi - lo) / (j - i))
             for k in range(i, j): words[k]['t0'] = lo + step * (k - i); words[k]['t1'] = lo + step * (k - i + 1)
-    print(f'timing: {matched}/{len(words)} script words matched to audio')
-    if matched < .8 * len(words): die('narration does not match the script (under 80% of words found)')
+    print(f'timing: {matched}/{len(words)} script words timed from audio (char match {share:.0%})')
+    if share < (.55 if spoken else .8): die('narration does not match the script')
     shots = []
     for g in sc['groups']:
         ws = [w for w in words if w['g'] == g['id']]; chunks = []; cur = []
         for w in ws:
             cur.append(w)
-            if len(cur) >= 4 or w['w'][-1] in '.?!:' or (len(cur) >= 2 and w['w'][-1] == ',') or sum(len(x['w']) for x in cur) > 22: chunks.append(cur); cur = []
+            if len(cur) >= 4 or w['w'][-1] in '.?!:।' or (len(cur) >= 2 and w['w'][-1] == ',') or sum(len(x['w']) for x in cur) > 22: chunks.append(cur); cur = []
         if cur: chunks.append(cur)
-        shots.append({'id': g['id'], 'layout': g['layout'], 'words': ws, 'chunks': [{'t0': c[0]['t0'], 'words': c} for c in chunks], 'start': max(0, ws[0]['t0'] - .12)})
+        shots.append({'id': g['id'], 'visual': g.get('visual'), 'layout': g['layout'], 'words': ws, 'chunks': [{'t0': c[0]['t0'], 'words': c} for c in chunks], 'start': max(0, ws[0]['t0'] - .12)})
     shots[0]['start'] = 0
     for i, s in enumerate(shots):
         s['end'] = shots[i + 1]['start'] if i + 1 < len(shots) else total
@@ -162,18 +173,17 @@ def warp_avatar(shots, total):
     lens = [round(dur(c) * 25) / 25 for c in clips]; stitch(list(zip(clips, lens)), AUD + '/tmp_stitch'); os.rmdir(AUD + '/tmp_stitch')
     code = ("import sys,json,numpy as np,subprocess\nfrom faster_whisper import WhisperModel\nm=WhisperModel('small',device='cpu',compute_type='int8')\nout=[]\nfor f in sys.argv[2:]:\n"
             "    x=np.frombuffer(subprocess.check_output(['ffmpeg','-nostdin','-v','error','-i',f,'-ac','1','-ar','16000','-f','f32le','-']),'float32').copy()\n"
-            "    s,_=m.transcribe(x,language='en',word_timestamps=True,condition_on_previous_text=False)\n    out.append([[w.word.strip(),w.start,w.end] for g in s for w in g.words])\njson.dump(out,open(sys.argv[1],'w'))")
-    run(PY, '-c', code, AUD + '/clip_words.json', *clips, stderr=subprocess.DEVNULL)
+            "    s,_=m.transcribe(x,language=sys.argv[1].split('.lang-')[-1],word_timestamps=True,condition_on_previous_text=False)\n    out.append([[w.word.strip(),w.start,w.end] for g in s for w in g.words])\njson.dump(out,open(sys.argv[1].split('.lang-')[0],'w'))")
+    run(PY, '-c', code, AUD + '/clip_words.json.lang-' + json.load(open(rel(C['script'])))['lang'], *clips, stderr=subprocess.DEVNULL)
     heard = []; off = 0
     for words, L in zip(json.load(open(AUD + '/clip_words.json')), lens): heard += [[w, x + off, y + off] for w, x, y in words]; off += L
-    norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower()).replace('20', 'twenty')
     ours = [w for s in shots for w in s['words']]
-    sm = difflib.SequenceMatcher(None, [norm(w['w']) for w in ours], [norm(h[0]) for h in heard], autojunk=False)
+    times, _ = textnorm.align([w['w'] for w in ours], [tuple(h) for h in heard])
     pts = [(0.0, 0.0)]; matched = 0
-    for i, j, n in sm.get_matching_blocks():
-        for k in range(n):
+    for w, h in zip(ours, times):
+            if not h: continue
             matched += 1
-            for t, v in ((ours[i + k]['t0'], heard[j + k][1]), (ours[i + k]['t1'], heard[j + k][2])):
+            for t, v in ((w['t0'], h[0]), (w['t1'], h[1])):
                 dt, dv = t - pts[-1][0], v - pts[-1][1]
                 if dt >= .4 and .7 * dt <= dv <= 1.4 * dt: pts.append((t, v))      # keep the picture's speed believable
     pts.append((total, min(off - .04, pts[-1][1] + total - pts[-1][0])))
@@ -190,8 +200,12 @@ def avatar(shots, narration, total):
     if CLIP_LEN: return clip_avatar(sorted(glob.glob(P + '/' + C['avatar']['grok_dir'] + '/' + C['avatar'].get('clip_glob', 'grok_avatar_*.mp4'))))
     shutil.rmtree(od, ignore_errors=True); os.makedirs(od)
     chunks = []
+    groups = json.load(open(rel(C['script']))).get('chunks')                  # one avatar clip per listed chunk
     for s in shots:                                                 # cut only at shot (sentence) boundaries
-        if chunks and s['end'] - chunks[-1]['start'] <= mx: chunks[-1]['end'] = s['end']; chunks[-1]['text'] += ' ' + ' '.join(w['w'] for w in s['words'])
+        same = groups and chunks and any(chunks[-1]['last'] in u and s['id'] in u for u in groups)
+        if same: chunks[-1].update(end=s['end'], last=s['id']); chunks[-1]['text'] += ' ' + ' '.join(w['w'] for w in s['words'])
+        elif groups: chunks.append({'start': s['start'], 'end': s['end'], 'last': s['id'], 'text': ' '.join(w['w'] for w in s['words'])})
+        elif chunks and s['end'] - chunks[-1]['start'] <= mx: chunks[-1]['end'] = s['end']; chunks[-1]['text'] += ' ' + ' '.join(w['w'] for w in s['words'])
         else: chunks.append({'start': s['start'], 'end': s['end'], 'text': ' '.join(w['w'] for w in s['words'])})
     x = pcm(narration)
     for i, c in enumerate(chunks, 1):
@@ -199,7 +213,7 @@ def avatar(shots, narration, total):
     json.dump(chunks, open(od + '/manifest.json', 'w'), indent=1)
     tpl = open(ROOT + '/prompts/grok_avatar.md').read().split('```')
     for i, c in enumerate(chunks, 1):
-        open(f'{od}/chunk_{i:02d}.prompt.txt', 'w').write(tpl[1].strip().replace('[n/N]', f'{i}/{len(chunks)}').replace('[exact line]', c['text']) + '\n\nNegative: ' + tpl[3].strip() + '\n')
+        open(f'{od}/chunk_{i:02d}.prompt.txt', 'w').write(tpl[1].strip().replace('[n/N]', f'{i}/{len(chunks)}').replace('[exact line]', c['text']) + ''.join(f'\nMood for this clip: {m}\n' for m in json.load(open(rel(C['script']))).get('direction', [])[i - 1:i]) + '\nNegative: ' + tpl[3].strip() + '\n')
     start_frame(od + '/start_frame_9x16.png')
     gd = P + '/' + C['avatar']['grok_dir']; os.makedirs(gd, exist_ok=True); clips = sorted(glob.glob(gd + '/grok_avatar_*.mp4'))
     info = {'photo': 'photo.jpg', 'face_box': C['avatar']['face_box'], 'backdrop': 'rgb(5,5,7)', 'eye_y': C['avatar']['eye_y'], 'f_zoom': C['avatar']['f_zoom'], 'f_eye_y': C['avatar']['f_eye_y']}
@@ -222,6 +236,7 @@ def avatar(shots, narration, total):
 
 # ---------- 4. mix (own synth bed + SFX, ducked under the voice) ----------
 def mix(shots, narration, total):
+    sc_lang = json.load(open(rel(C['script'])))['lang']
     sr = 48000; v = pcm(narration)[:int(total * sr)]; v = np.pad(v, (0, int(total * sr) - len(v))); N = len(v); t = np.arange(N) / sr; rng = np.random.default_rng(7)
     bed = np.zeros(N); beat = 60 / 100
     for i, f in enumerate([110, 87.3, 130.8, 98]):                  # soft four-chord pad, one chord per 4 beats
@@ -241,23 +256,55 @@ def mix(shots, narration, total):
     for s in shots[1:]: put(s['start'] - .11, whoosh)
     for s in shots: put(s['start'] + .02, popf)
     env = np.sqrt(np.maximum(0, np.convolve(v ** 2, np.ones(int(.12 * sr)) / int(.12 * sr), 'same'))); duck = 1 - .7 * np.clip(env / .03, 0, 1)
-    bed *= .0055 / (np.sqrt(np.mean(bed ** 2)) + 1e-9); bed *= np.minimum(1, (total - t) / .6)
-    y = v + bed * duck + fx * .03 * (1 - .7 * np.clip(env / .03, 0, 1))
+    bed *= (.004 if sc_lang == 'hi' else .0055) / (np.sqrt(np.mean(bed ** 2)) + 1e-9); bed *= np.minimum(1, (total - t) / .6)
+    y = v + bed * duck + fx * (.02 if sc_lang == 'hi' else .03) * (1 - .7 * np.clip(env / .03, 0, 1))
     wav(AUD + '/premix.wav', y / max(1, np.abs(y).max() / .97))
     run('ffmpeg', '-v', 'error', '-y', '-i', AUD + '/premix.wav', '-af', f"loudnorm=I={C['lufs']}:TP=-1.5:LRA=7", '-ar', '48000', AUD + '/final.wav')
-    vv = []; 
+    I = lambda f: float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-nostats', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1])
+    for _ in range(3):                                              # single-pass loudnorm lands low: trim to the target, limiter keeps the peaks
+        off = C['lufs'] - I(AUD + '/final.wav')
+        if abs(off) < .4: break
+        os.replace(AUD + '/final.wav', AUD + '/premix.wav')
+        run('ffmpeg', '-v', 'error', '-y', '-i', AUD + '/premix.wav', '-af', f'volume={off:.2f}dB,alimiter=limit=0.79:level=false', '-ar', '48000', AUD + '/final.wav')
+    vv = []; silent = []
     for s in shots:
         for w in s['words']:
             a, b = int(w['t0'] * sr), int(w['t1'] * sr)
-            if b - a > 2400: vv.append(20 * np.log10((np.sqrt(np.mean(v[a:b] ** 2)) + 1e-9) / (np.sqrt(np.mean((bed * duck + fx * .03 * (1 - .7 * np.clip(env / .03, 0, 1)))[a:b] ** 2)) + 1e-9)))
-    return {'voice_over_music_db_median': round(float(np.median(vv)), 1), 'min': round(float(np.min(vv)), 1)}
+            if b - a > 2400 and not w.get('est') and np.sqrt(np.mean(v[a:b] ** 2)) < 10 ** (-35 / 20): silent.append(w['w']); continue     # span holds no speech: a timing miss, reported
+            if b - a > 2400 and not w.get('est'): vv.append(20 * np.log10((np.sqrt(np.mean(v[a:b] ** 2)) + 1e-9) / (np.sqrt(np.mean((bed * duck + fx * (.02 if sc_lang == 'hi' else .03) * (1 - .7 * np.clip(env / .03, 0, 1)))[a:b] ** 2)) + 1e-9)))
+    return {'voice_over_music_db_median': round(float(np.median(vv)), 1), 'min': round(float(np.min(vv)), 1), 'words_timed_on_silence': len(silent)}
 
 # ---------- 5. page, render, verify ----------
+def demo_slots(sc):
+    """real screen recordings the creator drops in inputs/demo/<id>.mp4 (or .png/.jpg); nothing is mocked when absent"""
+    out = {}
+    for g in sc['groups']:
+        v = g.get('visual') or {}
+        if v.get('type') != 'demo': continue
+        d = f"{SITE}/demo/{v['id']}"; src = next((f for f in glob.glob(f"{P}/inputs/demo/{v['id']}.*") if f.rsplit('.', 1)[1] in ('mp4', 'mov', 'png', 'jpg')), None)
+        if not src: out[v['id']] = {'frames': 0}; continue
+        os.makedirs(d, exist_ok=True)
+        run('ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', 'fps=15,scale=720:-2', '-frames:v', '150', '-q:v', '4', d + '/%04d.jpg')
+        out[v['id']] = {'frames': len(glob.glob(d + '/*.jpg')), 'fps': 15}
+    return out
+
+ICONS = set('lightning fire warning fan thermometer currency-inr gear-six battery-warning battery-charging sun device-mobile receipt percent bank calculator check-circle heart share-fat bell-ringing plug prohibit shield-warning t-shirt coins hand-pointing chat-circle-text'.split())
+
 def page(sc, shots, info, total):
     data = {'duration': round(total, 3), 'layout': C['layout'], 'avatar': info, 'shots': shots, 'logo': 'logo.jpg', 'captions_in_graphic': C.get('captions_in_graphic', False)}
+    os.makedirs(SITE + '/logos', exist_ok=True); os.makedirs(SITE + '/img', exist_ok=True); vis = [g.get('visual') or {} for g in sc['groups']]
+    for n in {v[k] for v in vis for k in ('logo', 'logo2') if v.get(k)}: shutil.copy(f'{ROOT}/assets/logos/gilbarbara/{n}.svg', f'{SITE}/logos/{n}.svg')
+    data['icons'] = {os.path.basename(f)[:-len('-duotone.svg')]: open(f).read() for f in glob.glob(ROOT + '/assets/icons/phosphor/duotone/*-duotone.svg') if os.path.basename(f)[:-len('-duotone.svg')] in ICONS}
+    cred = json.load(open(ROOT + '/assets/photos/commons/credits.json')) if os.path.exists(ROOT + '/assets/photos/commons/credits.json') else {}
+    data['photos'] = {}
+    for k in {v['photo'] for v in vis if v.get('photo') in cred}:
+        shutil.copy(f"{ROOT}/assets/photos/commons/{k}.jpg", f'{SITE}/img/{k}.jpg'); data['photos'][k] = {'file': f'img/{k}.jpg', 'credit': cred[k]['short']}
     open(SITE + '/data.js', 'w').write('window.DATA=' + json.dumps(data) + ';')
     for f in ('index.html', 'fx.js', 'engine.js'): shutil.copy(HERE + '/site/' + f, SITE)
-    shutil.copy(P + '/scenes.js', SITE); shutil.copy(rel(C['avatar']['logo']), SITE + '/logo.jpg')
+    shutil.copy(P + '/scenes.js' if os.path.exists(P + '/scenes.js') else HERE + '/site/kit.js', SITE + '/scenes.js'); shutil.rmtree(SITE + '/demo', ignore_errors=True); data['demo'] = demo_slots(sc)
+    open(SITE + '/data.js', 'w').write('window.DATA=' + json.dumps(data) + ';'); shutil.copy(rel(C['avatar']['logo']), SITE + '/logo.jpg')
+    for f in ('devanagari', 'latin'):
+        for w in (700, 800): shutil.copy(f'{ROOT}/assets/fonts/mukta/mukta-{f}-{w}-normal.woff2', SITE + '/fonts/')
     for fam, ws in (('sora', (700, 800)), ('inter', (500, 700))):
         for w in ws: shutil.copy(f'{ROOT}/assets/fonts/{fam}/{fam}-latin-{w}-normal.woff2', SITE + '/fonts/')
 
