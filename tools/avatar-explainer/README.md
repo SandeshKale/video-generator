@@ -49,3 +49,7 @@ OmniVoice clone, `num_step` 32, speed 1.0 and slower when a take exceeds 3.6 wor
 If a project has no `scenes.js`, `site/kit.js` draws each shot from its storyboard `visual` (hook, stat, thermo, calc, ask, demo, list, chip, cta; optional `logo`, `photo`, `icon`).
 `script.json` also takes `say` (spoken Devanagari), `chunks` (one avatar clip each) and `direction` (mood per clip). Real recordings go in `inputs/demo/<id>.mp4`.
 Photos: `assets/photos/commons/` with `credits.json`. Covers: `bun tools/avatar-explainer/covers.mjs`. QC: `python3 tools/avatar-explainer/qc.py <project>` writes `qc.json`.
+
+### Presenter clips: green screen and cut-out
+Start every Grok clip from `prompts/grok_start_frame_9x16_green.png` (your own photo on chroma green, #00B140). With `"matte": true` in the reel's avatar config, `matte.py` places the presenter on one teal backdrop: green clips are colour-keyed with despill, older non-green clips are cut out with the u2net human model. Results are cached in `inputs/grok_matted/` (not committed; raw clips are listed in `inputs/grok/SOURCES.json`).
+With `"audio": "narration"` each clip is retimed against its own narration chunk; the build fails if a clip gets fewer than 3 word anchors. Clips that speak much slower than the narration are sped up to match (see `lip_sync.per_clip[].pace` in verify.json).

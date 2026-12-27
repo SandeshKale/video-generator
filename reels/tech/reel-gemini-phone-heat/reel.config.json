@@ -18,11 +18,14 @@
   "chunk_max_s": 10,
   "logo": "../../../assets/brand/nerdlogic-profile.jpg",
   "eye_y": 0.58,
-  "f_zoom": 1.35,
+  "f_zoom": 1.2,
   "f_eye_y": 740,
-  "clip_eye_y": 0.695,
+  "clip_eye_y": 0.637,
   "s_zoom": 1.14,
-  "s_eye_y": 1350
+  "s_eye_y": 1350,
+  "matte": true,
+  "matte_python": "/root/vv/bin/python",
+  "backdrop": "rgb(4,30,35)"
  },
  "voice": {
   "name": "omnivoice-indian-hindi",

@@ -13,4 +13,8 @@
 - PIB, Ministry of Power: BEE 24 degree default: https://pib.gov.in/PressReleasePage.aspx?PRID=1537124
 - TechCrunch, 15 Dec 2026: Muse in India, on WhatsApp: https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/
 
-Photo: "Electricity meter in India" by GautamSudhanshu, CC BY-SA 4.0 (Wikimedia Commons), cropped and tinted.
+
+## Photo credits (Wikimedia Commons; paste with the caption)
+- GautamSudhanshu, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Electricity_meter_in_India.jpg
+- Jorge Royan, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:India_-_Kolkata_electricity_meters_-_3832.jpg
+- Balaji Kasirajan, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Electricity_meters_in_India.JPG

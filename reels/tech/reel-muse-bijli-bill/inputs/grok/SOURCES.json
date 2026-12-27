@@ -1,0 +1,26 @@
+{
+ "drive_folder": "https://drive.google.com/drive/folders/1dfEdg0xf17tDI9EPDW1AtL3OmjpWr9AF",
+ "note": "clips are not committed (too large); re-download from the folder",
+ "clips": [
+  {
+   "clip": "grok_avatar_01.mp4",
+   "drive_name": "grok_avatar_01-reroll.mp4",
+   "sha256": "e292c535999048be1c3895d6a80303b82868aa8974286c9c8bd39d260e9ee861"
+  },
+  {
+   "clip": "grok_avatar_02.mp4",
+   "drive_name": "grok_avatar_02.mp4",
+   "sha256": "b57e27e990324e5fd9b680f5af42721cd0b92e3fb865e7afb1905d5bc77e5f97"
+  },
+  {
+   "clip": "grok_avatar_03.mp4",
+   "drive_name": "grok_avatar_03.mp4",
+   "sha256": "5796959bb6dfe87cfeae58d8f832900d808c850d0a7dc31ba760e98ecb75fee1"
+  },
+  {
+   "clip": "grok_avatar_04.mp4",
+   "drive_name": "grok_avatar_04.mp4",
+   "sha256": "5951722a5ee48b312ce044c9494354d79a58db97dc2bac1b4a244df0bbd3987e"
+  }
+ ]
+}

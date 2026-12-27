@@ -135,14 +135,8 @@ def timing(sc, total):
 
 # ---------- 3. avatar: Grok packet + ingest ----------
 def start_frame(out):
-    """exact photo, pixels untouched apart from uniform scaling, on a 9:16 canvas of its own backdrop colour with the eyes at 58 %"""
-    from PIL import Image
-    im = Image.open(rel(C['avatar']['photo'])).convert('RGB'); fb = C['avatar']['face_box']
-    k = 420 / ((fb[2] - fb[0]) * im.width); im2 = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
-    eye = (fb[1] + (fb[3] - fb[1]) * .42) * im2.height; cx = (fb[0] + fb[2]) / 2 * im2.width
-    cv = Image.new('RGB', (1080, 1920), im.getpixel((8, 8))); from PIL import ImageDraw, ImageFilter
-    m = Image.new('L', im2.size, 0); ImageDraw.Draw(m).rectangle([70, 70, im2.width - 70, im2.height + 200], fill=255)   # feather only the outer backdrop edge
-    cv.paste(im2, (round(540 - cx), round(.58 * 1920 - eye)), m.filter(ImageFilter.GaussianBlur(30))); cv.save(out)
+    """the creator's exact photo pixels on chroma green (9:16), so later clips key cleanly around the hair"""
+    run(C['avatar'].get('matte_python', PY), os.path.join(HERE, 'matte.py'), '--green-frame', rel(C['avatar']['photo']), ','.join(map(str, C['avatar']['face_box'])), out)
 
 def stitch(items, od, fps=25, segs=None):
     """items = [(clip path, seconds)] -> site/host.webm; segs = {clip name: [[first, end) frames to keep]}"""
@@ -170,28 +164,52 @@ def warp_avatar(shots, total):
     clips = sorted(glob.glob(P + '/' + a['grok_dir'] + '/grok_avatar_*.mp4'))
     want = [c['clip'] for c in mf]; have = [os.path.basename(c) for c in clips]
     if have != want: die(f'Grok clips incomplete: need {want}, found {have}')
+    if a.get('matte'):                                              # cut-out versions on one backdrop (matte.py, cached)
+        if subprocess.run([a.get('matte_python', PY), os.path.join(os.path.dirname(os.path.abspath(__file__)), 'matte.py'), P]).returncode: die('matting failed')
+        clips = [P + '/inputs/grok_matted/' + os.path.basename(c) for c in clips]
     lens = [round(dur(c) * 25) / 25 for c in clips]; stitch(list(zip(clips, lens)), AUD + '/tmp_stitch'); os.rmdir(AUD + '/tmp_stitch')
     code = ("import sys,json,numpy as np,subprocess\nfrom faster_whisper import WhisperModel\nm=WhisperModel('small',device='cpu',compute_type='int8')\nout=[]\nfor f in sys.argv[2:]:\n"
             "    x=np.frombuffer(subprocess.check_output(['ffmpeg','-nostdin','-v','error','-i',f,'-ac','1','-ar','16000','-f','f32le','-']),'float32').copy()\n"
             "    s,_=m.transcribe(x,language=sys.argv[1].split('.lang-')[-1],word_timestamps=True,condition_on_previous_text=False)\n    out.append([[w.word.strip(),w.start,w.end] for g in s for w in g.words])\njson.dump(out,open(sys.argv[1].split('.lang-')[0],'w'))")
     run(PY, '-c', code, AUD + '/clip_words.json.lang-' + json.load(open(rel(C['script'])))['lang'], *clips, stderr=subprocess.DEVNULL)
-    heard = []; off = 0
-    for words, L in zip(json.load(open(AUD + '/clip_words.json')), lens): heard += [[w, x + off, y + off] for w, x, y in words]; off += L
+    # one clip per narration chunk: each is retimed inside its own span, so drift never carries over
     ours = [w for s in shots for w in s['words']]
-    times, _ = textnorm.align([w['w'] for w in ours], [tuple(h) for h in heard])
-    pts = [(0.0, 0.0)]; matched = 0
-    for w, h in zip(ours, times):
+    pts = []; rates = []; matched = 0; per = []; off = 0.0
+    for i, (words, L, c) in enumerate(zip(json.load(open(AUD + '/clip_words.json')), lens, mf)):
+        t0, t1 = c['start'], (total if i == len(mf) - 1 else c['end'])
+        mine = [w for w in ours if t0 - .02 <= w['t0'] < t1 - .02]
+        if not mine or not words: die(f"{c['clip']}: no words to align")
+        times, _ = textnorm.align([w['w'] for w in mine], [tuple(h) for h in words])
+        a0, a1 = mine[0]['t0'], mine[-1]['t1']; v0, v1 = words[0][1], min(words[-1][2], L - .08)
+        r = (v1 - v0) / max(.1, a1 - a0)                              # how much slower the clip speaks than the narration
+        p = [(a0, v0)]; n = 0
+        for w, h in zip(mine, times):
             if not h: continue
-            matched += 1
+            n += 1
             for t, v in ((w['t0'], h[0]), (w['t1'], h[1])):
-                dt, dv = t - pts[-1][0], v - pts[-1][1]
-                if dt >= .4 and .7 * dt <= dv <= 1.4 * dt: pts.append((t, v))      # keep the picture's speed believable
-    pts.append((total, min(off - .04, pts[-1][1] + total - pts[-1][0])))
-    rates = [(b[1] - a_[1]) / (b[0] - a_[0]) for a_, b in zip(pts, pts[1:]) if b[0] > a_[0]]
-    sync = {'words_matched': f'{matched}/{len(ours)}', 'anchors': len(pts), 'video_speed_min': round(min(rates), 2), 'video_speed_max': round(max(rates), 2)}
+                dt, dv = t - p[-1][0], v - p[-1][1]
+                if dt >= .35 and a1 - t >= .25 and .6 * r * dt <= dv <= 1.6 * r * dt and v <= v1: p.append((t, v))
+        matched += n
+        if a1 > p[-1][0] and v1 > p[-1][1]: p.append((a1, v1))
+        n_anchor = len(p)
+        p = [(t0, max(0.0, v0 - (a0 - t0) * r))] + [q for q in p if q[0] > t0 + 1e-3]
+        p.append((t1 - .001, min(L - .05, p[-1][1] + (t1 - .001 - p[-1][0]))))
+        # word anchors alone make the picture lurch: average the map over 0.9 s (stays monotonic)
+        g = np.arange(t0, t1, .04); h_ = 11
+        ext = np.concatenate([g[0] - .04 * np.arange(h_, 0, -1), g, g[-1] + .04 * np.arange(1, h_ + 1)])
+        tx, vx = np.array([q[0] for q in p]), np.array([q[1] for q in p])
+        val = np.interp(ext, tx, vx) + np.minimum(0, ext - tx[0]) * r + np.maximum(0, ext - tx[-1]) * r
+        sm = np.clip(np.convolve(val, np.ones(2 * h_ + 1) / (2 * h_ + 1), 'valid'), 0, L - .05)
+        p = [(float(a_), float(b_)) for a_, b_ in zip(g[::4], sm[::4])] + [(t1 - .001, float(sm[-1]))]
+        cr = [(y[1] - x[1]) / (y[0] - x[0]) for x, y in zip(p, p[1:]) if y[0] - x[0] > .1 and y[1] < L - .06 and x[1] > 0]
+        rates += cr; per.append({'clip': c['clip'], 'anchors': n_anchor, 'pace': round(r, 2), 'words': f'{n}/{len(mine)}'})
+        pts += [(t, v + off) for t, v in p]; off += L
+    sync = {'words_matched': f'{matched}/{len(ours)}', 'anchors': sum(q['anchors'] for q in per), 'video_speed_min': round(min(rates), 2), 'video_speed_max': round(max(rates), 2), 'per_clip': per}
+    bad = [q['clip'] for q in per if q['anchors'] < 3]
+    if bad: die(f'lip-sync retime failed, too few word anchors in {bad}')
     print('lip-sync retime:', sync)
     shutil.copy(rel(a['photo']), SITE + '/photo.jpg')
-    return ({'photo': 'photo.jpg', 'video': 'host.webm', 'video_fps': 25, 'map': [[round(t, 3), round(v, 3)] for t, v in pts], 'sync': sync, 'face_box': a['face_box'], 'backdrop': 'rgb(5,5,7)',
+    return ({'photo': 'photo.jpg', 'video': 'host.webm', 'video_fps': 25, 'map': [[round(t, 3), round(v, 3)] for t, v in pts], 'sync': sync, 'face_box': a['face_box'], 'backdrop': a.get('backdrop', 'rgb(5,5,7)'),
              'eye_y': a.get('clip_eye_y', a['eye_y']), 's_zoom': a.get('s_zoom', 1), 's_eye_y': a.get('s_eye_y'), 'f_zoom': a['f_zoom'], 'f_eye_y': a['f_eye_y']}, clips)
 
 def avatar(shots, narration, total):

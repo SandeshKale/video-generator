@@ -14,6 +14,9 @@ x = np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', P + '/
 on = next(i for i in range(0, len(x), 160) if np.sqrt(np.mean(x[i:i + 160] ** 2)) > .02) / 16000
 chk('voice starts at 0.00 s (<=0.15)', on <= .15, f'{on:.2f} s')
 chk('voice over music: worst word >= 13 dB', v['mix']['min'] >= 13, v['mix'])
+ls_ = v.get('lip_sync')
+if ls_ and ls_.get('per_clip'):
+    chk('lip-sync retimed on every clip', all(c['anchors'] >= 3 for c in ls_['per_clip']), f"anchors {[c['anchors'] for c in ls_['per_clip']]}, picture speed {ls_['video_speed_min']}x-{ls_['video_speed_max']}x, clip pace {[c['pace'] for c in ls_['per_clip']]}")
 st = [s[2] for s in v['shots']] + [v['duration_s']]; lens = [round(b - a, 2) for a, b in zip(st, st[1:])]
 chk('a cut at least every 6 s', max(lens) <= 6, f'shot lengths {lens}')
 facts = {f['id']: f for f in fp['facts']}

@@ -14,12 +14,43 @@
   "words": 78,
   "hidden_on_full_graphic_shots": true
  },
- "avatar": "PLACEHOLDER: exact photo, slow push-in",
+ "avatar": "grok clips",
  "grok_chunks": 4,
- "lip_sync": null,
+ "lip_sync": {
+  "words_matched": "64/78",
+  "anchors": 50,
+  "video_speed_min": 0.4,
+  "video_speed_max": 4.54,
+  "per_clip": [
+   {
+    "clip": "grok_avatar_01.mp4",
+    "anchors": 7,
+    "pace": 1.55,
+    "words": "11/13"
+   },
+   {
+    "clip": "grok_avatar_02.mp4",
+    "anchors": 8,
+    "pace": 1.38,
+    "words": "11/15"
+   },
+   {
+    "clip": "grok_avatar_03.mp4",
+    "anchors": 14,
+    "pace": 1.43,
+    "words": "24/28"
+   },
+   {
+    "clip": "grok_avatar_04.mp4",
+    "anchors": 13,
+    "pace": 1.49,
+    "words": "18/22"
+   }
+  ]
+ },
  "mix": {
-  "voice_over_music_db_median": 36.2,
-  "min": 17.7,
+  "voice_over_music_db_median": 36.0,
+  "min": 22.9,
   "words_timed_on_silence": 0
  },
  "shots": [
@@ -31,7 +62,7 @@
   [
    "b",
    "F",
-   2.96
+   3.04
   ],
   [
    "c",
@@ -41,12 +72,12 @@
   [
    "d",
    "S",
-   8.6
+   8.1
   ],
   [
    "e",
    "S",
-   11.23
+   11.88
   ],
   [
    "f",
@@ -56,22 +87,22 @@
   [
    "g",
    "G",
-   18.78
+   19.18
   ],
   [
    "h",
    "S",
-   22.3
+   22.32
   ],
   [
    "i",
    "F",
-   25.32
+   24.88
   ],
   [
    "j",
    "S",
-   27.88
+   27.32
   ]
  ],
  "failed": []

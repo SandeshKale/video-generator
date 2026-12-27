@@ -1,15 +1,15 @@
 # Grok avatar motion + lip-sync
 
 ## Prompt (verbatim as supplied by the creator via Muse, 27 Dec 2026). Do not edit; fill only [n/N] and [exact line].
-Upload: `assets/avatar/user_avatar.jpg` (or the pre-framed `start_frame_9x16.png`, see notes) + the narration audio chunk.
+Upload: the green `start_frame_9x16.png` (not the raw photo, see notes) + the narration audio chunk.
 
 ```
-Use the uploaded photo as the exact identity reference and first frame. Animate ONLY this person: preserve exact face, features, skin tone, hair, age, likeness, zero identity drift - no beautify/slim/age/alter. Presenter framed in BOTTOM HALF of vertical 9:16 (1080x1920): head+shoulders anchored lower half, centred, eyes ~58% of frame height, looking into camera. TOP HALF clean and empty: plain softly-lit neutral studio background, no objects/text/captions/logos/graphics, for compositing diagrams/headlines above. Same plain backdrop behind presenter, soft focus. Natural performance: accurate lip-sync to provided narration chunk [n/N], spoken line: [exact line]; subtle nods, blinks, eyebrow emphasis, small gestures if hands in frame, calm confident explainer energy. Locked-off camera, no zoom/pan/shake. Photorealistic, sharp face, soft key light, true colours/clothing. Neutral start/end pose (mouth closed, to camera) for invisible stitching.
+Use the uploaded photo as the exact identity reference and first frame. Animate ONLY this person: preserve exact face, features, skin tone, hair, age, likeness, zero identity drift - no beautify/slim/age/alter. Presenter framed in BOTTOM HALF of vertical 9:16 (1080x1920): head+shoulders anchored lower half, centred, eyes ~58% of frame height, looking into camera. Background: ONE flat, evenly lit chroma-key GREEN screen (#00B140) filling the whole frame, exactly as in the first frame, for every second of the clip - no gradient, no shadows, no objects/text/captions/logos/graphics anywhere, top half empty green. Keep green light off the face, hair, glasses and clothing; no green reflections; crisp hair edges. Natural performance: accurate lip-sync to provided narration chunk [n/N], spoken line: [exact line]; subtle nods, blinks, eyebrow emphasis, small gestures if hands in frame, calm confident explainer energy. Locked-off camera, no zoom/pan/shake. Photorealistic, sharp face, soft key light, true colours/clothing. Neutral start/end pose (mouth closed, to camera) for invisible stitching.
 ```
 
 Negative:
 ```
-different person, changed face, identity drift, morphing, beautified, distorted lips, warped hands, text/captions/watermark/logo, props, other people, camera movement, cartoon/CGI
+different person, changed face, identity drift, morphing, beautified, distorted lips, warped hands, text/captions/watermark/logo, props, other people, camera movement, cartoon/CGI, any background other than flat green, black or beige background, background change, green spill on skin or hair, green clothing
 ```
 
 Workflow: image-to-video talking avatar, 9:16, max resolution, same seed/settings for all chunks; reject and regenerate any chunk with face drift; download as `grok_avatar_01.mp4`, `grok_avatar_02.mp4`, ...
@@ -23,7 +23,7 @@ Workflow: image-to-video talking avatar, 9:16, max resolution, same seed/setting
 | Fail | a missing or extra file stops the run and lists what is expected |
 
 ## Notes (Claude's, not part of the prompt)
-- `user_avatar.jpg` is 2:3 with the face in the upper half, which conflicts with "first frame" + "eyes at 58 %". `start_frame_9x16.png` is the same photo, unaltered pixels, placed on a 9:16 canvas with its own backdrop colour so the eyes sit at 58 %. Prefer uploading that.
+- `user_avatar.jpg` is 2:3 with the face in the upper half, which conflicts with "first frame" + "eyes at 58 %". `start_frame_9x16.png` is the same photo, cut out and placed on a chroma-green 9:16 canvas so the eyes sit at 58 %. Prefer uploading that.
 - **Not verified:** whether Grok Imagine accepts an audio file for lip-sync, and its real clip-length limit. If it only takes the spoken line and generates its own voice, set `"audio": "clip"` under `avatar` in `reel.config.json`; the pipeline then takes narration and captions from the clips.
 - Identity check is manual: compare a few frames of each clip with the photo before dropping it in.
 - Label the finished reel as AI avatar in the caption.

@@ -1,0 +1,110 @@
+"""Cut the presenter out of each talking clip and place them on one backdrop, so takes with different
+(or junk) backgrounds look like one shoot. Audio is copied; pixels of the person are not altered.
+usage: /root/vv/bin/python matte.py <project dir>   reads inputs/grok/*.mp4, writes inputs/grok_matted/*.mp4 (cached)"""
+import glob, json, os, subprocess, sys
+import numpy as np
+from PIL import Image, ImageFilter
+from rembg import new_session, remove
+
+GREEN = np.array([0, 177, 64], np.float32)              # chroma green asked for in the Grok prompts and start frame
+
+def chroma(f):
+    """green-screen key: (alpha 0..1, despilled rgb)"""
+    f = f.astype(np.float32); excess = f[..., 1] - np.maximum(f[..., 0], f[..., 2])
+    alpha = np.clip(1 - (excess - 18) / 62, 0, 1)
+    f[..., 1] = np.minimum(f[..., 1], np.maximum(f[..., 0], f[..., 2]) + 6)      # pull green spill out of hair and collar edges
+    return alpha, f
+
+def is_green(f):
+    patch = np.concatenate([f[700:900, :60].reshape(-1, 3), f[700:900, -60:].reshape(-1, 3)]).astype(np.int16)
+    return np.median(patch[:, 1] - np.maximum(patch[:, 0], patch[:, 2])) > 50
+
+def green_frame(photo, face_box, out):
+    """the creator's own photo pixels, cut out and set on chroma green at 9:16 with the eyes at 58 %"""
+    im = Image.open(photo).convert('RGB'); fb = face_box
+    a = np.asarray(remove(im, session=new_session('u2net_human_seg'), only_mask=True), np.float32) / 255
+    a = Image.fromarray((np.clip((a - .2) / .65, 0, 1) * 255).astype(np.uint8))
+    k = 420 / ((fb[2] - fb[0]) * im.width); size = (round(im.width * k), round(im.height * k))
+    eye = (fb[1] + (fb[3] - fb[1]) * .42) * size[1]; cx = (fb[0] + fb[2]) / 2 * size[0]
+    cv = Image.new('RGB', (1080, 1920), tuple(int(v) for v in GREEN))
+    cv.paste(im.resize(size, Image.LANCZOS), (round(540 - cx), round(.58 * 1920 - eye)), a.resize(size, Image.LANCZOS)); cv.save(out)
+
+if sys.argv[1] == '--green-frame':                       # matte.py --green-frame photo x0,y0,x1,y1 out.png
+    green_frame(sys.argv[2], [float(v) for v in sys.argv[3].split(',')], sys.argv[4]); sys.exit()
+
+P = sys.argv[1]; W, H, TOP = 1080, 1920, 640            # nothing above TOP belongs to the presenter
+ONLY = sys.argv[2:]                                      # optional clip names, so two processes can share the work
+VERSION = 'vitmatte1'
+os.makedirs(P + '/inputs/grok_matted', exist_ok=True)
+y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+glow = np.exp(-(((x - W / 2) / 560) ** 2 + ((y - 1120) / 520) ** 2))[..., None]
+base = np.array([4, 30, 35], np.float32) + glow * np.array([14, 70, 72], np.float32)
+base += np.random.default_rng(3).normal(0, 1.1, base.shape[:2])[..., None]      # dither against banding
+BG = np.clip(base, 0, 255)
+
+import torch
+from scipy.ndimage import binary_dilation, binary_erosion
+from pymatting import estimate_foreground_ml
+from transformers import VitMatteForImageMatting, VitMatteImageProcessor
+torch.set_num_threads(int(os.environ.get('MATTE_THREADS', '4')))
+VM = 'hustvl/vitmatte-small-composition-1k'              # Apache-2.0, trimap matting that resolves hair strands
+proc = VitMatteImageProcessor.from_pretrained(VM); net = VitMatteForImageMatting.from_pretrained(VM).eval()
+sess = new_session('u2net_human_seg')
+
+def hair(c, a):
+    """re-solve the alpha around the head from a trimap built on the coarse mask; returns the refined alpha"""
+    ys, xs = np.where(a > .5)
+    if not len(ys): return a
+    y0 = int(max(0, ys.min() - 48)) // 8 * 8; x0 = int(np.clip(xs[ys < ys.min() + 220].mean() - 288, 0, W - 576)) // 8 * 8
+    box = np.s_[y0:y0 + 480, x0:x0 + 576]; m = a[box]
+    fg = binary_erosion(m > .9, iterations=16, border_value=1); unk = binary_dilation(m > .05, iterations=22) & ~fg
+    tri = np.where(fg, 255, np.where(unk, 128, 0)).astype(np.uint8)
+    with torch.inference_mode():
+        al = net(**proc(images=Image.fromarray(c[box]), trimaps=Image.fromarray(tri), return_tensors='pt')).alphas[0, 0].numpy()[:480, :576]
+    al = np.where(tri == 255, 1, np.where(tri == 0, 0, al))
+    edge = np.minimum(np.minimum(np.arange(480)[::-1][:, None], np.arange(576)[None, :]), np.arange(576)[::-1][None, :])
+    k = np.clip(edge / 32.0, 0, 1)                       # blend into the coarse mask at the crop's sides and bottom
+    out = a.copy(); out[box] = al * k + m * (1 - k)
+    return out
+
+def speech_end(src):
+    """frames after the clip's last word are never shown, so they keep the quick mask"""
+    try:
+        clips = sorted(glob.glob(P + '/inputs/grok/grok_avatar_*.mp4')); w = json.load(open(P + '/audio/clip_words.json'))
+        return w[clips.index(src)][-1][2] + 1.2
+    except (OSError, ValueError, IndexError): return 1e9
+
+for src in sorted(glob.glob(P + '/inputs/grok/grok_avatar_*.mp4')):
+    out = P + '/inputs/grok_matted/' + os.path.basename(src); mark = out + '.' + VERSION
+    if ONLY and os.path.basename(src) not in ONLY: continue
+    if os.path.exists(out) and os.path.exists(mark) and os.path.getmtime(out) > os.path.getmtime(src): continue
+    fps = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', src], text=True).strip()
+    num, den = map(float, fps.split('/')); last_shown = speech_end(src) * num / den
+    rd = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', src, '-vf', f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', fps, '-i', '-', '-i', src, '-map', '0:v', '-map', '1:a?',
+                           '-c:v', 'libx264', '-preset', 'fast', '-crf', '16', '-pix_fmt', 'yuv420p', '-c:a', 'copy', out + '.part.mp4'], stdin=subprocess.PIPE)
+    frames, masks = [], []; green = None
+    def flush(i):                                        # median of neighbouring coarse masks stops edge flicker
+        c = frames[i][TOP:]; a = np.median(np.stack(masks[max(0, i - 1):i + 2]), axis=0) / 255.0
+        if green:                                        # green screen: key the colour, the model only fences off stray objects
+            key, rgb = chroma(c); fence = Image.fromarray(np.where(a > .1, 255, 0).astype(np.uint8)).filter(ImageFilter.MaxFilter(15))
+            a = np.minimum(key, np.asarray(fence, np.float32) / 255); fgc = rgb / 255
+        else:
+            coarse = np.clip((a - .12) / .76, 0, 1)
+            a = hair(c, coarse) if i <= last_shown else coarse
+            fgc = estimate_foreground_ml(c / 255.0, a.astype(np.float64)) if i <= last_shown else c / 255.0   # removes the old backdrop from strand colours
+        a = a[..., None]; comp = BG.copy(); comp[TOP:] = fgc * 255 * a + BG[TOP:] * (1 - a)
+        fade = np.clip((np.arange(H - TOP) / 40.0), 0, 1)[:, None, None]
+        comp[TOP:] = comp[TOP:] * fade + BG[TOP:] * (1 - fade)
+        wr.stdin.write(np.clip(comp, 0, 255).astype(np.uint8).tobytes())
+    while True:
+        raw = rd.stdout.read(W * H * 3)
+        if len(raw) < W * H * 3: break
+        f = np.frombuffer(raw, np.uint8).reshape(H, W, 3)
+        if green is None: green = bool(is_green(f))
+        frames.append(f); masks.append(np.asarray(remove(Image.fromarray(f[TOP:]), session=sess, only_mask=True), np.uint8))
+        if len(frames) > 1: flush(len(frames) - 2)
+        if len(frames) > 2: frames[-3] = None
+    n = len(frames); flush(n - 1); wr.stdin.close(); wr.wait(); rd.wait()
+    if wr.returncode: sys.exit('encode failed: ' + out)
+    os.replace(out + '.part.mp4', out); open(mark, 'w').close(); print(os.path.basename(out), n, 'frames', flush=True)

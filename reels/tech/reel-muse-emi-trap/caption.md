@@ -12,3 +12,8 @@ EMI का जाल (Muse) पर एक छोटा Hindi explainer: presente
 ## First comment (sources)
 - RBI circular, 17 Sep 2013: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=8461
 - TechCrunch, 15 Dec 2026: Muse in India, on WhatsApp: https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/
+
+## Photo credits (Wikimedia Commons; paste with the caption)
+- Victorgrigas, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Cellphone_repair_kiosk,_Colaba,_Mumbai.jpg
+- Monito - Money Transfer Comparison, CC BY 2.0: https://commons.wikimedia.org/wiki/File:Indian_100_and_2000_rupee_notes_(32190943222).jpg
+- Billjones94, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:10_Rupees_banknotes_of_India.jpg
