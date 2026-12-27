@@ -56,7 +56,7 @@ def voice(sc):
         x = np.concatenate(parts); wav(n, x / max(1, np.abs(x).max() / .97)); print('narration taken from the Grok clips:', CLIP_LEN)
     elif os.path.exists(drop): wav(n, pcm(drop)); print('narration from drop-in', drop)
     else:
-        takes = all(os.path.exists(f"{AUD}/takes/{g['id']}.wav") for g in sc['groups'])
+        takes = all(os.path.exists(f"{AUD}/takes/{'-'.join(u)}.wav") for u in sc.get('breaths', [[g['id']] for g in sc['groups']]))
         if not takes or not os.path.exists(n) or os.environ.get('RETRY'): run(PY, HERE + '/voice.py', P)
     words_py = ("import sys,json,numpy as np,subprocess\nfrom faster_whisper import WhisperModel\n"
       "x=np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',sys.argv[1],'-ac','1','-ar','16000','-f','f32le','-']),'float32').copy()\n"
@@ -126,8 +126,40 @@ def clip_avatar(clips):
     return ({'photo': 'photo.jpg', 'video': 'host.webm', 'video_fps': 25, 'face_box': a['face_box'], 'backdrop': 'rgb(5,5,7)',
              'eye_y': a.get('clip_eye_y', a['eye_y']), 's_zoom': a.get('s_zoom', 1), 's_eye_y': a.get('s_eye_y'), 'f_zoom': a['f_zoom'], 'f_eye_y': a['f_eye_y']}, clips)
 
+def warp_avatar(shots, total):
+    """narration stays ours; the clips' picture is retimed so each word's mouth shapes land on our word"""
+    a = C['avatar']; mf = json.load(open(P + '/inputs/grok_audio/manifest.json'))
+    clips = sorted(glob.glob(P + '/' + a['grok_dir'] + '/grok_avatar_*.mp4'))
+    want = [c['clip'] for c in mf]; have = [os.path.basename(c) for c in clips]
+    if have != want: die(f'Grok clips incomplete: need {want}, found {have}')
+    lens = [round(dur(c) * 25) / 25 for c in clips]; stitch(list(zip(clips, lens)), AUD + '/tmp_stitch'); os.rmdir(AUD + '/tmp_stitch')
+    code = ("import sys,json,numpy as np,subprocess\nfrom faster_whisper import WhisperModel\nm=WhisperModel('small',device='cpu',compute_type='int8')\nout=[]\nfor f in sys.argv[2:]:\n"
+            "    x=np.frombuffer(subprocess.check_output(['ffmpeg','-nostdin','-v','error','-i',f,'-ac','1','-ar','16000','-f','f32le','-']),'float32').copy()\n"
+            "    s,_=m.transcribe(x,language='en',word_timestamps=True,condition_on_previous_text=False)\n    out.append([[w.word.strip(),w.start,w.end] for g in s for w in g.words])\njson.dump(out,open(sys.argv[1],'w'))")
+    run(PY, '-c', code, AUD + '/clip_words.json', *clips, stderr=subprocess.DEVNULL)
+    heard = []; off = 0
+    for words, L in zip(json.load(open(AUD + '/clip_words.json')), lens): heard += [[w, x + off, y + off] for w, x, y in words]; off += L
+    norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower()).replace('20', 'twenty')
+    ours = [w for s in shots for w in s['words']]
+    sm = difflib.SequenceMatcher(None, [norm(w['w']) for w in ours], [norm(h[0]) for h in heard], autojunk=False)
+    pts = [(0.0, 0.0)]; matched = 0
+    for i, j, n in sm.get_matching_blocks():
+        for k in range(n):
+            matched += 1
+            for t, v in ((ours[i + k]['t0'], heard[j + k][1]), (ours[i + k]['t1'], heard[j + k][2])):
+                dt, dv = t - pts[-1][0], v - pts[-1][1]
+                if dt >= .4 and .7 * dt <= dv <= 1.4 * dt: pts.append((t, v))      # keep the picture's speed believable
+    pts.append((total, min(off - .04, pts[-1][1] + total - pts[-1][0])))
+    rates = [(b[1] - a_[1]) / (b[0] - a_[0]) for a_, b in zip(pts, pts[1:]) if b[0] > a_[0]]
+    sync = {'words_matched': f'{matched}/{len(ours)}', 'anchors': len(pts), 'video_speed_min': round(min(rates), 2), 'video_speed_max': round(max(rates), 2)}
+    print('lip-sync retime:', sync)
+    shutil.copy(rel(a['photo']), SITE + '/photo.jpg')
+    return ({'photo': 'photo.jpg', 'video': 'host.webm', 'video_fps': 25, 'map': [[round(t, 3), round(v, 3)] for t, v in pts], 'sync': sync, 'face_box': a['face_box'], 'backdrop': 'rgb(5,5,7)',
+             'eye_y': a.get('clip_eye_y', a['eye_y']), 's_zoom': a.get('s_zoom', 1), 's_eye_y': a.get('s_eye_y'), 'f_zoom': a['f_zoom'], 'f_eye_y': a['f_eye_y']}, clips)
+
 def avatar(shots, narration, total):
     mx = C['avatar']['chunk_max_s']; od = P + '/inputs/grok_audio'
+    if C['avatar']['audio'] == 'narration' and glob.glob(P + '/' + C['avatar']['grok_dir'] + '/grok_avatar_*.mp4'): return warp_avatar(shots, total)
     if CLIP_LEN: return clip_avatar(sorted(glob.glob(P + '/' + C['avatar']['grok_dir'] + '/grok_avatar_*.mp4')))
     shutil.rmtree(od, ignore_errors=True); os.makedirs(od)
     chunks = []
@@ -182,15 +214,15 @@ def mix(shots, narration, total):
     for s in shots[1:]: put(s['start'] - .11, whoosh)
     for s in shots: put(s['start'] + .02, popf)
     env = np.sqrt(np.maximum(0, np.convolve(v ** 2, np.ones(int(.12 * sr)) / int(.12 * sr), 'same'))); duck = 1 - .7 * np.clip(env / .03, 0, 1)
-    bed *= .022 / (np.sqrt(np.mean(bed ** 2)) + 1e-9); bed *= np.minimum(1, (total - t) / .6)
-    y = v + bed * duck + fx * .12 * (1 - .5 * np.clip(env / .03, 0, 1))
+    bed *= .0065 / (np.sqrt(np.mean(bed ** 2)) + 1e-9); bed *= np.minimum(1, (total - t) / .6)
+    y = v + bed * duck + fx * .03 * (1 - .7 * np.clip(env / .03, 0, 1))
     wav(AUD + '/premix.wav', y / max(1, np.abs(y).max() / .97))
     run('ffmpeg', '-v', 'error', '-y', '-i', AUD + '/premix.wav', '-af', f"loudnorm=I={C['lufs']}:TP=-1.5:LRA=7", '-ar', '48000', AUD + '/final.wav')
     vv = []; 
     for s in shots:
         for w in s['words']:
             a, b = int(w['t0'] * sr), int(w['t1'] * sr)
-            if b - a > 2400: vv.append(20 * np.log10((np.sqrt(np.mean(v[a:b] ** 2)) + 1e-9) / (np.sqrt(np.mean((bed * duck + fx * .12)[a:b] ** 2)) + 1e-9)))
+            if b - a > 2400: vv.append(20 * np.log10((np.sqrt(np.mean(v[a:b] ** 2)) + 1e-9) / (np.sqrt(np.mean((bed * duck + fx * .03 * (1 - .7 * np.clip(env / .03, 0, 1)))[a:b] ** 2)) + 1e-9)))
     return {'voice_over_music_db_median': round(float(np.median(vv)), 1), 'min': round(float(np.min(vv)), 1)}
 
 # ---------- 5. page, render, verify ----------
@@ -218,7 +250,7 @@ def verify(total, shots, info, mixrep, chunks):
            'video_codec': vs['codec_name'], 'audio': f"{au[0]['codec_name']} {au[0]['sample_rate']} Hz" if au else None,
            'lufs': float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1]), 'true_peak_db': float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', e)[-1]), 'clean_decode': dec.returncode == 0 and not dec.stderr,
            'captions': {'burned_in': True, 'chunks': sum(len(s['chunks']) for s in shots), 'words': sum(len(s['words']) for s in shots), 'hidden_on_full_graphic_shots': not C.get('captions_in_graphic', False)},
-           'avatar': 'grok clips' if 'video' in info else 'PLACEHOLDER: exact photo, slow push-in', 'grok_chunks': len(chunks), 'mix': mixrep, 'shots': [[s['id'], s['layout'], round(s['start'], 2)] for s in shots]}
+           'avatar': 'grok clips' if 'video' in info else 'PLACEHOLDER: exact photo, slow push-in', 'grok_chunks': len(chunks), 'lip_sync': info.get('sync'), 'mix': mixrep, 'shots': [[s['id'], s['layout'], round(s['start'], 2)] for s in shots]}
     bad = []
     if rep['resolution'] != '1080x1920': bad.append('resolution')
     if not au: bad.append('no audio')

@@ -30,3 +30,6 @@ reels/*/*/stills/
 reels/*/*/audio/premix.wav
 reels/*/*/audio/whisper.json
 reels/tech/reel-muse-network-v4/site/
+
+# regenerated
+reels/*/*/audio/clip_words.json

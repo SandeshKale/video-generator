@@ -27,3 +27,8 @@ Workflow: image-to-video talking avatar, 9:16, max resolution, same seed/setting
 - **Not verified:** whether Grok Imagine accepts an audio file for lip-sync, and its real clip-length limit. If it only takes the spoken line and generates its own voice, set `"audio": "clip"` under `avatar` in `reel.config.json`; the pipeline then takes narration and captions from the clips.
 - Identity check is manual: compare a few frames of each clip with the photo before dropping it in.
 - Label the finished reel as AI avatar in the caption.
+
+## What Grok actually did (27 Dec 2026, four clips)
+It spoke the right words in **its own voice**, not the uploaded audio. The reel sessions' voice (the creator's OmniVoice clone) is required,
+so set `avatar.audio` to `"narration"`: our narration is the soundtrack and each clip's picture is retimed word by word to match it.
+Framing came back with eyes near 70 % of frame height (not 58 %), so full-screen captions sit above the head.

@@ -40,6 +40,7 @@
   }
   function seekVideo(t) {
     if (!isVideo) return Promise.resolve();
+    var m = D.avatar.map; if (m) { var i = 0; while (i < m.length - 2 && t >= m[i + 1][0]) i++; t = m[i][1] + (m[i + 1][1] - m[i][1]) * clamp((t - m[i][0]) / (m[i + 1][0] - m[i][0])); }
     var fps = D.avatar.video_fps, tt = Math.min((Math.floor(t * fps) + .5) / fps, src.duration - .02);
     if (Math.abs(src.currentTime - tt) < 1e-4) return Promise.resolve();
     return new Promise(function (r) { src.addEventListener('seeked', r, { once: true }); src.currentTime = tt; });
@@ -48,6 +49,7 @@
     var cap = $('cap'), pill = $('pill'), step = $('step'), local = t - s.start;
     var card = s.step && local < s.step.hold;
     step.style.display = card ? 'flex' : 'none';
+    step.style.top = (isVideo ? 420 : 1330) + 'px';
     if (card) { step.firstChild.innerHTML = '<b>' + s.step.n + '</b>' + s.step.label; var u = ease(local / .2); step.firstChild.style.transform = 'translateY(' + (1 - u) * 40 + 'px)'; step.firstChild.style.opacity = u; }
     var c = null; for (var i = 0; i < s.chunks.length; i++) if (t >= s.chunks[i].t0 - .06) c = s.chunks[i];
     if (!c || card || (s.layout === 'G' && !D.captions_in_graphic)) { cap.style.display = 'none'; return; }
@@ -55,7 +57,7 @@
     pill.className = D.layout.pill ? 'on' : '';
     pill.innerHTML = c.words.map(function (w) { return '<span class="' + (w.k ? 'k ' : '') + (t >= w.t0 - .04 ? 's' : '') + '">' + w.w + '</span>'; }).join(' ');
     cap.style.opacity = c.t0 <= .1 ? 1 : clamp((t - c.t0 + .06) / .1);
-    cap.style.top = (s.layout === 'S' ? H * D.layout.split - pill.offsetHeight - 26 : 1390) + 'px';
+    cap.style.top = (s.layout === 'S' ? H * D.layout.split - pill.offsetHeight - 26 : (s.layout === 'F' && isVideo ? 500 : 1390)) + 'px';   // Grok framing: the face is low, so F captions go above the head
   }
   window.__seek = function (t) {
     var i = 0; while (i < shots.length - 1 && t >= shots[i + 1].start) i++;

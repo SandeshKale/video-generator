@@ -37,3 +37,8 @@ python3 -m venv /root/vv && /root/vv/bin/pip install torch torchaudio omnivoice 
 
 ## Topic-specific parts
 A new topic needs a new `script.json`, `factpack.json`, `scenes.js` and a different palette. The engine is shared.
+
+## Voice (same rules as the reel sessions)
+OmniVoice clone of `h1_ref.wav`, `num_step` 32, speed 1.0 and slower when a take exceeds 3.6 words/s, one take per breath group
+(`script.json` `breaths`), takes picked by word coverage and speaker similarity, room tone under the gaps, voice at least 13 dB over music.
+`avatar.audio`: `"narration"` keeps that voice and retimes the Grok picture to it; `"clip"` uses the clips' own voice instead.

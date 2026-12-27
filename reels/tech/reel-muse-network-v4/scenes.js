@@ -24,8 +24,8 @@
     var pts = [[140, 260], [830, 250], [90, 700], [880, 720], [480, 160]];
     var sat = pts.map(function (p) { var l = el(r, 'left:540px;top:590px;height:5px;transform-origin:0 50%;background:' + A); var dx = p[0] + 55 - 540, dy = p[1] + 55 - 590; l.dataset.len = Math.hypot(dx, dy); l.dataset.ang = Math.atan2(dy, dx); r.insertBefore(l, hub); return { l: l, n: el(r, 'left:' + p[0] + 'px;top:' + p[1] + 'px;width:110px;height:110px;border-radius:30px;background:#232c3d;padding:20px', node('#cfe0ff')) }; });
     var name = el(r, 'left:150px;width:768px;top:900px;text-align:center;font:800 96px Sora;letter-spacing:-2px', 'Muse <span style="color:' + A + '">Network</span>');
-    var sub = el(r, 'left:150px;width:768px;top:1040px;text-align:center;font:500 40px Inter;color:#aeb9cc', 'by Meta · launched 21 Dec 2026');
-    var chip = el(r, 'left:270px;top:1160px;width:540px;text-align:center;' + card + 'padding:26px;font:700 38px Inter', 'Your agent ⇄ their agents');
+    var sub = el(r, 'left:150px;width:768px;top:1085px;text-align:center;font:500 40px Inter;color:#aeb9cc', 'by Meta · launched 21 Dec 2026');
+    var chip = el(r, 'left:270px;top:1200px;width:540px;text-align:center;' + card + 'padding:26px;font:700 38px Inter', 'Your agent ⇄ their agents');
     return function (t) {
       F.pop(hub, t, 0);
       sat.forEach(function (s, i) { var u = F.ease((t - .25 - i * .18) / .35); s.l.style.width = s.l.dataset.len * u + 'px'; s.l.style.transform = 'rotate(' + s.l.dataset.ang + 'rad)'; F.pop(s.n, t, .45 + i * .18); });
@@ -34,7 +34,7 @@
   };
   S.g3 = function (r, c) {
     var msgs = ['When are you free?', 'Friday?', 'Can’t do Friday', 'Saturday then?', 'Maybe… let me check'];
-    var bs = msgs.map(function (m, i) { return bubble(r, i % 2 ? 470 : 80, 200 + i * 97, 530, m, i % 2); });
+    var bs = msgs.map(function (m, i) { return bubble(r, i % 2 ? 452 : 80, 200 + i * 97, 530, m, i % 2); });
     var head = el(r, 'left:80px;top:70px;font:800 54px Sora', 'Dinner plan');
     var count = el(r, 'right:80px;top:48px;font:800 120px/1.2 Sora;color:' + R);
     var lab = el(r, 'right:80px;top:200px;font:500 26px Inter;color:#aeb9cc', 'messages · example');

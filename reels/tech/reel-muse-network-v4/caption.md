@@ -21,4 +21,4 @@ Sources: the links in factpack.json (paste them).
 
 ## Before posting
 1. Run the Qwen fact-check; the facts come from search summaries only.
-2. Drop in the Grok clips and rebuild (the current video is a still photo), then listen once.
+2. Watch with sound once: voice is the cloned creator voice; the Grok picture is retimed to it, so judge the lip-sync by eye.
