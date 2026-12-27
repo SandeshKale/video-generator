@@ -3,7 +3,7 @@
 ## Instagram caption (paste as is)
 Comment MUSE and I'll send you the sources 👇
 
-Planning one dinner shouldn't take 20 messages. With Meta's new Muse Network, your AI helper asks your friend's AI helper when they're free. You just say yes.
+Planning one dinner shouldn't take 20 messages. With Meta's new Muse Network, your AI helper asks your friend's when they're free. You just say yes.
 
 ✅ You both have to accept
 ✅ You choose what their helper can see
@@ -12,7 +12,7 @@ Planning one dinner shouldn't take 20 messages. With Meta's new Muse Network, yo
 The catch: it's early access, and Meta can reportedly still see who talks to whom, though it says it can't read the messages.
 
 🤖 Host: my AI avatar (a likeness of me, voiced by AI). The script, research and edit are mine; I use Claude to help build these.
-Screens in the video are illustrations. Sources: Meta newsroom, 21 Dec 2026; privacy point via The Decoder and Sulat.
+Screens are illustrations. Sources: Meta newsroom (21 Dec 2026), The Decoder, Sulat.
 
 #MetaAI #AIAssistant #TechMadeSimple #MuseNetwork #nerdlogic
 
