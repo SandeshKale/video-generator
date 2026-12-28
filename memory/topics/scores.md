@@ -16,7 +16,7 @@
 - Mix: below 8 in 15/39 current scorecards (mean 7.6) — reel-2027-prime-year, reel-akshaya-gold-origin, reel-april-solar-newyears, reel-basant-guru, reel-bhagat-singh-ek-din-pehle, reel-buddha-purnima
 - Hook: below 8 in 13/42 current scorecards (mean 7.7) — reel-2027-prime-year, reel-akshaya-gold-origin, reel-april-solar-newyears, reel-bhagat-singh-ek-din-pehle, reel-grahan-mauni-amavasya, reel-gukesh-shannon
 - Story: below 8 in 7/42 current scorecards (mean 7.8) — reel-2027-prime-year, reel-akshaya-gold-origin, reel-gukesh-shannon, reel-hanuman-chalisa-sun-distance, reel-king-trailer-reaction, reel-kohra-kaise-banta-hai
-- motion-visual: open blockers/lessons on 28 different reels — gif-coupon-platform, reel-02-cells, reel-04-shot-right-now, reel-2027-prime-year, reel-akshaya-gold-origin, reel-apple-camera-no-video
+- motion-visual: open blockers/lessons on 29 different reels — 3d-tooling, gif-coupon-platform, reel-02-cells, reel-04-shot-right-now, reel-2027-prime-year, reel-akshaya-gold-origin
 - voice: open blockers/lessons on 21 different reels — avatar-explainer, gif-coupon-platform, reel-01-your-voice, reel-2027-prime-year, reel-ai-chat-not-diary, reel-ai-shopping-agent
 - text-layout: open blockers/lessons on 12 different reels — gif-ai-workslop, reel-2027-prime-year, reel-district-ticket-rush, reel-google-suncatcher, reel-govardhan-weight, reel-gta6-rating-label
 - story-script: open blockers/lessons on 10 different reels — gif-blast-radius, reel-2027-prime-year, reel-ai-cheats-starcraft, reel-gta6-vice-city-real, reel-gukesh-shannon, reel-king-trailer-reaction

@@ -1,5 +1,11 @@
 # Dream log (newest first)
 
+## 2026-12-28 18:06 UTC (as of 2026-12-28)
+Read 114 documents (33 other branches), 2 inbox notes; 239 records extracted.
+- Added: 2
+  - [7168c9ed514a] decision: 28 Dec: try Sculta (formerly Forma) first for 3D modelling and render the GLB in Blender; animation …
+  - [05447277deb1] lesson: One-shot render test on 4 CPU cores: the Jolteon renderer was about 22% faster than Blender Cycles …
+
 ## 2026-12-28 06:07 UTC (as of 2026-12-28)
 Read 112 documents (33 other branches), 2 inbox notes; 239 records extracted.
 - Added: 2
