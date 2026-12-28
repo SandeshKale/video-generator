@@ -10,6 +10,7 @@
 - an `#include` in a ShaderMaterial must start its own line; `E('', css)` elements need `position:absolute` (class-less overlays flowed into the page and vanished); a persistent `lookAt`/rotation set in one scene leaks into later scenes (reset in every scene that uses the object) … [9802bee907a1] 2026-12-05 CLAUDE.md
 - a `var pm` in a later file shadowed the PMREM generator (`pm.fromScene is not a function`); transparent line materials are skipped by the glass transmission pass, so threads inside the block were invisible until `transparent:false`; lights/emissive objects inside glass must be … [d17c1d99da2f] 2026-12-05 CLAUDE.md
 - `text-shadow` is inherited by child elements. A gradient-text [d55a40d9b41a] 2026-12-05 CLAUDE.md
+- Apply the matte's hair-notch trim only on pale backdrops: on black backdrops it removed hair. [6b2a86b4a501] 2026-12-28 session …af89bX
 - Cube regroupings that churn as a cloud cannot be checked by eye: groups must snap grounded and separated, with tidy leftovers, and hold. [6170e89675df] 2026-12-26 session …Es8f3o
 - Cutting long pauses, with picture and sound cut on the same frames and a small punch-in at cuts, took the reel from 72 s to 46 s. [598ad75f7135] 2026-12-27 session …af89bX
 - Old account data (21 reels, 12 Oct): median 185 views, 3-second hold mostly 13-43 percent, so the first 3 seconds decide the reel. Data is from the suspended account; re-fetch before leaning on it. [294c2452d325] 2026-10-12 insights/report.md
