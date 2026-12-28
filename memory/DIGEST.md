@@ -15,13 +15,14 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - Polish: below 8 in 24/41 current scorecards (mean 7.3)
 - Motion: below 8 in 18/42 current scorecards (mean 7.4)
 - Mix: below 8 in 15/39 current scorecards (mean 7.6)
-- motion-visual: open blockers/lessons on 28 different reels
+- motion-visual: open blockers/lessons on 29 different reels
 - voice: open blockers/lessons on 21 different reels
 - text-layout: open blockers/lessons on 12 different reels
 - motion-visual: 74 fix/re-render commits across 23 branches
 - audio-mix: 46 fix/re-render commits across 20 branches
 
 ## Rules and decisions that CLAUDE.md on this checkout does not have
+- 28 Dec: try Sculta (formerly Forma) first for 3D modelling and render the GLB in Blender; animation and final frames stay in Blender until its companion tools pass a … [7168c9ed514a] 2026-12-28 session …af89bX
 - Bijli bill and EMI reel builds are on hold, with the clip check switched off, until the owner says what was wrong with the Gemini reel. [6fdf66a0b521] 2026-12-28 session …af89bX
 - v4 now uses new avatar clips with their own voice and lip-sync, placed as delivered (no retiming or mouth edits), replacing the retime-to-cloned-voice cut. [5ef892ac3103] 2026-12-27 session …af89bX
 - Opuscar (lemomo-ai/lemo-opuscar): owner decision 26 Dec 2026: use it, no licence issues (replaces the earlier reference-only line; see CLAUDE.md). [ca910bf95122] 2026-12-26 DELEGATE-NOTICE-vendored-latest.md
@@ -41,11 +42,11 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - Most reel handoffs, scorecards and some standing rules (semantic clip QC gate, earshot trusted for voice) exist only on unmerged branches, so a session starting from … [7e0eb63ab7b4] 2026-12-25 session …vW7z5b
 - The owner was not happy with the avatar reel rebuilt from re-roll clips; suspected weak spots (not confirmed): plain text lists on empty teal, a demo placeholder left … [59368ada442c] 2026-12-28 session …af89bX
 - The trailer did not drop on 24 Dec: it came 15 Dec. 24 Dec is the film's release, so the hook is about the film. ⚠ not on main [50864bfc12ba] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
+- One-shot render test on 4 CPU cores: the Jolteon renderer was about 22% faster than Blender Cycles and close in look; flicker, textures and animation are untested. [05447277deb1] 2026-12-28 session …af89bX
 - Apply the matte's hair-notch trim only on pale backdrops: on black backdrops it removed hair. [6b2a86b4a501] 2026-12-28 session …af89bX
 - After adding camera moves, re-check labels and objects against the right safe edge (x 918): drifting towers put tags on the wrong tower. [fc36906bf6c7] 2026-12-27 session …Es8f3o
 - Cloud worker sessions stop and wait for confirmation on work outside their brief: put every command and target branch in the job prompt. [15e8e6214a01] 2026-12-04 session …E6q6qj
 - Worker sessions with sparse checkouts block when a reel pipeline depends on files under scripts/; keep reel pipelines self-contained. [4f8db48756a8] 2026-12-04 session …nyx3Gv
-- Cloud render workers can run out of memory on heavy Blender shots (rigged crowds): use proxy meshes or linked copies and keep a local fallback. [ed6931429184] 2026-12-02 session …UBZFJs
 
 ## Latest blockers and open questions (one per reel)
 - Rebuilt with hair cut-out and retimed lip-sync, but QC is 9/11 (shorter than target, speech check 71%) and needs a human listen. [65f6fc80b600] 2026-12-28 session …af89bX
@@ -57,4 +58,4 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - Owed clip, shot01: a calendar that visibly flips (prompt in `qa/reroll-prompts.md`) would lift Hook to 8. Optional: shot08 as lamps in a dim corridor. [dc51741e2d28] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
 - Polish stays 7. The layout pass (larger micro-tags at phone size, scene-D slip label alignment, bigger marigold dots, a sparse lower-middle band in … [a6c609a16c9e] 2026-12-25 qa/scorecard.md @reel-vaikuntha-mix-fix
 
-_Store: 297 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
+_Store: 299 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
