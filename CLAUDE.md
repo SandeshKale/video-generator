@@ -1937,3 +1937,9 @@ A 57-line Agent Skill for making a short film from an open brief with custom cod
 - **Deliver what you saw:** verify the delivered file by measurement (clean decode, exact length, A/V sync, headroom) and by eye on frames decoded from that file; report unheard audio as unheard. Useful commands: `ffmpeg -v error -xerror -i film.mp4 -map 0:v:0 -map 0:a:0 -f null -` (silent when clean), `ffmpeg -i film.mp4 -vf "fps=2,scale=480:-1,tile=6x5" -frames:v 1 sheet.png` (frame sheet), and note that **an encoded AAC track can peak higher than the WAV it came from** — measure the delivered file (we already do with earshot/ebur128).
 - **Hardware facts (for a GPU box, not this one):** headless EGL opens the CPU renderer (llvmpipe) unless a vendor JSON for `libEGL_nvidia.so.0` is set via `__EGL_VENDOR_LIBRARY_FILENAMES` and `LD_LIBRARY_PATH=/usr/lib64-nvidia` (0.39 ms vs 66 ms a 1080p frame in their test); a declared-but-unread shader uniform is compiled away and binding it by name fails. Their companion `JamesDimachkie/colab-gpu` rents a Colab GPU for renders (untried here).
 - It leaves look, sound and pacing to the maker; it is not a style template, so it does not replace the Lemo style record or our identity rules.
+
+## Tool: Forma (now Sculta), our newer alternative to Blender (user, 28 Dec 2026)
+*"Add forma as a new and better alternative to blender in our arsenal."* Read `docs/FORMA-SCULTA.md` before a new 3D build.
+Try Sculta first for **modelling** (export GLB, render in Blender). Animation and final frames stay in Blender until the
+companion tools (BoneDry, Jolteon) pass a like-for-like test here. It had not been built or run here when this was added:
+do the first-use steps in that file and record the result there.
