@@ -1941,5 +1941,5 @@ A 57-line Agent Skill for making a short film from an open brief with custom cod
 ## Tool: Forma (now Sculta), our newer alternative to Blender (user, 28 Dec 2026)
 *"Add forma as a new and better alternative to blender in our arsenal."* Read `docs/FORMA-SCULTA.md` before a new 3D build.
 Try Sculta first for **modelling** (export GLB, render in Blender). Animation and final frames stay in Blender until the
-companion tools (BoneDry, Jolteon) pass a like-for-like test here. It had not been built or run here when this was added:
-do the first-use steps in that file and record the result there.
+companion tools (BoneDry, Jolteon) pass a like-for-like test here. Tested 28 Dec 2026 on one ring shot: Jolteon was about 22% faster
+than Cycles and close in look; flicker, textures and animation are untested (details in that file).
