@@ -1,5 +1,13 @@
 # Dream log (newest first)
 
+## 2026-12-28 06:07 UTC (as of 2026-12-28)
+Read 112 documents (33 other branches), 2 inbox notes; 239 records extracted.
+- Added: 2
+  - [6fdf66a0b521] decision: Bijli bill and EMI reel builds are on hold, with the clip check switched off, until the owner says …
+  - [59368ada442c] failure: The owner was not happy with the avatar reel rebuilt from re-roll clips; suspected weak spots (not …
+- Superseded: 1
+  - [7b86179c644e] open_question: Re-roll prompts (native voice, green screen, no retiming) are ready for 12 clips across the bijli … — re-roll builds put on hold by the owner on 28 Dec; phone heating clips had arrived
+
 ## 2026-12-28 00:06 UTC (as of 2026-12-28)
 Read 112 documents (33 other branches), 3 inbox notes; 240 records extracted.
 - Added: 3

@@ -27,3 +27,4 @@
 {"op": "supersede", "id": "0399bcd9015b", "reason": "the retimed cut it asked about was replaced by new native-voice clips on 27 Dec (branch commits)"}
 {"op": "supersede", "id": "0aef051af76e", "reason": "the three Hindi avatar reels were rebuilt with the matte and retiming fixes on 27 Dec (branch commits)"}
 {"op": "supersede", "id": "fee2ef894ab2", "reason": "the three Hindi avatar reels were rebuilt with the matte and retiming fixes on 27 Dec (branch commits)"}
+{"op": "supersede", "id": "7b86179c644e", "reason": "re-roll builds put on hold by the owner on 28 Dec; phone heating clips had arrived"}
