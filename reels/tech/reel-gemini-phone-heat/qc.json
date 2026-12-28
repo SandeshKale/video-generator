@@ -1,7 +1,7 @@
 {
  "reel": "gemini-phone-heat",
- "passed": 10,
- "of": 11,
+ "passed": 8,
+ "of": 10,
  "checks": [
   {
    "check": "1080x1920, 30 fps, clean decode",
@@ -10,33 +10,28 @@
   },
   {
    "check": "length within 15% of target",
-   "ok": false,
-   "detail": "31.03 s vs 38 s"
+   "ok": true,
+   "detail": "40.53 s vs 38 s"
   },
   {
    "check": "master -14 LUFS (+/-1)",
    "ok": true,
-   "detail": "-14.2 LUFS, peak -1.9 dB"
+   "detail": "-14.1 LUFS, peak -3.5 dB"
   },
   {
    "check": "voice starts at 0.00 s (<=0.15)",
-   "ok": true,
-   "detail": "0.03 s"
+   "ok": false,
+   "detail": "0.16 s"
   },
   {
    "check": "voice over music: worst word >= 13 dB",
    "ok": true,
-   "detail": "{'voice_over_music_db_median': 35.5, 'min': 19.1, 'words_timed_on_silence': 1}"
-  },
-  {
-   "check": "lip-sync retimed on every clip",
-   "ok": true,
-   "detail": "anchors [7, 11, 11, 17], picture speed 0.35x-2.78x, clip pace [1.44, 1.14, 1.93, 1.32]"
+   "detail": "{'voice_over_music_db_median': 36.7, 'min': 15.4, 'words_timed_on_silence': 0}"
   },
   {
    "check": "a cut at least every 6 s",
    "ok": true,
-   "detail": "shot lengths [1.44, 1.96, 3.38, 4.38, 1.76, 3.3, 2.6, 3.46, 3.22, 5.53]"
+   "detail": "shot lengths [2.68, 2.86, 5.22, 4.2, 2.2, 3.82, 3.32, 5.34, 5.28, 5.61]"
   },
   {
    "check": "every number on screen comes from a cited fact",
@@ -50,16 +45,16 @@
   },
   {
    "check": "speech in the final mp4 matches the script (>=80% of consonant skeleton)",
-   "ok": true,
-   "detail": "82%"
+   "ok": false,
+   "detail": "72%"
   },
   {
    "check": "overlay lint: 0 findings",
    "ok": true,
-   "detail": "overlay-lint: 0 unique finding(s) over 125 samples (31.0 s, step 0.25)\n"
+   "detail": "overlay-lint: 0 unique finding(s) over 163 samples (40.5 s, step 0.25)\n"
   }
  ],
- "heard": "पून तवे जैसा गरम हो रहा है  जरूरी नहीं की फून कराब  अकसर वजग कोई आप होती है, जो पीचे चलती रहती है  सेटिंख में बेटरी खोलिए, देखे कोन सब से जादा का रहा है  समजना आए तो जेमिनी से पूछिए,  बेटरी वाली स्क्रीन का स्क्रीन शोट भी बहिज़ सक्ते हैं  भारी आप को बन जे अप्ड़ेट की जीए  अभी के लिए चार्जिंग हटाए, कवर उतारिये दूप से दूर रखिये बेट्री फूली हो दूवा या जलने की बू हो, तो फोरन सर्विस सेंटर लाइक, शेएर और सबस्क्रिप करे नदलोजिक डोट सीो को.",
+ "heard": "फों तवे जैसा गरम हो रहा है,  जरूरी नहीं कि फों खराब हो,  अकसर वजा कोई आप होती है,  जो पीचे चलती रहती है.  सेटिंगs में बेटरी खोलिए,  देखिए कों सब से जआदा खारा है.  समजना आए तो जैमिनी से पुछिए.  बेट्री वाली स्क्रीन का स्क्रीन शोड भी भेज़ सकते हैं  बारी आप को बन्द या अबडेट की जीए  अभी के लिए चार्जिंग हटाए ए, कवर उतारिए  दूप से दूर रख्ये  बेट्री फूली हो, दूवा या जलने की भू हो  तो फोरन सर्विस सेंटर",
  "blockers": {
   "avatar_clips_owed": 0,
   "demo_recordings_owed": [
@@ -68,5 +63,5 @@
   "facts": "brief+search: creator's summary of Qwen research plus web-search summaries; primary pages not opened",
   "listened_by_a_person": false
  },
- "earshot_critique": "    -40.4 dB   -17.7 dB .. -2.6 dB                -6.6 dB  low (minor)\n  spectrum low 60-250 Hz share                -6.7 dB   -8.2 dB .. -0.6 dB                 -4.2 dB  ok\n  spectrum low-mid 250-1k share               -1.5 dB   -18.3 dB .. -0.2 dB                -5.3 dB  ok\n  spectrum mid 1-4 kHz share                 -11.7 dB   -20.6 dB .. -9.0 dB               -12.4 dB  ok\n  spectrum presence 4-8 kHz share            -26.0 dB   -31.8 dB .. -11.6 dB              -17.8 dB  ok\n  spectrum air 8-16 kHz share                -29.5 dB   -35.7 dB .. -9.7 dB               -23.6 dB  ok\n  stereo   stereo width (side vs mid)        -40.0 dB   -15.5 dB .. -4.0 dB                -8.5 dB  low (minor)\nLOUDNESS ARC (LU vs integrated at 0%, 10% .. 100% of the film; not scored):\n  this film      +1.2   -1.0   -1.9   -0.0   -1.2   -0.4   -0.6   +0.5   -1.3   -1.0   -4.4\n  refs median    -1.3   -0.8   +0.3   -0.3   -0.2   +0.2   +0.0   -0.4   +0.9   -0.3   -7.4\nNOT SCORED (style choices, shown for context):\n  voice / speech presence                                           86%   refs p10-p90 0% .. 100%\n  tempo                                                         120 BPM   refs p10-p90 115 BPM .. 136 BPM\n  position of the loudest 3 s                                      0.66   refs p10-p90 0.10 .. 0.83\n  final hit ring-out                                             1.75 s   refs p10-p90 1.06 s .. 3.58 s\n  stop-downs                                                  17.4 /min   refs p10-p90 0.0 /min .. 9.1 /min\n  visual events (cuts, big changes)                             0.29 /s   refs p10-p90 0.31 /s .. 1.42 /s\n  visual events with a salient hit +-100 ms            22% (chance 37%)   refs p10-p90 8% .. 49%\n  visual events with an onset +-1 frame                44% (chance 39%)   refs p10-p90 34% .. 59%\n  visual events on the beat grid +-70 ms               44% (chance 33%)   refs p10-p90 20% .. 45%\n  brightness (median spectral centroid)                         1542 Hz   refs p10-p90 1183 Hz .. 3030 Hz\n  L/R correlation                                                  1.00   refs p10-p90 0.58 .. 0.86\nrealness: reel.mp4: real or pro-produced (p_real 0.78, mean of 8 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 0 of 8 windows lean synthesized (p_real < 0.5); mean CLAP head score +1.2. No window leans synthesized (lowest p_real 0.52); that does not rule out a code-made layer under a louder real mix (most are missed): judge the source files and stems.\n"
+ "earshot_critique": "  -40.3 dB   -17.7 dB .. -2.6 dB                -6.6 dB  low (minor)\n  spectrum low 60-250 Hz share                -3.9 dB   -8.2 dB .. -0.6 dB                 -4.2 dB  ok\n  spectrum low-mid 250-1k share               -2.5 dB   -18.3 dB .. -0.2 dB                -5.3 dB  ok\n  spectrum mid 1-4 kHz share                 -16.6 dB   -20.6 dB .. -9.0 dB               -12.4 dB  ok\n  spectrum presence 4-8 kHz share            -25.0 dB   -31.8 dB .. -11.6 dB              -17.8 dB  ok\n  spectrum air 8-16 kHz share                -33.7 dB   -35.7 dB .. -9.7 dB               -23.6 dB  ok\n  stereo   stereo width (side vs mid)        -40.0 dB   -15.5 dB .. -4.0 dB                -8.5 dB  low (minor)\nLOUDNESS ARC (LU vs integrated at 0%, 10% .. 100% of the film; not scored):\n  this film      +0.9   -0.6   -0.7   +0.4   -0.2   -0.4   +0.3   -0.4   +1.0   +0.0   -3.4\n  refs median    -1.3   -0.8   +0.3   -0.3   -0.2   +0.2   +0.0   -0.4   +0.9   -0.3   -7.4\nNOT SCORED (style choices, shown for context):\n  voice / speech presence                                          100%   refs p10-p90 0% .. 100%\n  tempo                                                         140 BPM   refs p10-p90 115 BPM .. 136 BPM\n  position of the loudest 3 s                                      0.78   refs p10-p90 0.10 .. 0.83\n  final hit ring-out                                             3.19 s   refs p10-p90 1.06 s .. 3.58 s\n  stop-downs                                                  28.1 /min   refs p10-p90 0.0 /min .. 9.1 /min\n  visual events (cuts, big changes)                             0.49 /s   refs p10-p90 0.31 /s .. 1.42 /s\n  visual events with a salient hit +-100 ms            40% (chance 39%)   refs p10-p90 8% .. 49%\n  visual events with an onset +-1 frame                10% (chance 32%)   refs p10-p90 34% .. 59%\n  visual events on the beat grid +-70 ms               25% (chance 32%)   refs p10-p90 20% .. 45%\n  brightness (median spectral centroid)                          938 Hz   refs p10-p90 1183 Hz .. 3030 Hz\n  L/R correlation                                                  1.00   refs p10-p90 0.58 .. 0.86\nrealness: reel.mp4: real or pro-produced (p_real 0.96, mean of 11 4 s windows; file thresholds lo 0.4 / hi 0.77, weak calibration): 0 of 11 windows lean synthesized (p_real < 0.5); mean CLAP head score +2.9. No window leans synthesized (lowest p_real 0.88); that does not rule out a code-made layer under a louder real mix (most are missed): judge the source files and stems.\n"
 }

@@ -32,8 +32,8 @@ chk('every number on screen comes from a cited fact', not bad, bad)
 est = [g['id'] for g in sc['groups'] if any(facts[i]['estimate'] for i in g['facts']) and g['visual']['type'] in ('stat', 'calc') and not re.search('अनुमान|example|करीब', json.dumps(g, ensure_ascii=False))]
 chk('estimates are labelled', not est, est)
 code = ("import sys,json,subprocess,numpy as np\nfrom faster_whisper import WhisperModel\nm=WhisperModel('small',device='cpu',compute_type='int8')\nx=np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',sys.argv[1],'-ac','1','-ar','16000','-f','f32le','-']),'float32').copy()\n"
-        "out=[]\nfor c in json.load(open(sys.argv[2])):\n    s,_=m.transcribe(x[int(c['start']*16000):int(c['end']*16000)],language='hi',vad_filter=True,condition_on_previous_text=False)\n    out.append(' '.join(g.text for g in s))\nprint(' '.join(out))")
-heard = subprocess.check_output([PY, '-c', code, out, P + '/inputs/grok_audio/manifest.json'], text=True, stderr=subprocess.DEVNULL).strip()
+        "out=[]\nfor c in (json.load(open(sys.argv[2])) if sys.argv[3] != 'whole' else [{'start': 0, 'end': len(x) / 16000}]):\n    s,_=m.transcribe(x[int(c['start']*16000):int(c['end']*16000)],language='hi',vad_filter=True,condition_on_previous_text=False)\n    out.append(' '.join(g.text for g in s))\nprint(' '.join(out))")
+heard = subprocess.check_output([PY, '-c', code, out, P + '/inputs/grok_audio/manifest.json', 'whole' if v['avatar'] == 'clips, own voice' else 'chunks'], text=True, stderr=subprocess.DEVNULL).strip()
 say = ' '.join(g.get('say', g['text']) for g in sc['groups']); cov = textnorm.coverage(say, heard)
 chk('speech in the final mp4 matches the script (>=80% of consonant skeleton)', cov >= .8, f'{cov:.0%}')
 demos = [g['visual']['id'] for g in sc['groups'] if g.get('visual', {}).get('type') == 'demo']
