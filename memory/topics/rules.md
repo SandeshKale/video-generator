@@ -25,6 +25,7 @@
 - Decision (user, 25 Dec): ship as-is with Realism 7; do not regenerate the clips. Muse schedules the post; nothing was posted from this session. [bfe7ef00f64e] 2026-12-25 reel-maa-ki-awaaz/HANDOFF.md @reel-maa-ki-awaaz
 - GSAP 3.15.1 (`package.json` `^3.15.1`, `assets/animations/gsap/`) — use current GSAP APIs/timelines mapped onto `window.__seek(t)`; no club/bonus plugins. [6b272eb952e9] 2026-12-19 DELEGATE-NOTICE-vendored-latest.md
 - html-video render recipe upstream moved 17 Nov 2026 — follow the in-repo Hyperframes/`__seek` contract; check upstream docs for new render features before hand-rolling. [e6a70022f0b5] 2026-12-19 DELEGATE-NOTICE-vendored-latest.md
+- Bijli bill and EMI reel builds are on hold, with the clip check switched off, until the owner says what was wrong with the Gemini reel. [6fdf66a0b521] 2026-12-28 session …af89bX
 
 ## pipeline-infra
 - reuse existing cloud worker sessions; don't create new ones: Channel: `SendMessage`/`ListAgents` cannot reach cloud sessions, but `mcp__Claude_Code_Remote__create_trigger` with `persistent_session_id=<worker session id>` and `run_once_at` (1-2 min ahead) fires a prompt into that … [a0f9cc355fe0] 2026-12-04 CLAUDE.md

@@ -69,6 +69,7 @@
 - Creator's best-received vertical reel (reel-04-shot-right-now): one honest physical idea per scene, truth labels on non-real-time views, a live through-line, a hook composed in frame 0, bespoke object per scene. [5981f3b800bb] 2026-10-20 CLAUDE.md
 
 ## voice
+- The owner was not happy with the avatar reel rebuilt from re-roll clips; suspected weak spots (not confirmed): plain text lists on empty teal, a demo placeholder left in, many jumpy punch-ins, and a different voice from the one chosen. [59368ada442c] 2026-12-28 session …af89bX
 - Music: `research/sources.md` says Anirudh left (reported); the pack says the title track is reportedly his. Neither is voiced. ⚠ not on main [7d2ae76e1c3c] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 - OmniVoice dropped the second half of long groups twice (split g12/g15 into g12b/g15b); Whisper spells Hindi words many ways (`WS()` alternates incl. digits); `overlay-lint` needs `#stage`; `render_chunks.sh` ROOT must climb 4 levels from `v2/tools`; the game car leaves a finite … [0ac1547ad5ae] 2026-12-05 CLAUDE.md
 - `el(tag,cls,html,st)` argument order silently dropped icons (extra arg ignored); layer `t1` is the layer's *end* time (don't reuse it as a component param); `hl` can't be both a head-word flag and a time key; `text-shadow` on the head swallowed the gradient accent (set … [0f97d303c5eb] 2026-12-05 CLAUDE.md
