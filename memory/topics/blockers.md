@@ -18,12 +18,12 @@
 
 ## general
 - Draft tagline "विज्ञान और टेक, आसान भाषा में" needs the creator's OK. ⚠ not on main [d4232b73f12a] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
+- Rebuilt with hair cut-out and retimed lip-sync, but QC is 9/11 (shorter than target, speech check 71%) and needs a human listen. [65f6fc80b600] 2026-12-28 session …af89bX
 - No independent review was done. `qa/scorecard.md` is the builder's self-review, so the pack's review step is still owed. ⚠ not on main [2b2a8701571d] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 - A person should hear "सात" in g1, g3, g10. ⚠ not on main [4d4c95414a17] 2026-12-25 qa/scorecard.md @reel-govardhan-clips-25dec
 - Tier-A: Bhagavata Purana is read from vedabase; the 25 m height and 8 km length are Wikipedia (tier B), the 500 m width is our assumption, said on screen. ⚠ not on main [6ffd3915178c] 2026-12-25 qa/scorecard.md @reel-govardhan-clips-25dec
 - All 9 new takes are 416x736, under the pack's 480x854 floor, and are upscaled. ⚠ not on main [9880419f0240] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 - Compare with your own brief (not reachable from here). Release-day web check: no review or box-office figure is used. ⚠ not on main [e3ff4bf497d1] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
-- Matte and retime-smoothing fixes are committed but the committed reel.mp4 files predate them and need a rebuild. [fee2ef894ab2] 2026-12-27 session …af89bX
 - `qa/onscreen-text.txt` regenerated after this review. ⚠ not on main [37c64bb6936e] 2026-12-23 qa/scorecard.md @kalpana-realism-rescue
 - Page, repetition: swap slot 9 (22.5-25 s) from the repeated tram street to a different PASS window (for example s22, s17 or s15). Vary cut lengths on a few beats. ⚠ not on main [976f458c3102] 2026-12-23 qa/scorecard-r4.md @reel-love-and-war
 - Launch plume 16-19 s loops into an arch and is the slowest second (optional re-roll). ⚠ not on main [e40775383960] 2026-12-23 qa/scorecard.md @kalpana-realism-rescue
@@ -43,7 +43,6 @@
 - New footage: a purpose-built gas-cloud → Sun/Earth render for scene 5 (so the 2017 kilonova clip is not reused), a stronger hook collision (render or NASA merger frame in the first 3 s), a hero element for 52–54 s, a 3D magnetar. ⚠ not on main [350de30e6d6b] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
 - Clips 02, 03, 05 and 20 are the earlier takes; how they were generated (text or image input) is not recorded here. Clips 03, 09b and 20 show invented AI faces: check none reads as a cast member. ⚠ not on main [c4a1edbd6aa4] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 - Owed clip, shot01: a calendar that visibly flips (prompt in `qa/reroll-prompts.md`) would lift Hook to 8. Optional: shot08 as lamps in a dim corridor. ⚠ not on main [dc51741e2d28] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
-- Three Hindi avatar reels (bijli bill, EMI, phone heating) use a photo presenter until their Grok clips arrive; demo shots are marked slots. [0aef051af76e] 2026-12-27 session …af89bX
 - Script and Grok prompts are ready but the reel is not built: 12 Grok clips are owed by the morning of 28 Dec. [14ba2681caff] 2026-12-27 session …Es8f3o
 - Footage realism (and with it Motion): the shots that carry the second half are not period-correct. Cropping, re-windowing and overlays cannot fix this. ⚠ not on main [ef1d518c5f52] 2026-12-24 qa/scorecard.md @reel-dandi-namak
 - Realism blocker above. ⚠ not on main [4861931c2510] 2026-12-23 qa/scorecard.md @kalpana-realism-rescue
@@ -54,6 +53,7 @@
 - No clip needs a re-roll. Optional (lantern clip, 13–18 s, nearly still by 17–18 s). Exact prompt if you want to replace it: "Realistic vertical 9:16 shot, Indian rooftop at golden-hour dusk, many paper sky lanterns and a few kites rising, warm sun low on the horizon, gentle … ⚠ not on main [431fb1916701] 2026-12-17 qa/scorecard.md @reel-makar-sankranti
 - Realism (7): the orange rooftop Moon (~40-46 s, shot22) is the largest and clearly the least camera-real: it grows ~3x against the buildings and reads as a composited disc; the first hook Moon is tiny and flat. Several scenes rest on graphics over a bare Moon image, labelled AI … ⚠ not on main [ead969305533] 2026-12-17 qa/scorecard.md @reel-cold-supermoon
 - Photos: dropped (Wikimedia refused thumbnails with "Your request does not comply with our robot policy" and rate-limited originals; the privacy hook blocked adding a contact address to the User-Agent). The picture is now a 3D animation; no photo credits exist. [47fb0b7aeb0a] 2026-12-11 qa/scorecard.md
+- Re-roll prompts (native voice, green screen, no retiming) are ready for 12 clips across the bijli bill, EMI and phone heating reels; the clips come from the owner. [7b86179c644e] 2026-12-28 session …af89bX
 - Native Hindi listen (g2 "स्टैनफ़र्ड", g6 "ऑक्सीटोसिन", g9 "नौ मई", g10 "नर्डलॉजिक डॉट सी ओ"). 2. Independent visual review. 3. Overlap: the Drive folder "Mothers Day - 19710 baar khana" holds a different script for the same date (meals a mother cooks, 19,710); decide which … [17670c2b6165] 2026-12-25 qa/scorecard.md @reel-maa-ki-awaaz
 - Gold price reel waits on the user: which reel to build from the new clips, and in which Drive folder. [38b431992680] 2026-12-25 session …Es8f3o
 - Govardhan reel: user to decide whether to generate the five re-rolled clips so they can be swapped in and re-scored. [802bae2899c0] 2026-12-25 session …LDbF62

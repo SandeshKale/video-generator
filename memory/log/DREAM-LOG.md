@@ -1,5 +1,15 @@
 # Dream log (newest first)
 
+## 2026-12-28 00:06 UTC (as of 2026-12-28)
+Read 112 documents (33 other branches), 3 inbox notes; 240 records extracted.
+- Added: 3
+  - [65f6fc80b600] blocker: Rebuilt with hair cut-out and retimed lip-sync, but QC is 9/11 (shorter than target, speech check …
+  - [6b2a86b4a501] lesson: Apply the matte's hair-notch trim only on pale backdrops: on black backdrops it removed hair.
+  - [7b86179c644e] open_question: Re-roll prompts (native voice, green screen, no retiming) are ready for 12 clips across the bijli …
+- Superseded: 2
+  - [0aef051af76e] blocker: Three Hindi avatar reels (bijli bill, EMI, phone heating) use a photo presenter until their Grok … — the three Hindi avatar reels were rebuilt with the matte and retiming fixes on 27 Dec (branch commits)
+  - [fee2ef894ab2] blocker: Matte and retime-smoothing fixes are committed but the committed reel.mp4 files predate them and … — the three Hindi avatar reels were rebuilt with the matte and retiming fixes on 27 Dec (branch commits)
+
 ## 2026-12-27 18:07 UTC (as of 2026-12-27)
 Read 112 documents (33 other branches), 3 inbox notes; 240 records extracted.
 - Added: 3
