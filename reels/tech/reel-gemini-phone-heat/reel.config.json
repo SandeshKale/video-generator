@@ -1,50 +1,52 @@
 {
- "slug": "gemini-phone-heat",
- "topic": "फोन गरम (Gemini)",
- "handle": "nerdlogic.co",
- "factpack": "factpack.json",
- "script": "script.json",
- "avatar": {
-  "photo": "../../../assets/avatar/user_avatar.jpg",
-  "sha256": "c9a47e64195bb1ce3de180eb9a1e5afa7d54721284aa681aba4d05cda1210ef3",
-  "face_box": [
-   0.27,
-   0.11,
-   0.73,
-   0.45
-  ],
-  "grok_dir": "inputs/grok",
-  "audio": "narration",
-  "chunk_max_s": 10,
-  "logo": "../../../assets/brand/nerdlogic-profile.jpg",
-  "eye_y": 0.58,
-  "f_zoom": 1.2,
-  "f_eye_y": 740,
-  "clip_eye_y": 0.637,
-  "s_zoom": 1.14,
-  "s_eye_y": 1350,
-  "matte": true,
-  "matte_python": "/root/vv/bin/python",
-  "backdrop": "rgb(4,30,35)"
- },
- "voice": {
-  "name": "omnivoice-indian-hindi",
-  "ref_wav": "../../tech/reel-quick-commerce-itna-jaldi/audio/takes3/h1_ref.wav",
-  "ref_text": "ब्लिंकिट और ज़ेप्टो से कहा गया, दस मिनट बोलना बंद करो।",
-  "speed": 0.88,
-  "num_step": 32,
-  "drop_in": "inputs/narration.wav"
- },
- "layout": {
-  "split": 0.46875,
-  "accent": "#45F1C2",
-  "bg": "#06333A",
-  "glow": "#0b4a53",
-  "warn": "#FF5D73",
-  "pill": true,
-  "g_shift": 300
- },
- "fps": 30,
- "lufs": -14,
- "output": "reel.mp4"
+  "slug": "gemini-phone-heat",
+  "topic": "फोन गरम (Gemini)",
+  "handle": "nerdlogic.co",
+  "factpack": "factpack.json",
+  "script": "script.json",
+  "avatar": {
+    "photo": "../../../assets/avatar/user_avatar.jpg",
+    "sha256": "c9a47e64195bb1ce3de180eb9a1e5afa7d54721284aa681aba4d05cda1210ef3",
+    "face_box": [
+      0.27,
+      0.11,
+      0.73,
+      0.45
+    ],
+    "grok_dir": "inputs/grok",
+    "audio": "clip",
+    "chunk_max_s": 10,
+    "logo": "../../../assets/brand/nerdlogic-profile.jpg",
+    "eye_y": 0.58,
+    "f_zoom": 1.2,
+    "f_eye_y": 740,
+    "clip_eye_y": 0.637,
+    "s_zoom": 1.14,
+    "s_eye_y": 1350,
+    "matte": true,
+    "matte_python": "/root/vv/bin/python",
+    "backdrop": "rgb(4,30,35)",
+    "max_pause": 0.22,
+    "clip_fps": 24
+  },
+  "voice": {
+    "name": "omnivoice-indian-hindi",
+    "ref_wav": "../../tech/reel-quick-commerce-itna-jaldi/audio/takes3/h1_ref.wav",
+    "ref_text": "ब्लिंकिट और ज़ेप्टो से कहा गया, दस मिनट बोलना बंद करो।",
+    "speed": 0.88,
+    "num_step": 32,
+    "drop_in": "inputs/narration.wav"
+  },
+  "layout": {
+    "split": 0.46875,
+    "accent": "#45F1C2",
+    "bg": "#06333A",
+    "glow": "#0b4a53",
+    "warn": "#FF5D73",
+    "pill": true,
+    "g_shift": 300
+  },
+  "fps": 30,
+  "lufs": -14,
+  "output": "reel.mp4"
 }

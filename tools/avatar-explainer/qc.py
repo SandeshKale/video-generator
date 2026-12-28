@@ -42,7 +42,7 @@ lint = subprocess.run(['bun', HERE + '/../../scripts/overlay-lint.mjs', P + '/si
 m = re.search(r'overlay-lint: (\d+) unique', lint); chk('overlay lint: 0 findings', m and m.group(1) == '0', lint[-600:])
 es = subprocess.run(['/root/vv/bin/earshot' if os.path.exists('/root/vv/bin/earshot') else 'earshot', 'critique', out], capture_output=True, text=True, timeout=900)
 rep = {'reel': C['slug'], 'passed': sum(c['ok'] for c in checks), 'of': len(checks), 'checks': checks, 'heard': heard,
-       'blockers': {'avatar_clips_owed': 0 if v['avatar'] == 'grok clips' else v['grok_chunks'], 'demo_recordings_owed': owed, 'facts': fp['verification'], 'listened_by_a_person': False},
+       'blockers': {'avatar_clips_owed': 0 if v['avatar'] in ('grok clips', 'clips, own voice') else v['grok_chunks'], 'demo_recordings_owed': owed, 'facts': fp['verification'], 'listened_by_a_person': False},
        'earshot_critique': (es.stdout or es.stderr)[-2500:]}
 json.dump(rep, open(P + '/qc.json', 'w'), indent=1, ensure_ascii=False)
 print(C['slug'], f"{rep['passed']}/{rep['of']}", [c['check'] + ': ' + c['detail'][:160] for c in checks if not c['ok']])

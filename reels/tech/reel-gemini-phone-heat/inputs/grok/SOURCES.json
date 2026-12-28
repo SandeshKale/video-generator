@@ -1,26 +1,22 @@
-{
- "drive_folder": "https://drive.google.com/drive/folders/1dfEdg0xf17tDI9EPDW1AtL3OmjpWr9AF",
- "note": "clips are not committed (too large); re-download from the folder",
- "clips": [
-  {
-   "clip": "grok_avatar_01.mp4",
-   "drive_name": "grok_avatar_01-reroll.mp4",
-   "sha256": "7ff85772d4aed1f69621da0353d8122d8259c4488e6f2d643d4409d6ecc410a8"
-  },
-  {
-   "clip": "grok_avatar_02.mp4",
-   "drive_name": "grok_avatar_02-reroll.mp4",
-   "sha256": "0209ae95aae1691c34ea0405f860a4118ab1210e5f27ea922e5c501ef413c3bc"
-  },
-  {
-   "clip": "grok_avatar_03.mp4",
-   "drive_name": "grok_avatar_03.mp4",
-   "sha256": "e0e92b3ac2c5f27832925aa37776ba834f2b6bacd286dc8dc20a07ff6ddffb09"
-  },
-  {
-   "clip": "grok_avatar_04.mp4",
-   "drive_name": "grok_avatar_04-reroll.mp4",
-   "sha256": "2461d6afdfe6068f8586bcf24d9b30f2a8134e64b3ac30162668399b3d77e09c"
-  }
- ]
-}
+[
+ {
+  "file": "grok_avatar_01.mp4",
+  "drive_id": "1sTS38DfJGD22IZbbncO8l10HxoXNua90",
+  "sha256": "d0e658b4a0847121add69c9d7b3a05e6f177b9de97234cb72094864b9174f2cd"
+ },
+ {
+  "file": "grok_avatar_02.mp4",
+  "drive_id": "17wceldWIjbGapP5x4Dd-7i38sK3fnw5v",
+  "sha256": "56d82990a1b14cfcc10843489d13df4a247edbd76206ddea268d4119734c1779"
+ },
+ {
+  "file": "grok_avatar_03.mp4",
+  "drive_id": "1oDx9wDZ61mSwEfJ2ldwJrfutn0sjpD2P",
+  "sha256": "6fe55a05bfaf026597016fcee6bf289904a8d20fe3d24d223b52e51c63541792"
+ },
+ {
+  "file": "grok_avatar_04.mp4",
+  "drive_id": "1oZ2jkDt6HPKw56zRa9D6nsvhjTq2CAqd",
+  "sha256": "efca88c1d37e936dc8c2e775479f2657d373213a137370b0150537279fcbf7fc"
+ }
+]

@@ -141,7 +141,7 @@ for src in sorted(glob.glob(P + '/inputs/grok/grok_avatar_*.mp4')):
     def flush(i):                                        # median of neighbouring coarse masks stops edge flicker
         c = frames[i][TOP:]; a = np.median(np.stack(masks[max(0, i - 1):i + 2]), axis=0) / 255.0
         if green:                                        # green screen: key the colour, the model only fences off stray objects
-            key, rgb = chroma(c); fence = Image.fromarray(np.where(a > .1, 255, 0).astype(np.uint8)).filter(ImageFilter.MaxFilter(15))
+            key, rgb = chroma(c); fence = Image.fromarray(np.where(a > .1, 255, 0).astype(np.uint8)).filter(ImageFilter.MaxFilter(31))
             a = np.minimum(key, np.asarray(fence, np.float32) / 255); fgc = rgb / 255
         else:
             coarse = np.clip((a - .12) / .76, 0, 1)
