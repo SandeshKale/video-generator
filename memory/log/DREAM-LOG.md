@@ -1,5 +1,12 @@
 # Dream log (newest first)
 
+## 2026-12-29 06:07 UTC (as of 2026-12-29)
+Read 115 documents (34 other branches), 3 inbox notes; 240 records extracted.
+- Added: 3
+  - [98412ebc5ce7] blocker: The tip and final MP4 are clean, but branch history holds Restricted stock clips: do not open a PR …
+  - [2123b4a4009f] lesson: Mixkit clips marked Restricted allow personal use only: check each clip's licence page before using …
+  - [82808077400e] open_question: A plan-only pack exists (nothing rendered or voiced); creator decisions D1-D6 at the top of its …
+
 ## 2026-12-29 00:06 UTC (as of 2026-12-29)
 Read 114 documents (33 other branches), 0 inbox notes; 237 records extracted.
 - Re-ranked or re-rendered only: store/items.jsonl
