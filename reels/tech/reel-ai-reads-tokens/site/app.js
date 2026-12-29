@@ -1,3 +1,4 @@
+new Image().src = 'nerdlogic.jpg';
 // "AI can't read." — Letterpress Tokenizer. Every layer is a pure function of t; word times from the avatar clips (timing.js),
 // token splits are real o200k / cl100k output (tok.js, timing.js PG). window.EV lists every on-screen event for the score/SFX.
 (function () {
@@ -204,10 +205,10 @@ A[10] = (function (P) { var s = {};
     [['1', 'Not letters.', '"strawberry" in a sentence = <b>1</b> token.'], ['2', 'Not equal.', '"I love you" = <b>3</b> tokens; in Hindi <b>6</b> (older model <b>24</b>).'], ['3', 'One at a time.', 'It picks the next token, and plans ahead.']].map(function (r, i) { return '<div class="rr" style="display:flex;gap:18px;margin-top:24px;align-items:flex-start"><span style="flex:none;width:58px;height:58px;border-radius:50%;background:' + PAST[i] + ';border:3px solid ' + INK + ';font:400 34px/52px AS;text-align:center">' + r[0] + '</span><div><div style="font:400 36px/1.1 AS">' + r[1] + '</div><div style="margin-top:6px;font:600 26px/1.35 IN">' + r[2] + '</div></div></div>'; }).join('') +
     '<div class="mono" style="margin-top:24px;font-size:16px;color:' + GR + ';letter-spacing:.06em">MEASURED WITH OPENAI\'S TOKENIZER (o200k) · 11 OCT 2026</div>', P, 'proof');
   s.rows = s.card.querySelectorAll('.rr'); s.sv = s.card.querySelector('.sv');
-  s.hd = D('left:440px;top:950px;font:400 44px/1 AS', '@sandesh.explains', P);
+  s.hd = D('left:440px;top:950px;font:400 44px/1 AS', 'nerdlogic.co', P);
   s.fo = D('left:440px;top:1020px;background:' + INK + ';color:' + NP + ';font:400 40px/1 AS;padding:18px 34px;border-radius:40px;box-shadow:6px 6px 0 #c4b5ff', 'FOLLOW', P);
   s.me = D('left:440px;top:1118px;transform:rotate(-4deg);background:#9be8cf;border:3px solid ' + INK + ';font:700 22px/1.2 PM;padding:10px 12px;box-shadow:5px 5px 0 ' + INK, 'I\'M 2 TOKENS.<br>YOU?', P);
-  s.ring = D('left:150px;top:930px;width:260px;height:260px;border-radius:50%;border:8px solid ' + INK + ';box-shadow:0 0 0 8px #ffc79a,10px 14px 0 8px rgba(23,23,26,.25);pointer-events:none;z-index:7', '', P);
+  s.ring = D('left:150px;top:930px;width:260px;height:260px;border-radius:50%;background:url(nerdlogic.jpg) center/cover;border:8px solid ' + INK + ';box-shadow:0 0 0 8px #ffc79a,10px 14px 0 8px rgba(23,23,26,.25);pointer-events:none;z-index:7', '', P);
   var ts = wtp(5, 'save'), tf = wtp(5, 'follow');
   E('pop', SC[10] + .3); E('pop', SC[10] + .55); E('pop', SC[10] + .8); E('chime', tf); E('thunk', ts);
   s.u = function (t) { press(s.card, t, SC[10] + .08, { y: 30, s: .02 }); Array.prototype.forEach.call(s.rows, function (r, i) { press(r, t, SC[10] + .3 + i * .25, { x: -20, y: 0, s: 0 }); });
@@ -221,7 +222,7 @@ var hv = document.createElement('video'); hv.muted = true; hv.preload = 'auto'; 
 function vseek(v, tt) { return new Promise(function (res) { if (!v.duration) { res(); return; } if (Math.abs(v.currentTime - tt) < 1e-4 && v.readyState >= 2) { res(); return; } var done = false; function fin() { if (done) return; done = true; v.removeEventListener('seeked', fin); res(); } v.addEventListener('seeked', fin); v.currentTime = tt; setTimeout(fin, 4000); }); }
 function hostAt(t) { var f = Math.max(0, Math.floor(t * 24 + 1e-6)); return vseek(hv, Math.min(hv.duration - .02, (f + .5) / 24)).then(function () { try { hCv.getContext('2d').drawImage(hv, 0, 0, 720, 720); } catch (e) { } }); }
 // pose per scene: [x, y, w, h, mode]  mode: case | ring | hide
-var HP = [[150, 150, 768, 760, 'case'], [640, 980, 278, 280, 'case'], [0, 0, 0, 0, 'hide'], [640, 980, 278, 280, 'case'], [640, 980, 278, 280, 'case'], [0, 0, 0, 0, 'hide'], [640, 980, 278, 280, 'case'], [680, 1040, 238, 220, 'case'], [0, 0, 0, 0, 'hide'], [640, 1090, 278, 170, 'case'], [158, 938, 244, 244, 'ring']];
+var HP = [[150, 150, 768, 760, 'case'], [640, 980, 278, 280, 'case'], [0, 0, 0, 0, 'hide'], [640, 980, 278, 280, 'case'], [640, 980, 278, 280, 'case'], [0, 0, 0, 0, 'hide'], [640, 980, 278, 280, 'case'], [680, 1040, 238, 220, 'case'], [0, 0, 0, 0, 'hide'], [640, 1090, 278, 170, 'case'], [0, 0, 0, 0, 'hide']];
 var HLAB = ['HOST', 'SAND·ESH', '', 'HOST', 'HOST', '', 'HOST', 'HOST', '', 'YOUR TURN', ''];
 function hostPose(t, si, lt) { var p = HP[si]; if (p[4] === 'hide') { host.style.display = 'none'; return; } host.style.display = 'block';
   var x = p[0], y = p[1], w = p[2], h = p[3];

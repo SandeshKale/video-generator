@@ -1,3 +1,4 @@
+new Image().src = 'nerdlogic.jpg';
 // "Checkout Lane" — every layer is a pure function of t. Voice = the creator's avatar clips (word times in timing.js).
 (function () {
 'use strict';
@@ -140,8 +141,8 @@ A.s10 = {}; (function (s) {
   s.ask = D('left:178px;top:928px;', '', S[9]); s.ask.style.display = 'none';
   s.clip = D('left:150px;top:884px;width:768px;height:410px;overflow:hidden', '', S[9]);
   s.rc = D('left:0;top:0;width:768px;height:386px;padding:26px 30px 40px', '<div class="lab" style="font-size:24px">RECEIPT · YOUR CALL</div>', s.clip, 'rc'); s.rc.style.position = 'absolute';
-  s.ring = D('left:30px;top:84px;width:236px;height:236px;border-radius:50%;background:url(profile.jpg) center/cover;border:10px solid ' + WH + ';box-shadow:0 0 0 8px ' + MG + ',0 14px 30px rgba(0,0,0,.45)', '', s.rc);
-  s.hd = D('left:296px;top:84px;font:800 46px/1 PJ;letter-spacing:-.03em;white-space:nowrap', '@sandesh.explains', s.rc);
+  s.ring = D('left:30px;top:84px;width:236px;height:236px;border-radius:50%;background:url(nerdlogic.jpg) center/cover;border:10px solid ' + WH + ';box-shadow:0 0 0 8px ' + MG + ',0 14px 30px rgba(0,0,0,.45)', '', s.rc);
+  s.hd = D('left:296px;top:84px;font:800 46px/1 PJ;letter-spacing:-.03em;white-space:nowrap', 'nerdlogic.co', s.rc);
   s.sub = D('left:296px;top:146px;width:430px;font:400 36px/1.1 VT;color:#5d6670', 'ONE MISTAKE-PROOF RULE PER REEL.', s.rc); s.sub.innerHTML = 'THE NEXT ONE: WHO PAYS WHEN AN AI SHOPS FOR YOU';
   s.fo = D('left:296px;top:236px;width:430px;height:92px;border-radius:46px;background:' + MG + ';color:#fff;font:800 50px/92px PJ;letter-spacing:.02em;text-align:center;box-shadow:0 12px 24px rgba(255,45,111,.45)', 'FOLLOW', s.rc);
   s.tell = D('left:0;top:0;background:' + AM + ';color:' + GP + ';font:800 40px/1 PJ;padding:14px 26px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.4);white-space:nowrap', 'TELL ME BELOW', S[9]);
