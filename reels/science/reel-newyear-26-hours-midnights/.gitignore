@@ -1,0 +1,13 @@
+clips/raw/
+out/
+out_render.log
+voice/pid
+voice/pid2
+voice/*.log
+audio/voice_run1.wav
+audio/qc3_run1.json
+clips/used/
+audio/pre.wav
+qa/semantic-qc/frames/
+qa/semantic-qc/**/*.jpg
+qa/semantic-qc/**/*.png

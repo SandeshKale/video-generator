@@ -1,0 +1,429 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2026-12-26T03:15:55Z",
+ "out_dir": "qa/semantic-qc",
+ "summary": {
+  "clips": 4,
+  "PASS": 4,
+  "RE-ROLL": 0,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "nA.webm",
+   "path": "/tmp/claude-0/s/362996985938/scratchpad/qcin/nA.webm",
+   "sha256": "0659963897a0255918733595cfcd91d879200d426e39d4eb0e59a09289790183",
+   "duration_s": 4.666,
+   "fps": 30.0,
+   "width": 768,
+   "height": 500,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "768x500, 30.00 fps, 4.67 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 3.36/255, longest static stretch 1.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 3.36,
+    "median_diff": 2.12,
+    "fastest_second": {
+     "start_s": 2.75,
+     "end_s": 3.75,
+     "mean_diff": 7.83
+    },
+    "longest_static_s": 1.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/nA/start.png",
+    "mid": "qa/semantic-qc/nA/mid.png",
+    "end": "qa/semantic-qc/nA/end.png",
+    "fast": [
+     "qa/semantic-qc/nA/fast_1.png",
+     "qa/semantic-qc/nA/fast_2.png",
+     "qa/semantic-qc/nA/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.75,
+     3.75
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/nA/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/nA/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (contact sheets 26 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "camera fly-over of a map; no physical objects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "cropped to exclude the NASA logo bug (right edge) and burned-in subtitles; only subtitle-free intervals used (auto-detected)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "real NASA VIIRS Black Marble data fly-over (public domain), disclosed on screen as composite, not live"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "no morphing; nB/nD contain edit cuts between map regions (not generation artifacts)"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "nB.webm",
+   "path": "/tmp/claude-0/s/362996985938/scratchpad/qcin/nB.webm",
+   "sha256": "f0c502d50a4dbd70c8e7ff65099b0ed0f41a818097705c79c16c4b1bd608cad6",
+   "duration_s": 8.333,
+   "fps": 30.0,
+   "width": 768,
+   "height": 500,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "768x500, 30.00 fps, 8.33 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.58/255, longest static stretch 1.17 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.58,
+    "median_diff": 4.68,
+    "fastest_second": {
+     "start_s": 5.17,
+     "end_s": 6.17,
+     "mean_diff": 12.19
+    },
+    "longest_static_s": 1.17,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/nB/start.png",
+    "mid": "qa/semantic-qc/nB/mid.png",
+    "end": "qa/semantic-qc/nB/end.png",
+    "fast": [
+     "qa/semantic-qc/nB/fast_1.png",
+     "qa/semantic-qc/nB/fast_2.png",
+     "qa/semantic-qc/nB/fast_3.png"
+    ],
+    "fast_window_s": [
+     5.17,
+     6.17
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/nB/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/nB/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (contact sheets 26 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "camera fly-over of a map; no physical objects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "cropped to exclude the NASA logo bug (right edge) and burned-in subtitles; only subtitle-free intervals used (auto-detected)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "real NASA VIIRS Black Marble data fly-over (public domain), disclosed on screen as composite, not live"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "no morphing; nB/nD contain edit cuts between map regions (not generation artifacts)"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "nC.webm",
+   "path": "/tmp/claude-0/s/362996985938/scratchpad/qcin/nC.webm",
+   "sha256": "401d49383890e867aadb71b7b3dc15b13641aa0ffe49786be722cc57dbe2e0ea",
+   "duration_s": 4.4,
+   "fps": 30.0,
+   "width": 768,
+   "height": 500,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "768x500, 30.00 fps, 4.40 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.18/255, longest static stretch 1.08 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.18,
+    "median_diff": 5.63,
+    "fastest_second": {
+     "start_s": 3.33,
+     "end_s": 4.33,
+     "mean_diff": 8.72
+    },
+    "longest_static_s": 1.08,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/nC/start.png",
+    "mid": "qa/semantic-qc/nC/mid.png",
+    "end": "qa/semantic-qc/nC/end.png",
+    "fast": [
+     "qa/semantic-qc/nC/fast_1.png",
+     "qa/semantic-qc/nC/fast_2.png",
+     "qa/semantic-qc/nC/fast_3.png"
+    ],
+    "fast_window_s": [
+     3.33,
+     4.33
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/nC/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/nC/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (contact sheets 26 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "camera fly-over of a map; no physical objects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "cropped to exclude the NASA logo bug (right edge) and burned-in subtitles; only subtitle-free intervals used (auto-detected)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "real NASA VIIRS Black Marble data fly-over (public domain), disclosed on screen as composite, not live"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "no morphing; nB/nD contain edit cuts between map regions (not generation artifacts)"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "nD.webm",
+   "path": "/tmp/claude-0/s/362996985938/scratchpad/qcin/nD.webm",
+   "sha256": "2db21ad79a5473150746ac4c81b4b36622b40bb1c23683f3d698caed2a7420c6",
+   "duration_s": 5.333,
+   "fps": 30.0,
+   "width": 768,
+   "height": 500,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "768x500, 30.00 fps, 5.33 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 6.07/255, longest static stretch 0.67 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 6.07,
+    "median_diff": 5.04,
+    "fastest_second": {
+     "start_s": 2.58,
+     "end_s": 3.58,
+     "mean_diff": 11.03
+    },
+    "longest_static_s": 0.67,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "qa/semantic-qc/nD/start.png",
+    "mid": "qa/semantic-qc/nD/mid.png",
+    "end": "qa/semantic-qc/nD/end.png",
+    "fast": [
+     "qa/semantic-qc/nD/fast_1.png",
+     "qa/semantic-qc/nD/fast_2.png",
+     "qa/semantic-qc/nD/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.58,
+     3.58
+    ]
+   },
+   "contact_sheet": "qa/semantic-qc/nD/contact-sheet.png",
+   "review_prompt": "qa/semantic-qc/nD/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (contact sheets 26 Dec 2026)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": true,
+      "note": "no people or objects: satellite night-lights map"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "camera fly-over of a map; no physical objects"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "cropped to exclude the NASA logo bug (right edge) and burned-in subtitles; only subtitle-free intervals used (auto-detected)"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "real NASA VIIRS Black Marble data fly-over (public domain), disclosed on screen as composite, not live"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "no morphing; nB/nD contain edit cuts between map regions (not generation artifacts)"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}
