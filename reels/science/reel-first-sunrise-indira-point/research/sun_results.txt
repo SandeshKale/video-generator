@@ -1,0 +1,34 @@
+== Sunrise, 1 Jan 2027, IST (flat sea-level horizon, standard refraction)
+05:25:34 Galathea Bay (approx 6.82N 93.87E)
+05:25:37 Indira Point (6.7528N 93.8267E, Great Nicobar page 6deg45'10"N 93deg49'36"E)
+05:25:40 Indira Point (Indira Point page 6.7806N 93.8259E)
+05:25:43 Campbell Bay (7.0167N 93.9167E)
+05:26:33 Little Nicobar (approx 7.0N 93.7E)
+05:28:48 Katchal (approx 7.95N 93.55E)
+05:33:52 Car Nicobar (approx 9.15N 92.8E)
+05:35:07 Barren Island (approx 12.28N 93.86E)
+05:35:32 Narcondam (approx 13.43N 94.27E)
+05:38:28 Port Blair (11.62N 92.73E)
+05:53:00 Kibithu (approx 28.0N 97.02E)
+05:53:14 Dong (28.0667N 97.0E)
+05:53:18 Dong, Anjaw (Wikipedia 28.17N 97.0417E, 1240 m)
+06:33:02 Kanyakumari (approx 8.08N 77.55E)
+07:37:04 Guhar Moti, Kutch (approx 23.6N 68.7E)
+
+Indira Point sunrise azimuth 113.1 deg (0 = north, 90 = east)
+civil dawn (Sun centre -6 deg): 05:03:12
+nautical dawn (Sun centre -12 deg): 04:37:04
+astronomical dawn (Sun centre -18 deg): 04:10:58
+
+== Day length and solar noon, 1 Jan 2027
+Indira Point: sunrise 05:25:37  solar noon 11:18:00  sunset 17:10:24  day length 11:44:46
+Dong: sunrise 05:53:14  solar noon 11:05:18  sunset 16:17:28  day length 10:24:14
+
+Dong if its 1,240 m height gave a perfect clear eastern horizon (dip 1.03 deg): 05:46:22
+
+== Gap (Dong sunrise minus Indira Point sunrise, minutes; positive = Indira Point earlier)
+2026-12-23 +28.4
+2026-12-31 +27.8
+2027-01-01 +27.6
+2027-06-21 -55.0
+flips: [('2026-10-14', 'Indira Point earlier from here'), ('2027-03-01', 'Dong earlier from here'), ('2027-10-14', 'Indira Point earlier from here')]

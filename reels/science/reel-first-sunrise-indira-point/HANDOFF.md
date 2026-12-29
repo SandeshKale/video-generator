@@ -1,0 +1,5 @@
+# HANDOFF — first sunrise, Indira Point (plan-only pack, 29 Dec 2026)
+State: **plan only.** Nothing rendered, no voice generated, no clips generated, no money spent, nothing posted or scheduled. Branch `claude/reel-first-sunrise-indira-point`.
+Read order: `script.md` (decisions D1–D6 first) → `research/sources.md` → `caption.md` → `assets-and-audio-plan.md` → `qa/qc-and-scorecard.md` → `clip-prompts.md` (optional).
+Headline result: by our own calculation sunrise on 1 Jan 2027 is **05:25:37 IST at Indira Point** and **05:53:14 at Dong**, 27.6 min apart; Indira Point is earlier from 14 Oct to 28 Feb, Dong from 1 Mar. Reproduce: `pip install ephem && python3 research/sun_calc.py`.
+Blockers / user decisions: D1 claim strength, D2 clips (Blender-only vs 4 generated clips by Wed night), D3 post time/tense, D4 allow `gibs.earthdata.nasa.gov` for the build, D5 weather check on 31 Dec, D6 A&N notice check on 31 Dec. Also open: tagline and CTA wording on the end card are ours; cold-read review; native listen.
