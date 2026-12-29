@@ -22,6 +22,7 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - audio-mix: 46 fix/re-render commits across 20 branches
 
 ## Rules and decisions that CLAUDE.md on this checkout does not have
+- Use claude/reel-newyear-26h-clean (current files only, fresh from main) for the 31 Dec reel; the older midnights branch still carries Restricted stock clips in history, … [650ba4c784d1] 2026-12-29 session …qu8ofj
 - 28 Dec: try Sculta (formerly Forma) first for 3D modelling and render the GLB in Blender; animation and final frames stay in Blender until its companion tools pass a … [7168c9ed514a] 2026-12-28 session …af89bX
 - Bijli bill and EMI reel builds are on hold, with the clip check switched off, until the owner says what was wrong with the Gemini reel. [6fdf66a0b521] 2026-12-28 session …af89bX
 - v4 now uses new avatar clips with their own voice and lip-sync, placed as delivered (no retiming or mouth edits), replacing the retime-to-cloned-voice cut. [5ef892ac3103] 2026-12-27 session …af89bX
@@ -49,13 +50,13 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - Cloud worker sessions stop and wait for confirmation on work outside their brief: put every command and target branch in the job prompt. [15e8e6214a01] 2026-12-04 session …E6q6qj
 
 ## Latest blockers and open questions (one per reel)
-- The tip and final MP4 are clean, but branch history holds Restricted stock clips: do not open a PR from or publish that branch; the owner has to … [98412ebc5ce7] 2026-12-29 session …qu8ofj
 - A plan-only pack exists (nothing rendered or voiced); creator decisions D1-D6 at the top of its script are still open. [82808077400e] 2026-12-29 session …qu8ofj
 - Rebuilt with hair cut-out and retimed lip-sync, but QC is 9/11 (shorter than target, speech check 71%) and needs a human listen. [65f6fc80b600] 2026-12-28 session …af89bX
 - Story: 14 primes are named before the limit of 45 is introduced; the proof never closes ("so one factor is 45 or less, and all of those were tried"). [f90b3485f3c6] 2026-12-27 qa/scorecard.md @reel-2027-prime-year
 - Script and Grok prompts are ready but the reel is not built: 12 Grok clips are owed by the morning of 28 Dec. [14ba2681caff] 2026-12-27 session …Es8f3o
 - Voice/script re-take (g2, g7, g8): add a line tying the collision to the neutron rain, give "पर बहस जारी है" an antecedent ("सोने के स्रोत पर बहस … [e6a719ce6a04] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
+- Final 60 s cut is ready; a listen and an offset check are still owed before posting. [db708ee70391] 2026-12-26 session …qu8ofj
 - Compare with your own brief (not reachable from here). Release-day web check: no review or box-office figure is used. [e3ff4bf497d1] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 - Owed clip, shot01: a calendar that visibly flips (prompt in `qa/reroll-prompts.md`) would lift Hook to 8. Optional: shot08 as lamps in a dim corridor. [dc51741e2d28] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
 
-_Store: 302 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
+_Store: 303 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
