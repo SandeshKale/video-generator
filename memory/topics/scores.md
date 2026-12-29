@@ -16,7 +16,7 @@
 - Mix: below 8 in 15/39 current scorecards (mean 7.6) — reel-2027-prime-year, reel-akshaya-gold-origin, reel-april-solar-newyears, reel-basant-guru, reel-bhagat-singh-ek-din-pehle, reel-buddha-purnima
 - Hook: below 8 in 13/42 current scorecards (mean 7.7) — reel-2027-prime-year, reel-akshaya-gold-origin, reel-april-solar-newyears, reel-bhagat-singh-ek-din-pehle, reel-grahan-mauni-amavasya, reel-gukesh-shannon
 - Story: below 8 in 7/42 current scorecards (mean 7.8) — reel-2027-prime-year, reel-akshaya-gold-origin, reel-gukesh-shannon, reel-hanuman-chalisa-sun-distance, reel-king-trailer-reaction, reel-kohra-kaise-banta-hai
-- motion-visual: open blockers/lessons on 29 different reels — 3d-tooling, gif-coupon-platform, reel-02-cells, reel-04-shot-right-now, reel-2027-prime-year, reel-akshaya-gold-origin
+- motion-visual: open blockers/lessons on 30 different reels — 3d-tooling, gif-coupon-platform, reel-02-cells, reel-04-shot-right-now, reel-2027-prime-year, reel-akshaya-gold-origin
 - voice: open blockers/lessons on 21 different reels — avatar-explainer, gif-coupon-platform, reel-01-your-voice, reel-2027-prime-year, reel-ai-chat-not-diary, reel-ai-shopping-agent
 - text-layout: open blockers/lessons on 12 different reels — gif-ai-workslop, reel-2027-prime-year, reel-district-ticket-rush, reel-google-suncatcher, reel-govardhan-weight, reel-gta6-rating-label
 - story-script: open blockers/lessons on 10 different reels — gif-blast-radius, reel-2027-prime-year, reel-ai-cheats-starcraft, reel-gta6-vice-city-real, reel-gukesh-shannon, reel-king-trailer-reaction
@@ -27,9 +27,9 @@
 
 | Reel | hook | story | motion | voice | mix | polish | realism | date |
 |---|---|---|---|---|---|---|---|---|
+| reel-newyear-26-hours-midnights | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 2026-12-29 |
 | reel-2027-prime-year | 7 | 7 | 8 | 7 | 7 | 6 | 7 | 2026-12-27 |
 | reel-vaikuntha-ekadashi | 8 | 8 | 8 | 6 | 7 | 7 | 7 | 2026-12-26 |
-| reel-newyear-26-hours-midnights | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 2026-12-26 |
 | reel-akshaya-gold-origin | 6 | 6 | 7 | 6 | 7 | 6 | 6 | 2026-12-26 |
 | reel-rapp-8-reactor | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 2026-12-25 |
 | reel-monsoon-14-station | 8 | 8 | 8 | 8 | 8 | 7 | 6 | 2026-12-25 |
