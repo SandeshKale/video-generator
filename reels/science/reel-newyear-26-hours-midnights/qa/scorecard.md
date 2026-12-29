@@ -27,7 +27,8 @@ Voice was not heard by a person; per the 23 Dec ruling earshot launch-grade coun
 
 ## Gates
 - Semantic QC (PASS-only): 4 / 4 NASA windows PASS (`qa/semantic-qc/`); no people/objects, logo and subtitles cropped out. Earlier 6 / 6 PASS for the Mixkit clips is void (licence).
-- Earshot on the final audio: launch-grade, 0 critical / 0 major (`qa/earshot-critique.txt`; audio unchanged between v1 and v2).
+- Earshot on the final audio (re-run 29 Dec): launch-grade, 0 critical / 0 major (`qa/earshot-critique.txt`).
+- Licence audit 29 Dec: `qa/licence-audit.md` — no Mixkit video or audio in the tip or the final MP4 (history `efcd90c2` only); music and SFX are code-synthesised.
 - Final file: 1080×1920, 30 fps, exactly 60.000 s, stereo AAC, 21 MB.
 - **Drive-clips blocker:** no longer required. Optional place-specific clips (`qa/reroll-prompts.md`) would only lift Realism further.
 - Still open before posting: recheck offsets at timeanddate.com; a person should hear g2, g3, g11 once; NASA credit goes in the caption (done).
