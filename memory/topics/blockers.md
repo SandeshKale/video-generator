@@ -70,9 +70,6 @@
 - 24 stretches ≥ 1.5 s are visually static once a diagram settles (allowed by the 2-second rule removal, but add ambient motion next time); no tier-A pass yet on Prime Focus filings (FY26 results, debt slide), numbers are reported/estimated and labelled; voice and mix not … [cb76904cd4f6] 2026-12-05 CLAUDE.md
 - bodies are side-projected mocap (no torso turns); passing characters overlap in 2D; no real footage. [fe76a710b635] 2026-12-05 CLAUDE.md
 
-## pipeline-infra
-- The tip and final MP4 are clean, but branch history holds Restricted stock clips: do not open a PR from or publish that branch; the owner has to decide on a clean branch for 31 Dec. [98412ebc5ce7] 2026-12-29 session …qu8ofj
-
 ## publishing
 - Final 60 s cut is ready; a listen and an offset check are still owed before posting. [db708ee70391] 2026-12-26 session …qu8ofj
 - Polish (7): thin scenes at ~22-27 s ("384,400 / 356,740" over a faint Moon; 1.000 -> 1.078 odometer with an empty ring); semi-transparent grey box over the Moon at 40-46 s ("जनवरी 2018 के बाद") is busy and covers the subject; end card lower third (y > 1150) is empty while the … ⚠ not on main [0ee66ca1e603] 2026-12-17 qa/scorecard.md @reel-cold-supermoon

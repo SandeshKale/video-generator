@@ -1,5 +1,12 @@
 # Dream log (newest first)
 
+## 2026-12-29 12:07 UTC (as of 2026-12-29)
+Read 116 documents (35 other branches), 1 inbox notes; 238 records extracted.
+- Added: 1
+  - [650ba4c784d1] decision: Use claude/reel-newyear-26h-clean (current files only, fresh from main) for the 31 Dec reel; the …
+- Superseded: 1
+  - [98412ebc5ce7] blocker: The tip and final MP4 are clean, but branch history holds Restricted stock clips: do not open a PR … — a clean branch from main was pushed on 29 Dec; the decision note carries the remaining warning
+
 ## 2026-12-29 06:07 UTC (as of 2026-12-29)
 Read 115 documents (34 other branches), 3 inbox notes; 240 records extracted.
 - Added: 3
