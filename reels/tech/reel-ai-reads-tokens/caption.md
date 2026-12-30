@@ -1,24 +1,38 @@
-# "AI can't read." — Instagram caption pack
+# Posting pack: AI can't read (30 Dec 2026). Draft only; nothing posted
 
-## Caption (recommended)
-ChatGPT has never read a single word you've typed. Not one. 🤯
+**NOT SHIPPABLE as a fresh post.**
+1. Already posted to Instagram on 12 Oct 2026 12:31 UTC: https://www.instagram.com/reel/DeZPMqeiHO9/ (from insights/ig-posts.json, fetched 12 Oct; old account). Facebook and YouTube history not verified.
+2. Voice is below the gate (7): "tokenizer" is mispronounced in the line that says what to search (Whisper heard "Transitor"/"Tronsciter").
 
-To AI, my name isn't "Sandesh". It's **Sand + esh**: two pieces, called tokens. Every chatbot chops your text into tokens and turns each one into a number. It never sees your words, and it never sees your letters.
+Fix for 2 needs a new avatar clip of Part 5 (avatar-prompts.md, line 124), with "tokenizer" said as TOH-kuh-nai-zer. The existing clip was not altered.
 
-That one fact explains a lot:
-🍓 **The strawberry fail.** In a sentence, "strawberry" is ONE token. That's why AI famously miscounted its R's: it never saw the letters.
-❤️ **"I love you" costs more in Hindi.** 3 tokens in English, 6 in Hindi with today's tokenizer, 24 with an older one. AI is priced in tokens and remembers in tokens, so some languages use up more of both.
-✍️ **It writes one token at a time,** picking a likely next piece. Just autocomplete? Not quite. When Anthropic looked inside a Claude model, it had already picked the rhyming word before writing the line.
+File `reel.mp4` · 1080×1920 · 60 fps · 74.05 s · mono · -14.0 LUFS · true peak -0.9 dBTP. Cover `cover.png` (nerdlogic.co logo).
 
-Try it: search "OpenAI tokenizer", type your name, and comment how many pieces you are. I'm two. 👇
+## Facebook (153 characters incl. hashtags)
+To AI, my name is Sand + esh: two tokens. Chatbots read chunks, not letters. How many tokens is your name? Host is my AI avatar. #AI #ChatGPT #HowAIWorks
 
-Save this for the next time someone says "AI read my message". Follow for more AI, simply explained.
+## Instagram (5 hashtags, 573 characters)
+Type your name into OpenAI's tokenizer and comment how many pieces you are. I'm two. 👇
 
-## Caption (short)
-To AI, my name is Sand + esh. 🤯 ChatGPT never reads your words; it reads tokens. "Strawberry" = 1 token (that's the R's fail), "I love you" = 3 tokens in English vs 6 in Hindi, and it writes one token at a time while planning ahead. Type your name into OpenAI's free tokenizer and comment your number. I'm 2. Save + follow.
+To AI, "Sandesh" is Sand + esh. Chatbots read tokens, not letters: that is why "strawberry" tripped them up, and why "I love you" is 3 tokens in English but 6 in Hindi. Save this for the next "AI read my message".
 
-## Hashtags (28)
-#AIexplained #ChatGPT #HowAIWorks #Tokens #Tokenizer #LLM #LargeLanguageModels #GenerativeAI #ArtificialIntelligence #MachineLearning #AIforEveryone #TechExplained #LearnAI #AITips #OpenAI #Claude #Anthropic #PromptEngineering #NLP #Hindi #IndianTech #TechIndia #TechReels #ScienceReels #DidYouKnow #MindBlown #Strawberry #sandeshexplains
+🤖 Host: my AI avatar (a likeness of me, voiced by AI). The script, research and edit are mine; I use Claude to help build these.
+Sources: TechCrunch (27 Aug 2024), Petrov et al. (NeurIPS 2023), Anthropic (27 Mar 2025).
+
+#AIexplained #ChatGPT #HowAIWorks #Tokens #LearnAI
+
+## YouTube title (36 characters)
+AI can't read. My name is 2 tokens 🤯
+
+## YouTube description
+Chatbots never see your letters. They split text into tokens: "Sandesh" becomes Sand + esh, "strawberry" in a sentence is one token, and "I love you" is 3 tokens in English vs 6 in Hindi.
+
+Sources: TechCrunch, "Why AI can't spell 'strawberry'" (27 Aug 2024); Petrov et al., "Language Model Tokenizers Introduce Unfairness Between Languages" (NeurIPS 2023); Anthropic, "Tracing the thoughts of a large language model" (27 Mar 2025).
+Host is my AI avatar (a likeness of me, voiced by AI). The script, research and edit are mine; I use Claude to help build these.
+
+#AIexplained #ChatGPT #Tokens
+
+Settings: not made for kids; altered/synthetic content: **Yes**; category Science & Technology; language English.
 
 ## First comment (sources and notes)
 📌 How the numbers were measured:
@@ -32,11 +46,28 @@ To AI, my name is Sand + esh. 🤯 ChatGPT never reads your words; it reads toke
 - **Plans ahead:** Anthropic, "Tracing the thoughts of a large language model", 27 Mar 2025. Claude 3.5 Haiku had picked "rabbit" before writing the second line of a couplet. Their method sees only a fraction of the model's computation.
 
 ℹ️ **Disclosures:**
-- The host is my AI avatar, voiced from a script I wrote.
+- The host is my AI avatar (a likeness of me, voiced by AI).
 - The type-case image is AI-generated; the typewriter and keyboard photos are real (Unsplash).
 - The probability bars are an illustration, not real model odds.
 - The script was drafted with help from Claude, the model in the "plans ahead" research.
 
-## Upload notes
-- Turn on Instagram's **AI info** label (AI avatar host + one AI-generated image).
-- Cover: `cover.png` (grid-first 3:4 crop).
+## Alt text (439 characters)
+Vertical video on a cream letterpress-style background. An AI avatar host explains tokens: the name Sandesh splits into two metal type blocks, Sand and esh; words turn into numbered tokens; a magnifying glass looks at the word strawberry; I love you is counted in English and Hindi; an AI writes one token at a time and picks a rhyme first; a phone shows a tokenizer. It ends on a recap card with the nerdlogic.co logo and a Follow button.
+
+## Claims checked 30 Dec 2026
+| Claim | Source | How read |
+|---|---|---|
+| "Sandesh" = Sand + esh; " strawberry" = 1 token; "I love you" = 3; Hindi 6 (o200k) / 24 (cl100k) | tiktoken, re-run 29 Dec | measured |
+| Chatbots miscounted the R's in strawberry | techcrunch.com, 27 Aug 2024 | page opened |
+| Up to 15x more tokens in some languages | arxiv.org/abs/2305.15425 | page opened |
+| Claude picked the rhyme before writing the line | anthropic.com/research/tracing-thoughts-language-model | page opened |
+| 1 token ≈ 4 characters (first comment) | OpenAI help centre | not re-opened |
+
+## Scorecard (self-scored, not independent; gate 8)
+Hook 8 · Story 8 · Motion 8 · **Voice 7** · Mix 8 · Polish 8 · Realism 8 · Claims 9 · Branding 9
+
+Gates: semantic clip QC PASS (host clip; reviewer not independent) · earshot launch-grade 20/23, realness 0.74 (minor) · voice not sped up · voice not heard by a person.
+Known: mono; one 1.8 s still hold at 53 s; uses humaaans figures, no longer allowed in new reels.
+
+## Cover / thumbnail
+`cover.png`: "AI CAN'T READ.", Sand and esh blocks, nerdlogic.co logo.
