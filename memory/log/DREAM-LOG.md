@@ -1,5 +1,15 @@
 # Dream log (newest first)
 
+## 2026-12-30 06:06 UTC (as of 2026-12-30)
+Read 116 documents (35 other branches), 4 inbox notes; 241 records extracted.
+- Added: 4
+  - [325e1164ac75] decision: 30 Dec plan decisions: hedged claim wording, Blender-only visuals by default with no clips owed, …
+  - [be9c2c839560] blocker: New Year reel on the clean branch is built and not posted; the owner still has to listen to voice …
+  - [8a74e6a7fe6c] lesson: The OmniVoice reference take used by recent reels is a synthetic voice-design take, not a recording …
+  - [6c9883a7880a] lesson: Before building a posting pack, check insights for an earlier post: the AI-can't-read reel already …
+- Superseded: 1
+  - [82808077400e] open_question: A plan-only pack exists (nothing rendered or voiced); creator decisions D1-D6 at the top of its … — 30 Dec decisions applied to the Indira Point plan; the decision note carries what is left
+
 ## 2026-12-30 00:06 UTC (as of 2026-12-30)
 Read 116 documents (35 other branches), 0 inbox notes; 237 records extracted.
 - Re-ranked or re-rendered only: store/items.jsonl

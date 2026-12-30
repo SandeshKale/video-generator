@@ -70,6 +70,9 @@
 - 24 stretches ≥ 1.5 s are visually static once a diagram settles (allowed by the 2-second rule removal, but add ambient motion next time); no tier-A pass yet on Prime Focus filings (FY26 results, debt slide), numbers are reported/estimated and labelled; voice and mix not … [cb76904cd4f6] 2026-12-05 CLAUDE.md
 - bodies are side-projected mocap (no torso turns); passing characters overlap in 2D; no real footage. [fe76a710b635] 2026-12-05 CLAUDE.md
 
+## pipeline-infra
+- New Year reel on the clean branch is built and not posted; the owner still has to listen to voice groups g2, g3 and g11 and delete the old midnights branch. [be9c2c839560] 2026-12-30 session …qu8ofj
+
 ## publishing
 - Final 60 s cut is ready; a listen and an offset check are still owed before posting. [db708ee70391] 2026-12-26 session …qu8ofj
 - Polish (7): thin scenes at ~22-27 s ("384,400 / 356,740" over a faint Moon; 1.000 -> 1.078 odometer with an empty ring); semi-transparent grey box over the Moon at 40-46 s ("जनवरी 2018 के बाद") is busy and covers the subject; end card lower third (y > 1150) is empty while the … ⚠ not on main [0ee66ca1e603] 2026-12-17 qa/scorecard.md @reel-cold-supermoon
@@ -117,7 +120,6 @@
 - Blocker (voice gate): g3 is spoken at 3.91 words/s, over the ≤ 3.6 gate ("पीक सुबह नौ बजे के आसपास है — सूरज निकल चुका होगा। देखना है, तो साढ़े तीन से पौने छह जागिए।", 20 words, ≈ 12.6–18 s; confirmed from `timing.js` and `qc3.json`). Other groups: g1 3.52, g2 3.20, g4 2.85, g5 … [7ac0ee759d7e] 2026-12-17 qa/scorecard.md @reel-quadrantids
 - Pronunciation re-rolls: g5 (now "साढ़े ग्यारह ग्राम"), g9 (छह; passed cov 1.00), g12 (CTA, terms 100), g6, g7, g10. Whisper still hears g6 "कागज" as "कागच". [3f3f41b5e3a9] 2026-12-11 qa/scorecard.md
 - Voice and mix never auditioned; ~3.5 words/s per take risks the "too fast" complaint on file. [c64fc5dc6b82] 2026-12-11 qa/scorecard.md
-- A plan-only pack exists (nothing rendered or voiced); creator decisions D1-D6 at the top of its script are still open. [82808077400e] 2026-12-29 session …qu8ofj
 - Reel generation session waits on the user: check voice lines including the brand name, approve or replace the tagline, confirm the figures. [466bff33f492] 2026-12-25 session …CQ8gcU
 - No weight, case gas, nib count, exact page count or signing date has crept into voice, screen or captions. ⚠ not on main [de59c9765b8e] 2026-12-19 reel-samvidhan/HANDOFF.md @reel-samvidhan
 - A human listens to the voice: ₹1,595 (read "पंदरसो"), "उन्नीस" (in "उन्नीस हज़ार" and "तीन सौ उन्नीस"), ₹43,391 / ₹44,986, फिक्स्ड, भेजिए, शेयर, छह, and the spoken brand "नर्ड लॉजिक डॉट सी ओ". Re-roll any group that is wrong (`voice/build_voice.py`). [2bf3a70d07f3] 2026-12-10 qa/scorecard.md

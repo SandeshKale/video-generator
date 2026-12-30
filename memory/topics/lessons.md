@@ -49,6 +49,7 @@
 - Worker sessions with sparse checkouts block when a reel pipeline depends on files under scripts/; keep reel pipelines self-contained. [4f8db48756a8] 2026-12-04 session …nyx3Gv
 
 ## publishing
+- Before building a posting pack, check insights for an earlier post: the AI-can't-read reel already went out on 12 Oct and its tokenizer line is mispronounced, so it is not shippable as a fresh post. [6c9883a7880a] 2026-12-30 session …qu8ofj
 - Word relative dates from the publish date, not the build date: a 1 Jan reel that called 2025 'last year' was wrong. [a664b03047fe] 2026-12-26 session …Es8f3o
 
 ## story-script
@@ -81,4 +82,5 @@
 - the cadence checker reads small localized motion as static (a ripple or a bobbing arrow did not count; a moving scan band did); frame 0 must set every pop-in element to opacity 1 from t=0; `Write` on a file edited by a script needs a re-Read (write to a new filename instead) … [6ad1f039fce5] 2026-12-05 CLAUDE.md
 - the cloned voice silently dropped "29 km" from the closing line twice (Whisper check caught it: rephrase, don't retry); a leftover `var EVL=[]` redeclaration emptied the sound-event list; `PLM` must subtract the group offset like `PL`; `fr()` with near-vertical pitch and a moved … [a8b6f8a6eaf1] 2026-12-05 CLAUDE.md
 - Red Hat Mono is ~0.62 em wide: use Inter for sentences and mono only for names/headers; Devanagari/Kannada are not vendored for Inter (use English language codes); a spinning dial must be continuous across the loop (hand = f(u) with a constant rate, not a ramp that wraps); 64 … [c3eb26fe2dac] 2026-12-05 CLAUDE.md
+- The OmniVoice reference take used by recent reels is a synthetic voice-design take, not a recording of the creator (corrected 30 Dec in a licence audit): do not describe it as the creator's own voice. [8a74e6a7fe6c] 2026-12-30 session …qu8ofj
 - Retime each avatar clip against its own narration chunk: a clip speaking over 1.4x slower than the narration had every word anchor rejected, so the picture silently played at 1x. [59e514695c11] 2026-12-27 session …af89bX

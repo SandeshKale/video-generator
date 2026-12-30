@@ -5,8 +5,8 @@
 ## Patterns
 - motion-visual: 74 fix/re-render commits across 23 branches
 - audio-mix: 46 fix/re-render commits across 20 branches
+- voice: 37 fix/re-render commits across 18 branches
 - text-layout: 36 fix/re-render commits across 16 branches
-- voice: 36 fix/re-render commits across 17 branches
 - story-script: 10 fix/re-render commits across 9 branches
 - publishing: 5 fix/re-render commits across 4 branches
 - Realism: below 8 in 28/42 current scorecards (mean 6.8) — reel-2027-prime-year, reel-akshaya-gold-origin, reel-april-solar-newyears, reel-basant-guru, reel-buddha-purnima, reel-cold-supermoon
@@ -17,11 +17,11 @@
 - Hook: below 8 in 13/42 current scorecards (mean 7.7) — reel-2027-prime-year, reel-akshaya-gold-origin, reel-april-solar-newyears, reel-bhagat-singh-ek-din-pehle, reel-grahan-mauni-amavasya, reel-gukesh-shannon
 - Story: below 8 in 7/42 current scorecards (mean 7.8) — reel-2027-prime-year, reel-akshaya-gold-origin, reel-gukesh-shannon, reel-hanuman-chalisa-sun-distance, reel-king-trailer-reaction, reel-kohra-kaise-banta-hai
 - motion-visual: open blockers/lessons on 30 different reels — 3d-tooling, gif-coupon-platform, reel-02-cells, reel-04-shot-right-now, reel-2027-prime-year, reel-akshaya-gold-origin
-- voice: open blockers/lessons on 21 different reels — avatar-explainer, gif-coupon-platform, reel-01-your-voice, reel-2027-prime-year, reel-ai-chat-not-diary, reel-ai-shopping-agent
+- voice: open blockers/lessons on 22 different reels — avatar-explainer, gif-coupon-platform, reel-01-your-voice, reel-2027-prime-year, reel-ai-chat-not-diary, reel-ai-shopping-agent
 - text-layout: open blockers/lessons on 12 different reels — gif-ai-workslop, reel-2027-prime-year, reel-district-ticket-rush, reel-google-suncatcher, reel-govardhan-weight, reel-gta6-rating-label
 - story-script: open blockers/lessons on 10 different reels — gif-blast-radius, reel-2027-prime-year, reel-ai-cheats-starcraft, reel-gta6-vice-city-real, reel-gukesh-shannon, reel-king-trailer-reaction
 - audio-mix: open blockers/lessons on 6 different reels — reel-2027-prime-year, reel-bhagat-singh-ek-din-pehle, reel-gilli-danda-sweet-spot, reel-love-and-war, reel-quadrantids, reel-sona-gira
-- publishing: open blockers/lessons on 3 different reels — reel-2027-prime-year, reel-cold-supermoon, reel-newyear-26-hours-midnights
+- publishing: open blockers/lessons on 4 different reels — reel-2027-prime-year, reel-cold-supermoon, reel-newyear-26-hours-midnights, repost-check
 
 ## Current score per reel
 
