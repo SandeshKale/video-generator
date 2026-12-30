@@ -16,12 +16,13 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - Motion: below 8 in 18/42 current scorecards (mean 7.4)
 - Mix: below 8 in 15/39 current scorecards (mean 7.6)
 - motion-visual: open blockers/lessons on 30 different reels
-- voice: open blockers/lessons on 21 different reels
+- voice: open blockers/lessons on 22 different reels
 - text-layout: open blockers/lessons on 12 different reels
 - motion-visual: 74 fix/re-render commits across 23 branches
 - audio-mix: 46 fix/re-render commits across 20 branches
 
 ## Rules and decisions that CLAUDE.md on this checkout does not have
+- 30 Dec plan decisions: hedged claim wording, Blender-only visuals by default with no clips owed, and no one is invited to Indira Point; still plan only, with tagline, … [325e1164ac75] 2026-12-30 session …qu8ofj
 - Use claude/reel-newyear-26h-clean (current files only, fresh from main) for the 31 Dec reel; the older midnights branch still carries Restricted stock clips in history, … [650ba4c784d1] 2026-12-29 session …qu8ofj
 - 28 Dec: try Sculta (formerly Forma) first for 3D modelling and render the GLB in Blender; animation and final frames stay in Blender until its companion tools pass a … [7168c9ed514a] 2026-12-28 session …af89bX
 - Bijli bill and EMI reel builds are on hold, with the clip check switched off, until the owner says what was wrong with the Gemini reel. [6fdf66a0b521] 2026-12-28 session …af89bX
@@ -33,7 +34,6 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - GSAP 3.15.1 (`package.json` `^3.15.1`, `assets/animations/gsap/`) — use current GSAP APIs/timelines mapped onto `window.__seek(t)`; no club/bonus plugins. [6b272eb952e9] 2026-12-19 DELEGATE-NOTICE-vendored-latest.md
 - VO deterministic gates A–J still apply to every build (see pipeline protocol); vendored updates do not waive quality gates. [4bb08b9db210] 2026-12-19 DELEGATE-NOTICE-vendored-latest.md
 - Icon/logo sets refreshed upstream as of Dec 2026: tabler-icons (19 Dec), simple-icons (17 Dec), gilbarbara/logos (22 Nov), bioicons (18 Nov, per-icon licence — record … [3c5759c71db1] 2026-12-19 DELEGATE-NOTICE-vendored-latest.md
-- Active reel branches were deliberately NOT merged; rebase/merge latest `main` into your branch before resuming (Tue 22 Dec reset) so you inherit consolidation + vendored … [192d21069e62] 2026-12-19 DELEGATE-NOTICE-vendored-latest.md
 
 ## Wins to repeat and failures not to repeat
 - Continuous 3D camera moves through the near-static stretches raised Motion from 6 to 8 in independent review. [3e90fcb5c65b] 2026-12-27 session …Es8f3o
@@ -43,20 +43,20 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - Most reel handoffs, scorecards and some standing rules (semantic clip QC gate, earshot trusted for voice) exist only on unmerged branches, so a session starting from … [7e0eb63ab7b4] 2026-12-25 session …vW7z5b
 - The owner was not happy with the avatar reel rebuilt from re-roll clips; suspected weak spots (not confirmed): plain text lists on empty teal, a demo placeholder left … [59368ada442c] 2026-12-28 session …af89bX
 - The trailer did not drop on 24 Dec: it came 15 Dec. 24 Dec is the film's release, so the hook is about the film. ⚠ not on main [50864bfc12ba] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
+- Before building a posting pack, check insights for an earlier post: the AI-can't-read reel already went out on 12 Oct and its tokenizer line is mispronounced, so it is … [6c9883a7880a] 2026-12-30 session …qu8ofj
+- The OmniVoice reference take used by recent reels is a synthetic voice-design take, not a recording of the creator (corrected 30 Dec in a licence audit): do not describe … [8a74e6a7fe6c] 2026-12-30 session …qu8ofj
 - Mixkit clips marked Restricted allow personal use only: check each clip's licence page before using it, because a removed clip still sits in the branch history. [2123b4a4009f] 2026-12-29 session …qu8ofj
 - One-shot render test on 4 CPU cores: the Jolteon renderer was about 22% faster than Blender Cycles and close in look; flicker, textures and animation are untested. [05447277deb1] 2026-12-28 session …af89bX
 - Apply the matte's hair-notch trim only on pale backdrops: on black backdrops it removed hair. [6b2a86b4a501] 2026-12-28 session …af89bX
-- After adding camera moves, re-check labels and objects against the right safe edge (x 918): drifting towers put tags on the wrong tower. [fc36906bf6c7] 2026-12-27 session …Es8f3o
-- Cloud worker sessions stop and wait for confirmation on work outside their brief: put every command and target branch in the job prompt. [15e8e6214a01] 2026-12-04 session …E6q6qj
 
 ## Latest blockers and open questions (one per reel)
-- A plan-only pack exists (nothing rendered or voiced); creator decisions D1-D6 at the top of its script are still open. [82808077400e] 2026-12-29 session …qu8ofj
+- New Year reel on the clean branch is built and not posted; the owner still has to listen to voice groups g2, g3 and g11 and delete the old midnights … [be9c2c839560] 2026-12-30 session …qu8ofj
 - Rebuilt with hair cut-out and retimed lip-sync, but QC is 9/11 (shorter than target, speech check 71%) and needs a human listen. [65f6fc80b600] 2026-12-28 session …af89bX
 - Story: 14 primes are named before the limit of 45 is introduced; the proof never closes ("so one factor is 45 or less, and all of those were tried"). [f90b3485f3c6] 2026-12-27 qa/scorecard.md @reel-2027-prime-year
 - Script and Grok prompts are ready but the reel is not built: 12 Grok clips are owed by the morning of 28 Dec. [14ba2681caff] 2026-12-27 session …Es8f3o
 - Voice/script re-take (g2, g7, g8): add a line tying the collision to the neutron rain, give "पर बहस जारी है" an antecedent ("सोने के स्रोत पर बहस … [e6a719ce6a04] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
-- Final 60 s cut is ready; a listen and an offset check are still owed before posting. [db708ee70391] 2026-12-26 session …qu8ofj
 - Compare with your own brief (not reachable from here). Release-day web check: no review or box-office figure is used. [e3ff4bf497d1] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 - Owed clip, shot01: a calendar that visibly flips (prompt in `qa/reroll-prompts.md`) would lift Hook to 8. Optional: shot08 as lamps in a dim corridor. [dc51741e2d28] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
+- Polish stays 7. The layout pass (larger micro-tags at phone size, scene-D slip label alignment, bigger marigold dots, a sparse lower-middle band in … [a6c609a16c9e] 2026-12-25 qa/scorecard.md @reel-vaikuntha-mix-fix
 
-_Store: 303 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
+_Store: 307 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
