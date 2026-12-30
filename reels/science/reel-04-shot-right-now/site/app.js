@@ -278,7 +278,8 @@
 
   // ---- captions, host, seek --------------------------------------------------------------------------------------------------------
   function cap(t) { var CP = TM.CAP, k = -1; for (var i = 0; i < CP.length; i++) if (t >= CP[i][0] - .05) k = i; var c = $('cap'); if (k < 0) { c.style.opacity = 0; return }
-    var ws = CP[k][2], h = ''; ws.forEach(function (w, j) { var on = t >= w[1] && (j === ws.length - 1 || t < ws[j + 1][1]); h += (j ? ' ' : '') + (on ? '<b>' + w[0] + '</b>' : w[0]) }); c.innerHTML = h; c.style.opacity = 1 }
+    var ws = CP[k][2], h = ''; ws.forEach(function (w, j) { var on = t >= w[1] && (j === ws.length - 1 || t < ws[j + 1][1]); h += (j ? ' ' : '') + (on ? '<b>' + w[0] + '</b>' : w[0]) }); c.innerHTML = h; c.style.opacity = t < 55.9 ? 1 : 0;
+    avc.style.opacity = 1 - seg(t, C.follow - .3, C.follow - .1); $('caprule').style.opacity = t < 55.9 ? 1 : 0 }
   var vid = $('hostv'), avc = $('avc'), hx = avc.getContext('2d'), lastF = -1;
   function hostSeek(t) { if (!vid.duration) return Promise.resolve(); var fr = Math.floor(t * 24); if (fr === lastF) return Promise.resolve(); lastF = fr; var ft = Math.min((fr + .5) / 24, vid.duration - .02);
     return new Promise(function (res) { var dn = function () { vid.removeEventListener('seeked', dn); hx.clearRect(0, 0, 544, 544); hx.drawImage(vid, 0, 0, 544, 544); res() }; vid.addEventListener('seeked', dn); vid.currentTime = ft }) }

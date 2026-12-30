@@ -17,6 +17,8 @@ subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', 'audio/voice.wav', '
  '-ar', str(SR), '-ac', '1', 'audio/voice_fx.wav'])
 v, _ = sf.read('audio/voice_fx.wav'); v = v if v.ndim == 1 else v.mean(1)
 N = int(END * SR); voice = np.zeros(N); voice[:min(N, len(v))] = v[:N]
+# 30 Dec: the take's last line says the retired channel name; drop it (it starts at 56.15 s, after a 0.6 s pause)
+_cut = int(55.95 * SR); voice[_cut - 480:_cut] *= np.linspace(1, 0, 480); voice[_cut:] = 0
 t = np.arange(N) / SR; rng = np.random.default_rng(4)
 def env(a, b, x): return np.clip((x - a) / (b - a), 0, 1)
 def gate(a, b, f=.15): return env(a - f, a + f, t) * (1 - env(b - f, b + f, t))
@@ -113,6 +115,8 @@ for at, kind in ev:
     add(sfx, at - (.2 if kind in ('whoosh', 'swish') else .5 if kind == 'riser' else 0), x, GAIN.get(kind, .5))
 sfx *= 10 ** (-11 / 20)
 sfx *= 10 ** ((-14 * duck) / 20)
+# logo sting on the end card, where the dropped line used to be
+add(sfx, 56.1, hit(55, 1.0, .9), 1.0); add(sfx, 57.6, hit(65, 1.0, 1.0), 1.1); add(sfx, 58.55, hit(55, 1.0, .7), 1.4)
 mix = voice + music + sfx
 sf.write('audio/premix.wav', mix, SR)
 p1 = subprocess.run(['ffmpeg', '-i', 'audio/premix.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=7:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr

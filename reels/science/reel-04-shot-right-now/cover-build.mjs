@@ -31,12 +31,15 @@ body{width:1080px;height:1920px;position:relative;overflow:hidden;background:rad
 .tb{position:absolute;left:0;right:0;top:1150px;height:350px;background:#03050a;border-top:12px solid #ff4fd8}
 .t1,.t2{position:absolute;left:90px;font-family:Anton;line-height:.9;white-space:nowrap;text-transform:uppercase}
 .t1{top:1178px;font-size:146px;color:#9fe8ff}.t2{top:1322px;font-size:146px;color:#f3ece0}
+.nl{position:absolute;left:60px;top:262px;display:flex;align-items:center;gap:20px;background:#03050a;border-radius:80px;padding:10px 34px 10px 10px}
+.nl img{width:120px;height:120px;border-radius:50%;border:4px solid #a8ff00}.nl span{font:600 36px FC;color:#eef8fb;white-space:nowrap}
 </style><body>
 <div class="r">${back}</div>
 <img class="host" src="cover-host.png">
 <div class="r f">${front}</div>
 <div class="sq"><b>1 cm²</b></div>
-<div class="badge">100,000,000,000 / s</div>
+<div class="badge">65,000,000,000 / s</div>
+<div class="nl"><img src="site/nerdlogic.jpg"><span>nerdlogic.co</span></div>
 <div class="tb"></div><div class="t1">You're being</div><div class="t2">shot right now</div>
 </body>`;
 writeFileSync(join(__dirname, 'cover.html'), html);
