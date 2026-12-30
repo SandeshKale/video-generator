@@ -7,7 +7,7 @@ Rule: nothing is used unless its licence is recorded here before the build. Noth
 |---|---|---|---|---|
 | Night globe, India city lights | `assets/space/earth/black-marble-2012-8192.jpg` (NASA Black Marble) | NASA imagery, public domain; acknowledge NASA, never show NASA logos, no endorsement | **in repo** | none needed |
 | Globe day side, clouds | `blue-marble-topo-bathy-5400.jpg`, `clouds-combined-2048.jpg`, `ocean-mask-2048.png` | NASA, public domain | **in repo** (Blue Marble is ~7.4 km/px) | none needed |
-| Great Nicobar island close-up (30 m) | NASA GIBS WMS, layers `HLS_S30_Nadir_BRDF_Adjusted_Reflectance` or `BlueMarble_ShadedRelief_Bathymetry`, bbox about 93.6–94.1 E, 6.7–7.3 N, width ≤ 2048 (larger returns a blank tile) | NASA public domain | **blocked here**: `gibs.earthdata.nasa.gov` refused by the proxy (decision D4). Needs the host allowed for the build session. | island drawn as a **labelled schematic** (from the Blue Marble coastline) |
+| Great Nicobar island close-up (30 m) | NASA GIBS WMS, layers `HLS_S30_Nadir_BRDF_Adjusted_Reflectance` or `BlueMarble_ShadedRelief_Bathymetry`, bbox about 93.6–94.1 E, 6.7–7.3 N, width ≤ 2048 (larger returns a blank tile) | NASA public domain | **blocked here**: `gibs.earthdata.nasa.gov` refused by the proxy (open item U3). Needs the host allowed for the build session. | island drawn as a **labelled schematic** (from the Blue Marble coastline) |
 | Terrain relief | image-brightness relief labelled ILLUSTRATIVE (as in Ram Setu v2) | derived from the above | planned | flat plate |
 | Sun position, terminator, day-length arcs, gap chart | our own `research/sun_calc.py` (PyEphem, MIT-style open code) | ours | **done (numbers)**; the Blender data layer is to be built | none needed |
 | Lighthouse | procedural Blender model from the Wikipedia description (35 m, cast iron, red-white bands), labelled "चित्रण · असली मीनार नहीं" | ours | planned | optional AI clip |
@@ -15,8 +15,8 @@ Rule: nothing is used unless its licence is recorded here before the build. Noth
 | Dust overlay | `assets/animations/video-overlay/dust-particles.webm` | per `assets/ATTRIBUTION.md` (Pixabay content licence) | **in repo** | skip |
 | Fonts | Khand 700, Hind 500, DM Mono (`assets/fonts/`) | OFL | **in repo** | — |
 | Brand | `assets/brand/nerdlogic-profile.jpg` (atom logo); never a personal photo | ours | **in repo** | — |
-| Real Indira Point photos | Wikimedia Commons (licence per file) | CC BY / CC BY-SA possible; host was rate-limited (HTTP 429) in earlier sessions | **not fetched**, optional (decision D2 option C); if used: credit on screen, unmodified, in a lit plane with moving elements | not used |
-| AI dawn/lighthouse clips | creator-generated (prompts in `clip-prompts.md`) | the creator's generation terms; label as AI | **owed only in D2 option B** | Blender-only |
+| Real Indira Point photos | Wikimedia Commons (licence per file) | CC BY / CC BY-SA possible; host was rate-limited (HTTP 429) in earlier sessions | **not fetched**, optional (optional, not planned); if used: credit on screen, unmodified, in a lit plane with moving elements | not used |
+| AI dawn/lighthouse clips | creator-generated (prompts in `clip-prompts.md`) | the creator's generation terms; label as AI | **not owed (optional upgrade only)** | Blender-only (the default) |
 Not used: any Getty/Shutterstock/Pexels-restricted stock, any film frame, any news photo, any NASA logo, any map with a licence we have not recorded.
 
 ## Audio (all code-made or CC0; no copyrighted music)

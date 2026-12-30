@@ -1,0 +1,6 @@
+Indira Point (6.7528 N, 93.8267 E): sunrise 05:25:48 IST  (decl -23.04 deg, eq.time -3.2 min)
+Indira Point (6.7606 N, 93.8267 E; 6deg45'38"): sunrise 05:25:48 IST  (decl -23.04 deg, eq.time -3.2 min)
+Indira Point (6.7806 N, 93.8259 E): sunrise 05:25:51 IST  (decl -23.04 deg, eq.time -3.2 min)
+Dong (28.0667 N, 97.0 E): sunrise 05:53:26 IST  (decl -23.04 deg, eq.time -3.2 min)
+Dong (28.17 N, 97.0417 E): sunrise 05:53:29 IST  (decl -23.04 deg, eq.time -3.2 min)
+Guhar Moti (23.6 N, 68.7 E): sunrise 07:37:15 IST  (decl -23.03 deg, eq.time -3.3 min)
