@@ -1,5 +1,12 @@
 # Dream log (newest first)
 
+## 2026-12-31 06:07 UTC (as of 2026-12-31)
+Read 116 documents (35 other branches), 1 inbox notes; 238 records extracted.
+- Added: 1
+  - [2ac25e4ff9cd] blocker: 31 Dec 06:00 UTC: final voice, mix, cover and captions are on the branch but no final video is …
+- Superseded: 1
+  - [325e1164ac75] decision: 30 Dec plan decisions: hedged claim wording, Blender-only visuals by default with no clips owed, … — the plan moved into the build on 31 Dec; the new note carries what is left
+
 ## 2026-12-31 00:06 UTC (as of 2026-12-31)
 Read 116 documents (35 other branches), 0 inbox notes; 237 records extracted.
 - Re-ranked or re-rendered only: store/items.jsonl
