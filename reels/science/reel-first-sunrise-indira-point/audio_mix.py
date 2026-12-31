@@ -109,7 +109,6 @@ def haas(x, ms, g=1.0): d = int(ms / 1000 * SR); y = np.zeros_like(x); y[d:] = x
 sfx_L = sfx_d * .85 + haas(sfx_d, 9, .35) * .3; sfx_R = sfx_d * .85 + haas(sfx_d, 15, .35) * .3
 sos_w = butter(2, 2500 / (SR / 2), btype='low', output='sos'); mus_R = sosfilt(sos_w, haas(music_d, 14, 1.0)) + (music_d - sosfilt(sos_w, music_d)) * .9
 L = voice + music_d + sfx_L; Rr = voice + mus_R + sfx_R
-print('STEMS rms dB', *[(n, round(20*np.log10(np.sqrt(np.mean(a.astype('float64')**2))+1e-12),1)) for n, a in (('voice', voice), ('music_d', music_d), ('sfx_d', sfx_d), ('musR', mus_R), ('diff', music_d - mus_R), ('L-R', L - Rr))]); sf.write('/tmp/dbg_music.wav', music_d, SR); mix = np.stack([L, Rr], 1); mix = mix / max(1, np.max(np.abs(mix)) / .84); sf.write(A + '/mix-pre.wav', mix, SR)
 M = subprocess.run(['ffmpeg', '-hide_banner', '-i', A + '/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-2.0:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; j = json.loads(M[M.rindex('{'):])
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', A + '/mix-pre.wav', '-af', f"loudnorm=I=-14:TP=-2.0:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true", '-ar', '48000', A + '/final.wav'], check=True)
 W = json.load(open(A + '/words.json'))['words']; ratios = []; worst = []

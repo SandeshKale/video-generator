@@ -1,3 +1,5 @@
+> **Superseded by `qa/scorecard.md` (build of 31 Dec 2026).** The checklist below is the plan-era gate list; its status and any plan-era decision labels (D1–D6, U-numbers) are historical. Current state and human-only items are in `qa/scorecard.md` and `HANDOFF.md`.
+
 # QC checklist and scorecard targets (PLAN: no scores yet; nothing built)
 
 ## Gates before the reel can be called shippable
