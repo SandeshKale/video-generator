@@ -5,7 +5,7 @@
 ## Patterns
 - motion-visual: 76 fix/re-render commits across 24 branches
 - audio-mix: 47 fix/re-render commits across 21 branches
-- voice: 37 fix/re-render commits across 18 branches
+- voice: 39 fix/re-render commits across 19 branches
 - text-layout: 36 fix/re-render commits across 16 branches
 - story-script: 10 fix/re-render commits across 9 branches
 - publishing: 5 fix/re-render commits across 4 branches

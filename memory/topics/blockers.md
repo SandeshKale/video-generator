@@ -39,7 +39,7 @@
 - no real frost macro photographs (planned last scale level), no thermal-view pass, plant models are a generic leafy stand-in, close leaf edges still show a soft halo, the cloud in the heat schematic is small and mostly off-frame. [8ba5bd9697c8] 2026-12-05 CLAUDE.md
 
 ## motion-visual
-- Final 60 s video is committed but not cleared: Motion, Mix, Polish and Realism self-score 7, no independent review or human listen; it targets about 20:00 IST on 31 Dec and the owner has to decide whether 7 is acceptable. [7845b4b31e9c] 2026-12-31 session …dXB3x5
+- Fix round re-render is committed (Great Nicobar first, full numbers spoken), but it finished after the 20:00 IST 31 Dec target: still not cleared (Motion, Mix, Polish, Realism 7), nothing posted, and the posting time needs picking again. [edce256c6def] 2026-12-31 session …dXB3x5
 - Realism: far rows of the square wash out (0-5 s, 33-40 s), probably the page's headline backing over the video rather than scene fog (not tested); orange glow weakens the two cubes' contact. ⚠ not on main [d93ac60cffb4] 2026-12-27 qa/scorecard.md @reel-2027-prime-year
 - New footage: a purpose-built gas-cloud → Sun/Earth render for scene 5 (so the 2017 kilonova clip is not reused), a stronger hook collision (render or NASA merger frame in the first 3 s), a hero element for 52–54 s, a 3D magnetar. ⚠ not on main [350de30e6d6b] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
 - Clips 02, 03, 05 and 20 are the earlier takes; how they were generated (text or image input) is not recorded here. Clips 03, 09b and 20 show invented AI faces: check none reads as a cast member. ⚠ not on main [c4a1edbd6aa4] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer

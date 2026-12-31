@@ -32,3 +32,4 @@
 {"op": "supersede", "id": "82808077400e", "reason": "30 Dec decisions applied to the Indira Point plan; the decision note carries what is left"}
 {"op": "supersede", "id": "325e1164ac75", "reason": "the plan moved into the build on 31 Dec; the new note carries what is left"}
 {"op": "supersede", "id": "2ac25e4ff9cd", "reason": "the final video was committed on 31 Dec; the new note carries what is left"}
+{"op": "supersede", "id": "7845b4b31e9c", "reason": "re-rendered after the fix round and past its target time; the new note carries what is left"}
