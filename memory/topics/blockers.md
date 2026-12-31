@@ -105,6 +105,7 @@
 - Dated: '4 Dec 2026' on the hook frame; caption opens with the 4 Dec statement; prices unchanged. [8cacf8c125ba] 2026-12-11 qa/scorecard.md
 
 ## voice
+- 31 Dec 06:00 UTC: final voice, mix, cover and captions are on the branch but no final video is committed yet; it targets about 20:00 IST on 31 Dec, and a native Hindi listen, cold read and independent review have not happened. [2ac25e4ff9cd] 2026-12-31 session …dXB3x5
 - Voice: recogniser misses in g2, g4b, g7; needs re-takes and one listen by a Hindi speaker. ⚠ not on main [4fb052c2a872] 2026-12-27 qa/scorecard.md @reel-2027-prime-year
 - Mix: salient-hit density 1.92/s is voice-driven; only a different narration cadence moves it. ⚠ not on main [4d117d07d93a] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
 - Native listen to g1, g3, g4, g6, g7, g8 and the CTA (voice cannot be cleared by any tool here). ⚠ not on main [773d723a1337] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
