@@ -10,7 +10,7 @@ Pack index: this file (script, story gate, style, shot list, asset audit, audio 
 - **Wording = hedged and calculated.** "By the clock, 5:26 vs 5:53, calculated"; never "official", never "easternmost", never "first in the world". The place is named **Great Nicobar first**; Indira Point only as "India's southernmost point" (Wikipedia; DGLL page via search snippet); never "Indira Point is first" unqualified.
 - **East lead = about 13 minutes** (solar-noon difference 12.7 min). The earlier "12 minutes" line was a wrong rounding and is removed everywhere (voice, captions, caption pack).
 - **Blender-only** (no clips owed to anyone); NASA Blue Marble / Black Marble for the Earth; the lighthouse is a drawn model, labelled.
-- **Future tense kept** ("कल … उगेगा") for a 31 Dec evening post; no past-tense takes are planned. **No tagline** on the end card.
+- **Future tense kept** ("… उगेगा", no "कल" per the 31 Dec cross-session fix note) for a 31 Dec evening post; no past-tense takes are planned. **No tagline** on the end card.
 - **Access framing:** nobody is invited to go; the voice says "पाबंदियों की ख़बरें हैं, स्क्रीन से देखिए" and the on-screen tag says "रिपोर्ट के मुताबिक · आदेश हमने नहीं देखा". Lighthouse line is only "लाइटहाउस आज भी है" (repair status unresolved across sources).
 
 **Still the creator's (user-only):**
@@ -31,15 +31,15 @@ Pack index: this file (script, story gate, style, shot list, asset audit, audio 
 ### Beat sheet (every join is a but/therefore)
 | # | Time | Beat | Join | Carried number |
 |---|---|---|---|---|
-| g1 | 0–3 | HOOK: tomorrow's first sunrise is **not** in Arunachal | — | "5:26 vs 5:53" on screen at frame 0 |
-| g2 | 4–9 | It rises at the southern tip, Indira Point, 5:26 | **therefore** the question | 5:26 |
-| g3 | 10–14 | **But** Dong's sunrise is 27 minutes later | but | 5:53, 27 min |
-| g4 | 15–19 | **Because**: one clock; the sun looks at two things (east, north) | therefore | 2 factors |
-| g5 | 20–27 | **But** Dong's east lead is only about 13 min; its January day is 10 h 24 m vs 11 h 45 m | but | 13 min; 10:24; 11:45 |
-| g6 | 28–34 | **Therefore** a shorter day means later sunrise; the south leads 14 Oct → end Feb | therefore | 14 Oct – Feb |
-| g7 | 36–41 | Who is at that point: Indira Point's lighthouse, which survived 2004 | but (the human beat) | 2004 |
-| g8 | 42–47 | **But** it is a calculation; clouds; access rules | but | — |
-| g9 | 48–55 | Reframe + ask: send it to the friend who says Dong; like/share/subscribe | therefore | — |
+| g1 | 0.0–2.9 | एक जनवरी का पहला सूरज, अरुणाचल में नहीं उगेगा। | एक जनवरी का पहला सूरज, अरुणाचल में नहीं उगेगा। | "5:26 vs 5:53" on screen at frame 0 |
+| g2 | 3.8–9.7 | हमारे हिसाब से वो उगेगा देश के दक्षिणी छोर पर, ग्रेट निकोबार द्वीप में, करीब पाँच बजकर छब्बीस मिनट। | हमारे हिसाब से वो उगेगा देश के दक्षिणी छोर पर, ग्रेट निकोबार द्वीप में, करीब 5 बजकर 26 मिनट। | 5:26 |
+| g3 | 10.4–14.1 | डोंग में सूरज पाँच बजकर तिरपन पर: सत्ताईस मिनट से ज़्यादा बाद। | डोंग में सूरज 5 बजकर 53 पर: 27 मिनट से ज़्यादा बाद। | 5:53, 27 min |
+| g4 | 15.1–19.3 | वजह: घड़ी एक है, पर सूरज कितना पूरब और कितना उत्तर, दोनों देखता है। | वजह: घड़ी एक है, पर सूरज कितना पूरब और कितना उत्तर, दोनों देखता है। | 2 factors |
+| g5 | 20.0–27.0 | डोंग करीब तेरह मिनट पूरब आगे है। पर वहाँ जनवरी का दिन दस घंटे चौबीस मिनट का है, यहाँ ग्यारह घंटे पैंतालीस मिनट का। | डोंग करीब 13 मिनट पूरब आगे है। पर वहाँ जनवरी का दिन 10 घंटे 24 मिनट का है, यहाँ 11 घंटे 45 मिनट का। | 13 min; 10:24; 11:45 |
+| g6 | 27.8–33.1 | छोटा दिन माने देर से सुबह। ये नुकसान बड़ा है, इसलिए सर्दियों में पहला सूरज दक्षिण में उगता है। | छोटा दिन माने देर से सुबह। ये नुकसान बड़ा है, इसलिए सर्दियों में पहला सूरज दक्षिण में उगता है। | 14 Oct – Feb |
+| g7 | 34.0–40.6 | इसी द्वीप पर है इंदिरा पॉइंट, भारत का सबसे दक्षिणी बिंदु। दो हज़ार चार की सुनामी में ज़मीन धँसी, पर लाइटहाउस आज भी है। | इसी द्वीप पर है इंदिरा पॉइंट, भारत का सबसे दक्षिणी बिंदु। 2004 की सुनामी में ज़मीन धँसी, पर लाइटहाउस आज भी है। | 2004 |
+| g8 | 41.8–48.8 | ये हिसाब है, गारंटी नहीं। बादल हुए तो सूरज नहीं दिखेगा। इंदिरा पॉइंट जाने पर पाबंदियों की ख़बरें हैं, इसलिए स्क्रीन से ही देखिए। | ये हिसाब है, गारंटी नहीं। बादल हुए तो सूरज नहीं दिखेगा। इंदिरा पॉइंट जाने पर पाबंदियों की ख़बरें हैं, इसलिए स्क्रीन से ही देखिए। | — |
+| g9 | 51.0–57.5 | नया साल मुबारक! इसे उस दोस्त को भेजिए जो कहता है, डोंग पहला। लाइक, शेयर, सब्सक्राइब, नर्डलॉजिक डॉट सी ओ। | नया साल मुबारक! इसे उस दोस्त को भेजिए जो कहता है, डोंग पहला। लाइक, शेयर, सब्सक्राइब: nerdlogic.co | — |
 
 **Loop ledger:** open at 0 s "which place?" (closed g2); open at 10 s "why 27 min?" (closed g5–g6); planted at 0 s "Dong lore" → paid at g9 ("send it to the friend who says Dong") ; "lighthouse" planted g2 (the pin) → paid g7/dawn shot. **Reversal** at g3 (the number against the popular claim). **Dark moment + pause** g7 (the 2004 land sinks; 1.2 s gap before). **Light moment** g9 (New Year greeting). **Honest limit** before the CTA: g8. **Core concept shown once** at the turn: the two sun-arcs (g5). Cold-read review: owed to the build session (not done here).
 
@@ -59,17 +59,17 @@ Voice rules for the build: OmniVoice clone cloned from the one liked opening tak
 
 | Take | t (s) in the delivered voice | Voice text (B) | On-screen subtitle (cap) | words/s |
 |---|---|---|---|---|
-| g1 | 0.0–3.2 | कल नए साल का पहला सूरज, हिसाब से, अरुणाचल में नहीं उगेगा। | कल नए साल का पहला सूरज, हिसाब से, अरुणाचल में नहीं उगेगा। | 3.71 |
-| g2 | 4.5–8.0 | हमारी गणना में वो उगेगा ग्रेट निकोबार में: पाँच बजकर छब्बीस मिनट। | हमारी गणना में वो उगेगा ग्रेट निकोबार में: 5 बजकर 26 मिनट। | 3.41 |
-| g3 | 9.0–12.7 | डोंग में सूरज पाँच बजकर तिरपन पर: सत्ताईस मिनट से ज़्यादा बाद। | डोंग में सूरज 5 बजकर 53 पर: 27 मिनट से ज़्यादा बाद। | 3.31 |
-| g4 | 14.2–18.4 | वजह: घड़ी एक है, पर सूरज कितना पूरब और कितना उत्तर, दोनों देखता है। | वजह: घड़ी एक है, पर सूरज कितना पूरब और कितना उत्तर, दोनों देखता है। | 3.34 |
-| g5 | 19.5–25.4 | डोंग करीब तेरह मिनट पूरब आगे है। पर वहाँ जनवरी का दिन दस घंटे चौबीस मिनट का है, यहाँ ग्यारह घंटे पैंतालीस का। | डोंग करीब 13 मिनट पूरब आगे है। पर वहाँ जनवरी का दिन 10 घंटे 24 मिनट का है, यहाँ 11 घंटे 45 का। | 3.84 |
-| g6 | 26.5–31.6 | छोटा दिन माने देर से सुबह। इसलिए चौदह अक्टूबर से फ़रवरी तक पहला सूरज दक्षिण में उगता है। | छोटा दिन माने देर से सुबह। इसलिए 14 अक्टूबर से फ़रवरी तक पहला सूरज दक्षिण में उगता है। | 3.54 |
-| g7 | 32.9–39.0 | ग्रेट निकोबार का इंदिरा पॉइंट, भारत का सबसे दक्षिणी बिंदु। दो हज़ार चार की सुनामी में ज़मीन धँसी, लाइटहाउस आज भी है। | ग्रेट निकोबार का इंदिरा पॉइंट, भारत का सबसे दक्षिणी बिंदु। 2004 की सुनामी में ज़मीन धँसी, लाइटहाउस आज भी है। | 3.65 |
-| g8 | 40.8–46.2 | ये हिसाब है, गारंटी नहीं। बादल हुए तो सूरज छिप जाएगा। वहाँ जाने पर पाबंदियों की ख़बरें हैं, स्क्रीन से देखिए। | ये हिसाब है, गारंटी नहीं। बादल हुए तो सूरज छिप जाएगा। वहाँ जाने पर पाबंदियों की ख़बरें हैं, स्क्रीन से देखिए। | 3.88 |
-| g9 | 50.4–56.4 | नया साल मुबारक! इसे उस दोस्त को भेजिए जो कहता है, डोंग पहला। लाइक, शेयर और सब्सक्राइब कीजिए, नर्डलॉजिक। | नया साल मुबारक! इसे उस दोस्त को भेजिए जो कहता है, डोंग पहला। लाइक, शेयर और सब्सक्राइब कीजिए: nerdlogic.co | 3.17 |
+| g1 | 0.0–2.9 | एक जनवरी का पहला सूरज, अरुणाचल में नहीं उगेगा। | एक जनवरी का पहला सूरज, अरुणाचल में नहीं उगेगा। | 3.71 |
+| g2 | 3.8–9.7 | हमारे हिसाब से वो उगेगा देश के दक्षिणी छोर पर, ग्रेट निकोबार द्वीप में, करीब पाँच बजकर छब्बीस मिनट। | हमारे हिसाब से वो उगेगा देश के दक्षिणी छोर पर, ग्रेट निकोबार द्वीप में, करीब 5 बजकर 26 मिनट। | 3.41 |
+| g3 | 10.4–14.1 | डोंग में सूरज पाँच बजकर तिरपन पर: सत्ताईस मिनट से ज़्यादा बाद। | डोंग में सूरज 5 बजकर 53 पर: 27 मिनट से ज़्यादा बाद। | 3.31 |
+| g4 | 15.1–19.3 | वजह: घड़ी एक है, पर सूरज कितना पूरब और कितना उत्तर, दोनों देखता है। | वजह: घड़ी एक है, पर सूरज कितना पूरब और कितना उत्तर, दोनों देखता है। | 3.34 |
+| g5 | 20.0–27.0 | डोंग करीब तेरह मिनट पूरब आगे है। पर वहाँ जनवरी का दिन दस घंटे चौबीस मिनट का है, यहाँ ग्यारह घंटे पैंतालीस मिनट का। | डोंग करीब 13 मिनट पूरब आगे है। पर वहाँ जनवरी का दिन 10 घंटे 24 मिनट का है, यहाँ 11 घंटे 45 मिनट का। | 3.84 |
+| g6 | 27.8–33.1 | छोटा दिन माने देर से सुबह। ये नुकसान बड़ा है, इसलिए सर्दियों में पहला सूरज दक्षिण में उगता है। | छोटा दिन माने देर से सुबह। ये नुकसान बड़ा है, इसलिए सर्दियों में पहला सूरज दक्षिण में उगता है। | 3.54 |
+| g7 | 34.0–40.6 | इसी द्वीप पर है इंदिरा पॉइंट, भारत का सबसे दक्षिणी बिंदु। दो हज़ार चार की सुनामी में ज़मीन धँसी, पर लाइटहाउस आज भी है। | इसी द्वीप पर है इंदिरा पॉइंट, भारत का सबसे दक्षिणी बिंदु। 2004 की सुनामी में ज़मीन धँसी, पर लाइटहाउस आज भी है। | 3.65 |
+| g8 | 41.8–48.8 | ये हिसाब है, गारंटी नहीं। बादल हुए तो सूरज नहीं दिखेगा। इंदिरा पॉइंट जाने पर पाबंदियों की ख़बरें हैं, इसलिए स्क्रीन से ही देखिए। | ये हिसाब है, गारंटी नहीं। बादल हुए तो सूरज नहीं दिखेगा। इंदिरा पॉइंट जाने पर पाबंदियों की ख़बरें हैं, इसलिए स्क्रीन से ही देखिए। | 3.88 |
+| g9 | 51.0–57.5 | नया साल मुबारक! इसे उस दोस्त को भेजिए जो कहता है, डोंग पहला। लाइक, शेयर, सब्सक्राइब, नर्डलॉजिक डॉट सी ओ। | नया साल मुबारक! इसे उस दोस्त को भेजिए जो कहता है, डोंग पहला। लाइक, शेयर, सब्सक्राइब: nerdlogic.co | 3.17 |
 
-**160 words** (budget ≤ 165; `script.json`). Planned voice end ≈ 56.7 s; **end card enters with the first CTA words, held to 60.0 s (≈ 3.3 s after the last word, ≥ 2.5 s required; LIKE · SHARE · SUBSCRIBE light on their words, handle on "नर्डलॉजिक")**; total **exactly 60.00 s**. If the real takes run long, move g8's last clause to on-screen text only (never speed the voice up). **Wording notes:** "कल … उगेगा" is future tense (see U4); "दक्षिणी छोर" not "पूर्वी"; the reel never says "easternmost" or "official first sunrise". Facts per line: g2/g3/g5 `sun_results.txt`; g6 flip dates 14 Oct and 1 Mar; g7 Wikipedia (4.25 m is shown on screen only, labelled "reported"); the lighthouse's "functional again" is Wikipedia (tier B).
+**165 words** (budget ≤ 165). Voice ends 57.5 s (final take timing, 31 Dec fix round); **end card enters with the first CTA words, held to 60.0 s (≈ 2.5 s after the last word, ≥ 2.5 s required; LIKE · SHARE · SUBSCRIBE light on their words, handle on "नर्डलॉजिक")**; total **exactly 60.00 s**. If the real takes run long, move g8's last clause to on-screen text only (never speed the voice up). **Wording notes:** "कल … उगेगा" is future tense (see U4); "दक्षिणी छोर" not "पूर्वी"; the reel never says "easternmost" or "official first sunrise". Facts per line: g2/g3/g5 `sun_results.txt`; g6 flip dates 14 Oct and 1 Mar; g7 Wikipedia (4.25 m is shown on screen only, labelled "reported"); the lighthouse's "functional again" is Wikipedia (tier B).
 
 ---
 ## 4. Scene-by-scene visual plan (Blender renders everything that moves; page = captions + end card + `__seek`)
