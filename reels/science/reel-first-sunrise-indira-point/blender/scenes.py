@@ -16,6 +16,8 @@ def pin_lab(t, pv, big, small, color, du, dv, ton=0, a=1):
     u, v = proj(pv + pv.normalized() * .3); k = rng(t, ton, ton + .3) * a * (1 if -.5 < u < .5 and v < .5 - 280 / 1920 else 0)
     if k > .003:
         show(lab(big, 46, color, MONO, (INKD, 5)), u + du, v + dv + .022, k); show(lab(small, 40, CREAM, KH, (INKD, 5)), u + du, v + dv - .018, k)
+def lp(t, t0, per=1.9): return None if (t0 is None or t < t0) else t - ((t - t0) % per)      # a looping pulse start: the rings repeat while a scene holds
+def along(pts, f): f = max(0., min(.9999, f)); x = f * (len(pts) - 1); i = int(x); a, b = pts[i], pts[min(i + 1, len(pts) - 1)]; k = x - i; return (a[0] + (b[0] - a[0]) * k, -.1, a[2] + (b[2] - a[2]) * k)
 AE = arc_curve(ll(79, 11.5), ll(98.5, 11.5), ICE, w=.05, lift=.04, mat=emat(ICE, 1, 1.0)); AN = arc_curve(ll(101.5, 3.5), ll(101.5, 27), GOLD, w=.05, lift=.04, mat=emat(GOLD, 1, 1.0))
 SETS['globe'] += [AE, AN]
 HEADS = []
@@ -37,14 +39,14 @@ def frame(t):
         for h_ in HEADS: h_['vis'] = False
         if k == 0:
             d = lerp(14, 7.8, eo(t / 3.4)); gcam(95.2, 17.4, d, 0); setsun('A', UNIT, lerp(5.30, 5 + 26 / 60, ss(t / 3.6))); setline(1.0, 1.0, 0.0, .0045 * d / 6)
-            pinvis(PIN_IP, 1); pinvis(PIN_DG, 1); pulse(PIN_IP[2], t, .25, .5); pulse(PIN_DG[2], t, WC('g1', 'अरुणाचल', 1.5), .5)
+            pinvis(PIN_IP, 1); pinvis(PIN_DG, 1); pulse(PIN_IP[2], t, lp(t, .25, 1.7), .5); pulse(PIN_DG[2], t, lp(t, WC('g1', 'अरुणाचल', 1.5), 1.7), .5)
             RIB.data.bevel_factor_end = 0.0
             chip(t, 'पहला सूरज · अरुणाचल में नहीं?', 84, CREAM, 0, .5 - 195 / 1920, -1, fade=.01); chip(t, '1 JAN 2027 · IST · CALCULATED', 30, GOLD, 0, .5 - 262 / 1920, -1, font=MONO, fade=.01)
             pin_lab(t, IPV, S_IP, 'ग्रेट निकोबार', GOLD, .2, 0, -1); pin_lab(t, DGV, S_DG, 'डोंग', ICE, -.2, -.045, -1)
         elif k == 1:
             u_ = rng(ts, 0, 2.6); gcam(lerp(95.2, 94.3, eo(u_)), lerp(17.4, 9.4, eo(u_)), lerp(7.8, 3.4, eo(u_)), lerp(0, .5, eo(u_)))
             T0s = 4.0 + 15 / 60; ta = s0 + .2; tb = s0 + 3.4; hh = lerp(T0s, T_IP, ss((t - ta) / (tb - ta))); setsun('A', UNIT, hh); setline(1.0, 1.0, 1.0 if t < tb + .6 else .0, .0028)
-            pinvis(PIN_IP, 1); pinvis(PIN_DG, 1); pulse(PIN_IP[2], t, tb, .5, 1.1); pulse(PIN_DG[2], t, None)
+            pinvis(PIN_IP, 1); pinvis(PIN_DG, 1); pulse(PIN_IP[2], t, lp(t, tb, 1.7), .5, 1.1); pulse(PIN_DG[2], t, lp(t, s0 + .6, 1.7), .5, 1.1)
             chip(t, clocktxt(hh) + ' IST', 96, CREAM, 0, .5 - 200 / 1920, -1, font=MONO, fade=.01)
             fac = (T_IP - T0s) * 3600 / (tb - ta); chip(t, f'समय-लैप्स ×{int(round(fac, -1))}', 40, ICE, 0, .5 - 275 / 1920, -1, fade=.01)
             pin_lab(t, IPV, S_IP, 'ग्रेट निकोबार', GOLD, .2, 0, -1); pin_lab(t, DGV, S_DG, 'डोंग', ICE, -.2, -.045, -1)
@@ -52,14 +54,14 @@ def frame(t):
         elif k == 2:
             u_ = rng(ts, 0, 2.0); gcam(lerp(94.3, 95.4, eo(u_)), lerp(9.4, 17.4, eo(u_)), lerp(3.4, 7.8, eo(u_)), lerp(.5, 0, eo(u_)))
             ta = s0 + .25; tb = s0 + 3.2; hh = lerp(T_IP, T_DG, ss((t - ta) / (tb - ta))); setsun('A', UNIT, hh); setline(1.0, 1.0, 1.0 if t < tb + .5 else 0., .0045)
-            pinvis(PIN_IP, 1); pinvis(PIN_DG, 1); pulse(PIN_IP[2], t, None); pulse(PIN_DG[2], t, tb, .5, 1.1)
+            pinvis(PIN_IP, 1); pinvis(PIN_DG, 1); pulse(PIN_IP[2], t, lp(t, s0 + .6, 1.7), .5, 1.1); pulse(PIN_DG[2], t, lp(t, tb, 1.7), .5, 1.1)
             RIB.data.bevel_factor_end = eo(rng(t, s0 + .2, s0 + 2.2)); chip(t, clocktxt(hh) + ' IST', 96, CREAM, 0, .5 - 200 / 1920, -1, font=MONO, fade=.01)
             fac = (T_DG - T_IP) * 3600 / (tb - ta); chip(t, f'समय-लैप्स ×{int(round(fac, -1))}', 40, ICE, 0, .5 - 275 / 1920, -1, fade=.01)
             pin_lab(t, IPV, S_IP, 'ग्रेट निकोबार', GOLD, .2, 0, -1); pin_lab(t, DGV, S_DG, 'डोंग', ICE, -.2, -.045, -1)
             tt = WC('g3', 'सत्ताईस', 2.0); chip(t, '27 मिनट से ज़्यादा', 78, CREAM, -.19, .5 - 640 / 1920, tt, outline=(INKD, 7)); chip(t, f'~{int(round(geo.haversine_km(geo.IP, geo.DONG), -1)):,} km', 34, GOLD, -.19, .5 - 715 / 1920, tt + .2, font=MONO, outline=(INKD, 6))
         else:
             u_ = rng(ts, 0, 3.2); gcam(lerp(96.0, 88.0, eo(u_)), lerp(19.0, 17.5, eo(u_)), lerp(4.4, 10.5, eo(u_)), lerp(.15, 0, eo(u_)))
-            setsun('A', UNIT, 5 + 26 / 60); setline(1.0, 1.0, 0.0, .0045 * 1.6); pinvis(PIN_IP, 1); pinvis(PIN_DG, 1); pulse(PIN_IP[2], t, None); pulse(PIN_DG[2], t, None); RIB.data.bevel_factor_end = 1.0
+            setsun('A', UNIT, 5 + 26 / 60); setline(1.0, 1.0, 0.0, .0045 * 1.6); pinvis(PIN_IP, 1); pinvis(PIN_DG, 1); pulse(PIN_IP[2], t, lp(t, s0 + .3, 1.7), .5, 1.1); pulse(PIN_DG[2], t, lp(t, s0 + 1.0, 1.7), .5, 1.1); RIB.data.bevel_factor_end = 1.0
             a_ = WC('g4', 'पूरब', 2.2); b_ = WC('g4', 'उत्तर', 3.4)
             AE.data.bevel_factor_end = eo(rng(t, a_, a_ + 1.0)); AN.data.bevel_factor_end = eo(rng(t, b_, b_ + 1.0)); HEADS[0]['vis'] = t > a_ + .9; HEADS[1]['vis'] = t > b_ + .9
             chip(t, 'यह कहलाता है', 32, ICE, 0, .5 - 195 / 1920, WC('g4', 'घड़ी', .2)); chip(t, 'समय क्षेत्र (IST) · UTC+5:30', 62, CREAM, 0, .5 - 262 / 1920, WC('g4', 'घड़ी', .2) + .1)
@@ -69,6 +71,7 @@ def frame(t):
         tn = WC('g5', 'तेरह', 1.0); td = WC('g5', 'दस', 3.2); ti = WC('g5', 'यहाँ', 5.6)
         PL['arc_dg'].data.bevel_factor_end = eo(rng(t, td, td + 1.4)); PL['arc_ip'].data.bevel_factor_end = eo(rng(t, ti, ti + 1.4))
         setalpha(PL['noon_ip'], rng(t, tn, tn + .4) * .8); setalpha(PL['noon_dg'], rng(t, tn, tn + .4) * .8); PL['bracket'].scale.y = .07; PL['bracket']['vis'] = t > tn + .3
+        pg_ = eo(rng(t, td, td + 1.4)); pi_ = eo(rng(t, ti, ti + 1.4)); BEAD_DG.location = along(PTS_DG, pg_ if pg_ < 1 else ((t - td - 1.4) * .22) % 1); BEAD_IP.location = along(PTS_IP, pi_ if pi_ < 1 else ((t - ti - 1.4) * .22) % 1); BEAD_DG['vis'] = t > td; BEAD_IP['vis'] = t > ti
         PL['dot_dg']['vis'] = t > td; PL['dot_ip']['vis'] = t > ti; PL['day_dg'].scale.x = max(.0001, abs(ax(SS_DG) - ax(RS_DG)) * eo(rng(t, td + .2, td + 1.6))); PL['day_ip'].scale.x = max(.0001, abs(ax(SS_IP) - ax(RS_IP)) * eo(rng(t, ti + .2, ti + 1.6)))
         chip(t, 'सूरज की ऊँचाई · 1 जनवरी 2027', 44, CREAM, 0, .5 - 165 / 1920, -1, fade=.01)
         for h in range(6, 17, 2): u, v = proj((ax(h), 0, -.4)); chip(t, f'{h:02d}', 30, ICE, u, v, -1, font=MONO, fade=.01)
@@ -81,13 +84,14 @@ def frame(t):
         active('chart'); cd.shift_y = -.12; D_ = 18.6; look((OC.x, -D_, 3.3), (OC.x, 0, 3.3), (0, 0, 1))
         te = s0 + .3; CH['curve'].data.bevel_factor_end = eo(rng(t, te, te + 4.0)); ta = WC('g6', 'अक्टूबर', 3.5)
         CH['zone_s'].scale.x = max(.0001, cx_(i_b) - cx_(i_a)) * eo(rng(t, ta, ta + 1.0)); CH['zone_n'].scale.x = max(.0001, cx_(364) - cx_(i_b)) * eo(rng(t, ta + 1.4, ta + 2.4))
+        pc_ = eo(rng(t, te, te + 4.0)); BEAD_CH.location = along(PTS_CH, pc_ if pc_ < 1 else ((t - te - 4.0) * .16) % 1); BEAD_CH['vis'] = t > te + .05
         CH['x1']['vis'] = t > ta; CH['x2']['vis'] = t > ta + 1.4; CH['mark']['vis'] = CH['mline']['vis'] = t > s0 + 4.4
         chip(t, 'कौन पहले? फ़र्क़ = डोंग − दक्षिण (मिनट)', 40, CREAM, 0, .5 - 190 / 1920, -1, fade=.01)
         for mm, nm_ in ((2, 'NOV'), (4, 'JAN'), (6, 'MAR'), (8, 'MAY'), (10, 'JUL')):
             d_ = datetime.date(2026 + (1 if mm >= 4 else 0), (mm + 8) % 12 + 1, 1); i_ = (d_ - D0).days; u, v = proj((cx_(i_), 0, cz_(-66))); chip(t, nm_, 26, ICE, u + .0, v, -1, font=MONO, fade=.01)
         for m_ in (30, 0, -30): u, v = proj((OC.x - 3.85, 0, cz_(m_))); chip(t, f'{m_:+d}' if m_ else '0', 28, ICE, u, v, -1, font=MONO, fade=.01)
         u, v = proj((cx_((i_a + i_b) // 2), 0, cz_(24))); chip(t, 'दक्षिण पहले', 52, GOLD, u, v, ta + .3); u, v = proj((cx_(300), 0, cz_(-30))); chip(t, 'डोंग पहले', 52, ICE, u, v, ta + 1.8)
-        u, v = proj((cx_(i_j) + .1, 0, cz_(GAPS[i_j][1]) + .9)); chip(t, f'1 जनवरी: +{GAPS[i_j][1]:.1f} मिनट', 40, CREAM, u + .05, v, s0 + 4.6)
+        u, v = proj((cx_(i_j) + 2.2, 0, cz_(GAPS[i_j][1]) - .3)); chip(t, f'1 जनवरी: +{GAPS[i_j][1]:.1f} मिनट', 40, CREAM, u, v, s0 + 4.6)
     else:
         active('lh'); cd.shift_y = -.13
         tcl = T_CLEAR; ths = G0['g7']

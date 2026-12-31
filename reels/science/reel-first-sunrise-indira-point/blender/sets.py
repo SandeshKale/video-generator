@@ -21,7 +21,9 @@ def arc_pts(p, date, step=.1):
     r = geo.sunrise_ist(p[1], p[0], date)[0]; s = geo.sunset_ist(p[1], p[0], date); pts = []; t = r
     while t < s: pts.append((ax(t), 0, az(max(0, geo.altitude(p[1], p[0], date, t))))); t += step
     pts.append((ax(s), 0, 0)); return pts
-PL['arc_ip'] = reg('plate', poly(arc_pts(geo.IP, UNIT), GOLD, .06, 1.0)); PL['arc_dg'] = reg('plate', poly(arc_pts(geo.DONG, UNIT), ICE, .06, 1.0))
+PTS_IP = arc_pts(geo.IP, UNIT); PTS_DG = arc_pts(geo.DONG, UNIT)
+PL['arc_ip'] = reg('plate', poly(PTS_IP, GOLD, .06, 1.0)); PL['arc_dg'] = reg('plate', poly(PTS_DG, ICE, .06, 1.0))
+BEAD_IP = reg('plate', obj('uv_sphere', (0, -.1, 0), emat('#fff1c2', 1, 3.0), radius=.17)); BEAD_DG = reg('plate', obj('uv_sphere', (0, -.1, 0), emat('#f2f7ff', 1, 3.0), radius=.17))
 for k in ('arc_ip', 'arc_dg'): PL[k].data.bevel_factor_end = 0.0
 N_IP, N_DG = geo.noon_ist(geo.IP[0], UNIT), geo.noon_ist(geo.DONG[0], UNIT)
 PL['noon_ip'] = reg('plate', quad(ax(N_IP), 2.9, .035, 5.8, emat(GOLD, .6, 1.0), y=.2)); PL['noon_dg'] = reg('plate', quad(ax(N_DG), 2.0, .035, 4.0, emat(ICE, .6, 1.0), y=.2))
@@ -40,7 +42,9 @@ CH['zero'] = reg('chart', quad(OC.x, cz_(0), 6.8, .05, M_CREAM)); gi = [i for i,
 i_a = min(i for i, (d, g) in enumerate(GAPS) if d >= datetime.date(2026, 10, 14)); i_b = min(i for i, (d, g) in enumerate(GAPS) if d >= datetime.date(2027, 3, 1))
 CH['zone_s'] = reg('chart', quad((cx_(i_a) + cx_(i_b)) / 2, cz_(15), cx_(i_b) - cx_(i_a), cz_(30) - cz_(0), emat(GOLD, .28, 1.1), y=.2)); CH['zone_n'] = reg('chart', quad((cx_(i_b) + cx_(364)) / 2, cz_(-27), cx_(364) - cx_(i_b), cz_(-60) - cz_(0), emat(ICE, .3, 1.0), y=.2))
 for k in ('zone_s', 'zone_n'): CH[k].scale.x = .0001
-CH['curve'] = reg('chart', poly([(cx_(i), 0, cz_(g)) for i, (d, g) in enumerate(GAPS)], CREAM, .05, 1.0)); CH['curve'].data.bevel_factor_end = 0.0
+PTS_CH = [(cx_(i), 0, cz_(g)) for i, (d, g) in enumerate(GAPS)]
+CH['curve'] = reg('chart', poly(PTS_CH, CREAM, .05, 1.0)); CH['curve'].data.bevel_factor_end = 0.0
+BEAD_CH = reg('chart', obj('uv_sphere', (0, -.12, 0), emat('#fff1c2', 1, 3.0), radius=.17))
 i_j = min(i for i, (d, g) in enumerate(GAPS) if d >= UNIT)
 CH['mark'] = reg('chart', obj('uv_sphere', (cx_(i_j), -.1, cz_(GAPS[i_j][1])), M_GOLD, radius=.15)); CH['mline'] = reg('chart', quad(cx_(i_j), (cz_(GAPS[i_j][1]) + cz_(0)) / 2, .035, abs(cz_(GAPS[i_j][1]) - cz_(0)), M_GOLD, y=-.05))
 CH['x1'] = reg('chart', quad(cx_(i_a), 3.0, .03, 6.2, emat(GOLD, .7, 1.0), y=.1)); CH['x2'] = reg('chart', quad(cx_(i_b), 3.0, .03, 6.2, emat(ICE, .7, 1.0), y=.1))

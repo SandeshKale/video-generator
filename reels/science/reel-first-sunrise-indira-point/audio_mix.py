@@ -14,7 +14,7 @@ else: v, sr0 = np.zeros(10, 'float32'), SR
 voice = np.zeros(N, 'float32'); voice[:min(N, len(v))] = v[:N]
 def sec(t): return int(t * SR)
 def tone(f, dur, shape='sine', a=.004, dec=.15, f1=None):
-    n = max(8, int(dur * SR)); t = np.arange(n) / SR; ff = f if f1 is None else np.linspace(f, f1, n); ph = 2*np.pi*np.cumsum(ff)/SR
+    n = max(8, int(dur * SR)); t = np.arange(n) / SR; ff = np.full(n, float(f)) if f1 is None else np.linspace(f, f1, n); ph = 2*np.pi*np.cumsum(ff)/SR
     x = np.sin(ph) if shape == 'sine' else (np.sign(np.sin(ph)) * .6 if shape == 'square' else 2*((ph/(2*np.pi)) % 1) - 1)
     e = np.exp(-t / max(dec, .01)); e[:int(a*SR)] *= np.linspace(0, 1, max(1, int(a*SR))); return (x * e).astype('float32')
 def noise(dur, lo=None, hi=None):
@@ -76,28 +76,42 @@ if ovw and os.path.getsize(ovw[0]) > 1000:
 BPM = 60; beat = 60 / BPM; music = np.zeros(N, 'float32'); A2 = 110.0
 def pluck(f, d=.9): return sm(tone(f, d, 'sine', dec=d / 3) * .5, tone(f * 2.003, d * .5, dec=d / 6) * .15)
 t = 0.0; bar = 0
+def kick(): return (tone(120, .32, f1=44, dec=.11) * .9 + noise(.02, 1500, 6000)[:int(.02 * SR)].repeat(1)[:1].sum() * 0).astype('float32')
+def hat(): n = noise(.06, 6000, None) * dec_n(.06, .018); return (n * .5).astype('float32')
+def clap(): n = noise(.16, 1200, 3800) * dec_n(.16, .05); return (n * .7).astype('float32')
 while t < DUR:
+    inten = float(np.clip(.35 + .65 * (t / max(1, T_SUN)), .35, 1.0)); post = 1.25 if t >= T_SUN - .5 else 1.0     # the score builds toward the first light and then opens up
     root = A2 * 2 ** ([0, -4, -2, -7][bar % 4] / 12); third = 2 ** ((3 if (bar % 4 in (0, 2) and t < T_SUN - 2) else 4) / 12)
-    put(music, sm(tone(root, beat * 4, 'saw', a=.9, dec=2.4) * .08, tone(root * third, beat * 4, 'saw', a=1.1, dec=2.4) * .06, tone(root * 1.5, beat * 4, 'saw', a=1.2, dec=2.4) * .05, tone(root / 2, beat * 4, 'sine', a=.5, dec=3) * .12), t)
-    for j in range(4): put(music, pluck(root * 4 * 2 ** ([0, 7, 12, 7][j] / 12)) * .1, t + j * beat)
-    if bar % 2 == 0: put(music, sm(tone(52, .6, f1=40, dec=.25) * .5), t)
+    put(music, sm(tone(root, beat * 4, 'saw', a=.9, dec=2.4) * .08, tone(root * third, beat * 4, 'saw', a=1.1, dec=2.4) * .06, tone(root * 1.5, beat * 4, 'saw', a=1.2, dec=2.4) * .05, tone(root / 2, beat * 4, 'sine', a=.5, dec=3) * .12) * post, t)
+    for j in range(8): put(music, pluck(root * 4 * 2 ** ([0, 7, 12, 7, 15, 12, 7, 3][j] / 12), .6) * (.12 + .05 * inten), t + j * beat / 2)       # 8th-note arpeggio
+    put(music, tone(root / 2, beat * 1.9, 'sine', a=.01, dec=1.2) * .42, t); put(music, tone(root / 2, beat * 1.9, 'sine', a=.01, dec=1.2) * .30, t + beat * 2)   # bass notes
+    DR = float(os.environ.get('DRUMS', 0))
+    if DR > 0:
+        for j in (0, 2): put(music, kick() * (.5 + .35 * inten) * DR, t + j * beat)
+    if DR > 1:
+        for j in range(4): put(music, hat() * (.2 + .25 * inten), t + j * beat + beat / 2)
     bar += 1; t = bar * beat * 4
 music = music + amb
 vad = np.convolve(np.abs(voice), np.ones(int(.02 * SR)) / int(.02 * SR), 'same'); on = (vad > .006).astype('float32'); on = np.roll(on, -int(.09 * SR))
 duck = np.minimum(1, uniform_filter1d(on, int(.18 * SR)) * 1.6); a_ = np.exp(-1 / (.08 * SR)); r_ = np.exp(-1 / (.3 * SR)); g = np.zeros(N, 'float32'); cur = float(duck[0])
 for k in range(0, N, 64):
     tg = duck[k]; cur = tg + (cur - tg) * (a_ if tg > cur else r_)**64; g[k:k+64] = cur
-MUS = float(os.environ.get('MUS', .3)); SFXG = float(os.environ.get('SFXG', .4))
+MUS = float(os.environ.get('MUS', .2)); SFXG = float(os.environ.get('SFXG', .4))
 # silence hole in the tsunami line (no music for ~1 s after the word 'tsunami'): pedal
 for w_ in WD:
     if w_[3] == 'g7' and w_[0].startswith('सुनामी'): music[sec(w_[2]):sec(w_[2] + 1.0)] *= .25
-sos = butter(2, [1200/(SR/2), 4500/(SR/2)], btype='band', output='sos'); music_d = music * MUS * (1 - float(os.environ.get('DUCK', .5)) * g); music_d = music_d - .55 * sosfilt(sos, music_d) * g * .8
+sos = butter(2, [1200/(SR/2), 4500/(SR/2)], btype='band', output='sos'); gap_ = np.clip(1 - uniform_filter1d(on, int(1.4 * SR)) * 3.0, 0, 1).astype('float32'); gap_ = uniform_filter1d(gap_, int(.5 * SR)); music_d = music * MUS * (1 + 1.1 * gap_) * (1 - float(os.environ.get('DUCK', .5)) * g); music_d = music_d - .55 * sosfilt(sos, music_d) * g * .8
 sfx_d = sfx * SFXG * (1 - .92 * g)
 oth = music_d + sfx_d; venv = np.sqrt(np.maximum(0, uniform_filter1d(voice.astype('float64') ** 2, int(.25 * SR)))); oenv = np.sqrt(np.maximum(0, uniform_filter1d(oth.astype('float64') ** 2, int(.04 * SR)))) + 1e-9
 lim = np.where(g > .4, np.minimum(1, np.maximum(venv, .012) / 4.5 / oenv), 1.0); lim = np.minimum(lim, uniform_filter1d(lim, int(.03 * SR))).astype('float32'); music_d = music_d * lim; sfx_d = sfx_d * lim   # keeps voice >= ~13 dB over the bed while speaking
-mix = voice + music_d + sfx_d; mix = mix / max(1, np.max(np.abs(mix)) / .89); sf.write(A + '/mix-pre.wav', mix, SR)
-M = subprocess.run(['ffmpeg', '-hide_banner', '-i', A + '/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; j = json.loads(M[M.rindex('{'):])
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', A + '/mix-pre.wav', '-af', f"loudnorm=I=-14:TP=-1.2:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true", '-ar', '48000', A + '/final.wav'], check=True)
+def haas(x, ms, g=1.0): d = int(ms / 1000 * SR); y = np.zeros_like(x); y[d:] = x[:-d] * g; return y
+# stereo: voice centred; music widened (R = 14 ms delayed copy + a little detune-like filtering); the SFX are panned left/right by their moment
+sfx_L = sfx_d * .85 + haas(sfx_d, 9, .35) * .3; sfx_R = sfx_d * .85 + haas(sfx_d, 15, .35) * .3
+sos_w = butter(2, 2500 / (SR / 2), btype='low', output='sos'); mus_R = sosfilt(sos_w, haas(music_d, 14, 1.0)) + (music_d - sosfilt(sos_w, music_d)) * .9
+L = voice + music_d + sfx_L; Rr = voice + mus_R + sfx_R
+print('STEMS rms dB', *[(n, round(20*np.log10(np.sqrt(np.mean(a.astype('float64')**2))+1e-12),1)) for n, a in (('voice', voice), ('music_d', music_d), ('sfx_d', sfx_d), ('musR', mus_R), ('diff', music_d - mus_R), ('L-R', L - Rr))]); sf.write('/tmp/dbg_music.wav', music_d, SR); mix = np.stack([L, Rr], 1); mix = mix / max(1, np.max(np.abs(mix)) / .84); sf.write(A + '/mix-pre.wav', mix, SR)
+M = subprocess.run(['ffmpeg', '-hide_banner', '-i', A + '/mix-pre.wav', '-af', 'loudnorm=I=-14:TP=-2.0:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; j = json.loads(M[M.rindex('{'):])
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', A + '/mix-pre.wav', '-af', f"loudnorm=I=-14:TP=-2.0:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true", '-ar', '48000', A + '/final.wav'], check=True)
 W = json.load(open(A + '/words.json'))['words']; ratios = []; worst = []
 for w in W:
     for t0 in np.arange(w[1], w[2] - .25, .25):

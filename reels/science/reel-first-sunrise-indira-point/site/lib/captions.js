@@ -26,7 +26,7 @@
     words.forEach((w) => {
       if (cur.length && layout(cur.concat([w]), maxU).length > nLines) { out.push(cur); cur = []; }
       cur.push(w);
-      if (/[.!?]$/.test(w.w) && cur.length >= 2) { out.push(cur); cur = []; }
+      if ((/[.!?।]$/.test(w.w) && cur.length >= 1) || (/[:,]$/.test(w.w) && cur.length >= 3)) { out.push(cur); cur = []; }
     });
     if (cur.length) out.push(cur); return out;
   }
