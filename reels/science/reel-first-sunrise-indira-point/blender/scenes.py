@@ -82,11 +82,11 @@ def frame(t):
         u4, v4 = proj((ax(RS_IP), 0, -.8)); chip(t, S_IP, 30, GOLD, u4 - .06, v4 - .01, ti + 1.0, font=MONO); u5, v5 = proj((ax(RS_DG), 0, -1.4)); chip(t, S_DG, 30, ICE, u5 + .08, v5 - .01, td + 1.0, font=MONO)
     elif k == 5:
         active('chart'); cd.shift_y = -.12; D_ = 18.6; look((OC.x, -D_, 3.3), (OC.x, 0, 3.3), (0, 0, 1))
-        te = s0 + .3; CH['curve'].data.bevel_factor_end = eo(rng(t, te, te + 4.0)); ta = WC('g6', 'अक्टूबर', 3.5)
+        te = s0 + .3; CH['curve'].data.bevel_factor_end = eo(rng(t, te, te + 4.0)); ta = WC('g6', 'सर्दियों', 3.5)
         CH['zone_s'].scale.x = max(.0001, cx_(i_b) - cx_(i_a)) * eo(rng(t, ta, ta + 1.0)); CH['zone_n'].scale.x = max(.0001, cx_(364) - cx_(i_b)) * eo(rng(t, ta + 1.4, ta + 2.4))
         pc_ = eo(rng(t, te, te + 4.0)); BEAD_CH.location = along(PTS_CH, pc_ if pc_ < 1 else ((t - te - 4.0) * .16) % 1); BEAD_CH['vis'] = t > te + .05
         CH['x1']['vis'] = t > ta; CH['x2']['vis'] = t > ta + 1.4; CH['mark']['vis'] = CH['mline']['vis'] = t > s0 + 4.4
-        chip(t, 'कौन पहले? फ़र्क़ = डोंग − दक्षिण (मिनट)', 40, CREAM, 0, .5 - 190 / 1920, -1, fade=.01)
+        chip(t, 'डोंग बनाम इंदिरा पॉइंट · समतल क्षितिज · मिनट', 36, CREAM, 0, .5 - 190 / 1920, -1, fade=.01)
         for mm, nm_ in ((2, 'NOV'), (4, 'JAN'), (6, 'MAR'), (8, 'MAY'), (10, 'JUL')):
             d_ = datetime.date(2026 + (1 if mm >= 4 else 0), (mm + 8) % 12 + 1, 1); i_ = (d_ - D0).days; u, v = proj((cx_(i_), 0, cz_(-66))); chip(t, nm_, 26, ICE, u + .0, v, -1, font=MONO, fade=.01)
         for m_ in (30, 0, -30): u, v = proj((OC.x - 3.85, 0, cz_(m_))); chip(t, f'{m_:+d}' if m_ else '0', 28, ICE, u, v, -1, font=MONO, fade=.01)
