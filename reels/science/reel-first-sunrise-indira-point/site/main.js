@@ -4,7 +4,7 @@ var DUR = TM.end; window.__reelDurationSec = DUR; var FPS = 12;
 function wordT(gid, sub, dflt) { for (var i = 0; i < TM.words.length; i++) if (TM.words[i][3] === gid && TM.words[i][0].indexOf(sub) === 0) return TM.words[i][1]; return dflt; }
 var G = {}; TM.groups.forEach(function (g) { G[g.group] = g; });
 var TEND = wordT('g9', 'लाइक', G.g9.start + 8) - .25;
-var TL = wordT('g9', 'लाइक', TEND + .3), TS = wordT('g9', 'शेयर', TEND + .9), TU = wordT('g9', 'सब्सक्राइब', TEND + 1.4);
+var TL = wordT('g9', 'लाइक', TEND + .3), TS = wordT('g9', 'शेर', TEND + .9), TU = wordT('g9', 'सब्सक्राइब', TEND + 1.4);
 var CUTS = [G.g5.start, G.g6.start, G.g7.start];
 var CAPW = TM.cap.map(function (c) { return { w: c.w, t0: c.t0, t1: c.t1 }; });
 function clamp(x) { return Math.max(0, Math.min(1, x)); } function ramp(t, a, b) { return clamp((t - a) / (b - a)); }

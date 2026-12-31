@@ -87,11 +87,11 @@ vad = np.convolve(np.abs(voice), np.ones(int(.02 * SR)) / int(.02 * SR), 'same')
 duck = np.minimum(1, uniform_filter1d(on, int(.18 * SR)) * 1.6); a_ = np.exp(-1 / (.08 * SR)); r_ = np.exp(-1 / (.3 * SR)); g = np.zeros(N, 'float32'); cur = float(duck[0])
 for k in range(0, N, 64):
     tg = duck[k]; cur = tg + (cur - tg) * (a_ if tg > cur else r_)**64; g[k:k+64] = cur
-MUS = float(os.environ.get('MUS', .2)); SFXG = float(os.environ.get('SFXG', .4))
+MUS = float(os.environ.get('MUS', .3)); SFXG = float(os.environ.get('SFXG', .4))
 # silence hole in the tsunami line (no music for ~1 s after the word 'tsunami'): pedal
 for w_ in WD:
     if w_[3] == 'g7' and w_[0].startswith('सुनामी'): music[sec(w_[2]):sec(w_[2] + 1.0)] *= .25
-sos = butter(2, [1200/(SR/2), 4500/(SR/2)], btype='band', output='sos'); music_d = music * MUS * (1 - float(os.environ.get('DUCK', .6)) * g); music_d = music_d - .55 * sosfilt(sos, music_d) * g * .8
+sos = butter(2, [1200/(SR/2), 4500/(SR/2)], btype='band', output='sos'); music_d = music * MUS * (1 - float(os.environ.get('DUCK', .5)) * g); music_d = music_d - .55 * sosfilt(sos, music_d) * g * .8
 sfx_d = sfx * SFXG * (1 - .92 * g)
 oth = music_d + sfx_d; venv = np.sqrt(np.maximum(0, uniform_filter1d(voice.astype('float64') ** 2, int(.25 * SR)))); oenv = np.sqrt(np.maximum(0, uniform_filter1d(oth.astype('float64') ** 2, int(.04 * SR)))) + 1e-9
 lim = np.where(g > .4, np.minimum(1, np.maximum(venv, .012) / 4.5 / oenv), 1.0); lim = np.minimum(lim, uniform_filter1d(lim, int(.03 * SR))).astype('float32'); music_d = music_d * lim; sfx_d = sfx_d * lim   # keeps voice >= ~13 dB over the bed while speaking

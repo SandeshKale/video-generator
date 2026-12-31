@@ -25,7 +25,7 @@ def lhcam(back, height, left, look_h=4.0, az=113.0):
     a = math.radians(az); d = Vector((math.sin(a), math.cos(a), 0)); lf = Vector((-d.y, d.x, 0)); Lp = OL + Vector((0, 0, 0))
     P = Lp - d * back - lf * left + Vector((0, 0, height)); look(P, Lp - lf * left * .0 + d * 20 + Vector((0, 0, look_h)), (0, 0, 1)); return d, lf
 LHD = Vector((math.sin(math.radians(113)), math.cos(math.radians(113)), 0)); LHL = Vector((-LHD.y, LHD.x, 0))
-T_CLEAR = G0['g9'] + 1.0; RATE = .63; CLK_X = 150.0
+T_CLEAR = G0['g9'] - .6; RATE = .63; CLK_X = 150.0
 def sun_place(elev_deg, side=7.0):
     # the sun sits 280 units out along the sunrise azimuth, `side` units to the right of the camera axis
     e = math.radians(elev_deg); P = OL - LHD * 16 - LHL * 3.5 + LHD * 280 * math.cos(e) - LHL * side; P.z = 280 * math.sin(e) + 3.6; return P
@@ -70,20 +70,20 @@ def frame(t):
         PL['arc_dg'].data.bevel_factor_end = eo(rng(t, td, td + 1.4)); PL['arc_ip'].data.bevel_factor_end = eo(rng(t, ti, ti + 1.4))
         setalpha(PL['noon_ip'], rng(t, tn, tn + .4) * .8); setalpha(PL['noon_dg'], rng(t, tn, tn + .4) * .8); PL['bracket'].scale.y = .07; PL['bracket']['vis'] = t > tn + .3
         PL['dot_dg']['vis'] = t > td; PL['dot_ip']['vis'] = t > ti; PL['day_dg'].scale.x = max(.0001, abs(ax(SS_DG) - ax(RS_DG)) * eo(rng(t, td + .2, td + 1.6))); PL['day_ip'].scale.x = max(.0001, abs(ax(SS_IP) - ax(RS_IP)) * eo(rng(t, ti + .2, ti + 1.6)))
-        chip(t, 'सूरज की ऊँचाई · 1 जनवरी 2027', 44, CREAM, 0, .5 - 190 / 1920, -1, fade=.01)
+        chip(t, 'सूरज की ऊँचाई · 1 जनवरी 2027', 44, CREAM, 0, .5 - 165 / 1920, -1, fade=.01)
         for h in range(6, 17, 2): u, v = proj((ax(h), 0, -.4)); chip(t, f'{h:02d}', 30, ICE, u, v, -1, font=MONO, fade=.01)
         u, v = proj((OA.x + 3.3, 0, -.4)); chip(t, 'IST', 30, ICE, u, v, -1, font=MONO, fade=.01)
-        u, v = proj(((ax(N_IP) + ax(N_DG)) / 2, 0, 6.3)); chip(t, 'करीब 13 मिनट', 44, CREAM, u, v, tn + .3)
-        u, v = proj((ax(RS_DG) - .2, 0, az(altitude_peak_dg) + .5)); u2, v2 = proj((ax(N_DG) + 1.1, 0, az(altitude_peak_dg) + .2)); chip(t, 'डोंग · 10 घंटे 24 मिनट', 46, ICE, u2 + .06, v2 + .03, td + .5)
-        u3, v3 = proj((ax(N_IP) - 1.3, 0, az(altitude_peak_ip) + .3)); chip(t, 'यहाँ · 11 घंटे 45 मिनट', 46, GOLD, u3 - .02, v3 + .04, ti + .5)
-        u4, v4 = proj((ax(RS_IP), 0, -.8)); chip(t, geo.hms(RS_IP), 30, GOLD, u4 - .06, v4 - .01, ti + 1.0, font=MONO); u5, v5 = proj((ax(RS_DG), 0, -1.4)); chip(t, geo.hms(RS_DG), 30, ICE, u5 + .08, v5 - .01, td + 1.0, font=MONO)
+        u, v = proj(((ax(N_IP) + ax(N_DG)) / 2 + 1.25, 0, 5.75)); chip(t, 'करीब 13 मिनट', 44, CREAM, u, v, tn + .3)
+        u, v = proj((ax(RS_DG) - .2, 0, az(altitude_peak_dg) + .5)); u2, v2 = proj((ax(14.7), 0, 3.9)); chip(t, 'डोंग · 10 घंटे 24 मिनट', 44, ICE, u2, v2, td + .5)
+        u3, v3 = proj((ax(8.0), 0, 4.8)); chip(t, 'यहाँ · 11 घंटे 45 मिनट', 44, GOLD, u3, v3, ti + .5)
+        u4, v4 = proj((ax(RS_IP), 0, -.8)); chip(t, S_IP, 30, GOLD, u4 - .06, v4 - .01, ti + 1.0, font=MONO); u5, v5 = proj((ax(RS_DG), 0, -1.4)); chip(t, S_DG, 30, ICE, u5 + .08, v5 - .01, td + 1.0, font=MONO)
     elif k == 5:
         active('chart'); cd.shift_y = -.12; D_ = 18.6; look((OC.x, -D_, 3.3), (OC.x, 0, 3.3), (0, 0, 1))
         te = s0 + .3; CH['curve'].data.bevel_factor_end = eo(rng(t, te, te + 4.0)); ta = WC('g6', 'अक्टूबर', 3.5)
         CH['zone_s'].scale.x = max(.0001, cx_(i_b) - cx_(i_a)) * eo(rng(t, ta, ta + 1.0)); CH['zone_n'].scale.x = max(.0001, cx_(364) - cx_(i_b)) * eo(rng(t, ta + 1.4, ta + 2.4))
         CH['x1']['vis'] = t > ta; CH['x2']['vis'] = t > ta + 1.4; CH['mark']['vis'] = CH['mline']['vis'] = t > s0 + 4.4
         chip(t, 'कौन पहले? फ़र्क़ = डोंग − दक्षिण (मिनट)', 40, CREAM, 0, .5 - 190 / 1920, -1, fade=.01)
-        for mm, nm_ in ((0, 'SEP'), (1, 'OCT'), (2, 'NOV'), (3, 'DEC'), (4, 'JAN'), (5, 'FEB'), (6, 'MAR'), (7, 'APR'), (8, 'MAY'), (9, 'JUN'), (10, 'JUL'), (11, 'AUG')):
+        for mm, nm_ in ((2, 'NOV'), (4, 'JAN'), (6, 'MAR'), (8, 'MAY'), (10, 'JUL')):
             d_ = datetime.date(2026 + (1 if mm >= 4 else 0), (mm + 8) % 12 + 1, 1); i_ = (d_ - D0).days; u, v = proj((cx_(i_), 0, cz_(-66))); chip(t, nm_, 26, ICE, u + .0, v, -1, font=MONO, fade=.01)
         for m_ in (30, 0, -30): u, v = proj((OC.x - 3.85, 0, cz_(m_))); chip(t, f'{m_:+d}' if m_ else '0', 28, ICE, u, v, -1, font=MONO, fade=.01)
         u, v = proj((cx_((i_a + i_b) // 2), 0, cz_(24))); chip(t, 'दक्षिण पहले', 52, GOLD, u, v, ta + .3); u, v = proj((cx_(300), 0, cz_(-30))); chip(t, 'डोंग पहले', 52, ICE, u, v, ta + 1.8)
@@ -95,11 +95,11 @@ def frame(t):
         # camera: crane down then lock; push-in during S9
         uc = eo(rng(t, ths, ths + 3.2)); push = eo(rng(t, tcl - 1.2, tcl + 4.0)); back = lerp(lerp(40, 29, uc), 22, push); height = lerp(lerp(18, 4.4, uc), 3.8, push)
         a_ = math.radians(113); lhcam(back, height, 3.6, lerp(4.0, 9.5, uc)); cam.data.lens = 50
-        e_sun = -.49 + RATE * (t - tcl); sp = sun_place(e_sun); SUN.location = sp; SUNGLOW.location = sp; SUNGLOW.scale = (1, 1, 1); SUNLAMPO.location = sp; SUNLAMPO.rotation_euler = (sp - (OL + Vector((0, 0, 3)))).to_track_quat('-Z', 'Y').to_euler()
+        e_sun = -1.28 + RATE * (t - tcl); sp = sun_place(e_sun); SUN.location = sp; SUNGLOW.location = sp; SUNGLOW.scale = (1, 1, 1); SUNLAMPO.location = sp; SUNLAMPO.rotation_euler = (sp - (OL + Vector((0, 0, 3)))).to_track_quat('-Z', 'Y').to_euler()
         SUNLAMP.energy = max(0, min(3.0, (e_sun + 2) * .9)); SUN['vis'] = True; SUNGLOW['vis'] = True
         sink = ss((t - WC('g7', 'सुनामी', 2.8)) / 1.6) * .85; LHG.location = OL + Vector((0, 0, -sink)); LHG.rotation_euler = (0, 0, t * 1.3); WV.time_offset = t * 1.0
         for (c, dx, dz, sz), i in zip(CLOUDS, range(len(CLOUDS))):
-            cover = 1 - ss((t - (G0['g9'] + .4)) / 4.2)                                 # the bank drifts away after the verdict
+            cover = 1 - ss((t - (T_CLEAR - 2.8)) / 3.6)                                 # the bank drifts away after the verdict
             if t < B[7]: pos_x = -30.0 + 25 * 0.0
             c.location = (OL + LHD * 120 + LHL * (-(dx * 1.4) + (1 - cover) * 60 + 6) + Vector((0, 0, 3.6 + 8 + dz)))
             c.scale = (7 + (i % 4) * 2.4, 2.5, 1.6 + (i % 3) * .5); c['vis'] = (t >= B[7] - 1.0) and (cover > .02)

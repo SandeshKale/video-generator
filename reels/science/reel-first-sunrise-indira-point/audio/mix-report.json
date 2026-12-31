@@ -1,0 +1,9 @@
+{
+ "median_db": 19.3,
+ "min_db": 11.0,
+ "p10_db": 13.9,
+ "n": 93,
+ "note": "250 ms windows inside words; not auditioned by ear",
+ "lufs": -14.5,
+ "true_peak_dbfs": -1.2
+}

@@ -18,7 +18,7 @@ def WC(gid, key, dflt=.4):
         if w[3] == gid and skel(key) in skel(w[0]): return w[1]
     return GR[gid]['start'] + dflt
 G0 = {k: v['start'] for k, v in GR.items()}; DUR = 60.0
-B = [0.0, G0['g2'] - .12, G0['g3'] - .12, G0['g4'] - .12, G0['g5'] - .12, G0['g6'] - .12, G0['g7'] - .12, G0['g8'] - .12, G0['g9'] - .12, DUR]   # scene boundaries S1..S9
+B = [0.0, G0['g2'] - .12, G0['g3'] - .12, G0['g4'] - .12, G0['g5'] - .12, G0['g6'] - .12, G0['g7'] - .12, G0['g8'] - .12, GR['g8']['end'] + .6, DUR]   # scene boundaries S1..S9
 def lin(h):
     h = h.lstrip('#'); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]; return tuple(((x + .055) / 1.055) ** 2.4 if x > .04045 else x / 12.92 for x in c) + (1,)
 def ss(x): x = max(0., min(1., x)); return x * x * (3 - 2 * x)

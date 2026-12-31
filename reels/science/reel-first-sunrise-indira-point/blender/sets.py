@@ -65,7 +65,7 @@ BEAM = reg('lh', obj('cone', OL + Vector((0, 0, 8.55)), emat('#ffe2a0', .16, 2.0
 BEAM.rotation_euler = (0, math.pi / 2, 0); BEAM.location = (30, 0, 8.55)
 for o in [LH['rock']] + TOW: o.parent = LHG; o.location = o.location - OL
 LHG_Z0 = 0.0
-SUN = reg('lh', obj('uv_sphere', (0, 0, 0), emat('#fff1c2', 1, 14.0), radius=2.4, segments=48, ring_count=24)); SUNGLOW = reg('lh', obj('uv_sphere', (0, 0, 0), emat('#ffb060', .22, 2.0), radius=14, segments=32, ring_count=16))
+SUN = reg('lh', obj('uv_sphere', (0, 0, 0), emat('#fff1c2', 1, 14.0), radius=3.6, segments=48, ring_count=24)); SUNGLOW = reg('lh', obj('uv_sphere', (0, 0, 0), emat('#ffb060', .22, 2.0), radius=14, segments=32, ring_count=16))
 CLOUDS = []
 for k in range(14):
     c = reg('lh', obj('uv_sphere', (0, 0, 0), emat('#e9e3f2', 1, .9), radius=1, segments=24, ring_count=12)); CLOUDS.append((c, (k * 37 % 11) - 5, (k * 53 % 7) * .6, .9 + (k % 5) * .35)); c.scale = (6 + (k % 4) * 2, 2.2, 1.6 + (k % 3) * .5)

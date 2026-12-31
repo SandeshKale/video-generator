@@ -1,28 +1,28 @@
 # "Nayi saal ka pehla suraj, Arunachal mein nahin" — build-ready pack (plan only)
 
-**Status 30 Dec 2026 (final handoff): PLAN, buildable as-is. Nothing rendered, generated, posted, scheduled or paid.** Publish target: **Thu 31 Dec 2026 evening IST (Muse schedules; suggested 8 PM) for the sunrise of Fri 1 Jan 2027.** Handle on every card: `nerdlogic.co`. Hindi voice-over (OmniVoice clone), Devanagari on screen, CTA = like · share · subscribe.
+**Status 31 Dec 2026: BUILT (see `qa/scorecard.md` for what ran and the honest scores). Publish target: Thu 31 Dec 2026 ~20:00 IST (Muse schedules; nothing is posted from this folder) for the sunrise of Fri 1 Jan 2027.** Handle on every card: `nerdlogic.co`.
 
 Pack index: this file (script, story gate, style, shot list, asset audit, audio brief, schedule, decisions) · `research/sources.md` (fact ledger with tiers) · `research/sun_calc.py` + `sun_results.txt` (reproducible numbers) · `assets-and-audio-plan.md` (licence-clean sourcing) · `caption.md` (IG/FB/YouTube/alt text/first comment) · `qa/qc-and-scorecard.md` (gates, earshot checklist, score targets) · `clip-prompts.md` (**optional** upgrade only; no clips are owed) · `script.json` (machine-readable script).
 
 ---
-## 0. Decisions (updated 30 Dec 08:36 IST standup) — what is settled and what is still the creator's
-**Settled by the standup (build to these, no further wait):**
-- **D1 wording = hedged.** "By the clock, 5:26 vs 5:53, calculated"; never "official", never "easternmost", never "first in the world".
-- **D2 = Blender-only plan is the buildable default.** No clips are owed by anyone. (`clip-prompts.md` stays as an optional upgrade, not a dependency.) Realism target is therefore 7–8, and the ship bar stays all axes ≥ 8 (see `qa/qc-and-scorecard.md`).
-- **Access framing = do not invite anyone to Indira Point.** The reel names it only as India's southernmost point (Wikipedia; DGLL page, via search snippet) and calls the access situation "reports of restrictions": voice g8 now says "वहाँ जाने पर पाबंदियों की ख़बरें हैं, इसलिए स्क्रीन से ही देखिए", the on-screen tag reads "रिपोर्ट के मुताबिक · आधिकारिक आदेश नहीं देखा", and every caption says watch it on screen. Duet's own notes were not visible from this branch (no Duet branch found on the remote on 30 Dec); this follows the caution as relayed in the standup.
+## 0. Decisions (final, 31 Dec 2026 standup) and what is still the creator's
+**Settled (built to these):**
+- **Wording = hedged and calculated.** "By the clock, 5:26 vs 5:53, calculated"; never "official", never "easternmost", never "first in the world". The place is named **Great Nicobar first**; Indira Point only as "India's southernmost point" (Wikipedia; DGLL page via search snippet); never "Indira Point is first" unqualified.
+- **East lead = about 13 minutes** (solar-noon difference 12.7 min). The earlier "12 minutes" line was a wrong rounding and is removed everywhere (voice, captions, caption pack).
+- **Blender-only** (no clips owed to anyone); NASA Blue Marble / Black Marble for the Earth; the lighthouse is a drawn model, labelled.
+- **Future tense kept** ("कल … उगेगा") for a 31 Dec evening post; no past-tense takes are planned. **No tagline** on the end card.
+- **Access framing:** nobody is invited to go; the voice says "पाबंदियों की ख़बरें हैं, स्क्रीन से देखिए" and the on-screen tag says "रिपोर्ट के मुताबिक · आदेश हमने नहीं देखा". Lighthouse line is only "लाइटहाउस आज भी है" (repair status unresolved across sources).
 
-**Still the creator's (user-only), none blocks the build:**
-| # | Item | Recommendation | If no answer |
-|---|---|---|---|
-| **U1** | **Tagline / end-card wording** ("एक फ़रवरी…"-style lines are not in this reel; the end card carries only the logo, `nerdlogic.co` and LIKE · SHARE · SUBSCRIBE) — approve a tagline if you want one. | Ship with no tagline. | no tagline. |
-| **U2** | **Cold read + native Hindi listen.** Neither has happened. Earshot is the voice gate (23 Dec ruling); a person should still hear "इंदिरा पॉइंट", "डोंग", "तिरपन", "नर्डलॉजिक". | Listen once before 31 Dec 20:00. | reported as "not listened". |
-| **U3** | **Allow `gibs.earthdata.nasa.gov` for the build session** (30 m NASA imagery of Great Nicobar). I have **not** asked for it. | Allow it. | island is a labelled schematic; Realism −1 (target 7). |
-| **U4** | **Post-time choice.** Voice is future tense ("कल … उगेगा") for a 31 Dec evening post. If Muse posts after 05:26 on 1 Jan, g1, g2, g3 and g8 need past-tense re-takes (~1 h). | 31 Dec ~20:00 IST (the standup's IG 19:00 vs 20:00 call is Duet/Muse's). | future tense as written. |
-| **U5** | **31 Dec checks I cannot do from here:** IMD forecast for the Nicobars on 1 Jan, and the A&N Administration's current notice on Indira Point/Galathea access. If cloud is forecast, add "may be hidden" to the first comment. | Do both on 31 Dec afternoon. | captions already say "clouds can hide it" and "reports of restrictions". |
+**Still the creator's (user-only):**
+| # | Item | Why |
+|---|---|---|
+| **U1** | Native Hindi listen + cold read (neither has happened; earshot is the voice gate, 23 Dec ruling). First check "ग्रेट निकोबार", "डोंग", "तिरपन", "नर्डलॉजिक". | Whisper (medium) hears several Devanagari numbers and names loosely (e.g. "बचकर चब भीस" for "बजकर छब्बीस"); this is probably ASR noise but it cannot be told from a mispronunciation without a person. |
+| **U2** | 31 Dec checks that cannot be done from here: IMD forecast for the Nicobars on 1 Jan; A&N Administration notice on access; DGLL lighthouse page; Business Today article text. If cloud is forecast add "may be hidden" to the first comment. | hosts unreachable from this sandbox |
+| **U3** | Set the platform's "AI / altered content" toggle by hand. | not available from here |
+| **U4** | Independent review: the reviewer subagent was blocked earlier in this session, so every score is a self-score. | auto-mode denial, not worked around |
 
-**Clips owed: none. Option A (Blender-only) is the plan; Option B (4 optional creator-generated clips) is an upgrade only.**
+**Clips owed: none.** (`clip-prompts.md` is an optional upgrade for real-looking dawn plates, not a dependency.)
 
----
 ## 1. Story gate (docs/STORYTELLING-GUIDE.md) — filled before the script
 **One sentence:** *The whole country has one clock, so people assume the east gets the first sunrise; but in winter the south wins, because a short northern day beats an eastern head start by 27 minutes, so on 1 January it is a lighthouse at India's southern tip, not a mountain village in Arunachal, that sees the sun first.*
 **Two-sentence test:** (1) New Year's first sunrise is "obviously" in the far east, Arunachal. (2) But the clock is one for all of India, and a shorter day in the north makes the sun rise later than in the far south.
@@ -35,7 +35,7 @@ Pack index: this file (script, story gate, style, shot list, asset audit, audio 
 | g2 | 4–9 | It rises at the southern tip, Indira Point, 5:26 | **therefore** the question | 5:26 |
 | g3 | 10–14 | **But** Dong's sunrise is 27 minutes later | but | 5:53, 27 min |
 | g4 | 15–19 | **Because**: one clock; the sun looks at two things (east, north) | therefore | 2 factors |
-| g5 | 20–27 | **But** Dong's east lead is only 12 min; its January day is 10 h 24 m vs 11 h 45 m | but | 12 min; 10:24; 11:45 |
+| g5 | 20–27 | **But** Dong's east lead is only about 13 min; its January day is 10 h 24 m vs 11 h 45 m | but | 13 min; 10:24; 11:45 |
 | g6 | 28–34 | **Therefore** a shorter day means later sunrise; the south leads 14 Oct → end Feb | therefore | 14 Oct – Feb |
 | g7 | 36–41 | Who is at that point: Indira Point's lighthouse, which survived 2004 | but (the human beat) | 2004 |
 | g8 | 42–47 | **But** it is a calculation; clouds; access rules | but | — |
@@ -57,17 +57,17 @@ Previous vertical ceiling = `reel-maa-ki-awaaz` (hook over real footage, bespoke
 ## 3. Script (Hindi, voice = "B"; planning timings at ~3.3 words/s per take, gaps as listed; replaced by Whisper times after the take)
 Voice rules for the build: OmniVoice clone cloned from the one liked opening take, **speed ≤ 1.0 (never sped up; slower is allowed)**, one breath group per take, Whisper coverage 0.93–1.08, ≤ 3.6 words/s, pronunciation gate on every proper noun and number, pauses by `scripts/pause_inject.py` rules (a long gap after the hook and after the 27-minute reveal). Number words are spelled as they should sound. Nukta clusters avoided (lexicon). The brand is spoken "नर्डलॉजिक" (short spoken form, lexicon BR-4 option A; display `nerdlogic.co`) and shown `nerdlogic.co`. Subtitles mirror the voice word for word; numbers as digits (`cap` column).
 
-| Take | Plan t (s) | Voice text (B) | On-screen subtitle (cap) | English gloss |
+| Take | t (s) in the delivered voice | Voice text (B) | On-screen subtitle (cap) | words/s |
 |---|---|---|---|---|
-| g1 | 0.0–3.0 | कल नए साल का पहला सूरज, अरुणाचल में नहीं उगेगा। | same | Tomorrow's first sunrise of the new year will not be in Arunachal. |
-| g2 | 4.1–9.3 | घड़ी के हिसाब से वो उगेगा देश के दक्षिणी छोर पर: इंदिरा पॉइंट, पाँच बजकर छब्बीस मिनट। | …इंदिरा पॉइंट, 5 बजकर 26 मिनट। | By the clock it rises at the southern tip: Indira Point, 5:26. |
-| g3 | 10.2–13.5 | डोंग में सूरज पाँच बजकर तिरपन पर: करीब सत्ताईस मिनट बाद। | डोंग में सूरज 5 बजकर 53 पर: करीब 27 मिनट बाद। | In Dong the sun is at 5:53: about 27 minutes later. |
-| g4 | 14.7–19.0 | वजह: घड़ी एक है, पर सूरज कितना पूरब और कितना उत्तर, दोनों देखता है। | same | Why: one clock, but the sun looks at how far east and how far north. |
-| g5 | 19.9–26.8 | डोंग बारह मिनट पूरब आगे है। पर वहाँ जनवरी का दिन दस घंटे चौबीस मिनट का है, यहाँ ग्यारह घंटे पैंतालीस मिनट का। | डोंग 12 मिनट पूरब आगे है। पर वहाँ जनवरी का दिन 10 घंटे 24 मिनट का है, यहाँ 11 घंटे 45 मिनट का। | Dong is 12 minutes ahead east; its January day is 10 h 24 m, here 11 h 45 m. |
-| g6 | 27.7–34.4 | छोटा दिन माने देर से सुबह। ये नुकसान बड़ा है, इसलिए चौदह अक्टूबर से फ़रवरी तक पहला सूरज दक्षिण में उगता है। | …14 अक्टूबर से फ़रवरी तक… | A shorter day means a later morning; the loss is bigger, so 14 Oct–Feb the first sun is in the south. |
-| g7 | 35.5–41.9 | इंदिरा पॉइंट भारत का सबसे दक्षिणी बिंदु है। दो हज़ार चार की सुनामी में ज़मीन धँसी, पर लाइटहाउस आज भी है। | …2004 की सुनामी में… | Indira Point is India's southernmost point. The land sank in the 2004 tsunami, but the lighthouse is still there. |
-| g8 | 43.1–50.0 | ये हिसाब है, गारंटी नहीं। बादल हुए तो सूरज नहीं दिखेगा। वहाँ जाने पर पाबंदियों की ख़बरें हैं, इसलिए स्क्रीन से ही देखिए। | same | A calculation, not a guarantee. Clouds can hide the sun. There are reports of restrictions on going there, so watch it on screen. |
-| g9 | 50.9–56.7 | नया साल मुबारक! इसे उस दोस्त को भेजिए जो कहता है, डोंग पहला। लाइक, शेयर और सब्सक्राइब कीजिए, नर्डलॉजिक। | …लाइक, शेयर और सब्सक्राइब कीजिए: nerdlogic.co | Happy New Year! Send this to the friend who says Dong is first. Like, share, subscribe, nerdlogic.co. |
+| g1 | 0.0–3.2 | कल नए साल का पहला सूरज, हिसाब से, अरुणाचल में नहीं उगेगा। | कल नए साल का पहला सूरज, हिसाब से, अरुणाचल में नहीं उगेगा। | 3.71 |
+| g2 | 4.5–8.0 | हमारी गणना में वो उगेगा ग्रेट निकोबार में: पाँच बजकर छब्बीस मिनट। | हमारी गणना में वो उगेगा ग्रेट निकोबार में: 5 बजकर 26 मिनट। | 3.41 |
+| g3 | 9.0–12.7 | डोंग में सूरज पाँच बजकर तिरपन पर: सत्ताईस मिनट से ज़्यादा बाद। | डोंग में सूरज 5 बजकर 53 पर: 27 मिनट से ज़्यादा बाद। | 3.31 |
+| g4 | 14.2–18.4 | वजह: घड़ी एक है, पर सूरज कितना पूरब और कितना उत्तर, दोनों देखता है। | वजह: घड़ी एक है, पर सूरज कितना पूरब और कितना उत्तर, दोनों देखता है। | 3.34 |
+| g5 | 19.5–25.4 | डोंग करीब तेरह मिनट पूरब आगे है। पर वहाँ जनवरी का दिन दस घंटे चौबीस मिनट का है, यहाँ ग्यारह घंटे पैंतालीस का। | डोंग करीब 13 मिनट पूरब आगे है। पर वहाँ जनवरी का दिन 10 घंटे 24 मिनट का है, यहाँ 11 घंटे 45 का। | 3.84 |
+| g6 | 26.5–31.6 | छोटा दिन माने देर से सुबह। इसलिए चौदह अक्टूबर से फ़रवरी तक पहला सूरज दक्षिण में उगता है। | छोटा दिन माने देर से सुबह। इसलिए 14 अक्टूबर से फ़रवरी तक पहला सूरज दक्षिण में उगता है। | 3.54 |
+| g7 | 32.9–39.0 | ग्रेट निकोबार का इंदिरा पॉइंट, भारत का सबसे दक्षिणी बिंदु। दो हज़ार चार की सुनामी में ज़मीन धँसी, लाइटहाउस आज भी है। | ग्रेट निकोबार का इंदिरा पॉइंट, भारत का सबसे दक्षिणी बिंदु। 2004 की सुनामी में ज़मीन धँसी, लाइटहाउस आज भी है। | 3.65 |
+| g8 | 40.8–46.2 | ये हिसाब है, गारंटी नहीं। बादल हुए तो सूरज छिप जाएगा। वहाँ जाने पर पाबंदियों की ख़बरें हैं, स्क्रीन से देखिए। | ये हिसाब है, गारंटी नहीं। बादल हुए तो सूरज छिप जाएगा। वहाँ जाने पर पाबंदियों की ख़बरें हैं, स्क्रीन से देखिए। | 3.88 |
+| g9 | 50.4–56.4 | नया साल मुबारक! इसे उस दोस्त को भेजिए जो कहता है, डोंग पहला। लाइक, शेयर और सब्सक्राइब कीजिए, नर्डलॉजिक। | नया साल मुबारक! इसे उस दोस्त को भेजिए जो कहता है, डोंग पहला। लाइक, शेयर और सब्सक्राइब कीजिए: nerdlogic.co | 3.17 |
 
 **160 words** (budget ≤ 165; `script.json`). Planned voice end ≈ 56.7 s; **end card enters with the first CTA words, held to 60.0 s (≈ 3.3 s after the last word, ≥ 2.5 s required; LIKE · SHARE · SUBSCRIBE light on their words, handle on "नर्डलॉजिक")**; total **exactly 60.00 s**. If the real takes run long, move g8's last clause to on-screen text only (never speed the voice up). **Wording notes:** "कल … उगेगा" is future tense (see U4); "दक्षिणी छोर" not "पूर्वी"; the reel never says "easternmost" or "official first sunrise". Facts per line: g2/g3/g5 `sun_results.txt`; g6 flip dates 14 Oct and 1 Mar; g7 Wikipedia (4.25 m is shown on screen only, labelled "reported"); the lighthouse's "functional again" is Wikipedia (tier B).
 
