@@ -1,6 +1,6 @@
 # Licence-clean sourcing plan — visuals and audio (no restricted stock)
 
-Rule: nothing is used unless its licence is recorded here before the build. Nothing was downloaded or generated while writing this pack.
+Rule: nothing is used unless its licence is recorded here before the build. **Build record (31 Dec 2026):** used = NASA Blue Marble + Black Marble from the repo (public domain, NASA credited, no logos); Hind, Khand, Inter, IBM Plex fonts from `assets/fonts` (OFL); our own sun calculation; our own Blender models (lighthouse, rock, sea, clouds, arcs). Audio = earshot SFX bank renders (MIT, code-made) + a code-made score (ours) + the cloned voice. Nothing was downloaded: `api.openverse.org`, `gibs.earthdata.nasa.gov` and other hosts were unreachable, so there are no Openverse files and no credits file is needed.
 
 ## Visuals
 | Item | Source | Licence | Status | Fallback |

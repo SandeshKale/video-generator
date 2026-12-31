@@ -1,7 +1,7 @@
 #!/bin/bash
 # resumable: renders frame blocks (12 fps, 720x1280 beauty + 1080x1920 text overlay), encodes each block to VP9, concatenates to site/seg/film.webm
 cd "$(dirname "$0")"; R=$(cd .. && pwd); WK=${WK:-/tmp/sunrise/film}; mkdir -p $WK $R/site/seg
-N=$(python3 -c "print(int(round(60*12)))"); BLK=${BLK:-120}; i=0
+N=${END:-720}; BLK=${BLK:-120}; i=0
 while [ $i -lt $N ]; do
   j=$((i+BLK)); [ $j -gt $N ] && j=$N; id=$(printf "%04d" $i)
   if [ ! -f $WK/b$id.webm ]; then
