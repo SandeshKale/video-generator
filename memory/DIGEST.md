@@ -10,16 +10,16 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - **What renders the moving picture** AI video clips are an accepted footage source (user, 1 Dec route) (2026-12-01) ⟷ Blender renders everything that moves (user, 19 Nov) (2026-11-19)
 
 ## Recurring patterns
-- Realism: below 8 in 28/42 current scorecards (mean 6.8)
-- Voice: below 8 in 25/41 current scorecards (mean 7.3)
-- Polish: below 8 in 24/41 current scorecards (mean 7.3)
-- Motion: below 8 in 18/42 current scorecards (mean 7.4)
-- Mix: below 8 in 15/39 current scorecards (mean 7.6)
-- motion-visual: open blockers/lessons on 30 different reels
-- voice: open blockers/lessons on 23 different reels
+- Realism: below 8 in 29/43 current scorecards (mean 6.8)
+- Polish: below 8 in 25/42 current scorecards (mean 7.3)
+- Voice: below 8 in 25/42 current scorecards (mean 7.3)
+- Motion: below 8 in 19/43 current scorecards (mean 7.4)
+- Mix: below 8 in 16/40 current scorecards (mean 7.6)
+- motion-visual: open blockers/lessons on 31 different reels
+- voice: open blockers/lessons on 22 different reels
 - text-layout: open blockers/lessons on 12 different reels
-- motion-visual: 75 fix/re-render commits across 24 branches
-- audio-mix: 46 fix/re-render commits across 20 branches
+- motion-visual: 76 fix/re-render commits across 24 branches
+- audio-mix: 47 fix/re-render commits across 21 branches
 
 ## Rules and decisions that CLAUDE.md on this checkout does not have
 - Use claude/reel-newyear-26h-clean (current files only, fresh from main) for the 31 Dec reel; the older midnights branch still carries Restricted stock clips in history, … [650ba4c784d1] 2026-12-29 session …qu8ofj
@@ -43,14 +43,14 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - Most reel handoffs, scorecards and some standing rules (semantic clip QC gate, earshot trusted for voice) exist only on unmerged branches, so a session starting from … [7e0eb63ab7b4] 2026-12-25 session …vW7z5b
 - The owner was not happy with the avatar reel rebuilt from re-roll clips; suspected weak spots (not confirmed): plain text lists on empty teal, a demo placeholder left … [59368ada442c] 2026-12-28 session …af89bX
 - The trailer did not drop on 24 Dec: it came 15 Dec. 24 Dec is the film's release, so the hook is about the film. ⚠ not on main [50864bfc12ba] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
+- In a numpy score, a tone generator given a scalar frequency and no glide produced a constant phase, so the music bed was silent and DC inflated the limiter: build the … [f742cfc78a43] 2026-12-31 session …dXB3x5
 - Before building a posting pack, check insights for an earlier post: the AI-can't-read reel already went out on 12 Oct and its tokenizer line is mispronounced, so it is … [6c9883a7880a] 2026-12-30 session …qu8ofj
 - The OmniVoice reference take used by recent reels is a synthetic voice-design take, not a recording of the creator (corrected 30 Dec in a licence audit): do not describe … [8a74e6a7fe6c] 2026-12-30 session …qu8ofj
 - Mixkit clips marked Restricted allow personal use only: check each clip's licence page before using it, because a removed clip still sits in the branch history. [2123b4a4009f] 2026-12-29 session …qu8ofj
 - One-shot render test on 4 CPU cores: the Jolteon renderer was about 22% faster than Blender Cycles and close in look; flicker, textures and animation are untested. [05447277deb1] 2026-12-28 session …af89bX
-- Apply the matte's hair-notch trim only on pale backdrops: on black backdrops it removed hair. [6b2a86b4a501] 2026-12-28 session …af89bX
 
 ## Latest blockers and open questions (one per reel)
-- 31 Dec 06:00 UTC: final voice, mix, cover and captions are on the branch but no final video is committed yet; it targets about 20:00 IST on 31 Dec, … [2ac25e4ff9cd] 2026-12-31 session …dXB3x5
+- Final 60 s video is committed but not cleared: Motion, Mix, Polish and Realism self-score 7, no independent review or human listen; it targets about … [7845b4b31e9c] 2026-12-31 session …dXB3x5
 - New Year reel on the clean branch is built and not posted; the owner still has to listen to voice groups g2, g3 and g11 and delete the old midnights … [be9c2c839560] 2026-12-30 session …qu8ofj
 - Rebuilt with hair cut-out and retimed lip-sync, but QC is 9/11 (shorter than target, speech check 71%) and needs a human listen. [65f6fc80b600] 2026-12-28 session …af89bX
 - Story: 14 primes are named before the limit of 45 is introduced; the proof never closes ("so one factor is 45 or less, and all of those were tried"). [f90b3485f3c6] 2026-12-27 qa/scorecard.md @reel-2027-prime-year
@@ -59,4 +59,4 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - Compare with your own brief (not reachable from here). Release-day web check: no review or box-office figure is used. [e3ff4bf497d1] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 - Owed clip, shot01: a calendar that visibly flips (prompt in `qa/reroll-prompts.md`) would lift Hook to 8. Optional: shot08 as lamps in a dim corridor. [dc51741e2d28] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
 
-_Store: 308 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
+_Store: 311 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._

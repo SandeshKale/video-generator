@@ -4,6 +4,7 @@
 
 ## audio-mix
 - `audio_mix.py` `venv = sqrt(uniform_filter1d(v²))` can go slightly negative → NaN → the music/SFX vanished from the mix while LUFS looked fine (the ratio report showed n=4): clip with `np.maximum(0, …)` and check the report's `n`; a golf swing places the figure over the ball … [65346ae82f67] 2026-12-05 CLAUDE.md
+- In a numpy score, a tone generator given a scalar frequency and no glide produced a constant phase, so the music bed was silent and DC inflated the limiter: build the frequency as a full-length array and check the bed is audible. [f742cfc78a43] 2026-12-31 session …dXB3x5
 
 ## general
 - `S.add(light).position.set(...)` moves the whole SCENE (add returns the scene), objects vanished until fixed; a vertical frame needs objects viewed from d~24-30 (width ~0.29 x d usable), so a 2x2 card board and ~6 unit sheets; screen-space ink text on halftone is only safe if … [1b26dca356fe] 2026-12-05 CLAUDE.md

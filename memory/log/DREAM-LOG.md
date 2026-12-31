@@ -1,5 +1,14 @@
 # Dream log (newest first)
 
+## 2026-12-31 12:07 UTC (as of 2026-12-31)
+Read 117 documents (35 other branches), 2 inbox notes; 240 records extracted.
+- Added: 3
+  - [7845b4b31e9c] blocker: Final 60 s video is committed but not cleared: Motion, Mix, Polish and Realism self-score 7, no …
+  - [f742cfc78a43] lesson: In a numpy score, a tone generator given a scalar frequency and no glide produced a constant phase, …
+  - [ec081854f8b1] score: reel-first-sunrise-indira-point: hook 8, story 8, motion 7, voice 8, mix 7, polish 7, realism 7 | …
+- Superseded: 1
+  - [2ac25e4ff9cd] blocker: 31 Dec 06:00 UTC: final voice, mix, cover and captions are on the branch but no final video is … — the final video was committed on 31 Dec; the new note carries what is left
+
 ## 2026-12-31 06:07 UTC (as of 2026-12-31)
 Read 116 documents (35 other branches), 1 inbox notes; 238 records extracted.
 - Added: 1

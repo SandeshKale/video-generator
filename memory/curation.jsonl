@@ -31,3 +31,4 @@
 {"op": "supersede", "id": "98412ebc5ce7", "reason": "a clean branch from main was pushed on 29 Dec; the decision note carries the remaining warning"}
 {"op": "supersede", "id": "82808077400e", "reason": "30 Dec decisions applied to the Indira Point plan; the decision note carries what is left"}
 {"op": "supersede", "id": "325e1164ac75", "reason": "the plan moved into the build on 31 Dec; the new note carries what is left"}
+{"op": "supersede", "id": "2ac25e4ff9cd", "reason": "the final video was committed on 31 Dec; the new note carries what is left"}
