@@ -50,7 +50,7 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - One-shot render test on 4 CPU cores: the Jolteon renderer was about 22% faster than Blender Cycles and close in look; flicker, textures and animation are untested. [05447277deb1] 2026-12-28 session …af89bX
 
 ## Latest blockers and open questions (one per reel)
-- Final 60 s video is committed but not cleared: Motion, Mix, Polish and Realism self-score 7, no independent review or human listen; it targets about … [7845b4b31e9c] 2026-12-31 session …dXB3x5
+- Fix round re-render is committed (Great Nicobar first, full numbers spoken), but it finished after the 20:00 IST 31 Dec target: still not cleared … [edce256c6def] 2026-12-31 session …dXB3x5
 - New Year reel on the clean branch is built and not posted; the owner still has to listen to voice groups g2, g3 and g11 and delete the old midnights … [be9c2c839560] 2026-12-30 session …qu8ofj
 - Rebuilt with hair cut-out and retimed lip-sync, but QC is 9/11 (shorter than target, speech check 71%) and needs a human listen. [65f6fc80b600] 2026-12-28 session …af89bX
 - Story: 14 primes are named before the limit of 45 is introduced; the proof never closes ("so one factor is 45 or less, and all of those were tried"). [f90b3485f3c6] 2026-12-27 qa/scorecard.md @reel-2027-prime-year
@@ -59,4 +59,4 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - Compare with your own brief (not reachable from here). Release-day web check: no review or box-office figure is used. [e3ff4bf497d1] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 - Owed clip, shot01: a calendar that visibly flips (prompt in `qa/reroll-prompts.md`) would lift Hook to 8. Optional: shot08 as lamps in a dim corridor. [dc51741e2d28] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
 
-_Store: 311 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
+_Store: 312 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._

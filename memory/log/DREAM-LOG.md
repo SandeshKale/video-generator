@@ -1,5 +1,12 @@
 # Dream log (newest first)
 
+## 2026-12-31 18:06 UTC (as of 2026-12-31)
+Read 117 documents (35 other branches), 1 inbox notes; 239 records extracted.
+- Added: 1
+  - [edce256c6def] blocker: Fix round re-render is committed (Great Nicobar first, full numbers spoken), but it finished after …
+- Superseded: 1
+  - [7845b4b31e9c] blocker: Final 60 s video is committed but not cleared: Motion, Mix, Polish and Realism self-score 7, no … — re-rendered after the fix round and past its target time; the new note carries what is left
+
 ## 2026-12-31 12:07 UTC (as of 2026-12-31)
 Read 117 documents (35 other branches), 2 inbox notes; 240 records extracted.
 - Added: 3
