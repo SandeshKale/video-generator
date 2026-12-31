@@ -39,6 +39,7 @@
 - no real frost macro photographs (planned last scale level), no thermal-view pass, plant models are a generic leafy stand-in, close leaf edges still show a soft halo, the cloud in the heat schematic is small and mostly off-frame. [8ba5bd9697c8] 2026-12-05 CLAUDE.md
 
 ## motion-visual
+- Final 60 s video is committed but not cleared: Motion, Mix, Polish and Realism self-score 7, no independent review or human listen; it targets about 20:00 IST on 31 Dec and the owner has to decide whether 7 is acceptable. [7845b4b31e9c] 2026-12-31 session …dXB3x5
 - Realism: far rows of the square wash out (0-5 s, 33-40 s), probably the page's headline backing over the video rather than scene fog (not tested); orange glow weakens the two cubes' contact. ⚠ not on main [d93ac60cffb4] 2026-12-27 qa/scorecard.md @reel-2027-prime-year
 - New footage: a purpose-built gas-cloud → Sun/Earth render for scene 5 (so the 2017 kilonova clip is not reused), a stronger hook collision (render or NASA merger frame in the first 3 s), a hero element for 52–54 s, a 3D magnetar. ⚠ not on main [350de30e6d6b] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
 - Clips 02, 03, 05 and 20 are the earlier takes; how they were generated (text or image input) is not recorded here. Clips 03, 09b and 20 show invented AI faces: check none reads as a cast member. ⚠ not on main [c4a1edbd6aa4] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
@@ -105,7 +106,6 @@
 - Dated: '4 Dec 2026' on the hook frame; caption opens with the 4 Dec statement; prices unchanged. [8cacf8c125ba] 2026-12-11 qa/scorecard.md
 
 ## voice
-- 31 Dec 06:00 UTC: final voice, mix, cover and captions are on the branch but no final video is committed yet; it targets about 20:00 IST on 31 Dec, and a native Hindi listen, cold read and independent review have not happened. [2ac25e4ff9cd] 2026-12-31 session …dXB3x5
 - Voice: recogniser misses in g2, g4b, g7; needs re-takes and one listen by a Hindi speaker. ⚠ not on main [4fb052c2a872] 2026-12-27 qa/scorecard.md @reel-2027-prime-year
 - Mix: salient-hit density 1.92/s is voice-driven; only a different narration cadence moves it. ⚠ not on main [4d117d07d93a] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
 - Native listen to g1, g3, g4, g6, g7, g8 and the CTA (voice cannot be cleared by any tool here). ⚠ not on main [773d723a1337] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
