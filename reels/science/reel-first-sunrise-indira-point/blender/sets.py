@@ -21,6 +21,7 @@ def arc_pts(p, date, step=.1):
     r = geo.sunrise_ist(p[1], p[0], date)[0]; s = geo.sunset_ist(p[1], p[0], date); pts = []; t = r
     while t < s: pts.append((ax(t), 0, az(max(0, geo.altitude(p[1], p[0], date, t))))); t += step
     pts.append((ax(s), 0, 0)); return pts
+PL['cur'] = reg('plate', quad(OA.x, 3.2, .05, 6.9, emat(CREAM, .55, 1.4), y=.2)); PL['curg'] = reg('plate', quad(OA.x, 3.2, .2, 6.9, emat(GOLD, .05, 1.0), y=.22))
 PTS_IP = arc_pts(geo.IP, UNIT); PTS_DG = arc_pts(geo.DONG, UNIT)
 PL['arc_ip'] = reg('plate', poly(PTS_IP, GOLD, .06, 1.0)); PL['arc_dg'] = reg('plate', poly(PTS_DG, ICE, .06, 1.0))
 BEAD_IP = reg('plate', obj('uv_sphere', (0, -.1, 0), emat('#fff1c2', 1, 3.0), radius=.17)); BEAD_DG = reg('plate', obj('uv_sphere', (0, -.1, 0), emat('#f2f7ff', 1, 3.0), radius=.17))
@@ -69,10 +70,26 @@ BEAM = reg('lh', obj('cone', OL + Vector((0, 0, 8.55)), emat('#ffe2a0', .16, 2.0
 BEAM.rotation_euler = (0, math.pi / 2, 0); BEAM.location = (30, 0, 8.55)
 for o in [LH['rock']] + TOW: o.parent = LHG; o.location = o.location - OL
 LHG_Z0 = 0.0
-SUN = reg('lh', obj('uv_sphere', (0, 0, 0), emat('#fff1c2', 1, 14.0), radius=3.6, segments=48, ring_count=24)); SUNGLOW = reg('lh', obj('uv_sphere', (0, 0, 0), emat('#ffb060', .22, 2.0), radius=14, segments=32, ring_count=16))
+SUN = reg('lh', obj('uv_sphere', (0, 0, 0), emat('#ffe2a8', 1, 5.0), radius=3.6, segments=48, ring_count=24)); SUNGLOW = reg('lh', obj('uv_sphere', (0, 0, 0), emat('#ffb060', .07, 2.0), radius=9, segments=32, ring_count=16))
+SUNGLOW2 = reg('lh', obj('uv_sphere', (0, 0, 0), emat('#ff9a55', .035, 2.0), radius=18, segments=32, ring_count=16)); SUNGLOW3 = reg('lh', obj('uv_sphere', (0, 0, 0), emat('#ff8a50', .022, 2.0), radius=32, segments=32, ring_count=16))
 CLOUDS = []
 for k in range(14):
     c = reg('lh', obj('uv_sphere', (0, 0, 0), emat('#e9e3f2', 1, .9), radius=1, segments=24, ring_count=12)); CLOUDS.append((c, (k * 37 % 11) - 5, (k * 53 % 7) * .6, .9 + (k % 5) * .35)); c.scale = (6 + (k % 4) * 2, 2.2, 1.6 + (k % 3) * .5)
+CLOUDS2 = []
+for k in range(14):
+    c = reg('lh', obj('uv_sphere', (0, 0, 0), emat('#a9a0c6', 1, .8), radius=1, segments=24, ring_count=12)); CLOUDS2.append(c)
+CLOUDS3 = []
+for k in range(9):
+    c = reg('lh', obj('uv_sphere', (0, 0, 0), emat('#fff3ef', 1, 1.1), radius=1, segments=24, ring_count=12)); CLOUDS3.append(c)
+# lighthouse details: door, windows, gallery rail
+DET = []
+door = reg('lh', obj('cube', OL + Vector((0, -.96, 1.55)), dmat('#3a1210', .6), size=1)); door.scale = (.22, .05, .4); DET.append(door)
+for zz in (3.6, 5.2, 6.7):
+    w_ = reg('lh', obj('cube', OL + Vector((0, -(.93 - (zz - 1) * .05 / 1.4), zz)), emat('#ffd27a', 1, 1.8), size=1)); w_.scale = (.1, .05, .16); DET.append(w_)
+rail = reg('lh', obj('torus', OL + Vector((0, 0, 8.32)), dmat('#1a1d26', .5), major_radius=.8, minor_radius=.025, major_segments=48, minor_segments=8)); DET.append(rail)
+for ang in range(0, 360, 30):
+    px_ = .8 * math.cos(math.radians(ang)); py_ = .8 * math.sin(math.radians(ang)); post = reg('lh', obj('cylinder', OL + Vector((px_, py_, 8.2)), dmat('#1a1d26', .5), radius=.02, depth=.3, vertices=8)); DET.append(post)
+for o in DET: o.parent = LHG; o.location = o.location - OL
 # sky gradient world for the lighthouse set
 SKY = {}
 def make_sky():

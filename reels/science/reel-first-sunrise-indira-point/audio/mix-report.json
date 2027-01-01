@@ -1,7 +1,7 @@
 {
- "median_db": 15.7,
- "min_db": 8.8,
- "p10_db": 12.3,
+ "median_db": 17.3,
+ "min_db": 14.1,
+ "p10_db": 15.9,
  "n": 115,
  "note": "250 ms windows inside words; not auditioned by ear",
  "lufs": -14.2,

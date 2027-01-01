@@ -16,7 +16,7 @@ window.__seek = async function (t) {
   await seekVideo(t); cx.drawImage(v, 0, 0, 1080, 1920);
   capEl.innerHTML = t >= TEND - .2 ? '' : window.CAP.html(t, CAPW, { plain: true, hi: '#ffbf3f', ink: '#f1f3f8', fs: 40, width: 756, font: "Hind,Inter,sans-serif", weight: 600 });
   var d = 0; CUTS.forEach(function (c) { if (t >= c - .2 && t < c) d = Math.max(d, (t - (c - .2)) / .2); else if (t >= c && t < c + .22) d = Math.max(d, 1 - (t - c) / .22); }); dip.style.opacity = d;
-  var e2 = eo3(ramp(t, TEND, TEND + .5)); endEl.style.display = e2 > 0 ? 'block' : 'none'; endEl.style.opacity = e2; endEl.style.transform = 'translateY(' + ((1 - e2) * 30) + 'px)';
+  var e2 = eo3(ramp(t, TEND, TEND + .5)); endEl.style.display = e2 > 0 ? 'block' : 'none'; endEl.style.opacity = e2; endEl.style.transform = 'translateY(' + ((1 - e2) * 30) + 'px) scale(' + (1 + .014 * Math.sin((t - TEND) * 2.6) * e2).toFixed(4) + ')'; endEl.style.boxShadow = '0 0 ' + (34 + 22 * Math.sin((t - TEND) * 3.1)).toFixed(1) + 'px rgba(180,240,0,' + (.22 + .14 * Math.sin((t - TEND) * 3.1)).toFixed(3) + ')';
   var pu = Math.sin((t - TEND) * 4.2);
   [['eL', TL], ['eS', TS], ['eU', TU]].forEach(function (b, i) { document.getElementById(b[0]).style.transform = 'scale(' + (eob(ramp(t, b[1] - .05, b[1] + .3)) * (1 + .035 * Math.sin((t - TEND) * 4.2 + i * 1.5))).toFixed(3) + ')'; });
 };

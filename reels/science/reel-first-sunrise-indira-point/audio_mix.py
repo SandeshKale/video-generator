@@ -102,8 +102,8 @@ for w_ in WD:
     if w_[3] == 'g7' and w_[0].startswith('सुनामी'): music[sec(w_[2]):sec(w_[2] + 1.0)] *= .25
 sos = butter(2, [1200/(SR/2), 4500/(SR/2)], btype='band', output='sos'); gap_ = np.clip(1 - uniform_filter1d(on, int(1.4 * SR)) * 3.0, 0, 1).astype('float32'); gap_ = uniform_filter1d(gap_, int(.5 * SR)); music_d = music * MUS * (1 + 1.1 * gap_) * (1 - float(os.environ.get('DUCK', .5)) * g); music_d = music_d - .55 * sosfilt(sos, music_d) * g * .8
 sfx_d = sfx * SFXG * (1 - .92 * g)
-oth = music_d + sfx_d; venv = np.sqrt(np.maximum(0, uniform_filter1d(voice.astype('float64') ** 2, int(.25 * SR)))); oenv = np.sqrt(np.maximum(0, uniform_filter1d(oth.astype('float64') ** 2, int(.04 * SR)))) + 1e-9
-lim = np.where(g > .4, np.minimum(1, np.maximum(venv, .012) / 4.5 / oenv), 1.0); lim = np.minimum(lim, uniform_filter1d(lim, int(.03 * SR))).astype('float32'); music_d = music_d * lim; sfx_d = sfx_d * lim   # keeps voice >= ~13 dB over the bed while speaking
+oth = music_d + sfx_d; venv = np.sqrt(np.maximum(0, uniform_filter1d(voice.astype('float64') ** 2, int(float(os.environ.get('VWIN', .12)) * SR)))); oenv = np.sqrt(np.maximum(0, uniform_filter1d(oth.astype('float64') ** 2, int(.04 * SR)))) + 1e-9
+lim = np.where(g > float(os.environ.get('LG', .12)), np.minimum(1, np.maximum(venv, .012) / float(os.environ.get('LDIV', 6.5)) / oenv), 1.0); lim = np.minimum(lim, uniform_filter1d(lim, int(.03 * SR))).astype('float32'); music_d = music_d * lim; sfx_d = sfx_d * lim   # keeps voice >= ~13 dB over the bed while speaking
 def haas(x, ms, g=1.0): d = int(ms / 1000 * SR); y = np.zeros_like(x); y[d:] = x[:-d] * g; return y
 # stereo: voice centred; music widened (R = 14 ms delayed copy + a little detune-like filtering); the SFX are panned left/right by their moment
 sfx_L = sfx_d * .85 + haas(sfx_d, 9, .35) * .3; sfx_R = sfx_d * .85 + haas(sfx_d, 15, .35) * .3

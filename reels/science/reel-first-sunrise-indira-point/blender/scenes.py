@@ -16,6 +16,7 @@ def pin_lab(t, pv, big, small, color, du, dv, ton=0, a=1):
     u, v = proj(pv + pv.normalized() * .3); k = rng(t, ton, ton + .3) * a * (1 if -.5 < u < .5 and v < .5 - 280 / 1920 else 0)
     if k > .003:
         show(lab(big, 46, color, MONO, (INKD, 5)), u + du, v + dv + .022, k); show(lab(small, 40, CREAM, KH, (INKD, 5)), u + du, v + dv - .018, k)
+TEND = WC('g9', 'लाइक', 8.0) - .25                                        # the end card fades in here: every g9 picture leaves just before it
 def lp(t, t0, per=1.9): return None if (t0 is None or t < t0) else t - ((t - t0) % per)      # a looping pulse start: the rings repeat while a scene holds
 def along(pts, f): f = max(0., min(.9999, f)); x = f * (len(pts) - 1); i = int(x); a, b = pts[i], pts[min(i + 1, len(pts) - 1)]; k = x - i; return (a[0] + (b[0] - a[0]) * k, -.1, a[2] + (b[2] - a[2]) * k)
 AE = arc_curve(ll(79, 11.5), ll(98.5, 11.5), ICE, w=.05, lift=.04, mat=emat(ICE, 1, 1.0)); AN = arc_curve(ll(101.5, 3.5), ll(101.5, 27), GOLD, w=.05, lift=.04, mat=emat(GOLD, 1, 1.0))
@@ -72,14 +73,15 @@ def frame(t):
         PL['arc_dg'].data.bevel_factor_end = eo(rng(t, td, td + 1.4)); PL['arc_ip'].data.bevel_factor_end = eo(rng(t, ti, ti + 1.4))
         setalpha(PL['noon_ip'], rng(t, tn, tn + .4) * .8); setalpha(PL['noon_dg'], rng(t, tn, tn + .4) * .8); PL['bracket'].scale.y = .07; PL['bracket']['vis'] = t > tn + .3
         pg_ = eo(rng(t, td, td + 1.4)); pi_ = eo(rng(t, ti, ti + 1.4)); BEAD_DG.location = along(PTS_DG, pg_ if pg_ < 1 else ((t - td - 1.4) * .22) % 1); BEAD_IP.location = along(PTS_IP, pi_ if pi_ < 1 else ((t - ti - 1.4) * .22) % 1); BEAD_DG['vis'] = t > td; BEAD_IP['vis'] = t > ti
+        hc_ = lerp(4.6, 17.6, (t - s0) / max(1e-6, B[5] - B[4])); PL['cur'].location.x = ax(hc_); PL['curg'].location.x = ax(hc_); PL['cur']['vis'] = PL['curg']['vis'] = True
         PL['dot_dg']['vis'] = t > td; PL['dot_ip']['vis'] = t > ti; PL['day_dg'].scale.x = max(.0001, abs(ax(SS_DG) - ax(RS_DG)) * eo(rng(t, td + .2, td + 1.6))); PL['day_ip'].scale.x = max(.0001, abs(ax(SS_IP) - ax(RS_IP)) * eo(rng(t, ti + .2, ti + 1.6)))
         chip(t, 'सूरज की ऊँचाई · 1 जनवरी 2027', 44, CREAM, 0, .5 - 165 / 1920, -1, fade=.01)
-        for h in range(6, 17, 2): u, v = proj((ax(h), 0, -.4)); chip(t, f'{h:02d}', 30, ICE, u, v, -1, font=MONO, fade=.01)
-        u, v = proj((OA.x + 3.3, 0, -.4)); chip(t, 'IST', 30, ICE, u, v, -1, font=MONO, fade=.01)
+        for h in range(6, 17, 2): u, v = proj((ax(h), 0, -.4)); chip(t, f'{h:02d}', 34, ICE, u, v, -1, font=MONO, fade=.01)
+        u, v = proj((OA.x + 3.3, 0, -.4)); chip(t, 'IST', 34, ICE, u, v, -1, font=MONO, fade=.01)
         u, v = proj(((ax(N_IP) + ax(N_DG)) / 2 + 1.25, 0, 5.75)); chip(t, 'करीब 13 मिनट', 44, CREAM, u, v, tn + .3)
         u, v = proj((ax(RS_DG) - .2, 0, az(altitude_peak_dg) + .5)); u2, v2 = proj((ax(14.7), 0, 3.9)); chip(t, 'डोंग · 10 घंटे 24 मिनट', 44, ICE, u2, v2, td + .5)
         u3, v3 = proj((ax(8.0), 0, 4.8)); chip(t, 'यहाँ · 11 घंटे 45 मिनट', 44, GOLD, u3, v3, ti + .5)
-        u4, v4 = proj((ax(RS_IP), 0, -.8)); chip(t, S_IP, 30, GOLD, u4 - .06, v4 - .01, ti + 1.0, font=MONO); u5, v5 = proj((ax(RS_DG), 0, -1.4)); chip(t, S_DG, 30, ICE, u5 + .08, v5 - .01, td + 1.0, font=MONO)
+        u4, v4 = proj((ax(RS_IP), 0, -.8)); chip(t, S_IP, 34, GOLD, u4 - .06, v4 - .01, ti + 1.0, font=MONO); u5, v5 = proj((ax(RS_DG), 0, -1.4)); chip(t, S_DG, 34, ICE, u5 + .08, v5 - .01, td + 1.0, font=MONO)
     elif k == 5:
         active('chart'); cd.shift_y = -.12; D_ = 18.6; look((OC.x, -D_, 3.3), (OC.x, 0, 3.3), (0, 0, 1))
         te = s0 + .3; CH['curve'].data.bevel_factor_end = eo(rng(t, te, te + 4.0)); ta = WC('g6', 'सर्दियों', 3.5)
@@ -88,8 +90,8 @@ def frame(t):
         CH['x1']['vis'] = t > ta; CH['x2']['vis'] = t > ta + 1.4; CH['mark']['vis'] = CH['mline']['vis'] = t > s0 + 4.4
         chip(t, 'डोंग बनाम इंदिरा पॉइंट · समतल क्षितिज · मिनट', 36, CREAM, 0, .5 - 190 / 1920, -1, fade=.01)
         for mm, nm_ in ((2, 'NOV'), (4, 'JAN'), (6, 'MAR'), (8, 'MAY'), (10, 'JUL')):
-            d_ = datetime.date(2026 + (1 if mm >= 4 else 0), (mm + 8) % 12 + 1, 1); i_ = (d_ - D0).days; u, v = proj((cx_(i_), 0, cz_(-66))); chip(t, nm_, 26, ICE, u + .0, v, -1, font=MONO, fade=.01)
-        for m_ in (30, 0, -30): u, v = proj((OC.x - 3.85, 0, cz_(m_))); chip(t, f'{m_:+d}' if m_ else '0', 28, ICE, u, v, -1, font=MONO, fade=.01)
+            d_ = datetime.date(2026 + (1 if mm >= 4 else 0), (mm + 8) % 12 + 1, 1); i_ = (d_ - D0).days; u, v = proj((cx_(i_), 0, cz_(-66))); chip(t, nm_, 32, ICE, u + .0, v, -1, font=MONO, fade=.01)
+        for m_ in (30, 0, -30): u, v = proj((OC.x - 3.85, 0, cz_(m_))); chip(t, f'{m_:+d}' if m_ else '0', 32, ICE, u, v, -1, font=MONO, fade=.01)
         u, v = proj((cx_((i_a + i_b) // 2), 0, cz_(24))); chip(t, 'दक्षिण पहले', 52, GOLD, u, v, ta + .3); u, v = proj((cx_(300), 0, cz_(-30))); chip(t, 'डोंग पहले', 52, ICE, u, v, ta + 1.8)
         u, v = proj((cx_(i_j) + 2.2, 0, cz_(GAPS[i_j][1]) - .3)); chip(t, f'1 जनवरी: +{GAPS[i_j][1]:.1f} मिनट', 40, CREAM, u, v, s0 + 4.6)
     else:
@@ -98,15 +100,17 @@ def frame(t):
         sky_at(rng(t, ths - .2, tcl + 3.0) * 1.0 * (.15 + .85 * ss((t - ths) / (tcl + 3 - ths))) if False else lerp(.06, 1.0, ss((t - ths) / (tcl + 3.5 - ths))))
         # camera: crane down then lock; push-in during S9
         uc = eo(rng(t, ths, ths + 3.2)); push = eo(rng(t, tcl - 1.2, tcl + 4.0)); back = lerp(lerp(40, 29, uc), 22, push); height = lerp(lerp(18, 4.4, uc), 3.8, push)
-        a_ = math.radians(113); lhcam(back, height, 3.6, lerp(4.0, 9.5, uc)); cam.data.lens = 50
+        a_ = math.radians(113); lhcam(back, height, 3.6, lerp(lerp(4.0, 9.5, uc), 12.2, push)); cam.data.lens = 50
         e_sun = -1.28 + RATE * (t - tcl); sp = sun_place(e_sun); SUN.location = sp; SUNGLOW.location = sp; SUNGLOW.scale = (1, 1, 1); SUNLAMPO.location = sp; SUNLAMPO.rotation_euler = (sp - (OL + Vector((0, 0, 3)))).to_track_quat('-Z', 'Y').to_euler()
-        SUNLAMP.energy = max(0, min(3.0, (e_sun + 2) * .9)); SUN['vis'] = True; SUNGLOW['vis'] = True
+        SUNLAMP.energy = max(0, min(3.0, (e_sun + 2) * .9)); SUN['vis'] = True; SUNGLOW['vis'] = True; SUNGLOW2.location = sp; SUNGLOW3.location = sp; SUNGLOW2['vis'] = SUNGLOW3['vis'] = True
         sink = ss((t - WC('g7', 'सुनामी', 2.8)) / 1.6) * .85; LHG.location = OL + Vector((0, 0, -sink)); LHG.rotation_euler = (0, 0, t * 1.3); WV.time_offset = t * 1.0
         for (c, dx, dz, sz), i in zip(CLOUDS, range(len(CLOUDS))):
             cover = 1 - ss((t - (T_CLEAR - 2.8)) / 3.6)                                 # the bank drifts away after the verdict
             if t < B[7]: pos_x = -30.0 + 25 * 0.0
             c.location = (OL + LHD * 120 + LHL * (-(dx * 1.4) + (1 - cover) * 60 + 6) + Vector((0, 0, 3.6 + 8 + dz)))
             c.scale = (7 + (i % 4) * 2.4, 2.5, 1.6 + (i % 3) * .5); c['vis'] = (t >= B[7] - 1.0) and (cover > .02)
+            c2 = CLOUDS2[i]; c2.location = c.location + Vector((0, 0, -1.3)) + LHL * 1.2; c2.scale = (c.scale.x * .95, 2.3, 1.1); c2['vis'] = c['vis']
+            if i < 9: c3 = CLOUDS3[i]; c3.location = c.location + Vector((0, 0, 1.25)) + LHL * (-.6 + i * .15); c3.scale = (c.scale.x * .55, 1.9, 1.05 + (i % 3) * .25); c3['vis'] = c['vis']
         PH = lambda a_, b_: rng(t, a_, b_)
         if k == 6:
             chip(t, 'ग्रेट निकोबार · इंदिरा पॉइंट', 64, CREAM, 0, .5 - 255 / 1920, ths + .1); chip(t, 'भारत का सबसे दक्षिणी बिंदु', 40, GOLD, 0, .5 - 335 / 1920, ths + .5)
@@ -117,9 +121,9 @@ def frame(t):
             chip(t, 'बादल हुए तो सूरज दिखेगा ही नहीं', 44, CREAM, 0, .5 - 420 / 1920, WC('g8', 'बादल', 1.6)); chip(t, 'रिपोर्ट के मुताबिक पाबंदियाँ · आदेश हमने नहीं देखा', 32, CORAL, 0, .5 - 500 / 1920, WC('g8', 'पाबंदियों', 3.5)); chip(t, 'स्क्रीन से ही देखें', 44, GOLD, 0, .5 - 560 / 1920, WC('g8', 'स्क्रीन', 4.6))
         else:
             clk = geo.hms(5 + 25 / 60 + 37 / 3600 + (t - tcl) * CLK_X / 3600)
-            chip(t, clk[:8] + ' IST', 92, CREAM, 0, .5 - 255 / 1920, -1, font=MONO, fade=.01); chip(t, f'समय-लैप्स ×{int(CLK_X)}', 38, ICE, 0, .5 - 345 / 1920, -1, fade=.01)
-            chip(t, 'सूर्योदय · पहली किरण', 56, GOLD, 0, .5 - 430 / 1920, tcl); chip(t, 'ग्रेट निकोबार · हिसाब से 05:25:37', 32, CREAM, 0, .5 - 500 / 1920, tcl + .3, font=KH)
-            chip(t, 'नया साल मुबारक', 120, GOLD, 0, .5 - 640 / 1920, WC('g9', 'मुबारक', 1.4), outline=(INKD, 6))
+            chip(t, clk[:8] + ' IST', 92, CREAM, 0, .5 - 255 / 1920, -1, TEND, font=MONO, fade=.01); chip(t, f'समय-लैप्स ×{int(CLK_X)}', 38, ICE, 0, .5 - 345 / 1920, -1, TEND, fade=.01)
+            chip(t, 'सूर्योदय · पहली किरण', 56, GOLD, 0, .5 - 430 / 1920, tcl, TEND); chip(t, 'ग्रेट निकोबार · हिसाब से 05:25:37', 32, CREAM, 0, .5 - 500 / 1920, tcl + .3, TEND, font=KH)
+            chip(t, 'नया साल मुबारक', 120, GOLD, 0, .5 - 640 / 1920, WC('g9', 'मुबारक', 1.4), TEND, outline=(INKD, 6))
 altitude_peak_ip = geo.altitude(geo.IP[1], geo.IP[0], UNIT, N_IP); altitude_peak_dg = geo.altitude(geo.DONG[1], geo.DONG[0], UNIT, N_DG)
 for o in SETS['lh']: o['vis'] = True
 os.makedirs(OUT, exist_ok=True)
