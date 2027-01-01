@@ -11,15 +11,15 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 
 ## Recurring patterns
 - Realism: below 8 in 29/43 current scorecards (mean 6.8)
-- Polish: below 8 in 25/42 current scorecards (mean 7.3)
 - Voice: below 8 in 25/42 current scorecards (mean 7.3)
+- Polish: below 8 in 24/42 current scorecards (mean 7.3)
 - Motion: below 8 in 19/43 current scorecards (mean 7.4)
-- Mix: below 8 in 16/40 current scorecards (mean 7.6)
+- Mix: below 8 in 14/40 current scorecards (mean 7.6)
 - motion-visual: open blockers/lessons on 31 different reels
 - voice: open blockers/lessons on 22 different reels
 - text-layout: open blockers/lessons on 12 different reels
 - motion-visual: 76 fix/re-render commits across 24 branches
-- audio-mix: 47 fix/re-render commits across 21 branches
+- audio-mix: 48 fix/re-render commits across 21 branches
 
 ## Rules and decisions that CLAUDE.md on this checkout does not have
 - Use claude/reel-newyear-26h-clean (current files only, fresh from main) for the 31 Dec reel; the older midnights branch still carries Restricted stock clips in history, … [650ba4c784d1] 2026-12-29 session …qu8ofj
@@ -50,13 +50,13 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - One-shot render test on 4 CPU cores: the Jolteon renderer was about 22% faster than Blender Cycles and close in look; flicker, textures and animation are untested. [05447277deb1] 2026-12-28 session …af89bX
 
 ## Latest blockers and open questions (one per reel)
-- Fix round re-render is committed (Great Nicobar first, full numbers spoken), but it finished after the 20:00 IST 31 Dec target: still not cleared … [edce256c6def] 2026-12-31 session …dXB3x5
+- The hook says "कल": correct only for a 2 Jan post. [fd3760c53d0d] 2027-01-01 qa/scorecard.md @reel-perihelion
+- 1 Jan lift pass: six axes self-score 8, Realism stays 7 (drawn lighthouse, no real island imagery), so not cleared; owner decides ship-as-is or … [1891d18e7862] 2027-01-01 session …dXB3x5
 - New Year reel on the clean branch is built and not posted; the owner still has to listen to voice groups g2, g3 and g11 and delete the old midnights … [be9c2c839560] 2026-12-30 session …qu8ofj
 - Rebuilt with hair cut-out and retimed lip-sync, but QC is 9/11 (shorter than target, speech check 71%) and needs a human listen. [65f6fc80b600] 2026-12-28 session …af89bX
 - Story: 14 primes are named before the limit of 45 is introduced; the proof never closes ("so one factor is 45 or less, and all of those were tried"). [f90b3485f3c6] 2026-12-27 qa/scorecard.md @reel-2027-prime-year
 - Script and Grok prompts are ready but the reel is not built: 12 Grok clips are owed by the morning of 28 Dec. [14ba2681caff] 2026-12-27 session …Es8f3o
 - Voice/script re-take (g2, g7, g8): add a line tying the collision to the neutron rain, give "पर बहस जारी है" an antecedent ("सोने के स्रोत पर बहस … [e6a719ce6a04] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
 - Compare with your own brief (not reachable from here). Release-day web check: no review or box-office figure is used. [e3ff4bf497d1] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
-- Owed clip, shot01: a calendar that visibly flips (prompt in `qa/reroll-prompts.md`) would lift Hook to 8. Optional: shot08 as lamps in a dim corridor. [dc51741e2d28] 2026-12-25 qa/scorecard.md @reel-bhagat-singh-ek-din-pehle
 
-_Store: 312 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
+_Store: 318 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._

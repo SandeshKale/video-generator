@@ -1,5 +1,17 @@
 # Dream log (newest first)
 
+## 2027-01-01 06:07 UTC (as of 2027-01-01)
+Read 117 documents (35 other branches), 2 inbox notes; 244 records extracted.
+- Added: 6
+  - [fd3760c53d0d] blocker: The hook says "कल": correct only for a 2 Jan post.
+  - [4f959ea03f38] blocker: A native listener should still check "धरती", "ठंड", "साढ़े तेईस" and "नर्डलॉजिक डॉट को".
+  - [411689ef354a] blocker: Latest main not merged into this branch (the 19 Dec notice).
+  - [9a700ddd0639] blocker: s05 fog (winter look) sits under the July distance.
+  - [1891d18e7862] blocker: 1 Jan lift pass: six axes self-score 8, Realism stays 7 (drawn lighthouse, no real island imagery), …
+  - [9f0a2b3cb395] blocker: Fix pass self-scores 8 on all axes and is not posted; the hook says "kal" so it is correct only for …
+- Superseded: 1
+  - [edce256c6def] blocker: Fix round re-render is committed (Great Nicobar first, full numbers spoken), but it finished after … — the 1 Jan lift pass changed the scores; the new note carries what is left
+
 ## 2027-01-01 00:06 UTC (as of 2027-01-01)
 Read 117 documents (35 other branches), 0 inbox notes; 238 records extracted.
 - Re-ranked or re-rendered only: store/items.jsonl, topics/lessons.md
