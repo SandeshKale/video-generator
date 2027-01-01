@@ -1,3 +1,5 @@
+> **SUPERSEDED 1 Jan 2027. Do not paste from this file.** Use the first comment and alt text in `caption.md` (the Blue Marble and 1985 tea-stall shots are no longer in the reel).
+
 # sources-comment.md — Perihelion ("सूरज सबसे पास, फिर भी सर्दी क्यों?")
 
 Credits and sources sheet, written 13 Dec 2026 in Claude Duet. Publish target **Sat 2 Jan 2027**. Build only: nothing here has been posted, scheduled or uploaded.

@@ -81,11 +81,17 @@ for k_, m_ in enumerate((72, 76, 79, 83)): put(bell(hz(m_), 3.2, .4), TE + .05 +
 for m in (mL, mR):
     band = filt(m, 'band', [1200, 4500]); m -= band * .55 * vad; m *= (1 - .80 * vad)
 sd = 1 - .72 * vad; L *= sd; Rr *= sd
+# cut accents: a short click + low hit on every picture cut, added after the duck so each cut has its own attack
+CUTG = float(os.environ.get('CUTG', '.15'))
+for nm, tb in BND:
+    if nm in ('hook', 'cold'): continue
+    g_ = CUTG * (1 - .65 * float(vad[int(min(tb, DUR - 1) * SR):int(min(tb + .12, DUR) * SR)].max()))
+    put(fx['tap_tone'], tb - .004, g_); put(thump(g_ * .8), tb - .004)
 dl = int(.024 * SR); dl2 = int(.011 * SR)
 def widen(a, b):
     nb = np.r_[np.zeros(dl, 'float32'), b[:-dl]] * .75 - np.r_[np.zeros(dl2, 'float32'), a[:-dl2]] * .25; na = a * .85 + np.r_[np.zeros(dl2, 'float32'), b[:-dl2]] * .15; a[:] = na; b[:] = nb
 widen(mL, mR); widen(L, Rr)    # width on music + SFX only; the voice stays centred and untouched
-VG = float(os.environ.get('VG', '1.35')); MUS = float(os.environ.get('MUS', '.13')); AMB = float(os.environ.get('AMB', '.9'))
+VG = float(os.environ.get('VG', '1.35')); MUS = float(os.environ.get('MUS', '.14')); AMB = float(os.environ.get('AMB', '.9'))
 L *= AMB; Rr *= AMB; from scipy.ndimage import maximum_filter1d; vw = uniform_filter1d(maximum_filter1d(vad, int(1.0 * SR)), int(.4 * SR)); mdyn = 1 + .85 * (1 - np.clip(vw * 1.0, 0, 1)); L += mL * MUS * mdyn + voice * VG; Rr += mR * MUS * mdyn + voice * VG   # music opens up in the gaps, ducked under every word
 fo = int(.4 * SR); L[-fo:] *= np.linspace(1, .6, fo); Rr[-fo:] *= np.linspace(1, .6, fo)
 mix = np.stack([L, Rr], 1); mix /= np.abs(mix).max() * 1.05; tmp = A + '/mix-pre.wav'; sf.write(tmp, mix, SR)

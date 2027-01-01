@@ -1,0 +1,412 @@
+{
+ "s01_lowsun.webm": {
+  "reviewer": "Claude (preparing session; not independent)",
+  "sha256": "a8f8b1cba58af03755ebb4b57f6cdee3c9f079f286840b209f6356794e14f3a1",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "feet and hooves grounded, hand holds the bowls; cow enters from behind"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "feet and hooves grounded, hand holds the bowls; cow enters from behind"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "feet and hooves grounded, hand holds the bowls; cow enters from behind"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "feet and hooves grounded, hand holds the bowls; cow enters from behind"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "feet and hooves grounded, hand holds the bowls; cow enters from behind"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "feet and hooves grounded, hand holds the bowls; cow enters from behind"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "feet and hooves grounded, hand holds the bowls; cow enters from behind"
+   }
+  }
+ },
+ "s03_sun.webm": {
+  "reviewer": "Claude (preparing session; not independent)",
+  "sha256": "d2886ff9693a66c6e82b66daeea31fc995a04d4328329d3917a1480cd7a667c9",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "UV false colour, labelled; one limb flare looks doubled at the left edge, judged acceptable"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people or animals"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "UV false colour, labelled; one limb flare looks doubled at the left edge, judged acceptable"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "UV false colour, labelled; one limb flare looks doubled at the left edge, judged acceptable"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "UV false colour, labelled; one limb flare looks doubled at the left edge, judged acceptable"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "UV false colour, labelled; one limb flare looks doubled at the left edge, judged acceptable"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "UV false colour, labelled; one limb flare looks doubled at the left edge, judged acceptable"
+   }
+  }
+ },
+ "s05_fog.webm": {
+  "reviewer": "Claude (preparing session; not independent)",
+  "sha256": "74f48bf6e5119a18d81a2276aee7ef6c1ea41e4f79635ef201d1d3e2c78247cf",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "stable tree, sun brightens through fog"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people or animals"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "stable tree, sun brightens through fog"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "stable tree, sun brightens through fog"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "stable tree, sun brightens through fog"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "stable tree, sun brightens through fog"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "stable tree, sun brightens through fog"
+   }
+  }
+ },
+ "s07_globe.webm": {
+  "reviewer": "Claude (preparing session; not independent)",
+  "sha256": "1e5bcb030393b575d4aa04913989f475e370582c023c9d67e8674c44ec68eba0",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "stylised desk globe, labelled simplified; continents hold while turning"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people or animals"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "stylised desk globe, labelled simplified; continents hold while turning"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "stylised desk globe, labelled simplified; continents hold while turning"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "stylised desk globe, labelled simplified; continents hold while turning"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "stylised desk globe, labelled simplified; continents hold while turning"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "stylised desk globe, labelled simplified; continents hold while turning"
+   }
+  }
+ },
+ "s09_bondi.webm": {
+  "reviewer": "Claude (preparing session; not independent)",
+  "sha256": "5d40ab9d8390f7a2894d6d087da4c2ff365e823cb8dbcd0a535c6a5d95c4f119",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "people tiny in the far field; surf motion plausible"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "people tiny in the far field; surf motion plausible"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "people tiny in the far field; surf motion plausible"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "people tiny in the far field; surf motion plausible"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "people tiny in the far field; surf motion plausible"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "people tiny in the far field; surf motion plausible"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "people tiny in the far field; surf motion plausible"
+   }
+  }
+ },
+ "s12_frost.webm": {
+  "reviewer": "Claude (preparing session; not independent)",
+  "sha256": "9649ed3af20d2917c314a5c7b5e5962f1a62a4479db26a3c7d2ba65ccf31eb6f",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "window ends before the smoke puff"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people or animals"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "window ends before the smoke puff"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "window ends before the smoke puff"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "window ends before the smoke puff"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "window ends before the smoke puff"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "window ends before the smoke puff"
+   }
+  }
+ },
+ "s14_hook.webm": {
+  "reviewer": "Claude (preparing session; not independent)",
+  "sha256": "90c219c188378aba4ae47978a587cbf1f03e23f62b229599c3e010cdb7c1c044",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "winter sun, frosty path; shadows follow the sun; no people"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people or animals"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "winter sun, frosty path; shadows follow the sun; no people"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "winter sun, frosty path; shadows follow the sun; no people"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "winter sun, frosty path; shadows follow the sun; no people"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "winter sun, frosty path; shadows follow the sun; no people"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "winter sun, frosty path; shadows follow the sun; no people"
+   }
+  }
+ },
+ "s15_earth.webm": {
+  "reviewer": "Claude (preparing session; not independent)",
+  "sha256": "4002f8ed0d4af1abccd918ee95ae8c08d7e1922dee75675a612346c0e01ee505",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "ISS arm and cloud layer move rigidly"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "no people or animals"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "ISS arm and cloud layer move rigidly"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "ISS arm and cloud layer move rigidly"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "ISS arm and cloud layer move rigidly"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "ISS arm and cloud layer move rigidly"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "ISS arm and cloud layer move rigidly"
+   }
+  }
+ },
+ "s17_ask.webm": {
+  "reviewer": "Claude (preparing session; not independent)",
+  "sha256": "1d38952920b1d5296a6ec5c32e8010b9b1aac658419aa2f5c137ba3f058262a4",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
+   }
+  }
+ },
+ "s22_tea.webm": {
+  "reviewer": "Claude (preparing session; not independent)",
+  "sha256": "5e362069bc1a5353445685d3555ed3e73a1408b3a0261d70e0e4863cc26f09d9",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "feet grounded; cow partly in frame at left; window ends before the hard cut"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": false,
+    "note": "feet grounded; cow partly in frame at left; window ends before the hard cut"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "feet grounded; cow partly in frame at left; window ends before the hard cut"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "feet grounded; cow partly in frame at left; window ends before the hard cut"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "feet grounded; cow partly in frame at left; window ends before the hard cut"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "feet grounded; cow partly in frame at left; window ends before the hard cut"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "feet grounded; cow partly in frame at left; window ends before the hard cut"
+   }
+  }
+ }
+}

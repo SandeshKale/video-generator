@@ -1,0 +1,1065 @@
+{
+ "schema": "semantic_clip_qc/1",
+ "generated_utc": "2027-01-01T04:20:00Z",
+ "out_dir": "sem",
+ "summary": {
+  "clips": 10,
+  "PASS": 10,
+  "RE-ROLL": 0,
+  "PENDING_REVIEW": 0
+ },
+ "results": [
+  {
+   "clip": "s01_lowsun.webm",
+   "path": "win/s01_lowsun.webm",
+   "sha256": "a8f8b1cba58af03755ebb4b57f6cdee3c9f079f286840b209f6356794e14f3a1",
+   "duration_s": 2.0,
+   "fps": 24.0,
+   "width": 720,
+   "height": 1280,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "720x1280, 24.00 fps, 2.00 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 17.24/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 17.24,
+    "median_diff": 17.07,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 19.92
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "sem/s01_lowsun/start.png",
+    "mid": "sem/s01_lowsun/mid.png",
+    "end": "sem/s01_lowsun/end.png",
+    "fast": [
+     "sem/s01_lowsun/fast_1.png",
+     "sem/s01_lowsun/fast_2.png",
+     "sem/s01_lowsun/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "sem/s01_lowsun/contact-sheet.png",
+   "review_prompt": "sem/s01_lowsun/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (preparing session; not independent)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "feet and hooves grounded, hand holds the bowls; cow enters from behind"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "feet and hooves grounded, hand holds the bowls; cow enters from behind"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "feet and hooves grounded, hand holds the bowls; cow enters from behind"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "feet and hooves grounded, hand holds the bowls; cow enters from behind"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "feet and hooves grounded, hand holds the bowls; cow enters from behind"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "feet and hooves grounded, hand holds the bowls; cow enters from behind"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "feet and hooves grounded, hand holds the bowls; cow enters from behind"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "s03_sun.webm",
+   "path": "win/s03_sun.webm",
+   "sha256": "d2886ff9693a66c6e82b66daeea31fc995a04d4328329d3917a1480cd7a667c9",
+   "duration_s": 2.875,
+   "fps": 24.0,
+   "width": 720,
+   "height": 1280,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "720x1280, 24.00 fps, 2.88 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 5.77/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "black_bars",
+     "level": "warn",
+     "ok": false,
+     "detail": "uniform dark edge band(s): top, bottom (letterbox / pillarbox or burned border), crop at assembly"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 5.77,
+    "median_diff": 6.18,
+    "fastest_second": {
+     "start_s": 1.75,
+     "end_s": 2.75,
+     "mean_diff": 7.08
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "sem/s03_sun/start.png",
+    "mid": "sem/s03_sun/mid.png",
+    "end": "sem/s03_sun/end.png",
+    "fast": [
+     "sem/s03_sun/fast_1.png",
+     "sem/s03_sun/fast_2.png",
+     "sem/s03_sun/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.75,
+     2.75
+    ]
+   },
+   "contact_sheet": "sem/s03_sun/contact-sheet.png",
+   "review_prompt": "sem/s03_sun/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (preparing session; not independent)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "UV false colour, labelled; one limb flare looks doubled at the left edge, judged acceptable"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "UV false colour, labelled; one limb flare looks doubled at the left edge, judged acceptable"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "UV false colour, labelled; one limb flare looks doubled at the left edge, judged acceptable"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "UV false colour, labelled; one limb flare looks doubled at the left edge, judged acceptable"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "UV false colour, labelled; one limb flare looks doubled at the left edge, judged acceptable"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "UV false colour, labelled; one limb flare looks doubled at the left edge, judged acceptable"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "s05_fog.webm",
+   "path": "win/s05_fog.webm",
+   "sha256": "74f48bf6e5119a18d81a2276aee7ef6c1ea41e4f79635ef201d1d3e2c78247cf",
+   "duration_s": 2.167,
+   "fps": 24.0,
+   "width": 720,
+   "height": 1280,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "720x1280, 24.00 fps, 2.17 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 3.08/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 3.08,
+    "median_diff": 2.9,
+    "fastest_second": {
+     "start_s": 1.08,
+     "end_s": 2.08,
+     "mean_diff": 3.58
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "sem/s05_fog/start.png",
+    "mid": "sem/s05_fog/mid.png",
+    "end": "sem/s05_fog/end.png",
+    "fast": [
+     "sem/s05_fog/fast_1.png",
+     "sem/s05_fog/fast_2.png",
+     "sem/s05_fog/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.08,
+     2.08
+    ]
+   },
+   "contact_sheet": "sem/s05_fog/contact-sheet.png",
+   "review_prompt": "sem/s05_fog/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (preparing session; not independent)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "stable tree, sun brightens through fog"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "stable tree, sun brightens through fog"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "stable tree, sun brightens through fog"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "stable tree, sun brightens through fog"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "stable tree, sun brightens through fog"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "stable tree, sun brightens through fog"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "s07_globe.webm",
+   "path": "win/s07_globe.webm",
+   "sha256": "1e5bcb030393b575d4aa04913989f475e370582c023c9d67e8674c44ec68eba0",
+   "duration_s": 2.334,
+   "fps": 24.0,
+   "width": 720,
+   "height": 1280,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "720x1280, 24.00 fps, 2.33 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 4.93/255, longest static stretch 0.00 s"
+    },
+    {
+     "id": "black_bars",
+     "level": "warn",
+     "ok": false,
+     "detail": "uniform dark edge band(s): top (letterbox / pillarbox or burned border), crop at assembly"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 4.93,
+    "median_diff": 4.67,
+    "fastest_second": {
+     "start_s": 1.25,
+     "end_s": 2.25,
+     "mean_diff": 5.91
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "sem/s07_globe/start.png",
+    "mid": "sem/s07_globe/mid.png",
+    "end": "sem/s07_globe/end.png",
+    "fast": [
+     "sem/s07_globe/fast_1.png",
+     "sem/s07_globe/fast_2.png",
+     "sem/s07_globe/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.25,
+     2.25
+    ]
+   },
+   "contact_sheet": "sem/s07_globe/contact-sheet.png",
+   "review_prompt": "sem/s07_globe/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (preparing session; not independent)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "stylised desk globe, labelled simplified; continents hold while turning"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "stylised desk globe, labelled simplified; continents hold while turning"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "stylised desk globe, labelled simplified; continents hold while turning"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "stylised desk globe, labelled simplified; continents hold while turning"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "stylised desk globe, labelled simplified; continents hold while turning"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "stylised desk globe, labelled simplified; continents hold while turning"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "s09_bondi.webm",
+   "path": "win/s09_bondi.webm",
+   "sha256": "5d40ab9d8390f7a2894d6d087da4c2ff365e823cb8dbcd0a535c6a5d95c4f119",
+   "duration_s": 3.75,
+   "fps": 24.0,
+   "width": 720,
+   "height": 1280,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "720x1280, 24.00 fps, 3.75 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 9.75/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 9.75,
+    "median_diff": 10.26,
+    "fastest_second": {
+     "start_s": 2.67,
+     "end_s": 3.67,
+     "mean_diff": 10.21
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "sem/s09_bondi/start.png",
+    "mid": "sem/s09_bondi/mid.png",
+    "end": "sem/s09_bondi/end.png",
+    "fast": [
+     "sem/s09_bondi/fast_1.png",
+     "sem/s09_bondi/fast_2.png",
+     "sem/s09_bondi/fast_3.png"
+    ],
+    "fast_window_s": [
+     2.67,
+     3.67
+    ]
+   },
+   "contact_sheet": "sem/s09_bondi/contact-sheet.png",
+   "review_prompt": "sem/s09_bondi/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (preparing session; not independent)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "people tiny in the far field; surf motion plausible"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "people tiny in the far field; surf motion plausible"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "people tiny in the far field; surf motion plausible"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "people tiny in the far field; surf motion plausible"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "people tiny in the far field; surf motion plausible"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "people tiny in the far field; surf motion plausible"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "people tiny in the far field; surf motion plausible"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "s12_frost.webm",
+   "path": "win/s12_frost.webm",
+   "sha256": "9649ed3af20d2917c314a5c7b5e5962f1a62a4479db26a3c7d2ba65ccf31eb6f",
+   "duration_s": 1.417,
+   "fps": 24.0,
+   "width": 720,
+   "height": 1280,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "720x1280, 24.00 fps, 1.42 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 14.20/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 14.2,
+    "median_diff": 14.35,
+    "fastest_second": {
+     "start_s": 0.33,
+     "end_s": 1.33,
+     "mean_diff": 14.54
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "sem/s12_frost/start.png",
+    "mid": "sem/s12_frost/mid.png",
+    "end": "sem/s12_frost/end.png",
+    "fast": [
+     "sem/s12_frost/fast_1.png",
+     "sem/s12_frost/fast_2.png",
+     "sem/s12_frost/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.33,
+     1.33
+    ]
+   },
+   "contact_sheet": "sem/s12_frost/contact-sheet.png",
+   "review_prompt": "sem/s12_frost/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (preparing session; not independent)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "window ends before the smoke puff"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "window ends before the smoke puff"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "window ends before the smoke puff"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "window ends before the smoke puff"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "window ends before the smoke puff"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "window ends before the smoke puff"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "s14_hook.webm",
+   "path": "win/s14_hook.webm",
+   "sha256": "90c219c188378aba4ae47978a587cbf1f03e23f62b229599c3e010cdb7c1c044",
+   "duration_s": 2.875,
+   "fps": 24.0,
+   "width": 720,
+   "height": 1280,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "720x1280, 24.00 fps, 2.88 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 17.38/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 17.38,
+    "median_diff": 17.45,
+    "fastest_second": {
+     "start_s": 0.0,
+     "end_s": 1.0,
+     "mean_diff": 18.69
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "sem/s14_hook/start.png",
+    "mid": "sem/s14_hook/mid.png",
+    "end": "sem/s14_hook/end.png",
+    "fast": [
+     "sem/s14_hook/fast_1.png",
+     "sem/s14_hook/fast_2.png",
+     "sem/s14_hook/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.0,
+     1.0
+    ]
+   },
+   "contact_sheet": "sem/s14_hook/contact-sheet.png",
+   "review_prompt": "sem/s14_hook/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (preparing session; not independent)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "winter sun, frosty path; shadows follow the sun; no people"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "winter sun, frosty path; shadows follow the sun; no people"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "winter sun, frosty path; shadows follow the sun; no people"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "winter sun, frosty path; shadows follow the sun; no people"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "winter sun, frosty path; shadows follow the sun; no people"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "winter sun, frosty path; shadows follow the sun; no people"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "s15_earth.webm",
+   "path": "win/s15_earth.webm",
+   "sha256": "4002f8ed0d4af1abccd918ee95ae8c08d7e1922dee75675a612346c0e01ee505",
+   "duration_s": 2.542,
+   "fps": 24.0,
+   "width": 720,
+   "height": 1280,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "720x1280, 24.00 fps, 2.54 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 2.76/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 2.76,
+    "median_diff": 2.84,
+    "fastest_second": {
+     "start_s": 0.5,
+     "end_s": 1.5,
+     "mean_diff": 3.0
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "sem/s15_earth/start.png",
+    "mid": "sem/s15_earth/mid.png",
+    "end": "sem/s15_earth/end.png",
+    "fast": [
+     "sem/s15_earth/fast_1.png",
+     "sem/s15_earth/fast_2.png",
+     "sem/s15_earth/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.5,
+     1.5
+    ]
+   },
+   "contact_sheet": "sem/s15_earth/contact-sheet.png",
+   "review_prompt": "sem/s15_earth/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (preparing session; not independent)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "ISS arm and cloud layer move rigidly"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": true,
+      "note": "no people or animals"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "ISS arm and cloud layer move rigidly"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "ISS arm and cloud layer move rigidly"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "ISS arm and cloud layer move rigidly"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "ISS arm and cloud layer move rigidly"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "ISS arm and cloud layer move rigidly"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "s17_ask.webm",
+   "path": "win/s17_ask.webm",
+   "sha256": "1d38952920b1d5296a6ec5c32e8010b9b1aac658419aa2f5c137ba3f058262a4",
+   "duration_s": 2.084,
+   "fps": 24.0,
+   "width": 720,
+   "height": 1280,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "720x1280, 24.00 fps, 2.08 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 14.01/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 14.01,
+    "median_diff": 14.77,
+    "fastest_second": {
+     "start_s": 0.92,
+     "end_s": 1.92,
+     "mean_diff": 14.9
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "sem/s17_ask/start.png",
+    "mid": "sem/s17_ask/mid.png",
+    "end": "sem/s17_ask/end.png",
+    "fast": [
+     "sem/s17_ask/fast_1.png",
+     "sem/s17_ask/fast_2.png",
+     "sem/s17_ask/fast_3.png"
+    ],
+    "fast_window_s": [
+     0.92,
+     1.92
+    ]
+   },
+   "contact_sheet": "sem/s17_ask/contact-sheet.png",
+   "review_prompt": "sem/s17_ask/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (preparing session; not independent)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  },
+  {
+   "clip": "s22_tea.webm",
+   "path": "win/s22_tea.webm",
+   "sha256": "5e362069bc1a5353445685d3555ed3e73a1408b3a0261d70e0e4863cc26f09d9",
+   "duration_s": 2.25,
+   "fps": 24.0,
+   "width": 720,
+   "height": 1280,
+   "codec": "vp9",
+   "has_audio": false,
+   "checks": [
+    {
+     "id": "decode",
+     "level": "pass",
+     "ok": true,
+     "detail": "decodes clean"
+    },
+    {
+     "id": "resolution",
+     "level": "info",
+     "ok": true,
+     "detail": "720x1280, 24.00 fps, 2.25 s, vp9"
+    },
+    {
+     "id": "motion",
+     "level": "pass",
+     "ok": true,
+     "detail": "mean frame difference 10.24/255, longest static stretch 0.00 s"
+    }
+   ],
+   "motion": {
+    "sample_fps": 12,
+    "mean_diff": 10.24,
+    "median_diff": 10.83,
+    "fastest_second": {
+     "start_s": 1.17,
+     "end_s": 2.17,
+     "mean_diff": 10.63
+    },
+    "longest_static_s": 0.0,
+    "hard_jumps": []
+   },
+   "frames": {
+    "start": "sem/s22_tea/start.png",
+    "mid": "sem/s22_tea/mid.png",
+    "end": "sem/s22_tea/end.png",
+    "fast": [
+     "sem/s22_tea/fast_1.png",
+     "sem/s22_tea/fast_2.png",
+     "sem/s22_tea/fast_3.png"
+    ],
+    "fast_window_s": [
+     1.17,
+     2.17
+    ]
+   },
+   "contact_sheet": "sem/s22_tea/contact-sheet.png",
+   "review_prompt": "sem/s22_tea/review-prompt.md",
+   "vision_review": {
+    "status": "complete",
+    "reviewer": "Claude (preparing session; not independent)",
+    "items": {
+     "warped_face_hands": {
+      "ok": true,
+      "na": false,
+      "note": "feet grounded; cow partly in frame at left; window ends before the hard cut"
+     },
+     "floating_feet": {
+      "ok": true,
+      "na": false,
+      "note": "feet grounded; cow partly in frame at left; window ends before the hard cut"
+     },
+     "contact_shadows": {
+      "ok": true,
+      "na": false,
+      "note": "feet grounded; cow partly in frame at left; window ends before the hard cut"
+     },
+     "physics": {
+      "ok": true,
+      "na": false,
+      "note": "feet grounded; cow partly in frame at left; window ends before the hard cut"
+     },
+     "likeness_logo_text": {
+      "ok": true,
+      "na": false,
+      "note": "feet grounded; cow partly in frame at left; window ends before the hard cut"
+     },
+     "ultrarealism": {
+      "ok": true,
+      "na": false,
+      "note": "feet grounded; cow partly in frame at left; window ends before the hard cut"
+     },
+     "temporal_morphing": {
+      "ok": true,
+      "na": false,
+      "note": "feet grounded; cow partly in frame at left; window ends before the hard cut"
+     }
+    }
+   },
+   "verdict": "PASS",
+   "reasons": [
+    "all objective checks passed and all 7 review items answered ok"
+   ]
+  }
+ ]
+}
