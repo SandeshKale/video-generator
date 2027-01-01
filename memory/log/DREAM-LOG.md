@@ -1,5 +1,9 @@
 # Dream log (newest first)
 
+## 2027-01-01 00:06 UTC (as of 2027-01-01)
+Read 117 documents (35 other branches), 0 inbox notes; 238 records extracted.
+- Re-ranked or re-rendered only: store/items.jsonl, topics/lessons.md
+
 ## 2026-12-31 18:06 UTC (as of 2026-12-31)
 Read 117 documents (35 other branches), 1 inbox notes; 239 records extracted.
 - Added: 1
