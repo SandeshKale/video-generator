@@ -9,6 +9,7 @@
 - text-layout: 36 fix/re-render commits across 16 branches
 - story-script: 10 fix/re-render commits across 9 branches
 - publishing: 5 fix/re-render commits across 4 branches
+- rights-facts: 3 fix/re-render commits across 3 branches
 - Realism: below 8 in 29/43 current scorecards (mean 6.8) — reel-2027-prime-year, reel-akshaya-gold-origin, reel-april-solar-newyears, reel-basant-guru, reel-buddha-purnima, reel-cold-supermoon
 - Voice: below 8 in 25/42 current scorecards (mean 7.3) — reel-2027-prime-year, reel-akshaya-gold-origin, reel-april-solar-newyears, reel-basant-guru, reel-bhagat-singh-ek-din-pehle, reel-buddha-purnima
 - Polish: below 8 in 24/42 current scorecards (mean 7.3) — reel-2027-prime-year, reel-akshaya-gold-origin, reel-april-solar-newyears, reel-basant-guru, reel-buddha-purnima, reel-bumrah-ball
@@ -27,7 +28,7 @@
 
 | Reel | hook | story | motion | voice | mix | polish | realism | date |
 |---|---|---|---|---|---|---|---|---|
-| reel-perihelion | 7 | 8 | 7 | 7 | 8 | 7 | 7 | 2027-01-01 |
+| reel-perihelion | 7 | 8 | 7 | 7 | 8 | 7 | 7 | 2027-01-02 |
 | reel-first-sunrise-indira-point | 8 | 8 | 8 | 8 | 8 | 8 | 7 | 2027-01-01 |
 | reel-newyear-26-hours-midnights | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 2026-12-29 |
 | reel-2027-prime-year | 7 | 7 | 8 | 7 | 7 | 6 | 7 | 2026-12-27 |

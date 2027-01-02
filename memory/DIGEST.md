@@ -43,14 +43,14 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - Most reel handoffs, scorecards and some standing rules (semantic clip QC gate, earshot trusted for voice) exist only on unmerged branches, so a session starting from … [7e0eb63ab7b4] 2026-12-25 session …vW7z5b
 - The owner was not happy with the avatar reel rebuilt from re-roll clips; suspected weak spots (not confirmed): plain text lists on empty teal, a demo placeholder left … [59368ada442c] 2026-12-28 session …af89bX
 - The trailer did not drop on 24 Dec: it came 15 Dec. 24 Dec is the film's release, so the hook is about the film. ⚠ not on main [50864bfc12ba] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
+- Self-scored 8s passed two false on-screen cards (a wrong ratio and a subtraction that showed 0.00 until the cut): recompute every card figure and read each card's final … [ac2c179c7038] 2027-01-02 session …CQ8gcU
 - In a numpy score, a tone generator given a scalar frequency and no glide produced a constant phase, so the music bed was silent and DC inflated the limiter: build the … [f742cfc78a43] 2026-12-31 session …dXB3x5
 - Before building a posting pack, check insights for an earlier post: the AI-can't-read reel already went out on 12 Oct and its tokenizer line is mispronounced, so it is … [6c9883a7880a] 2026-12-30 session …qu8ofj
 - The OmniVoice reference take used by recent reels is a synthetic voice-design take, not a recording of the creator (corrected 30 Dec in a licence audit): do not describe … [8a74e6a7fe6c] 2026-12-30 session …qu8ofj
 - Mixkit clips marked Restricted allow personal use only: check each clip's licence page before using it, because a removed clip still sits in the branch history. [2123b4a4009f] 2026-12-29 session …qu8ofj
-- One-shot render test on 4 CPU cores: the Jolteon renderer was about 22% faster than Blender Cycles and close in look; flicker, textures and animation are untested. [05447277deb1] 2026-12-28 session …af89bX
 
 ## Latest blockers and open questions (one per reel)
-- The hook says "कल": correct only for a 2 Jan post. [fd3760c53d0d] 2027-01-01 qa/scorecard.md @reel-perihelion
+- s05 fog (winter look) sits under the July distance. [9a700ddd0639] 2027-01-02 qa/scorecard.md @reel-perihelion
 - 1 Jan lift pass: six axes self-score 8, Realism stays 7 (drawn lighthouse, no real island imagery), so not cleared; owner decides ship-as-is or … [1891d18e7862] 2027-01-01 session …dXB3x5
 - New Year reel on the clean branch is built and not posted; the owner still has to listen to voice groups g2, g3 and g11 and delete the old midnights … [be9c2c839560] 2026-12-30 session …qu8ofj
 - Rebuilt with hair cut-out and retimed lip-sync, but QC is 9/11 (shorter than target, speech check 71%) and needs a human listen. [65f6fc80b600] 2026-12-28 session …af89bX
@@ -59,4 +59,4 @@ What past sessions learned. Loaded at session start. It is recall, not authority
 - Voice/script re-take (g2, g7, g8): add a line tying the collision to the neutron rain, give "पर बहस जारी है" an antecedent ("सोने के स्रोत पर बहस … [e6a719ce6a04] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
 - Compare with your own brief (not reachable from here). Release-day web check: no review or box-office figure is used. [e3ff4bf497d1] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
 
-_Store: 318 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._
+_Store: 322 live, 0 archived. Record a new lesson: `python3 scripts/dream/dream.py note --type lesson "…"`._

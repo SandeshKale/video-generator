@@ -17,8 +17,9 @@
 - voice and mix not auditioned; `overlay-lint` cannot see a video-driven page; countdown clock vs the NASA field timer can differ by up to ~1 s; no native launch-commentary audio; the distance figure is AP-only. [84ce321da98e] 2026-12-05 CLAUDE.md
 
 ## general
+- One listen owed: "धरती", "ठंड", "साढ़े तेईस", "नर्डलॉजिक डॉट को". ⚠ not on main [878ca8882e04] 2027-01-02 qa/scorecard.md @reel-perihelion
+- s05 fog (winter look) sits under the July distance. ⚠ not on main [9a700ddd0639] 2027-01-02 qa/scorecard.md @reel-perihelion
 - A native listener should still check "धरती", "ठंड", "साढ़े तेईस" and "नर्डलॉजिक डॉट को". ⚠ not on main [4f959ea03f38] 2027-01-01 qa/scorecard.md @reel-perihelion
-- s05 fog (winter look) sits under the July distance. ⚠ not on main [9a700ddd0639] 2027-01-01 qa/scorecard.md @reel-perihelion
 - Draft tagline "विज्ञान और टेक, आसान भाषा में" needs the creator's OK. ⚠ not on main [d4232b73f12a] 2026-12-26 qa/scorecard.md @reel-akshaya-gold-origin
 - Rebuilt with hair cut-out and retimed lip-sync, but QC is 9/11 (shorter than target, speech check 71%) and needs a human listen. [65f6fc80b600] 2026-12-28 session …af89bX
 - No independent review was done. `qa/scorecard.md` is the builder's self-review, so the pack's review step is still owed. ⚠ not on main [2b2a8701571d] 2026-12-25 reel-king-trailer-reaction/HANDOFF.md @reel-king-trailer
@@ -74,8 +75,9 @@
 - bodies are side-projected mocap (no torso turns); passing characters overlap in 2D; no real footage. [fe76a710b635] 2026-12-05 CLAUDE.md
 
 ## pipeline-infra
+- Latest main not merged into this branch. ⚠ not on main [2b701162c848] 2027-01-02 qa/scorecard.md @reel-perihelion
 - Latest main not merged into this branch (the 19 Dec notice). ⚠ not on main [411689ef354a] 2027-01-01 qa/scorecard.md @reel-perihelion
-- Fix pass self-scores 8 on all axes and is not posted; the hook says "kal" so it is correct only for a 2 Jan post, no person has listened, and latest main is not merged into the branch. [9f0a2b3cb395] 2027-01-01 session …CQ8gcU
+- Second fix pass self-scores 8 on all axes and is not posted; the hook's "kal" is right only for a post on 2 Jan IST, one listen is still owed, and latest main is not merged into the branch. [a49cc1ff999d] 2027-01-02 session …CQ8gcU
 - New Year reel on the clean branch is built and not posted; the owner still has to listen to voice groups g2, g3 and g11 and delete the old midnights branch. [be9c2c839560] 2026-12-30 session …qu8ofj
 
 ## publishing
@@ -94,7 +96,7 @@
 - the ratio-bar scene is small in frame; the 18-pattern scene is empty for ~2 s before its rows; animal/soldier tokens are flat cut-outs; 24 fps film source. [2f70a5316432] 2026-12-05 CLAUDE.md
 
 ## story-script
-- The hook says "कल": correct only for a 2 Jan post. ⚠ not on main [fd3760c53d0d] 2027-01-01 qa/scorecard.md @reel-perihelion
+- The hook says "कल": correct only for a post on 2 Jan (IST). ⚠ not on main [81d568ffcd7f] 2027-01-02 qa/scorecard.md @reel-perihelion
 - Story: 14 primes are named before the limit of 45 is introduced; the proof never closes ("so one factor is 45 or less, and all of those were tried"). ⚠ not on main [f90b3485f3c6] 2026-12-27 qa/scorecard.md @reel-2027-prime-year
 - Page/docs: replace "Sandesh Explains" in the YouTube sheet; remove "@sandeshexplains" from `script.md`; regenerate `qa/onscreen-text.txt`; hold the end card 0.2 s longer (about 2.7 s). ⚠ not on main [af2784900da8] 2026-12-23 qa/scorecard-r4.md @reel-love-and-war
 - RAPP-8 reel: user to listen to the hook (0-8 s) and CTA (52-57 s); shot01 needs a re-roll. [7dcc602766f6] 2026-12-25 session …61MRcn

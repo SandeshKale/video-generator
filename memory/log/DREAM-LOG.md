@@ -1,5 +1,18 @@
 # Dream log (newest first)
 
+## 2027-01-02 06:06 UTC (as of 2027-01-02)
+Read 117 documents (35 other branches), 2 inbox notes; 244 records extracted.
+- Added: 5
+  - [81d568ffcd7f] blocker: The hook says "कल": correct only for a post on 2 Jan (IST).
+  - [878ca8882e04] blocker: One listen owed: "धरती", "ठंड", "साढ़े तेईस", "नर्डलॉजिक डॉट को".
+  - [2b701162c848] blocker: Latest main not merged into this branch.
+  - [a49cc1ff999d] blocker: Second fix pass self-scores 8 on all axes and is not posted; the hook's "kal" is right only for a …
+  - [ac2c179c7038] lesson: Self-scored 8s passed two false on-screen cards (a wrong ratio and a subtraction that showed 0.00 …
+- Merged: 1
+  - fd3760c53d0d → 81d568ffcd7f (near-duplicate)
+- Superseded: 1
+  - [9f0a2b3cb395] blocker: Fix pass self-scores 8 on all axes and is not posted; the hook says "kal" so it is correct only for … — a second fix pass landed on 2 Jan; the new note carries what is left
+
 ## 2027-01-02 00:06 UTC (as of 2027-01-02)
 Read 117 documents (35 other branches), 0 inbox notes; 242 records extracted.
 - Re-ranked or re-rendered only: store/items.jsonl, topics/lessons.md

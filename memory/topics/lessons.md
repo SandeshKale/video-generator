@@ -7,6 +7,7 @@
 - `audio_mix.py` `venv = sqrt(uniform_filter1d(v²))` can go slightly negative → NaN → the music/SFX vanished from the mix while LUFS looked fine (the ratio report showed n=4): clip with `np.maximum(0, …)` and check the report's `n`; a golf swing places the figure over the ball … [65346ae82f67] 2026-12-05 CLAUDE.md
 
 ## general
+- Self-scored 8s passed two false on-screen cards (a wrong ratio and a subtraction that showed 0.00 until the cut): recompute every card figure and read each card's final state on frames before scoring. [ac2c179c7038] 2027-01-02 session …CQ8gcU
 - `S.add(light).position.set(...)` moves the whole SCENE (add returns the scene), objects vanished until fixed; a vertical frame needs objects viewed from d~24-30 (width ~0.29 x d usable), so a 2x2 card board and ~6 unit sheets; screen-space ink text on halftone is only safe if … [1b26dca356fe] 2026-12-05 CLAUDE.md
 - an `#include` in a ShaderMaterial must start its own line; `E('', css)` elements need `position:absolute` (class-less overlays flowed into the page and vanished); a persistent `lookAt`/rotation set in one scene leaks into later scenes (reset in every scene that uses the object) … [9802bee907a1] 2026-12-05 CLAUDE.md
 - a `var pm` in a later file shadowed the PMREM generator (`pm.fromScene is not a function`); transparent line materials are skipped by the glass transmission pass, so threads inside the block were invisible until `transparent:false`; lights/emissive objects inside glass must be … [d17c1d99da2f] 2026-12-05 CLAUDE.md
