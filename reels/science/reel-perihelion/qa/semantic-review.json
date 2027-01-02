@@ -1,7 +1,7 @@
 {
  "s01_lowsun.webm": {
   "reviewer": "Claude (preparing session; not independent)",
-  "sha256": "a8f8b1cba58af03755ebb4b57f6cdee3c9f079f286840b209f6356794e14f3a1",
+  "sha256": "0ac3e79317c282063bc265e51a0b1fc68640d64cf5d0c6395ea8eae494d16501",
   "items": {
    "warped_face_hands": {
     "ok": true,
@@ -42,7 +42,7 @@
  },
  "s03_sun.webm": {
   "reviewer": "Claude (preparing session; not independent)",
-  "sha256": "d2886ff9693a66c6e82b66daeea31fc995a04d4328329d3917a1480cd7a667c9",
+  "sha256": "e991d6e834e19ac4c6ce18f6f40b9291a143ed11a41a5b6fe4c2ee31de2a6f84",
   "items": {
    "warped_face_hands": {
     "ok": true,
@@ -83,7 +83,7 @@
  },
  "s05_fog.webm": {
   "reviewer": "Claude (preparing session; not independent)",
-  "sha256": "74f48bf6e5119a18d81a2276aee7ef6c1ea41e4f79635ef201d1d3e2c78247cf",
+  "sha256": "483767e5b5e4b914527001a0f1c3bbcec0d5f2928610f072494cd6ecf1993995",
   "items": {
    "warped_face_hands": {
     "ok": true,
@@ -124,7 +124,7 @@
  },
  "s07_globe.webm": {
   "reviewer": "Claude (preparing session; not independent)",
-  "sha256": "1e5bcb030393b575d4aa04913989f475e370582c023c9d67e8674c44ec68eba0",
+  "sha256": "a1cd931658bce789a5f7463761a7eae9040d457601d93cca1fb96f0b54689105",
   "items": {
    "warped_face_hands": {
     "ok": true,
@@ -165,7 +165,7 @@
  },
  "s09_bondi.webm": {
   "reviewer": "Claude (preparing session; not independent)",
-  "sha256": "5d40ab9d8390f7a2894d6d087da4c2ff365e823cb8dbcd0a535c6a5d95c4f119",
+  "sha256": "4506059343eb2044e47083cb6d863ae06cd0e5af769172f2f338abb9addfade4",
   "items": {
    "warped_face_hands": {
     "ok": true,
@@ -206,7 +206,7 @@
  },
  "s12_frost.webm": {
   "reviewer": "Claude (preparing session; not independent)",
-  "sha256": "9649ed3af20d2917c314a5c7b5e5962f1a62a4479db26a3c7d2ba65ccf31eb6f",
+  "sha256": "f3988a523c34a592ab7fae72a84d8af0e4467077dc273cd972e8a962a5538fff",
   "items": {
    "warped_face_hands": {
     "ok": true,
@@ -245,9 +245,50 @@
    }
   }
  },
+ "s14_ask.webm": {
+  "reviewer": "Claude (preparing session; not independent)",
+  "sha256": "d3e4c4968e4143ebd5a1741cd265536aab8ba4c9b346d244c923d51f667d92b2",
+  "items": {
+   "warped_face_hands": {
+    "ok": true,
+    "na": false,
+    "note": "frosty path and low sun; no people; shadows follow the sun; branches hold shape"
+   },
+   "floating_feet": {
+    "ok": true,
+    "na": true,
+    "note": "frosty path and low sun; no people; shadows follow the sun; branches hold shape"
+   },
+   "contact_shadows": {
+    "ok": true,
+    "na": false,
+    "note": "frosty path and low sun; no people; shadows follow the sun; branches hold shape"
+   },
+   "physics": {
+    "ok": true,
+    "na": false,
+    "note": "frosty path and low sun; no people; shadows follow the sun; branches hold shape"
+   },
+   "likeness_logo_text": {
+    "ok": true,
+    "na": false,
+    "note": "frosty path and low sun; no people; shadows follow the sun; branches hold shape"
+   },
+   "ultrarealism": {
+    "ok": true,
+    "na": false,
+    "note": "frosty path and low sun; no people; shadows follow the sun; branches hold shape"
+   },
+   "temporal_morphing": {
+    "ok": true,
+    "na": false,
+    "note": "frosty path and low sun; no people; shadows follow the sun; branches hold shape"
+   }
+  }
+ },
  "s14_hook.webm": {
   "reviewer": "Claude (preparing session; not independent)",
-  "sha256": "90c219c188378aba4ae47978a587cbf1f03e23f62b229599c3e010cdb7c1c044",
+  "sha256": "28b033b2f97ff4cea17e288c8399d5aa72fe5e129a16a602601423e492867146",
   "items": {
    "warped_face_hands": {
     "ok": true,
@@ -288,7 +329,7 @@
  },
  "s15_earth.webm": {
   "reviewer": "Claude (preparing session; not independent)",
-  "sha256": "4002f8ed0d4af1abccd918ee95ae8c08d7e1922dee75675a612346c0e01ee505",
+  "sha256": "bdc14f75137c4e9f35b6ebdbb938a596b52470b28c87edb630a94d584a4c5285",
   "items": {
    "warped_face_hands": {
     "ok": true,
@@ -327,50 +368,9 @@
    }
   }
  },
- "s17_ask.webm": {
-  "reviewer": "Claude (preparing session; not independent)",
-  "sha256": "1d38952920b1d5296a6ec5c32e8010b9b1aac658419aa2f5c137ba3f058262a4",
-  "items": {
-   "warped_face_hands": {
-    "ok": true,
-    "na": false,
-    "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
-   },
-   "floating_feet": {
-    "ok": true,
-    "na": false,
-    "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
-   },
-   "contact_shadows": {
-    "ok": true,
-    "na": false,
-    "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
-   },
-   "physics": {
-    "ok": true,
-    "na": false,
-    "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
-   },
-   "likeness_logo_text": {
-    "ok": true,
-    "na": false,
-    "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
-   },
-   "ultrarealism": {
-    "ok": true,
-    "na": false,
-    "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
-   },
-   "temporal_morphing": {
-    "ok": true,
-    "na": false,
-    "note": "fire highlights slightly blown; floodlight cropped out in the page; faces small and stable"
-   }
-  }
- },
  "s22_tea.webm": {
   "reviewer": "Claude (preparing session; not independent)",
-  "sha256": "5e362069bc1a5353445685d3555ed3e73a1408b3a0261d70e0e4863cc26f09d9",
+  "sha256": "0f1e97031ad87d62e8f9da78cb2aa508fcfc88e3d0760c79dc26c47ef5ac2b33",
   "items": {
    "warped_face_hands": {
     "ok": true,

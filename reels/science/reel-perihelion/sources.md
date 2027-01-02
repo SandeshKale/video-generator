@@ -12,7 +12,7 @@
 - timeanddate.com perihelion table: 2027 perihelion 2 Jan 6:32 pm PST (= 3 Jan 02:32 UTC, 08:02 IST), 147,104,592 km; aphelion 94,510,857 mi (152.10 million km).
 - weather.gov/fsd/season: seasons come from the 23.5° tilt, not distance.
 - The reel says 08:03 IST (Britannica's 02:33 UTC); timeanddate gives one minute earlier.
-- Shots 02 (Blue Marble) and 20 (1985 tea stall) are no longer used.
+- Shots 02 (Blue Marble), 17 (campfire) and 20 (1985 tea stall) are no longer used.
 
 ## First-comment credits (stills the AI clips were made from)
 All clips are Grok Imagine image-to-video clips made from these stills; the clips are AI-generated and labelled as illustrative on screen.
@@ -26,9 +26,8 @@ All clips are Grok Imagine image-to-video clips made from these stills; the clip
 | 12 | Frost Trail | enneafive (https://www.flickr.com/photos/75612671@N03/32224104455) | CC BY 2.0 |
 | 14 | Morning Sun | enneafive (https://www.flickr.com/photos/75612671@N03/49285424863) | CC BY 2.0 |
 | 15 | Wolkenplanet (ISS) | Astro_Alex (https://www.flickr.com/photos/72482589@N07/43367342334) | CC BY-SA 2.0 |
-| 17 | campfire night | delendt (https://www.flickr.com/photos/100608959@N07/9567090428) | CC BY 2.0 |
 
-First comment text: "Clip stills: Topu Saha (CC BY-SA 2.0), NASA Goddard/SDO, Diganta Talukdar, penreyes, enneafive, delendt (CC BY 2.0), Alexander Gerst/ESA (CC BY-SA 2.0). Clips are AI-generated from these photos. Numbers: Britannica, EarthSky, NASA/JPL Horizons, NOAA."
+First comment text: "Clip stills: Topu Saha (CC BY-SA 2.0), NASA Goddard/SDO, Diganta Talukdar, penreyes, enneafive (CC BY 2.0), Alexander Gerst/ESA (CC BY-SA 2.0). Clips are AI-generated from these photos. Numbers: Britannica, EarthSky, NASA/JPL Horizons, NOAA."
 
 ## On-screen truth tags (must appear on the frame while the clip shows)
 - Every clip: "AI क्लिप · सांकेतिक".

@@ -110,9 +110,9 @@ function lineSvg(par,x,y,w,h){var s=S(par,'svg',{width:w,height:h,viewBox:'0 0 '
   var mn=E(cd,'ez nw','left:302px;top:240px;font-size:104px;color:'+C.ink,'−');
   var rule=E(cd,'a','left:60px;top:420px;width:648px;height:6px;background:'+C.ink);
   var rs=bigNum(cd,'left:60px;top:450px;width:648px;text-align:center','0.50',160,C.teal);var ru=E(cd,'ez nw','left:60px;top:640px;width:648px;text-align:center;font-size:52px;color:'+C.ink,'करोड़ km');
-  var tp=Wc('g4','पचास');
+  var tp=Wc('g4','जुलाई');
   o.upd=function(t,L){setO(eb,1);rise(r1,L,0,.4);rise(n1,L,.1,.4);rise(r2,L,.5,.4);rise(n2,L,.6,.4);pop(mn,L,.7);rule.style.transform='scaleX('+u(L,.9,.3)+')';rule.style.transformOrigin='0 0';
-   var x=eo(u(t,tp-.1,.7));rs.textContent=fmt(.5*x,2);setO(rs,u(L,1.0,.2));setO(ru,u(L,1.1,.3))}})();
+   setO(rs,u(t,tp,.15));setO(ru,u(t,tp+.05,.2))}})();
 /* ===== 8. RESULT 50 lakh km ===== */
 (function(){var o=addScene({id:'res'});var w=o.w;var eb=eyebrow(w,'// जनवरी में हम इतने पास',238,C.teal);
   var cd=cardEl(w,150,330,768,600);var nm=bigNum(cd,'left:0;top:50px;width:768px;text-align:center','50',270,C.teal);var un=E(cd,'ez nw','left:0;top:330px;width:768px;text-align:center;font-size:96px;color:'+C.ink,'लाख km');
@@ -205,7 +205,7 @@ function lineSvg(par,x,y,w,h){var s=S(par,'svg',{width:w,height:h,viewBox:'0 0 '
     return {poly:poly,ln:ln,gy:gy,H:H,t:t,fw:fw,gx:gx,fp:fp,bw:bw,ang:ang}}
   var P1=beam(300,0,C.coral),P2=beam(760,60,C.frost);
   var t1=E(cd,'ez nw','left:50px;top:30px;font-size:50px;color:'+C.coral,'सीधी किरणें');var t1b=E(cd,'a nw','left:50px;top:98px;font-size:32px;color:'+C.ink,'छोटा हिस्सा, ज़्यादा गर्मी');
-  var t2=E(cd,'ez nw','left:50px;top:446px;font-size:50px;color:'+C.frost,'तिरछी किरणें');var t2b=E(cd,'a nw','left:50px;top:514px;font-size:32px;color:'+C.ink,'दोगुना फैलाव, कम गर्मी');
+  var t2=E(cd,'ez nw','left:50px;top:446px;font-size:50px;color:'+C.frost,'तिरछी किरणें');var t2b=E(cd,'a nw','left:50px;top:514px;font-size:32px;color:'+C.ink,'ज़्यादा फैलाव, कम गर्मी');
   var nt=E(cd,'a nw','left:0;top:800px;width:768px;text-align:center;font-size:32px;color:rgba(19,36,58,.7)','समझाने के लिए बढ़ा-चढ़ाकर बनाया है');
   o.upd=function(t,L){setO(eb,1);
    [P1,P2].forEach(function(P,k){var x=eo(u(L,k?.35:0,.6));var H=P.H;var gx0=P.gx,gx1=P.gx+P.fw*x;var tx0=gx0-P.t*H,tx1=gx0+P.fw*x-P.t*H;
@@ -254,12 +254,11 @@ function lineSvg(par,x,y,w,h){var s=S(par,'svg',{width:w,height:h,viewBox:'0 0 '
   var a1=E(cd,'ez nw','left:84px;top:650px;font-size:46px;color:'+C.amber,'दूरी');var a2=E(cd,'ez nw','left:540px;top:650px;font-size:46px;color:'+C.teal,'झुकाव');
   var st=stampEl(cd,'छोटा है, पर है',C.teal,170,70,40,-2);var h2=E(cd,'ez nw','left:0;top:190px;width:768px;text-align:center;font-size:62px;color:'+C.ink,'असर: छोटा बनाम बड़ा');
   o.upd=function(t,L){setO(eb,1);var x=eo(u(L,.3,.9)),ang=-3+x*10;g.setAttribute('transform','rotate('+ang+' 384 403)');pl.setAttribute('transform','rotate('+(-ang)+' 134 410)');pr.setAttribute('transform','rotate('+(-ang)+' 634 410)');pop(a1,L,.2);pop(a2,L,.4);pop(st,L,.8);rise(h2,L,.1,.4)}})();
-/* ===== 21. ASK — shot 17 campfire ===== */
-(function(){var o=clipScene('ask','s17',2.6,5.2,[1.22,1.3],'22% 72%');var w=o.w;topShade(w,.72);
+/* ===== 21. ASK — callback to the frosty path (shot 14) ===== */
+(function(){var o=clipScene('ask','s14',3.5,5.95,[1.12,1.2],'50% 40%');var w=o.w;topShade(w,.72);
   var eb=eyebrow(w,'// आपका जवाब?',238,C.amber);
-  o.cv.style.filter='brightness(.88) contrast(.96)';
   var q=head(w,['दूरी या','झुकाव?'],318,150,C.off,'left',150,768,true);var tg=aiTag(w,730);
-  var c1=stampEl(w,'1 · दूरी',C.coral,150,800,40);var c2=stampEl(w,'2 · झुकाव',C.teal,380,800,40);
+  var c1=stampEl(w,'1 · दूरी',C.coral,150,812,40);var c2=stampEl(w,'2 · झुकाव',C.teal,380,812,40);
   o.upd=function(t,L){setO(eb,1);rise(q,L,0,.4,18);pop(c1,L,.5);pop(c2,L,.8);var p=.5+.5*Math.sin(L*5);c1.style.boxShadow='0 0 0 '+(p*5).toFixed(1)+'px rgba(228,87,46,.25)';c2.style.boxShadow='0 0 0 '+((1-p)*5).toFixed(1)+'px rgba(14,138,138,.25)'}})();
 /* ===== 22. TEA — shot 20 ===== */
 (function(){var o=clipScene('tea','s22',.4,2.9,[1.04,1.12],'50% 50%');var w=o.w;topShade(w,.7);
@@ -314,6 +313,6 @@ window.__seek=async function(t){
   drawCap(t);
   for(var j=0;j<cur.length;j++){var s2=cur[j];if(s2.clip&&s2.cv)await seekClip(s2.clip,s2.cv,Math.min(s2.cmax,s2.c0+(t-s2.a)*(s2.rate||1)))}
 };
-var ids=['s01','s03','s05','s07','s09','s12','s14','s15','s17','s22'];
+var ids=['s01','s03','s05','s07','s09','s12','s14','s15','s22'];
 Promise.all(ids.map(loadVideo)).then(function(){return window.__seek(0)}).then(function(){window.__ready=true});
 });

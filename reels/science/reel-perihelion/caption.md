@@ -41,7 +41,6 @@ Clips are AI-generated from real photos (illustrative); the Sun image is ultravi
 • "Bondi Beach" by penreyes, CC BY 2.0
 • "Frost Trail" and "Morning Sun" by Johan Neven (enneafive), CC BY 2.0
 • "Wolkenplanet / A planet of clouds" by Alexander Gerst, ESA/A.Gerst, CC BY-SA 2.0
-• "campfire night" by Dave Elendt (delendt), CC BY 2.0
 • Globe image: AI-generated, simplified, not an exact map.
 Exact page links are in `sources-comment.md`.
 
